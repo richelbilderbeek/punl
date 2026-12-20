@@ -159,12 +159,7 @@ impl Level {
 
     /// Load a level from a Tiled map file
     pub fn load(path: impl AsRef<Path>) -> Result<Level, String> {
-        #[cfg(target_arch = "wasm32")]
-        let map = load_embedded(path.as_ref())?;
-        #[cfg(not(target_arch = "wasm32"))]
-        let map = tiled::Loader::new()
-            .load_tmx_map(path)
-            .map_err(|error| error.to_string())?;
+        let map = read_map(path.as_ref())?;
         let layer = map
             .layers()
             .find_map(|layer| layer.as_tile_layer())
@@ -232,9 +227,17 @@ const EMBEDDED_LEVELS: [&str; LEVEL_COUNT] = [
     include_str!("../assets/levels/level_10.tmx"),
 ];
 
-/// Load a Tiled map that is part of the game, in a web browser
+/// Read a Tiled map from a file
+#[cfg(not(target_arch = "wasm32"))]
+fn read_map(path: &Path) -> Result<tiled::Map, String> {
+    tiled::Loader::new()
+        .load_tmx_map(path)
+        .map_err(|error| error.to_string())
+}
+
+/// Read a Tiled map that is part of the game, in a web browser
 #[cfg(target_arch = "wasm32")]
-fn load_embedded(path: &Path) -> Result<tiled::Map, String> {
+fn read_map(path: &Path) -> Result<tiled::Map, String> {
     let number = (1..=LEVEL_COUNT)
         .find(|&number| Path::new(&level_path(number)) == path)
         .ok_or(format!("No level at {}", path.display()))?;
