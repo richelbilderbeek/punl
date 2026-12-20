@@ -3,7 +3,7 @@ name = "super_nsana_brothers"
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
-description = "A Super Mario Bros-like platformer, made with Bevy"
+description = "A platformer like a famous platform game, made with Bevy"
 repository = "https://github.com/richelbilderbeek/super_nsana_brothers"
 
 [dependencies]

@@ -3,7 +3,7 @@
 
 All images are SVG files that only have outlines.
 Each tile and sprite is 16x16 SVG units,
-the same size as the sprites of the original Super Mario Bros.
+the same size as the sprites of a famous platform game.
 
 Usage, from the root of the repository:
 
@@ -21,7 +21,7 @@ PLAYER = """
   <path d="M6 12 L5.5 15.5 L3.5 15.5 M10 12 L10.5 15.5 L12.5 15.5"/>
 """
 
-GOOMBA = """
+WALK_ENEMY = """
   <path d="M2 10 Q2 2 8 2 Q14 2 14 10 Z"/>
   <path d="M5.5 10 L5.5 12.5 L10.5 12.5 L10.5 10"/>
   <path d="M5 6 L7 7 M11 6 L9 7"/>
@@ -50,7 +50,7 @@ TILES = [
     ("castle", "#c0c0c0", '<path d="M0.5 15.5 L0.5 4 L3.5 4 L3.5 6.5 L6 6.5 L6 4 L10 4 L10 6.5 L12.5 6.5 '
         'L12.5 4 L15.5 4 L15.5 15.5 Z M6 15.5 L6 11 Q8 8.5 10 11 L10 15.5"/>'),
     ("player_start", "#ff40ff", PLAYER),
-    ("goomba", "#d08050", GOOMBA),
+    ("walk_enemy", "#d08050", WALK_ENEMY),
 ]
 
 
@@ -71,8 +71,8 @@ def main():
         file.write(svg(SIZE * len(TILES), SIZE, tiles))
     with open("assets/sprites/player.svg", "w") as file:
         file.write(svg(SIZE, SIZE, group("#ff4040", PLAYER)))
-    with open("assets/sprites/goomba.svg", "w") as file:
-        file.write(svg(SIZE, SIZE, group("#d08050", GOOMBA)))
+    with open("assets/sprites/walk_enemy.svg", "w") as file:
+        file.write(svg(SIZE, SIZE, group("#d08050", WALK_ENEMY)))
 
 
 if __name__ == "__main__":

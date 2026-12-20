@@ -351,7 +351,7 @@ mod tests {
     use super::*;
     use crate::test_utils::*;
 
-    /// A level with a floor, a player start, a goomba, a question block, a pit and a flag.
+    /// A level with a floor, a player start, a walk_enemy, a question block, a pit and a flag.
     /// The pit is at columns 30 and 31.
     fn small_level() -> Level {
         let mut level = Level::new(40, 15);
@@ -363,7 +363,7 @@ mod tests {
         }
         level.set_tile(2, 12, Tile::PlayerStart);
         level.set_tile(2, 9, Tile::Question);
-        level.set_tile(20, 12, Tile::Goomba);
+        level.set_tile(20, 12, Tile::WalkEnemy);
         level.set_tile(38, 12, Tile::FlagPole);
         level
     }
@@ -408,7 +408,7 @@ mod tests {
         let mut app = test_app();
         go_to(&mut app, AppState::Playing);
         assert_eq!(count::<Player>(&mut app), 1);
-        assert!(count::<Goomba>(&mut app) > 10);
+        assert!(count::<WalkEnemy>(&mut app) > 10);
         assert_eq!(count::<TileCell>(&mut app), 212 * 15);
         assert_eq!(count::<ScoreText>(&mut app), 1);
     }
@@ -418,7 +418,7 @@ mod tests {
         let app = play(&small_level());
         let level = &app.world().resource::<CurrentLevel>().0;
         assert!(level.find(Tile::PlayerStart).is_empty());
-        assert!(level.find(Tile::Goomba).is_empty());
+        assert!(level.find(Tile::WalkEnemy).is_empty());
     }
 
     #[test]
@@ -499,25 +499,25 @@ mod tests {
     }
 
     #[test]
-    fn stomping_a_goomba_removes_it() {
+    fn stomping_a_walk_enemy_removes_it() {
         let mut app = play(&small_level());
-        let goomba = *app
+        let walk_enemy = *app
             .world_mut()
-            .query_filtered::<&Body, With<Goomba>>()
+            .query_filtered::<&Body, With<WalkEnemy>>()
             .single(app.world())
             .unwrap();
         let mut body = player_body(&mut app);
-        body.position = goomba.position + Vec2::new(0.0, 12.0);
+        body.position = walk_enemy.position + Vec2::new(0.0, 12.0);
         body.velocity = Vec2::new(0.0, -100.0);
         set_player_body(&mut app, body);
         app.update();
         app.update();
-        assert_eq!(count::<Goomba>(&mut app), 0);
+        assert_eq!(count::<WalkEnemy>(&mut app), 0);
         assert_eq!(app.world().resource::<Score>().points, 100);
     }
 
     #[test]
-    fn walking_into_a_goomba_restarts_the_level() {
+    fn walking_into_a_walk_enemy_restarts_the_level() {
         let mut app = play(&small_level());
         let mut body = player_body(&mut app);
         body.position.x = 20.0 * TILE_SIZE;
@@ -541,10 +541,10 @@ mod tests {
     }
 
     #[test]
-    fn goombas_fall_into_pits() {
+    fn walk_enemies_fall_into_pits() {
         let mut level = small_level();
         level.set_tile(20, 12, Tile::Empty);
-        level.set_tile(33, 12, Tile::Goomba);
+        level.set_tile(33, 12, Tile::WalkEnemy);
         let mut app = play(&level);
         let mut body = player_body(&mut app);
         body.position.x = 25.0 * TILE_SIZE;
@@ -552,22 +552,22 @@ mod tests {
         for _ in 0..100 {
             app.update();
         }
-        assert_eq!(count::<Goomba>(&mut app), 0);
+        assert_eq!(count::<WalkEnemy>(&mut app), 0);
     }
 
     #[test]
-    fn goombas_far_away_do_not_move() {
+    fn walk_enemies_far_away_do_not_move() {
         let mut level = small_level();
         level.set_tile(20, 12, Tile::Empty);
-        level.set_tile(39, 12, Tile::Goomba);
+        level.set_tile(39, 12, Tile::WalkEnemy);
         let mut app = play(&level);
         app.update();
-        let goomba = *app
+        let walk_enemy = *app
             .world_mut()
-            .query_filtered::<&Body, With<Goomba>>()
+            .query_filtered::<&Body, With<WalkEnemy>>()
             .single(app.world())
             .unwrap();
-        assert_eq!(goomba.position.x, 39.5 * TILE_SIZE);
+        assert_eq!(walk_enemy.position.x, 39.5 * TILE_SIZE);
     }
 
     #[test]

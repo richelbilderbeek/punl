@@ -246,7 +246,7 @@ mod tests {
     fn empty_tile_has_no_image() {
         assert_eq!(Tile::Empty.atlas_index(), None);
         assert_eq!(Tile::Ground.atlas_index(), Some(0));
-        assert_eq!(Tile::Goomba.atlas_index(), Some(12));
+        assert_eq!(Tile::WalkEnemy.atlas_index(), Some(12));
     }
 
     #[test]
@@ -255,7 +255,7 @@ mod tests {
         assert!(Tile::PipeRight.is_solid());
         assert!(!Tile::Empty.is_solid());
         assert!(!Tile::FlagPole.is_solid());
-        assert!(!Tile::Goomba.is_solid());
+        assert!(!Tile::WalkEnemy.is_solid());
     }
 
     #[test]
@@ -293,7 +293,7 @@ mod tests {
     }
 
     #[test]
-    fn level_1_has_the_size_of_the_original_level_1_1() {
+    fn level_1_has_the_size_of_level_1_1_of_a_famous_platform_game() {
         let level = Level::load(level_path(1)).unwrap();
         assert_eq!(level.width(), 212);
         assert_eq!(level.height(), 15);
@@ -304,7 +304,7 @@ mod tests {
         let level = Level::load(level_path(1)).unwrap();
         assert_eq!(level.find(Tile::PlayerStart).len(), 1);
         assert_eq!(level.find(Tile::FlagTop).len(), 1);
-        assert!(!level.find(Tile::Goomba).is_empty());
+        assert!(!level.find(Tile::WalkEnemy).is_empty());
         assert_eq!(level.tile(0, 14), Tile::Ground);
     }
 
@@ -329,7 +329,7 @@ mod tests {
     fn saved_level_loads_the_same() {
         let mut level = Level::new(4, 3);
         level.set_tile(0, 2, Tile::Ground);
-        level.set_tile(3, 0, Tile::Goomba);
+        level.set_tile(3, 0, Tile::WalkEnemy);
         let path = temp_path("round_trip.tmx");
         level.save(&path).unwrap();
         assert_eq!(Level::load(&path).unwrap(), level);

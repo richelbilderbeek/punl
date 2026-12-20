@@ -20,7 +20,7 @@ and touch the flag at the end of the level.
 - Bump a question block from below to get a coin.
   This gives 200 points.
 - Touch the flag to complete the level.
-- The screen only scrolls to the right, as in the original game.
+- The screen only scrolls to the right, as in a famous platform game.
 
 ## Images
 

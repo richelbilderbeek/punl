@@ -37,7 +37,7 @@ add, change or remove requirements here.
 ## Images and text
 
 - [ ] ~~Placeholder images in the PNG format,
-  of the same size as the original sprites~~:
+  of the same size as the sprites of a famous platform game~~:
   replaced by the SVG requirement below
 - [x] The images are SVG files, with placeholder outlines of the characters,
   for all sprites

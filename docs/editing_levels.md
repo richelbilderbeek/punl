@@ -9,7 +9,7 @@ The game has 10 levels, stored in the folder `assets/levels`:
 
 | File                   | Level                                     |
 |------------------------|-------------------------------------------|
-| `level_1.tmx`          | Level 1, similar to Super Mario Bros 1-1   |
+| `level_1.tmx`          | Level 1, similar to level 1-1 of a famous platform game   |
 | `level_2.tmx` to `level_10.tmx` | Empty levels, that cannot yet be reached |
 
 ## How to edit a level
@@ -26,5 +26,5 @@ The game has 10 levels, stored in the folder `assets/levels`:
 - A level uses the tileset `tileset.svg`, in the same folder as the level
 - Each tile is 16 by 16 pixels
 - The **player start** tile (a person) is where the player starts
-- The **goomba** tile (a mushroom) is where an enemy starts
+- The **walk_enemy** tile (a mushroom) is where an enemy starts
 - Touching the flag pole or flag top completes the level

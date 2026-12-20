@@ -11,7 +11,7 @@ Changes:
 
 - A menu with Start, About and Quit
 - An About screen
-- Level 1, which is similar to Super Mario Bros level 1-1, can be played
+- Level 1, which is similar to level 1-1 of a famous platform game, can be played
 - All images are SVG files with placeholder outlines
 - All text is only outlines of the letters
 
