@@ -10,9 +10,3 @@ repository = "https://github.com/richelbilderbeek/super_nsana_brothers"
 bevy = { version = "0.20.1", default-features = false, features = ["2d", "ui"] }
 tiled = "0.16.1"
 resvg = { version = "0.51.0", default-features = false, features = ["text", "fontdb"] }
-
-[profile.dev]
-opt-level = 1
-
-[profile.dev.package."*"]
-opt-level = 3

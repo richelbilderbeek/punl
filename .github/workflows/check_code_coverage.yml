@@ -6,6 +6,13 @@ on:
   push:
   pull_request:
 
+# Faster builds: no incremental compilation and no debug information,
+# which are not needed for tests and code coverage
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
+
 jobs:
   check_code_coverage:
     runs-on: ubuntu-latest
