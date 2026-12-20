@@ -2,7 +2,7 @@
 
 use crate::MainCamera;
 use crate::app_state::{AppState, escape_to_menu};
-use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of};
+use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of, track_frame};
 use crate::level::{Level, TILE_SIZE, Tile, level_path};
 use crate::physics::{
     BOUNCE_SPEED, Body, Contact, Controls, apply_controls, contact, step, tile_center, walk_step,
@@ -31,6 +31,13 @@ pub const MAX_ZOOM: f32 = 4.0;
 #[derive(Component, Debug, Default)]
 pub struct Player {
     pub on_ground: bool,
+}
+
+/// The track of the player, which turns when the player moves
+#[derive(Component, Debug, Default, Clone, Copy, PartialEq)]
+pub struct Track {
+    /// How far the track moved clockwise, in pixels
+    pub distance: f32,
 }
 
 /// A walking enemy
@@ -75,7 +82,7 @@ impl Plugin for GamePlayPlugin {
                     (
                         update_tile_sprites.run_if(resource_exists_and_changed::<CurrentLevel>),
                         sync_transforms,
-                        face_walking_direction,
+                        drive_track,
                         follow_player,
                         zoom,
                         escape_to_menu,
@@ -107,8 +114,9 @@ fn setup_level(
         commands.spawn((
             DespawnOnExit(AppState::Playing),
             Player::default(),
+            Track::default(),
             Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
-            sprite_of(&assets.player),
+            sprite_of(&assets.player_frames[0]),
             Transform::from_translation(tile_center(&level, column, row).extend(2.0)),
         ));
         level.set_tile(column, row, Tile::Empty);
@@ -226,13 +234,15 @@ fn sync_transforms(mut bodies: Query<(&Body, &mut Transform), Changed<Body>>) {
     }
 }
 
-fn face_walking_direction(mut players: Query<(&Body, &mut Sprite), With<Player>>) {
-    for (body, mut sprite) in &mut players {
-        if body.velocity.x != 0.0 {
-            sprite.flip_x = body.velocity.x < 0.0;
-        }
+/// The track of the player turns with the speed of the player:
+/// clockwise when moving to the right, counter-clockwise when moving to the left
+fn drive_track(
+    time: Res<Time>,
+    assets: Res<GameAssets>,
+    mut players: Query<(&Body, &mut Track, &mut Sprite), With<Player>>,
+) {
+        todo!()
     }
-}
 
 /// Keep the player in the center of the screen
 fn follow_player(
@@ -386,7 +396,7 @@ mod tests {
     }
 
     #[test]
-    fn player_walks_left_and_faces_left() {
+    fn player_walks_left() {
         let mut app = play(&small_level());
         let start = player_body(&mut app).position.x;
         hold(&mut app, KeyCode::ArrowLeft);
@@ -395,8 +405,45 @@ mod tests {
         }
         release(&mut app, KeyCode::ArrowLeft);
         assert!(player_body(&mut app).position.x < start);
+    }
+
+    fn track(app: &mut App) -> Track {
+        *app.world_mut()
+            .query_filtered::<&Track, With<Player>>()
+            .single(app.world())
+            .unwrap()
+    }
+
+    fn walk(app: &mut App, key: KeyCode, updates: usize) {
+        hold(app, key);
+        for _ in 0..updates {
+            app.update();
+        }
+        release(app, key);
+    }
+
+    #[test]
+    fn track_turns_clockwise_when_moving_right() {
+        let mut app = play(&small_level());
+        walk(&mut app, KeyCode::ArrowRight, 3);
+        assert!(track(&mut app).distance > 0.0);
+    }
+
+    #[test]
+    fn track_turns_counter_clockwise_when_moving_left() {
+        let mut app = play(&small_level());
+        walk(&mut app, KeyCode::ArrowLeft, 3);
+        assert!(track(&mut app).distance < 0.0);
+    }
+
+    #[test]
+    fn track_animation_shows_the_frame_of_the_distance() {
+        let mut app = play(&small_level());
+        walk(&mut app, KeyCode::ArrowRight, 3);
+        let frame = track_frame(track(&mut app).distance);
+        let expected = app.world().resource::<GameAssets>().player_frames[frame].clone();
         let mut query = app.world_mut().query_filtered::<&Sprite, With<Player>>();
-        assert!(query.single(app.world()).unwrap().flip_x);
+        assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
     #[test]

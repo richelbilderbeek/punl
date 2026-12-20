@@ -3,7 +3,7 @@
 use crate::app_state::AppState;
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::tile_center;
-use crate::svg::SVG_SCALE;
+use crate::svg::{SVG_SCALE, svg_to_image};
 use bevy::prelude::*;
 
 /// The images used in the game
@@ -11,15 +11,43 @@ use bevy::prelude::*;
 pub struct GameAssets {
     pub tileset: Handle<Image>,
     pub tileset_layout: Handle<TextureAtlasLayout>,
-    pub player: Handle<Image>,
+    /// The animation frames of the player, with its track at different positions
+    pub player_frames: Vec<Handle<Image>>,
     pub walk_enemy: Handle<Image>,
 }
+
+/// The number of animation frames of the player's track
+pub const TRACK_FRAMES: usize = 8;
+
+/// The length of one dash of the player's track, in pixels, as in `player.svg`
+pub const TRACK_DASH: f32 = 1.5;
+
+/// The player's image, of which the outline looks like the track of a tank
+const PLAYER_SVG: &str = include_str!("../assets/sprites/player.svg");
+
+/// The distance after which the track looks the same again, in pixels:
+/// a thick dash and a thin dash
+pub fn track_period() -> f32 {
+    2.0 * TRACK_DASH
+}
+
+/// The player's image, with its track moved along the outline over a distance.
+/// A positive distance moves the track clockwise
+pub fn player_track_svg(distance: f32) -> String {
+        todo!()
+    }
+
+/// The animation frame of the player's track, after it moved over a distance
+pub fn track_frame(distance: f32) -> usize {
+        todo!()
+    }
 
 /// Load the images
 pub fn load_assets(
     mut commands: Commands,
     asset_server: Res<AssetServer>,
     mut layouts: ResMut<Assets<TextureAtlasLayout>>,
+    mut images: ResMut<Assets<Image>>,
 ) {
     let tile_count = Tile::ALL.len() as u32 - 1;
     let tile_pixels = (TILE_SIZE * SVG_SCALE) as u32;
@@ -28,7 +56,13 @@ pub fn load_assets(
     commands.insert_resource(GameAssets {
         tileset: asset_server.load("levels/tileset.svg"),
         tileset_layout: layouts.add(layout),
-        player: asset_server.load("sprites/player.svg"),
+        player_frames: (0..TRACK_FRAMES)
+            .map(|frame| {
+                let distance = frame as f32 * track_period() / TRACK_FRAMES as f32;
+                let svg = player_track_svg(distance);
+                images.add(svg_to_image(svg.as_bytes(), SVG_SCALE).expect("player.svg is valid"))
+            })
+            .collect(),
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
     });
 }
@@ -151,11 +185,11 @@ mod tests {
             "assets/sprites/walk_enemy.svg",
         ] {
             let svg = std::fs::read_to_string(path).unwrap();
-            let widths = attribute_values(&svg, "stroke-width");
-            assert!(!widths.is_empty());
-            for width in widths {
-                assert!(width.parse::<f32>().unwrap() >= 1.5, "{path}");
-            }
+            let widths: Vec<f32> = attribute_values(&svg, "stroke-width")
+                .iter()
+                .map(|width| width.parse().unwrap())
+                .collect();
+            assert!(widths.iter().any(|&width| width >= 1.5), "{path}");
         }
     }
 
@@ -176,5 +210,41 @@ mod tests {
             assert_eq!(content.matches('<').count(), 1, "{tile}");
             assert!(content.matches('M').count() <= 1, "{tile}");
         }
+    }
+
+    #[test]
+    fn player_outline_is_a_track_of_two_alternating_lines() {
+        let svg = std::fs::read_to_string("assets/sprites/player.svg").unwrap();
+        let colors: std::collections::HashSet<_> = attribute_values(&svg, "stroke").into_iter().collect();
+        let widths: std::collections::HashSet<_> = attribute_values(&svg, "stroke-width").into_iter().collect();
+        assert_eq!(colors.len(), 2);
+        assert_eq!(widths.len(), 2);
+        assert_eq!(attribute_values(&svg, "stroke-dasharray").len(), 2);
+    }
+
+    #[test]
+    fn track_moves_along_the_outline() {
+        assert!(player_track_svg(0.0).contains(r#"stroke-dashoffset="0""#));
+        assert!(player_track_svg(0.0).contains(r#"stroke-dashoffset="1.5""#));
+        // Moving clockwise lowers the offsets, which stay within one period
+        assert!(player_track_svg(0.5).contains(r#"stroke-dashoffset="2.5""#));
+        assert!(player_track_svg(0.5).contains(r#"stroke-dashoffset="1""#));
+    }
+
+    #[test]
+    fn track_frames_repeat() {
+        assert_eq!(track_frame(0.0), 0);
+        assert_eq!(track_frame(track_period() / 2.0), TRACK_FRAMES / 2);
+        assert_eq!(track_frame(track_period()), 0);
+        assert_eq!(track_frame(-track_period() / TRACK_FRAMES as f32), TRACK_FRAMES - 1);
+    }
+
+    #[test]
+    fn all_track_frames_are_loaded() {
+        let app = test_app();
+        let assets = app.world().resource::<GameAssets>();
+        assert_eq!(assets.player_frames.len(), TRACK_FRAMES);
+        let images = app.world().resource::<Assets<Image>>();
+        assert_eq!(images.get(&assets.player_frames[0]).unwrap().width(), 16 * SVG_SCALE as u32);
     }
 }

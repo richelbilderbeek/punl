@@ -52,6 +52,25 @@ def group(color, shapes, x=0, name=None):
     return f'<g{identifier} transform="translate({x} 0)" stroke="{color}" {STROKE}>{shapes}</g>'
 
 
+# The player's outline looks like the continuous track of a tank:
+# thick dark dashes alternate with thin light dashes.
+# The game moves the dashes along the outline, by changing the stroke-dashoffset,
+# so that the player seems to drive itself
+TRACK_DASH = 1.5
+
+
+def player_with_track():
+    thick = (
+        f'<g stroke="#ff3030" fill="none" stroke-width="1.75" stroke-linejoin="round" '
+        f'stroke-dasharray="{TRACK_DASH} {TRACK_DASH}" stroke-dashoffset="0">{PLAYER}</g>'
+    )
+    thin = (
+        f'<g stroke="#ffd0d0" fill="none" stroke-width="0.75" stroke-linejoin="round" '
+        f'stroke-dasharray="{TRACK_DASH} {TRACK_DASH}" stroke-dashoffset="{TRACK_DASH}">{PLAYER}</g>'
+    )
+    return thick + "\n" + thin
+
+
 def write(path, text):
     with open(path, "w") as file:
         file.write(text)
@@ -59,7 +78,7 @@ def write(path, text):
 
 def main():
     tiles = "\n".join(group(color, shapes, index * SIZE, name) for index, (name, color, shapes) in enumerate(TILES))
-    player = svg(SIZE, SIZE, group("#ff3030", PLAYER))
+    player = svg(SIZE, SIZE, player_with_track())
     walk_enemy = svg(SIZE, SIZE, group("#ffa040", WALK_ENEMY))
     write("assets/levels/tileset.svg", svg(SIZE * len(TILES), SIZE, tiles))
     write("assets/sprites/player.svg", player)
