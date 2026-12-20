@@ -108,7 +108,7 @@ def group(color, shapes, x=0, name=None):
 # thick dark dashes alternate with thin light dashes.
 # The game moves the dashes along the outline, by changing the stroke-dashoffset,
 # so that the player seems to drive itself
-TRACK_DASH = 3
+TRACK_DASH = 6
 
 
 def player_with_track():

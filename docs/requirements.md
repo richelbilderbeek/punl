@@ -43,6 +43,7 @@ Requirements that are no longer needed are removed.
 - [x] The Nsana View is the default and only view.
   Only in debug mode is the regular view shown
 - [x] The Nsana View also sees enemies, with the same rules as tiles
+- [ ] Whatever the zoom, the character sees 10 blocks far in all directions
 
 ## Enemies and items
 
@@ -79,10 +80,10 @@ Requirements that are no longer needed are removed.
   so that the player seems to drive itself
 - [x] The colors of the track move smoothly around the player,
   with twice as long parts of one color
-- [ ] The parts of one color of the track are twice as long again
-- [ ] When the player moves 10 pixels to the right,
+- [x] The parts of one color of the track are twice as long again
+- [x] When the player moves 10 pixels to the right,
   its outline moves 10 pixels clockwise
-- [ ] The game is zoomed in so that the player fills half of the screen's height
+- [x] The game is zoomed in so that the player fills half of the screen's height
 
 ## Images and text
 

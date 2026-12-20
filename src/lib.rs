@@ -50,6 +50,7 @@ fn spawn_camera(mut commands: Commands) {
             scaling_mode: ScalingMode::FixedVertical {
                 viewport_height: game::VIEW_HEIGHT,
             },
+            scale: game::DEFAULT_ZOOM,
             ..OrthographicProjection::default_2d()
         }),
         Transform::from_xyz(game::VIEW_WIDTH / 2.0, game::VIEW_HEIGHT / 2.0, 0.0),

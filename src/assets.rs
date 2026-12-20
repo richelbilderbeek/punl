@@ -15,11 +15,14 @@ pub struct GameAssets {
     pub walk_enemy: Handle<Image>,
 }
 
+/// The player is shown big, so its images are drawn at this many pixels per SVG unit
+pub const PLAYER_SVG_SCALE: f32 = 16.0;
+
 /// The number of animation frames of the player's track
-pub const TRACK_FRAMES: usize = 24;
+pub const TRACK_FRAMES: usize = 48;
 
 /// The length of one dash of the player's track, in pixels, as in `player.svg`
-pub const TRACK_DASH: f32 = 3.0;
+pub const TRACK_DASH: f32 = 6.0;
 
 /// The player's image, of which the outline looks like the track of a tank
 const PLAYER_SVG: &str = include_str!("../assets/sprites/player.svg");
@@ -71,7 +74,9 @@ pub fn load_assets(
             .map(|frame| {
                 let distance = frame as f32 * track_period() / TRACK_FRAMES as f32;
                 let svg = player_track_svg(distance);
-                images.add(svg_to_image(svg.as_bytes(), SVG_SCALE).expect("player.svg is valid"))
+                images.add(
+                    svg_to_image(svg.as_bytes(), PLAYER_SVG_SCALE).expect("player.svg is valid"),
+                )
             })
             .collect(),
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
@@ -321,7 +326,7 @@ mod tests {
         let images = app.world().resource::<Assets<Image>>();
         assert_eq!(
             images.get(&assets.player_frames[0]).unwrap().width(),
-            16 * SVG_SCALE as u32
+            16 * PLAYER_SVG_SCALE as u32
         );
     }
 

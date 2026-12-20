@@ -21,10 +21,12 @@ pub const ACTIVATION_DISTANCE: f32 = VIEW_WIDTH;
 pub const DEATH_HEIGHT: f32 = -2.0 * TILE_SIZE;
 /// The longest time step used, in seconds, to prevent moving through walls
 pub const MAX_DELTA_SECONDS: f32 = 1.0 / 30.0;
+/// The zoom at the start: the player fills half of the height of the screen
+pub const DEFAULT_ZOOM: f32 = 2.0 * TILE_SIZE / VIEW_HEIGHT;
 /// How much one zoom step changes the size of what is shown
 pub const ZOOM_STEP: f32 = 1.25;
 /// The smallest zoom: things are shown at most this many times bigger
-pub const MIN_ZOOM: f32 = 0.25;
+pub const MIN_ZOOM: f32 = DEFAULT_ZOOM / 4.0;
 /// The biggest zoom: things are shown at most this many times smaller
 pub const MAX_ZOOM: f32 = 4.0;
 
