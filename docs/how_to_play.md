@@ -42,7 +42,8 @@ In debug mode (press F1), the regular view with the blocks and enemies is shown 
   One gives a star
 - A cross moves to the right, turns around at walls and falls down
 - Touch a cross to become twice as tall. You can only grow once
-- Fire flowers and stars stay put
+- Fire flowers stay put
+- A star moves to the right, jumping, and turns around at walls
 - Walking into an enemy kills you. If you are big, you become small instead,
   and are invincible for 5 seconds, while you flicker
 - Falling down, into a pit or off the left or right side of the level, kills you

@@ -18,6 +18,10 @@ pub const JUMP_SPEED: f32 = 370.0;
 pub const BOUNCE_SPEED: f32 = 200.0;
 /// Speed of a cross item, in pixels per second
 pub const CROSS_SPEED: f32 = 50.0;
+/// The horizontal speed of a star, in pixels per second
+pub const STAR_SPEED: f32 = 80.0;
+/// The vertical speed of a star when it jumps, in pixels per second
+pub const STAR_JUMP_SPEED: f32 = 300.0;
 /// Walking speed of a walk_enemy, in pixels per second
 pub const WALK_ENEMY_SPEED: f32 = 30.0;
 

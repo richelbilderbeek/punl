@@ -7,8 +7,8 @@ use crate::debug::DebugMode;
 use crate::level::{Level, TILE_SIZE, Tile, level_path};
 use crate::music::Music;
 use crate::physics::{
-    BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, apply_controls, contact, stands_on, step,
-    tile_center, walk_step, walk_step_at,
+    BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, STAR_JUMP_SPEED, STAR_SPEED,
+    apply_controls, contact, stands_on, step, tile_center, walk_step, walk_step_at,
 };
 use crate::svg::outlined_text;
 use bevy::prelude::*;
@@ -131,9 +131,12 @@ pub struct Cross {
     pub direction: f32,
 }
 
-/// A star: an item that comes out of a question block bumped by a big player
+/// A star: an item that comes out of a star block, and moves jumping
 #[derive(Component, Debug)]
-pub struct Star;
+pub struct Star {
+    /// 1.0 when moving to the right, -1.0 when moving to the left
+    pub direction: f32,
+}
 
 /// A walking enemy
 #[derive(Component, Debug)]
@@ -171,6 +174,7 @@ impl Plugin for GamePlayPlugin {
                         move_player,
                         move_walk_enemies,
                         move_crosses,
+                        move_stars,
                         enemy_contacts,
                         cross_contacts,
                         check_fall,
@@ -336,11 +340,11 @@ pub fn spawn_fire_flower(commands: &mut Commands, assets: &GameAssets, position:
     ));
 }
 
-/// Spawn a star, that stays where it is
+/// Spawn a star, that starts moving to the right, jumping
 pub fn spawn_star(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
     commands.spawn((
         DespawnOnExit(AppState::Playing),
-        Star,
+        Star { direction: 1.0 },
         Body::new(position, Vec2::splat(TILE_SIZE)),
         sprite_of(&assets.star),
         Transform::from_translation(position.extend(1.5)),
@@ -363,6 +367,30 @@ fn move_crosses(
             &level.0,
             delta_seconds,
         );
+        if body.position.y < DEATH_HEIGHT {
+            commands.entity(entity).despawn();
+        }
+    }
+}
+
+/// Stars move as in a famous platform game: to the right, jumping,
+/// turning around at walls
+fn move_stars(
+    mut commands: Commands,
+    time: Res<Time>,
+    level: Res<CurrentLevel>,
+    mut stars: Query<(Entity, &mut Body, &mut Star), Without<Player>>,
+) {
+    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    for (entity, mut body, mut star) in &mut stars {
+        body.velocity.x = star.direction * STAR_SPEED;
+        let result = step(&mut body, &level.0, delta_seconds);
+        if result.hit_wall {
+            star.direction = -star.direction;
+        }
+        if result.on_ground {
+            body.velocity.y = STAR_JUMP_SPEED;
+        }
         if body.position.y < DEATH_HEIGHT {
             commands.entity(entity).despawn();
         }

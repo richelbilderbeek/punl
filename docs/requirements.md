@@ -85,14 +85,14 @@ Requirements that are no longer needed are removed.
 - [ ] When a big player touches a fire flower, the player stays big,
   and a smaller player is drawn inside the sprite.
   This inner sprite does not turn when the player moves
-- [ ] A star moves in a direction (chosen as in a famous platform game),
-  jumping as it goes (as in a famous platform game)
+- [x] A star moves in a direction (chosen as in a famous platform game:
+  to the right, turning around at walls), jumping as it goes
 - [x] When a player grows, the player only gets twice as tall,
   and stays equally wide
 - [x] The Ardean View also sees fire flowers
 - [x] A player can only grow once: when a big player touches a cross, nothing happens
 - [x] The Ardean View also sees crosses
-- [x] The star is a 4-point X shaped star that stays put, made of horizontal and
+- [x] The star is a 4-point X shaped star, made of horizontal and
   vertical lines only: the horizontal lines are white, the vertical lines light red
 - [x] Items are not shown as images outside of debug mode:
   the Ardean View shows where they are, by the color of its segments
