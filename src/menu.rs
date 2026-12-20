@@ -240,7 +240,7 @@ mod tests {
         let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
         assert_eq!(
             texts,
-            vec!["Super Nsana Brothers", "Start", "About", "Quit"]
+            vec!["Super Ardean Brothers", "Start", "About", "Quit"]
         );
     }
 

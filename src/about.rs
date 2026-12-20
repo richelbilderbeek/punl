@@ -62,7 +62,7 @@ mod tests {
 
     #[test]
     fn about_text_mentions_the_game_and_bevy() {
-        assert!(ABOUT_TEXT.contains("Super Nsana Brothers"));
+        assert!(ABOUT_TEXT.contains("Super Ardean Brothers"));
         assert!(ABOUT_TEXT.contains("Bevy"));
     }
 

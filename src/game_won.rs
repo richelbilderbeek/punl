@@ -71,6 +71,7 @@ mod tests {
             .query_filtered::<&OutlinedText, With<GameWonText>>();
         assert_eq!(query.single(app.world()).unwrap().0, GAME_WON_TEXT);
         assert!(GAME_WON_TEXT.contains("beaten"));
+        assert!(GAME_WON_TEXT.contains("Super Ardean Brothers"));
         assert_eq!(count::<GameWonMusic>(&mut app), 1);
     }
 
