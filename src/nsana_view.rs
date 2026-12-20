@@ -673,4 +673,15 @@ mod tests {
             .to_f32_array();
         assert_eq!(colors[4 * 90], red);
     }
+
+    #[test]
+    fn sees_the_nearest_of_two_things() {
+        let level = empty_level();
+        let near = (center_of(6, 5), Thing::Cross);
+        let far = (center_of(8, 5), Thing::WalkEnemy);
+        assert_eq!(
+            color_seen(&level, &[far, near], center_of(4, 5), Vec2::X, 1000.0),
+            thing_color(Thing::Cross, Side::Vertical)
+        );
+    }
 }
