@@ -35,7 +35,7 @@ Requirements that are no longer needed are removed.
 - [x] The Nsana View is a circle around the character, as big as fits on the screen
 - [x] At each angle, the circle shows the color of the outline of the first block
   that the character sees in that direction. The character cannot look behind anything
-- [x] The circle and its segments are thick: 10 pixels
+- [x] The circle and its segments are thick: 20 pixels
 - [x] The Nsana View updates when the character moves
 - [x] The Nsana View is drawn over the regular view
 - [x] The Nsana View shows the lighter color when it sees a horizontal outline,
@@ -60,6 +60,12 @@ Requirements that are no longer needed are removed.
 - [x] The cross moves as the first item does in a famous platform game:
   it moves to the right, turns around at walls and falls down
 - [x] When the player touches a cross, the player gets twice as big
+
+## Dying
+
+- [ ] When the player dies, the regular view is shown for 5 seconds,
+  with the text 'You died'. Then the level restarts
+- [ ] When the player dies, a 5 second long song that fits the game and the situation is played
 
 ## Levels
 

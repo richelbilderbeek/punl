@@ -16,7 +16,7 @@ use bevy::prelude::*;
 /// The number of segments of the circle: one per degree
 pub const SEGMENTS: usize = 360;
 /// The thickness of the circle, in pixels on the screen
-pub const THICKNESS_PIXELS: f32 = 10.0;
+pub const THICKNESS_PIXELS: f32 = 20.0;
 /// The height of the window, in pixels, as set in `main.rs`
 pub const WINDOW_HEIGHT_PIXELS: f32 = 720.0;
 /// The color of a segment in a direction in which the character sees nothing
