@@ -17,6 +17,7 @@ extra_css = ["stylesheets/outline_fonts.css"]
 
 [project.theme]
 language = "en"
+font = false
 features = [
   "content.code.copy",
   "navigation.footer",
@@ -35,7 +36,7 @@ admonition = {}
 attr_list = {}
 md_in_html = {}
 tables = {}
-toc.permalink = true
+toc.permalink = "#"
 pymdownx.highlight.anchor_linenums = true
 pymdownx.inlinehilite = {}
 pymdownx.keys = {}

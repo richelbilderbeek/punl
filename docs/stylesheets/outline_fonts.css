@@ -1,9 +1,20 @@
-/* Show all text as outlines of the letters only:
-   the inside of each letter is transparent,
-   its edge is drawn in the color of the text */
-* {
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 0.04em currentColor;
+/* All text uses the Nsana font, which only shows the outer outlines of letters */
+@font-face {
+  font-family: "Nsana";
+  src: url("../fonts/NsanaFont.ttf") format("truetype");
+}
+
+:root {
+  --md-text-font: "Nsana";
+  --md-code-font: "Nsana";
+}
+
+body,
+input,
+code,
+kbd,
+pre {
+  font-family: "Nsana", sans-serif;
 }
 
 /* Outline letters are harder to read, so the text is twice as big
@@ -18,4 +29,15 @@
 }
 .md-header__title {
   font-size: 1.8rem;
+}
+
+/* The table with all characters of the Nsana font */
+.font-table td {
+  font-size: 1.3em;
+  text-align: center;
+}
+
+/* The Nsana font has no bold or italic: do not let the browser fake these */
+* {
+  font-synthesis: none;
 }

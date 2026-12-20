@@ -8,9 +8,9 @@ add, change or remove requirements here.
 ## General
 
 - [ ] A game like a famous platform game, with some twists (the twists are yet to be decided)
-- [ ] The game and website do not refer to the famous platform game by name:
+- [x] The game and website do not refer to the famous platform game by name:
   use 'a famous platform game' instead
-- [ ] The walking enemy is called 'walk_enemy'
+- [x] The walking enemy is called 'walk_enemy'
 - [x] Written in Rust, using the Bevy game engine
 - [x] The code is at <https://github.com/richelbilderbeek/super_nsana_brothers>
 - [x] Developed using test-driven development: write a minimal test first,
@@ -44,11 +44,13 @@ add, change or remove requirements here.
 - [x] All text in the game is only outlines of the letters
 - [ ] The sprites are simplified to be mostly an outline, with a thicker outline
 - [ ] Different tiles have different colors, to distinguish them
-- [ ] A font that only shows the outer outline of letters:
+- [x] A font that only shows the outer outline of letters:
   for a letter such as 'A', the triangle inside the 'A' is absent.
   If created, it is called the Nsana font
-- [ ] This font is used in the game
-- [ ] This font is used on the website
+- [x] Each letter of this font is drawn as one line that is its outline
+  (characters with separate parts, such as 'i', have one outline per part)
+- [x] This font is used in the game
+- [x] This font is used on the website
 
 ## Menu
 
@@ -72,7 +74,7 @@ add, change or remove requirements here.
 - [x] The font of the website is twice as big, to make it readable
 - [x] The website has an FAQ page
 - [x] The FAQ has the question 'Why is the font so big?', answered with 'To make it readable.'
-- [ ] The FAQ has the question 'Which font do you use?',
+- [x] The FAQ has the question 'Which font do you use?',
   answered with the name of the font and a table with all characters of the font
 - [x] The website documents that levels are edited with Tiled
 - [x] Screenshots of the game in development, including the menu,
