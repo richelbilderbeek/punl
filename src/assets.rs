@@ -23,6 +23,8 @@ pub struct GameAssets {
     pub hit_sound: Handle<AudioSource>,
     /// The sound played when the player takes a cross and grows
     pub grow_sound: Handle<AudioSource>,
+    /// The sound played when the player jumps on an enemy
+    pub stomp_sound: Handle<AudioSource>,
     /// The song played when a level is cleared
     pub level_cleared_music: Handle<AudioSource>,
     /// The song played when the game is won
@@ -35,11 +37,11 @@ pub const PLAYER_SVG_SCALE: f32 = 16.0;
 /// The number of animation frames of the player's track
 pub const TRACK_FRAMES: usize = 48;
 
-/// The length of one dash of the player's track, in pixels, as in `player.svg`
+/// The length of one dash of the player's track, in pixels, as in `player_1.svg`
 pub const TRACK_DASH: f32 = 6.0;
 
-/// The player's image, of which the outline looks like the track of a tank
-const PLAYER_SVG: &str = include_str!("../assets/sprites/player.svg");
+/// The image of player 1, Yendred, of which the outline looks like the track of a tank
+const PLAYER_SVG: &str = include_str!("../assets/sprites/player_1.svg");
 
 /// The image of the cross item, of which the outline looks like the track of a tank
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
@@ -123,6 +125,7 @@ pub fn load_assets(
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),
+        stomp_sound: asset_server.load("sounds/stomp.ogg"),
         level_cleared_music: asset_server.load("music/level_cleared.ogg"),
         game_won_music: asset_server.load("music/game_won.ogg"),
     });
@@ -323,7 +326,7 @@ mod tests {
 
     #[test]
     fn player_outline_is_a_track_of_two_alternating_colors() {
-        let svg = std::fs::read_to_string("assets/sprites/player.svg").unwrap();
+        let svg = std::fs::read_to_string("assets/sprites/player_1.svg").unwrap();
         let colors: std::collections::HashSet<_> =
             attribute_values(&svg, "stroke").into_iter().collect();
         let widths: std::collections::HashSet<_> =
@@ -515,7 +518,10 @@ mod tests {
                     .split_whitespace()
                     .map(|number| number.parse().unwrap())
                     .collect();
-                assert!(numbers[0] == numbers[2] || numbers[1] == numbers[3], "{line}");
+                assert!(
+                    numbers[0] == numbers[2] || numbers[1] == numbers[3],
+                    "{line}"
+                );
             }
         }
     }

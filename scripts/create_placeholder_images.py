@@ -136,6 +136,26 @@ def cells_outline(cells, size, offset):
     return horizontal, vertical
 
 
+# The fire flower is an item: a flower made of square cells,
+# so it has horizontal and vertical lines only.
+# Its horizontal lines are yellow, its vertical lines red
+FIRE_FLOWER_CELLS = (
+    [(x, y) for x in range(2, 6) for y in range(0, 3)]  # the flower
+    + [(3, y) for y in range(3, 8)] + [(4, y) for y in range(3, 8)]  # the stem
+    + [(1, 5), (2, 5), (5, 5), (6, 5), (1, 6), (6, 6)]  # the leaves
+)
+FIRE_FLOWER_COLOR = "#ff3030"
+FIRE_FLOWER_HORIZONTAL_COLOR = "#ffd000"
+
+
+def fire_flower_outline():
+    horizontal, vertical = cells_outline(FIRE_FLOWER_CELLS, 1.75, 1)
+    return (
+        f'<path class="horizontal" stroke="{FIRE_FLOWER_HORIZONTAL_COLOR}" stroke-linecap="square" d="{horizontal}"/>'
+        f'<path class="vertical" stroke-linecap="square" d="{vertical}"/>'
+    )
+
+
 # The star is an item: an X shaped star with four points,
 # made of square cells, so it has horizontal and vertical lines only.
 # Its horizontal lines are white, its vertical lines light red
@@ -152,14 +172,14 @@ def star_outline():
     )
 
 
-def with_track(shape):
-    """An outline that looks like the continuous track of a tank, in alternating reds"""
+def with_track(shape, colors=("#ff3030", "#ffd0d0")):
+    """An outline that looks like the continuous track of a tank, in two alternating colors"""
     thick = (
-        f'<g stroke="#ff3030" fill="none" stroke-width="0.75" stroke-linejoin="round" '
+        f'<g stroke="{colors[0]}" fill="none" stroke-width="0.75" stroke-linejoin="round" '
         f'stroke-dasharray="{TRACK_DASH} {TRACK_DASH}" stroke-dashoffset="0">{shape}</g>'
     )
     thin = (
-        f'<g stroke="#ffd0d0" fill="none" stroke-width="0.75" stroke-linejoin="round" '
+        f'<g stroke="{colors[1]}" fill="none" stroke-width="0.75" stroke-linejoin="round" '
         f'stroke-dasharray="{TRACK_DASH} {TRACK_DASH}" stroke-dashoffset="{TRACK_DASH}">{shape}</g>'
     )
     return thick + "\n" + thin
@@ -172,15 +192,20 @@ def write(path, text):
 
 def main():
     tiles = "\n".join(group(color, shapes, index * SIZE, name) for index, (name, color, shapes) in enumerate(TILES))
-    player = svg(SIZE, SIZE, with_track(PLAYER))
+    # Player 1 is Yendred, in reds. Player 2 is Drabk, in greens
+    player_1 = svg(SIZE, SIZE, with_track(PLAYER))
+    player_2 = svg(SIZE, SIZE, with_track(PLAYER, ("#20c020", "#c0ffc0")))
     cross = svg(SIZE, SIZE, with_track(CROSS))
     walk_enemy = svg(SIZE, SIZE, group(WALK_ENEMY_COLOR, WALK_ENEMY))
     write("assets/levels/tileset.svg", svg(SIZE * len(TILES), SIZE, tiles))
-    write("assets/sprites/player.svg", player)
+    write("assets/sprites/player_1.svg", player_1)
+    write("assets/sprites/player_2.svg", player_2)
     write("assets/sprites/walk_enemy.svg", walk_enemy)
     write("assets/sprites/cross.svg", cross)
     star = group(STAR_COLOR, star_outline()).replace('stroke-width="1.5"', 'stroke-width="0.75"')
     write("assets/sprites/star.svg", svg(SIZE, SIZE, star))
+    fire_flower = group(FIRE_FLOWER_COLOR, fire_flower_outline()).replace('stroke-width="1.5"', 'stroke-width="0.75"')
+    write("assets/sprites/fire_flower.svg", svg(SIZE, SIZE, fire_flower))
 
 if __name__ == "__main__":
     main()

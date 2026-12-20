@@ -24,7 +24,7 @@ def main():
     os.makedirs("docs/fonts", exist_ok=True)
     shutil.copy("assets/fonts/ArdeanFont.ttf", "docs/fonts/ArdeanFont.ttf")
     os.makedirs("docs/sprites/tiles", exist_ok=True)
-    for name in ["player", "walk_enemy", "cross", "star"]:
+    for name in ["player_1", "player_2", "walk_enemy", "cross", "star", "fire_flower"]:
         shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
     with open("assets/levels/tileset.svg") as file:
         tileset = file.read()

@@ -5,6 +5,7 @@
 - assets/music/death.ogg: a 5 second song for when the player dies
 - assets/sounds/hit.ogg: a 1 second sound for when the player is hit, yet invincible
 - assets/sounds/grow.ogg: a 1 second sound for when the player takes a cross and grows
+- assets/sounds/stomp.ogg: a short sound for when the player jumps on an enemy
 - assets/music/level_cleared.ogg: a 5 second happy song for when a level is cleared
 - assets/music/game_won.ogg: a 10 second happy song for when the game is won
 
@@ -217,6 +218,15 @@ GAME_WON_MELODY = [
 GAME_WON_BASS = [("C3", 8), ("F3", 8), ("G3", 8), ("C3", 4), ("G2", 4), ("C3", 16)]
 
 
+def stomp_sound():
+    """A short sound: a quick low tone that jumps up"""
+    duration = 0.3
+    t = np.arange(int(duration * SAMPLE_RATE)) / SAMPLE_RATE
+    freq = np.where(t < 0.1, 220, 440) * (1 + t)
+    phase = np.cumsum(freq) / SAMPLE_RATE
+    return np.where(phase % 1.0 < 0.5, 1.0, -1.0) * np.exp(-t * 8) * envelope(len(t)) * 0.8
+
+
 def write_ogg(samples, target):
     """Save samples, between -1 and 1, as an OGG file"""
     samples = (samples * 32767).astype(np.int16)
@@ -239,6 +249,7 @@ def main():
     write_ogg(death_song(), "assets/music/death.ogg")
     write_ogg(hit_sound(), "assets/sounds/hit.ogg")
     write_ogg(grow_sound(), "assets/sounds/grow.ogg")
+    write_ogg(stomp_sound(), "assets/sounds/stomp.ogg")
     write_ogg(happy_song(LEVEL_CLEARED_MELODY, LEVEL_CLEARED_BASS, 5.0), "assets/music/level_cleared.ogg")
     write_ogg(happy_song(GAME_WON_MELODY, GAME_WON_BASS, 10.0), "assets/music/game_won.ogg")
 

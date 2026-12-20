@@ -419,6 +419,12 @@ fn enemy_contacts(
                 Contact::Stomp => {
                     commands.entity(entity).despawn();
                     player.velocity.y = BOUNCE_SPEED;
+                    commands.spawn((
+                        DespawnOnExit(AppState::Playing),
+                        StompSound,
+                        AudioPlayer::new(assets.stomp_sound.clone()),
+                        PlaybackSettings::DESPAWN,
+                    ));
                 }
                 Contact::Hurt if invincible => {}
                 Contact::Hurt if player.size.y > TILE_SIZE => {

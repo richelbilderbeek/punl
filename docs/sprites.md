@@ -13,8 +13,10 @@ For this page, each tile is put in a file of its own.
 
 | Sprite | Filename | Description |
 |:-:|---|---|
-| ![player.svg](sprites/player.svg){ width="64" } | [player.svg](sprites/player.svg) | The player: a person, of which the outline looks like the track of a tank, in two alternating reds. The track turns when the player moves. The tile `player_start.svg` marks where the player starts |
+| ![player_1.svg](sprites/player_1.svg){ width="64" } | [player_1.svg](sprites/player_1.svg) | Player 1, Yendred: a person, of which the outline looks like the track of a tank, in two alternating reds. The track turns when the player moves. The tile `player_start.svg` marks where the player starts |
+| ![player_2.svg](sprites/player_2.svg){ width="64" } | [player_2.svg](sprites/player_2.svg) | Player 2, Drabk: like Yendred, but in two alternating greens. Not used yet |
 | ![cross.svg](sprites/cross.svg){ width="64" } | [cross.svg](sprites/cross.svg) | The cross: an item that comes out of a question block. Its outline looks like the track of a tank, in two alternating reds, which turns when it moves. Touch it to become twice as big |
+| ![fire_flower.svg](sprites/fire_flower.svg){ width="64" } | [fire_flower.svg](sprites/fire_flower.svg) | The fire flower: a flower made of yellow horizontal and red vertical lines. Not used yet |
 | ![star.svg](sprites/star.svg){ width="64" } | [star.svg](sprites/star.svg) | The star: an item that comes out of a question block bumped by a big player. It is a 4-point X shaped star that stays put, made of white horizontal and light red vertical lines |
 | ![walk_enemy.svg](sprites/walk_enemy.svg){ width="64" } | [walk_enemy.svg](sprites/walk_enemy.svg) | The walk_enemy: an enemy that walks, made of horizontal and vertical lines, in purple. Its horizontal lines are darker. Jump on it to remove it. In the tileset, the same image marks where a walk_enemy starts |
 | ![ground.svg](sprites/tiles/ground.svg){ width="64" } | [ground.svg](sprites/tiles/ground.svg) | A tile in `tileset.svg`. Ground, to walk on |

@@ -12,6 +12,8 @@ Requirements that are no longer needed are removed.
 - [x] 'Ardean' is used instead of 'Nsana' everywhere, such as the Ardean View and the Ardean font
 - [x] The repository is called `richelbilderbeek/super_ardean_brothers`
 - [ ] There are two players: Yendred and Drabk
+- [x] The sprite of player 1, Yendred, is `player_1.svg`, in reds
+- [x] The sprite of player 2, Drabk, is `player_2.svg`, in greens. It is not used yet
 - [x] The website mentions that the game is inspired by the book 'The Planiverse'
   by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney)
 - [x] A game like a famous platform game, with some twists (the twists are yet to be decided)
@@ -67,6 +69,9 @@ Requirements that are no longer needed are removed.
   it moves to the right, turns around at walls and falls down
 - [x] When the player touches a cross, the player gets twice as big
 - [x] A 1 second sound effect is played when the player takes a cross and grows
+- [x] A sound effect is played when the player jumps on an enemy
+- [x] There is a fire flower sprite, `fire_flower.svg`: a blocky flower
+  with yellow horizontal lines and red vertical lines. It is not used yet
 - [x] A player can only grow once: when a big player touches a cross, nothing happens
 - [x] The Ardean View also sees crosses
 - [x] A big player bumping a question block gets a star instead of a cross.

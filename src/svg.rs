@@ -269,7 +269,7 @@ mod tests {
         let handle: Handle<Image> = app
             .world()
             .resource::<AssetServer>()
-            .load("sprites/player.svg");
+            .load("sprites/player_1.svg");
         for _ in 0..1000 {
             app.update();
             if app
