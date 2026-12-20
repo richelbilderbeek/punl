@@ -62,7 +62,7 @@ add, change or remove requirements here.
 ## Continuous integration
 
 - [x] A CI script that checks if the build works
-- [ ] A CI script that checks for 100% code coverage
+- [x] A CI script that checks for 100% code coverage
 - [x] A CI script that spellchecks all Markdown files
 - [x] A CI script that checks for broken links
 
