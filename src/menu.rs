@@ -298,6 +298,13 @@ mod tests {
     }
 
     #[test]
+    fn escape_quits_the_game() {
+        let mut app = test_app();
+        press(&mut app, KeyCode::Escape);
+        assert_eq!(app.should_exit(), Some(AppExit::Success));
+    }
+
+    #[test]
     fn quit_quits_the_game() {
         let mut app = test_app();
         press(&mut app, KeyCode::ArrowUp);

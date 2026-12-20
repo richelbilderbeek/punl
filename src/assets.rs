@@ -181,12 +181,62 @@ mod tests {
             .collect()
     }
 
+    /// The part of the tileset of the tile with an id, such as 'ground'
+    fn tile_group(svg: &str, id: &str) -> String {
+        let start = svg.find(&format!("<g id=\"{id}\"")).unwrap();
+        svg[start..].split("</g>").next().unwrap().to_string()
+    }
+
+    /// The brightness of a color such as '#c06020'
+    fn brightness(color: &str) -> f32 {
+        let color = Srgba::hex(color).unwrap();
+        color.red + color.green + color.blue
+    }
+
     #[test]
-    fn every_tile_has_its_own_color() {
+    fn every_tile_has_its_own_colors() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        let colors: std::collections::HashSet<_> =
-            attribute_values(&svg, "stroke").into_iter().collect();
-        assert_eq!(colors.len(), Tile::ALL.len() - 1);
+        let groups: std::collections::HashSet<_> = svg
+            .split("<g ")
+            .skip(1)
+            .map(|group| {
+                let content = group.split_once(' ').unwrap().1;
+                attribute_values(content, "stroke").join(",")
+            })
+            .collect();
+        assert_eq!(groups.len(), Tile::ALL.len() - 1);
+    }
+
+    #[test]
+    fn horizontal_outlines_of_blocks_are_lighter() {
+        let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        for id in [
+            "ground",
+            "brick",
+            "question",
+            "hard_block",
+            "pipe_top_left",
+            "pipe_top_right",
+        ] {
+            let group = tile_group(&svg, id);
+            let strokes = attribute_values(&group, "stroke");
+            let (vertical, horizontal) = (&strokes[0], &strokes[1]);
+            assert!(group.contains(r#"class="horizontal""#), "{id}");
+            assert!(brightness(horizontal) > brightness(vertical), "{id}");
+        }
+    }
+
+    #[test]
+    fn lower_part_of_a_pipe_is_darker() {
+        let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        for (top, lower) in [
+            ("pipe_top_left", "pipe_left"),
+            ("pipe_top_right", "pipe_right"),
+        ] {
+            let top_color = attribute_values(&tile_group(&svg, top), "stroke")[0].clone();
+            let lower_color = attribute_values(&tile_group(&svg, lower), "stroke")[0].clone();
+            assert!(brightness(&lower_color) < brightness(&top_color), "{lower}");
+        }
     }
 
     #[test]
@@ -203,7 +253,7 @@ mod tests {
     }
 
     #[test]
-    fn every_tile_is_one_outline() {
+    fn every_tile_is_only_an_outline() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         let tiles: Vec<&str> = svg.split("<g ").skip(1).collect();
         assert_eq!(tiles.len(), Tile::ALL.len() - 1);
@@ -215,9 +265,9 @@ mod tests {
                 .split("</g>")
                 .next()
                 .unwrap();
-            // One shape, which is one line: a path does not start a second line
-            assert_eq!(content.matches('<').count(), 1, "{tile}");
-            assert!(content.matches('M').count() <= 1, "{tile}");
+            // At most a horizontal and a vertical part, without anything filled
+            assert!(content.matches('<').count() <= 2, "{tile}");
+            assert!(tile.contains(r#"fill="none""#), "{tile}");
         }
     }
 
@@ -240,10 +290,17 @@ mod tests {
     #[test]
     fn track_moves_along_the_outline() {
         assert!(player_track_svg(0.0).contains(r#"stroke-dashoffset="0""#));
-        assert!(player_track_svg(0.0).contains(r#"stroke-dashoffset="1.5""#));
+        assert!(player_track_svg(0.0).contains(r#"stroke-dashoffset="3""#));
         // Moving clockwise lowers the offsets, which stay within one period
+        assert!(player_track_svg(0.5).contains(r#"stroke-dashoffset="5.5""#));
         assert!(player_track_svg(0.5).contains(r#"stroke-dashoffset="2.5""#));
-        assert!(player_track_svg(0.5).contains(r#"stroke-dashoffset="1""#));
+    }
+
+    #[test]
+    fn track_dashes_are_long_and_move_smoothly() {
+        assert_eq!(TRACK_DASH, 3.0);
+        // A frame for every 0.25 pixel that the track moves
+        assert_eq!(track_period() / TRACK_FRAMES as f32, 0.25);
     }
 
     #[test]

@@ -304,7 +304,10 @@ mod tests {
         let colors = view_colors(&level, center_of(4, 5), 1000.0);
         assert_eq!(colors.len(), 360);
         // Looking down, the character sees the ground; looking up, nothing
-        assert_eq!(colors[270], tile_color(Tile::Ground).unwrap());
+        assert_eq!(
+            colors[270],
+            tile_color(Tile::Ground, Side::Horizontal).unwrap()
+        );
         assert_eq!(colors[90], NOTHING_COLOR);
     }
 
