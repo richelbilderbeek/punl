@@ -39,8 +39,8 @@ Requirements that are no longer needed are removed.
 - [x] All text in the game is only outlines of the letters
 - [x] The sprites are simplified to be mostly an outline, with a thicker outline
 - [x] Different tiles have different colors, to distinguish them
-- [ ] Each tile is only an outline, without lines inside it, such as 'brick' and 'hard_block'
-- [ ] A whole pipe, made of its four tiles, is only an outline
+- [x] Each tile is only an outline, without lines inside it, such as 'brick' and 'hard_block'
+- [x] A whole pipe, made of its four tiles, is only an outline
 - [x] A font that only shows the outer outline of letters:
   for a letter such as 'A', the triangle inside the 'A' is absent.
   If created, it is called the Nsana font
@@ -55,7 +55,7 @@ Requirements that are no longer needed are removed.
 - [x] 'Start' plays the first level
 - [x] 'About' shows information about the game
 - [x] 'Quit' quits the game
-- [ ] In the menu, pressing 'S' starts the game, 'A' shows the About screen and 'Q' quits the game
+- [x] In the menu, pressing 'S' starts the game, 'A' shows the About screen and 'Q' quits the game
 
 ### Continuous integration
 

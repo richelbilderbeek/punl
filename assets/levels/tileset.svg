@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="208" height="16" viewBox="0 0 208 16">
 <g id="ground" transform="translate(0 0)" stroke="#c06020" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="14" height="14"/></g>
-<g id="brick" transform="translate(16 0)" stroke="#ff5030" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="14" height="14"/><path d="M1 8 L15 8"/></g>
+<g id="brick" transform="translate(16 0)" stroke="#ff5030" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="14" height="14"/></g>
 <g id="question" transform="translate(32 0)" stroke="#ffd000" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="14" height="14" rx="3"/></g>
-<g id="hard_block" transform="translate(48 0)" stroke="#a08060" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="14" height="14"/><rect x="5" y="5" width="6" height="6"/></g>
-<g id="pipe_top_left" transform="translate(64 0)" stroke="#00e000" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 1 L1 1 L1 7 L16 7 M3 7 L3 16"/></g>
-<g id="pipe_top_right" transform="translate(80 0)" stroke="#00a060" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 1 L15 1 L15 7 L0 7 M13 7 L13 16"/></g>
+<g id="hard_block" transform="translate(48 0)" stroke="#a08060" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="14" height="14"/></g>
+<g id="pipe_top_left" transform="translate(64 0)" stroke="#00e000" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 1 L1 1 L1 7 L3 7 L3 16"/></g>
+<g id="pipe_top_right" transform="translate(80 0)" stroke="#00a060" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 1 L15 1 L15 7 L13 7 L13 16"/></g>
 <g id="pipe_left" transform="translate(96 0)" stroke="#80ff80" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 0 L3 16"/></g>
 <g id="pipe_right" transform="translate(112 0)" stroke="#40c0a0" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M13 0 L13 16"/></g>
 <g id="flag_pole" transform="translate(128 0)" stroke="#e0ffe0" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 0 L8 16"/></g>

@@ -138,7 +138,8 @@ mod tests {
     #[test]
     fn every_tile_has_its_own_color() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        let colors: std::collections::HashSet<_> = attribute_values(&svg, "stroke").into_iter().collect();
+        let colors: std::collections::HashSet<_> =
+            attribute_values(&svg, "stroke").into_iter().collect();
         assert_eq!(colors.len(), Tile::ALL.len() - 1);
     }
 
@@ -164,7 +165,13 @@ mod tests {
         let tiles: Vec<&str> = svg.split("<g ").skip(1).collect();
         assert_eq!(tiles.len(), Tile::ALL.len() - 1);
         for tile in tiles {
-            let content = tile.split_once('>').unwrap().1.split("</g>").next().unwrap();
+            let content = tile
+                .split_once('>')
+                .unwrap()
+                .1
+                .split("</g>")
+                .next()
+                .unwrap();
             // One shape, which is one line: a path does not start a second line
             assert_eq!(content.matches('<').count(), 1, "{tile}");
             assert!(content.matches('M').count() <= 1, "{tile}");

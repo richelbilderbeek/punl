@@ -30,9 +30,10 @@ All images are outlines.
 |-------------------------------|----------------|
 | Red person with a cap         | You            |
 | Orange mushroom with feet     | An enemy       |
-| Square with cracks            | Ground         |
-| Square with bricks            | Brick          |
-| Yellow square with a ?        | Question block |
-| Square in a square            | Hard block     |
-| Green lines                   | Pipe           |
-| Green circle on two lines     | Flag           |
+| Dark orange square            | Ground         |
+| Light red square              | Brick          |
+| Yellow square, round corners  | Question block |
+| Light brown square            | Hard block     |
+| Green outline                 | Pipe           |
+| Light green line              | Flag pole      |
+| White circle                  | Top of the flag pole |

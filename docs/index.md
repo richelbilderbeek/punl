@@ -22,6 +22,8 @@ The main menu has three items:
 | Quit      | Quit the game                                 |
 
 Use the arrow keys and Enter, or the mouse, to pick a menu item.
+Or press the first letter of a menu item: ++s++ for Start, ++a++ for About
+and ++q++ for Quit.
 
 ## Get the game
 

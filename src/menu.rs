@@ -17,6 +17,15 @@ pub enum MenuItem {
 impl MenuItem {
     pub const ALL: [MenuItem; 3] = [MenuItem::Start, MenuItem::About, MenuItem::Quit];
 
+    /// The key that activates the menu item: the first letter of its label
+    pub fn key(self) -> KeyCode {
+        match self {
+            MenuItem::Start => KeyCode::KeyS,
+            MenuItem::About => KeyCode::KeyA,
+            MenuItem::Quit => KeyCode::KeyQ,
+        }
+    }
+
     /// The text shown on the menu button
     pub fn label(self) -> &'static str {
         match self {
@@ -132,14 +141,20 @@ fn menu_keyboard(
     mut next_state: ResMut<NextState<AppState>>,
     mut exit: MessageWriter<AppExit>,
 ) {
-    if keys.any_just_pressed([KeyCode::ArrowDown, KeyCode::KeyS]) {
+    if keys.just_pressed(KeyCode::ArrowDown) {
         menu.select_next();
     }
-    if keys.any_just_pressed([KeyCode::ArrowUp, KeyCode::KeyW]) {
+    if keys.just_pressed(KeyCode::ArrowUp) {
         menu.select_previous();
     }
     if keys.any_just_pressed([KeyCode::Enter, KeyCode::Space]) {
         activate_item(menu.selected(), &mut next_state, &mut exit);
+    }
+    for item in MenuItem::ALL {
+        if keys.just_pressed(item.key()) {
+            menu.select(item);
+            activate_item(item, &mut next_state, &mut exit);
+        }
     }
 }
 
