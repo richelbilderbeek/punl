@@ -134,6 +134,58 @@ pub fn first_tile_seen(
     }
 }
 
+/// Where a line of sight enters a box, and which side of the box it sees
+pub fn box_hit(
+    _origin: Vec2,
+    _direction: Vec2,
+    _center: Vec2,
+    _half_size: Vec2,
+) -> Option<(f32, Side)> {
+    todo!()
+}
+
+/// The color of the outline of a side of an enemy
+pub fn enemy_color(_side: Side) -> Option<Color> {
+    todo!()
+}
+
+/// The color of the first thing seen: a tile or an enemy
+pub fn color_seen(
+    _level: &Level,
+    _enemies: &[Vec2],
+    _origin: Vec2,
+    _direction: Vec2,
+    _max_distance: f32,
+) -> Option<Color> {
+    todo!()
+}
+
+/// Where a line of sight enters a box, and which side of the box it sees
+pub fn box_hit(
+    _origin: Vec2,
+    _direction: Vec2,
+    _center: Vec2,
+    _half_size: Vec2,
+) -> Option<(f32, Side)> {
+    todo!()
+}
+
+/// The color of the outline of a side of an enemy
+pub fn enemy_color(_side: Side) -> Option<Color> {
+    todo!()
+}
+
+/// The color of the first thing seen: a tile or an enemy
+pub fn color_seen(
+    _level: &Level,
+    _enemies: &[Vec2],
+    _origin: Vec2,
+    _direction: Vec2,
+    _max_distance: f32,
+) -> Option<Color> {
+    todo!()
+}
+
 /// The colors of the segments of the Nsana View, counter-clockwise, starting at the right
 pub fn view_colors(level: &Level, origin: Vec2, max_distance: f32) -> Vec<Color> {
     (0..SEGMENTS)
@@ -431,6 +483,57 @@ mod tests {
         assert_eq!(
             query.single(app.world()).unwrap().translation.x,
             player.position.x
+        );
+    }
+
+    #[test]
+    fn sees_a_box_and_its_side() {
+        let half = Vec2::splat(8.0);
+        let center = Vec2::new(50.0, 0.0);
+        assert_eq!(
+            box_hit(Vec2::ZERO, Vec2::X, center, half),
+            Some((42.0, Side::Vertical))
+        );
+        let above = Vec2::new(0.0, 50.0);
+        assert_eq!(
+            box_hit(Vec2::ZERO, Vec2::Y, above, half),
+            Some((42.0, Side::Horizontal))
+        );
+        // Looking away from the box, or past it
+        assert_eq!(box_hit(Vec2::ZERO, Vec2::NEG_X, center, half), None);
+        assert_eq!(box_hit(Vec2::ZERO, Vec2::Y, center, half), None);
+    }
+
+    #[test]
+    fn sees_enemies_before_tiles_behind_them() {
+        let mut level = empty_level();
+        level.set_tile(8, 5, Tile::Brick);
+        let origin = center_of(4, 5);
+        let enemy = center_of(6, 5);
+        assert_eq!(
+            color_seen(&level, &[enemy], origin, Vec2::X, 1000.0),
+            enemy_color(Side::Vertical)
+        );
+        // Without the enemy, the brick is seen
+        assert_eq!(
+            color_seen(&level, &[], origin, Vec2::X, 1000.0),
+            tile_color(Tile::Brick, Side::Vertical)
+        );
+        // An enemy behind a tile cannot be seen
+        let behind = center_of(9, 5);
+        assert_eq!(
+            color_seen(&level, &[behind], origin, Vec2::X, 1000.0),
+            tile_color(Tile::Brick, Side::Vertical)
+        );
+    }
+
+    #[test]
+    fn enemies_are_darker_horizontally() {
+        let vertical = enemy_color(Side::Vertical).unwrap().to_srgba();
+        let horizontal = enemy_color(Side::Horizontal).unwrap().to_srgba();
+        assert!(
+            horizontal.red + horizontal.green + horizontal.blue
+                < vertical.red + vertical.green + vertical.blue
         );
     }
 }

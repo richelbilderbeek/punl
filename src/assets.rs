@@ -324,4 +324,33 @@ mod tests {
             16 * SVG_SCALE as u32
         );
     }
+
+    #[test]
+    fn walk_enemy_is_made_of_horizontal_and_vertical_lines() {
+        let svg = std::fs::read_to_string("assets/sprites/walk_enemy.svg").unwrap();
+        for path in attribute_values(&svg, "d") {
+            for line in path.split('M').filter(|line| !line.trim().is_empty()) {
+                let numbers: Vec<f32> = line
+                    .replace('L', " ")
+                    .split_whitespace()
+                    .map(|number| number.parse().unwrap())
+                    .collect();
+                let (x1, y1, x2, y2) = (numbers[0], numbers[1], numbers[2], numbers[3]);
+                assert!(x1 == x2 || y1 == y2, "{line}");
+            }
+        }
+    }
+
+    #[test]
+    fn walk_enemy_is_purple_and_darker_horizontally() {
+        let svg = std::fs::read_to_string("assets/sprites/walk_enemy.svg").unwrap();
+        let strokes = attribute_values(&svg, "stroke");
+        let (vertical, horizontal) = (&strokes[0], &strokes[1]);
+        let color = Srgba::hex(vertical).unwrap();
+        assert!(
+            color.blue > color.green && color.red > color.green,
+            "{vertical}"
+        );
+        assert!(brightness(horizontal) < brightness(vertical));
+    }
 }
