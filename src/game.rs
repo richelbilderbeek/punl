@@ -853,6 +853,33 @@ mod tests {
     }
 
     #[test]
+    fn items_are_part_of_the_regular_view() {
+        let mut app = play(&small_level());
+        let assets = app.world().resource::<GameAssets>().clone();
+        spawn_star(
+            &mut app.world_mut().commands(),
+            &assets,
+            Vec2::new(100.0, 100.0),
+        );
+        app.world_mut().flush();
+        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        app.update();
+        let root = app
+            .world_mut()
+            .query_filtered::<Entity, With<RegularView>>()
+            .single(app.world())
+            .unwrap();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&ChildOf, Or<(With<Cross>, With<Star>)>>();
+        let parents: Vec<Entity> = query
+            .iter(app.world())
+            .map(|child_of| child_of.parent())
+            .collect();
+        assert_eq!(parents, vec![root, root]);
+    }
+
+    #[test]
     fn crosses_fall_into_pits() {
         let mut app = play(&small_level());
         add_cross(&mut app, Vec2::new(30.5 * TILE_SIZE, DEATH_HEIGHT - 1.0));
