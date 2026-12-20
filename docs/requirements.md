@@ -48,7 +48,7 @@ Requirements that are no longer needed are removed.
 
 - [ ] Enemies have a distinct color, such as blue, purple or magenta
 - [ ] Enemies consist of vertical and horizontal lines only:
-  the walk_enemy has a blockier sprite
+  the walk_enemy has a sprite made of blocks
 - [ ] The horizontal parts of enemies are darker than their vertical parts
   (the opposite of blocks)
 - [ ] A question block produces an item when bumped from below,
