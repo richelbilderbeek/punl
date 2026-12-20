@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Create the music of Super Nsana Brothers: one retro game song.
+"""Create the music and sounds of Super Nsana Brothers.
+
+- assets/music/theme.ogg: the song that plays during the game
+- assets/music/death.ogg: a 5 second song for when the player dies
+- assets/sounds/hit.ogg: a 1 second sound for when the player is hit, yet invincible
+- assets/sounds/grow.ogg: a 1 second sound for when the player takes a cross and grows
+
 
 The song is an original chiptune, made with the sounds of old game consoles:
 a pulse wave for the melody, a triangle wave for the bass and noise for the drums.
@@ -10,9 +16,10 @@ Usage, from the root of the repository:
     pip install numpy
     python3 scripts/create_music.py
 
-This needs ffmpeg, to create assets/music/theme.ogg.
+This needs ffmpeg, to create the OGG files.
 """
 
+import os
 import subprocess
 import tempfile
 import wave
@@ -135,8 +142,50 @@ def song():
     return total / np.max(np.abs(total)) * 0.85
 
 
-def main():
-    samples = (song() * 32767).astype(np.int16)
+# The death song: per note, the note and its duration in eighth notes.
+# It is slow, sad and goes down, and lasts exactly 5 seconds
+DEATH_EIGHTH = 5.0 / 25
+DEATH_MELODY = [("E5", 2), ("D#5", 2), ("D5", 2), ("C#5", 2), ("C5", 3), ("B4", 3), ("A4", 8), ("R", 3)]
+DEATH_BASS = [("A2", 8), ("F2", 8), ("E2", 4), ("A1", 5)]
+
+
+def death_song():
+    total = np.zeros(int(5.0 * SAMPLE_RATE))
+    for notes, instrument, volume in [(DEATH_MELODY, pulse, 0.3), (DEATH_BASS, triangle, 0.4)]:
+        start = 0
+        for note, eighths in notes:
+            duration = eighths * DEATH_EIGHTH
+            if note != "R":
+                sound = volume * instrument(frequency(note), duration * 0.95)
+                total[start:start + len(sound)] += sound[: len(total) - start]
+            start += int(duration * SAMPLE_RATE)
+    fade = np.linspace(1, 0, int(0.3 * SAMPLE_RATE))
+    total[-len(fade):] *= fade
+    return total / np.max(np.abs(total)) * 0.85
+
+
+def hit_sound():
+    """A 1 second sound: a falling tone that wobbles"""
+    t = np.arange(SAMPLE_RATE) / SAMPLE_RATE
+    freq = 880 * np.exp(-t * 2.5) * (1 + 0.05 * np.sin(2 * np.pi * 12 * t))
+    phase = np.cumsum(freq) / SAMPLE_RATE
+    sound = np.where(phase % 1.0 < 0.5, 1.0, -1.0) * np.exp(-t * 2.0) * envelope(len(t))
+    return sound * 0.8
+
+
+def grow_sound():
+    """A 1 second sound: quick notes that go up, as the player grows"""
+    notes = ["A4", "C5", "E5", "A5", "C6", "E6", "A6", "A6"]
+    duration = 1.0 / len(notes)
+    sound = np.concatenate([pulse(frequency(note), duration, duty=0.5) for note in notes])
+    total = np.zeros(SAMPLE_RATE)
+    total[: len(sound)] = sound[:SAMPLE_RATE]
+    return total * 0.6
+
+
+def write_ogg(samples, target):
+    """Save samples, between -1 and 1, as an OGG file"""
+    samples = (samples * 32767).astype(np.int16)
     with tempfile.NamedTemporaryFile(suffix=".wav") as wav_file:
         with wave.open(wav_file.name, "wb") as file:
             file.setnchannels(1)
@@ -145,9 +194,17 @@ def main():
             file.writeframes(samples.tobytes())
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-i", wav_file.name,
-             "-c:a", "libvorbis", "-q:a", "4", TARGET],
+             "-c:a", "libvorbis", "-q:a", "4", target],
             check=True,
         )
+
+
+def main():
+    os.makedirs("assets/sounds", exist_ok=True)
+    write_ogg(song(), TARGET)
+    write_ogg(death_song(), "assets/music/death.ogg")
+    write_ogg(hit_sound(), "assets/sounds/hit.ogg")
+    write_ogg(grow_sound(), "assets/sounds/grow.ogg")
 
 
 if __name__ == "__main__":

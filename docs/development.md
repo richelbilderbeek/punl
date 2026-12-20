@@ -103,7 +103,8 @@ in `docs/screenshots.md`, at the top of the page.
 
 ## Music
 
-The music is created by a Python script, which needs numpy and ffmpeg:
+The music and the sound effects are created by a Python script,
+which needs numpy and ffmpeg:
 
 ```bash
 python3 scripts/create_music.py

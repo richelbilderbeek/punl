@@ -1,14 +1,16 @@
 //! Playing a level.
 
 use crate::MainCamera;
-use crate::app_state::{AppState, escape_to_menu};
+use crate::app_state::{AppState, escape_to_menu, screen};
 use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of, track_frame};
 use crate::debug::DebugMode;
 use crate::level::{Level, TILE_SIZE, Tile, level_path};
+use crate::music::Music;
 use crate::physics::{
     BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, apply_controls, contact, step, tile_center,
     walk_step, walk_step_at,
 };
+use crate::svg::outlined_text;
 use bevy::prelude::*;
 use std::path::PathBuf;
 
@@ -48,6 +50,51 @@ pub struct Track {
     /// How far the track moved clockwise, in pixels
     pub distance: f32,
 }
+
+/// How long the regular view is shown after the player died, in seconds
+pub const DEATH_SECONDS: f32 = 5.0;
+/// How long the player is invincible after being hit while big, in seconds
+pub const INVINCIBLE_SECONDS: f32 = 5.0;
+/// How long the player is shown or hidden while flickering, in seconds
+pub const FLICKER_SECONDS: f32 = 0.1;
+/// The text shown when the player died
+pub const DEATH_TEXT: &str = "You died";
+
+/// The player died: the time until the level restarts
+#[derive(Resource, Debug)]
+pub struct Death(pub Timer);
+
+impl Death {
+    pub fn new() -> Self {
+        Death(Timer::from_seconds(DEATH_SECONDS, TimerMode::Once))
+    }
+}
+
+impl Default for Death {
+    fn default() -> Self {
+        Death::new()
+    }
+}
+
+/// Marks the text shown when the player died
+#[derive(Component)]
+pub struct DeathText;
+
+/// Marks the song played when the player died
+#[derive(Component)]
+pub struct DeathMusic;
+
+/// Marks the sound played when the player takes a cross and grows
+#[derive(Component)]
+pub struct GrowSound;
+
+/// Marks the sound played when the player is hit, yet invincible
+#[derive(Component)]
+pub struct HitSound;
+
+/// The player cannot be hurt: the time until it can be hurt again
+#[derive(Component, Debug)]
+pub struct Invincible(pub Timer);
 
 /// A cross: an item that comes out of a question block.
 /// When the player touches it, the player gets twice as big
@@ -97,7 +144,13 @@ impl Plugin for GamePlayPlugin {
                         cross_contacts,
                         check_fall,
                     )
-                        .chain(),
+                        .chain()
+                        .run_if(not(resource_exists::<Death>)),
+                    (
+                        start_dying.run_if(resource_added::<Death>),
+                        wait_after_death.run_if(resource_exists::<Death>),
+                        flicker_while_invincible,
+                    ),
                     (
                         update_tile_sprites.run_if(resource_exists_and_changed::<CurrentLevel>),
                         sync_transforms,
@@ -166,6 +219,7 @@ fn setup_level(
 
 fn remove_level(mut commands: Commands) {
     commands.remove_resource::<CurrentLevel>();
+    commands.remove_resource::<Death>();
 }
 
 /// The controls from the keys pressed
@@ -245,6 +299,7 @@ fn move_crosses(
 /// and the camera zooms out, so that the player fills as much of the screen as before
 fn cross_contacts(
     mut commands: Commands,
+    assets: Res<GameAssets>,
     mut players: Query<(&mut Body, &mut Sprite), With<Player>>,
     crosses: Query<(Entity, &Body), (With<Cross>, Without<Player>)>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
@@ -253,6 +308,12 @@ fn cross_contacts(
         for (entity, cross) in &crosses {
             if player.overlaps(cross) {
                 commands.entity(entity).despawn();
+                commands.spawn((
+                    DespawnOnExit(AppState::Playing),
+                    GrowSound,
+                    AudioPlayer::new(assets.grow_sound.clone()),
+                    PlaybackSettings::DESPAWN,
+                ));
                 player.position.y += player.size.y / 2.0;
                 player.size *= 2.0;
                 sprite.custom_size = Some(player.size);
@@ -293,29 +354,112 @@ fn move_walk_enemies(
 
 fn enemy_contacts(
     mut commands: Commands,
-    mut next_state: ResMut<NextState<AppState>>,
-    mut players: Query<&mut Body, With<Player>>,
+    assets: Res<GameAssets>,
+    mut players: Query<(Entity, &mut Body, &mut Sprite, Has<Invincible>), With<Player>>,
     walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
+    mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
-    for mut player in &mut players {
+    for (player_entity, mut player, mut sprite, invincible) in &mut players {
         for (entity, walk_enemy) in &walk_enemies {
             match contact(&player, walk_enemy) {
                 Contact::Stomp => {
                     commands.entity(entity).despawn();
                     player.velocity.y = BOUNCE_SPEED;
                 }
-                Contact::Hurt => next_state.set(AppState::Playing),
+                Contact::Hurt if invincible => {}
+                Contact::Hurt if player.size.y > TILE_SIZE => {
+                    // A big player becomes small again, and is invincible for a while
+                    player.size /= 2.0;
+                    player.position.y -= player.size.y / 2.0;
+                    sprite.custom_size = Some(player.size);
+                    for mut projection in &mut projections {
+                        if let Projection::Orthographic(orthographic) = &mut *projection {
+                            orthographic.scale /= 2.0;
+                        }
+                    }
+                    commands
+                        .entity(player_entity)
+                        .insert(Invincible(Timer::from_seconds(
+                            INVINCIBLE_SECONDS,
+                            TimerMode::Once,
+                        )));
+                    commands.spawn((
+                        DespawnOnExit(AppState::Playing),
+                        HitSound,
+                        AudioPlayer::new(assets.hit_sound.clone()),
+                        PlaybackSettings::DESPAWN,
+                    ));
+                }
+                Contact::Hurt => commands.insert_resource(Death::new()),
                 Contact::None => {}
             }
         }
     }
 }
 
-/// Restart when the player falls into a pit
-fn check_fall(players: Query<&Body, With<Player>>, mut next_state: ResMut<NextState<AppState>>) {
+/// The player dies when falling down, into a pit or off the level
+fn check_fall(mut commands: Commands, players: Query<&Body, With<Player>>) {
     for body in &players {
         if body.position.y < DEATH_HEIGHT {
-            next_state.set(AppState::Playing);
+            commands.insert_resource(Death::new());
+        }
+    }
+}
+
+/// The player died: show 'You died', play the death song and pause the music
+fn start_dying(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    assets: Res<GameAssets>,
+    music: Query<&AudioSink, With<Music>>,
+) {
+    let text = outlined_text(&mut images, DEATH_TEXT, 48.0);
+    commands
+        .spawn(screen(AppState::Playing, Color::NONE))
+        .with_children(|parent| {
+            parent.spawn((DeathText, text));
+        });
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        DeathMusic,
+        AudioPlayer::new(assets.death_music.clone()),
+        PlaybackSettings::DESPAWN,
+    ));
+    music.iter().for_each(|sink| sink.pause());
+}
+
+/// After the player died, wait, then restart the level and the music
+fn wait_after_death(
+    mut commands: Commands,
+    time: Res<Time>,
+    mut death: ResMut<Death>,
+    mut next_state: ResMut<NextState<AppState>>,
+    music: Query<&AudioSink, With<Music>>,
+) {
+    if death.0.tick(time.delta()).just_finished() {
+        commands.remove_resource::<Death>();
+        next_state.set(AppState::Playing);
+        music.iter().for_each(|sink| sink.play());
+    }
+}
+
+/// An invincible player flickers, until it can be hurt again
+fn flicker_while_invincible(
+    mut commands: Commands,
+    time: Res<Time>,
+    mut players: Query<(Entity, &mut Invincible, &mut Visibility), With<Player>>,
+) {
+    for (entity, mut invincible, mut visibility) in &mut players {
+        invincible.0.tick(time.delta());
+        let flicker = (invincible.0.elapsed_secs() / FLICKER_SECONDS) as u32 % 2 == 1;
+        *visibility = if flicker {
+            Visibility::Hidden
+        } else {
+            Visibility::Inherited
+        };
+        if invincible.0.is_finished() {
+            *visibility = Visibility::Inherited;
+            commands.entity(entity).remove::<Invincible>();
         }
     }
 }
@@ -378,12 +522,14 @@ pub fn zoomed(zoom: f32, zoom_in: bool) -> f32 {
 }
 
 /// The regular view is only shown in debug mode
+/// The regular view is shown in debug mode, and after the player died
 fn show_regular_view(
     debug_mode: Res<DebugMode>,
+    death: Option<Res<Death>>,
     mut views: Query<&mut Visibility, With<RegularView>>,
 ) {
     for mut visibility in &mut views {
-        *visibility = if debug_mode.0 {
+        *visibility = if debug_mode.0 || death.is_some() {
             Visibility::Inherited
         } else {
             Visibility::Hidden

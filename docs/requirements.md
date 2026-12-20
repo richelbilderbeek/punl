@@ -60,15 +60,18 @@ Requirements that are no longer needed are removed.
 - [x] The cross moves as the first item does in a famous platform game:
   it moves to the right, turns around at walls and falls down
 - [x] When the player touches a cross, the player gets twice as big
-- [ ] When a big player touches an enemy, the player becomes small again
+- [x] A 1 second sound effect is played when the player takes a cross and grows
+- [ ] A player can only grow once: when a big player touches a cross, nothing happens
+- [ ] The Nsana View also sees crosses
+- [x] When a big player touches an enemy, the player becomes small again
   and is invincible for 5 seconds. The player sprite flickers while invincible
-- [ ] A 1 second sound effect is played when the player is hit, yet invincible
+- [x] A 1 second sound effect is played when the player is hit, yet invincible
 
 ## Dying
 
-- [ ] When the player dies, the regular view is shown for 5 seconds,
+- [x] When the player dies, the regular view is shown for 5 seconds,
   with the text 'You died'. Then the level restarts
-- [ ] When the player dies, a 5 second long song that fits the game and the situation is played
+- [x] When the player dies, a 5 second long song that fits the game and the situation is played
 
 ## Levels
 
