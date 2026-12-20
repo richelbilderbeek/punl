@@ -7,6 +7,7 @@ pub mod debug;
 pub mod game;
 pub mod level;
 pub mod menu;
+pub mod music;
 pub mod physics;
 pub mod svg;
 #[cfg(test)]
@@ -31,6 +32,7 @@ impl Plugin for GamePlugin {
                 about::AboutPlugin,
                 game::GamePlayPlugin,
                 debug::DebugPlugin,
+                music::MusicPlugin,
             ))
             .init_asset_loader::<svg::SvgLoader>()
             .add_systems(Startup, (spawn_camera, assets::load_assets));

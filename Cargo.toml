@@ -7,6 +7,6 @@ description = "A platformer like a famous platform game, made with Bevy"
 repository = "https://github.com/richelbilderbeek/super_nsana_brothers"
 
 [dependencies]
-bevy = { version = "0.20.1", default-features = false, features = ["2d", "ui"] }
+bevy = { version = "0.20.1", default-features = false, features = ["2d", "ui", "audio"] }
 tiled = "0.16.1"
 resvg = { version = "0.51.0", default-features = false, features = ["text", "fontdb"] }

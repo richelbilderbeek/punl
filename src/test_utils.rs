@@ -14,6 +14,7 @@ pub fn test_app() -> App {
     app.add_plugins((MinimalPlugins, StatesPlugin, AssetPlugin::default()))
         .init_asset::<Image>()
         .init_asset::<TextureAtlasLayout>()
+        .init_asset::<AudioSource>()
         .init_resource::<ButtonInput<KeyCode>>()
         .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(
             20,
