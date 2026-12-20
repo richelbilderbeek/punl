@@ -5,6 +5,30 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-20: tiles are one outline, menu letter keys
+
+Changes:
+
+- Each tile is only one outline, without lines inside it
+- A whole pipe is one outline
+- In the menu, ++s++ starts the game, ++a++ shows the About screen and ++q++ quits
+
+The menu, with Start selected:
+
+![The menu](screenshots/2026-12-20_outline_tiles/menu.png)
+
+The About screen:
+
+![The About screen](screenshots/2026-12-20_outline_tiles/about.png)
+
+The start of level 1:
+
+![The start of level 1](screenshots/2026-12-20_outline_tiles/playing.png)
+
+Level 1, after walking to the right, with the first blocks and a walk_enemy:
+
+![Level 1 after walking to the right](screenshots/2026-12-20_outline_tiles/walking.png)
+
 ## 2026-12-20: Nsana font and simpler sprites
 
 Changes:
