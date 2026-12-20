@@ -1,4 +1,69 @@
 //! Super Nsana Brothers: a Super Mario Bros-like platformer made with Bevy.
 
+pub mod about;
+pub mod app_state;
+pub mod assets;
+pub mod game;
 pub mod level;
+pub mod menu;
 pub mod physics;
+pub mod svg;
+#[cfg(test)]
+pub mod test_utils;
+
+use bevy::camera::ScalingMode;
+use bevy::prelude::*;
+
+/// Marks the camera
+#[derive(Component)]
+pub struct MainCamera;
+
+/// The whole game, without the default Bevy plugins
+pub struct GamePlugin;
+
+impl Plugin for GamePlugin {
+    fn build(&self, app: &mut App) {
+        app.init_state::<app_state::AppState>()
+            .insert_resource(ClearColor(Color::BLACK))
+            .add_plugins((
+                menu::MenuPlugin,
+                about::AboutPlugin,
+                game::GamePlayPlugin,
+            ))
+            .init_asset_loader::<svg::SvgLoader>()
+            .add_systems(Startup, (spawn_camera, assets::load_assets));
+    }
+}
+
+/// Spawn a camera that shows the height of the original game
+fn spawn_camera(mut commands: Commands) {
+    commands.spawn((
+        Camera2d,
+        MainCamera,
+        Projection::Orthographic(OrthographicProjection {
+            scaling_mode: ScalingMode::FixedVertical {
+                viewport_height: game::VIEW_HEIGHT,
+            },
+            ..OrthographicProjection::default_2d()
+        }),
+        Transform::from_xyz(game::VIEW_WIDTH / 2.0, game::VIEW_HEIGHT / 2.0, 0.0),
+    ));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_utils::*;
+
+    #[test]
+    fn there_is_one_camera() {
+        let mut app = test_app();
+        assert_eq!(count::<MainCamera>(&mut app), 1);
+    }
+
+    #[test]
+    fn background_is_black() {
+        let app = test_app();
+        assert_eq!(app.world().resource::<ClearColor>().0, Color::BLACK);
+    }
+}

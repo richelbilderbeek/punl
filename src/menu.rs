@@ -1,0 +1,274 @@
+//! The main menu: Start, About and Quit.
+
+use crate::app_state::{AppState, screen};
+use crate::svg::outlined_text;
+use bevy::picking::hover::Hovered;
+use bevy::prelude::*;
+use bevy::ui_widgets::{Activate, Button};
+
+/// The items of the main menu, from top to bottom
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum MenuItem {
+    Start,
+    About,
+    Quit,
+}
+
+impl MenuItem {
+    pub const ALL: [MenuItem; 3] = [
+        MenuItem::Start,
+        MenuItem::About,
+        MenuItem::Quit,
+    ];
+
+    /// The text shown on the menu button
+    pub fn label(self) -> &'static str {
+        todo!()
+    }
+}
+
+/// The main menu, which remembers which item is selected
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
+pub struct Menu {
+    selected_index: usize,
+}
+
+impl Menu {
+    pub fn selected(&self) -> MenuItem {
+        todo!()
+    }
+
+    pub fn select(&mut self, item: MenuItem) {
+        todo!()
+    }
+
+    /// Select the item below, going to the top after the bottom item
+    pub fn select_next(&mut self) {
+        todo!()
+    }
+
+    /// Select the item above, going to the bottom after the top item
+    pub fn select_previous(&mut self) {
+        todo!()
+    }
+}
+
+/// A button in the main menu
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct MenuButton(pub MenuItem);
+
+/// The color of the outline of a button that is not selected
+pub const NORMAL_COLOR: Color = Color::srgb(0.3, 0.3, 0.3);
+/// The color of the outline of the selected button
+pub const SELECTED_COLOR: Color = Color::srgb(1.0, 0.8, 0.2);
+
+pub struct MenuPlugin;
+
+impl Plugin for MenuPlugin {
+    fn build(&self, app: &mut App) {
+        app.init_resource::<Menu>()
+            .add_systems(OnEnter(AppState::Menu), spawn_menu)
+            .add_systems(
+                Update,
+                (menu_keyboard, select_hovered, highlight_selected)
+                    .chain()
+                    .run_if(in_state(AppState::Menu)),
+            )
+            .add_observer(on_button_activated);
+    }
+}
+
+fn spawn_menu(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
+        todo!()
+    }
+
+/// Do what a menu item is for
+fn activate_item(item: MenuItem, next_state: &mut NextState<AppState>, exit: &mut MessageWriter<AppExit>) {
+    match item {
+        MenuItem::Start => next_state.set(AppState::Playing),
+        MenuItem::About => next_state.set(AppState::About),
+        MenuItem::Quit => {
+            exit.write(AppExit::Success);
+        }
+    }
+}
+
+fn menu_keyboard(
+    keys: Res<ButtonInput<KeyCode>>,
+    mut menu: ResMut<Menu>,
+    mut next_state: ResMut<NextState<AppState>>,
+    mut exit: MessageWriter<AppExit>,
+) {
+    if keys.any_just_pressed([KeyCode::ArrowDown, KeyCode::KeyS]) {
+        menu.select_next();
+    }
+    if keys.any_just_pressed([KeyCode::ArrowUp, KeyCode::KeyW]) {
+        menu.select_previous();
+    }
+    if keys.any_just_pressed([KeyCode::Enter, KeyCode::Space]) {
+        activate_item(menu.selected(), &mut next_state, &mut exit);
+    }
+}
+
+/// Select the button under the mouse pointer
+fn select_hovered(buttons: Query<(&Hovered, &MenuButton), Changed<Hovered>>, mut menu: ResMut<Menu>) {
+    for (hovered, button) in &buttons {
+        if hovered.0 {
+            menu.select(button.0);
+        }
+    }
+}
+
+/// Do what a clicked menu button is for
+fn on_button_activated(
+    activate: On<Activate>,
+    buttons: Query<&MenuButton>,
+    mut menu: ResMut<Menu>,
+    mut next_state: ResMut<NextState<AppState>>,
+    mut exit: MessageWriter<AppExit>,
+) {
+    if let Ok(button) = buttons.get(activate.entity) {
+        menu.select(button.0);
+        activate_item(button.0, &mut next_state, &mut exit);
+    }
+}
+
+fn highlight_selected(menu: Res<Menu>, mut buttons: Query<(&MenuButton, &mut BorderColor)>) {
+    for (button, mut color) in &mut buttons {
+        let new_color = if button.0 == menu.selected() {
+            SELECTED_COLOR
+        } else {
+            NORMAL_COLOR
+        };
+        *color = BorderColor::all(new_color);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_utils::*;
+
+    #[test]
+    fn menu_has_start_about_quit() {
+        let labels: Vec<_> = MenuItem::ALL.iter().map(|item| item.label()).collect();
+        assert_eq!(labels, vec!["Start", "About", "Quit"]);
+    }
+
+    #[test]
+    fn first_item_is_selected_at_start() {
+        assert_eq!(Menu::default().selected(), MenuItem::Start);
+    }
+
+    #[test]
+    fn selection_wraps_around() {
+        let mut menu = Menu::default();
+        menu.select_previous();
+        assert_eq!(menu.selected(), MenuItem::Quit);
+        menu.select_next();
+        assert_eq!(menu.selected(), MenuItem::Start);
+        menu.select(MenuItem::About);
+        assert_eq!(menu.selected(), MenuItem::About);
+    }
+
+    #[test]
+    fn menu_shows_three_buttons() {
+        let mut app = test_app();
+        assert_eq!(count::<MenuButton>(&mut app), 3);
+    }
+
+    #[test]
+    fn menu_text_is_outlined() {
+        let mut app = test_app();
+        let mut query = app.world_mut().query::<&crate::svg::OutlinedText>();
+        let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
+        assert_eq!(texts, vec!["Super Nsana Brothers", "Start", "About", "Quit"]);
+    }
+
+    fn selected_item(app: &App) -> MenuItem {
+        app.world().resource::<Menu>().selected()
+    }
+
+    #[test]
+    fn arrow_keys_change_the_selection() {
+        let mut app = test_app();
+        press(&mut app, KeyCode::ArrowDown);
+        assert_eq!(selected_item(&app), MenuItem::About);
+        press(&mut app, KeyCode::ArrowUp);
+        assert_eq!(selected_item(&app), MenuItem::Start);
+    }
+
+    #[test]
+    fn selected_button_is_highlighted() {
+        let mut app = test_app();
+        press(&mut app, KeyCode::ArrowDown);
+        let mut query = app.world_mut().query::<(&MenuButton, &BorderColor)>();
+        for (button, color) in query.iter(app.world()) {
+            let expected = if button.0 == MenuItem::About { SELECTED_COLOR } else { NORMAL_COLOR };
+            assert_eq!(*color, BorderColor::all(expected));
+        }
+    }
+
+    #[test]
+    fn start_plays_the_level() {
+        let mut app = test_app();
+        press(&mut app, KeyCode::Enter);
+        assert_eq!(state(&app), AppState::Playing);
+    }
+
+    #[test]
+    fn about_shows_the_about_screen() {
+        let mut app = test_app();
+        press(&mut app, KeyCode::ArrowDown);
+        press(&mut app, KeyCode::Space);
+        assert_eq!(state(&app), AppState::About);
+    }
+
+    #[test]
+    fn quit_quits_the_game() {
+        let mut app = test_app();
+        press(&mut app, KeyCode::ArrowUp);
+        press(&mut app, KeyCode::Enter);
+        assert_eq!(app.should_exit(), Some(AppExit::Success));
+    }
+
+    fn button_entity(app: &mut App, item: MenuItem) -> Entity {
+        let mut query = app.world_mut().query::<(Entity, &MenuButton)>();
+        query
+            .iter(app.world())
+            .find(|(_, button)| button.0 == item)
+            .map(|(entity, _)| entity)
+            .unwrap()
+    }
+
+    #[test]
+    fn hovering_selects_a_button() {
+        let mut app = test_app();
+        let entity = button_entity(&mut app, MenuItem::About);
+        app.world_mut().entity_mut(entity).insert(Hovered(true));
+        app.update();
+        assert_eq!(selected_item(&app), MenuItem::About);
+        app.world_mut().entity_mut(entity).insert(Hovered(false));
+        app.update();
+        assert_eq!(selected_item(&app), MenuItem::About);
+    }
+
+    #[test]
+    fn clicking_a_button_activates_it() {
+        let mut app = test_app();
+        let entity = button_entity(&mut app, MenuItem::About);
+        app.world_mut().trigger(Activate { entity });
+        app.update();
+        assert_eq!(selected_item(&app), MenuItem::About);
+        assert_eq!(state(&app), AppState::About);
+    }
+
+    #[test]
+    fn activating_something_else_does_nothing() {
+        let mut app = test_app();
+        let entity = app.world_mut().spawn_empty().id();
+        app.world_mut().trigger(Activate { entity });
+        app.update();
+        assert_eq!(state(&app), AppState::Menu);
+    }
+}

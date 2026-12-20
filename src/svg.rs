@@ -1,0 +1,211 @@
+//! SVG images: loading SVG files as images, and showing text as outlines.
+
+use bevy::asset::io::Reader;
+use bevy::asset::{AssetLoader, LoadContext, RenderAssetUsages};
+use bevy::prelude::*;
+use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
+use resvg::usvg::fontdb::Database;
+use resvg::usvg::{FontdbResolver, Options, Resolvers, Tree};
+use resvg::tiny_skia;
+use std::sync::LazyLock;
+
+/// SVG images are drawn at this many pixels per SVG unit,
+/// so that they stay sharp when the game is shown bigger
+pub const SVG_SCALE: f32 = 4.0;
+
+/// The font used for all text
+const FONT: &[u8] = include_bytes!("../assets/fonts/DejaVuSans-Bold.ttf");
+
+/// The fonts available to SVG text: only the font of the game
+static FONTS: LazyLock<FontdbResolver> = LazyLock::new(|| {
+    FontdbResolver::new(|| {
+        let mut database = Database::new();
+        database.load_font_data(FONT.to_vec());
+        database
+    })
+});
+
+fn parse(svg: &[u8]) -> Result<Tree, String> {
+    let resolvers = Resolvers {
+        font: &*FONTS,
+        ..default()
+    };
+    Tree::from_data(svg, &Options::default(), &resolvers).map_err(|error| error.to_string())
+}
+
+/// A transparent image of the given size, in pixels
+fn new_pixmap(width: f32, height: f32) -> tiny_skia::Pixmap {
+    tiny_skia::Pixmap::new(width.ceil().max(1.0) as u32, height.ceil().max(1.0) as u32)
+        .expect("A pixmap of at least 1x1 pixels can be created")
+}
+
+/// Convert a drawn SVG to a Bevy image
+fn pixmap_to_image(pixmap: &tiny_skia::Pixmap) -> Image {
+    let data = pixmap
+        .pixels()
+        .iter()
+        .flat_map(|pixel| {
+            let color = pixel.demultiply();
+            [color.red(), color.green(), color.blue(), color.alpha()]
+        })
+        .collect();
+    Image::new(
+        Extent3d {
+            width: pixmap.width(),
+            height: pixmap.height(),
+            depth_or_array_layers: 1,
+        },
+        TextureDimension::D2,
+        data,
+        TextureFormat::Rgba8UnormSrgb,
+        RenderAssetUsages::default(),
+    )
+}
+
+/// Draw an SVG document as an image, with `scale` pixels per SVG unit
+pub fn svg_to_image(svg: &[u8], scale: f32) -> Result<Image, String> {
+        todo!()
+    }
+
+/// Make text safe to put in an SVG document
+fn escape_xml(text: &str) -> String {
+        todo!()
+    }
+
+/// The SVG document of centered text, of which only the outlines are drawn
+pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
+        todo!()
+    }
+
+/// An image of centered text, of which only the outlines are drawn,
+/// cut to the size of the text
+pub fn outlined_text_image(text: &str, font_size: f32, color: &str) -> Image {
+        todo!()
+    }
+
+/// Text that is shown as outlines
+#[derive(Component, Debug, Clone, PartialEq)]
+pub struct OutlinedText(pub String);
+
+/// The color of all text
+pub const TEXT_COLOR: &str = "white";
+
+/// A UI node showing text as outlines
+pub fn outlined_text(images: &mut Assets<Image>, text: &str, font_size: f32) -> impl Bundle {
+    (
+        OutlinedText(text.to_string()),
+        ImageNode::new(images.add(outlined_text_image(text, font_size, TEXT_COLOR))),
+    )
+}
+
+/// Loads SVG files as images
+#[derive(Default, TypePath)]
+pub struct SvgLoader;
+
+impl AssetLoader for SvgLoader {
+    type Asset = Image;
+    type Settings = ();
+    type Error = std::io::Error;
+
+    async fn load(
+        &self,
+        reader: &mut dyn Reader,
+        _settings: &(),
+        _load_context: &mut LoadContext<'_>,
+    ) -> Result<Image, Self::Error> {
+        let mut bytes = Vec::new();
+        reader.read_to_end(&mut bytes).await?;
+        svg_to_image(&bytes, SVG_SCALE).map_err(std::io::Error::other)
+    }
+
+    fn extensions(&self) -> &[&str] {
+        &["svg"]
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_utils::*;
+
+    /// The alpha value of a pixel
+    fn alpha(image: &Image, x: u32, y: u32) -> u8 {
+        let width = image.width();
+        image.data.as_ref().unwrap()[((y * width + x) * 4 + 3) as usize]
+    }
+
+    #[test]
+    fn svg_is_drawn_at_the_scale() {
+        let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"/>"#;
+        let image = svg_to_image(svg, 4.0).unwrap();
+        assert_eq!(image.width(), 64);
+        assert_eq!(image.height(), 32);
+    }
+
+    #[test]
+    fn outline_is_drawn_and_inside_is_transparent() {
+        let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+            <rect x="2" y="2" width="12" height="12" fill="none" stroke="black"/></svg>"#;
+        let image = svg_to_image(svg, 1.0).unwrap();
+        assert!(alpha(&image, 2, 8) > 0);
+        assert_eq!(alpha(&image, 8, 8), 0);
+    }
+
+    #[test]
+    fn invalid_svg_gives_an_error() {
+        assert!(svg_to_image(b"not an svg", 1.0).is_err());
+    }
+
+    #[test]
+    fn text_is_escaped() {
+        assert_eq!(escape_xml("a<b>&c"), "a&lt;b&gt;&amp;c");
+        assert!(outlined_text_svg("<&>", 10.0, "white").contains("&lt;&amp;&gt;"));
+    }
+
+    #[test]
+    fn text_svg_draws_only_outlines() {
+        let svg = outlined_text_svg("Hello", 32.0, "white");
+        assert!(svg.contains(r#"fill="none""#));
+        assert!(svg.contains(r#"stroke="white""#));
+    }
+
+    #[test]
+    fn text_image_has_the_size_of_the_text() {
+        let short = outlined_text_image("Hi", 32.0, "white");
+        let long = outlined_text_image("Hello world", 32.0, "white");
+        assert!(short.width() > 10);
+        assert!(long.width() > 2 * short.width());
+        let two_lines = outlined_text_image("Hi\nHi", 32.0, "white");
+        assert!(two_lines.height() > short.height() + 20);
+    }
+
+    #[test]
+    fn letters_are_hollow() {
+        // The middle of the vertical bar of a big 'I' is inside the letter
+        let image = outlined_text_image("I", 200.0, "white");
+        let (width, height) = (image.width(), image.height());
+        assert_eq!(alpha(&image, width / 2, height / 2), 0);
+        assert!(alpha(&image, 1, height / 2) > 0);
+    }
+
+    #[test]
+    fn empty_text_gives_a_tiny_image() {
+        let image = outlined_text_image("", 32.0, "white");
+        assert_eq!((image.width(), image.height()), (1, 1));
+    }
+
+    #[test]
+    fn svg_files_are_loaded_as_images() {
+        let mut app = test_app();
+        let handle: Handle<Image> = app.world().resource::<AssetServer>().load("sprites/player.svg");
+        for _ in 0..1000 {
+            app.update();
+            if app.world().resource::<Assets<Image>>().get(&handle).is_some() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        let images = app.world().resource::<Assets<Image>>();
+        assert_eq!(images.get(&handle).unwrap().width(), 16 * SVG_SCALE as u32);
+    }
+}

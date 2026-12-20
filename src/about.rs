@@ -1,0 +1,69 @@
+//! The About screen.
+
+use crate::app_state::{AppState, return_to_menu, screen};
+use crate::svg::outlined_text;
+use bevy::prelude::*;
+
+/// The text on the About screen
+pub const ABOUT_TEXT: &str = "Super Nsana Brothers
+
+A platformer inspired by Super Mario Bros,
+made with Rust and the Bevy game engine.
+
+Controls:
+Arrow keys or A and D: walk
+Space, W or Up: jump
+Escape: back to the menu
+
+Source code and license (GPL-3.0):
+https://github.com/richelbilderbeek/super_nsana_brothers
+
+Press Enter or Escape to go back";
+
+/// Marks the text on the About screen
+#[derive(Component)]
+pub struct AboutText;
+
+pub struct AboutPlugin;
+
+impl Plugin for AboutPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(OnEnter(AppState::About), spawn_about)
+            .add_systems(Update, return_to_menu.run_if(in_state(AppState::About)));
+    }
+}
+
+fn spawn_about(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
+        todo!()
+    }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::svg::OutlinedText;
+    use crate::test_utils::*;
+
+    #[test]
+    fn about_screen_shows_the_about_text() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::About);
+        let mut query = app.world_mut().query_filtered::<&OutlinedText, With<AboutText>>();
+        let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
+        assert_eq!(texts, vec![ABOUT_TEXT.to_string()]);
+    }
+
+    #[test]
+    fn about_text_mentions_the_game_and_bevy() {
+        assert!(ABOUT_TEXT.contains("Super Nsana Brothers"));
+        assert!(ABOUT_TEXT.contains("Bevy"));
+    }
+
+    #[test]
+    fn leaving_the_about_screen_removes_it() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::About);
+        press(&mut app, KeyCode::Enter);
+        assert_eq!(state(&app), AppState::Menu);
+        assert_eq!(count::<AboutText>(&mut app), 0);
+    }
+}

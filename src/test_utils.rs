@@ -1,0 +1,67 @@
+//! Helper functions for testing the game.
+
+use crate::GamePlugin;
+use crate::app_state::AppState;
+use bevy::prelude::*;
+use bevy::state::app::StatesPlugin;
+use bevy::time::TimeUpdateStrategy;
+use std::path::PathBuf;
+use std::time::Duration;
+
+/// A game without a window, which has done its first update
+pub fn test_app() -> App {
+    let mut app = App::new();
+    app.add_plugins((MinimalPlugins, StatesPlugin, AssetPlugin::default()))
+        .init_asset::<Image>()
+        .init_asset::<TextureAtlasLayout>()
+        .init_resource::<ButtonInput<KeyCode>>()
+        .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(20)))
+        .add_plugins(GamePlugin);
+    app.update();
+    app
+}
+
+/// A path for a level file, unique for this test run
+pub fn temp_level_path(name: &str) -> PathBuf {
+    std::env::temp_dir().join(format!(
+        "super_nsana_brothers_{}_{name}_{:?}.tmx",
+        std::process::id(),
+        std::thread::current().id()
+    ))
+}
+
+/// The current screen
+pub fn state(app: &App) -> AppState {
+    *app.world().resource::<State<AppState>>().get()
+}
+
+/// Go to a screen
+pub fn go_to(app: &mut App, state: AppState) {
+    app.world_mut().resource_mut::<NextState<AppState>>().set(state);
+    app.update();
+}
+
+/// Press and release a key, then let the game respond
+pub fn press(app: &mut App, key: KeyCode) {
+    hold(app, key);
+    release(app, key);
+    app.update();
+}
+
+/// Press a key and keep it pressed for one update
+pub fn hold(app: &mut App, key: KeyCode) {
+    app.world_mut().resource_mut::<ButtonInput<KeyCode>>().press(key);
+    app.update();
+}
+
+/// Release a key
+pub fn release(app: &mut App, key: KeyCode) {
+    let mut keys = app.world_mut().resource_mut::<ButtonInput<KeyCode>>();
+    keys.release(key);
+    keys.clear();
+}
+
+/// The number of entities with a component
+pub fn count<C: Component>(app: &mut App) -> usize {
+    app.world_mut().query::<&C>().iter(app.world()).count()
+}
