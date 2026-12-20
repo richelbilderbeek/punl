@@ -6,8 +6,9 @@
 //! cargo run --example screenshot -- menu docs/screenshots/menu.png
 //! ```
 //!
-//! The screen is one of `menu`, `about`, `playing` or `walking`,
-//! where `walking` is playing after walking to the right for a while.
+//! The screen is one of `menu`, `about`, `playing`, `walking` or `dying`,
+//! where `walking` is playing after walking to the right for a while,
+//! and `dying` is what is shown just after the player died.
 
 use bevy::prelude::*;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
@@ -18,6 +19,7 @@ struct Target {
     state: AppState,
     path: String,
     walk: bool,
+    die: bool,
 }
 
 fn main() {
@@ -30,7 +32,7 @@ fn main() {
     let state = match arguments[1].as_str() {
         "menu" => AppState::Menu,
         "about" => AppState::About,
-        "playing" | "walking" => AppState::Playing,
+        "playing" | "walking" | "dying" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
     };
     App::new()
@@ -51,6 +53,7 @@ fn main() {
             state,
             path: arguments[2].clone(),
             walk: arguments[1] == "walking",
+            die: arguments[1] == "dying",
         })
         .add_systems(Update, take_screenshot)
         .run();
@@ -72,6 +75,9 @@ fn take_screenshot(
     }
     if *frame == 10 {
         next_state.set(target.state);
+    }
+    if target.die && *frame == 60 {
+        commands.insert_resource(super_nsana_brothers::game::Death::new());
     }
     if *frame == 100 {
         commands

@@ -5,6 +5,28 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-20: items, dying and zooming in
+
+Changes:
+
+- The game is zoomed in, so that the player fills half of the screen's height
+- The Nsana View is 20 pixels thick, and the character sees 10 blocks far
+- Enemies are purple, made of horizontal and vertical lines
+- Question blocks give a cross or a star
+- When the player dies, the regular view is shown for 5 seconds, with 'You died'
+
+The start of level 1:
+
+![The start of level 1](screenshots/2026-12-20_items_and_dying/playing.png)
+
+Level 1, after walking to the right:
+
+![Level 1 after walking to the right](screenshots/2026-12-20_items_and_dying/walking.png)
+
+Just after the player died:
+
+![Just after the player died](screenshots/2026-12-20_items_and_dying/dying.png)
+
 ## 2026-12-20: the Nsana View is the only view
 
 Changes:
