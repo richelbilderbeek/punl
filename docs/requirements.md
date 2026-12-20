@@ -102,4 +102,4 @@ Requirements that are no longer needed are removed.
 
 - [x] A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
-- [ ] A release called `v0.1`
+- [x] A release called `v0.1`
