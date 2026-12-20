@@ -49,7 +49,7 @@ Code coverage is measured with
 [cargo-tarpaulin](https://github.com/xd009642/tarpaulin):
 
 ```bash
-cargo tarpaulin --engine llvm --exclude-files src/main.rs --fail-under 100
+cargo tarpaulin --engine llvm --exclude-files src/main.rs 'examples/*' --fail-under 100
 ```
 
 Correctly spelled words that the spellchecker does not know
@@ -66,6 +66,25 @@ python3 scripts/create_placeholder_images.py
 
 The order of the tiles in `assets/levels/tileset.svg`
 must match the order of `Tile::ALL` in `src/level.rs`.
+
+## Screenshots
+
+The [screenshots](screenshots.md) are taken with:
+
+```bash
+./scripts/take_screenshots.sh
+```
+
+This uses the example `examples/screenshot.rs`.
+Without a display, it needs a virtual display and software rendering,
+which on Ubuntu are installed with:
+
+```bash
+sudo apt install xvfb mesa-vulkan-drivers
+```
+
+When adding new screenshots, describe the changes that caused them
+in `docs/screenshots.md`.
 
 ## Website
 

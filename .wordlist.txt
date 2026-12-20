@@ -34,3 +34,4 @@ tarpaulin
 tileset
 tmx
 xd
+xvfb

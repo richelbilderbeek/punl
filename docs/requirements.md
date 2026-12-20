@@ -62,5 +62,5 @@ add, change or remove requirements here.
 - [x] The font of the website is twice as big, to make it readable
 - [x] The website has an FAQ page
 - [x] The website documents that levels are edited with Tiled
-- [ ] Screenshots of the game in development, including the menu,
+- [x] Screenshots of the game in development, including the menu,
   in `docs/screenshots`, each with the changes that caused it
