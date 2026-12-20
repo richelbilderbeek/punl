@@ -5,6 +5,8 @@
 - assets/music/death.ogg: a 5 second song for when the player dies
 - assets/sounds/hit.ogg: a 1 second sound for when the player is hit, yet invincible
 - assets/sounds/grow.ogg: a 1 second sound for when the player takes a cross and grows
+- assets/music/level_cleared.ogg: a 5 second happy song for when a level is cleared
+- assets/music/game_won.ogg: a 10 second happy song for when the game is won
 
 
 The song is an original chiptune, made with the sounds of old game consoles:
@@ -183,6 +185,38 @@ def grow_sound():
     return total * 0.6
 
 
+def happy_song(melody, bass, seconds):
+    """A happy song in C major, that lasts a number of seconds.
+    The melody and bass are notes with their duration in eighth notes"""
+    eighth = seconds / sum(eighths for _, eighths in melody)
+    total = np.zeros(int(seconds * SAMPLE_RATE))
+    for notes, instrument, volume in [(melody, pulse, 0.3), (bass, triangle, 0.4)]:
+        start = 0
+        for note, eighths in notes:
+            duration = eighths * eighth
+            if note != "R":
+                sound = volume * instrument(frequency(note), duration * 0.9)
+                total[start:start + len(sound)] += sound[: max(0, len(total) - start)]
+            start += int(duration * SAMPLE_RATE)
+    fade = np.linspace(1, 0, int(0.2 * SAMPLE_RATE))
+    total[-len(fade):] *= fade
+    return total / np.max(np.abs(total)) * 0.85
+
+
+LEVEL_CLEARED_MELODY = [("C5", 1), ("E5", 1), ("G5", 1), ("C6", 3), ("G5", 1), ("C6", 5),
+                        ("A5", 1), ("B5", 1), ("C6", 2), ("D6", 2), ("E6", 6), ("R", 1)]
+LEVEL_CLEARED_BASS = [("C3", 6), ("C3", 6), ("F3", 4), ("G3", 4), ("C3", 5)]
+
+GAME_WON_MELODY = [
+    ("C5", 1), ("E5", 1), ("G5", 1), ("C6", 2), ("G5", 1), ("E5", 2),
+    ("F5", 1), ("A5", 1), ("C6", 1), ("F6", 2), ("C6", 1), ("A5", 2),
+    ("G5", 1), ("B5", 1), ("D6", 1), ("G6", 2), ("F6", 1), ("D6", 2),
+    ("E6", 2), ("D6", 1), ("C6", 1), ("D6", 2), ("E6", 2),
+    ("C6", 1), ("E6", 1), ("G6", 1), ("C7", 4), ("G6", 1), ("C7", 6), ("R", 2),
+]
+GAME_WON_BASS = [("C3", 8), ("F3", 8), ("G3", 8), ("C3", 4), ("G2", 4), ("C3", 16)]
+
+
 def write_ogg(samples, target):
     """Save samples, between -1 and 1, as an OGG file"""
     samples = (samples * 32767).astype(np.int16)
@@ -205,6 +239,8 @@ def main():
     write_ogg(death_song(), "assets/music/death.ogg")
     write_ogg(hit_sound(), "assets/sounds/hit.ogg")
     write_ogg(grow_sound(), "assets/sounds/grow.ogg")
+    write_ogg(happy_song(LEVEL_CLEARED_MELODY, LEVEL_CLEARED_BASS, 5.0), "assets/music/level_cleared.ogg")
+    write_ogg(happy_song(GAME_WON_MELODY, GAME_WON_BASS, 10.0), "assets/music/game_won.ogg")
 
 
 if __name__ == "__main__":

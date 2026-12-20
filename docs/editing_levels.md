@@ -26,4 +26,5 @@ The game has 10 levels, stored in the folder `assets/levels`:
 - A level uses the tileset `tileset.svg`, in the same folder as the level
 - Each tile is 16 by 16 pixels
 - The **player start** tile (a person) is where the player starts
-- The **walk_enemy** tile (a mushroom) is where an enemy starts
+- The **walk_enemy** tile is where an enemy starts
+- Standing on a **finish** tile (white) clears the level

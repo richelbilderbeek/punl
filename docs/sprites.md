@@ -25,6 +25,7 @@ For this page, each tile is put in a file of its own.
 | ![pipe_top_right.svg](sprites/tiles/pipe_top_right.svg){ width="64" } | [pipe_top_right.svg](sprites/tiles/pipe_top_right.svg) | A tile in `tileset.svg`. The top right part of a pipe, which is solid |
 | ![pipe_left.svg](sprites/tiles/pipe_left.svg){ width="64" } | [pipe_left.svg](sprites/tiles/pipe_left.svg) | A tile in `tileset.svg`. The left part of a pipe, below its top, which is solid |
 | ![pipe_right.svg](sprites/tiles/pipe_right.svg){ width="64" } | [pipe_right.svg](sprites/tiles/pipe_right.svg) | A tile in `tileset.svg`. The right part of a pipe, below its top, which is solid |
+| ![finish.svg](sprites/tiles/finish.svg){ width="64" } | [finish.svg](sprites/tiles/finish.svg) | A tile in `tileset.svg`. A white finish block: standing on it clears the level |
 | ![player_start.svg](sprites/tiles/player_start.svg){ width="64" } | [player_start.svg](sprites/tiles/player_start.svg) | A tile in `tileset.svg`. Where the player starts. Only used in level files, not shown in the game |
 
 </div>

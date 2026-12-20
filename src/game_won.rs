@@ -37,13 +37,24 @@ fn spawn_game_won(
     mut images: ResMut<Assets<Image>>,
     assets: Res<GameAssets>,
 ) {
-        todo!()
-    }
+    let text = outlined_text(&mut images, GAME_WON_TEXT, 32.0);
+    commands
+        .spawn(screen(AppState::GameWon, Color::BLACK))
+        .with_children(|parent| {
+            parent.spawn((GameWonText, text));
+        });
+    commands.spawn((
+        DespawnOnExit(AppState::GameWon),
+        GameWonMusic,
+        AudioPlayer::new(assets.game_won_music.clone()),
+        PlaybackSettings::DESPAWN,
+    ));
+}
 
 /// The music of the game, paused when the level was cleared, plays again
 fn resume_music(music: Query<&AudioSink, With<Music>>) {
-        todo!()
-    }
+    music.iter().for_each(|sink| sink.play());
+}
 
 #[cfg(test)]
 mod tests {

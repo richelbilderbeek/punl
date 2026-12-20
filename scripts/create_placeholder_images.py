@@ -58,12 +58,12 @@ def lighter(color, amount=0.35):
     return "#" + "".join(f"{round(c + (255 - c) * amount):02x}" for c in channels)
 
 
-def outline(color, horizontal, vertical):
+def outline(color, horizontal, vertical, horizontal_color=None):
     """The outline of a block: the horizontal lines are a bit lighter than the vertical lines.
     The vertical lines have the color of the tile, set on the group of the tile"""
     parts = []
     if horizontal:
-        parts.append(f'<path class="horizontal" stroke="{lighter(color)}" d="{horizontal}"/>')
+        parts.append(f'<path class="horizontal" stroke="{horizontal_color or lighter(color)}" d="{horizontal}"/>')
     parts.append(f'<path class="vertical" d="{vertical}"/>')
     return "".join(parts)
 
@@ -89,6 +89,7 @@ TILES = [
     ("pipe_right", "#007850", outline("#007850", None, "M13 0 L13 16")),
     ("player_start", "#ff40ff", PLAYER),
     ("walk_enemy", WALK_ENEMY_COLOR, WALK_ENEMY),
+    ("finish", "#d8d8d8", outline("#d8d8d8", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
 ]
 
 

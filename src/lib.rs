@@ -5,6 +5,7 @@ pub mod app_state;
 pub mod assets;
 pub mod debug;
 pub mod game;
+pub mod game_won;
 pub mod level;
 pub mod menu;
 pub mod music;
@@ -32,6 +33,7 @@ impl Plugin for GamePlugin {
                 menu::MenuPlugin,
                 about::AboutPlugin,
                 game::GamePlayPlugin,
+                game_won::GameWonPlugin,
                 debug::DebugPlugin,
                 music::MusicPlugin,
                 nsana_view::NsanaViewPlugin,

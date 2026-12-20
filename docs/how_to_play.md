@@ -1,6 +1,8 @@
 # How to play
 
-Walk and jump around, jump on enemies and do not fall down.
+Walk to the right, jump on enemies, do not fall down,
+and reach the white finish blocks at the end of the level.
+As there is only one level for now, clearing it wins the game.
 
 ## The Nsana View
 

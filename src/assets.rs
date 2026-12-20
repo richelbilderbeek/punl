@@ -23,6 +23,10 @@ pub struct GameAssets {
     pub hit_sound: Handle<AudioSource>,
     /// The sound played when the player takes a cross and grows
     pub grow_sound: Handle<AudioSource>,
+    /// The song played when a level is cleared
+    pub level_cleared_music: Handle<AudioSource>,
+    /// The song played when the game is won
+    pub game_won_music: Handle<AudioSource>,
 }
 
 /// The player and items are shown big, so their images are drawn at this many pixels per SVG unit
@@ -119,6 +123,8 @@ pub fn load_assets(
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),
+        level_cleared_music: asset_server.load("music/level_cleared.ogg"),
+        game_won_music: asset_server.load("music/game_won.ogg"),
     });
 }
 
@@ -470,6 +476,9 @@ mod tests {
     fn finish_blocks_are_white() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         let strokes = attribute_values(&tile_group(&svg, "finish"), "stroke");
-        assert!(strokes.iter().all(|color| brightness(color) > 2.4), "{strokes:?}");
+        assert!(
+            strokes.iter().all(|color| brightness(color) > 2.4),
+            "{strokes:?}"
+        );
     }
 }

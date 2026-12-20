@@ -80,10 +80,10 @@ Requirements that are no longer needed are removed.
 
 ## Finishing
 
-- [ ] At the end of level 1, the ground is extended with 10 white finish blocks
-- [ ] When the player stands on a finish block, a 5 second happy song plays:
+- [x] At the end of level 1, the ground is extended with 10 white finish blocks
+- [x] When the player stands on a finish block, a 5 second happy song plays:
   the level has been cleared
-- [ ] Clearing the last level shows the 'Game Won' screen: it shows that the player
+- [x] Clearing the last level shows the 'Game Won' screen: it shows that the player
   has beaten the game, and plays a 10 second happy song
 
 ## Levels

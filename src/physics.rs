@@ -123,6 +123,14 @@ pub fn step(body: &mut Body, level: &Level, delta_seconds: f32) -> StepResult {
     result
 }
 
+/// Does a body stand on a tile of a kind?
+/// The tile is the one below the middle of the body
+pub fn stands_on(level: &Level, body: &Body, kind: crate::level::Tile) -> bool {
+    let column = (body.position.x / TILE_SIZE).floor() as i32;
+    let world_row = ((body.position.y - body.size.y / 2.0 - 0.5) / TILE_SIZE).floor() as i32;
+    level.tile(column, level.height() as i32 - 1 - world_row) == kind
+}
+
 /// The buttons the player presses
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Controls {

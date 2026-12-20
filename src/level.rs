@@ -19,11 +19,12 @@ pub enum Tile {
     PipeRight,
     PlayerStart,
     WalkEnemy,
+    Finish,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 11] = [
+    pub const ALL: [Tile; 12] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Brick,
@@ -35,6 +36,7 @@ impl Tile {
         Tile::PipeRight,
         Tile::PlayerStart,
         Tile::WalkEnemy,
+        Tile::Finish,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -70,6 +72,7 @@ impl Tile {
                 | Tile::PipeTopRight
                 | Tile::PipeLeft
                 | Tile::PipeRight
+                | Tile::Finish
         )
     }
 
@@ -87,6 +90,7 @@ impl Tile {
             Tile::PipeRight => "pipe right",
             Tile::PlayerStart => "player start",
             Tile::WalkEnemy => "walk_enemy",
+            Tile::Finish => "finish",
         }
     }
 }
@@ -295,9 +299,9 @@ mod tests {
     }
 
     #[test]
-    fn level_1_has_the_size_of_level_1_1_of_a_famous_platform_game() {
+    fn level_1_has_the_size_of_level_1_1_of_a_famous_platform_game_and_10_finish_blocks() {
         let level = Level::load(level_path(1)).unwrap();
-        assert_eq!(level.width(), 212);
+        assert_eq!(level.width(), 212 + 10);
         assert_eq!(level.height(), 15);
     }
 

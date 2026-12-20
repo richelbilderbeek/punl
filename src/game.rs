@@ -7,8 +7,8 @@ use crate::debug::DebugMode;
 use crate::level::{Level, TILE_SIZE, Tile, level_path};
 use crate::music::Music;
 use crate::physics::{
-    BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, apply_controls, contact, step, tile_center,
-    walk_step, walk_step_at,
+    BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, apply_controls, contact, stands_on, step,
+    tile_center, walk_step, walk_step_at,
 };
 use crate::svg::outlined_text;
 use bevy::prelude::*;
@@ -75,6 +75,29 @@ impl Default for Death {
         Death::new()
     }
 }
+
+/// How long the song plays after a level is cleared, in seconds
+pub const LEVEL_CLEARED_SECONDS: f32 = 5.0;
+
+/// The level is cleared: the time until the next screen
+#[derive(Resource, Debug)]
+pub struct LevelCleared(pub Timer);
+
+impl LevelCleared {
+    pub fn new() -> Self {
+        LevelCleared(Timer::from_seconds(LEVEL_CLEARED_SECONDS, TimerMode::Once))
+    }
+}
+
+impl Default for LevelCleared {
+    fn default() -> Self {
+        LevelCleared::new()
+    }
+}
+
+/// Marks the song played when a level is cleared
+#[derive(Component)]
+pub struct LevelClearedMusic;
 
 /// Marks the text shown when the player died
 #[derive(Component)]
@@ -147,13 +170,17 @@ impl Plugin for GamePlayPlugin {
                         enemy_contacts,
                         cross_contacts,
                         check_fall,
+                        check_finish,
                     )
                         .chain()
-                        .run_if(not(resource_exists::<Death>)),
+                        .run_if(not(resource_exists::<Death>))
+                        .run_if(not(resource_exists::<LevelCleared>)),
                     (
                         start_dying.run_if(resource_added::<Death>),
                         wait_after_death.run_if(resource_exists::<Death>),
                         flicker_while_invincible,
+                        start_level_cleared.run_if(resource_added::<LevelCleared>),
+                        wait_after_level_cleared.run_if(resource_exists::<LevelCleared>),
                     ),
                     (
                         update_tile_sprites.run_if(resource_exists_and_changed::<CurrentLevel>),
@@ -225,6 +252,7 @@ fn setup_level(
 fn remove_level(mut commands: Commands) {
     commands.remove_resource::<CurrentLevel>();
     commands.remove_resource::<Death>();
+    commands.remove_resource::<LevelCleared>();
 }
 
 /// The controls from the keys pressed
@@ -425,6 +453,48 @@ fn check_fall(mut commands: Commands, players: Query<&Body, With<Player>>) {
         if body.position.y < DEATH_HEIGHT {
             commands.insert_resource(Death::new());
         }
+    }
+}
+
+/// The level is cleared when the player stands on a finish block
+fn check_finish(
+    mut commands: Commands,
+    level: Res<CurrentLevel>,
+    players: Query<(&Body, &Player)>,
+) {
+    for (body, player) in &players {
+        if player.on_ground && stands_on(&level.0, body, Tile::Finish) {
+            commands.insert_resource(LevelCleared::new());
+        }
+    }
+}
+
+/// The level is cleared: play the happy song and pause the music
+fn start_level_cleared(
+    mut commands: Commands,
+    assets: Res<GameAssets>,
+    music: Query<&AudioSink, With<Music>>,
+) {
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        LevelClearedMusic,
+        AudioPlayer::new(assets.level_cleared_music.clone()),
+        PlaybackSettings::DESPAWN,
+    ));
+    music.iter().for_each(|sink| sink.pause());
+}
+
+/// After the happy song, go to the next screen.
+/// As there is only one level, clearing it wins the game
+fn wait_after_level_cleared(
+    mut commands: Commands,
+    time: Res<Time>,
+    mut cleared: ResMut<LevelCleared>,
+    mut next_state: ResMut<NextState<AppState>>,
+) {
+    if cleared.0.tick(time.delta()).just_finished() {
+        commands.remove_resource::<LevelCleared>();
+        next_state.set(AppState::GameWon);
     }
 }
 
@@ -706,7 +776,7 @@ mod tests {
         go_to(&mut app, AppState::Playing);
         assert_eq!(count::<Player>(&mut app), 1);
         assert!(count::<WalkEnemy>(&mut app) > 10);
-        assert_eq!(count::<TileCell>(&mut app), 212 * 15);
+        assert_eq!(count::<TileCell>(&mut app), 222 * 15);
     }
 
     #[test]

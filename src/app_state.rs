@@ -8,6 +8,7 @@ pub enum AppState {
     #[default]
     Menu,
     Playing,
+    GameWon,
     About,
 }
 
