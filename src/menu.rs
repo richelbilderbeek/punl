@@ -268,6 +268,19 @@ mod tests {
     }
 
     #[test]
+    fn letter_keys_activate_menu_items() {
+        let mut app = test_app();
+        press(&mut app, KeyCode::KeyA);
+        assert_eq!(state(&app), AppState::About);
+        let mut app = test_app();
+        press(&mut app, KeyCode::KeyS);
+        assert_eq!(state(&app), AppState::Playing);
+        let mut app = test_app();
+        press(&mut app, KeyCode::KeyQ);
+        assert_eq!(app.should_exit(), Some(AppExit::Success));
+    }
+
+    #[test]
     fn quit_quits_the_game() {
         let mut app = test_app();
         press(&mut app, KeyCode::ArrowUp);
