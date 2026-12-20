@@ -82,9 +82,16 @@ Requirements that are no longer needed are removed.
 - [x] A sound effect is played when the player jumps on an enemy
 - [x] The fire flower, `fire_flower.svg`, is a blocky flower
   with yellow horizontal lines and red vertical lines. It stays put
-- [ ] When a big player touches a fire flower, the player stays big,
-  and a smaller player is drawn inside the sprite.
-  This inner sprite does not turn when the player moves
+- [ ] When a big player touches a fire flower, the player changes again:
+  the player stays big, and a smaller version of the player is drawn inside its sprite.
+  This inner sprite does not turn when the player moves.
+  In this state:
+    - [ ] the player can shoot fire balls
+    - [ ] when the player gets hit, the player becomes big
+      (the state after touching a cross)
+    - [ ] the question blocks that produce crosses or fire flowers, produce fire flowers
+    - [ ] when the player touches another fire flower, the fire flower disappears,
+      and nothing else happens
 - [x] A star moves in a direction (chosen as in a famous platform game:
   to the right, turning around at walls), jumping as it goes
 - [x] When a player grows, the player only gets twice as tall,
