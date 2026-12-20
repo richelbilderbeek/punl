@@ -1,14 +1,12 @@
 # Requirements
 
-These are the requirements of Super Nsana Brothers, per version.
+These are the requirements of Super Nsana Brothers.
 A checked box means the requirement is done.
 This file is used to communicate about the game:
 add, change or remove requirements here.
 Requirements that are no longer needed are removed.
 
-## Version 0.1
-
-### General
+## General
 
 - [x] A game like a famous platform game, with some twists (the twists are yet to be decided)
 - [x] The game and website do not refer to the famous platform game by name:
@@ -21,8 +19,17 @@ Requirements that are no longer needed are removed.
   confirm that the code works again, then commit and push
 - [x] All requirements are kept in `docs/requirements.md`,
   with a checkbox in front of each requirement
+- [ ] There is no score: it is not relevant to this game
+- [ ] There are no coins: they are not relevant to this game
+- [ ] One piece of retro game music that fits the game.
+  It starts playing when the game starts and stops when the game quits
+- [ ] F1 is the debug key: pressing it enters debug mode, pressing it again
+  goes back to normal mode. In debug mode, 'Debug mode' is shown at the
+  top-left of the screen
+- [ ] Postponed until Richel says so: the game can be played online,
+  on the website. A script converts the game to WebAssembly, which Bevy supports
 
-### Levels
+## Levels
 
 - [x] The game has 10 levels
 - [x] Level 1 is similar to level 1-1 of a famous platform game
@@ -31,8 +38,12 @@ Requirements that are no longer needed are removed.
   [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
 - [x] Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
+- [ ] The player is always in the center of the screen
+- [ ] The player can move to the left too
+- [ ] Left of the level there is nothing, so the player falls down when moving there
+- [ ] 'Q' zooms in and 'E' zooms out
 
-### Images and text
+## Images and text
 
 - [x] The images are SVG files, with placeholder outlines of the characters,
   for all sprites
@@ -48,8 +59,9 @@ Requirements that are no longer needed are removed.
   (characters with separate parts, such as 'i', have one outline per part)
 - [x] This font is used in the game
 - [x] This font is used on the website
+- [ ] There are no flag and castle sprites: they are not used in this game
 
-### Menu
+## Menu
 
 - [x] A menu screen with 'Start', 'About' and 'Quit'
 - [x] 'Start' plays the first level
@@ -57,14 +69,14 @@ Requirements that are no longer needed are removed.
 - [x] 'Quit' quits the game
 - [x] In the menu, pressing 'S' starts the game, 'A' shows the About screen and 'Q' quits the game
 
-### Continuous integration
+## Continuous integration
 
 - [x] A CI script that checks if the build works
 - [x] A CI script that checks for 100% code coverage
 - [x] A CI script that spellchecks all Markdown files
 - [x] A CI script that checks for broken links
 
-### Website
+## Website
 
 - [x] A Zensical website that tells about the game
 - [x] The website shows these requirements
@@ -81,28 +93,9 @@ Requirements that are no longer needed are removed.
   'Filename' (the name of the sprite's file, linking to it) and 'Description'
 - [x] No image is stored in two places: the CI scripts copy files to the website
 
-### Release
+## Release
 
 - [x] A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
-- [ ] A release called `v0.1`, made when all other requirements of version 0.1 are done
-
-## Version 0.2
-
-- [ ] There is no score: it is not relevant to this game
-- [ ] There are no coins: they are not relevant to this game
-- [ ] There are no flag and castle sprites: they are not used in this game
-- [ ] The player is always in the center of the screen
-- [ ] The player can move to the left too
-- [ ] Left of the level there is nothing, so the player falls down when moving there
-- [ ] 'Q' zooms in and 'E' zooms out
-- [ ] F1 is the debug key: pressing it enters debug mode, pressing it again
-  goes back to normal mode. In debug mode, 'Debug mode' is shown at the
-  top-left of the screen
-- [ ] One piece of retro game music that fits the game.
-  It starts playing when the game starts and stops when the game quits
-
-## Version 1.1
-
-- [ ] The game can be played online, on the website:
-  a script converts the game to WebAssembly, which Bevy supports
+- [ ] A release called `v0.1`. The game is ready for it;
+  Richel creates it, as Claude cannot push tags
