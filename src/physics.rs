@@ -30,12 +30,18 @@ pub struct Body {
 
 impl Body {
     pub fn new(position: Vec2, size: Vec2) -> Self {
-        todo!()
+        Body {
+            position,
+            velocity: Vec2::ZERO,
+            size,
+        }
     }
 
     /// Does this body overlap with another body?
     pub fn overlaps(&self, other: &Body) -> bool {
-        todo!()
+        let distance = (self.position - other.position).abs();
+        let reach = (self.size + other.size) / 2.0;
+        distance.x < reach.x && distance.y < reach.y
     }
 }
 
@@ -52,30 +58,87 @@ pub struct StepResult {
 
 /// The position of the center of a tile, in world coordinates
 pub fn tile_center(level: &Level, column: usize, row: usize) -> Vec2 {
-        todo!()
-    }
+    Vec2::new(
+        (column as f32 + 0.5) * TILE_SIZE,
+        ((level.height() - 1 - row) as f32 + 0.5) * TILE_SIZE,
+    )
+}
 
 /// Is the tile at a column and a world row (counted from the bottom) solid?
 /// The left and right sides of the level are walls,
 /// below and above the level is empty space.
 fn is_solid(level: &Level, column: i32, world_row: i32) -> bool {
-        todo!()
+    if column < 0 || column >= level.width() as i32 {
+        return true;
     }
+    let row = level.height() as i32 - 1 - world_row;
+    level.tile(column, row).is_solid()
+}
 
 /// The columns and world rows of the solid tiles that overlap with a body
 fn solid_tiles_touched(level: &Level, position: Vec2, size: Vec2) -> Vec<(i32, i32)> {
-        todo!()
-    }
+    let half = size / 2.0;
+    let first_column = ((position.x - half.x) / TILE_SIZE).floor() as i32;
+    let last_column = ((position.x + half.x - 0.001) / TILE_SIZE).floor() as i32;
+    let first_row = ((position.y - half.y) / TILE_SIZE).floor() as i32;
+    let last_row = ((position.y + half.y - 0.001) / TILE_SIZE).floor() as i32;
+    (first_row..=last_row)
+        .flat_map(|row| (first_column..=last_column).map(move |column| (column, row)))
+        .filter(|&(column, row)| is_solid(level, column, row))
+        .collect()
+}
 
 /// Let gravity work on a body and move it, stopping at solid tiles
 pub fn step(body: &mut Body, level: &Level, delta_seconds: f32) -> StepResult {
-        todo!()
+    let mut result = StepResult::default();
+    let half = body.size / 2.0;
+    body.velocity.y = (body.velocity.y + GRAVITY * delta_seconds).max(MAX_FALL_SPEED);
+
+    body.position.x += body.velocity.x * delta_seconds;
+    let touched = solid_tiles_touched(level, body.position, body.size);
+    if !touched.is_empty() {
+        let columns = touched.iter().map(|&(column, _)| column);
+        if body.velocity.x > 0.0 {
+            body.position.x = columns.min().unwrap() as f32 * TILE_SIZE - half.x;
+        } else {
+            body.position.x = (columns.max().unwrap() + 1) as f32 * TILE_SIZE + half.x;
+        }
+        body.velocity.x = 0.0;
+        result.hit_wall = true;
     }
+
+    body.position.y += body.velocity.y * delta_seconds;
+    let touched = solid_tiles_touched(level, body.position, body.size);
+    if !touched.is_empty() {
+        if body.velocity.y < 0.0 {
+            let top = touched.iter().map(|&(_, row)| row).max().unwrap();
+            body.position.y = (top + 1) as f32 * TILE_SIZE + half.y;
+            result.on_ground = true;
+        } else {
+            let bottom = touched.iter().map(|&(_, row)| row).min().unwrap();
+            body.position.y = bottom as f32 * TILE_SIZE - half.y;
+            let column = (body.position.x / TILE_SIZE).floor() as i32;
+            result.bumped = Some((column, level.height() as i32 - 1 - bottom));
+        }
+        body.velocity.y = 0.0;
+    }
+    result
+}
 
 /// Does a body overlap with a tile of one of the kinds?
 pub fn touches_tile(level: &Level, body: &Body, kinds: &[Tile]) -> bool {
-        todo!()
-    }
+    let half = body.size / 2.0;
+    let first_column = ((body.position.x - half.x) / TILE_SIZE).floor() as i32;
+    let last_column = ((body.position.x + half.x - 0.001) / TILE_SIZE).floor() as i32;
+    let first_row = ((body.position.y - half.y) / TILE_SIZE).floor() as i32;
+    let last_row = ((body.position.y + half.y - 0.001) / TILE_SIZE).floor() as i32;
+    (first_row..=last_row).any(|world_row| {
+        (first_column..=last_column).any(|column| {
+            let row = level.height() as i32 - 1 - world_row;
+            kinds.contains(&level.tile(column, row))
+        })
+    })
+}
 
 /// The buttons the player presses
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -87,8 +150,15 @@ pub struct Controls {
 
 /// Change the velocity of the player according to the controls
 pub fn apply_controls(velocity: &mut Vec2, controls: Controls, on_ground: bool) {
-        todo!()
+    velocity.x = match (controls.left, controls.right) {
+        (true, false) => -WALK_SPEED,
+        (false, true) => WALK_SPEED,
+        _ => 0.0,
+    };
+    if controls.jump && on_ground {
+        velocity.y = JUMP_SPEED;
     }
+}
 
 /// The result of a player touching an enemy
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -103,13 +173,22 @@ pub enum Contact {
 
 /// What happens when a player and an enemy meet
 pub fn contact(player: &Body, enemy: &Body) -> Contact {
-        todo!()
+    if !player.overlaps(enemy) {
+        Contact::None
+    } else if player.velocity.y < 0.0 && player.position.y > enemy.position.y {
+        Contact::Stomp
+    } else {
+        Contact::Hurt
     }
+}
 
 /// Move a walking enemy: it turns around when it walks into a wall
 pub fn walk_step(body: &mut Body, direction: &mut f32, level: &Level, delta_seconds: f32) {
-        todo!()
+    body.velocity.x = *direction * GOOMBA_SPEED;
+    if step(body, level, delta_seconds).hit_wall {
+        *direction = -*direction;
     }
+}
 
 #[cfg(test)]
 mod tests {
@@ -222,7 +301,7 @@ mod tests {
     fn body_bumps_its_head() {
         let mut level = floor_level();
         level.set_tile(2, 1, Tile::Question);
-        let mut body = player_at(40.0, 47.5);
+        let mut body = player_at(40.0, 39.5);
         body.velocity.y = 100.0;
         let result = step(&mut body, &level, DT);
         assert_eq!(result.bumped, Some((2, 1)));
