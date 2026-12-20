@@ -191,11 +191,8 @@ mod tests {
 
     #[test]
     fn sprites_have_thick_outlines() {
-        for path in [
-            "assets/levels/tileset.svg",
-            "assets/sprites/player.svg",
-            "assets/sprites/walk_enemy.svg",
-        ] {
+        // The player has a thin track instead
+        for path in ["assets/levels/tileset.svg", "assets/sprites/walk_enemy.svg"] {
             let svg = std::fs::read_to_string(path).unwrap();
             let widths: Vec<f32> = attribute_values(&svg, "stroke-width")
                 .iter()
@@ -225,14 +222,18 @@ mod tests {
     }
 
     #[test]
-    fn player_outline_is_a_track_of_two_alternating_lines() {
+    fn player_outline_is_a_track_of_two_alternating_colors() {
         let svg = std::fs::read_to_string("assets/sprites/player.svg").unwrap();
         let colors: std::collections::HashSet<_> =
             attribute_values(&svg, "stroke").into_iter().collect();
         let widths: std::collections::HashSet<_> =
             attribute_values(&svg, "stroke-width").into_iter().collect();
         assert_eq!(colors.len(), 2);
-        assert_eq!(widths.len(), 2);
+        // Both colors have the same, thin, line
+        assert_eq!(
+            widths,
+            std::collections::HashSet::from(["0.75".to_string()])
+        );
         assert_eq!(attribute_values(&svg, "stroke-dasharray").len(), 2);
     }
 
