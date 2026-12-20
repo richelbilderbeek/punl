@@ -6,7 +6,7 @@
 
 use crate::MainCamera;
 use crate::app_state::AppState;
-use crate::game::{CurrentLevel, Player, VIEW_HEIGHT};
+use crate::game::{CurrentLevel, Player, VIEW_HEIGHT, WalkEnemy};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
 use bevy::asset::RenderAssetUsages;
@@ -52,16 +52,13 @@ impl Plugin for NsanaViewPlugin {
     }
 }
 
-/// The color of the outline of a side of a tile, as in the tileset.
-/// The vertical outline has the color of the tile, the horizontal outline is lighter.
-/// A tile without a horizontal outline has the color of the tile on all sides
-pub fn tile_color(tile: Tile, side: Side) -> Option<Color> {
-    let index = tile.atlas_index()?;
-    let group = TILESET_SVG
-        .split("<g ")
-        .nth(index + 1)?
-        .split("</g>")
-        .next()?;
+/// The walk_enemy, from which the colors of enemies are read
+const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
+
+/// The color of a side of an outline, from the SVG group that draws it.
+/// The vertical outline has the color of the group, the horizontal outline its own color.
+/// A group without a horizontal outline has the same color on all sides
+fn outline_color(group: &str, side: Side) -> Option<Color> {
     let horizontal = group.split(r#"class="horizontal" stroke=""#).nth(1);
     let source = if side == Side::Horizontal {
         horizontal.unwrap_or(group)
@@ -76,6 +73,22 @@ pub fn tile_color(tile: Tile, side: Side) -> Option<Color> {
     Srgba::hex(hex).ok().map(Color::from)
 }
 
+/// The color of the outline of a side of a tile, as in the tileset
+pub fn tile_color(tile: Tile, side: Side) -> Option<Color> {
+    let index = tile.atlas_index()?;
+    let group = TILESET_SVG
+        .split("<g ")
+        .nth(index + 1)?
+        .split("</g>")
+        .next()?;
+    outline_color(group, side)
+}
+
+/// The color of the outline of a side of an enemy, as in its image
+pub fn enemy_color(side: Side) -> Option<Color> {
+    outline_color(WALK_ENEMY_SVG.split("<g ").nth(1)?, side)
+}
+
 /// The first tile that is not empty, seen from an origin in a direction,
 /// within a distance. All positions are in world coordinates.
 /// This walks from tile to tile along the line of sight,
@@ -86,6 +99,17 @@ pub fn first_tile_seen(
     direction: Vec2,
     max_distance: f32,
 ) -> Option<(Tile, Side)> {
+    tile_hit(level, origin, direction, max_distance).map(|(tile, side, _)| (tile, side))
+}
+
+/// The first tile that is not empty, seen from an origin in a direction,
+/// with the side seen and the distance to it
+pub fn tile_hit(
+    level: &Level,
+    origin: Vec2,
+    direction: Vec2,
+    max_distance: f32,
+) -> Option<(Tile, Side, f32)> {
     let direction = direction.normalize();
     let mut column = (origin.x / TILE_SIZE).floor() as i32;
     let mut world_row = (origin.y / TILE_SIZE).floor() as i32;
@@ -129,72 +153,68 @@ pub fn first_tile_seen(
         };
         let tile = level.tile(column, level.height() as i32 - 1 - world_row);
         if tile != Tile::Empty {
-            return Some((tile, side));
+            return Some((tile, side, distance));
         }
     }
 }
 
-/// Where a line of sight enters a box, and which side of the box it sees
+/// Where a line of sight enters a box, and which side of the box it sees.
+/// Nothing is seen when looking away from the box, or from inside it
 pub fn box_hit(
-    _origin: Vec2,
-    _direction: Vec2,
-    _center: Vec2,
-    _half_size: Vec2,
+    origin: Vec2,
+    direction: Vec2,
+    center: Vec2,
+    half_size: Vec2,
 ) -> Option<(f32, Side)> {
-    todo!()
+    let inverse = direction.normalize().recip();
+    let first = (center - half_size - origin) * inverse;
+    let second = (center + half_size - origin) * inverse;
+    let near = first.min(second);
+    let far = first.max(second);
+    let enter = near.x.max(near.y);
+    let exit = far.x.min(far.y);
+    if enter > exit || enter < 0.0 {
+        return None;
+    }
+    let side = if near.x > near.y {
+        Side::Vertical
+    } else {
+        Side::Horizontal
+    };
+    Some((enter, side))
 }
 
-/// The color of the outline of a side of an enemy
-pub fn enemy_color(_side: Side) -> Option<Color> {
-    todo!()
-}
-
-/// The color of the first thing seen: a tile or an enemy
+/// The color of the first thing seen: a tile or an enemy.
+/// The enemies are given by their centers, and are the size of a tile
 pub fn color_seen(
-    _level: &Level,
-    _enemies: &[Vec2],
-    _origin: Vec2,
-    _direction: Vec2,
-    _max_distance: f32,
+    level: &Level,
+    enemies: &[Vec2],
+    origin: Vec2,
+    direction: Vec2,
+    max_distance: f32,
 ) -> Option<Color> {
-    todo!()
-}
-
-/// Where a line of sight enters a box, and which side of the box it sees
-pub fn box_hit(
-    _origin: Vec2,
-    _direction: Vec2,
-    _center: Vec2,
-    _half_size: Vec2,
-) -> Option<(f32, Side)> {
-    todo!()
-}
-
-/// The color of the outline of a side of an enemy
-pub fn enemy_color(_side: Side) -> Option<Color> {
-    todo!()
-}
-
-/// The color of the first thing seen: a tile or an enemy
-pub fn color_seen(
-    _level: &Level,
-    _enemies: &[Vec2],
-    _origin: Vec2,
-    _direction: Vec2,
-    _max_distance: f32,
-) -> Option<Color> {
-    todo!()
+    let tile = tile_hit(level, origin, direction, max_distance)
+        .map(|(tile, side, distance)| (distance, tile_color(tile, side)));
+    let enemy = enemies
+        .iter()
+        .filter_map(|&center| box_hit(origin, direction, center, Vec2::splat(TILE_SIZE / 2.0)))
+        .filter(|&(distance, _)| distance <= max_distance)
+        .min_by(|a, b| a.0.total_cmp(&b.0))
+        .map(|(distance, side)| (distance, enemy_color(side)));
+    [tile, enemy]
+        .into_iter()
+        .flatten()
+        .min_by(|a, b| a.0.total_cmp(&b.0))
+        .and_then(|(_, color)| color)
 }
 
 /// The colors of the segments of the Nsana View, counter-clockwise, starting at the right
-pub fn view_colors(level: &Level, origin: Vec2, max_distance: f32) -> Vec<Color> {
+pub fn view_colors(level: &Level, enemies: &[Vec2], origin: Vec2, max_distance: f32) -> Vec<Color> {
     (0..SEGMENTS)
         .map(|segment| {
             let angle = (segment as f32 + 0.5) / SEGMENTS as f32 * std::f32::consts::TAU;
             let direction = Vec2::from_angle(angle);
-            first_tile_seen(level, origin, direction, max_distance)
-                .and_then(|(tile, side)| tile_color(tile, side))
-                .unwrap_or(NOTHING_COLOR)
+            color_seen(level, enemies, origin, direction, max_distance).unwrap_or(NOTHING_COLOR)
         })
         .collect()
 }
@@ -264,6 +284,7 @@ fn camera_zoom(projection: &Projection) -> f32 {
 fn update_nsana_view(
     level: Res<CurrentLevel>,
     players: Query<&Body, With<Player>>,
+    walk_enemies: Query<&Body, (With<WalkEnemy>, Without<Player>)>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<NsanaView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -271,7 +292,8 @@ fn update_nsana_view(
     for projection in &cameras {
         let (inner, outer) = view_radii(camera_zoom(projection));
         for player in &players {
-            let colors = view_colors(&level.0, player.position, 2.0 * outer);
+            let enemies: Vec<Vec2> = walk_enemies.iter().map(|enemy| enemy.position).collect();
+            let colors = view_colors(&level.0, &enemies, player.position, 2.0 * outer);
             for (mesh, mut transform) in &mut views {
                 transform.translation.x = player.position.x;
                 transform.translation.y = player.position.y;
@@ -381,7 +403,7 @@ mod tests {
         for column in 0..10 {
             level.set_tile(column, 9, Tile::Ground);
         }
-        let colors = view_colors(&level, center_of(4, 5), 1000.0);
+        let colors = view_colors(&level, &[], center_of(4, 5), 1000.0);
         assert_eq!(colors.len(), 360);
         // Looking down, the character sees the ground; looking up, nothing
         assert_eq!(

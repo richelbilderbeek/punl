@@ -20,7 +20,37 @@ PLAYER = (
     'L9 15 L8 12 L7 15 L4.5 15 L6 10.5 L6 8.5 L3.5 10 L2.5 8.5 L6 5.5 Z"/>'
 )
 
-WALK_ENEMY = '<path d="M1.5 10 Q1.5 1.5 8 1.5 Q14.5 1.5 14.5 10 L11 10 L12.5 14.5 L9 14.5 L8 12 L7 14.5 L3.5 14.5 L5 10 Z"/>'
+# The walk_enemy is made of horizontal and vertical lines only.
+# These are the corners of its outline, going around
+WALK_ENEMY_CORNERS = [
+    (4, 2), (12, 2), (12, 4), (14, 4), (14, 10), (11, 10), (11, 12), (13, 12), (13, 14),
+    (9, 14), (9, 12), (7, 12), (7, 14), (3, 14), (3, 12), (5, 12), (5, 10), (2, 10), (2, 4), (4, 4),
+]
+
+# Enemies have their own colors: purple.
+# Unlike blocks, their horizontal lines are darker than their vertical lines
+WALK_ENEMY_COLOR = "#c040ff"
+WALK_ENEMY_HORIZONTAL_COLOR = "#8020c0"
+
+
+def split_outline(corners):
+    """The horizontal and the vertical lines of a closed outline, as SVG path data"""
+    horizontal, vertical = [], []
+    for (x1, y1), (x2, y2) in zip(corners, corners[1:] + corners[:1]):
+        line = f"M{x1} {y1} L{x2} {y2}"
+        (horizontal if y1 == y2 else vertical).append(line)
+    return " ".join(horizontal), " ".join(vertical)
+
+
+def walk_enemy_outline():
+    horizontal, vertical = split_outline(WALK_ENEMY_CORNERS)
+    return (
+        f'<path class="horizontal" stroke="{WALK_ENEMY_HORIZONTAL_COLOR}" stroke-linecap="square" d="{horizontal}"/>'
+        f'<path class="vertical" stroke-linecap="square" d="{vertical}"/>'
+    )
+
+
+WALK_ENEMY = walk_enemy_outline()
 
 def lighter(color, amount=0.35):
     """A lighter version of a color such as '#c06020', mixed with white"""
@@ -58,7 +88,7 @@ TILES = [
     ("pipe_left", "#00a800", outline("#00a800", None, "M3 0 L3 16")),
     ("pipe_right", "#007850", outline("#007850", None, "M13 0 L13 16")),
     ("player_start", "#ff40ff", PLAYER),
-    ("walk_enemy", "#ffa040", WALK_ENEMY),
+    ("walk_enemy", WALK_ENEMY_COLOR, WALK_ENEMY),
 ]
 
 
@@ -101,7 +131,7 @@ def write(path, text):
 def main():
     tiles = "\n".join(group(color, shapes, index * SIZE, name) for index, (name, color, shapes) in enumerate(TILES))
     player = svg(SIZE, SIZE, player_with_track())
-    walk_enemy = svg(SIZE, SIZE, group("#ffa040", WALK_ENEMY))
+    walk_enemy = svg(SIZE, SIZE, group(WALK_ENEMY_COLOR, WALK_ENEMY))
     write("assets/levels/tileset.svg", svg(SIZE * len(TILES), SIZE, tiles))
     write("assets/sprites/player.svg", player)
     write("assets/sprites/walk_enemy.svg", walk_enemy)

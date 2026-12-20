@@ -42,14 +42,14 @@ Requirements that are no longer needed are removed.
   and the darker color when it sees a vertical outline
 - [x] The Nsana View is the default and only view.
   Only in debug mode is the regular view shown
-- [ ] The Nsana View also sees enemies, with the same rules as tiles
+- [x] The Nsana View also sees enemies, with the same rules as tiles
 
 ## Enemies and items
 
-- [ ] Enemies have a distinct color, such as blue, purple or magenta
-- [ ] Enemies consist of vertical and horizontal lines only:
+- [x] Enemies have a distinct color, such as blue, purple or magenta
+- [x] Enemies consist of vertical and horizontal lines only:
   the walk_enemy has a sprite made of blocks
-- [ ] The horizontal parts of enemies are darker than their vertical parts
+- [x] The horizontal parts of enemies are darker than their vertical parts
   (the opposite of blocks)
 - [ ] A question block produces an item when bumped from below,
   as in a famous platform game
@@ -79,6 +79,10 @@ Requirements that are no longer needed are removed.
   so that the player seems to drive itself
 - [x] The colors of the track move smoothly around the player,
   with twice as long parts of one color
+- [ ] The parts of one color of the track are twice as long again
+- [ ] When the player moves 10 pixels to the right,
+  its outline moves 10 pixels clockwise
+- [ ] The game is zoomed in so that the player fills half of the screen's height
 
 ## Images and text
 
