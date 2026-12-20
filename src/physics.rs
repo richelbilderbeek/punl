@@ -16,8 +16,8 @@ pub const WALK_SPEED: f32 = 90.0;
 pub const JUMP_SPEED: f32 = 370.0;
 /// Upwards speed after stomping an enemy, in pixels per second
 pub const BOUNCE_SPEED: f32 = 200.0;
-/// Walking speed of a goomba, in pixels per second
-pub const GOOMBA_SPEED: f32 = 30.0;
+/// Walking speed of a walk_enemy, in pixels per second
+pub const WALK_ENEMY_SPEED: f32 = 30.0;
 
 /// Something that moves and collides with the level
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
@@ -184,7 +184,7 @@ pub fn contact(player: &Body, enemy: &Body) -> Contact {
 
 /// Move a walking enemy: it turns around when it walks into a wall
 pub fn walk_step(body: &mut Body, direction: &mut f32, level: &Level, delta_seconds: f32) {
-    body.velocity.x = *direction * GOOMBA_SPEED;
+    body.velocity.x = *direction * WALK_ENEMY_SPEED;
     if step(body, level, delta_seconds).hit_wall {
         *direction = -*direction;
     }

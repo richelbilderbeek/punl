@@ -1,4 +1,4 @@
-//! Super Nsana Brothers: a Super Mario Bros-like platformer made with Bevy.
+//! Super Nsana Brothers: a platformer like a famous platform game made with Bevy.
 
 pub mod about;
 pub mod app_state;
@@ -31,7 +31,7 @@ impl Plugin for GamePlugin {
     }
 }
 
-/// Spawn a camera that shows the height of the original game
+/// Spawn a camera that shows the height of a famous platform game
 fn spawn_camera(mut commands: Commands) {
     commands.spawn((
         Camera2d,

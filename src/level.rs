@@ -21,7 +21,7 @@ pub enum Tile {
     FlagTop,
     Castle,
     PlayerStart,
-    Goomba,
+    WalkEnemy,
 }
 
 impl Tile {
@@ -40,7 +40,7 @@ impl Tile {
         Tile::FlagTop,
         Tile::Castle,
         Tile::PlayerStart,
-        Tile::Goomba,
+        Tile::WalkEnemy,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -95,7 +95,7 @@ impl Tile {
             Tile::FlagTop => "flag top",
             Tile::Castle => "castle",
             Tile::PlayerStart => "player start",
-            Tile::Goomba => "goomba",
+            Tile::WalkEnemy => "walk_enemy",
         }
     }
 }

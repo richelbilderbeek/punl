@@ -12,7 +12,7 @@ pub struct GameAssets {
     pub tileset: Handle<Image>,
     pub tileset_layout: Handle<TextureAtlasLayout>,
     pub player: Handle<Image>,
-    pub goomba: Handle<Image>,
+    pub walk_enemy: Handle<Image>,
 }
 
 /// Load the images
@@ -29,7 +29,7 @@ pub fn load_assets(
         tileset: asset_server.load("levels/tileset.svg"),
         tileset_layout: layouts.add(layout),
         player: asset_server.load("sprites/player.svg"),
-        goomba: asset_server.load("sprites/goomba.svg"),
+        walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
     });
 }
 

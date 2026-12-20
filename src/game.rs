@@ -12,9 +12,9 @@ use crate::svg::{OutlinedText, TEXT_COLOR, outlined_text, outlined_text_image};
 use bevy::prelude::*;
 use std::path::PathBuf;
 
-/// The width of the visible part of a level, in pixels, as in the original
+/// The width of the visible part of a level, in pixels, as in a famous platform game
 pub const VIEW_WIDTH: f32 = 256.0;
-/// The height of the visible part of a level, in pixels, as in the original
+/// The height of the visible part of a level, in pixels, as in a famous platform game
 pub const VIEW_HEIGHT: f32 = 240.0;
 /// Enemies start moving when they are this close to the player, in pixels
 pub const ACTIVATION_DISTANCE: f32 = VIEW_WIDTH;
@@ -31,7 +31,7 @@ pub struct Player {
 
 /// A walking enemy
 #[derive(Component, Debug)]
-pub struct Goomba {
+pub struct WalkEnemy {
     /// -1.0 for walking left, 1.0 for walking right
     pub direction: f32,
 }
@@ -82,7 +82,7 @@ impl Plugin for GamePlayPlugin {
                     (
                         player_controls,
                         move_player,
-                        move_goombas,
+                        move_walk_enemies,
                         enemy_contacts,
                         check_fall_and_flag,
                     )
@@ -136,12 +136,12 @@ fn setup_level(
         ));
         level.set_tile(column, row, Tile::Empty);
     }
-    for (column, row) in level.find(Tile::Goomba) {
+    for (column, row) in level.find(Tile::WalkEnemy) {
         commands.spawn((
             DespawnOnExit(AppState::Playing),
-            Goomba { direction: -1.0 },
+            WalkEnemy { direction: -1.0 },
             Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
-            sprite_of(&assets.goomba),
+            sprite_of(&assets.walk_enemy),
             Transform::from_translation(tile_center(&level, column, row).extend(1.0)),
         ));
         level.set_tile(column, row, Tile::Empty);
@@ -207,18 +207,18 @@ fn move_player(
     }
 }
 
-fn move_goombas(
+fn move_walk_enemies(
     mut commands: Commands,
     time: Res<Time>,
     level: Res<CurrentLevel>,
     players: Query<&Body, With<Player>>,
-    mut goombas: Query<(Entity, &mut Body, &mut Goomba), Without<Player>>,
+    mut walk_enemies: Query<(Entity, &mut Body, &mut WalkEnemy), Without<Player>>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     for player in &players {
-        for (entity, mut body, mut goomba) in &mut goombas {
+        for (entity, mut body, mut walk_enemy) in &mut walk_enemies {
             if (body.position.x - player.position.x).abs() < ACTIVATION_DISTANCE {
-                walk_step(&mut body, &mut goomba.direction, &level.0, delta_seconds);
+                walk_step(&mut body, &mut walk_enemy.direction, &level.0, delta_seconds);
             }
             if body.position.y < DEATH_HEIGHT {
                 commands.entity(entity).despawn();
@@ -232,11 +232,11 @@ fn enemy_contacts(
     mut score: ResMut<Score>,
     mut next_state: ResMut<NextState<AppState>>,
     mut players: Query<&mut Body, With<Player>>,
-    goombas: Query<(Entity, &Body), (With<Goomba>, Without<Player>)>,
+    walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
 ) {
     for mut player in &mut players {
-        for (entity, goomba) in &goombas {
-            match contact(&player, goomba) {
+        for (entity, walk_enemy) in &walk_enemies {
+            match contact(&player, walk_enemy) {
                 Contact::Stomp => {
                     commands.entity(entity).despawn();
                     player.velocity.y = BOUNCE_SPEED;
