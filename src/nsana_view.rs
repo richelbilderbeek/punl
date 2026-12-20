@@ -560,4 +560,19 @@ mod tests {
                 < vertical.red + vertical.green + vertical.blue
         );
     }
+
+    #[test]
+    fn character_sees_10_blocks_far() {
+        assert_eq!(SIGHT_DISTANCE, 10.0 * TILE_SIZE);
+        let mut level = Level::new(30, 3);
+        let origin = crate::physics::tile_center(&level, 0, 1);
+        // A block whose near side is 10 blocks away can be seen, one further cannot
+        level.set_tile(10, 1, Tile::Brick);
+        let colors = view_colors(&level, &[], origin, SIGHT_DISTANCE);
+        assert_ne!(colors[0], NOTHING_COLOR);
+        level.set_tile(10, 1, Tile::Empty);
+        level.set_tile(12, 1, Tile::Brick);
+        let colors = view_colors(&level, &[], origin, SIGHT_DISTANCE);
+        assert_eq!(colors[0], NOTHING_COLOR);
+    }
 }
