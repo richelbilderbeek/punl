@@ -4,9 +4,9 @@ use bevy::asset::io::Reader;
 use bevy::asset::{AssetLoader, LoadContext, RenderAssetUsages};
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
+use resvg::tiny_skia;
 use resvg::usvg::fontdb::Database;
 use resvg::usvg::{FontdbResolver, Options, Resolvers, Tree};
-use resvg::tiny_skia;
 use std::sync::LazyLock;
 
 /// SVG images are drawn at this many pixels per SVG unit,
@@ -64,24 +64,71 @@ fn pixmap_to_image(pixmap: &tiny_skia::Pixmap) -> Image {
 
 /// Draw an SVG document as an image, with `scale` pixels per SVG unit
 pub fn svg_to_image(svg: &[u8], scale: f32) -> Result<Image, String> {
-        todo!()
-    }
+    let tree = parse(svg)?;
+    let size = tree.size();
+    let mut pixmap = new_pixmap(size.width() * scale, size.height() * scale);
+    resvg::render(
+        &tree,
+        tiny_skia::Transform::from_scale(scale, scale),
+        &mut pixmap.as_mut(),
+    );
+    Ok(pixmap_to_image(&pixmap))
+}
 
 /// Make text safe to put in an SVG document
 fn escape_xml(text: &str) -> String {
-        todo!()
-    }
+    text.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+}
 
 /// The SVG document of centered text, of which only the outlines are drawn
 pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
-        todo!()
-    }
+    let line_height = font_size * 1.3;
+    let lines: Vec<&str> = text.lines().collect();
+    let width = font_size
+        * lines
+            .iter()
+            .map(|line| line.chars().count())
+            .max()
+            .unwrap_or(0) as f32;
+    let height = line_height * (lines.len() as f32 + 1.0);
+    let texts: String = lines
+        .iter()
+        .enumerate()
+        .map(|(index, line)| {
+            format!(
+                r#"<text x="{x}" y="{y}">{line}</text>"#,
+                x = width / 2.0,
+                y = line_height * (index as f32 + 1.0),
+                line = escape_xml(line)
+            )
+        })
+        .collect();
+    format!(
+        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><g font-family="DejaVu Sans" font-weight="bold" font-size="{font_size}" text-anchor="middle" fill="none" stroke="{color}" stroke-width="{stroke_width}">{texts}</g></svg>"#,
+        width = width.max(1.0),
+        height = height,
+        stroke_width = font_size / 16.0,
+    )
+}
 
 /// An image of centered text, of which only the outlines are drawn,
 /// cut to the size of the text
 pub fn outlined_text_image(text: &str, font_size: f32, color: &str) -> Image {
-        todo!()
-    }
+    let svg = outlined_text_svg(text, font_size, color);
+    let tree = parse(svg.as_bytes()).expect("The text SVG is valid");
+    let Some(bounds) = tree.root().abs_stroke_bounding_box() else {
+        return pixmap_to_image(&new_pixmap(1.0, 1.0));
+    };
+    let mut pixmap = new_pixmap(bounds.width(), bounds.height());
+    resvg::render(
+        &tree,
+        tiny_skia::Transform::from_translate(-bounds.x(), -bounds.y()),
+        &mut pixmap.as_mut(),
+    );
+    pixmap_to_image(&pixmap)
+}
 
 /// Text that is shown as outlines
 #[derive(Component, Debug, Clone, PartialEq)]
@@ -197,10 +244,18 @@ mod tests {
     #[test]
     fn svg_files_are_loaded_as_images() {
         let mut app = test_app();
-        let handle: Handle<Image> = app.world().resource::<AssetServer>().load("sprites/player.svg");
+        let handle: Handle<Image> = app
+            .world()
+            .resource::<AssetServer>()
+            .load("sprites/player.svg");
         for _ in 0..1000 {
             app.update();
-            if app.world().resource::<Assets<Image>>().get(&handle).is_some() {
+            if app
+                .world()
+                .resource::<Assets<Image>>()
+                .get(&handle)
+                .is_some()
+            {
                 break;
             }
             std::thread::sleep(std::time::Duration::from_millis(1));

@@ -23,7 +23,8 @@ pub fn load_assets(
 ) {
     let tile_count = Tile::ALL.len() as u32 - 1;
     let tile_pixels = (TILE_SIZE * SVG_SCALE) as u32;
-    let layout = TextureAtlasLayout::from_grid(UVec2::splat(tile_pixels), tile_count, 1, None, None);
+    let layout =
+        TextureAtlasLayout::from_grid(UVec2::splat(tile_pixels), tile_count, 1, None, None);
     commands.insert_resource(GameAssets {
         tileset: asset_server.load("levels/tileset.svg"),
         tileset_layout: layouts.add(layout),

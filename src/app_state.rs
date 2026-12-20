@@ -13,14 +13,20 @@ pub enum AppState {
 }
 
 /// Go back to the main menu when Escape, Enter or Space is pressed
-pub fn return_to_menu(keys: Res<ButtonInput<KeyCode>>, mut next_state: ResMut<NextState<AppState>>) {
+pub fn return_to_menu(
+    keys: Res<ButtonInput<KeyCode>>,
+    mut next_state: ResMut<NextState<AppState>>,
+) {
     if keys.any_just_pressed([KeyCode::Escape, KeyCode::Enter, KeyCode::Space]) {
         next_state.set(AppState::Menu);
     }
 }
 
 /// Go back to the main menu when Escape is pressed
-pub fn escape_to_menu(keys: Res<ButtonInput<KeyCode>>, mut next_state: ResMut<NextState<AppState>>) {
+pub fn escape_to_menu(
+    keys: Res<ButtonInput<KeyCode>>,
+    mut next_state: ResMut<NextState<AppState>>,
+) {
     if keys.just_pressed(KeyCode::Escape) {
         next_state.set(AppState::Menu);
     }

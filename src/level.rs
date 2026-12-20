@@ -219,7 +219,10 @@ mod tests {
     use super::*;
 
     fn temp_path(name: &str) -> std::path::PathBuf {
-        std::env::temp_dir().join(format!("super_nsana_brothers_{}_{name}", std::process::id()))
+        std::env::temp_dir().join(format!(
+            "super_nsana_brothers_{}_{name}",
+            std::process::id()
+        ))
     }
 
     #[test]
@@ -362,6 +365,10 @@ mod tests {
 
     #[test]
     fn saved_levels_use_the_svg_tileset() {
-        assert!(Level::new(1, 1).to_tmx().contains(r#"source="tileset.svg""#));
+        assert!(
+            Level::new(1, 1)
+                .to_tmx()
+                .contains(r#"source="tileset.svg""#)
+        );
     }
 }

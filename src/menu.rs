@@ -15,15 +15,15 @@ pub enum MenuItem {
 }
 
 impl MenuItem {
-    pub const ALL: [MenuItem; 3] = [
-        MenuItem::Start,
-        MenuItem::About,
-        MenuItem::Quit,
-    ];
+    pub const ALL: [MenuItem; 3] = [MenuItem::Start, MenuItem::About, MenuItem::Quit];
 
     /// The text shown on the menu button
     pub fn label(self) -> &'static str {
-        todo!()
+        match self {
+            MenuItem::Start => "Start",
+            MenuItem::About => "About",
+            MenuItem::Quit => "Quit",
+        }
     }
 }
 
@@ -35,21 +35,21 @@ pub struct Menu {
 
 impl Menu {
     pub fn selected(&self) -> MenuItem {
-        todo!()
+        MenuItem::ALL[self.selected_index]
     }
 
     pub fn select(&mut self, item: MenuItem) {
-        todo!()
+        self.selected_index = MenuItem::ALL.iter().position(|&i| i == item).unwrap();
     }
 
     /// Select the item below, going to the top after the bottom item
     pub fn select_next(&mut self) {
-        todo!()
+        self.selected_index = (self.selected_index + 1) % MenuItem::ALL.len();
     }
 
     /// Select the item above, going to the bottom after the top item
     pub fn select_previous(&mut self) {
-        todo!()
+        self.selected_index = (self.selected_index + MenuItem::ALL.len() - 1) % MenuItem::ALL.len();
     }
 }
 
@@ -79,11 +79,44 @@ impl Plugin for MenuPlugin {
 }
 
 fn spawn_menu(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
-        todo!()
+    let title = outlined_text(&mut images, "Super Nsana Brothers", 48.0);
+    let mut labels = Vec::new();
+    for item in MenuItem::ALL {
+        labels.push(outlined_text(&mut images, item.label(), 32.0));
     }
+    commands
+        .spawn(screen(AppState::Menu, Color::BLACK))
+        .with_children(|parent| {
+            parent.spawn(title);
+            for (item, label) in MenuItem::ALL.into_iter().zip(labels) {
+                parent
+                    .spawn((
+                        Button,
+                        Hovered::default(),
+                        MenuButton(item),
+                        Node {
+                            width: px(240),
+                            height: px(56),
+                            border: UiRect::all(px(3)),
+                            justify_content: JustifyContent::Center,
+                            align_items: AlignItems::Center,
+                            ..default()
+                        },
+                        BorderColor::all(NORMAL_COLOR),
+                    ))
+                    .with_children(|button| {
+                        button.spawn(label);
+                    });
+            }
+        });
+}
 
 /// Do what a menu item is for
-fn activate_item(item: MenuItem, next_state: &mut NextState<AppState>, exit: &mut MessageWriter<AppExit>) {
+fn activate_item(
+    item: MenuItem,
+    next_state: &mut NextState<AppState>,
+    exit: &mut MessageWriter<AppExit>,
+) {
     match item {
         MenuItem::Start => next_state.set(AppState::Playing),
         MenuItem::About => next_state.set(AppState::About),
@@ -111,7 +144,10 @@ fn menu_keyboard(
 }
 
 /// Select the button under the mouse pointer
-fn select_hovered(buttons: Query<(&Hovered, &MenuButton), Changed<Hovered>>, mut menu: ResMut<Menu>) {
+fn select_hovered(
+    buttons: Query<(&Hovered, &MenuButton), Changed<Hovered>>,
+    mut menu: ResMut<Menu>,
+) {
     for (hovered, button) in &buttons {
         if hovered.0 {
             menu.select(button.0);
@@ -182,7 +218,10 @@ mod tests {
         let mut app = test_app();
         let mut query = app.world_mut().query::<&crate::svg::OutlinedText>();
         let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
-        assert_eq!(texts, vec!["Super Nsana Brothers", "Start", "About", "Quit"]);
+        assert_eq!(
+            texts,
+            vec!["Super Nsana Brothers", "Start", "About", "Quit"]
+        );
     }
 
     fn selected_item(app: &App) -> MenuItem {
@@ -204,7 +243,11 @@ mod tests {
         press(&mut app, KeyCode::ArrowDown);
         let mut query = app.world_mut().query::<(&MenuButton, &BorderColor)>();
         for (button, color) in query.iter(app.world()) {
-            let expected = if button.0 == MenuItem::About { SELECTED_COLOR } else { NORMAL_COLOR };
+            let expected = if button.0 == MenuItem::About {
+                SELECTED_COLOR
+            } else {
+                NORMAL_COLOR
+            };
             assert_eq!(*color, BorderColor::all(expected));
         }
     }

@@ -313,18 +313,48 @@ mod tests {
     fn touches_tile_detects_the_flag() {
         let mut level = floor_level();
         level.set_tile(5, 3, Tile::FlagPole);
-        assert!(touches_tile(&level, &player_at(85.0, 24.0), &[Tile::FlagPole]));
-        assert!(!touches_tile(&level, &player_at(40.0, 24.0), &[Tile::FlagPole]));
+        assert!(touches_tile(
+            &level,
+            &player_at(85.0, 24.0),
+            &[Tile::FlagPole]
+        ));
+        assert!(!touches_tile(
+            &level,
+            &player_at(40.0, 24.0),
+            &[Tile::FlagPole]
+        ));
     }
 
     #[test]
     fn controls_set_walking_speed() {
         let mut velocity = Vec2::ZERO;
-        apply_controls(&mut velocity, Controls { right: true, ..default_controls() }, true);
+        apply_controls(
+            &mut velocity,
+            Controls {
+                right: true,
+                ..default_controls()
+            },
+            true,
+        );
         assert_eq!(velocity.x, WALK_SPEED);
-        apply_controls(&mut velocity, Controls { left: true, ..default_controls() }, true);
+        apply_controls(
+            &mut velocity,
+            Controls {
+                left: true,
+                ..default_controls()
+            },
+            true,
+        );
         assert_eq!(velocity.x, -WALK_SPEED);
-        apply_controls(&mut velocity, Controls { left: true, right: true, jump: false }, true);
+        apply_controls(
+            &mut velocity,
+            Controls {
+                left: true,
+                right: true,
+                jump: false,
+            },
+            true,
+        );
         assert_eq!(velocity.x, 0.0);
     }
 
@@ -335,7 +365,10 @@ mod tests {
     #[test]
     fn can_only_jump_from_the_ground() {
         let mut velocity = Vec2::ZERO;
-        let jump = Controls { jump: true, ..default_controls() };
+        let jump = Controls {
+            jump: true,
+            ..default_controls()
+        };
         apply_controls(&mut velocity, jump, false);
         assert_eq!(velocity.y, 0.0);
         apply_controls(&mut velocity, jump, true);

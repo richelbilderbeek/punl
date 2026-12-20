@@ -15,7 +15,9 @@ pub fn test_app() -> App {
         .init_asset::<Image>()
         .init_asset::<TextureAtlasLayout>()
         .init_resource::<ButtonInput<KeyCode>>()
-        .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(20)))
+        .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(
+            20,
+        )))
         .add_plugins(GamePlugin);
     app.update();
     app
@@ -37,7 +39,9 @@ pub fn state(app: &App) -> AppState {
 
 /// Go to a screen
 pub fn go_to(app: &mut App, state: AppState) {
-    app.world_mut().resource_mut::<NextState<AppState>>().set(state);
+    app.world_mut()
+        .resource_mut::<NextState<AppState>>()
+        .set(state);
     app.update();
 }
 
@@ -50,7 +54,9 @@ pub fn press(app: &mut App, key: KeyCode) {
 
 /// Press a key and keep it pressed for one update
 pub fn hold(app: &mut App, key: KeyCode) {
-    app.world_mut().resource_mut::<ButtonInput<KeyCode>>().press(key);
+    app.world_mut()
+        .resource_mut::<ButtonInput<KeyCode>>()
+        .press(key);
     app.update();
 }
 

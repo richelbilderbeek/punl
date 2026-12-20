@@ -1,14 +1,14 @@
 //! Playing a level.
 
+use crate::MainCamera;
 use crate::app_state::{AppState, escape_to_menu, return_to_menu, screen};
 use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of};
 use crate::level::{Level, TILE_SIZE, Tile, level_path};
-use crate::svg::{OutlinedText, TEXT_COLOR, outlined_text, outlined_text_image};
 use crate::physics::{
-    BOUNCE_SPEED, Body, Contact, Controls, apply_controls, contact, step, tile_center, touches_tile,
-    walk_step,
+    BOUNCE_SPEED, Body, Contact, Controls, apply_controls, contact, step, tile_center,
+    touches_tile, walk_step,
 };
-use crate::MainCamera;
+use crate::svg::{OutlinedText, TEXT_COLOR, outlined_text, outlined_text_image};
 use bevy::prelude::*;
 use std::path::PathBuf;
 
@@ -59,7 +59,7 @@ pub struct Score {
 
 impl Score {
     pub fn text(&self) -> String {
-        todo!()
+        format!("SCORE {:06}   COINS {:02}", self.points, self.coins)
     }
 }
 
@@ -100,7 +100,10 @@ impl Plugin for GamePlayPlugin {
                     .run_if(in_state(AppState::Playing))
                     .run_if(resource_exists::<CurrentLevel>),
             )
-            .add_systems(Update, return_to_menu.run_if(in_state(AppState::LevelComplete)));
+            .add_systems(
+                Update,
+                return_to_menu.run_if(in_state(AppState::LevelComplete)),
+            );
     }
 }
 
@@ -114,8 +117,53 @@ fn setup_level(
     mut next_state: ResMut<NextState<AppState>>,
     mut cameras: Query<&mut Transform, With<MainCamera>>,
 ) {
-        todo!()
+    let mut level = match Level::load(&level_path.0) {
+        Ok(level) => level,
+        Err(error) => {
+            error!("Cannot load level {}: {error}", level_path.0.display());
+            next_state.set(AppState::Menu);
+            return;
+        }
+    };
+    *score = Score::default();
+    for (column, row) in level.find(Tile::PlayerStart) {
+        commands.spawn((
+            DespawnOnExit(AppState::Playing),
+            Player::default(),
+            Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
+            sprite_of(&assets.player),
+            Transform::from_translation(tile_center(&level, column, row).extend(2.0)),
+        ));
+        level.set_tile(column, row, Tile::Empty);
     }
+    for (column, row) in level.find(Tile::Goomba) {
+        commands.spawn((
+            DespawnOnExit(AppState::Playing),
+            Goomba { direction: -1.0 },
+            Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
+            sprite_of(&assets.goomba),
+            Transform::from_translation(tile_center(&level, column, row).extend(1.0)),
+        ));
+        level.set_tile(column, row, Tile::Empty);
+    }
+    spawn_tiles(&mut commands, &level, &assets, AppState::Playing);
+    for mut camera in &mut cameras {
+        camera.translation.x = VIEW_WIDTH / 2.0;
+        camera.translation.y = VIEW_HEIGHT / 2.0;
+    }
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        ScoreText,
+        outlined_text(&mut images, &score.text(), SCORE_FONT_SIZE),
+        Node {
+            position_type: PositionType::Absolute,
+            left: px(16),
+            top: px(8),
+            ..default()
+        },
+    ));
+    commands.insert_resource(CurrentLevel(level));
+}
 
 fn remove_level(mut commands: Commands) {
     commands.remove_resource::<CurrentLevel>();
@@ -123,8 +171,12 @@ fn remove_level(mut commands: Commands) {
 
 /// The controls from the keys pressed
 pub fn read_controls(keys: &ButtonInput<KeyCode>) -> Controls {
-        todo!()
+    Controls {
+        left: keys.any_pressed([KeyCode::ArrowLeft, KeyCode::KeyA]),
+        right: keys.any_pressed([KeyCode::ArrowRight, KeyCode::KeyD]),
+        jump: keys.any_pressed([KeyCode::Space, KeyCode::ArrowUp, KeyCode::KeyW]),
     }
+}
 
 fn player_controls(keys: Res<ButtonInput<KeyCode>>, mut players: Query<(&mut Body, &Player)>) {
     let controls = read_controls(&keys);
@@ -146,7 +198,9 @@ fn move_player(
         if let Some((column, row)) = result.bumped
             && level.0.tile(column, row) == Tile::Question
         {
-            level.0.set_tile(column as usize, row as usize, Tile::HardBlock);
+            level
+                .0
+                .set_tile(column as usize, row as usize, Tile::HardBlock);
             score.coins += 1;
             score.points += 200;
         }
@@ -235,8 +289,10 @@ fn face_walking_direction(mut players: Query<(&Body, &mut Sprite), With<Player>>
 /// The horizontal camera position: it follows the player,
 /// but never goes back and stays within the level
 pub fn camera_x(current_x: f32, player_x: f32, level_width: usize) -> f32 {
-        todo!()
-    }
+    let min_x = VIEW_WIDTH / 2.0;
+    let max_x = (level_width as f32 * TILE_SIZE - VIEW_WIDTH / 2.0).max(min_x);
+    player_x.max(current_x).clamp(min_x, max_x)
+}
 
 /// Move the camera with the player. The player cannot walk out of view to the left.
 fn follow_player(
@@ -273,7 +329,11 @@ fn update_score_text(
 #[derive(Component)]
 pub struct LevelCompleteText;
 
-fn spawn_level_complete(mut commands: Commands, mut images: ResMut<Assets<Image>>, score: Res<Score>) {
+fn spawn_level_complete(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    score: Res<Score>,
+) {
     let text = format!(
         "Level complete!\n\n{}\n\nPress Enter to go back to the menu",
         score.text()
@@ -318,7 +378,10 @@ mod tests {
     }
 
     fn player_body(app: &mut App) -> Body {
-        *app.world_mut().query_filtered::<&Body, With<Player>>().single(app.world()).unwrap()
+        *app.world_mut()
+            .query_filtered::<&Body, With<Player>>()
+            .single(app.world())
+            .unwrap()
     }
 
     fn set_player_body(app: &mut App, body: Body) {
@@ -333,7 +396,10 @@ mod tests {
 
     #[test]
     fn score_text_shows_points_and_coins() {
-        let score = Score { points: 300, coins: 2 };
+        let score = Score {
+            points: 300,
+            coins: 2,
+        };
         assert_eq!(score.text(), "SCORE 000300   COINS 02");
     }
 
@@ -403,12 +469,23 @@ mod tests {
         }
         release(&mut app, KeyCode::Space);
         let score = *app.world().resource::<Score>();
-        assert_eq!(score, Score { points: 200, coins: 1 });
-        assert_eq!(app.world().resource::<CurrentLevel>().0.tile(2, 9), Tile::HardBlock);
+        assert_eq!(
+            score,
+            Score {
+                points: 200,
+                coins: 1
+            }
+        );
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(2, 9),
+            Tile::HardBlock
+        );
     }
 
     fn score_text(app: &mut App) -> String {
-        let mut query = app.world_mut().query_filtered::<&OutlinedText, With<ScoreText>>();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&OutlinedText, With<ScoreText>>();
         query.single(app.world()).unwrap().0.clone()
     }
 
@@ -546,6 +623,13 @@ mod tests {
         keys.press(KeyCode::KeyD);
         keys.press(KeyCode::KeyW);
         let controls = read_controls(&keys);
-        assert_eq!(controls, Controls { left: false, right: true, jump: true });
+        assert_eq!(
+            controls,
+            Controls {
+                left: false,
+                right: true,
+                jump: true
+            }
+        );
     }
 }

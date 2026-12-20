@@ -34,8 +34,13 @@ impl Plugin for AboutPlugin {
 }
 
 fn spawn_about(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
-        todo!()
-    }
+    let text = outlined_text(&mut images, ABOUT_TEXT, 22.0);
+    commands
+        .spawn(screen(AppState::About, Color::BLACK))
+        .with_children(|parent| {
+            parent.spawn((AboutText, text));
+        });
+}
 
 #[cfg(test)]
 mod tests {
@@ -47,7 +52,9 @@ mod tests {
     fn about_screen_shows_the_about_text() {
         let mut app = test_app();
         go_to(&mut app, AppState::About);
-        let mut query = app.world_mut().query_filtered::<&OutlinedText, With<AboutText>>();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&OutlinedText, With<AboutText>>();
         let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
         assert_eq!(texts, vec![ABOUT_TEXT.to_string()]);
     }
