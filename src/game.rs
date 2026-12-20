@@ -27,6 +27,11 @@ pub const MIN_ZOOM: f32 = 0.25;
 /// The biggest zoom: things are shown at most this many times smaller
 pub const MAX_ZOOM: f32 = 4.0;
 
+/// Everything that is not shown in the Nsana View: the tiles and the enemies.
+/// It is only shown in debug mode
+#[derive(Component)]
+pub struct RegularView;
+
 /// The player
 #[derive(Component, Debug, Default)]
 pub struct Player {
@@ -345,6 +350,53 @@ mod tests {
             Projection::Orthographic(orthographic) => orthographic.scale,
             _ => panic!("The camera must have an orthographic projection"),
         }
+    }
+
+    fn regular_view_visibility(app: &mut App) -> Visibility {
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&Visibility, With<RegularView>>();
+        *query.single(app.world()).unwrap()
+    }
+
+    #[test]
+    fn regular_view_is_hidden_in_normal_mode() {
+        let mut app = play(&small_level());
+        app.update();
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
+    }
+
+    #[test]
+    fn debug_mode_shows_the_regular_view() {
+        let mut app = play(&small_level());
+        press(&mut app, KeyCode::F1);
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
+        press(&mut app, KeyCode::F1);
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
+    }
+
+    #[test]
+    fn tiles_and_enemies_are_part_of_the_regular_view() {
+        let mut app = play(&small_level());
+        let root = app
+            .world_mut()
+            .query_filtered::<Entity, With<RegularView>>()
+            .single(app.world())
+            .unwrap();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&ChildOf, Or<(With<TileCell>, With<WalkEnemy>)>>();
+        let parents: Vec<Entity> = query
+            .iter(app.world())
+            .map(|child_of| child_of.parent())
+            .collect();
+        assert_eq!(parents.len(), 40 * 15 + 1);
+        assert!(parents.iter().all(|&parent| parent == root));
+        // The player is not part of the regular view: it is always shown
+        let mut query = app
+            .world_mut()
+            .query_filtered::<Option<&ChildOf>, With<Player>>();
+        assert!(query.single(app.world()).unwrap().is_none());
     }
 
     #[test]
