@@ -1,6 +1,5 @@
 //! A level: a grid of tiles, loaded from and saved to a Tiled map.
 
-#[allow(unused_imports)]
 use std::path::Path;
 
 /// The width and height of a tile, in pixels
@@ -59,17 +58,45 @@ impl Tile {
 
     /// The index of the tile in the tileset image, if it has an image
     pub fn atlas_index(self) -> Option<usize> {
-        todo!()
+        match self.gid() {
+            0 => None,
+            gid => Some(gid as usize - 1),
+        }
     }
 
     /// Can a player or enemy stand on this tile?
     pub fn is_solid(self) -> bool {
-        todo!()
+        matches!(
+            self,
+            Tile::Ground
+                | Tile::Brick
+                | Tile::Question
+                | Tile::HardBlock
+                | Tile::PipeTopLeft
+                | Tile::PipeTopRight
+                | Tile::PipeLeft
+                | Tile::PipeRight
+        )
     }
 
     /// A human-readable name, as shown in the level editor
     pub fn name(self) -> &'static str {
-        todo!()
+        match self {
+            Tile::Empty => "empty",
+            Tile::Ground => "ground",
+            Tile::Brick => "brick",
+            Tile::Question => "question block",
+            Tile::HardBlock => "hard block",
+            Tile::PipeTopLeft => "pipe top left",
+            Tile::PipeTopRight => "pipe top right",
+            Tile::PipeLeft => "pipe left",
+            Tile::PipeRight => "pipe right",
+            Tile::FlagPole => "flag pole",
+            Tile::FlagTop => "flag top",
+            Tile::Castle => "castle",
+            Tile::PlayerStart => "player start",
+            Tile::Goomba => "goomba",
+        }
     }
 }
 
@@ -84,45 +111,98 @@ pub struct Level {
 impl Level {
     /// Create an empty level
     pub fn new(width: usize, height: usize) -> Self {
-        todo!()
+        Level {
+            width,
+            height,
+            tiles: vec![Tile::Empty; width * height],
+        }
     }
 
     pub fn width(&self) -> usize {
-        todo!()
+        self.width
     }
 
     pub fn height(&self) -> usize {
-        todo!()
+        self.height
     }
 
     /// The tile at a column and row. Outside of the level, tiles are empty.
     pub fn tile(&self, column: i32, row: i32) -> Tile {
-        todo!()
+        if column < 0 || row < 0 || column as usize >= self.width || row as usize >= self.height {
+            return Tile::Empty;
+        }
+        self.tiles[row as usize * self.width + column as usize]
     }
 
     /// Set the tile at a column and row. Outside of the level, nothing happens.
     pub fn set_tile(&mut self, column: usize, row: usize, tile: Tile) {
-        todo!()
+        if column < self.width && row < self.height {
+            self.tiles[row * self.width + column] = tile;
+        }
     }
 
     /// The columns and rows of all tiles of a kind, row by row
     pub fn find(&self, tile: Tile) -> Vec<(usize, usize)> {
-        todo!()
+        (0..self.height)
+            .flat_map(|row| (0..self.width).map(move |column| (column, row)))
+            .filter(|&(column, row)| self.tile(column as i32, row as i32) == tile)
+            .collect()
     }
 
     /// Load a level from a Tiled map file
     pub fn load(path: impl AsRef<Path>) -> Result<Level, String> {
-        todo!()
+        let map = tiled::Loader::new()
+            .load_tmx_map(path)
+            .map_err(|error| error.to_string())?;
+        let layer = map
+            .layers()
+            .find_map(|layer| layer.as_tile_layer())
+            .ok_or("The Tiled map has no tile layer")?;
+        let mut level = Level::new(map.width as usize, map.height as usize);
+        for row in 0..level.height {
+            for column in 0..level.width {
+                if let Some(tile) = layer.get_tile(column as i32, row as i32) {
+                    level.set_tile(column, row, Tile::from_gid(tile.id() + 1));
+                }
+            }
+        }
+        Ok(level)
     }
 
     /// The level as a Tiled map, using the tileset image `tileset.png`
     pub fn to_tmx(&self) -> String {
-        todo!()
+        let tile_count = Tile::ALL.len() - 1;
+        let rows: Vec<String> = (0..self.height)
+            .map(|row| {
+                (0..self.width)
+                    .map(|column| self.tile(column as i32, row as i32).gid().to_string())
+                    .collect::<Vec<_>>()
+                    .join(",")
+            })
+            .collect();
+        format!(
+            r#"<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="{width}" height="{height}" tilewidth="16" tileheight="16" infinite="0" nextlayerid="2" nextobjectid="1">
+ <tileset firstgid="1" name="tileset" tilewidth="16" tileheight="16" tilecount="{tile_count}" columns="{tile_count}">
+  <image source="tileset.png" width="{image_width}" height="16"/>
+ </tileset>
+ <layer id="1" name="level" width="{width}" height="{height}">
+  <data encoding="csv">
+{data}
+</data>
+ </layer>
+</map>
+"#,
+            width = self.width,
+            height = self.height,
+            image_width = tile_count * 16,
+            data = rows.join(",\n"),
+        )
     }
 
     /// Save the level as a Tiled map file
     pub fn save(&self, path: impl AsRef<Path>) -> Result<(), String> {
-        todo!()
+        std::fs::write(path, self.to_tmx()).map_err(|error| error.to_string())
     }
 }
 
