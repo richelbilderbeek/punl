@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="16" viewBox="0 0 160 16">
-<g id="ground" transform="translate(0 0)" stroke="#c06020" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="14" height="14"/></g>
-<g id="brick" transform="translate(16 0)" stroke="#ff5030" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="14" height="14"/></g>
-<g id="question" transform="translate(32 0)" stroke="#ffd000" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="14" height="14" rx="3"/></g>
-<g id="hard_block" transform="translate(48 0)" stroke="#a08060" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="14" height="14"/></g>
-<g id="pipe_top_left" transform="translate(64 0)" stroke="#00e000" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 1 L1 1 L1 7 L3 7 L3 16"/></g>
-<g id="pipe_top_right" transform="translate(80 0)" stroke="#00a060" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M0 1 L15 1 L15 7 L13 7 L13 16"/></g>
-<g id="pipe_left" transform="translate(96 0)" stroke="#80ff80" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 0 L3 16"/></g>
-<g id="pipe_right" transform="translate(112 0)" stroke="#40c0a0" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M13 0 L13 16"/></g>
+<g id="ground" transform="translate(0 0)" stroke="#c06020" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path class="horizontal" stroke="#d6986e" d="M1 1 L15 1 M1 15 L15 15"/><path class="vertical" d="M1 1 L1 15 M15 1 L15 15"/></g>
+<g id="brick" transform="translate(16 0)" stroke="#ff5030" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path class="horizontal" stroke="#ff8d78" d="M1 1 L15 1 M1 15 L15 15"/><path class="vertical" d="M1 1 L1 15 M15 1 L15 15"/></g>
+<g id="question" transform="translate(32 0)" stroke="#e0b000" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path class="horizontal" stroke="#ebcc59" d="M1 4 Q1 1 4 1 L12 1 Q15 1 15 4 M1 12 Q1 15 4 15 L12 15 Q15 15 15 12"/><path class="vertical" d="M1 4 L1 12 M15 4 L15 12"/></g>
+<g id="hard_block" transform="translate(48 0)" stroke="#a08060" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path class="horizontal" stroke="#c1ac98" d="M1 1 L15 1 M1 15 L15 15"/><path class="vertical" d="M1 1 L1 15 M15 1 L15 15"/></g>
+<g id="pipe_top_left" transform="translate(64 0)" stroke="#00e000" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path class="horizontal" stroke="#59eb59" d="M16 1 L1 1 M1 7 L3 7"/><path class="vertical" d="M1 1 L1 7 M3 7 L3 16"/></g>
+<g id="pipe_top_right" transform="translate(80 0)" stroke="#00b070" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path class="horizontal" stroke="#59cca2" d="M0 1 L15 1 M15 7 L13 7"/><path class="vertical" d="M15 1 L15 7 M13 7 L13 16"/></g>
+<g id="pipe_left" transform="translate(96 0)" stroke="#00a800" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path class="vertical" d="M3 0 L3 16"/></g>
+<g id="pipe_right" transform="translate(112 0)" stroke="#007850" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path class="vertical" d="M13 0 L13 16"/></g>
 <g id="player_start" transform="translate(128 0)" stroke="#ff40ff" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 1 L10 1 L10 5.5 L13.5 8.5 L12.5 10 L10 8.5 L10 10.5 L11.5 15 L9 15 L8 12 L7 15 L4.5 15 L6 10.5 L6 8.5 L3.5 10 L2.5 8.5 L6 5.5 Z"/></g>
 <g id="walk_enemy" transform="translate(144 0)" stroke="#ffa040" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M1.5 10 Q1.5 1.5 8 1.5 Q14.5 1.5 14.5 10 L11 10 L12.5 14.5 L9 14.5 L8 12 L7 14.5 L3.5 14.5 L5 10 Z"/></g>
 </svg>

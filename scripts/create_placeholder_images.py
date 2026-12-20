@@ -22,19 +22,41 @@ PLAYER = (
 
 WALK_ENEMY = '<path d="M1.5 10 Q1.5 1.5 8 1.5 Q14.5 1.5 14.5 10 L11 10 L12.5 14.5 L9 14.5 L8 12 L7 14.5 L3.5 14.5 L5 10 Z"/>'
 
-BLOCK = '<rect x="1" y="1" width="14" height="14"/>'
+def lighter(color, amount=0.35):
+    """A lighter version of a color such as '#c06020', mixed with white"""
+    channels = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(c + (255 - c) * amount):02x}" for c in channels)
+
+
+def outline(color, horizontal, vertical):
+    """The outline of a block: the horizontal lines are a bit lighter than the vertical lines.
+    The vertical lines have the color of the tile, set on the group of the tile"""
+    parts = []
+    if horizontal:
+        parts.append(f'<path class="horizontal" stroke="{lighter(color)}" d="{horizontal}"/>')
+    parts.append(f'<path class="vertical" d="{vertical}"/>')
+    return "".join(parts)
+
+
+BLOCK_HORIZONTAL = "M1 1 L15 1 M1 15 L15 15"
+BLOCK_VERTICAL = "M1 1 L1 15 M15 1 L15 15"
 
 # Must be in the same order as `Tile::ALL` in `src/level.rs`, without `Tile::Empty`.
-# Each tile has its own color
+# Each tile has its own color, which is the color of its vertical lines.
+# The lower part of a pipe is a bit darker than its top
 TILES = [
-    ("ground", "#c06020", BLOCK),
-    ("brick", "#ff5030", BLOCK),
-    ("question", "#ffd000", '<rect x="1" y="1" width="14" height="14" rx="3"/>'),
-    ("hard_block", "#a08060", BLOCK),
-    ("pipe_top_left", "#00e000", '<path d="M16 1 L1 1 L1 7 L3 7 L3 16"/>'),
-    ("pipe_top_right", "#00a060", '<path d="M0 1 L15 1 L15 7 L13 7 L13 16"/>'),
-    ("pipe_left", "#80ff80", '<path d="M3 0 L3 16"/>'),
-    ("pipe_right", "#40c0a0", '<path d="M13 0 L13 16"/>'),
+    ("ground", "#c06020", outline("#c06020", BLOCK_HORIZONTAL, BLOCK_VERTICAL)),
+    ("brick", "#ff5030", outline("#ff5030", BLOCK_HORIZONTAL, BLOCK_VERTICAL)),
+    ("question", "#e0b000", outline(
+        "#e0b000",
+        "M1 4 Q1 1 4 1 L12 1 Q15 1 15 4 M1 12 Q1 15 4 15 L12 15 Q15 15 15 12",
+        "M1 4 L1 12 M15 4 L15 12",
+    )),
+    ("hard_block", "#a08060", outline("#a08060", BLOCK_HORIZONTAL, BLOCK_VERTICAL)),
+    ("pipe_top_left", "#00e000", outline("#00e000", "M16 1 L1 1 M1 7 L3 7", "M1 1 L1 7 M3 7 L3 16")),
+    ("pipe_top_right", "#00b070", outline("#00b070", "M0 1 L15 1 M15 7 L13 7", "M15 1 L15 7 M13 7 L13 16")),
+    ("pipe_left", "#00a800", outline("#00a800", None, "M3 0 L3 16")),
+    ("pipe_right", "#007850", outline("#007850", None, "M13 0 L13 16")),
     ("player_start", "#ff40ff", PLAYER),
     ("walk_enemy", "#ffa040", WALK_ENEMY),
 ]
@@ -56,7 +78,7 @@ def group(color, shapes, x=0, name=None):
 # thick dark dashes alternate with thin light dashes.
 # The game moves the dashes along the outline, by changing the stroke-dashoffset,
 # so that the player seems to drive itself
-TRACK_DASH = 1.5
+TRACK_DASH = 3
 
 
 def player_with_track():

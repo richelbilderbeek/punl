@@ -38,6 +38,10 @@ Requirements that are no longer needed are removed.
 - [x] The circle and its segments are thick: 10 pixels
 - [x] The Nsana View updates when the character moves
 - [x] The Nsana View is drawn over the regular view
+- [x] The Nsana View shows the lighter color when it sees a horizontal outline,
+  and the darker color when it sees a vertical outline
+- [ ] The Nsana View is the default and only view.
+  Only in debug mode is the regular view shown
 
 ## Levels
 
@@ -56,6 +60,8 @@ Requirements that are no longer needed are removed.
   with alternating colors and one thin line. When the player moves to the right,
   the track rotates clockwise; to the left, counter-clockwise,
   so that the player seems to drive itself
+- [x] The colors of the track move smoothly around the player,
+  with twice as long parts of one color
 
 ## Images and text
 
@@ -65,6 +71,8 @@ Requirements that are no longer needed are removed.
 - [x] The sprites are simplified to be mostly an outline, with a thicker outline
 - [x] Different tiles have different colors, to distinguish them
 - [x] Each tile is only an outline, without lines inside it, such as 'brick' and 'hard_block'
+- [x] The horizontal outlines of blocks are a bit lighter than their vertical outlines
+- [x] The lower vertical part of a pipe is a bit darker than its upper part
 - [x] A whole pipe, made of its four tiles, is only an outline
 - [x] A font that only shows the outer outline of letters:
   for a letter such as 'A', the triangle inside the 'A' is absent.
@@ -82,6 +90,7 @@ Requirements that are no longer needed are removed.
 - [x] 'About' shows information about the game
 - [x] 'Quit' quits the game
 - [x] In the menu, pressing 'S' starts the game, 'A' shows the About screen and 'Q' quits the game
+- [x] In the menu, Escape also quits the game
 
 ## Continuous integration
 

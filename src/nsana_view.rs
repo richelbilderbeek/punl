@@ -27,6 +27,13 @@ pub const NSANA_VIEW_Z: f32 = 10.0;
 /// The tileset, from which the colors of the tiles are read
 const TILESET_SVG: &str = include_str!("../assets/levels/tileset.svg");
 
+/// The side of a tile that is seen: its horizontal or its vertical outline
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Side {
+    Horizontal,
+    Vertical,
+}
+
 /// Marks the Nsana View
 #[derive(Component)]
 pub struct NsanaView;
@@ -45,11 +52,27 @@ impl Plugin for NsanaViewPlugin {
     }
 }
 
-/// The color of the outline of a tile, as in the tileset
-pub fn tile_color(tile: Tile) -> Option<Color> {
+/// The color of the outline of a side of a tile, as in the tileset.
+/// The vertical outline has the color of the tile, the horizontal outline is lighter.
+/// A tile without a horizontal outline has the color of the tile on all sides
+pub fn tile_color(tile: Tile, side: Side) -> Option<Color> {
     let index = tile.atlas_index()?;
-    let group = TILESET_SVG.split("<g ").nth(index + 1)?;
-    let hex = group.split("stroke=\"").nth(1)?.split('"').next()?;
+    let group = TILESET_SVG
+        .split("<g ")
+        .nth(index + 1)?
+        .split("</g>")
+        .next()?;
+    let horizontal = group.split(r#"class="horizontal" stroke=""#).nth(1);
+    let source = if side == Side::Horizontal {
+        horizontal.unwrap_or(group)
+    } else {
+        group
+    };
+    let hex = source
+        .split("stroke=\"")
+        .nth(usize::from(source == group))?
+        .split('"')
+        .next()?;
     Srgba::hex(hex).ok().map(Color::from)
 }
 
@@ -62,7 +85,7 @@ pub fn first_tile_seen(
     origin: Vec2,
     direction: Vec2,
     max_distance: f32,
-) -> Option<Tile> {
+) -> Option<(Tile, Side)> {
     let direction = direction.normalize();
     let mut column = (origin.x / TILE_SIZE).floor() as i32;
     let mut world_row = (origin.y / TILE_SIZE).floor() as i32;
@@ -94,16 +117,19 @@ pub fn first_tile_seen(
         if distance > max_distance {
             return None;
         }
-        if distance_x < distance_y {
+        // Crossing a vertical tile border means seeing a vertical outline
+        let side = if distance_x < distance_y {
             column += step_column;
             distance_x += delta_x;
+            Side::Vertical
         } else {
             world_row += step_row;
             distance_y += delta_y;
-        }
+            Side::Horizontal
+        };
         let tile = level.tile(column, level.height() as i32 - 1 - world_row);
         if tile != Tile::Empty {
-            return Some(tile);
+            return Some((tile, side));
         }
     }
 }
@@ -115,7 +141,7 @@ pub fn view_colors(level: &Level, origin: Vec2, max_distance: f32) -> Vec<Color>
             let angle = (segment as f32 + 0.5) / SEGMENTS as f32 * std::f32::consts::TAU;
             let direction = Vec2::from_angle(angle);
             first_tile_seen(level, origin, direction, max_distance)
-                .and_then(tile_color)
+                .and_then(|(tile, side)| tile_color(tile, side))
                 .unwrap_or(NOTHING_COLOR)
         })
         .collect()
@@ -222,15 +248,17 @@ mod tests {
 
     #[test]
     fn tiles_have_the_colors_of_the_tileset() {
+        let ground = Color::from(Srgba::hex("#c06020").unwrap());
+        let light_ground = Color::from(Srgba::hex("#d6986e").unwrap());
+        assert_eq!(tile_color(Tile::Ground, Side::Vertical), Some(ground));
         assert_eq!(
-            tile_color(Tile::Ground),
-            Some(Color::from(Srgba::hex("#c06020").unwrap()))
+            tile_color(Tile::Ground, Side::Horizontal),
+            Some(light_ground)
         );
-        assert_eq!(
-            tile_color(Tile::Question),
-            Some(Color::from(Srgba::hex("#ffd000").unwrap()))
-        );
-        assert_eq!(tile_color(Tile::Empty), None);
+        // A tile without horizontal lines shows its vertical color from every side
+        let pipe = Color::from(Srgba::hex("#00a800").unwrap());
+        assert_eq!(tile_color(Tile::PipeLeft, Side::Horizontal), Some(pipe));
+        assert_eq!(tile_color(Tile::Empty, Side::Vertical), None);
     }
 
     #[test]
@@ -243,19 +271,19 @@ mod tests {
         let origin = center_of(4, 5);
         assert_eq!(
             first_tile_seen(&level, origin, Vec2::X, 1000.0),
-            Some(Tile::Brick)
+            Some((Tile::Brick, Side::Vertical))
         );
         assert_eq!(
             first_tile_seen(&level, origin, Vec2::NEG_X, 1000.0),
-            Some(Tile::Ground)
+            Some((Tile::Ground, Side::Vertical))
         );
         assert_eq!(
             first_tile_seen(&level, origin, Vec2::Y, 1000.0),
-            Some(Tile::Question)
+            Some((Tile::Question, Side::Horizontal))
         );
         assert_eq!(
             first_tile_seen(&level, origin, Vec2::NEG_Y, 1000.0),
-            Some(Tile::HardBlock)
+            Some((Tile::HardBlock, Side::Horizontal))
         );
     }
 
@@ -266,7 +294,7 @@ mod tests {
         level.set_tile(8, 5, Tile::Question);
         assert_eq!(
             first_tile_seen(&level, center_of(4, 5), Vec2::X, 1000.0),
-            Some(Tile::Brick)
+            Some((Tile::Brick, Side::Vertical))
         );
     }
 
@@ -276,7 +304,7 @@ mod tests {
         level.set_tile(6, 3, Tile::PipeLeft);
         let direction = Vec2::new(1.0, 1.0);
         assert_eq!(
-            first_tile_seen(&level, center_of(4, 5), direction, 1000.0),
+            first_tile_seen(&level, center_of(4, 5), direction, 1000.0).map(|(tile, _)| tile),
             Some(Tile::PipeLeft)
         );
     }

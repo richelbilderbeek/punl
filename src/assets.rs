@@ -17,10 +17,10 @@ pub struct GameAssets {
 }
 
 /// The number of animation frames of the player's track
-pub const TRACK_FRAMES: usize = 8;
+pub const TRACK_FRAMES: usize = 24;
 
 /// The length of one dash of the player's track, in pixels, as in `player.svg`
-pub const TRACK_DASH: f32 = 1.5;
+pub const TRACK_DASH: f32 = 3.0;
 
 /// The player's image, of which the outline looks like the track of a tank
 const PLAYER_SVG: &str = include_str!("../assets/sprites/player.svg");

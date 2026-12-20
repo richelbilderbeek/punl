@@ -150,6 +150,9 @@ fn menu_keyboard(
     if keys.any_just_pressed([KeyCode::Enter, KeyCode::Space]) {
         activate_item(menu.selected(), &mut next_state, &mut exit);
     }
+    if keys.just_pressed(KeyCode::Escape) {
+        activate_item(MenuItem::Quit, &mut next_state, &mut exit);
+    }
     for item in MenuItem::ALL {
         if keys.just_pressed(item.key()) {
             menu.select(item);
