@@ -28,7 +28,7 @@ cargo run --release
 ## Files
 
 - `src`: the Rust code
-- `assets/levels/level_1_1.tmx`: level 1-1, a [Tiled](https://www.mapeditor.org/) map
+- `assets/levels`: the 10 levels, as [Tiled](https://www.mapeditor.org/) maps
 - `assets/levels/tileset.svg` and `assets/sprites`: placeholder images (SVG outlines)
 - `docs`: the website
 - `docs/requirements.md`: the requirements, with a checkbox for each

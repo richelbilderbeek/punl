@@ -7,8 +7,10 @@ repo_name = "richelbilderbeek/super_nsana_brothers"
 nav = [
   { "Home" = "index.md" },
   { "How to play" = "how_to_play.md" },
+  { "Editing levels" = "editing_levels.md" },
   { "Development" = "development.md" },
   { "Requirements" = "requirements.md" },
+  { "FAQ" = "faq.md" },
 ]
 extra_css = ["stylesheets/outline_fonts.css"]
 

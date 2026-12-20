@@ -15,41 +15,52 @@ add, change or remove requirements here.
   confirm that the code works again, then commit and push
 - [x] All requirements are kept in `docs/requirements.md`,
   with a checkbox in front of each requirement
+- [ ] Postponed until Richel says so:
+  a script that converts the game so that it can be played online
+  on the website (Bevy can be compiled to WebAssembly)
 
-## Level
+## Levels
 
-- [x] One level, similar to Super Mario Bros level 1-1
-- [x] The level is stored in a Tiled map, read with the
-  [`tiled` crate](https://docs.rs/tiled/latest/tiled/),
-  so it can be edited with the [Tiled map editor](https://www.mapeditor.org/)
+- [x] The game has 10 levels
+- [x] Level 1 is similar to Super Mario Bros level 1-1
+- [x] Levels 2 to 10 are empty and cannot yet be reached
+- [x] The levels are stored in Tiled maps, read with the
+  [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
+- [x] Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
+  the game has no level editor
+- [ ] ~~'Create' starts a level editor~~:
+  removed, levels are edited with Tiled instead
 
 ## Images and text
 
 - [ ] ~~Placeholder images in the PNG format,
   of the same size as the original sprites~~:
   replaced by the SVG requirement below
-- [ ] The images are SVG files, with placeholder outlines of the characters,
+- [x] The images are SVG files, with placeholder outlines of the characters,
   for all sprites
-- [ ] All text in the game is only outlines of the letters
+- [x] All text in the game is only outlines of the letters
 
 ## Menu
 
-- [ ] A menu screen with 'Start', 'Create', 'About' and 'Quit'
-- [ ] 'Start' plays the first (and only) level
-- [ ] 'Create' starts a level editor.
-  On hold: ignore the level editor for now
-- [ ] 'About' shows information about the game
-- [ ] 'Quit' quits the game
+- [x] A menu screen with 'Start', 'About' and 'Quit'
+- [x] 'Start' plays the first level
+- [x] 'About' shows information about the game
+- [x] 'Quit' quits the game
 
 ## Continuous integration
 
 - [ ] A CI script that checks if the build works
 - [ ] A CI script that checks for 100% code coverage
-- [ ] A CI script that spellchecks all Markdown files
-- [ ] A CI script that checks for broken links
+- [x] A CI script that spellchecks all Markdown files
+- [x] A CI script that checks for broken links
 
 ## Website
 
-- [ ] A Zensical website that tells about the game
-- [ ] The website shows these requirements
-- [ ] The website uses fonts that are only outlines of the letters
+- [x] A Zensical website that tells about the game
+- [x] The website shows these requirements
+- [x] The website uses fonts that are only outlines of the letters
+- [x] The font of the website is twice as big, to make it readable
+- [x] The website has an FAQ page
+- [x] The website documents that levels are edited with Tiled
+- [ ] Screenshots of the game in development, including the menu,
+  in `docs/screenshots`, each with the changes that caused it

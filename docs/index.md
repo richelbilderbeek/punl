@@ -4,19 +4,20 @@ Super Nsana Brothers is a platformer inspired by Super Mario Bros,
 made with [Rust](https://www.rust-lang.org/)
 and the [Bevy](https://bevy.org/) game engine.
 
-It has one level, which is similar to level 1-1 of Super Mario Bros,
-and a menu.
-The images are placeholders: colored squares with a letter on them,
+It has a menu and 10 levels, of which level 1 is similar to level 1-1
+of Super Mario Bros. Levels 2 to 10 are empty and cannot yet be reached.
+Levels are edited with Tiled, see [editing levels](editing_levels.md).
+The images are placeholders: SVG outlines of the characters and blocks,
 of the same size as the original sprites (16 by 16 pixels).
+All text in the game is only outlines of the letters.
 
 ## Main menu
 
-The main menu has four items:
+The main menu has three items:
 
 | Menu item | What it does                                  |
 |-----------|-----------------------------------------------|
 | Start     | Play the level, see [how to play](how_to_play.md) |
-| Create    | Start the level editor (not made yet)         |
 | About     | Show information about the game               |
 | Quit      | Quit the game                                 |
 

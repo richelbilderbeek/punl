@@ -6,10 +6,12 @@ Markdown
 Nsana
 PNG
 README
+Richel
 Rust
 SVG
 TDD
 Tiled
+WebAssembly
 Zensical
 apt
 cargo

@@ -24,13 +24,15 @@ and touch the flag at the end of the level.
 
 ## Images
 
-| Image                                      | Meaning        |
-|--------------------------------------------|----------------|
-| Red square with an N                       | You            |
-| Brown square with a g                      | An enemy       |
-| Orange square with a G                     | Ground         |
-| Dark orange square with a B                | Brick          |
-| Yellow square with a ?                     | Question block |
-| Brown square with an H                     | Hard block     |
-| Green squares                              | Pipe           |
-| Light green square with an F               | Flag pole      |
+All images are outlines.
+
+| Image                         | Meaning        |
+|-------------------------------|----------------|
+| Red person with a cap         | You            |
+| Orange mushroom with feet     | An enemy       |
+| Square with cracks            | Ground         |
+| Square with bricks            | Brick          |
+| Yellow square with a ?        | Question block |
+| Square in a square            | Hard block     |
+| Green lines                   | Pipe           |
+| Green circle on two lines     | Flag           |
