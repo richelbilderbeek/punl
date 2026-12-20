@@ -1,0 +1,17 @@
+[package]
+name = "super_nsana_brothers"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "A Super Mario Bros-like platformer, made with Bevy"
+repository = "https://github.com/richelbilderbeek/super_nsana_brothers"
+
+[dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["2d", "ui"] }
+tiled = "0.16.1"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
