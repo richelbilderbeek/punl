@@ -1018,18 +1018,72 @@ mod tests {
     }
 
     #[test]
-    fn bumping_a_star_block_makes_a_star_that_stays_put() {
+    fn bumping_a_star_block_makes_a_star() {
         for big in [false, true] {
             let mut app = bump(Tile::StarBlock, if big { 8 } else { 9 }, big);
             assert_eq!(count::<Star>(&mut app), 1);
-            let mut query = app.world_mut().query_filtered::<&Body, With<Star>>();
-            let start = *query.single(app.world()).unwrap();
-            for _ in 0..30 {
-                app.update();
-            }
-            let mut query = app.world_mut().query_filtered::<&Body, With<Star>>();
-            assert_eq!(query.single(app.world()).unwrap().position, start.position);
         }
+    }
+
+    fn add_star(app: &mut App, position: Vec2) {
+        let assets = app.world().resource::<GameAssets>().clone();
+        spawn_star(&mut app.world_mut().commands(), &assets, position);
+        app.world_mut().flush();
+    }
+
+    fn star_body(app: &mut App) -> Body {
+        *app.world_mut()
+            .query_filtered::<&Body, With<Star>>()
+            .single(app.world())
+            .unwrap()
+    }
+
+    #[test]
+    fn star_moves_to_the_right_jumping() {
+        let mut app = play(&small_level());
+        let start = Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        add_star(&mut app, start);
+        let mut jumps = 0;
+        let mut highest = start.y;
+        let mut was_rising = false;
+        for _ in 0..150 {
+            app.update();
+            let star = star_body(&mut app);
+            highest = highest.max(star.position.y);
+            let rising = star.velocity.y > 0.0;
+            if rising && !was_rising {
+                jumps += 1;
+            }
+            was_rising = rising;
+        }
+        assert!(star_body(&mut app).position.x > start.x + TILE_SIZE);
+        assert!(highest > start.y + 2.0 * TILE_SIZE);
+        assert!(jumps >= 2, "{jumps}");
+    }
+
+    #[test]
+    fn star_turns_around_at_a_wall() {
+        let mut level = small_level();
+        level.set_tile(20, 12, Tile::Empty);
+        for row in 6..13 {
+            level.set_tile(13, row, Tile::HardBlock);
+        }
+        let mut app = play(&level);
+        add_star(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        for _ in 0..60 {
+            app.update();
+        }
+        assert!(star_body(&mut app).velocity.x < 0.0);
+    }
+
+    #[test]
+    fn star_that_falls_down_a_pit_disappears() {
+        let mut app = play(&small_level());
+        add_star(&mut app, Vec2::new(30.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        for _ in 0..100 {
+            app.update();
+        }
+        assert_eq!(count::<Star>(&mut app), 0);
     }
 
     #[test]
