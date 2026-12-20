@@ -43,6 +43,11 @@ pub struct Menu {
 }
 
 impl Menu {
+    /// The number of players of the game that 'Start' starts: 1 or 2
+    pub fn player_count(&self) -> usize {
+        0
+    }
+
     pub fn selected(&self) -> MenuItem {
         MenuItem::ALL[self.selected_index]
     }
@@ -206,7 +211,7 @@ mod tests {
     #[test]
     fn menu_has_start_about_quit() {
         let labels: Vec<_> = MenuItem::ALL.iter().map(|item| item.label()).collect();
-        assert_eq!(labels, vec!["Start", "About", "Quit"]);
+        assert_eq!(labels, vec!["Start 1 player game", "About", "Quit"]);
     }
 
     #[test]
@@ -240,8 +245,44 @@ mod tests {
         let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
         assert_eq!(
             texts,
-            vec!["Super Ardean Brothers", "Start", "About", "Quit"]
+            vec![
+                "Super Ardean Brothers",
+                "Start 1 player game",
+                "About",
+                "Quit"
+            ]
         );
+    }
+
+    fn start_label(app: &mut App) -> String {
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, Without<crate::debug::DebugText>>();
+        query
+            .iter(app.world())
+            .map(|text| text.0.clone())
+            .find(|text| text.starts_with("Start"))
+            .unwrap()
+    }
+
+    #[test]
+    fn right_arrow_and_2_choose_a_2_player_game_left_arrow_and_1_a_1_player_game() {
+        let mut app = test_app();
+        assert_eq!(app.world().resource::<Menu>().player_count(), 1);
+        for (key, player_count) in [
+            (KeyCode::ArrowRight, 2),
+            (KeyCode::ArrowLeft, 1),
+            (KeyCode::Digit2, 2),
+            (KeyCode::Digit1, 1),
+        ] {
+            press(&mut app, key);
+            assert_eq!(app.world().resource::<Menu>().player_count(), player_count);
+            assert_eq!(
+                start_label(&mut app),
+                format!("Start {player_count} player game")
+            );
+        }
+        assert_eq!(count::<MenuButton>(&mut app), 3);
     }
 
     fn selected_item(app: &App) -> MenuItem {
