@@ -15,7 +15,7 @@
 set -e
 cargo build --release --target wasm32-unknown-unknown
 wasm-bindgen --no-typescript --target web \
-  --out-dir docs/web/game --out-name super_nsana_brothers \
-  target/wasm32-unknown-unknown/release/super_nsana_brothers.wasm
+  --out-dir docs/web/game --out-name super_ardean_brothers \
+  target/wasm32-unknown-unknown/release/super_ardean_brothers.wasm
 rm -rf docs/web/assets
 cp -r assets docs/web/assets

@@ -6,7 +6,7 @@ Super Ardean Brothers is a platformer inspired by a famous platform game,
 made with [Rust](https://www.rust-lang.org/)
 and the [Bevy](https://bevy.org/) game engine.
 
-Its twist is the Nsana View: a circle around the character
+Its twist is the Ardean View: a circle around the character
 that shows the color of the first block the character sees in each direction,
 see [how to play](how_to_play.md).
 
@@ -40,10 +40,10 @@ and ++q++ for Quit.
 ## Get the game
 
 The source code is on
-[GitHub](https://github.com/richelbilderbeek/super_nsana_brothers).
+[GitHub](https://github.com/richelbilderbeek/super_ardean_brothers).
 See [development](development.md) for how to build and run it.
 
 ## License
 
 Super Ardean Brothers is free software, licensed under the
-[GPL-3.0](https://github.com/richelbilderbeek/super_nsana_brothers/blob/main/LICENSE).
+[GPL-3.0](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/LICENSE).

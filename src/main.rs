@@ -12,7 +12,7 @@ fn main() {
                         title: "Super Ardean Brothers".to_string(),
                         resolution: (768, 720).into(),
                         // In a web browser, the game is drawn on this canvas
-                        canvas: Some("#super_nsana_brothers".to_string()),
+                        canvas: Some("#super_ardean_brothers".to_string()),
                         fit_canvas_to_parent: true,
                         prevent_default_event_handling: true,
                         ..default()
@@ -20,6 +20,6 @@ fn main() {
                     ..default()
                 }),
         )
-        .add_plugins(super_nsana_brothers::GamePlugin)
+        .add_plugins(super_ardean_brothers::GamePlugin)
         .run();
 }

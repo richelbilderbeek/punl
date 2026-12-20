@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Create the Nsana font: a font that only shows the outer outline of letters.
+"""Create the Ardean font: a font that only shows the outer outline of letters.
 
-The Nsana font is made from DejaVu Sans Bold:
+The Ardean font is made from DejaVu Sans Bold:
 
 1. For each character, only the outer contours are kept.
    Holes, such as the triangle inside an 'A', are removed
@@ -10,9 +10,9 @@ The Nsana font is made from DejaVu Sans Bold:
 Usage, from the root of the repository:
 
     pip install fonttools skia-pathops
-    python3 scripts/create_nsana_font.py
+    python3 scripts/create_ardean_font.py
 
-This creates assets/fonts/NsanaFont.ttf, used by the game and the website.
+This creates assets/fonts/ArdeanFont.ttf, used by the game and the website.
 """
 
 import pathops
@@ -22,7 +22,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 SOURCE = "assets/fonts/DejaVuSans-Bold.ttf"
-TARGET = "assets/fonts/NsanaFont.ttf"
+TARGET = "assets/fonts/ArdeanFont.ttf"
 
 # The width of the outline, in font units
 OUTLINE_WIDTH = 110
@@ -87,10 +87,10 @@ def main():
     builder.setupHorizontalHeader(ascent=source["hhea"].ascent, descent=source["hhea"].descent)
     builder.setupNameTable(
         {
-            "familyName": "Nsana",
+            "familyName": "Ardean",
             "styleName": "Regular",
-            "fullName": "Nsana Regular",
-            "psName": "NsanaFont-Regular",
+            "fullName": "Ardean Regular",
+            "psName": "ArdeanFont-Regular",
             "copyright": "Based on DejaVu Sans Bold. See LICENSE_DejaVu.txt",
         }
     )

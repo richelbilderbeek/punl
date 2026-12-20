@@ -17,7 +17,7 @@ Q and E: zoom in and out
 Escape: back to the menu
 
 Source code and license (GPL-3.0):
-https://github.com/richelbilderbeek/super_nsana_brothers
+https://github.com/richelbilderbeek/super_ardean_brothers
 
 Press Enter or Escape to go back";
 

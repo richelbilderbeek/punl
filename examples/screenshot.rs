@@ -12,7 +12,7 @@
 
 use bevy::prelude::*;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
-use super_nsana_brothers::app_state::AppState;
+use super_ardean_brothers::app_state::AppState;
 
 #[derive(Resource)]
 struct Target {
@@ -48,7 +48,7 @@ fn main() {
                     ..default()
                 }),
         )
-        .add_plugins(super_nsana_brothers::GamePlugin)
+        .add_plugins(super_ardean_brothers::GamePlugin)
         .insert_resource(Target {
             state,
             path: arguments[2].clone(),
@@ -77,7 +77,7 @@ fn take_screenshot(
         next_state.set(target.state);
     }
     if target.die && *frame == 60 {
-        commands.insert_resource(super_nsana_brothers::game::Death::new());
+        commands.insert_resource(super_ardean_brothers::game::Death::new());
     }
     if *frame == 100 {
         commands

@@ -10,7 +10,7 @@ The screenshots are taken with `scripts/take_screenshots.sh`.
 Changes:
 
 - The game is zoomed in, so that the player fills half of the screen's height
-- The Nsana View is 20 pixels thick, and the character sees 10 blocks far
+- The Ardean View is 20 pixels thick, and the character sees 10 blocks far
 - Enemies are purple, made of horizontal and vertical lines
 - Question blocks give a cross or a star
 - When the player dies, the regular view is shown for 5 seconds, with 'You died'
@@ -27,31 +27,31 @@ Just after the player died:
 
 ![Just after the player died](screenshots/2026-12-20_items_and_dying/dying.png)
 
-## 2026-12-20: the Nsana View is the only view
+## 2026-12-20: the Ardean View is the only view
 
 Changes:
 
-- The Nsana View is the only view. The regular view is only shown in debug mode
-- The Nsana View shows horizontal outlines in a lighter color than vertical outlines
+- The Ardean View is the only view. The regular view is only shown in debug mode
+- The Ardean View shows horizontal outlines in a lighter color than vertical outlines
 - The track of the player has longer parts of one color
 
 Level 1, after walking to the right, as the character sees it:
 
-![Only the Nsana View](screenshots/2026-12-20_only_nsana_view/walking.png)
+![Only the Ardean View](screenshots/2026-12-20_only_ardean_view/walking.png)
 
-## 2026-12-20: the Nsana View
+## 2026-12-20: the Ardean View
 
 Changes:
 
-- The Nsana View: a circle around the character that shows,
+- The Ardean View: a circle around the character that shows,
   at each angle, the color of the first block the character sees
 - The player stays in the center of the screen
 - The outline of the player looks like the track of a tank
 - No score, coins, flag or castle
 
-Level 1, after walking to the right, with the Nsana View:
+Level 1, after walking to the right, with the Ardean View:
 
-![The Nsana View](screenshots/2026-12-20_nsana_view/walking.png)
+![The Ardean View](screenshots/2026-12-20_ardean_view/walking.png)
 
 ## 2026-12-20: tiles are one outline, menu letter keys
 
@@ -77,11 +77,11 @@ Level 1, after walking to the right, with the first blocks and a walk_enemy:
 
 ![Level 1 after walking to the right](screenshots/2026-12-20_outline_tiles/walking.png)
 
-## 2026-12-20: Nsana font and simpler sprites
+## 2026-12-20: Ardean font and simpler sprites
 
 Changes:
 
-- All text uses the Nsana font, which only shows the outer outline of letters
+- All text uses the Ardean font, which only shows the outer outline of letters
 - The sprites are simplified to be mostly an outline, with a thicker line
 - Each tile has its own color
 - The enemy is called 'walk_enemy'

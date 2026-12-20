@@ -8,7 +8,6 @@ Drabk
 GPL
 Goomba
 Markdown
-Nsana
 PNG
 Planiverse
 README
@@ -21,6 +20,7 @@ WebAssembly
 Yendred
 Zensical
 apt
+ardean
 cargo
 com
 crate
@@ -34,7 +34,6 @@ libwayland
 libxkbcommon
 macOS
 mapeditor
-nsana
 numpy
 platformer
 richelbilderbeek

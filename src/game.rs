@@ -33,7 +33,7 @@ pub const MIN_ZOOM: f32 = DEFAULT_ZOOM / 4.0;
 /// The biggest zoom: things are shown at most this many times smaller
 pub const MAX_ZOOM: f32 = 4.0;
 
-/// Everything that is not shown in the Nsana View: the tiles and the enemies.
+/// Everything that is not shown in the Ardean View: the tiles and the enemies.
 /// It is only shown in debug mode
 #[derive(Component)]
 pub struct RegularView;
@@ -615,7 +615,7 @@ pub fn zoomed(zoom: f32, zoom_in: bool) -> f32 {
 
 /// The regular view is only shown in debug mode
 /// Items are only shown in the regular view:
-/// outside of debug mode, the Nsana View shows where they are
+/// outside of debug mode, the Ardean View shows where they are
 fn put_items_in_regular_view(
     mut commands: Commands,
     views: Query<Entity, With<RegularView>>,

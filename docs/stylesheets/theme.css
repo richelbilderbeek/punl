@@ -1,14 +1,14 @@
-/* All text uses the Nsana font, which only shows the outer outlines of letters.
+/* All text uses the Ardean font, which only shows the outer outlines of letters.
    The button at the top of the page switches to a readable font:
    the two palettes only differ in their accent color */
 @font-face {
-  font-family: "Nsana";
-  src: url("../fonts/NsanaFont.ttf") format("truetype");
+  font-family: "Ardean";
+  src: url("../fonts/ArdeanFont.ttf") format("truetype");
 }
 
 [data-md-color-accent="red"] {
-  --md-text-font-family: "Nsana", sans-serif;
-  --md-code-font-family: "Nsana", sans-serif;
+  --md-text-font-family: "Ardean", sans-serif;
+  --md-code-font-family: "Ardean", sans-serif;
 }
 
 [data-md-color-accent="red"],
@@ -16,16 +16,16 @@
 [data-md-color-accent="red"] code,
 [data-md-color-accent="red"] kbd,
 [data-md-color-accent="red"] pre {
-  font-family: "Nsana", sans-serif;
+  font-family: "Ardean", sans-serif;
 }
 
-/* The table with all characters of the Nsana font */
+/* The table with all characters of the Ardean font */
 .font-table td {
   font-size: 1.3em;
   text-align: center;
 }
 
-/* The Nsana font has no bold or italic: do not let the browser fake these */
+/* The Ardean font has no bold or italic: do not let the browser fake these */
 [data-md-color-accent="red"] * {
   font-synthesis: none;
 }

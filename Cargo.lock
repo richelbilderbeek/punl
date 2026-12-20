@@ -5090,7 +5090,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "super_nsana_brothers"
+name = "super_ardean_brothers"
 version = "0.1.0"
 dependencies = [
  "bevy",

@@ -13,9 +13,9 @@ use std::sync::LazyLock;
 /// so that they stay sharp when the game is shown bigger
 pub const SVG_SCALE: f32 = 4.0;
 
-/// The font used for all text: the Nsana font, which only has the outer outlines of letters.
-/// It is created by `scripts/create_nsana_font.py`
-const FONT: &[u8] = include_bytes!("../assets/fonts/NsanaFont.ttf");
+/// The font used for all text: the Ardean font, which only has the outer outlines of letters.
+/// It is created by `scripts/create_ardean_font.py`
+const FONT: &[u8] = include_bytes!("../assets/fonts/ArdeanFont.ttf");
 
 /// The fonts available to SVG text: only the font of the game
 static FONTS: LazyLock<FontdbResolver> = LazyLock::new(|| {
@@ -83,7 +83,7 @@ fn escape_xml(text: &str) -> String {
         .replace('>', "&gt;")
 }
 
-/// The SVG document of centered text in the Nsana font, which only has outlines
+/// The SVG document of centered text in the Ardean font, which only has outlines
 pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
     let line_height = font_size * 1.3;
     let lines: Vec<&str> = text.lines().collect();
@@ -107,7 +107,7 @@ pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
         })
         .collect();
     format!(
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><g font-family="Nsana" font-size="{font_size}" text-anchor="middle" fill="{color}">{texts}</g></svg>"#,
+        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><g font-family="Ardean" font-size="{font_size}" text-anchor="middle" fill="{color}">{texts}</g></svg>"#,
         width = width.max(1.0),
         height = height,
     )
@@ -253,8 +253,8 @@ mod tests {
     }
 
     #[test]
-    fn text_uses_the_nsana_font() {
-        assert!(outlined_text_svg("Hello", 32.0, "white").contains(r#"font-family="Nsana""#));
+    fn text_uses_the_ardean_font() {
+        assert!(outlined_text_svg("Hello", 32.0, "white").contains(r#"font-family="Ardean""#));
     }
 
     #[test]

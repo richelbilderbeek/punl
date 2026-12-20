@@ -12,7 +12,7 @@
 </head>
 <body>
   <!-- The game, built to WebAssembly by scripts/build_web.sh -->
-  <div id="game"><canvas id="super_nsana_brothers" tabindex="0"></canvas></div>
+  <div id="game"><canvas id="super_ardean_brothers" tabindex="0"></canvas></div>
   <div id="status">Loading the game...</div>
   <script>
     // Show errors on the page, as the game cannot show them itself
@@ -23,8 +23,8 @@
     console.error = (...parts) => { status().textContent += "\n" + parts.join(" "); original_error(...parts); };
   </script>
   <script type="module">
-    import init from "./game/super_nsana_brothers.js";
-    document.getElementById("super_nsana_brothers").focus();
+    import init from "./game/super_ardean_brothers.js";
+    document.getElementById("super_ardean_brothers").focus();
     init().then(() => { status().textContent = ""; }).catch((error) => {
       // Bevy uses an exception to start its main loop in a web browser
       if (!error.message.startsWith("Using exceptions for control flow")) {

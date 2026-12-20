@@ -8,17 +8,17 @@ To make it readable.
 
 Click the book icon at the top of the page, next to the search box:
 the website then uses a readable font.
-Click the game controller icon to use the Nsana font again.
+Click the game controller icon to use the Ardean font again.
 
 ## Which font do you use?
 
-The Nsana font.
+The Ardean font.
 It is a font that only shows the outer outlines of letters:
 for a letter such as 'A', the triangle inside the 'A' is absent.
-The Nsana font is used in the game and on this website.
+The Ardean font is used in the game and on this website.
 
 It is made from [DejaVu Sans Bold](https://dejavu-fonts.github.io/)
-by the script `scripts/create_nsana_font.py`:
+by the script `scripts/create_ardean_font.py`:
 for each character, only the outer contours are kept,
 after which their outline is drawn as a line.
 
@@ -26,9 +26,9 @@ Each letter is drawn as one outline.
 Characters that consist of separate parts,
 such as the dot on an 'i' or a 'j', have one outline per part:
 
-![The Nsana font](screenshots/nsana_font.png)
+![The Ardean font](screenshots/ardean_font.png)
 
-These are all the characters of the Nsana font:
+These are all the characters of the Ardean font:
 
 <div class="font-table" markdown>
 

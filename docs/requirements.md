@@ -9,7 +9,8 @@ Requirements that are no longer needed are removed.
 ## General
 
 - [x] The game is called 'Super Ardean Brothers'
-- [ ] The repository is called `richelbilderbeek/super_ardean_brothers`
+- [x] 'Ardean' is used instead of 'Nsana' everywhere, such as the Ardean View and the Ardean font
+- [x] The repository is called `richelbilderbeek/super_ardean_brothers`
 - [ ] There are two players: Yendred and Drabk
 - [x] The website mentions that the game is inspired by the book 'The Planiverse'
   by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney)
@@ -18,7 +19,7 @@ Requirements that are no longer needed are removed.
   use 'a famous platform game' instead
 - [x] The walking enemy is called 'walk_enemy'
 - [x] Written in Rust, using the Bevy game engine
-- [x] The code is at <https://github.com/richelbilderbeek/super_nsana_brothers>
+- [x] The code is at <https://github.com/richelbilderbeek/super_ardean_brothers>
 - [x] Developed using test-driven development: write a minimal test first,
   commit, confirm that the code is broken, fix the code,
   confirm that the code works again, then commit and push
@@ -34,21 +35,21 @@ Requirements that are no longer needed are removed.
 - [ ] The game can be played online, on the website.
   A script converts the game to WebAssembly, which Bevy supports
 
-## Nsana View
+## Ardean View
 
-- [x] The twist of the game is the Nsana View: how the character perceives the world
-- [x] The Nsana View is a circle around the character, as big as fits on the screen
+- [x] The twist of the game is the Ardean View: how the character perceives the world
+- [x] The Ardean View is a circle around the character, as big as fits on the screen
 - [x] At each angle, the circle shows the color of the outline of the first block
   that the character sees in that direction. The character cannot look behind anything
 - [x] The circle and its segments are thick: 20 pixels
-- [x] The Nsana View updates when the character moves
-- [x] The Nsana View is drawn over the regular view
-- [x] The Nsana View shows the lighter color when it sees a horizontal outline,
+- [x] The Ardean View updates when the character moves
+- [x] The Ardean View is drawn over the regular view
+- [x] The Ardean View shows the lighter color when it sees a horizontal outline,
   and the darker color when it sees a vertical outline
-- [x] The Nsana View is the default and only view.
+- [x] The Ardean View is the default and only view.
   Only in debug mode is the regular view shown
-- [x] The Nsana View also sees enemies, with the same rules as tiles
-- [x] Whatever the zoom, the character sees 10 blocks far in all directions in the Nsana View
+- [x] The Ardean View also sees enemies, with the same rules as tiles
+- [x] Whatever the zoom, the character sees 10 blocks far in all directions in the Ardean View
 
 ## Enemies and items
 
@@ -67,12 +68,12 @@ Requirements that are no longer needed are removed.
 - [x] When the player touches a cross, the player gets twice as big
 - [x] A 1 second sound effect is played when the player takes a cross and grows
 - [x] A player can only grow once: when a big player touches a cross, nothing happens
-- [x] The Nsana View also sees crosses
+- [x] The Ardean View also sees crosses
 - [x] A big player bumping a question block gets a star instead of a cross.
   The star is a 4-point X shaped star that stays put, made of horizontal and
   vertical lines only: the horizontal lines are white, the vertical lines light red
 - [x] Items are not shown as images outside of debug mode:
-  the Nsana View shows where they are, by the color of its segments
+  the Ardean View shows where they are, by the color of its segments
 - [x] When a big player touches an enemy, the player becomes small again
   and is invincible for 5 seconds. The player sprite flickers while invincible
 - [x] A 1 second sound effect is played when the player is hit, yet invincible
@@ -128,7 +129,7 @@ Requirements that are no longer needed are removed.
 - [x] A whole pipe, made of its four tiles, is only an outline
 - [x] A font that only shows the outer outline of letters:
   for a letter such as 'A', the triangle inside the 'A' is absent.
-  If created, it is called the Nsana font
+  If created, it is called the Ardean font
 - [x] Each letter of this font is drawn as one line that is its outline
   (characters with separate parts, such as 'i', have one outline per part)
 - [x] This font is used in the game
@@ -168,9 +169,9 @@ Requirements that are no longer needed are removed.
 - [x] A 'Sprites' page with a table with the columns 'Sprite' (showing the sprite),
   'Filename' (the name of the sprite's file, linking to it) and 'Description'
 - [x] No image is stored in two places: the CI scripts copy files to the website
-- [x] The website has a logo: the player in the Nsana View
+- [x] The website has a logo: the player in the Ardean View
 - [x] The sprites of the game are part of the website's theme
-- [x] A button on the website switches between the Nsana font and a readable font
+- [x] A button on the website switches between the Ardean font and a readable font
 
 ## Release
 

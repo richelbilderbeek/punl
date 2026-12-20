@@ -1,10 +1,10 @@
 [package]
-name = "super_nsana_brothers"
+name = "super_ardean_brothers"
 version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
 description = "A platformer like a famous platform game, made with Bevy"
-repository = "https://github.com/richelbilderbeek/super_nsana_brothers"
+repository = "https://github.com/richelbilderbeek/super_ardean_brothers"
 
 [dependencies]
 bevy = { version = "0.20.1", default-features = false, features = ["2d", "ui", "audio"] }

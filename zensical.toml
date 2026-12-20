@@ -1,9 +1,9 @@
 [project]
 site_name = "Super Ardean Brothers"
 site_description = "A platformer inspired by a famous platform game, made with Rust and Bevy"
-site_url = "https://richelbilderbeek.github.io/super_nsana_brothers/"
-repo_url = "https://github.com/richelbilderbeek/super_nsana_brothers"
-repo_name = "richelbilderbeek/super_nsana_brothers"
+site_url = "https://richelbilderbeek.github.io/super_ardean_brothers/"
+repo_url = "https://github.com/richelbilderbeek/super_ardean_brothers"
+repo_name = "richelbilderbeek/super_ardean_brothers"
 nav = [
   { "Home" = "index.md" },
   { "Play online" = "play_online.md" },
@@ -30,7 +30,7 @@ features = [
   "search.highlight",
 ]
 
-# The Nsana font, which only shows outlines, and a readable font.
+# The Ardean font, which only shows outlines, and a readable font.
 # The button at the top of the page switches between these
 [[project.theme.palette]]
 scheme = "slate"
@@ -44,7 +44,7 @@ scheme = "slate"
 primary = "black"
 accent = "deep-orange"
 toggle.icon = "lucide/gamepad-2"
-toggle.name = "Use the Nsana font"
+toggle.name = "Use the Ardean font"
 
 [project.markdown_extensions]
 admonition = {}

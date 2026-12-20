@@ -4,9 +4,9 @@ Walk to the right, jump on enemies, do not fall down,
 and reach the white finish blocks at the end of the level.
 As there is only one level for now, clearing it wins the game.
 
-## The Nsana View
+## The Ardean View
 
-The twist of the game is the Nsana View: how the character perceives the world.
+The twist of the game is the Ardean View: how the character perceives the world.
 It is the circle around the character.
 At each angle, the circle shows the color of the first block
 that the character sees in that direction.
@@ -14,10 +14,10 @@ The character cannot look behind anything,
 and sees 10 blocks far in all directions, whatever the zoom.
 Where the character sees nothing, the circle is dark gray.
 A horizontal outline is shown in a lighter color than a vertical outline.
-The Nsana View sees enemies (purple), crosses (red) and stars (white and light red) too.
-Outside of debug mode, these are only shown by the Nsana View.
+The Ardean View sees enemies (purple), crosses (red) and stars (white and light red) too.
+Outside of debug mode, these are only shown by the Ardean View.
 
-The Nsana View is the only view: you see the world as the character does.
+The Ardean View is the only view: you see the world as the character does.
 In debug mode (press F1), the regular view with the blocks and enemies is shown too.
 
 ## Controls

@@ -29,7 +29,7 @@ pub fn test_app() -> App {
 /// A path for a level file, unique for this test run
 pub fn temp_level_path(name: &str) -> PathBuf {
     std::env::temp_dir().join(format!(
-        "super_nsana_brothers_{}_{name}_{:?}.tmx",
+        "super_ardean_brothers_{}_{name}_{:?}.tmx",
         std::process::id(),
         std::thread::current().id()
     ))

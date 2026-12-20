@@ -122,5 +122,5 @@ zensical serve
 ```
 
 The script copies the sprites to `docs/sprites`, for the [sprites](sprites.md) page,
-and the Nsana font to `docs/fonts`.
+and the Ardean font to `docs/fonts`.
 This is also done by the CI scripts, so that no file is stored twice.

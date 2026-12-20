@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Copy the sprites and the Nsana font to the website.
+"""Copy the sprites and the Ardean font to the website.
 
 The sprites are copied to docs/sprites, for the 'Sprites' page of the website.
-The Nsana font is copied to docs/fonts, so that the website uses it.
+The Ardean font is copied to docs/fonts, so that the website uses it.
 
 The tiles in assets/levels/tileset.svg are each put in a file of their own,
 named after the id of the tile in the tileset.
@@ -22,7 +22,7 @@ SIZE = 16
 
 def main():
     os.makedirs("docs/fonts", exist_ok=True)
-    shutil.copy("assets/fonts/NsanaFont.ttf", "docs/fonts/NsanaFont.ttf")
+    shutil.copy("assets/fonts/ArdeanFont.ttf", "docs/fonts/ArdeanFont.ttf")
     os.makedirs("docs/sprites/tiles", exist_ok=True)
     for name in ["player", "walk_enemy", "cross", "star"]:
         shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")

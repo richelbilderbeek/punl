@@ -18,13 +18,13 @@ jobs:
         include:
           - os: ubuntu-latest
             platform: linux
-            executable: super_nsana_brothers
+            executable: super_ardean_brothers
           - os: windows-latest
             platform: windows
-            executable: super_nsana_brothers.exe
+            executable: super_ardean_brothers.exe
           - os: macos-latest
             platform: macos
-            executable: super_nsana_brothers
+            executable: super_ardean_brothers
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -38,7 +38,7 @@ jobs:
       - name: Package the game with its assets
         shell: bash
         run: |
-          name="super_nsana_brothers_${{ github.ref_name }}_${{ matrix.platform }}"
+          name="super_ardean_brothers_${{ github.ref_name }}_${{ matrix.platform }}"
           mkdir "$name"
           cp "target/release/${{ matrix.executable }}" "$name/"
           cp -r assets LICENSE README.md "$name/"

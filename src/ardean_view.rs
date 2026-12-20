@@ -1,6 +1,6 @@
-//! The Nsana View: how the character perceives the world.
+//! The Ardean View: how the character perceives the world.
 //!
-//! The Nsana View is a circle around the character, as big as fits on the screen.
+//! The Ardean View is a circle around the character, as big as fits on the screen.
 //! At each angle, the circle shows the color of the outline of the first block
 //! that the character sees in that direction. The character cannot look behind anything.
 
@@ -23,8 +23,8 @@ pub const WINDOW_HEIGHT_PIXELS: f32 = 720.0;
 pub const NOTHING_COLOR: Color = Color::srgb(0.15, 0.15, 0.15);
 /// How far the character can see, in pixels, whatever the zoom: 10 blocks
 pub const SIGHT_DISTANCE: f32 = 10.0 * TILE_SIZE;
-/// The Nsana View is drawn over everything else
-pub const NSANA_VIEW_Z: f32 = 10.0;
+/// The Ardean View is drawn over everything else
+pub const ARDEAN_VIEW_Z: f32 = 10.0;
 
 /// The tileset, from which the colors of the tiles are read
 const TILESET_SVG: &str = include_str!("../assets/levels/tileset.svg");
@@ -36,7 +36,7 @@ pub enum Side {
     Vertical,
 }
 
-/// Something the Nsana View sees, besides tiles
+/// Something the Ardean View sees, besides tiles
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Thing {
     WalkEnemy,
@@ -54,18 +54,18 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
     outline_color(svg.split("<g ").nth(1)?, side)
 }
 
-/// Marks the Nsana View
+/// Marks the Ardean View
 #[derive(Component)]
-pub struct NsanaView;
+pub struct ArdeanView;
 
-pub struct NsanaViewPlugin;
+pub struct ArdeanViewPlugin;
 
-impl Plugin for NsanaViewPlugin {
+impl Plugin for ArdeanViewPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(OnEnter(AppState::Playing), spawn_nsana_view)
+        app.add_systems(OnEnter(AppState::Playing), spawn_ardean_view)
             .add_systems(
                 PostUpdate,
-                update_nsana_view
+                update_ardean_view
                     .run_if(in_state(AppState::Playing))
                     .run_if(resource_exists::<CurrentLevel>),
             );
@@ -231,7 +231,7 @@ pub fn color_seen(
         .and_then(|(_, color)| color)
 }
 
-/// The colors of the segments of the Nsana View, counter-clockwise, starting at the right
+/// The colors of the segments of the Ardean View, counter-clockwise, starting at the right
 pub fn view_colors(
     level: &Level,
     things: &[(Vec2, Thing)],
@@ -247,7 +247,7 @@ pub fn view_colors(
         .collect()
 }
 
-/// The inner and outer radius of the Nsana View, in world units, at a camera zoom.
+/// The inner and outer radius of the Ardean View, in world units, at a camera zoom.
 /// The circle is as big as fits on the screen, and is 10 pixels thick
 pub fn view_radii(zoom: f32) -> (f32, f32) {
     let visible_height = VIEW_HEIGHT * zoom;
@@ -286,17 +286,17 @@ pub fn ring_mesh(colors: &[Color], inner_radius: f32, outer_radius: f32) -> Mesh
     .with_inserted_indices(Indices::U32(indices))
 }
 
-fn spawn_nsana_view(
+fn spawn_ardean_view(
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<ColorMaterial>>,
 ) {
     commands.spawn((
         DespawnOnExit(AppState::Playing),
-        NsanaView,
+        ArdeanView,
         Mesh2d(meshes.add(ring_mesh(&[], 0.0, 0.0))),
         MeshMaterial2d(materials.add(ColorMaterial::default())),
-        Transform::from_xyz(0.0, 0.0, NSANA_VIEW_Z),
+        Transform::from_xyz(0.0, 0.0, ARDEAN_VIEW_Z),
     ));
 }
 
@@ -309,14 +309,14 @@ fn camera_zoom(projection: &Projection) -> f32 {
 }
 
 /// Look around from where the character is, and show what it sees
-fn update_nsana_view(
+fn update_ardean_view(
     level: Res<CurrentLevel>,
     players: Query<&Body, With<Player>>,
     walk_enemies: Query<&Body, (With<WalkEnemy>, Without<Player>)>,
     crosses: Query<&Body, (With<Cross>, Without<Player>)>,
     stars: Query<&Body, (With<Star>, Without<Player>)>,
     cameras: Query<&Projection, With<MainCamera>>,
-    mut views: Query<(&Mesh2d, &mut Transform), With<NsanaView>>,
+    mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
 ) {
     for projection in &cameras {
@@ -490,9 +490,9 @@ mod tests {
     }
 
     #[test]
-    fn nsana_view_is_around_the_player_and_over_everything() {
+    fn ardean_view_is_around_the_player_and_over_everything() {
         let mut app = play_level_1();
-        assert_eq!(count::<NsanaView>(&mut app), 1);
+        assert_eq!(count::<ArdeanView>(&mut app), 1);
         let player = *app
             .world_mut()
             .query_filtered::<&Body, With<Player>>()
@@ -500,18 +500,18 @@ mod tests {
             .unwrap();
         let mut query = app
             .world_mut()
-            .query_filtered::<&Transform, With<NsanaView>>();
+            .query_filtered::<&Transform, With<ArdeanView>>();
         let transform = query.single(app.world()).unwrap();
         assert_eq!(transform.translation.truncate(), player.position);
-        assert_eq!(transform.translation.z, NSANA_VIEW_Z);
+        assert_eq!(transform.translation.z, ARDEAN_VIEW_Z);
     }
 
     #[test]
-    fn nsana_view_updates_when_the_player_moves() {
+    fn ardean_view_updates_when_the_player_moves() {
         let mut app = play_level_1();
         let handle = app
             .world_mut()
-            .query_filtered::<&Mesh2d, With<NsanaView>>()
+            .query_filtered::<&Mesh2d, With<ArdeanView>>()
             .single(app.world())
             .unwrap()
             .0
@@ -537,7 +537,7 @@ mod tests {
             .unwrap();
         let mut query = app
             .world_mut()
-            .query_filtered::<&Transform, With<NsanaView>>();
+            .query_filtered::<&Transform, With<ArdeanView>>();
         assert_eq!(
             query.single(app.world()).unwrap().translation.x,
             player.position.x
@@ -645,7 +645,7 @@ mod tests {
     }
 
     #[test]
-    fn nsana_view_sees_crosses_while_playing() {
+    fn ardean_view_sees_crosses_while_playing() {
         let mut app = play_level_1();
         let player = *app
             .world_mut()
@@ -662,7 +662,7 @@ mod tests {
         app.update();
         let handle = app
             .world_mut()
-            .query_filtered::<&Mesh2d, With<NsanaView>>()
+            .query_filtered::<&Mesh2d, With<ArdeanView>>()
             .single(app.world())
             .unwrap()
             .0
@@ -671,7 +671,7 @@ mod tests {
         let Some(bevy::mesh::VertexAttributeValues::Float32x4(colors)) =
             mesh.attribute(Mesh::ATTRIBUTE_COLOR)
         else {
-            panic!("The Nsana View has vertex colors");
+            panic!("The Ardean View has vertex colors");
         };
         // Looking straight up, the character sees the cross
         let red = thing_color(Thing::Cross, Side::Horizontal)
