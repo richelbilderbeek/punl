@@ -3,6 +3,7 @@
 pub mod about;
 pub mod app_state;
 pub mod assets;
+pub mod debug;
 pub mod game;
 pub mod level;
 pub mod menu;
