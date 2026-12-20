@@ -17,16 +17,13 @@ pub enum Tile {
     PipeTopRight,
     PipeLeft,
     PipeRight,
-    FlagPole,
-    FlagTop,
-    Castle,
     PlayerStart,
     WalkEnemy,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 14] = [
+    pub const ALL: [Tile; 11] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Brick,
@@ -36,9 +33,6 @@ impl Tile {
         Tile::PipeTopRight,
         Tile::PipeLeft,
         Tile::PipeRight,
-        Tile::FlagPole,
-        Tile::FlagTop,
-        Tile::Castle,
         Tile::PlayerStart,
         Tile::WalkEnemy,
     ];
@@ -91,9 +85,6 @@ impl Tile {
             Tile::PipeTopRight => "pipe top right",
             Tile::PipeLeft => "pipe left",
             Tile::PipeRight => "pipe right",
-            Tile::FlagPole => "flag pole",
-            Tile::FlagTop => "flag top",
-            Tile::Castle => "castle",
             Tile::PlayerStart => "player start",
             Tile::WalkEnemy => "walk_enemy",
         }
@@ -228,7 +219,11 @@ mod tests {
     #[test]
     fn there_are_no_flag_and_castle_tiles() {
         let names: Vec<_> = Tile::ALL.iter().map(|tile| tile.name()).collect();
-        assert!(!names.iter().any(|name| name.contains("flag") || name.contains("castle")));
+        assert!(
+            !names
+                .iter()
+                .any(|name| name.contains("flag") || name.contains("castle"))
+        );
         assert_eq!(Tile::ALL.len(), 11);
     }
 

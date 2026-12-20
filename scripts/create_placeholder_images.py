@@ -35,9 +35,6 @@ TILES = [
     ("pipe_top_right", "#00a060", '<path d="M0 1 L15 1 L15 7 L13 7 L13 16"/>'),
     ("pipe_left", "#80ff80", '<path d="M3 0 L3 16"/>'),
     ("pipe_right", "#40c0a0", '<path d="M13 0 L13 16"/>'),
-    ("flag_pole", "#e0ffe0", '<path d="M8 0 L8 16"/>'),
-    ("flag_top", "#ffffff", '<circle cx="8" cy="9" r="4"/>'),
-    ("castle", "#a0a0ff", '<path d="M1 15 L1 4 L4 4 L4 6.5 L6.5 6.5 L6.5 4 L9.5 4 L9.5 6.5 L12 6.5 L12 4 L15 4 L15 15 Z"/>'),
     ("player_start", "#ff40ff", PLAYER),
     ("walk_enemy", "#ffa040", WALK_ENEMY),
 ]

@@ -8,7 +8,6 @@ pub enum AppState {
     #[default]
     Menu,
     Playing,
-    LevelComplete,
     About,
 }
 

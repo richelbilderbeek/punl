@@ -3,7 +3,7 @@
 //! World coordinates are in pixels, with the origin at the bottom-left
 //! corner of the level and the y axis pointing up.
 
-use crate::level::{Level, TILE_SIZE, Tile};
+use crate::level::{Level, TILE_SIZE};
 use bevy::prelude::{Component, Vec2};
 
 /// Gravity, in pixels per second squared
@@ -52,8 +52,6 @@ pub struct StepResult {
     pub on_ground: bool,
     /// The body walked into a wall
     pub hit_wall: bool,
-    /// The column and row of the tile the body bumped its head against
-    pub bumped: Option<(i32, i32)>,
 }
 
 /// The position of the center of a tile, in world coordinates
@@ -65,12 +63,8 @@ pub fn tile_center(level: &Level, column: usize, row: usize) -> Vec2 {
 }
 
 /// Is the tile at a column and a world row (counted from the bottom) solid?
-/// The left and right sides of the level are walls,
-/// below and above the level is empty space.
+/// Outside of the level there is nothing.
 fn is_solid(level: &Level, column: i32, world_row: i32) -> bool {
-    if column < 0 || column >= level.width() as i32 {
-        return true;
-    }
     let row = level.height() as i32 - 1 - world_row;
     level.tile(column, row).is_solid()
 }
@@ -117,27 +111,10 @@ pub fn step(body: &mut Body, level: &Level, delta_seconds: f32) -> StepResult {
         } else {
             let bottom = touched.iter().map(|&(_, row)| row).min().unwrap();
             body.position.y = bottom as f32 * TILE_SIZE - half.y;
-            let column = (body.position.x / TILE_SIZE).floor() as i32;
-            result.bumped = Some((column, level.height() as i32 - 1 - bottom));
         }
         body.velocity.y = 0.0;
     }
     result
-}
-
-/// Does a body overlap with a tile of one of the kinds?
-pub fn touches_tile(level: &Level, body: &Body, kinds: &[Tile]) -> bool {
-    let half = body.size / 2.0;
-    let first_column = ((body.position.x - half.x) / TILE_SIZE).floor() as i32;
-    let last_column = ((body.position.x + half.x - 0.001) / TILE_SIZE).floor() as i32;
-    let first_row = ((body.position.y - half.y) / TILE_SIZE).floor() as i32;
-    let last_row = ((body.position.y + half.y - 0.001) / TILE_SIZE).floor() as i32;
-    (first_row..=last_row).any(|world_row| {
-        (first_column..=last_column).any(|column| {
-            let row = level.height() as i32 - 1 - world_row;
-            kinds.contains(&level.tile(column, row))
-        })
-    })
 }
 
 /// The buttons the player presses

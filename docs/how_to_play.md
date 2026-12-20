@@ -1,7 +1,6 @@
 # How to play
 
-Walk to the right, jump over pits and enemies,
-and touch the flag at the end of the level.
+Walk and jump around, jump on enemies and do not fall down.
 
 ## Controls
 
@@ -10,17 +9,17 @@ and touch the flag at the end of the level.
 | Left arrow or ++a++          | Walk left            |
 | Right arrow or ++d++         | Walk right           |
 | Space, up arrow or ++w++     | Jump                 |
+| ++q++                        | Zoom in              |
+| ++e++                        | Zoom out             |
 | Escape                       | Back to the main menu |
 
 ## Rules
 
-- Jump on an enemy to remove it. This gives 100 points.
-- Walking into an enemy restarts the level.
-- Falling into a pit restarts the level.
-- Bump a question block from below to get a coin.
-  This gives 200 points.
-- Touch the flag to complete the level.
-- The screen only scrolls to the right, as in a famous platform game.
+- The player is always in the center of the screen
+- Jump on an enemy to remove it
+- Walking into an enemy restarts the level
+- Falling down, into a pit or off the left or right side of the level,
+  restarts the level
 
 ## Images
 
@@ -28,12 +27,10 @@ All images are outlines.
 
 | Image                         | Meaning        |
 |-------------------------------|----------------|
-| Red person with a cap         | You            |
+| Red person                    | You            |
 | Orange mushroom with feet     | An enemy       |
 | Dark orange square            | Ground         |
 | Light red square              | Brick          |
 | Yellow square, round corners  | Question block |
 | Light brown square            | Hard block     |
 | Green outline                 | Pipe           |
-| Light green line              | Flag pole      |
-| White circle                  | Top of the flag pole |

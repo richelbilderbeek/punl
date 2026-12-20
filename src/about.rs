@@ -13,6 +13,7 @@ made with Rust and the Bevy game engine.
 Controls:
 Arrow keys or A and D: walk
 Space, W or Up: jump
+Q and E: zoom in and out
 Escape: back to the menu
 
 Source code and license (GPL-3.0):

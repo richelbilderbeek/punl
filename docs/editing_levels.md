@@ -27,4 +27,3 @@ The game has 10 levels, stored in the folder `assets/levels`:
 - Each tile is 16 by 16 pixels
 - The **player start** tile (a person) is where the player starts
 - The **walk_enemy** tile (a mushroom) is where an enemy starts
-- Touching the flag pole or flag top completes the level

@@ -1,14 +1,12 @@
 //! Playing a level.
 
 use crate::MainCamera;
-use crate::app_state::{AppState, escape_to_menu, return_to_menu, screen};
+use crate::app_state::{AppState, escape_to_menu};
 use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of};
 use crate::level::{Level, TILE_SIZE, Tile, level_path};
 use crate::physics::{
-    BOUNCE_SPEED, Body, Contact, Controls, apply_controls, contact, step, tile_center,
-    touches_tile, walk_step,
+    BOUNCE_SPEED, Body, Contact, Controls, apply_controls, contact, step, tile_center, walk_step,
 };
-use crate::svg::{OutlinedText, TEXT_COLOR, outlined_text, outlined_text_image};
 use bevy::prelude::*;
 use std::path::PathBuf;
 
@@ -22,6 +20,12 @@ pub const ACTIVATION_DISTANCE: f32 = VIEW_WIDTH;
 pub const DEATH_HEIGHT: f32 = -2.0 * TILE_SIZE;
 /// The longest time step used, in seconds, to prevent moving through walls
 pub const MAX_DELTA_SECONDS: f32 = 1.0 / 30.0;
+/// How much one zoom step changes the size of what is shown
+pub const ZOOM_STEP: f32 = 1.25;
+/// The smallest zoom: things are shown at most this many times bigger
+pub const MIN_ZOOM: f32 = 0.25;
+/// The biggest zoom: things are shown at most this many times smaller
+pub const MAX_ZOOM: f32 = 4.0;
 
 /// The player
 #[derive(Component, Debug, Default)]
@@ -50,32 +54,13 @@ impl Default for LevelPath {
     }
 }
 
-/// The points and coins collected in the level
-#[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
-pub struct Score {
-    pub points: u32,
-    pub coins: u32,
-}
-
-impl Score {
-    pub fn text(&self) -> String {
-        format!("SCORE {:06}   COINS {:02}", self.points, self.coins)
-    }
-}
-
-/// Marks the text showing the score
-#[derive(Component)]
-pub struct ScoreText;
-
 pub struct GamePlayPlugin;
 
 impl Plugin for GamePlayPlugin {
     fn build(&self, app: &mut App) {
-        app.init_resource::<Score>()
-            .init_resource::<LevelPath>()
+        app.init_resource::<LevelPath>()
             .add_systems(OnEnter(AppState::Playing), setup_level)
             .add_systems(OnExit(AppState::Playing), remove_level)
-            .add_systems(OnEnter(AppState::LevelComplete), spawn_level_complete)
             .add_systems(
                 Update,
                 (
@@ -84,7 +69,7 @@ impl Plugin for GamePlayPlugin {
                         move_player,
                         move_walk_enemies,
                         enemy_contacts,
-                        check_fall_and_flag,
+                        check_fall,
                     )
                         .chain(),
                     (
@@ -92,17 +77,13 @@ impl Plugin for GamePlayPlugin {
                         sync_transforms,
                         face_walking_direction,
                         follow_player,
-                        update_score_text.run_if(resource_changed::<Score>),
+                        zoom,
                         escape_to_menu,
                     ),
                 )
                     .chain()
                     .run_if(in_state(AppState::Playing))
                     .run_if(resource_exists::<CurrentLevel>),
-            )
-            .add_systems(
-                Update,
-                return_to_menu.run_if(in_state(AppState::LevelComplete)),
             );
     }
 }
@@ -110,12 +91,9 @@ impl Plugin for GamePlayPlugin {
 /// Load the level, spawn the player, the enemies and the tiles
 fn setup_level(
     mut commands: Commands,
-    mut images: ResMut<Assets<Image>>,
     level_path: Res<LevelPath>,
     assets: Res<GameAssets>,
-    mut score: ResMut<Score>,
     mut next_state: ResMut<NextState<AppState>>,
-    mut cameras: Query<&mut Transform, With<MainCamera>>,
 ) {
     let mut level = match Level::load(&level_path.0) {
         Ok(level) => level,
@@ -125,7 +103,6 @@ fn setup_level(
             return;
         }
     };
-    *score = Score::default();
     for (column, row) in level.find(Tile::PlayerStart) {
         commands.spawn((
             DespawnOnExit(AppState::Playing),
@@ -147,21 +124,6 @@ fn setup_level(
         level.set_tile(column, row, Tile::Empty);
     }
     spawn_tiles(&mut commands, &level, &assets, AppState::Playing);
-    for mut camera in &mut cameras {
-        camera.translation.x = VIEW_WIDTH / 2.0;
-        camera.translation.y = VIEW_HEIGHT / 2.0;
-    }
-    commands.spawn((
-        DespawnOnExit(AppState::Playing),
-        ScoreText,
-        outlined_text(&mut images, &score.text(), SCORE_FONT_SIZE),
-        Node {
-            position_type: PositionType::Absolute,
-            left: px(16),
-            top: px(8),
-            ..default()
-        },
-    ));
     commands.insert_resource(CurrentLevel(level));
 }
 
@@ -187,23 +149,12 @@ fn player_controls(keys: Res<ButtonInput<KeyCode>>, mut players: Query<(&mut Bod
 
 fn move_player(
     time: Res<Time>,
-    mut level: ResMut<CurrentLevel>,
-    mut score: ResMut<Score>,
+    level: Res<CurrentLevel>,
     mut players: Query<(&mut Body, &mut Player)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     for (mut body, mut player) in &mut players {
-        let result = step(&mut body, &level.0, delta_seconds);
-        player.on_ground = result.on_ground;
-        if let Some((column, row)) = result.bumped
-            && level.0.tile(column, row) == Tile::Question
-        {
-            level
-                .0
-                .set_tile(column as usize, row as usize, Tile::HardBlock);
-            score.coins += 1;
-            score.points += 200;
-        }
+        player.on_ground = step(&mut body, &level.0, delta_seconds).on_ground;
     }
 }
 
@@ -234,7 +185,6 @@ fn move_walk_enemies(
 
 fn enemy_contacts(
     mut commands: Commands,
-    mut score: ResMut<Score>,
     mut next_state: ResMut<NextState<AppState>>,
     mut players: Query<&mut Body, With<Player>>,
     walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
@@ -245,7 +195,6 @@ fn enemy_contacts(
                 Contact::Stomp => {
                     commands.entity(entity).despawn();
                     player.velocity.y = BOUNCE_SPEED;
-                    score.points += 100;
                 }
                 Contact::Hurt => next_state.set(AppState::Playing),
                 Contact::None => {}
@@ -254,17 +203,11 @@ fn enemy_contacts(
     }
 }
 
-/// Restart when the player falls into a pit, win when touching the flag
-fn check_fall_and_flag(
-    level: Res<CurrentLevel>,
-    players: Query<&Body, With<Player>>,
-    mut next_state: ResMut<NextState<AppState>>,
-) {
+/// Restart when the player falls into a pit
+fn check_fall(players: Query<&Body, With<Player>>, mut next_state: ResMut<NextState<AppState>>) {
     for body in &players {
         if body.position.y < DEATH_HEIGHT {
             next_state.set(AppState::Playing);
-        } else if touches_tile(&level.0, body, &[Tile::FlagPole, Tile::FlagTop]) {
-            next_state.set(AppState::LevelComplete);
         }
     }
 }
@@ -291,64 +234,45 @@ fn face_walking_direction(mut players: Query<(&Body, &mut Sprite), With<Player>>
     }
 }
 
-/// The horizontal camera position: it follows the player,
-/// but never goes back and stays within the level
-pub fn camera_x(current_x: f32, player_x: f32, level_width: usize) -> f32 {
-    let min_x = VIEW_WIDTH / 2.0;
-    let max_x = (level_width as f32 * TILE_SIZE - VIEW_WIDTH / 2.0).max(min_x);
-    player_x.max(current_x).clamp(min_x, max_x)
-}
-
-/// Move the camera with the player. The player cannot walk out of view to the left.
+/// Keep the player in the center of the screen
 fn follow_player(
-    level: Res<CurrentLevel>,
-    mut players: Query<&mut Body, With<Player>>,
+    players: Query<&Body, With<Player>>,
     mut cameras: Query<&mut Transform, With<MainCamera>>,
 ) {
     for mut camera in &mut cameras {
-        for mut body in &mut players {
-            camera.translation.x = camera_x(camera.translation.x, body.position.x, level.0.width());
-            let left_edge = camera.translation.x - VIEW_WIDTH / 2.0 + body.size.x / 2.0;
-            if body.position.x < left_edge {
-                body.position.x = left_edge;
-            }
+        for body in &players {
+            camera.translation.x = body.position.x;
+            camera.translation.y = body.position.y;
         }
     }
 }
 
-/// The size of the score text, in pixels
-const SCORE_FONT_SIZE: f32 = 24.0;
-
-fn update_score_text(
-    score: Res<Score>,
-    mut images: ResMut<Assets<Image>>,
-    mut texts: Query<(&mut ImageNode, &mut OutlinedText), With<ScoreText>>,
-) {
-    for (mut node, mut text) in &mut texts {
-        text.0 = score.text();
-        node.image = images.add(outlined_text_image(&text.0, SCORE_FONT_SIZE, TEXT_COLOR));
-    }
+/// The new zoom: zooming in shows things bigger, zooming out shows things smaller.
+/// The zoom is the size of what is shown, where 1.0 is the normal size.
+pub fn zoomed(zoom: f32, zoom_in: bool) -> f32 {
+    let new_zoom = if zoom_in {
+        zoom / ZOOM_STEP
+    } else {
+        zoom * ZOOM_STEP
+    };
+    new_zoom.clamp(MIN_ZOOM, MAX_ZOOM)
 }
 
-/// Marks the text on the 'level complete' screen
-#[derive(Component)]
-pub struct LevelCompleteText;
-
-fn spawn_level_complete(
-    mut commands: Commands,
-    mut images: ResMut<Assets<Image>>,
-    score: Res<Score>,
+/// 'Q' zooms in, 'E' zooms out
+fn zoom(
+    keys: Res<ButtonInput<KeyCode>>,
+    mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
-    let text = format!(
-        "Level complete!\n\n{}\n\nPress Enter to go back to the menu",
-        score.text()
-    );
-    let text = outlined_text(&mut images, &text, 32.0);
-    commands
-        .spawn(screen(AppState::LevelComplete, Color::BLACK))
-        .with_children(|parent| {
-            parent.spawn((LevelCompleteText, text));
-        });
+    for mut projection in &mut projections {
+        if let Projection::Orthographic(orthographic) = &mut *projection {
+            if keys.just_pressed(KeyCode::KeyQ) {
+                orthographic.scale = zoomed(orthographic.scale, true);
+            }
+            if keys.just_pressed(KeyCode::KeyE) {
+                orthographic.scale = zoomed(orthographic.scale, false);
+            }
+        }
+    }
 }
 
 #[cfg(test)]
@@ -393,12 +317,16 @@ mod tests {
     }
 
     fn camera_position(app: &mut App) -> Vec2 {
-        let mut query = app.world_mut().query_filtered::<&Transform, With<MainCamera>>();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&Transform, With<MainCamera>>();
         query.single(app.world()).unwrap().translation.truncate()
     }
 
     fn camera_zoom(app: &mut App) -> f32 {
-        let mut query = app.world_mut().query_filtered::<&Projection, With<MainCamera>>();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&Projection, With<MainCamera>>();
         match query.single(app.world()).unwrap() {
             Projection::Orthographic(orthographic) => orthographic.scale,
             _ => panic!("The camera must have an orthographic projection"),

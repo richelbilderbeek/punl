@@ -19,8 +19,8 @@ Requirements that are no longer needed are removed.
   confirm that the code works again, then commit and push
 - [x] All requirements are kept in `docs/requirements.md`,
   with a checkbox in front of each requirement
-- [ ] There is no score: it is not relevant to this game
-- [ ] There are no coins: they are not relevant to this game
+- [x] There is no score: it is not relevant to this game
+- [x] There are no coins: they are not relevant to this game
 - [ ] One piece of retro game music that fits the game.
   It starts playing when the game starts and stops when the game quits
 - [ ] F1 is the debug key: pressing it enters debug mode, pressing it again
@@ -38,10 +38,10 @@ Requirements that are no longer needed are removed.
   [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
 - [x] Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
-- [ ] The player is always in the center of the screen
-- [ ] The player can move to the left too
-- [ ] Left of the level there is nothing, so the player falls down when moving there
-- [ ] 'Q' zooms in and 'E' zooms out
+- [x] The player is always in the center of the screen
+- [x] The player can move to the left too
+- [x] Left of the level there is nothing, so the player falls down when moving there
+- [x] 'Q' zooms in and 'E' zooms out
 
 ## Images and text
 
@@ -59,7 +59,7 @@ Requirements that are no longer needed are removed.
   (characters with separate parts, such as 'i', have one outline per part)
 - [x] This font is used in the game
 - [x] This font is used on the website
-- [ ] There are no flag and castle sprites: they are not used in this game
+- [x] There are no flag and castle sprites: they are not used in this game
 
 ## Menu
 
@@ -97,5 +97,4 @@ Requirements that are no longer needed are removed.
 
 - [x] A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
-- [ ] A release called `v0.1`. The game is ready for it;
-  Richel creates it, as Claude cannot push tags
+- [ ] A release called `v0.1`
