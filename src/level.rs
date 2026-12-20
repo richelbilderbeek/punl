@@ -1,5 +1,11 @@
 //! A level: a grid of tiles, loaded from and saved to a Tiled map.
 
+#[allow(unused_imports)]
+use std::path::Path;
+
+/// The width and height of a tile, in pixels
+pub const TILE_SIZE: f32 = 16.0;
+
 /// The kinds of tile a level is made of.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Tile {
@@ -50,11 +56,86 @@ impl Tile {
     pub fn from_gid(gid: u32) -> Tile {
         Tile::ALL.get(gid as usize).copied().unwrap_or(Tile::Empty)
     }
+
+    /// The index of the tile in the tileset image, if it has an image
+    pub fn atlas_index(self) -> Option<usize> {
+        todo!()
+    }
+
+    /// Can a player or enemy stand on this tile?
+    pub fn is_solid(self) -> bool {
+        todo!()
+    }
+
+    /// A human-readable name, as shown in the level editor
+    pub fn name(self) -> &'static str {
+        todo!()
+    }
 }
+
+/// A level: a grid of tiles. Row 0 is the top row, as in Tiled.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Level {
+    width: usize,
+    height: usize,
+    tiles: Vec<Tile>,
+}
+
+impl Level {
+    /// Create an empty level
+    pub fn new(width: usize, height: usize) -> Self {
+        todo!()
+    }
+
+    pub fn width(&self) -> usize {
+        todo!()
+    }
+
+    pub fn height(&self) -> usize {
+        todo!()
+    }
+
+    /// The tile at a column and row. Outside of the level, tiles are empty.
+    pub fn tile(&self, column: i32, row: i32) -> Tile {
+        todo!()
+    }
+
+    /// Set the tile at a column and row. Outside of the level, nothing happens.
+    pub fn set_tile(&mut self, column: usize, row: usize, tile: Tile) {
+        todo!()
+    }
+
+    /// The columns and rows of all tiles of a kind, row by row
+    pub fn find(&self, tile: Tile) -> Vec<(usize, usize)> {
+        todo!()
+    }
+
+    /// Load a level from a Tiled map file
+    pub fn load(path: impl AsRef<Path>) -> Result<Level, String> {
+        todo!()
+    }
+
+    /// The level as a Tiled map, using the tileset image `tileset.png`
+    pub fn to_tmx(&self) -> String {
+        todo!()
+    }
+
+    /// Save the level as a Tiled map file
+    pub fn save(&self, path: impl AsRef<Path>) -> Result<(), String> {
+        todo!()
+    }
+}
+
+/// The path to the first level
+pub const LEVEL_1_1_PATH: &str = "assets/levels/level_1_1.tmx";
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn temp_path(name: &str) -> std::path::PathBuf {
+        std::env::temp_dir().join(format!("super_nsana_brothers_{}_{name}", std::process::id()))
+    }
 
     #[test]
     fn empty_tile_has_gid_zero() {
@@ -71,5 +152,104 @@ mod tests {
     #[test]
     fn unknown_gid_gives_empty_tile() {
         assert_eq!(Tile::from_gid(1000), Tile::Empty);
+    }
+
+    #[test]
+    fn empty_tile_has_no_image() {
+        assert_eq!(Tile::Empty.atlas_index(), None);
+        assert_eq!(Tile::Ground.atlas_index(), Some(0));
+        assert_eq!(Tile::Goomba.atlas_index(), Some(12));
+    }
+
+    #[test]
+    fn blocks_are_solid_and_decorations_are_not() {
+        assert!(Tile::Ground.is_solid());
+        assert!(Tile::PipeRight.is_solid());
+        assert!(!Tile::Empty.is_solid());
+        assert!(!Tile::FlagPole.is_solid());
+        assert!(!Tile::Goomba.is_solid());
+    }
+
+    #[test]
+    fn every_tile_has_a_unique_name() {
+        let names: std::collections::HashSet<_> = Tile::ALL.iter().map(|t| t.name()).collect();
+        assert_eq!(names.len(), Tile::ALL.len());
+    }
+
+    #[test]
+    fn new_level_is_empty() {
+        let level = Level::new(3, 2);
+        assert_eq!(level.width(), 3);
+        assert_eq!(level.height(), 2);
+        assert_eq!(level.find(Tile::Empty).len(), 6);
+    }
+
+    #[test]
+    fn set_tile_changes_tile() {
+        let mut level = Level::new(3, 2);
+        level.set_tile(2, 1, Tile::Brick);
+        assert_eq!(level.tile(2, 1), Tile::Brick);
+        assert_eq!(level.find(Tile::Brick), vec![(2, 1)]);
+    }
+
+    #[test]
+    fn outside_the_level_is_empty_and_cannot_be_set() {
+        let mut level = Level::new(3, 2);
+        level.set_tile(3, 0, Tile::Brick);
+        level.set_tile(0, 2, Tile::Brick);
+        assert!(level.find(Tile::Brick).is_empty());
+        assert_eq!(level.tile(-1, 0), Tile::Empty);
+        assert_eq!(level.tile(0, -1), Tile::Empty);
+        assert_eq!(level.tile(3, 0), Tile::Empty);
+        assert_eq!(level.tile(0, 2), Tile::Empty);
+    }
+
+    #[test]
+    fn level_1_1_has_the_size_of_the_original() {
+        let level = Level::load(LEVEL_1_1_PATH).unwrap();
+        assert_eq!(level.width(), 212);
+        assert_eq!(level.height(), 15);
+    }
+
+    #[test]
+    fn level_1_1_has_one_player_start_and_a_flag() {
+        let level = Level::load(LEVEL_1_1_PATH).unwrap();
+        assert_eq!(level.find(Tile::PlayerStart).len(), 1);
+        assert_eq!(level.find(Tile::FlagTop).len(), 1);
+        assert!(!level.find(Tile::Goomba).is_empty());
+        assert_eq!(level.tile(0, 14), Tile::Ground);
+    }
+
+    #[test]
+    fn loading_a_missing_file_fails() {
+        assert!(Level::load("does_not_exist.tmx").is_err());
+    }
+
+    #[test]
+    fn loading_a_map_without_tile_layer_fails() {
+        let path = temp_path("no_tile_layer.tmx");
+        let tmx = r#"<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" orientation="orthogonal" renderorder="right-down" width="2" height="2" tilewidth="16" tileheight="16" infinite="0">
+ <objectgroup id="1" name="objects"/>
+</map>
+"#;
+        std::fs::write(&path, tmx).unwrap();
+        assert!(Level::load(&path).is_err());
+    }
+
+    #[test]
+    fn saved_level_loads_the_same() {
+        let mut level = Level::new(4, 3);
+        level.set_tile(0, 2, Tile::Ground);
+        level.set_tile(3, 0, Tile::Goomba);
+        let path = temp_path("round_trip.tmx");
+        level.save(&path).unwrap();
+        assert_eq!(Level::load(&path).unwrap(), level);
+    }
+
+    #[test]
+    fn saving_to_a_missing_folder_fails() {
+        let level = Level::new(1, 1);
+        assert!(level.save("missing_folder/level.tmx").is_err());
     }
 }
