@@ -289,15 +289,15 @@ mod tests {
     #[test]
     fn track_moves_along_the_outline() {
         assert!(player_track_svg(0.0).contains(r#"stroke-dashoffset="0""#));
-        assert!(player_track_svg(0.0).contains(r#"stroke-dashoffset="3""#));
+        assert!(player_track_svg(0.0).contains(r#"stroke-dashoffset="6""#));
         // Moving clockwise lowers the offsets, which stay within one period
+        assert!(player_track_svg(0.5).contains(r#"stroke-dashoffset="11.5""#));
         assert!(player_track_svg(0.5).contains(r#"stroke-dashoffset="5.5""#));
-        assert!(player_track_svg(0.5).contains(r#"stroke-dashoffset="2.5""#));
     }
 
     #[test]
     fn track_dashes_are_long_and_move_smoothly() {
-        assert_eq!(TRACK_DASH, 3.0);
+        assert_eq!(TRACK_DASH, 6.0);
         // A frame for every 0.25 pixel that the track moves
         assert_eq!(track_period() / TRACK_FRAMES as f32, 0.25);
     }

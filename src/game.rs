@@ -511,6 +511,15 @@ mod tests {
     }
 
     #[test]
+    fn track_moves_as_far_as_the_player() {
+        let mut app = play(&small_level());
+        let start = player_body(&mut app).position.x;
+        walk(&mut app, KeyCode::ArrowRight, 10);
+        let moved = player_body(&mut app).position.x - start;
+        assert!((track(&mut app).distance - moved).abs() < 0.001);
+    }
+
+    #[test]
     fn track_turns_counter_clockwise_when_moving_left() {
         let mut app = play(&small_level());
         walk(&mut app, KeyCode::ArrowLeft, 3);
@@ -561,6 +570,13 @@ mod tests {
         press(&mut app, KeyCode::KeyE);
         press(&mut app, KeyCode::KeyE);
         assert!(camera_zoom(&mut app) > start);
+    }
+
+    #[test]
+    fn player_fills_half_of_the_screen_height() {
+        let mut app = play(&small_level());
+        let visible_height = VIEW_HEIGHT * camera_zoom(&mut app);
+        assert!((player_body(&mut app).size.y / visible_height - 0.5).abs() < 0.001);
     }
 
     #[test]
