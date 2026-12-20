@@ -60,6 +60,9 @@ Requirements that are no longer needed are removed.
 - [x] The cross moves as the first item does in a famous platform game:
   it moves to the right, turns around at walls and falls down
 - [x] When the player touches a cross, the player gets twice as big
+- [ ] When a big player touches an enemy, the player becomes small again
+  and is invincible for 5 seconds. The player sprite flickers while invincible
+- [ ] A 1 second sound effect is played when the player is hit, yet invincible
 
 ## Dying
 

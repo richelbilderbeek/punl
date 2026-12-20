@@ -662,6 +662,7 @@ mod tests {
         add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         assert_eq!(count::<Cross>(&mut app), 0);
+        assert_eq!(count::<GrowSound>(&mut app), 1);
         assert_eq!(player_body(&mut app).size, 2.0 * player.size);
         let mut query = app.world_mut().query_filtered::<&Sprite, With<Player>>();
         assert_eq!(
@@ -721,8 +722,9 @@ mod tests {
             app.update();
         }
         release(&mut app, KeyCode::ArrowLeft);
-        // The player fell off the left side, so the level restarted
-        assert_eq!(state(&app), AppState::Playing);
+        // The player fell off the left side, so the player died and the level restarts
+        assert!(died(&app));
+        wait_for_restart(&mut app);
         assert!(player_body(&mut app).position.x > 0.0);
     }
 
@@ -781,8 +783,19 @@ mod tests {
         assert_eq!(count::<WalkEnemy>(&mut app), 0);
     }
 
+    /// Wait until the level restarted after the player died
+    fn wait_for_restart(app: &mut App) {
+        for _ in 0..((DEATH_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+    }
+
+    fn died(app: &App) -> bool {
+        app.world().get_resource::<Death>().is_some()
+    }
+
     #[test]
-    fn walking_into_a_walk_enemy_restarts_the_level() {
+    fn walking_into_a_walk_enemy_kills_the_player() {
         let mut app = play(&small_level());
         let mut body = player_body(&mut app);
         body.position.x = 20.0 * TILE_SIZE;
@@ -790,18 +803,143 @@ mod tests {
         for _ in 0..5 {
             app.update();
         }
-        assert_eq!(state(&app), AppState::Playing);
+        assert!(died(&app));
+        wait_for_restart(&mut app);
+        assert!(!died(&app));
         assert!(player_body(&mut app).position.x < 10.0 * TILE_SIZE);
     }
 
     #[test]
-    fn falling_into_a_pit_restarts_the_level() {
+    fn dying_shows_the_regular_view_and_you_died_and_plays_the_death_song() {
         let mut app = play(&small_level());
         let mut body = player_body(&mut app);
         body.position = Vec2::new(30.5 * TILE_SIZE, DEATH_HEIGHT - 1.0);
         set_player_body(&mut app, body);
         app.update();
         app.update();
+        assert!(died(&app));
+        assert_eq!(state(&app), AppState::Playing);
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, With<DeathText>>();
+        assert_eq!(query.single(app.world()).unwrap().0, DEATH_TEXT);
+        assert_eq!(count::<DeathMusic>(&mut app), 1);
+    }
+
+    #[test]
+    fn player_cannot_move_while_dead() {
+        let mut app = play(&small_level());
+        app.world_mut().insert_resource(Death::new());
+        app.update();
+        let start = player_body(&mut app).position;
+        walk(&mut app, KeyCode::ArrowRight, 10);
+        assert_eq!(player_body(&mut app).position, start);
+    }
+
+    #[test]
+    fn level_restarts_5_seconds_after_dying() {
+        let mut app = play(&small_level());
+        app.world_mut().insert_resource(Death::new());
+        for _ in 0..((DEATH_SECONDS / 0.02) as usize - 10) {
+            app.update();
+        }
+        assert!(died(&app));
+        wait_for_restart(&mut app);
+        assert!(!died(&app));
+        assert_eq!(count::<DeathText>(&mut app), 0);
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
+    }
+
+    #[test]
+    fn escape_while_dead_goes_back_to_the_menu() {
+        let mut app = play(&small_level());
+        app.world_mut().insert_resource(Death::new());
+        app.update();
+        press(&mut app, KeyCode::Escape);
+        assert_eq!(state(&app), AppState::Menu);
+        assert!(!died(&app));
+    }
+
+    /// Make the player big, then let it walk into a walk_enemy
+    fn hit_big_player() -> App {
+        let mut app = play(&small_level());
+        let player = player_body(&mut app);
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        app.update();
+        let mut body = player_body(&mut app);
+        body.position.x = 20.0 * TILE_SIZE;
+        set_player_body(&mut app, body);
+        for _ in 0..3 {
+            app.update();
+        }
+        app
+    }
+
+    fn invincible(app: &mut App) -> bool {
+        app.world_mut()
+            .query_filtered::<(), (With<Player>, With<Invincible>)>()
+            .iter(app.world())
+            .count()
+            == 1
+    }
+
+    fn player_visibility(app: &mut App) -> Visibility {
+        *app.world_mut()
+            .query_filtered::<&Visibility, With<Player>>()
+            .single(app.world())
+            .unwrap()
+    }
+
+    #[test]
+    fn hit_big_player_becomes_small_and_invincible() {
+        let mut app = hit_big_player();
+        assert!(!died(&app));
+        assert_eq!(player_body(&mut app).size, Vec2::splat(TILE_SIZE));
+        assert!(invincible(&mut app));
+        assert_eq!(count::<HitSound>(&mut app), 1);
+        // Touching the enemy again while invincible does nothing
+        for _ in 0..10 {
+            app.update();
+        }
+        assert!(!died(&app));
+    }
+
+    #[test]
+    fn invincible_player_flickers_for_5_seconds() {
+        let mut app = hit_big_player();
+        let mut visibilities = std::collections::HashSet::new();
+        for _ in 0..20 {
+            app.update();
+            visibilities.insert(format!("{:?}", player_visibility(&mut app)));
+        }
+        assert_eq!(visibilities.len(), 2);
+        // Move away from the enemy, then wait until the invincibility is over
+        let mut body = player_body(&mut app);
+        body.position.x = 5.0 * TILE_SIZE;
+        set_player_body(&mut app, body);
+        for _ in 0..((INVINCIBLE_SECONDS / 0.02) as usize) {
+            app.update();
+        }
+        assert!(!invincible(&mut app));
+        assert_eq!(player_visibility(&mut app), Visibility::Inherited);
+    }
+
+    #[test]
+    fn death_has_a_default() {
+        assert_eq!(Death::default().0.duration().as_secs_f32(), DEATH_SECONDS);
+    }
+
+    #[test]
+    fn falling_into_a_pit_kills_the_player() {
+        let mut app = play(&small_level());
+        let mut body = player_body(&mut app);
+        body.position = Vec2::new(30.5 * TILE_SIZE, DEATH_HEIGHT - 1.0);
+        set_player_body(&mut app, body);
+        app.update();
+        app.update();
+        assert!(died(&app));
+        wait_for_restart(&mut app);
         assert!(player_body(&mut app).position.x < 10.0 * TILE_SIZE);
     }
 

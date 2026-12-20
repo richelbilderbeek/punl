@@ -416,4 +416,11 @@ mod tests {
         assert_eq!(assets.cross_frames.len(), TRACK_FRAMES);
         assert_ne!(assets.cross_frames[0], assets.player_frames[0]);
     }
+
+    #[test]
+    fn sound_files_exist() {
+        for path in ["music/death.ogg", "sounds/hit.ogg", "sounds/grow.ogg"] {
+            assert!(std::path::Path::new("assets").join(path).exists(), "{path}");
+        }
+    }
 }
