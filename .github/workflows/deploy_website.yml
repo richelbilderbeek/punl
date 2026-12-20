@@ -29,6 +29,19 @@ jobs:
         with:
           python-version: 3.x
       - run: pip install zensical
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Find the version of wasm-bindgen in Cargo.lock
+        run: |
+          version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | grep version | cut -d '"' -f 2)
+          echo "WASM_BINDGEN_VERSION=$version" >> "$GITHUB_ENV"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
+      - name: Build the game for web browsers, to be played on the website
+        run: ./scripts/build_web.sh
       - name: Copy the sprites and the font to the website
         run: python3 scripts/copy_assets_to_website.py
       - run: zensical build --clean

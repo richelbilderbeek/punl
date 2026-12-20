@@ -146,6 +146,9 @@ impl Level {
 
     /// Load a level from a Tiled map file
     pub fn load(path: impl AsRef<Path>) -> Result<Level, String> {
+        #[cfg(target_arch = "wasm32")]
+        let map = load_embedded(path.as_ref())?;
+        #[cfg(not(target_arch = "wasm32"))]
         let map = tiled::Loader::new()
             .load_tmx_map(path)
             .map_err(|error| error.to_string())?;
@@ -199,6 +202,36 @@ impl Level {
     pub fn save(&self, path: impl AsRef<Path>) -> Result<(), String> {
         std::fs::write(path, self.to_tmx()).map_err(|error| error.to_string())
     }
+}
+
+/// In a web browser there are no files: the levels are part of the game
+#[cfg(target_arch = "wasm32")]
+const EMBEDDED_LEVELS: [&str; LEVEL_COUNT] = [
+    include_str!("../assets/levels/level_1.tmx"),
+    include_str!("../assets/levels/level_2.tmx"),
+    include_str!("../assets/levels/level_3.tmx"),
+    include_str!("../assets/levels/level_4.tmx"),
+    include_str!("../assets/levels/level_5.tmx"),
+    include_str!("../assets/levels/level_6.tmx"),
+    include_str!("../assets/levels/level_7.tmx"),
+    include_str!("../assets/levels/level_8.tmx"),
+    include_str!("../assets/levels/level_9.tmx"),
+    include_str!("../assets/levels/level_10.tmx"),
+];
+
+/// Load a Tiled map that is part of the game, in a web browser
+#[cfg(target_arch = "wasm32")]
+fn load_embedded(path: &Path) -> Result<tiled::Map, String> {
+    let number = (1..=LEVEL_COUNT)
+        .find(|&number| Path::new(&level_path(number)) == path)
+        .ok_or(format!("No level at {}", path.display()))?;
+    let text = EMBEDDED_LEVELS[number - 1];
+    let reader = move |_: &Path| -> std::io::Result<std::io::Cursor<&'static [u8]>> {
+        Ok(std::io::Cursor::new(text.as_bytes()))
+    };
+    tiled::Loader::with_reader(reader)
+        .load_tmx_map(path)
+        .map_err(|error| error.to_string())
 }
 
 /// The number of levels in the game

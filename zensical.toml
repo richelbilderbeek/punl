@@ -6,6 +6,7 @@ repo_url = "https://github.com/richelbilderbeek/super_nsana_brothers"
 repo_name = "richelbilderbeek/super_nsana_brothers"
 nav = [
   { "Home" = "index.md" },
+  { "Play online" = "play_online.md" },
   { "How to play" = "how_to_play.md" },
   { "Editing levels" = "editing_levels.md" },
   { "Sprites" = "sprites.md" },
@@ -29,10 +30,21 @@ features = [
   "search.highlight",
 ]
 
+# The Nsana font, which only shows outlines, and a readable font.
+# The button at the top of the page switches between these
 [[project.theme.palette]]
 scheme = "slate"
 primary = "black"
 accent = "red"
+toggle.icon = "lucide/book-open"
+toggle.name = "Use a readable font"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "black"
+accent = "deep-orange"
+toggle.icon = "lucide/gamepad-2"
+toggle.name = "Use the Nsana font"
 
 [project.markdown_extensions]
 admonition = {}

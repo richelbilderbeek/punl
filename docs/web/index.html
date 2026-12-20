@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Super Nsana Brothers</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: black; }
+    #game { width: 100%; height: 100%; }
+    canvas { display: block; outline: none; }
+  </style>
+</head>
+<body>
+  <!-- The game, built to WebAssembly by scripts/build_web.sh -->
+  <div id="game"><canvas id="super_nsana_brothers" tabindex="0"></canvas></div>
+  <script type="module">
+    import init from "./game/super_nsana_brothers.js";
+    document.getElementById("super_nsana_brothers").focus();
+    init().catch((error) => {
+      // Bevy uses an exception to start its main loop in a web browser
+      if (!error.message.startsWith("Using exceptions for control flow")) {
+        throw error;
+      }
+    });
+  </script>
+</body>
+</html>

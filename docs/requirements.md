@@ -165,6 +165,7 @@ Requirements that are no longer needed are removed.
 - [x] No image is stored in two places: the CI scripts copy files to the website
 - [x] The website has a logo: the player in the Nsana View
 - [x] The sprites of the game are part of the website's theme
+- [x] A button on the website switches between the Nsana font and a readable font
 
 ## Release
 
