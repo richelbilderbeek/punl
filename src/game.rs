@@ -1072,7 +1072,7 @@ mod tests {
     }
 
     #[test]
-    fn touching_a_cross_makes_the_player_twice_as_big() {
+    fn touching_a_cross_makes_the_player_twice_as_tall_and_equally_wide() {
         let mut app = play(&small_level());
         let zoom = camera_zoom(&mut app);
         let player = player_body(&mut app);
@@ -1080,12 +1080,10 @@ mod tests {
         app.update();
         assert_eq!(count::<Cross>(&mut app), 0);
         assert_eq!(count::<GrowSound>(&mut app), 1);
-        assert_eq!(player_body(&mut app).size, 2.0 * player.size);
+        let tall = Vec2::new(player.size.x, 2.0 * player.size.y);
+        assert_eq!(player_body(&mut app).size, tall);
         let mut query = app.world_mut().query_filtered::<&Sprite, With<Player>>();
-        assert_eq!(
-            query.single(app.world()).unwrap().custom_size,
-            Some(2.0 * player.size)
-        );
+        assert_eq!(query.single(app.world()).unwrap().custom_size, Some(tall));
         // The player still fills half of the screen's height
         assert!((camera_zoom(&mut app) - 2.0 * zoom).abs() < 0.0001);
     }
