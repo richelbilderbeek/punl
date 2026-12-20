@@ -1,9 +1,34 @@
 # Screenshots
 
-Screenshots of the game in development, newest first.
+Screenshots of the game in development, with the most recent at the top.
 Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
+
+## 2026-12-20: Nsana font and simpler sprites
+
+Changes:
+
+- All text uses the Nsana font, which only shows the outer outline of letters
+- The sprites are simplified to be mostly an outline, with a thicker line
+- Each tile has its own color
+- The enemy is called 'walk_enemy'
+
+The menu, with Start selected:
+
+![The menu](screenshots/2026-12-20_outlines/menu.png)
+
+The About screen:
+
+![The About screen](screenshots/2026-12-20_outlines/about.png)
+
+The start of level 1:
+
+![The start of level 1](screenshots/2026-12-20_outlines/playing.png)
+
+Level 1, after walking to the right, with the first blocks and a walk_enemy:
+
+![Level 1 after walking to the right](screenshots/2026-12-20_outlines/walking.png)
 
 ## 2026-12-20: first playable version
 
@@ -13,20 +38,20 @@ Changes:
 - An About screen
 - Level 1, which is similar to level 1-1 of a famous platform game, can be played
 - All images are SVG files with placeholder outlines
-- All text is only outlines of the letters
+- All text is outlines of the letters of DejaVu Sans Bold
 
 The menu, with Start selected:
 
-![The menu](screenshots/menu.png)
+![The menu](screenshots/2026-12-20_first_version/menu.png)
 
 The About screen:
 
-![The About screen](screenshots/about.png)
+![The About screen](screenshots/2026-12-20_first_version/about.png)
 
 The start of level 1:
 
-![The start of level 1](screenshots/playing.png)
+![The start of level 1](screenshots/2026-12-20_first_version/playing.png)
 
 Level 1, after walking to the right, with the first question block:
 
-![Level 1 after walking to the right](screenshots/walking.png)
+![Level 1 after walking to the right](screenshots/2026-12-20_first_version/walking.png)

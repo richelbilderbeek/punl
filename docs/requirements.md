@@ -42,8 +42,8 @@ add, change or remove requirements here.
 - [x] The images are SVG files, with placeholder outlines of the characters,
   for all sprites
 - [x] All text in the game is only outlines of the letters
-- [ ] The sprites are simplified to be mostly an outline, with a thicker outline
-- [ ] Different tiles have different colors, to distinguish them
+- [x] The sprites are simplified to be mostly an outline, with a thicker outline
+- [x] Different tiles have different colors, to distinguish them
 - [x] A font that only shows the outer outline of letters:
   for a letter such as 'A', the triangle inside the 'A' is absent.
   If created, it is called the Nsana font

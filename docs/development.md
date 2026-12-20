@@ -72,8 +72,10 @@ must match the order of `Tile::ALL` in `src/level.rs`.
 The [screenshots](screenshots.md) are taken with:
 
 ```bash
-./scripts/take_screenshots.sh
+./scripts/take_screenshots.sh 2026-12-20_my_change
 ```
+
+This puts the screenshots in a new folder, `docs/screenshots/2026-12-20_my_change`.
 
 This uses the example `examples/screenshot.rs`.
 Without a display, it needs a virtual display and software rendering,
@@ -84,7 +86,7 @@ sudo apt install xvfb mesa-vulkan-drivers
 ```
 
 When adding new screenshots, describe the changes that caused them
-in `docs/screenshots.md`.
+in `docs/screenshots.md`, at the top of the page.
 
 ## Website
 
