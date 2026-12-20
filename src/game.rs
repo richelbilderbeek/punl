@@ -218,7 +218,12 @@ fn move_walk_enemies(
     for player in &players {
         for (entity, mut body, mut walk_enemy) in &mut walk_enemies {
             if (body.position.x - player.position.x).abs() < ACTIVATION_DISTANCE {
-                walk_step(&mut body, &mut walk_enemy.direction, &level.0, delta_seconds);
+                walk_step(
+                    &mut body,
+                    &mut walk_enemy.direction,
+                    &level.0,
+                    delta_seconds,
+                );
             }
             if body.position.y < DEATH_HEIGHT {
                 commands.entity(entity).despawn();

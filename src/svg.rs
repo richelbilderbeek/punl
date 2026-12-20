@@ -13,8 +13,9 @@ use std::sync::LazyLock;
 /// so that they stay sharp when the game is shown bigger
 pub const SVG_SCALE: f32 = 4.0;
 
-/// The font used for all text
-const FONT: &[u8] = include_bytes!("../assets/fonts/DejaVuSans-Bold.ttf");
+/// The font used for all text: the Nsana font, which only has the outer outlines of letters.
+/// It is created by `scripts/create_nsana_font.py`
+const FONT: &[u8] = include_bytes!("../assets/fonts/NsanaFont.ttf");
 
 /// The fonts available to SVG text: only the font of the game
 static FONTS: LazyLock<FontdbResolver> = LazyLock::new(|| {
@@ -82,7 +83,7 @@ fn escape_xml(text: &str) -> String {
         .replace('>', "&gt;")
 }
 
-/// The SVG document of centered text, of which only the outlines are drawn
+/// The SVG document of centered text in the Nsana font, which only has outlines
 pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
     let line_height = font_size * 1.3;
     let lines: Vec<&str> = text.lines().collect();
@@ -106,10 +107,9 @@ pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
         })
         .collect();
     format!(
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><g font-family="DejaVu Sans" font-weight="bold" font-size="{font_size}" text-anchor="middle" fill="none" stroke="{color}" stroke-width="{stroke_width}">{texts}</g></svg>"#,
+        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><g font-family="Nsana" font-size="{font_size}" text-anchor="middle" fill="{color}">{texts}</g></svg>"#,
         width = width.max(1.0),
         height = height,
-        stroke_width = font_size / 16.0,
     )
 }
 
@@ -118,7 +118,7 @@ pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
 pub fn outlined_text_image(text: &str, font_size: f32, color: &str) -> Image {
     let svg = outlined_text_svg(text, font_size, color);
     let tree = parse(svg.as_bytes()).expect("The text SVG is valid");
-    let Some(bounds) = tree.root().abs_stroke_bounding_box() else {
+    let Some(bounds) = tree.root().abs_bounding_box() else {
         return pixmap_to_image(&new_pixmap(1.0, 1.0));
     };
     let mut pixmap = new_pixmap(bounds.width(), bounds.height());
@@ -210,10 +210,9 @@ mod tests {
     }
 
     #[test]
-    fn text_svg_draws_only_outlines() {
+    fn text_has_the_color() {
         let svg = outlined_text_svg("Hello", 32.0, "white");
-        assert!(svg.contains(r#"fill="none""#));
-        assert!(svg.contains(r#"stroke="white""#));
+        assert!(svg.contains(r#"fill="white""#));
     }
 
     #[test]
@@ -226,19 +225,20 @@ mod tests {
         assert!(two_lines.height() > short.height() + 20);
     }
 
-    #[test]
-    fn letters_are_hollow() {
-        // The middle of the vertical bar of a big 'I' is inside the letter
-        let image = outlined_text_image("I", 200.0, "white");
-        let (width, height) = (image.width(), image.height());
-        assert_eq!(alpha(&image, width / 2, height / 2), 0);
-        assert!(alpha(&image, 1, height / 2) > 0);
-    }
-
     /// The number of separate stretches of drawn pixels on a row of an image
     fn ink_runs(image: &Image, y: u32) -> usize {
-        let drawn: Vec<bool> = (0..image.width()).map(|x| alpha(image, x, y) > 128).collect();
+        let drawn: Vec<bool> = (0..image.width())
+            .map(|x| alpha(image, x, y) > 128)
+            .collect();
         drawn.windows(2).filter(|pair| !pair[0] && pair[1]).count() + usize::from(drawn[0])
+    }
+
+    #[test]
+    fn letters_are_hollow() {
+        // A line through the middle of an 'I' crosses its two sides,
+        // so the inside of the 'I' is not drawn
+        let image = outlined_text_image("I", 200.0, "white");
+        assert_eq!(ink_runs(&image, image.height() / 2), 2);
     }
 
     #[test]

@@ -12,20 +12,21 @@ Usage, from the root of the repository:
     pip install fonttools skia-pathops
     python3 scripts/create_nsana_font.py
 
-This creates assets/fonts/NsanaFont.otf, used by the game,
-and docs/fonts/NsanaFont.otf, used by the website.
+This creates assets/fonts/NsanaFont.ttf, used by the game,
+and docs/fonts/NsanaFont.ttf, used by the website.
 """
 
 import shutil
 
 import pathops
 from fontTools.fontBuilder import FontBuilder
-from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 SOURCE = "assets/fonts/DejaVuSans-Bold.ttf"
-TARGET = "assets/fonts/NsanaFont.otf"
-WEBSITE_TARGET = "docs/fonts/NsanaFont.otf"
+TARGET = "assets/fonts/NsanaFont.ttf"
+WEBSITE_TARGET = "docs/fonts/NsanaFont.ttf"
 
 # The width of the outline, in font units
 OUTLINE_WIDTH = 110
@@ -73,26 +74,27 @@ def main():
     metrics = source["hmtx"].metrics
     glyph_names = [".notdef"] + [cmap[ord(character)] for character in CHARACTERS]
 
-    char_strings = {}
+    glyphs = {}
     widths = {}
     for glyph_name in glyph_names:
-        width = metrics[glyph_name][0]
-        pen = T2CharStringPen(width, glyph_set)
+        pen = TTGlyphPen(None)
         if glyph_name != ".notdef":
-            outline_of(glyph_set, glyph_name).draw(pen)
-        char_strings[glyph_name] = pen.getCharString()
-        widths[glyph_name] = (width, 0)
+            outline_of(glyph_set, glyph_name).draw(Cu2QuPen(pen, max_err=1.0, reverse_direction=True))
+        glyphs[glyph_name] = pen.glyph()
+        widths[glyph_name] = (metrics[glyph_name][0], 0)
 
-    builder = FontBuilder(source["head"].unitsPerEm, isTTF=False)
+    builder = FontBuilder(source["head"].unitsPerEm, isTTF=True)
     builder.setupGlyphOrder(glyph_names)
     builder.setupCharacterMap({ord(character): cmap[ord(character)] for character in CHARACTERS})
-    builder.setupCFF("NsanaFont", {"FullName": "Nsana Font"}, char_strings, {})
+    builder.setupGlyf(glyphs)
     builder.setupHorizontalMetrics(widths)
     builder.setupHorizontalHeader(ascent=source["hhea"].ascent, descent=source["hhea"].descent)
     builder.setupNameTable(
         {
             "familyName": "Nsana",
             "styleName": "Regular",
+            "fullName": "Nsana Regular",
+            "psName": "NsanaFont-Regular",
             "copyright": "Based on DejaVu Sans Bold. See LICENSE_DejaVu.txt",
         }
     )
