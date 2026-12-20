@@ -34,13 +34,25 @@ pub fn track_period() -> f32 {
 /// The player's image, with its track moved along the outline over a distance.
 /// A positive distance moves the track clockwise
 pub fn player_track_svg(distance: f32) -> String {
-        todo!()
+    // Adding 0.0 turns -0.0 into 0.0
+    let offsets = [
+        (-distance).rem_euclid(track_period()) + 0.0,
+        (TRACK_DASH - distance).rem_euclid(track_period()) + 0.0,
+    ];
+    let mut parts = PLAYER_SVG.split("stroke-dashoffset=\"");
+    let mut svg = parts.next().unwrap().to_string();
+    for (part, offset) in parts.zip(offsets) {
+        let rest = part.split_once('"').unwrap().1;
+        svg += &format!("stroke-dashoffset=\"{offset}\"{rest}");
     }
+    svg
+}
 
 /// The animation frame of the player's track, after it moved over a distance
 pub fn track_frame(distance: f32) -> usize {
-        todo!()
-    }
+    let fraction = distance.rem_euclid(track_period()) / track_period();
+    (fraction * TRACK_FRAMES as f32).floor() as usize % TRACK_FRAMES
+}
 
 /// Load the images
 pub fn load_assets(
@@ -215,8 +227,10 @@ mod tests {
     #[test]
     fn player_outline_is_a_track_of_two_alternating_lines() {
         let svg = std::fs::read_to_string("assets/sprites/player.svg").unwrap();
-        let colors: std::collections::HashSet<_> = attribute_values(&svg, "stroke").into_iter().collect();
-        let widths: std::collections::HashSet<_> = attribute_values(&svg, "stroke-width").into_iter().collect();
+        let colors: std::collections::HashSet<_> =
+            attribute_values(&svg, "stroke").into_iter().collect();
+        let widths: std::collections::HashSet<_> =
+            attribute_values(&svg, "stroke-width").into_iter().collect();
         assert_eq!(colors.len(), 2);
         assert_eq!(widths.len(), 2);
         assert_eq!(attribute_values(&svg, "stroke-dasharray").len(), 2);
@@ -236,7 +250,10 @@ mod tests {
         assert_eq!(track_frame(0.0), 0);
         assert_eq!(track_frame(track_period() / 2.0), TRACK_FRAMES / 2);
         assert_eq!(track_frame(track_period()), 0);
-        assert_eq!(track_frame(-track_period() / TRACK_FRAMES as f32), TRACK_FRAMES - 1);
+        assert_eq!(
+            track_frame(-track_period() / TRACK_FRAMES as f32),
+            TRACK_FRAMES - 1
+        );
     }
 
     #[test]
@@ -245,6 +262,9 @@ mod tests {
         let assets = app.world().resource::<GameAssets>();
         assert_eq!(assets.player_frames.len(), TRACK_FRAMES);
         let images = app.world().resource::<Assets<Image>>();
-        assert_eq!(images.get(&assets.player_frames[0]).unwrap().width(), 16 * SVG_SCALE as u32);
+        assert_eq!(
+            images.get(&assets.player_frames[0]).unwrap().width(),
+            16 * SVG_SCALE as u32
+        );
     }
 }

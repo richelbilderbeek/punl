@@ -241,8 +241,12 @@ fn drive_track(
     assets: Res<GameAssets>,
     mut players: Query<(&Body, &mut Track, &mut Sprite), With<Player>>,
 ) {
-        todo!()
+    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    for (body, mut track, mut sprite) in &mut players {
+        track.distance += body.velocity.x * delta_seconds;
+        sprite.image = assets.player_frames[track_frame(track.distance)].clone();
     }
+}
 
 /// Keep the player in the center of the screen
 fn follow_player(
