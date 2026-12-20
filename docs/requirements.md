@@ -66,7 +66,7 @@ Requirements that are no longer needed are removed.
 - [x] A big player bumping a question block gets a star instead of a cross.
   The star is a 4-point X shaped star that stays put, made of horizontal and
   vertical lines only: the horizontal lines are white, the vertical lines light red
-- [ ] Items are not shown as images outside of debug mode:
+- [x] Items are not shown as images outside of debug mode:
   the Nsana View shows where they are, by the color of its segments
 - [x] When a big player touches an enemy, the player becomes small again
   and is invincible for 5 seconds. The player sprite flickers while invincible

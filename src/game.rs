@@ -162,6 +162,7 @@ impl Plugin for GamePlayPlugin {
                         follow_player,
                         zoom,
                         show_regular_view,
+                        put_items_in_regular_view,
                         escape_to_menu,
                     ),
                 )
@@ -543,6 +544,20 @@ pub fn zoomed(zoom: f32, zoom_in: bool) -> f32 {
 }
 
 /// The regular view is only shown in debug mode
+/// Items are only shown in the regular view:
+/// outside of debug mode, the Nsana View shows where they are
+fn put_items_in_regular_view(
+    mut commands: Commands,
+    views: Query<Entity, With<RegularView>>,
+    items: Query<Entity, (Or<(With<Cross>, With<Star>)>, Without<ChildOf>)>,
+) {
+    for view in &views {
+        for item in &items {
+            commands.entity(item).insert(ChildOf(view));
+        }
+    }
+}
+
 /// The regular view is shown in debug mode, and after the player died
 fn show_regular_view(
     debug_mode: Res<DebugMode>,
