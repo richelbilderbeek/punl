@@ -16,6 +16,8 @@ pub const WALK_SPEED: f32 = 90.0;
 pub const JUMP_SPEED: f32 = 370.0;
 /// Upwards speed after stomping an enemy, in pixels per second
 pub const BOUNCE_SPEED: f32 = 200.0;
+/// Speed of a cross item, in pixels per second
+pub const CROSS_SPEED: f32 = 50.0;
 /// Walking speed of a walk_enemy, in pixels per second
 pub const WALK_ENEMY_SPEED: f32 = 30.0;
 
@@ -52,6 +54,8 @@ pub struct StepResult {
     pub on_ground: bool,
     /// The body walked into a wall
     pub hit_wall: bool,
+    /// The column and row of the tile the body bumped its head against
+    pub bumped: Option<(i32, i32)>,
 }
 
 /// The position of the center of a tile, in world coordinates
@@ -111,6 +115,8 @@ pub fn step(body: &mut Body, level: &Level, delta_seconds: f32) -> StepResult {
         } else {
             let bottom = touched.iter().map(|&(_, row)| row).min().unwrap();
             body.position.y = bottom as f32 * TILE_SIZE - half.y;
+            let column = (body.position.x / TILE_SIZE).floor() as i32;
+            result.bumped = Some((column, level.height() as i32 - 1 - bottom));
         }
         body.velocity.y = 0.0;
     }
@@ -161,7 +167,18 @@ pub fn contact(player: &Body, enemy: &Body) -> Contact {
 
 /// Move a walking enemy: it turns around when it walks into a wall
 pub fn walk_step(body: &mut Body, direction: &mut f32, level: &Level, delta_seconds: f32) {
-    body.velocity.x = *direction * WALK_ENEMY_SPEED;
+    walk_step_at(body, direction, WALK_ENEMY_SPEED, level, delta_seconds);
+}
+
+/// Move something that walks at a speed: it turns around when it walks into a wall
+pub fn walk_step_at(
+    body: &mut Body,
+    direction: &mut f32,
+    speed: f32,
+    level: &Level,
+    delta_seconds: f32,
+) {
+    body.velocity.x = *direction * speed;
     if step(body, level, delta_seconds).hit_wall {
         *direction = -*direction;
     }

@@ -32,6 +32,9 @@ In debug mode (press F1), the regular view with the blocks and enemies is shown 
 
 - The player is always in the center of the screen
 - Jump on an enemy to remove it
+- Bump a question block from below to make a cross come out of it.
+  A cross moves to the right, turns around at walls and falls down
+- Touch a cross to become twice as big
 - Walking into an enemy restarts the level
 - Falling down, into a pit or off the left or right side of the level,
   restarts the level

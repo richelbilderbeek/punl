@@ -12,10 +12,12 @@ pub struct GameAssets {
     pub tileset_layout: Handle<TextureAtlasLayout>,
     /// The animation frames of the player, with its track at different positions
     pub player_frames: Vec<Handle<Image>>,
+    /// The animation frames of the cross item, with its track at different positions
+    pub cross_frames: Vec<Handle<Image>>,
     pub walk_enemy: Handle<Image>,
 }
 
-/// The player is shown big, so its images are drawn at this many pixels per SVG unit
+/// The player and items are shown big, so their images are drawn at this many pixels per SVG unit
 pub const PLAYER_SVG_SCALE: f32 = 16.0;
 
 /// The number of animation frames of the player's track
@@ -27,6 +29,9 @@ pub const TRACK_DASH: f32 = 6.0;
 /// The player's image, of which the outline looks like the track of a tank
 const PLAYER_SVG: &str = include_str!("../assets/sprites/player.svg");
 
+/// The image of the cross item, of which the outline looks like the track of a tank
+const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
+
 /// The distance after which the track looks the same again, in pixels:
 /// a thick dash and a thin dash
 pub fn track_period() -> f32 {
@@ -36,12 +41,18 @@ pub fn track_period() -> f32 {
 /// The player's image, with its track moved along the outline over a distance.
 /// A positive distance moves the track clockwise
 pub fn player_track_svg(distance: f32) -> String {
+    track_svg(PLAYER_SVG, distance)
+}
+
+/// An image with a track, with its track moved along the outline over a distance.
+/// A positive distance moves the track clockwise
+pub fn track_svg(source: &str, distance: f32) -> String {
     // Adding 0.0 turns -0.0 into 0.0
     let offsets = [
         (-distance).rem_euclid(track_period()) + 0.0,
         (TRACK_DASH - distance).rem_euclid(track_period()) + 0.0,
     ];
-    let mut parts = PLAYER_SVG.split("stroke-dashoffset=\"");
+    let mut parts = source.split("stroke-dashoffset=\"");
     let mut svg = parts.next().unwrap().to_string();
     for (part, offset) in parts.zip(offsets) {
         let rest = part.split_once('"').unwrap().1;
@@ -54,6 +65,17 @@ pub fn player_track_svg(distance: f32) -> String {
 pub fn track_frame(distance: f32) -> usize {
     let fraction = distance.rem_euclid(track_period()) / track_period();
     (fraction * TRACK_FRAMES as f32).floor() as usize % TRACK_FRAMES
+}
+
+/// All animation frames of an image with a track
+fn track_frames(source: &str, images: &mut Assets<Image>) -> Vec<Handle<Image>> {
+    (0..TRACK_FRAMES)
+        .map(|frame| {
+            let distance = frame as f32 * track_period() / TRACK_FRAMES as f32;
+            let svg = track_svg(source, distance);
+            images.add(svg_to_image(svg.as_bytes(), PLAYER_SVG_SCALE).expect("The image is valid"))
+        })
+        .collect()
 }
 
 /// Load the images
@@ -70,15 +92,8 @@ pub fn load_assets(
     commands.insert_resource(GameAssets {
         tileset: asset_server.load("levels/tileset.svg"),
         tileset_layout: layouts.add(layout),
-        player_frames: (0..TRACK_FRAMES)
-            .map(|frame| {
-                let distance = frame as f32 * track_period() / TRACK_FRAMES as f32;
-                let svg = player_track_svg(distance);
-                images.add(
-                    svg_to_image(svg.as_bytes(), PLAYER_SVG_SCALE).expect("player.svg is valid"),
-                )
-            })
-            .collect(),
+        player_frames: track_frames(PLAYER_SVG, &mut images),
+        cross_frames: track_frames(CROSS_SVG, &mut images),
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
     });
 }

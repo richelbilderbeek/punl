@@ -52,14 +52,14 @@ Requirements that are no longer needed are removed.
   the walk_enemy has a sprite made of blocks
 - [x] The horizontal parts of enemies are darker than their vertical parts
   (the opposite of blocks)
-- [ ] A question block produces an item when bumped from below,
+- [x] A question block produces an item when bumped from below,
   as in a famous platform game
-- [ ] The first item is a cross: the outline of a cross, of the same size as a block
-- [ ] Like the player, the cross is colored in alternating reds,
+- [x] The first item is a cross: the outline of a cross, of the same size as a block
+- [x] Like the player, the cross is colored in alternating reds,
   which move as if the cross is a wheel or a tank track
-- [ ] The cross moves as the first item does in a famous platform game:
+- [x] The cross moves as the first item does in a famous platform game:
   it moves to the right, turns around at walls and falls down
-- [ ] When the player touches a cross, the player gets twice as big
+- [x] When the player touches a cross, the player gets twice as big
 
 ## Levels
 

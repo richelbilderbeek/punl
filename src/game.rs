@@ -6,7 +6,8 @@ use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of,
 use crate::debug::DebugMode;
 use crate::level::{Level, TILE_SIZE, Tile, level_path};
 use crate::physics::{
-    BOUNCE_SPEED, Body, Contact, Controls, apply_controls, contact, step, tile_center, walk_step,
+    BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, apply_controls, contact, step, tile_center,
+    walk_step, walk_step_at,
 };
 use bevy::prelude::*;
 use std::path::PathBuf;
@@ -41,11 +42,19 @@ pub struct Player {
     pub on_ground: bool,
 }
 
-/// The track of the player, which turns when the player moves
+/// The track of the player or an item, which turns when it moves
 #[derive(Component, Debug, Default, Clone, Copy, PartialEq)]
 pub struct Track {
     /// How far the track moved clockwise, in pixels
     pub distance: f32,
+}
+
+/// A cross: an item that comes out of a question block.
+/// When the player touches it, the player gets twice as big
+#[derive(Component, Debug)]
+pub struct Cross {
+    /// -1.0 for moving left, 1.0 for moving right
+    pub direction: f32,
 }
 
 /// A walking enemy
@@ -83,7 +92,9 @@ impl Plugin for GamePlayPlugin {
                         player_controls,
                         move_player,
                         move_walk_enemies,
+                        move_crosses,
                         enemy_contacts,
+                        cross_contacts,
                         check_fall,
                     )
                         .chain(),
@@ -174,13 +185,84 @@ fn player_controls(keys: Res<ButtonInput<KeyCode>>, mut players: Query<(&mut Bod
 }
 
 fn move_player(
+    mut commands: Commands,
     time: Res<Time>,
-    level: Res<CurrentLevel>,
+    assets: Res<GameAssets>,
+    mut level: ResMut<CurrentLevel>,
     mut players: Query<(&mut Body, &mut Player)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     for (mut body, mut player) in &mut players {
-        player.on_ground = step(&mut body, &level.0, delta_seconds).on_ground;
+        let result = step(&mut body, &level.0, delta_seconds);
+        player.on_ground = result.on_ground;
+        if let Some((column, row)) = result.bumped
+            && level.0.tile(column, row) == Tile::Question
+        {
+            level
+                .0
+                .set_tile(column as usize, row as usize, Tile::HardBlock);
+            let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;
+            spawn_cross(&mut commands, &assets, above);
+        }
+    }
+}
+
+/// Spawn a cross, that starts moving to the right
+pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        Cross { direction: 1.0 },
+        Track::default(),
+        Body::new(position, Vec2::splat(TILE_SIZE)),
+        sprite_of(&assets.cross_frames[0]),
+        Transform::from_translation(position.extend(1.5)),
+    ));
+}
+
+/// Crosses move, turn around at walls and fall down
+fn move_crosses(
+    mut commands: Commands,
+    time: Res<Time>,
+    level: Res<CurrentLevel>,
+    mut crosses: Query<(Entity, &mut Body, &mut Cross), Without<Player>>,
+) {
+    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    for (entity, mut body, mut cross) in &mut crosses {
+        walk_step_at(
+            &mut body,
+            &mut cross.direction,
+            CROSS_SPEED,
+            &level.0,
+            delta_seconds,
+        );
+        if body.position.y < DEATH_HEIGHT {
+            commands.entity(entity).despawn();
+        }
+    }
+}
+
+/// When the player touches a cross, the player gets twice as big,
+/// and the camera zooms out, so that the player fills as much of the screen as before
+fn cross_contacts(
+    mut commands: Commands,
+    mut players: Query<(&mut Body, &mut Sprite), With<Player>>,
+    crosses: Query<(Entity, &Body), (With<Cross>, Without<Player>)>,
+    mut projections: Query<&mut Projection, With<MainCamera>>,
+) {
+    for (mut player, mut sprite) in &mut players {
+        for (entity, cross) in &crosses {
+            if player.overlaps(cross) {
+                commands.entity(entity).despawn();
+                player.position.y += player.size.y / 2.0;
+                player.size *= 2.0;
+                sprite.custom_size = Some(player.size);
+                for mut projection in &mut projections {
+                    if let Projection::Orthographic(orthographic) = &mut *projection {
+                        orthographic.scale *= 2.0;
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -252,17 +334,22 @@ fn sync_transforms(mut bodies: Query<(&Body, &mut Transform), Changed<Body>>) {
     }
 }
 
-/// The track of the player turns with the speed of the player:
+/// The track of the player or a cross turns with its speed:
 /// clockwise when moving to the right, counter-clockwise when moving to the left
 fn drive_track(
     time: Res<Time>,
     assets: Res<GameAssets>,
-    mut players: Query<(&Body, &mut Track, &mut Sprite), With<Player>>,
+    mut tracks: Query<(&Body, &mut Track, &mut Sprite, Has<Cross>)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (body, mut track, mut sprite) in &mut players {
+    for (body, mut track, mut sprite, is_cross) in &mut tracks {
         track.distance += body.velocity.x * delta_seconds;
-        sprite.image = assets.player_frames[track_frame(track.distance)].clone();
+        let frames = if is_cross {
+            &assets.cross_frames
+        } else {
+            &assets.player_frames
+        };
+        sprite.image = frames[track_frame(track.distance)].clone();
     }
 }
 
@@ -521,7 +608,10 @@ mod tests {
         }
         release(&mut app, KeyCode::Space);
         assert_eq!(count::<Cross>(&mut app), 1);
-        assert_eq!(app.world().resource::<CurrentLevel>().0.tile(2, 9), Tile::HardBlock);
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(2, 9),
+            Tile::HardBlock
+        );
     }
 
     #[test]
@@ -546,10 +636,13 @@ mod tests {
         for _ in 0..5 {
             app.update();
         }
-        let mut query = app.world_mut().query_filtered::<(&Track, &Sprite), With<Cross>>();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<(&Track, &Sprite), With<Cross>>();
         let (track, sprite) = query.single(app.world()).unwrap();
         assert!(track.distance > 0.0);
-        let expected = app.world().resource::<GameAssets>().cross_frames[track_frame(track.distance)].clone();
+        let expected =
+            app.world().resource::<GameAssets>().cross_frames[track_frame(track.distance)].clone();
         assert_eq!(sprite.image, expected);
     }
 
@@ -571,7 +664,10 @@ mod tests {
         assert_eq!(count::<Cross>(&mut app), 0);
         assert_eq!(player_body(&mut app).size, 2.0 * player.size);
         let mut query = app.world_mut().query_filtered::<&Sprite, With<Player>>();
-        assert_eq!(query.single(app.world()).unwrap().custom_size, Some(2.0 * player.size));
+        assert_eq!(
+            query.single(app.world()).unwrap().custom_size,
+            Some(2.0 * player.size)
+        );
         // The player still fills half of the screen's height
         assert!((camera_zoom(&mut app) - 2.0 * zoom).abs() < 0.0001);
     }
