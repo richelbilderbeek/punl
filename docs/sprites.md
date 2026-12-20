@@ -15,19 +15,21 @@ For this page, each tile is put in a file of its own.
 |:-:|---|---|
 | ![player_1.svg](sprites/player_1.svg){ width="64" } | [player_1.svg](sprites/player_1.svg) | Player 1, Yendred: a person, of which the outline looks like the track of a tank, in two alternating reds. The track turns when the player moves. The tile `player_start.svg` marks where the player starts |
 | ![player_2.svg](sprites/player_2.svg){ width="64" } | [player_2.svg](sprites/player_2.svg) | Player 2, Drabk: like Yendred, but in two alternating greens. Not used yet |
-| ![cross.svg](sprites/cross.svg){ width="64" } | [cross.svg](sprites/cross.svg) | The cross: an item that comes out of a question block. Its outline looks like the track of a tank, in two alternating reds, which turns when it moves. Touch it to become twice as big |
-| ![fire_flower.svg](sprites/fire_flower.svg){ width="64" } | [fire_flower.svg](sprites/fire_flower.svg) | The fire flower: a flower made of yellow horizontal and red vertical lines. Not used yet |
-| ![star.svg](sprites/star.svg){ width="64" } | [star.svg](sprites/star.svg) | The star: an item that comes out of a question block bumped by a big player. It is a 4-point X shaped star that stays put, made of white horizontal and light red vertical lines |
+| ![cross.svg](sprites/cross.svg){ width="64" } | [cross.svg](sprites/cross.svg) | The cross: an item that comes out of a power-up block bumped by a small player. Its outline looks like the track of a tank, in two alternating reds, which turns when it moves. Touch it to become twice as big |
+| ![fire_flower.svg](sprites/fire_flower.svg){ width="64" } | [fire_flower.svg](sprites/fire_flower.svg) | The fire flower: an item that comes out of a power-up block bumped by a big player. A flower made of yellow horizontal and red vertical lines, that stays put |
+| ![star.svg](sprites/star.svg){ width="64" } | [star.svg](sprites/star.svg) | The star: an item that comes out of a star block. It is a 4-point X shaped star that stays put, made of white horizontal and light red vertical lines |
 | ![walk_enemy.svg](sprites/walk_enemy.svg){ width="64" } | [walk_enemy.svg](sprites/walk_enemy.svg) | The walk_enemy: an enemy that walks, made of horizontal and vertical lines, in purple. Its horizontal lines are darker. Jump on it to remove it. In the tileset, the same image marks where a walk_enemy starts |
 | ![ground.svg](sprites/tiles/ground.svg){ width="64" } | [ground.svg](sprites/tiles/ground.svg) | A tile in `tileset.svg`. Ground, to walk on |
 | ![brick.svg](sprites/tiles/brick.svg){ width="64" } | [brick.svg](sprites/tiles/brick.svg) | A tile in `tileset.svg`. A brick block, which is solid |
-| ![question.svg](sprites/tiles/question.svg){ width="64" } | [question.svg](sprites/tiles/question.svg) | A tile in `tileset.svg`. A question block, which is solid |
+| ![question.svg](sprites/tiles/question.svg){ width="64" } | [question.svg](sprites/tiles/question.svg) | A tile in `tileset.svg`. A question block, which is solid. Bumped from below, it turns into a hard block |
 | ![hard_block.svg](sprites/tiles/hard_block.svg){ width="64" } | [hard_block.svg](sprites/tiles/hard_block.svg) | A tile in `tileset.svg`. A hard block, which is solid |
 | ![pipe_top_left.svg](sprites/tiles/pipe_top_left.svg){ width="64" } | [pipe_top_left.svg](sprites/tiles/pipe_top_left.svg) | A tile in `tileset.svg`. The top left part of a pipe, which is solid |
 | ![pipe_top_right.svg](sprites/tiles/pipe_top_right.svg){ width="64" } | [pipe_top_right.svg](sprites/tiles/pipe_top_right.svg) | A tile in `tileset.svg`. The top right part of a pipe, which is solid |
 | ![pipe_left.svg](sprites/tiles/pipe_left.svg){ width="64" } | [pipe_left.svg](sprites/tiles/pipe_left.svg) | A tile in `tileset.svg`. The left part of a pipe, below its top, which is solid |
 | ![pipe_right.svg](sprites/tiles/pipe_right.svg){ width="64" } | [pipe_right.svg](sprites/tiles/pipe_right.svg) | A tile in `tileset.svg`. The right part of a pipe, below its top, which is solid |
 | ![finish.svg](sprites/tiles/finish.svg){ width="64" } | [finish.svg](sprites/tiles/finish.svg) | A tile in `tileset.svg`. A white finish block: standing on it clears the level |
+| ![power_up_block.svg](sprites/tiles/power_up_block.svg){ width="64" } | [power_up_block.svg](sprites/tiles/power_up_block.svg) | A tile in `tileset.svg`. A power-up block: looks like a question block, and gives a cross or a fire flower |
+| ![star_block.svg](sprites/tiles/star_block.svg){ width="64" } | [star_block.svg](sprites/tiles/star_block.svg) | A tile in `tileset.svg`. A star block: looks like a question block, and gives a star |
 | ![player_start.svg](sprites/tiles/player_start.svg){ width="64" } | [player_start.svg](sprites/tiles/player_start.svg) | A tile in `tileset.svg`. Where the player starts. Only used in level files, not shown in the game |
 
 </div>

@@ -12,6 +12,12 @@ Requirements that are no longer needed are removed.
 - [x] 'Ardean' is used instead of 'Nsana' everywhere, such as the Ardean View and the Ardean font
 - [x] The repository is called `richelbilderbeek/super_ardean_brothers`
 - [ ] There are two players: Yendred and Drabk
+- [ ] The game makes clear somewhere what the story is:
+  the player travels over the land of Arde, westwards,
+  from Kollosh to Vanizla, on the continent of Ajam Kollosh
+- [x] The website tells the story
+- [x] The FAQ has the question 'What is the inspiration for this game?',
+  answered with the book 'The Planiverse' by A. K. Dewdney
 - [x] The sprite of player 1, Yendred, is `player_1.svg`, in reds
 - [x] The sprite of player 2, Drabk, is `player_2.svg`, in greens. It is not used yet
 - [x] The website mentions that the game is inspired by the book 'The Planiverse'
@@ -60,8 +66,12 @@ Requirements that are no longer needed are removed.
   the walk_enemy has a sprite made of blocks
 - [x] The horizontal parts of enemies are darker than their vertical parts
   (the opposite of blocks)
-- [x] A question block produces an item when bumped from below,
-  as in a famous platform game
+- [x] A question block, when bumped from below, does one of four things,
+  at the same places in level 1 as in a famous platform game:
+    - [x] turn into a regular solid block
+    - [x] if the player is small: create a cross
+    - [x] if the player is big: create a fire flower
+    - [x] create a star
 - [x] The first item is a cross: the outline of a cross, of the same size as a block
 - [x] Like the player, the cross is colored in alternating reds,
   which move as if the cross is a wheel or a tank track
@@ -70,12 +80,13 @@ Requirements that are no longer needed are removed.
 - [x] When the player touches a cross, the player gets twice as big
 - [x] A 1 second sound effect is played when the player takes a cross and grows
 - [x] A sound effect is played when the player jumps on an enemy
-- [x] There is a fire flower sprite, `fire_flower.svg`: a blocky flower
-  with yellow horizontal lines and red vertical lines. It is not used yet
+- [x] The fire flower, `fire_flower.svg`, is a blocky flower
+  with yellow horizontal lines and red vertical lines. It stays put.
+  Touching it does nothing yet
+- [x] The Ardean View also sees fire flowers
 - [x] A player can only grow once: when a big player touches a cross, nothing happens
 - [x] The Ardean View also sees crosses
-- [x] A big player bumping a question block gets a star instead of a cross.
-  The star is a 4-point X shaped star that stays put, made of horizontal and
+- [x] The star is a 4-point X shaped star that stays put, made of horizontal and
   vertical lines only: the horizontal lines are white, the vertical lines light red
 - [x] Items are not shown as images outside of debug mode:
   the Ardean View shows where they are, by the color of its segments

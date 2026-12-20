@@ -17,6 +17,11 @@ The images are placeholders: SVG outlines of the characters and blocks,
 of the same size as the sprites of a famous platform game (16 by 16 pixels).
 All text in the game is only outlines of the letters.
 
+## Story
+
+The player travels over the land of Arde, westwards,
+from Kollosh to Vanizla, on the continent of Ajam Kollosh.
+
 ## Inspiration
 
 The game is inspired by the book 'The Planiverse'

@@ -17,6 +17,8 @@ pub struct GameAssets {
     pub walk_enemy: Handle<Image>,
     /// The star item
     pub star: Handle<Image>,
+    /// The fire flower item
+    pub fire_flower: Handle<Image>,
     /// The song played when the player died
     pub death_music: Handle<AudioSource>,
     /// The sound played when the player is hit, yet invincible
@@ -122,6 +124,7 @@ pub fn load_assets(
         cross_frames: track_frames(1, &mut images),
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
         star: asset_server.load("sprites/star.svg"),
+        fire_flower: asset_server.load("sprites/fire_flower.svg"),
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),

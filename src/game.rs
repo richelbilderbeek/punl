@@ -286,19 +286,25 @@ fn move_player(
     for (mut body, mut player) in &mut players {
         let result = step(&mut body, &level.0, delta_seconds);
         player.on_ground = result.on_ground;
-        if let Some((column, row)) = result.bumped
-            && level.0.tile(column, row) == Tile::Question
-        {
-            level
-                .0
-                .set_tile(column as usize, row as usize, Tile::HardBlock);
-            let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;
-            // A big player gets a star, a small player a cross
-            if body.size.y > TILE_SIZE {
-                spawn_star(&mut commands, &assets, above);
-            } else {
-                spawn_cross(&mut commands, &assets, above);
+        let Some((column, row)) = result.bumped else {
+            continue;
+        };
+        let tile = level.0.tile(column, row);
+        if !matches!(tile, Tile::Question | Tile::PowerUpBlock | Tile::StarBlock) {
+            continue;
+        }
+        level
+            .0
+            .set_tile(column as usize, row as usize, Tile::HardBlock);
+        let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;
+        match tile {
+            Tile::StarBlock => spawn_star(&mut commands, &assets, above),
+            // A big player gets a fire flower, a small player a cross
+            Tile::PowerUpBlock if body.size.y > TILE_SIZE => {
+                spawn_fire_flower(&mut commands, &assets, above)
             }
+            Tile::PowerUpBlock => spawn_cross(&mut commands, &assets, above),
+            _ => {}
         }
     }
 }
@@ -320,7 +326,15 @@ pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2)
 pub struct FireFlower;
 
 /// Spawn a fire flower, that stays where it is
-pub fn spawn_fire_flower(_commands: &mut Commands, _assets: &GameAssets, _position: Vec2) {}
+pub fn spawn_fire_flower(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        FireFlower,
+        Body::new(position, Vec2::splat(TILE_SIZE)),
+        sprite_of(&assets.fire_flower),
+        Transform::from_translation(position.extend(1.5)),
+    ));
+}
 
 /// Spawn a star, that stays where it is
 pub fn spawn_star(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
@@ -636,7 +650,13 @@ pub fn zoomed(zoom: f32, zoom_in: bool) -> f32 {
 fn put_items_in_regular_view(
     mut commands: Commands,
     views: Query<Entity, With<RegularView>>,
-    items: Query<Entity, (Or<(With<Cross>, With<Star>)>, Without<ChildOf>)>,
+    items: Query<
+        Entity,
+        (
+            Or<(With<Cross>, With<Star>, With<FireFlower>)>,
+            Without<ChildOf>,
+        ),
+    >,
 ) {
     for view in &views {
         for item in &items {
@@ -950,6 +970,21 @@ mod tests {
             Tile::HardBlock
         );
         app
+    }
+
+    #[test]
+    fn bumping_a_brick_does_nothing() {
+        let mut level = small_level();
+        level.set_tile(2, 9, Tile::Brick);
+        let mut app = play(&level);
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..15 {
+            app.update();
+        }
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(2, 9),
+            Tile::Brick
+        );
     }
 
     #[test]

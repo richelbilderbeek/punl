@@ -28,3 +28,7 @@ The game has 10 levels, stored in the folder `assets/levels`:
 - The **player start** tile (a person) is where the player starts
 - The **walk_enemy** tile is where an enemy starts
 - Standing on a **finish** tile (white) clears the level
+- A **question** block turns into a hard block when bumped from below
+- A **power-up block** looks like a question block, and gives a cross
+  (to a small player) or a fire flower (to a big player)
+- A **star block** looks like a question block, and gives a star

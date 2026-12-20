@@ -77,6 +77,8 @@ impl Tile {
                 | Tile::PipeLeft
                 | Tile::PipeRight
                 | Tile::Finish
+                | Tile::PowerUpBlock
+                | Tile::StarBlock
         )
     }
 
@@ -144,10 +146,15 @@ impl Level {
 
     /// The columns and rows of all tiles of a kind, row by row
     pub fn find(&self, tile: Tile) -> Vec<(usize, usize)> {
-        (0..self.height)
-            .flat_map(|row| (0..self.width).map(move |column| (column, row)))
-            .filter(|&(column, row)| self.tile(column as i32, row as i32) == tile)
-            .collect()
+        let mut positions = Vec::new();
+        for row in 0..self.height {
+            for column in 0..self.width {
+                if self.tiles[row * self.width + column] == tile {
+                    positions.push((column, row));
+                }
+            }
+        }
+        positions
     }
 
     /// Load a level from a Tiled map file

@@ -6,7 +6,7 @@
 
 use crate::MainCamera;
 use crate::app_state::AppState;
-use crate::game::{Cross, CurrentLevel, Player, Star, VIEW_HEIGHT, WalkEnemy};
+use crate::game::{Cross, CurrentLevel, FireFlower, Player, Star, VIEW_HEIGHT, WalkEnemy};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
 use bevy::asset::RenderAssetUsages;
@@ -51,7 +51,7 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
         Thing::WalkEnemy => WALK_ENEMY_SVG,
         Thing::Cross => CROSS_SVG,
         Thing::Star => STAR_SVG,
-        Thing::FireFlower => "",
+        Thing::FireFlower => FIRE_FLOWER_SVG,
     };
     outline_color(svg.split("<g ").nth(1)?, side)
 }
@@ -79,6 +79,9 @@ const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
 
 /// The cross item, from which the color of crosses is read
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
+
+/// The fire flower item, from which the colors of fire flowers are read
+const FIRE_FLOWER_SVG: &str = include_str!("../assets/sprites/fire_flower.svg");
 
 /// The star item, from which the colors of stars are read
 const STAR_SVG: &str = include_str!("../assets/sprites/star.svg");
@@ -317,6 +320,7 @@ fn update_ardean_view(
     walk_enemies: Query<&Body, (With<WalkEnemy>, Without<Player>)>,
     crosses: Query<&Body, (With<Cross>, Without<Player>)>,
     stars: Query<&Body, (With<Star>, Without<Player>)>,
+    fire_flowers: Query<&Body, (With<FireFlower>, Without<Player>)>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -329,6 +333,11 @@ fn update_ardean_view(
                 .map(|enemy| (enemy.position, Thing::WalkEnemy))
                 .chain(crosses.iter().map(|cross| (cross.position, Thing::Cross)))
                 .chain(stars.iter().map(|star| (star.position, Thing::Star)))
+                .chain(
+                    fire_flowers
+                        .iter()
+                        .map(|flower| (flower.position, Thing::FireFlower)),
+                )
                 .collect();
             let colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
             for (mesh, mut transform) in &mut views {

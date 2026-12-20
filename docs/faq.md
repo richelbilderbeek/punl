@@ -52,3 +52,10 @@ These are all the characters of the Ardean font:
 | &#122; | &#123; | &#124; | &#125; | &#126; |   |
 
 </div>
+
+## What is the inspiration for this game?
+
+The book called
+['The Planiverse'](https://en.wikipedia.org/wiki/The_Planiverse)
+by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).
+It took me 20 years before finally building it.

@@ -1,3 +1,4 @@
+Ajam
 Arde
 Ardean
 Bevy
@@ -7,6 +8,7 @@ Dewdney
 Drabk
 GPL
 Goomba
+Kollosh
 Markdown
 Nsana
 PNG
@@ -17,6 +19,7 @@ Rust
 SVG
 TDD
 Tiled
+Vanizla
 WebAssembly
 Yendred
 Zensical
@@ -45,5 +48,6 @@ svg
 tarpaulin
 tileset
 tmx
+westwards
 xd
 xvfb
