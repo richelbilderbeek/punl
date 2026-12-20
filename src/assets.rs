@@ -15,6 +15,8 @@ pub struct GameAssets {
     /// The animation frames of the cross item, with its track at different positions
     pub cross_frames: Vec<Handle<Image>>,
     pub walk_enemy: Handle<Image>,
+    /// The star item
+    pub star: Handle<Image>,
     /// The song played when the player died
     pub death_music: Handle<AudioSource>,
     /// The sound played when the player is hit, yet invincible
@@ -113,6 +115,7 @@ pub fn load_assets(
         player_frames: track_frames(0, &mut images),
         cross_frames: track_frames(1, &mut images),
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
+        star: asset_server.load("sprites/star.svg"),
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),

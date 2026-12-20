@@ -260,7 +260,12 @@ fn move_player(
                 .0
                 .set_tile(column as usize, row as usize, Tile::HardBlock);
             let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;
-            spawn_cross(&mut commands, &assets, above);
+            // A big player gets a star, a small player a cross
+            if body.size.y > TILE_SIZE {
+                spawn_star(&mut commands, &assets, above);
+            } else {
+                spawn_cross(&mut commands, &assets, above);
+            }
         }
     }
 }
@@ -273,6 +278,17 @@ pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2)
         Track::default(),
         Body::new(position, Vec2::splat(TILE_SIZE)),
         sprite_of(&assets.cross_frames[0]),
+        Transform::from_translation(position.extend(1.5)),
+    ));
+}
+
+/// Spawn a star, that stays where it is
+pub fn spawn_star(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        Star,
+        Body::new(position, Vec2::splat(TILE_SIZE)),
+        sprite_of(&assets.star),
         Transform::from_translation(position.extend(1.5)),
     ));
 }

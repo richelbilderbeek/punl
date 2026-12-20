@@ -6,7 +6,7 @@
 
 use crate::MainCamera;
 use crate::app_state::AppState;
-use crate::game::{Cross, CurrentLevel, Player, VIEW_HEIGHT, WalkEnemy};
+use crate::game::{Cross, CurrentLevel, Player, Star, VIEW_HEIGHT, WalkEnemy};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
 use bevy::asset::RenderAssetUsages;
@@ -49,7 +49,7 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
     let svg = match thing {
         Thing::WalkEnemy => WALK_ENEMY_SVG,
         Thing::Cross => CROSS_SVG,
-        Thing::Star => todo!(),
+        Thing::Star => STAR_SVG,
     };
     outline_color(svg.split("<g ").nth(1)?, side)
 }
@@ -77,6 +77,9 @@ const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
 
 /// The cross item, from which the color of crosses is read
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
+
+/// The star item, from which the colors of stars are read
+const STAR_SVG: &str = include_str!("../assets/sprites/star.svg");
 
 /// The color of a side of an outline, from the SVG group that draws it.
 /// The vertical outline has the color of the group, the horizontal outline its own color.
@@ -311,6 +314,7 @@ fn update_nsana_view(
     players: Query<&Body, With<Player>>,
     walk_enemies: Query<&Body, (With<WalkEnemy>, Without<Player>)>,
     crosses: Query<&Body, (With<Cross>, Without<Player>)>,
+    stars: Query<&Body, (With<Star>, Without<Player>)>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<NsanaView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -322,6 +326,7 @@ fn update_nsana_view(
                 .iter()
                 .map(|enemy| (enemy.position, Thing::WalkEnemy))
                 .chain(crosses.iter().map(|cross| (cross.position, Thing::Cross)))
+                .chain(stars.iter().map(|star| (star.position, Thing::Star)))
                 .collect();
             let colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
             for (mesh, mut transform) in &mut views {

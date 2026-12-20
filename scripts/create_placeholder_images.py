@@ -120,6 +120,37 @@ CROSS_CORNERS = [
 CROSS = '<path d="M' + " L".join(f"{x} {y}" for x, y in CROSS_CORNERS) + ' Z"/>'
 
 
+def cells_outline(cells, size, offset):
+    """The outline of a shape made of square cells, as horizontal and vertical lines.
+    Edges that two cells share are inside the shape, so they are not drawn"""
+    edges = {}
+    for x, y in cells:
+        x0, y0 = offset + x * size, offset + y * size
+        x1, y1 = x0 + size, y0 + size
+        for edge in [((x0, y0), (x1, y0)), ((x0, y1), (x1, y1)), ((x0, y0), (x0, y1)), ((x1, y0), (x1, y1))]:
+            edges[edge] = edges.get(edge, 0) + 1
+    outline = [edge for edge, count in edges.items() if count == 1]
+    horizontal = " ".join(f"M{a[0]:g} {a[1]:g} L{b[0]:g} {b[1]:g}" for a, b in outline if a[1] == b[1])
+    vertical = " ".join(f"M{a[0]:g} {a[1]:g} L{b[0]:g} {b[1]:g}" for a, b in outline if a[0] == b[0])
+    return horizontal, vertical
+
+
+# The star is an item: an X shaped star with four points,
+# made of square cells, so it has horizontal and vertical lines only.
+# Its horizontal lines are white, its vertical lines light red
+STAR_CELLS = [(x, y) for x in range(8) for y in range(8) if abs(x - y) <= 1 or abs(x + y - 7) <= 1]
+STAR_COLOR = "#ff9090"
+STAR_HORIZONTAL_COLOR = "#ffffff"
+
+
+def star_outline():
+    horizontal, vertical = cells_outline(STAR_CELLS, 1.75, 1)
+    return (
+        f'<path class="horizontal" stroke="{STAR_HORIZONTAL_COLOR}" stroke-linecap="square" d="{horizontal}"/>'
+        f'<path class="vertical" stroke-linecap="square" d="{vertical}"/>'
+    )
+
+
 def with_track(shape):
     """An outline that looks like the continuous track of a tank, in alternating reds"""
     thick = (
@@ -147,6 +178,8 @@ def main():
     write("assets/sprites/player.svg", player)
     write("assets/sprites/walk_enemy.svg", walk_enemy)
     write("assets/sprites/cross.svg", cross)
+    star = group(STAR_COLOR, star_outline()).replace('stroke-width="1.5"', 'stroke-width="0.75"')
+    write("assets/sprites/star.svg", svg(SIZE, SIZE, star))
 
 if __name__ == "__main__":
     main()
