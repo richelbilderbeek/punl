@@ -172,4 +172,4 @@ Requirements that are no longer needed are removed.
   when a version tag is pushed, and attaches it to a GitHub release
 - [x] A release called `v0.1`
 - [x] A release called `v0.2`
-- [ ] A release called `v0.3`
+- [x] A release called `v0.3`
