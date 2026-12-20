@@ -389,8 +389,9 @@ fn cross_contacts(
                     AudioPlayer::new(assets.grow_sound.clone()),
                     PlaybackSettings::DESPAWN,
                 ));
+                // The player gets twice as tall, and stays as wide
                 player.position.y += player.size.y / 2.0;
-                player.size *= 2.0;
+                player.size.y *= 2.0;
                 sprite.custom_size = Some(player.size);
                 for mut projection in &mut projections {
                     if let Projection::Orthographic(orthographic) = &mut *projection {
@@ -450,7 +451,7 @@ fn enemy_contacts(
                 Contact::Hurt if invincible => {}
                 Contact::Hurt if player.size.y > TILE_SIZE => {
                     // A big player becomes small again, and is invincible for a while
-                    player.size /= 2.0;
+                    player.size.y /= 2.0;
                     player.position.y -= player.size.y / 2.0;
                     sprite.custom_size = Some(player.size);
                     for mut projection in &mut projections {

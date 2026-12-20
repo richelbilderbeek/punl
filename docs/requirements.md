@@ -77,7 +77,7 @@ Requirements that are no longer needed are removed.
   which move as if the cross is a wheel or a tank track
 - [x] The cross moves as the first item does in a famous platform game:
   it moves to the right, turns around at walls and falls down
-- [x] When the player touches a cross, the player gets twice as big
+- [x] When the player touches a cross, the player gets twice as tall
 - [x] A 1 second sound effect is played when the player takes a cross and grows
 - [x] A sound effect is played when the player jumps on an enemy
 - [x] The fire flower, `fire_flower.svg`, is a blocky flower
@@ -87,7 +87,7 @@ Requirements that are no longer needed are removed.
   This inner sprite does not turn when the player moves
 - [ ] A star moves in a direction (chosen as in a famous platform game),
   jumping as it goes (as in a famous platform game)
-- [ ] When a player grows, the player only gets twice as tall,
+- [x] When a player grows, the player only gets twice as tall,
   and stays equally wide
 - [x] The Ardean View also sees fire flowers
 - [x] A player can only grow once: when a big player touches a cross, nothing happens

@@ -41,7 +41,7 @@ In debug mode (press F1), the regular view with the blocks and enemies is shown 
   Some give a cross, or a fire flower if you are big.
   One gives a star
 - A cross moves to the right, turns around at walls and falls down
-- Touch a cross to become twice as big. You can only grow once
+- Touch a cross to become twice as tall. You can only grow once
 - Fire flowers and stars stay put
 - Walking into an enemy kills you. If you are big, you become small instead,
   and are invincible for 5 seconds, while you flicker
