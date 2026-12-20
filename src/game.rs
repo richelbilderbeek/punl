@@ -315,6 +315,13 @@ pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2)
     ));
 }
 
+/// A fire flower, an item that stays where it is
+#[derive(Component)]
+pub struct FireFlower;
+
+/// Spawn a fire flower, that stays where it is
+pub fn spawn_fire_flower(_commands: &mut Commands, _assets: &GameAssets, _position: Vec2) {}
+
 /// Spawn a star, that stays where it is
 pub fn spawn_star(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
     commands.spawn((
@@ -860,9 +867,9 @@ mod tests {
     }
 
     #[test]
-    fn bumping_a_question_block_makes_a_cross() {
+    fn bumping_a_power_up_block_makes_a_cross() {
         let mut level = small_level();
-        level.set_tile(2, 9, Tile::Question);
+        level.set_tile(2, 9, Tile::PowerUpBlock);
         let mut app = play(&level);
         hold(&mut app, KeyCode::Space);
         for _ in 0..15 {
@@ -923,28 +930,70 @@ mod tests {
         assert_eq!(count::<GrowSound>(&mut app), 1);
     }
 
-    #[test]
-    fn a_big_player_bumping_a_question_block_makes_a_star_that_stays_put() {
+    /// Let the player jump into the block at column 2, row 8 or 9, as a big player if `big`
+    fn bump(tile: Tile, row: usize, big: bool) -> App {
         let mut level = small_level();
-        level.set_tile(2, 8, Tile::Question);
+        level.set_tile(2, row, tile);
         let mut app = play(&level);
-        let player = player_body(&mut app);
-        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
-        app.update();
+        if big {
+            let player = player_body(&mut app);
+            add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+            app.update();
+        }
         hold(&mut app, KeyCode::Space);
         for _ in 0..15 {
             app.update();
         }
         release(&mut app, KeyCode::Space);
-        assert_eq!(count::<Star>(&mut app), 1);
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(2, row as i32),
+            Tile::HardBlock
+        );
+        app
+    }
+
+    #[test]
+    fn bumping_a_question_block_only_makes_it_a_hard_block() {
+        let mut app = bump(Tile::Question, 9, false);
         assert_eq!(count::<Cross>(&mut app), 0);
-        let mut query = app.world_mut().query_filtered::<&Body, With<Star>>();
+        assert_eq!(count::<Star>(&mut app), 0);
+        assert_eq!(count::<FireFlower>(&mut app), 0);
+    }
+
+    #[test]
+    fn a_small_player_bumping_a_power_up_block_makes_a_cross() {
+        let mut app = bump(Tile::PowerUpBlock, 9, false);
+        assert_eq!(count::<Cross>(&mut app), 1);
+        assert_eq!(count::<FireFlower>(&mut app), 0);
+    }
+
+    #[test]
+    fn a_big_player_bumping_a_power_up_block_makes_a_fire_flower_that_stays_put() {
+        let mut app = bump(Tile::PowerUpBlock, 8, true);
+        assert_eq!(count::<FireFlower>(&mut app), 1);
+        assert_eq!(count::<Cross>(&mut app), 0);
+        let mut query = app.world_mut().query_filtered::<&Body, With<FireFlower>>();
         let start = *query.single(app.world()).unwrap();
         for _ in 0..30 {
             app.update();
         }
-        let mut query = app.world_mut().query_filtered::<&Body, With<Star>>();
+        let mut query = app.world_mut().query_filtered::<&Body, With<FireFlower>>();
         assert_eq!(query.single(app.world()).unwrap().position, start.position);
+    }
+
+    #[test]
+    fn bumping_a_star_block_makes_a_star_that_stays_put() {
+        for big in [false, true] {
+            let mut app = bump(Tile::StarBlock, if big { 8 } else { 9 }, big);
+            assert_eq!(count::<Star>(&mut app), 1);
+            let mut query = app.world_mut().query_filtered::<&Body, With<Star>>();
+            let start = *query.single(app.world()).unwrap();
+            for _ in 0..30 {
+                app.update();
+            }
+            let mut query = app.world_mut().query_filtered::<&Body, With<Star>>();
+            assert_eq!(query.single(app.world()).unwrap().position, start.position);
+        }
     }
 
     #[test]
@@ -956,6 +1005,11 @@ mod tests {
             &assets,
             Vec2::new(100.0, 100.0),
         );
+        spawn_fire_flower(
+            &mut app.world_mut().commands(),
+            &assets,
+            Vec2::new(150.0, 100.0),
+        );
         app.world_mut().flush();
         add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         app.update();
@@ -966,12 +1020,12 @@ mod tests {
             .unwrap();
         let mut query = app
             .world_mut()
-            .query_filtered::<&ChildOf, Or<(With<Cross>, With<Star>)>>();
+            .query_filtered::<&ChildOf, Or<(With<Cross>, With<Star>, With<FireFlower>)>>();
         let parents: Vec<Entity> = query
             .iter(app.world())
             .map(|child_of| child_of.parent())
             .collect();
-        assert_eq!(parents, vec![root, root]);
+        assert_eq!(parents, vec![root, root, root]);
     }
 
     #[test]

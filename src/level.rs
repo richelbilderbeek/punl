@@ -20,11 +20,13 @@ pub enum Tile {
     PlayerStart,
     WalkEnemy,
     Finish,
+    PowerUpBlock,
+    StarBlock,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 12] = [
+    pub const ALL: [Tile; 14] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Brick,
@@ -37,6 +39,8 @@ impl Tile {
         Tile::PlayerStart,
         Tile::WalkEnemy,
         Tile::Finish,
+        Tile::PowerUpBlock,
+        Tile::StarBlock,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -91,6 +95,8 @@ impl Tile {
             Tile::PlayerStart => "player start",
             Tile::WalkEnemy => "walk_enemy",
             Tile::Finish => "finish",
+            Tile::PowerUpBlock => "power-up block",
+            Tile::StarBlock => "star block",
         }
     }
 }
@@ -261,7 +267,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 12);
+        assert_eq!(Tile::ALL.len(), 14);
     }
 
     #[test]
@@ -402,6 +408,8 @@ mod tests {
         }
         assert_ne!(level.tile(211, 13), Tile::Finish);
         assert!(Tile::Finish.is_solid());
+        assert!(Tile::PowerUpBlock.is_solid());
+        assert!(Tile::StarBlock.is_solid());
         assert_eq!(Tile::Finish.name(), "finish");
     }
 
@@ -420,5 +428,14 @@ mod tests {
                 .to_tmx()
                 .contains(r#"source="tileset.svg""#)
         );
+    }
+
+    #[test]
+    fn level_1_has_power_up_and_star_blocks_where_the_famous_game_has_them() {
+        let level = Level::load(&level_path(1)).unwrap();
+        for (column, row) in [(21, 9), (78, 9), (109, 5)] {
+            assert_eq!(level.tile(column, row), Tile::PowerUpBlock);
+        }
+        assert_eq!(level.tile(101, 9), Tile::StarBlock);
     }
 }

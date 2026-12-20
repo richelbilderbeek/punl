@@ -42,6 +42,7 @@ pub enum Thing {
     WalkEnemy,
     Cross,
     Star,
+    FireFlower,
 }
 
 /// The color of the outline of a side of a thing, as in its image
@@ -50,6 +51,7 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
         Thing::WalkEnemy => WALK_ENEMY_SVG,
         Thing::Cross => CROSS_SVG,
         Thing::Star => STAR_SVG,
+        Thing::FireFlower => "",
     };
     outline_color(svg.split("<g ").nth(1)?, side)
 }
@@ -698,5 +700,30 @@ mod tests {
         assert_eq!(thing_color(Thing::Star, Side::Horizontal), Some(white));
         let light_red = thing_color(Thing::Star, Side::Vertical).unwrap().to_srgba();
         assert_eq!(light_red.red, 1.0);
+    }
+
+    #[test]
+    fn sees_fire_flowers_in_their_colors() {
+        let yellow = thing_color(Thing::FireFlower, Side::Horizontal)
+            .unwrap()
+            .to_srgba();
+        assert!(yellow.red == 1.0 && yellow.green > 0.7 && yellow.blue < 0.2);
+        let red = thing_color(Thing::FireFlower, Side::Vertical)
+            .unwrap()
+            .to_srgba();
+        assert!(red.red == 1.0 && red.green < 0.3);
+    }
+
+    #[test]
+    fn power_up_and_star_blocks_look_like_question_blocks() {
+        for tile in [Tile::PowerUpBlock, Tile::StarBlock] {
+            for side in [Side::Horizontal, Side::Vertical] {
+                let color = tile_color(tile, side).unwrap().to_srgba();
+                let question = tile_color(Tile::Question, side).unwrap().to_srgba();
+                assert!((color.red - question.red).abs() < 0.05);
+                assert!((color.green - question.green).abs() < 0.05);
+                assert!((color.blue - question.blue).abs() < 0.05);
+            }
+        }
     }
 }

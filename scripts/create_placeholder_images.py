@@ -69,6 +69,8 @@ def outline(color, horizontal, vertical, horizontal_color=None):
 
 
 BLOCK_HORIZONTAL = "M1 1 L15 1 M1 15 L15 15"
+QUESTION_HORIZONTAL = "M1 4 Q1 1 4 1 L12 1 Q15 1 15 4 M1 12 Q1 15 4 15 L12 15 Q15 15 15 12"
+QUESTION_VERTICAL = "M1 4 L1 12 M15 4 L15 12"
 BLOCK_VERTICAL = "M1 1 L1 15 M15 1 L15 15"
 
 # Must be in the same order as `Tile::ALL` in `src/level.rs`, without `Tile::Empty`.
@@ -77,11 +79,7 @@ BLOCK_VERTICAL = "M1 1 L1 15 M15 1 L15 15"
 TILES = [
     ("ground", "#c06020", outline("#c06020", BLOCK_HORIZONTAL, BLOCK_VERTICAL)),
     ("brick", "#ff5030", outline("#ff5030", BLOCK_HORIZONTAL, BLOCK_VERTICAL)),
-    ("question", "#e0b000", outline(
-        "#e0b000",
-        "M1 4 Q1 1 4 1 L12 1 Q15 1 15 4 M1 12 Q1 15 4 15 L12 15 Q15 15 15 12",
-        "M1 4 L1 12 M15 4 L15 12",
-    )),
+    ("question", "#e0b000", outline("#e0b000", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     ("hard_block", "#a08060", outline("#a08060", BLOCK_HORIZONTAL, BLOCK_VERTICAL)),
     ("pipe_top_left", "#00e000", outline("#00e000", "M16 1 L1 1 M1 7 L3 7", "M1 1 L1 7 M3 7 L3 16")),
     ("pipe_top_right", "#00b070", outline("#00b070", "M0 1 L15 1 M15 7 L13 7", "M15 1 L15 7 M13 7 L13 16")),
@@ -90,6 +88,9 @@ TILES = [
     ("player_start", "#ff40ff", PLAYER),
     ("walk_enemy", WALK_ENEMY_COLOR, WALK_ENEMY),
     ("finish", "#d8d8d8", outline("#d8d8d8", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
+    # Question blocks with something in them look almost the same as a question block
+    ("power_up_block", "#e0b400", outline("#e0b400", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
+    ("star_block", "#e0b800", outline("#e0b800", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
 ]
 
 
