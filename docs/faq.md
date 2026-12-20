@@ -8,7 +8,7 @@ To make it readable.
 
 Click the book icon at the top of the page, next to the search box:
 the website then uses a readable font.
-Click the gamepad icon to use the Nsana font again.
+Click the game controller icon to use the Nsana font again.
 
 ## Which font do you use?
 
