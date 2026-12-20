@@ -18,6 +18,7 @@ apt
 cargo
 com
 crate
+ffmpeg
 github
 goomba
 https
@@ -28,6 +29,7 @@ libxkbcommon
 macOS
 mapeditor
 nsana
+numpy
 platformer
 richelbilderbeek
 spellchecker
