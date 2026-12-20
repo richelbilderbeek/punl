@@ -4,3 +4,4 @@ assets/levels/my_level.tmx
 *.profraw
 tarpaulin-report.*
 cobertura.xml
+wordlist.dic

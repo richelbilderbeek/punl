@@ -169,35 +169,9 @@ impl Level {
         Ok(level)
     }
 
-    /// The level as a Tiled map, using the tileset image `tileset.png`
+    /// The level as a Tiled map, using the tileset image `tileset.svg`
     pub fn to_tmx(&self) -> String {
-        let tile_count = Tile::ALL.len() - 1;
-        let rows: Vec<String> = (0..self.height)
-            .map(|row| {
-                (0..self.width)
-                    .map(|column| self.tile(column as i32, row as i32).gid().to_string())
-                    .collect::<Vec<_>>()
-                    .join(",")
-            })
-            .collect();
-        format!(
-            r#"<?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="{width}" height="{height}" tilewidth="16" tileheight="16" infinite="0" nextlayerid="2" nextobjectid="1">
- <tileset firstgid="1" name="tileset" tilewidth="16" tileheight="16" tilecount="{tile_count}" columns="{tile_count}">
-  <image source="tileset.png" width="{image_width}" height="16"/>
- </tileset>
- <layer id="1" name="level" width="{width}" height="{height}">
-  <data encoding="csv">
-{data}
-</data>
- </layer>
-</map>
-"#,
-            width = self.width,
-            height = self.height,
-            image_width = tile_count * 16,
-            data = rows.join(",\n"),
-        )
+        todo!()
     }
 
     /// Save the level as a Tiled map file
@@ -206,8 +180,13 @@ impl Level {
     }
 }
 
-/// The path to the first level
-pub const LEVEL_1_1_PATH: &str = "assets/levels/level_1_1.tmx";
+/// The number of levels in the game
+pub const LEVEL_COUNT: usize = 10;
+
+/// The path of the Tiled map of a level. The first level is number 1.
+pub fn level_path(number: usize) -> String {
+        todo!()
+    }
 
 #[cfg(test)]
 mod tests {
@@ -285,15 +264,15 @@ mod tests {
     }
 
     #[test]
-    fn level_1_1_has_the_size_of_the_original() {
-        let level = Level::load(LEVEL_1_1_PATH).unwrap();
+    fn level_1_has_the_size_of_the_original_level_1_1() {
+        let level = Level::load(level_path(1)).unwrap();
         assert_eq!(level.width(), 212);
         assert_eq!(level.height(), 15);
     }
 
     #[test]
-    fn level_1_1_has_one_player_start_and_a_flag() {
-        let level = Level::load(LEVEL_1_1_PATH).unwrap();
+    fn level_1_has_one_player_start_and_a_flag() {
+        let level = Level::load(level_path(1)).unwrap();
         assert_eq!(level.find(Tile::PlayerStart).len(), 1);
         assert_eq!(level.find(Tile::FlagTop).len(), 1);
         assert!(!level.find(Tile::Goomba).is_empty());
@@ -331,5 +310,32 @@ mod tests {
     fn saving_to_a_missing_folder_fails() {
         let level = Level::new(1, 1);
         assert!(level.save("missing_folder/level.tmx").is_err());
+    }
+    #[test]
+    fn level_paths_are_numbered_from_one() {
+        assert_eq!(level_path(1), "assets/levels/level_1.tmx");
+        assert_eq!(level_path(10), "assets/levels/level_10.tmx");
+    }
+
+    #[test]
+    fn there_are_ten_levels_of_the_same_size() {
+        assert_eq!(LEVEL_COUNT, 10);
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            assert_eq!((level.width(), level.height()), (212, 15));
+        }
+    }
+
+    #[test]
+    fn levels_2_to_10_are_empty() {
+        for number in 2..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            assert_eq!(level, Level::new(212, 15));
+        }
+    }
+
+    #[test]
+    fn saved_levels_use_the_svg_tileset() {
+        assert!(Level::new(1, 1).to_tmx().contains(r#"source="tileset.svg""#));
     }
 }
