@@ -7,15 +7,25 @@
     html, body { margin: 0; height: 100%; background: black; }
     #game { width: 100%; height: 100%; }
     canvas { display: block; outline: none; }
+    #status { position: absolute; top: 8px; left: 8px; color: white; font-family: sans-serif; white-space: pre-wrap; }
   </style>
 </head>
 <body>
   <!-- The game, built to WebAssembly by scripts/build_web.sh -->
   <div id="game"><canvas id="super_nsana_brothers" tabindex="0"></canvas></div>
+  <div id="status">Loading the game...</div>
+  <script>
+    // Show errors on the page, as the game cannot show them itself
+    const status = () => document.getElementById("status");
+    window.addEventListener("error", (event) => { status().textContent += "\nError: " + event.message; });
+    window.addEventListener("unhandledrejection", (event) => { status().textContent += "\nError: " + event.reason; });
+    const original_error = console.error;
+    console.error = (...parts) => { status().textContent += "\n" + parts.join(" "); original_error(...parts); };
+  </script>
   <script type="module">
     import init from "./game/super_nsana_brothers.js";
     document.getElementById("super_nsana_brothers").focus();
-    init().catch((error) => {
+    init().then(() => { status().textContent = ""; }).catch((error) => {
       // Bevy uses an exception to start its main loop in a web browser
       if (!error.message.startsWith("Using exceptions for control flow")) {
         throw error;
