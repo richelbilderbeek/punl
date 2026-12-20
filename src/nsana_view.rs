@@ -416,10 +416,11 @@ mod tests {
     }
 
     #[test]
-    fn view_fits_on_the_screen_and_is_10_pixels_thick() {
+    fn view_fits_on_the_screen_and_is_20_pixels_thick() {
+        assert_eq!(THICKNESS_PIXELS, 20.0);
         let (inner, outer) = view_radii(1.0);
         assert_eq!(outer, VIEW_HEIGHT / 2.0);
-        assert!(((outer - inner) * WINDOW_HEIGHT_PIXELS / VIEW_HEIGHT - 10.0).abs() < 0.001);
+        assert!(((outer - inner) * WINDOW_HEIGHT_PIXELS / VIEW_HEIGHT - 20.0).abs() < 0.001);
         let (zoomed_inner, zoomed_outer) = view_radii(2.0);
         assert_eq!(zoomed_outer, 2.0 * outer);
         assert!((zoomed_outer - zoomed_inner - 2.0 * (outer - inner)).abs() < 0.001);
