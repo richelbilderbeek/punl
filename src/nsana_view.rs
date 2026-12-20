@@ -36,6 +36,18 @@ pub enum Side {
     Vertical,
 }
 
+/// Something the Nsana View sees, besides tiles
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Thing {
+    WalkEnemy,
+    Cross,
+}
+
+/// The color of the outline of a side of a thing
+pub fn thing_color(_thing: Thing, _side: Side) -> Option<Color> {
+    todo!()
+}
+
 /// Marks the Nsana View
 #[derive(Component)]
 pub struct NsanaView;
@@ -536,8 +548,14 @@ mod tests {
         let origin = center_of(4, 5);
         let enemy = center_of(6, 5);
         assert_eq!(
-            color_seen(&level, &[enemy], origin, Vec2::X, 1000.0),
-            enemy_color(Side::Vertical)
+            color_seen(
+                &level,
+                &[(enemy, Thing::WalkEnemy)],
+                origin,
+                Vec2::X,
+                1000.0
+            ),
+            thing_color(Thing::WalkEnemy, Side::Vertical)
         );
         // Without the enemy, the brick is seen
         assert_eq!(
@@ -547,15 +565,25 @@ mod tests {
         // An enemy behind a tile cannot be seen
         let behind = center_of(9, 5);
         assert_eq!(
-            color_seen(&level, &[behind], origin, Vec2::X, 1000.0),
+            color_seen(
+                &level,
+                &[(behind, Thing::WalkEnemy)],
+                origin,
+                Vec2::X,
+                1000.0
+            ),
             tile_color(Tile::Brick, Side::Vertical)
         );
     }
 
     #[test]
     fn enemies_are_darker_horizontally() {
-        let vertical = enemy_color(Side::Vertical).unwrap().to_srgba();
-        let horizontal = enemy_color(Side::Horizontal).unwrap().to_srgba();
+        let vertical = thing_color(Thing::WalkEnemy, Side::Vertical)
+            .unwrap()
+            .to_srgba();
+        let horizontal = thing_color(Thing::WalkEnemy, Side::Horizontal)
+            .unwrap()
+            .to_srgba();
         assert!(
             horizontal.red + horizontal.green + horizontal.blue
                 < vertical.red + vertical.green + vertical.blue
@@ -575,5 +603,60 @@ mod tests {
         level.set_tile(12, 1, Tile::Brick);
         let colors = view_colors(&level, &[], origin, SIGHT_DISTANCE);
         assert_eq!(colors[0], NOTHING_COLOR);
+    }
+
+    #[test]
+    fn sees_crosses_in_red() {
+        let level = empty_level();
+        let cross = center_of(6, 5);
+        let red = Color::from(Srgba::hex("#ff3030").unwrap());
+        assert_eq!(thing_color(Thing::Cross, Side::Vertical), Some(red));
+        assert_eq!(
+            color_seen(
+                &level,
+                &[(cross, Thing::Cross)],
+                center_of(4, 5),
+                Vec2::X,
+                1000.0
+            ),
+            Some(red)
+        );
+    }
+
+    #[test]
+    fn nsana_view_sees_crosses_while_playing() {
+        let mut app = play_level_1();
+        let player = *app
+            .world_mut()
+            .query_filtered::<&Body, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        let assets = app.world().resource::<crate::assets::GameAssets>().clone();
+        crate::game::spawn_cross(
+            &mut app.world_mut().commands(),
+            &assets,
+            player.position + Vec2::new(0.0, 3.0 * TILE_SIZE),
+        );
+        app.world_mut().flush();
+        app.update();
+        let handle = app
+            .world_mut()
+            .query_filtered::<&Mesh2d, With<NsanaView>>()
+            .single(app.world())
+            .unwrap()
+            .0
+            .clone();
+        let mesh = app.world().resource::<Assets<Mesh>>().get(&handle).unwrap();
+        let Some(bevy::mesh::VertexAttributeValues::Float32x4(colors)) =
+            mesh.attribute(Mesh::ATTRIBUTE_COLOR)
+        else {
+            panic!("The Nsana View has vertex colors");
+        };
+        // Looking straight up, the character sees the cross
+        let red = thing_color(Thing::Cross, Side::Horizontal)
+            .unwrap()
+            .to_linear()
+            .to_f32_array();
+        assert_eq!(colors[4 * 90], red);
     }
 }

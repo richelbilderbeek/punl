@@ -793,6 +793,21 @@ mod tests {
     }
 
     #[test]
+    fn a_player_grows_only_once() {
+        let mut app = play(&small_level());
+        let player = player_body(&mut app);
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        app.update();
+        let big = player_body(&mut app);
+        add_cross(&mut app, big.position + Vec2::new(4.0, 0.0));
+        app.update();
+        // Nothing happens: the player stays as big, the cross stays
+        assert_eq!(player_body(&mut app).size, big.size);
+        assert_eq!(count::<Cross>(&mut app), 1);
+        assert_eq!(count::<GrowSound>(&mut app), 1);
+    }
+
+    #[test]
     fn crosses_fall_into_pits() {
         let mut app = play(&small_level());
         add_cross(&mut app, Vec2::new(30.5 * TILE_SIZE, DEATH_HEIGHT - 1.0));
