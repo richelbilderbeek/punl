@@ -101,6 +101,14 @@ sudo apt install xvfb mesa-vulkan-drivers
 When adding new screenshots, describe the changes that caused them
 in `docs/screenshots.md`, at the top of the page.
 
+## Music
+
+The music is created by a Python script, which needs numpy and ffmpeg:
+
+```bash
+python3 scripts/create_music.py
+```
+
 ## Website
 
 This website is made with [Zensical](https://zensical.org/).

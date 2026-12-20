@@ -21,13 +21,23 @@ Requirements that are no longer needed are removed.
   with a checkbox in front of each requirement
 - [x] There is no score: it is not relevant to this game
 - [x] There are no coins: they are not relevant to this game
-- [ ] One piece of retro game music that fits the game.
+- [x] One piece of retro game music that fits the game.
   It starts playing when the game starts and stops when the game quits
 - [x] F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen
 - [ ] Postponed until Richel says so: the game can be played online,
   on the website. A script converts the game to WebAssembly, which Bevy supports
+
+## Nsana View
+
+- [ ] The twist of the game is the Nsana View: how the character perceives the world
+- [ ] The Nsana View is a circle around the character, as big as fits on the screen
+- [ ] At each angle, the circle shows the color of the outline of the first block
+  that the character sees in that direction. The character cannot look behind anything
+- [ ] The circle and its segments are thick: 10 pixels
+- [ ] The Nsana View updates when the character moves
+- [ ] The Nsana View is drawn over the regular view
 
 ## Levels
 
@@ -103,3 +113,4 @@ Requirements that are no longer needed are removed.
 - [x] A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
 - [x] A release called `v0.1`
+- [ ] A release called `v0.2`

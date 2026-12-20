@@ -21,8 +21,12 @@ impl Plugin for MusicPlugin {
 /// Start playing the song when the game starts, over and over again.
 /// The music stops when the game quits
 fn start_music(mut commands: Commands, asset_server: Res<AssetServer>) {
-        todo!()
-    }
+    commands.spawn((
+        Music,
+        AudioPlayer::<AudioSource>::new(asset_server.load(MUSIC_PATH)),
+        PlaybackSettings::LOOP,
+    ));
+}
 
 #[cfg(test)]
 mod tests {
@@ -38,8 +42,11 @@ mod tests {
     #[test]
     fn music_plays_over_and_over() {
         let mut app = test_app();
-        let mut query = app.world_mut().query_filtered::<&PlaybackSettings, With<Music>>();
-        assert_eq!(query.single(app.world()).unwrap().mode, PlaybackSettings::LOOP.mode);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&PlaybackSettings, With<Music>>();
+        let mode = query.single(app.world()).unwrap().mode;
+        assert!(matches!(mode, bevy::audio::PlaybackMode::Loop));
     }
 
     #[test]
