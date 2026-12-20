@@ -1,0 +1,74 @@
+//! The 'Game Won' screen, shown after the last level is cleared.
+
+use crate::app_state::{AppState, return_to_menu, screen};
+use crate::assets::GameAssets;
+use crate::music::Music;
+use crate::svg::outlined_text;
+use bevy::prelude::*;
+
+/// The text on the 'Game Won' screen
+pub const GAME_WON_TEXT: &str = "Game Won!
+
+You have beaten Super Nsana Brothers!
+
+Press Enter to go back to the menu";
+
+/// Marks the text on the 'Game Won' screen
+#[derive(Component)]
+pub struct GameWonText;
+
+/// Marks the song played on the 'Game Won' screen
+#[derive(Component)]
+pub struct GameWonMusic;
+
+pub struct GameWonPlugin;
+
+impl Plugin for GameWonPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(OnEnter(AppState::GameWon), spawn_game_won)
+            .add_systems(OnExit(AppState::GameWon), resume_music)
+            .add_systems(Update, return_to_menu.run_if(in_state(AppState::GameWon)));
+    }
+}
+
+/// Show that the player has beaten the game, and play a happy song
+fn spawn_game_won(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    assets: Res<GameAssets>,
+) {
+        todo!()
+    }
+
+/// The music of the game, paused when the level was cleared, plays again
+fn resume_music(music: Query<&AudioSink, With<Music>>) {
+        todo!()
+    }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::svg::OutlinedText;
+    use crate::test_utils::*;
+
+    #[test]
+    fn game_won_screen_shows_that_the_game_is_beaten_and_plays_a_song() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::GameWon);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&OutlinedText, With<GameWonText>>();
+        assert_eq!(query.single(app.world()).unwrap().0, GAME_WON_TEXT);
+        assert!(GAME_WON_TEXT.contains("beaten"));
+        assert_eq!(count::<GameWonMusic>(&mut app), 1);
+    }
+
+    #[test]
+    fn enter_goes_back_to_the_menu() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::GameWon);
+        press(&mut app, KeyCode::Enter);
+        assert_eq!(state(&app), AppState::Menu);
+        assert_eq!(count::<GameWonText>(&mut app), 0);
+    }
+}

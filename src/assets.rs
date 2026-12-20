@@ -260,6 +260,7 @@ mod tests {
             "hard_block",
             "pipe_top_left",
             "pipe_top_right",
+            "finish",
         ] {
             let group = tile_group(&svg, id);
             let strokes = attribute_values(&group, "stroke");
@@ -431,7 +432,13 @@ mod tests {
 
     #[test]
     fn sound_files_exist() {
-        for path in ["music/death.ogg", "sounds/hit.ogg", "sounds/grow.ogg"] {
+        for path in [
+            "music/death.ogg",
+            "sounds/hit.ogg",
+            "sounds/grow.ogg",
+            "music/level_cleared.ogg",
+            "music/game_won.ogg",
+        ] {
             assert!(std::path::Path::new("assets").join(path).exists(), "{path}");
         }
     }
@@ -457,5 +464,12 @@ mod tests {
         assert_eq!(horizontal, "#ffffff");
         let vertical = Srgba::hex(vertical).unwrap();
         assert!(vertical.red == 1.0 && vertical.green > 0.4 && vertical.green == vertical.blue);
+    }
+
+    #[test]
+    fn finish_blocks_are_white() {
+        let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        let strokes = attribute_values(&tile_group(&svg, "finish"), "stroke");
+        assert!(strokes.iter().all(|color| brightness(color) > 2.4), "{strokes:?}");
     }
 }

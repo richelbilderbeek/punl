@@ -382,4 +382,12 @@ mod tests {
         }
         assert_eq!(direction, 1.0);
     }
+
+    #[test]
+    fn body_stands_on_the_tile_below_it() {
+        let level = floor_level();
+        assert!(stands_on(&level, &player_at(40.0, 24.0), Tile::Ground));
+        assert!(!stands_on(&level, &player_at(40.0, 40.0), Tile::Ground));
+        assert!(!stands_on(&level, &player_at(40.0, 24.0), Tile::Finish));
+    }
 }

@@ -224,7 +224,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 11);
+        assert_eq!(Tile::ALL.len(), 12);
     }
 
     #[test]
@@ -348,12 +348,24 @@ mod tests {
     }
 
     #[test]
-    fn there_are_ten_levels_of_the_same_size() {
+    fn there_are_ten_levels() {
         assert_eq!(LEVEL_COUNT, 10);
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
-            assert_eq!((level.width(), level.height()), (212, 15));
+            assert_eq!(level.height(), 15);
         }
+    }
+
+    #[test]
+    fn level_1_ends_with_10_white_finish_blocks() {
+        let level = Level::load(level_path(1)).unwrap();
+        assert_eq!(level.width(), 222);
+        for column in 212..222 {
+            assert_eq!(level.tile(column, 13), Tile::Finish);
+        }
+        assert_ne!(level.tile(211, 13), Tile::Finish);
+        assert!(Tile::Finish.is_solid());
+        assert_eq!(Tile::Finish.name(), "finish");
     }
 
     #[test]

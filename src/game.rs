@@ -1173,6 +1173,53 @@ mod tests {
         assert_eq!(player_visibility(&mut app), Visibility::Inherited);
     }
 
+    /// A small level that ends with finish blocks
+    fn level_with_finish() -> Level {
+        let mut level = small_level();
+        level.set_tile(5, 13, Tile::Finish);
+        level
+    }
+
+    fn cleared(app: &App) -> bool {
+        app.world().get_resource::<LevelCleared>().is_some()
+    }
+
+    #[test]
+    fn standing_on_a_finish_block_clears_the_level() {
+        let mut app = play(&level_with_finish());
+        assert!(!cleared(&app));
+        walk(&mut app, KeyCode::ArrowRight, 30);
+        assert!(cleared(&app));
+        assert_eq!(count::<LevelClearedMusic>(&mut app), 1);
+        // The player cannot move while the happy song plays
+        let start = player_body(&mut app).position;
+        walk(&mut app, KeyCode::ArrowRight, 10);
+        assert_eq!(player_body(&mut app).position, start);
+    }
+
+    #[test]
+    fn clearing_the_last_level_wins_the_game() {
+        let mut app = play(&level_with_finish());
+        app.world_mut().insert_resource(LevelCleared::new());
+        for _ in 0..((LEVEL_CLEARED_SECONDS / 0.02) as usize - 10) {
+            app.update();
+        }
+        assert_eq!(state(&app), AppState::Playing);
+        for _ in 0..15 {
+            app.update();
+        }
+        assert_eq!(state(&app), AppState::GameWon);
+        assert!(!cleared(&app));
+    }
+
+    #[test]
+    fn level_cleared_has_a_default() {
+        assert_eq!(
+            LevelCleared::default().0.duration().as_secs_f32(),
+            LEVEL_CLEARED_SECONDS
+        );
+    }
+
     #[test]
     fn death_has_a_default() {
         assert_eq!(Death::default().0.duration().as_secs_f32(), DEATH_SECONDS);
