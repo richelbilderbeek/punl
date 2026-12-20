@@ -6,3 +6,4 @@ tarpaulin-report.*
 cobertura.xml
 wordlist.dic
 /docs/sprites/
+/docs/fonts/

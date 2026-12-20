@@ -12,11 +12,8 @@ Usage, from the root of the repository:
     pip install fonttools skia-pathops
     python3 scripts/create_nsana_font.py
 
-This creates assets/fonts/NsanaFont.ttf, used by the game,
-and docs/fonts/NsanaFont.ttf, used by the website.
+This creates assets/fonts/NsanaFont.ttf, used by the game and the website.
 """
-
-import shutil
 
 import pathops
 from fontTools.fontBuilder import FontBuilder
@@ -26,7 +23,6 @@ from fontTools.ttLib import TTFont
 
 SOURCE = "assets/fonts/DejaVuSans-Bold.ttf"
 TARGET = "assets/fonts/NsanaFont.ttf"
-WEBSITE_TARGET = "docs/fonts/NsanaFont.ttf"
 
 # The width of the outline, in font units
 OUTLINE_WIDTH = 110
@@ -106,7 +102,6 @@ def main():
     )
     builder.setupPost()
     builder.save(TARGET)
-    shutil.copy(TARGET, WEBSITE_TARGET)
 
 
 if __name__ == "__main__":

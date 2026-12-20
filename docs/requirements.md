@@ -82,3 +82,4 @@ add, change or remove requirements here.
 - [x] The 'Screenshots' page shows the most recent screenshots at the top
 - [x] A 'Sprites' page with a table with the columns 'Sprite' (showing the sprite),
   'Filename' (the name of the sprite's file, linking to it) and 'Description'
+- [x] No image is stored in two places: the CI scripts copy files to the website

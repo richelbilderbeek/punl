@@ -95,9 +95,10 @@ To view it locally:
 
 ```bash
 pip install zensical
-python3 scripts/copy_sprites_to_website.py
+python3 scripts/copy_assets_to_website.py
 zensical serve
 ```
 
-The script copies the sprites to `docs/sprites`, for the [sprites](sprites.md) page.
-This is also done by the CI scripts, so that no image is stored twice.
+The script copies the sprites to `docs/sprites`, for the [sprites](sprites.md) page,
+and the Nsana font to `docs/fonts`.
+This is also done by the CI scripts, so that no file is stored twice.

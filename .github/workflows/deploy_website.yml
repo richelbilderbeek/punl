@@ -29,8 +29,8 @@ jobs:
         with:
           python-version: 3.x
       - run: pip install zensical
-      - name: Copy the sprites to the website
-        run: python3 scripts/copy_sprites_to_website.py
+      - name: Copy the sprites and the font to the website
+        run: python3 scripts/copy_assets_to_website.py
       - run: zensical build --clean
       - uses: actions/upload-pages-artifact@v5
         with:
