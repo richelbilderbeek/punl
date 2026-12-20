@@ -87,6 +87,21 @@ Requirements that are no longer needed are removed.
   when a version tag is pushed, and attaches it to a GitHub release
 - [ ] A release called `v0.1`, made when all other requirements of version 0.1 are done
 
+## Version 0.2
+
+- [ ] There is no score: it is not relevant to this game
+- [ ] There are no coins: they are not relevant to this game
+- [ ] There are no flag and castle sprites: they are not used in this game
+- [ ] The player is always in the center of the screen
+- [ ] The player can move to the left too
+- [ ] Left of the level there is nothing, so the player falls down when moving there
+- [ ] 'Q' zooms in and 'E' zooms out
+- [ ] F1 is the debug key: pressing it enters debug mode, pressing it again
+  goes back to normal mode. In debug mode, 'Debug mode' is shown at the
+  top-left of the screen
+- [ ] One piece of retro game music that fits the game.
+  It starts playing when the game starts and stops when the game quits
+
 ## Version 1.1
 
 - [ ] The game can be played online, on the website:
