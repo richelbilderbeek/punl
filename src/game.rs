@@ -107,6 +107,10 @@ pub struct DeathText;
 #[derive(Component)]
 pub struct DeathMusic;
 
+/// Marks the sound played when the player jumps on an enemy
+#[derive(Component)]
+pub struct StompSound;
+
 /// Marks the sound played when the player takes a cross and grows
 #[derive(Component)]
 pub struct GrowSound;
@@ -1099,6 +1103,7 @@ mod tests {
         app.update();
         app.update();
         assert_eq!(count::<WalkEnemy>(&mut app), 0);
+        assert_eq!(count::<StompSound>(&mut app), 1);
     }
 
     /// Wait until the level restarted after the player died

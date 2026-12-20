@@ -442,6 +442,7 @@ mod tests {
             "music/death.ogg",
             "sounds/hit.ogg",
             "sounds/grow.ogg",
+            "sounds/stomp.ogg",
             "music/level_cleared.ogg",
             "music/game_won.ogg",
         ] {
@@ -480,5 +481,42 @@ mod tests {
             strokes.iter().all(|color| brightness(color) > 2.4),
             "{strokes:?}"
         );
+    }
+
+    #[test]
+    fn player_2_drabk_is_green_and_player_1_yendred_is_red() {
+        let colors = |path: &str| -> Vec<Srgba> {
+            let svg = std::fs::read_to_string(path).unwrap();
+            attribute_values(&svg, "stroke")
+                .iter()
+                .map(|color| Srgba::hex(color).unwrap())
+                .collect()
+        };
+        for color in colors("assets/sprites/player_1.svg") {
+            assert!(color.red > color.green && color.red > color.blue);
+        }
+        for color in colors("assets/sprites/player_2.svg") {
+            assert!(color.green > color.red && color.green > color.blue);
+        }
+    }
+
+    #[test]
+    fn fire_flower_has_yellow_horizontal_and_red_vertical_lines() {
+        let svg = std::fs::read_to_string("assets/sprites/fire_flower.svg").unwrap();
+        let strokes = attribute_values(&svg, "stroke");
+        let vertical = Srgba::hex(&strokes[0]).unwrap();
+        let horizontal = Srgba::hex(&strokes[1]).unwrap();
+        assert!(vertical.red == 1.0 && vertical.green < 0.3);
+        assert!(horizontal.red == 1.0 && horizontal.green > 0.7 && horizontal.blue < 0.2);
+        for path in attribute_values(&svg, "d") {
+            for line in path.split('M').filter(|line| !line.trim().is_empty()) {
+                let numbers: Vec<f32> = line
+                    .replace('L', " ")
+                    .split_whitespace()
+                    .map(|number| number.parse().unwrap())
+                    .collect();
+                assert!(numbers[0] == numbers[2] || numbers[1] == numbers[3], "{line}");
+            }
+        }
     }
 }
