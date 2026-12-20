@@ -42,6 +42,23 @@ Requirements that are no longer needed are removed.
   and the darker color when it sees a vertical outline
 - [x] The Nsana View is the default and only view.
   Only in debug mode is the regular view shown
+- [ ] The Nsana View also sees enemies, with the same rules as tiles
+
+## Enemies and items
+
+- [ ] Enemies have a distinct color, such as blue, purple or magenta
+- [ ] Enemies consist of vertical and horizontal lines only:
+  the walk_enemy has a blockier sprite
+- [ ] The horizontal parts of enemies are darker than their vertical parts
+  (the opposite of blocks)
+- [ ] A question block produces an item when bumped from below,
+  as in a famous platform game
+- [ ] The first item is a cross: the outline of a cross, of the same size as a block
+- [ ] Like the player, the cross is colored in alternating reds,
+  which move as if the cross is a wheel or a tank track
+- [ ] The cross moves as the first item does in a famous platform game:
+  it moves to the right, turns around at walls and falls down
+- [ ] When the player touches a cross, the player gets twice as big
 
 ## Levels
 
@@ -122,4 +139,4 @@ Requirements that are no longer needed are removed.
 - [x] A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
 - [x] A release called `v0.1`
-- [x] A release called `v0.2`
+- [ ] A release called `v0.2`
