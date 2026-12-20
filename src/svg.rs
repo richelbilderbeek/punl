@@ -235,6 +235,28 @@ mod tests {
         assert!(alpha(&image, 1, height / 2) > 0);
     }
 
+    /// The number of separate stretches of drawn pixels on a row of an image
+    fn ink_runs(image: &Image, y: u32) -> usize {
+        let drawn: Vec<bool> = (0..image.width()).map(|x| alpha(image, x, y) > 128).collect();
+        drawn.windows(2).filter(|pair| !pair[0] && pair[1]).count() + usize::from(drawn[0])
+    }
+
+    #[test]
+    fn letters_have_no_holes() {
+        // Only the outer outline of an 'O' is drawn: a line through
+        // the middle crosses the outline twice, not four times
+        let o = outlined_text_image("O", 200.0, "white");
+        assert_eq!(ink_runs(&o, o.height() / 2), 2);
+        // The triangle inside an 'A' is absent
+        let a = outlined_text_image("A", 200.0, "white");
+        assert_eq!(ink_runs(&a, a.height() * 2 / 5), 2);
+    }
+
+    #[test]
+    fn text_uses_the_nsana_font() {
+        assert!(outlined_text_svg("Hello", 32.0, "white").contains(r#"font-family="Nsana""#));
+    }
+
     #[test]
     fn empty_text_gives_a_tiny_image() {
         let image = outlined_text_image("", 32.0, "white");
