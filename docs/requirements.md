@@ -31,13 +31,13 @@ Requirements that are no longer needed are removed.
 
 ## Nsana View
 
-- [ ] The twist of the game is the Nsana View: how the character perceives the world
-- [ ] The Nsana View is a circle around the character, as big as fits on the screen
-- [ ] At each angle, the circle shows the color of the outline of the first block
+- [x] The twist of the game is the Nsana View: how the character perceives the world
+- [x] The Nsana View is a circle around the character, as big as fits on the screen
+- [x] At each angle, the circle shows the color of the outline of the first block
   that the character sees in that direction. The character cannot look behind anything
-- [ ] The circle and its segments are thick: 10 pixels
-- [ ] The Nsana View updates when the character moves
-- [ ] The Nsana View is drawn over the regular view
+- [x] The circle and its segments are thick: 10 pixels
+- [x] The Nsana View updates when the character moves
+- [x] The Nsana View is drawn over the regular view
 
 ## Levels
 

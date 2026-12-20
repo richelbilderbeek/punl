@@ -5,6 +5,20 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-20: the Nsana View
+
+Changes:
+
+- The Nsana View: a circle around the character that shows,
+  at each angle, the color of the first block the character sees
+- The player stays in the center of the screen
+- The outline of the player looks like the track of a tank
+- No score, coins, flag or castle
+
+Level 1, after walking to the right, with the Nsana View:
+
+![The Nsana View](screenshots/2026-12-20_nsana_view/walking.png)
+
 ## 2026-12-20: tiles are one outline, menu letter keys
 
 Changes:

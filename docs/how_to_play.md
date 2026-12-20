@@ -2,6 +2,15 @@
 
 Walk and jump around, jump on enemies and do not fall down.
 
+## The Nsana View
+
+The twist of the game is the Nsana View: how the character perceives the world.
+It is the circle around the character.
+At each angle, the circle shows the color of the first block
+that the character sees in that direction.
+The character cannot look behind anything.
+Where the character sees nothing, the circle is dark gray.
+
 ## Controls
 
 | Key                          | Action               |

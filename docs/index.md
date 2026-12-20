@@ -4,6 +4,10 @@ Super Nsana Brothers is a platformer inspired by a famous platform game,
 made with [Rust](https://www.rust-lang.org/)
 and the [Bevy](https://bevy.org/) game engine.
 
+Its twist is the Nsana View: a circle around the character
+that shows the color of the first block the character sees in each direction,
+see [how to play](how_to_play.md).
+
 It has a menu and 10 levels, of which level 1 is similar to level 1-1
 of a famous platform game. Levels 2 to 10 are empty and cannot yet be reached.
 Levels are edited with Tiled, see [editing levels](editing_levels.md).
