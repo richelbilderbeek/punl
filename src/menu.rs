@@ -1,4 +1,4 @@
-//! The main menu: Start, About and Quit.
+//! The main menu: Start a 1 or 2 player game, About and Quit.
 
 use crate::app_state::{AppState, screen};
 use crate::svg::outlined_text;
@@ -26,10 +26,10 @@ impl MenuItem {
         }
     }
 
-    /// The text shown on the menu button
+    /// The text shown on the menu button, in a new menu
     pub fn label(self) -> &'static str {
         match self {
-            MenuItem::Start => "Start",
+            MenuItem::Start => "Start 1 player game",
             MenuItem::About => "About",
             MenuItem::Quit => "Quit",
         }
@@ -40,12 +40,22 @@ impl MenuItem {
 #[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
 pub struct Menu {
     selected_index: usize,
+    /// Is 'Start' set to a 2 player game?
+    two_players: bool,
 }
 
 impl Menu {
     /// The number of players of the game that 'Start' starts: 1 or 2
     pub fn player_count(&self) -> usize {
-        0
+        if self.two_players { 2 } else { 1 }
+    }
+
+    /// The text on the button of a menu item
+    pub fn label(&self, item: MenuItem) -> String {
+        match item {
+            MenuItem::Start => format!("Start {} player game", self.player_count()),
+            _ => item.label().to_string(),
+        }
     }
 
     pub fn selected(&self) -> MenuItem {
@@ -84,7 +94,12 @@ impl Plugin for MenuPlugin {
             .add_systems(OnEnter(AppState::Menu), spawn_menu)
             .add_systems(
                 Update,
-                (menu_keyboard, select_hovered, highlight_selected)
+                (
+                    menu_keyboard,
+                    select_hovered,
+                    highlight_selected,
+                    update_labels.run_if(resource_changed::<Menu>),
+                )
                     .chain()
                     .run_if(in_state(AppState::Menu)),
             )
@@ -92,11 +107,11 @@ impl Plugin for MenuPlugin {
     }
 }
 
-fn spawn_menu(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
+fn spawn_menu(mut commands: Commands, menu: Res<Menu>, mut images: ResMut<Assets<Image>>) {
     let title = outlined_text(&mut images, "Super Ardean Brothers", 48.0);
     let mut labels = Vec::new();
     for item in MenuItem::ALL {
-        labels.push(outlined_text(&mut images, item.label(), 32.0));
+        labels.push(outlined_text(&mut images, &menu.label(item), 32.0));
     }
     commands
         .spawn(screen(AppState::Menu, Color::BLACK))
@@ -109,7 +124,7 @@ fn spawn_menu(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
                         Hovered::default(),
                         MenuButton(item),
                         Node {
-                            width: px(240),
+                            width: px(480),
                             height: px(56),
                             border: UiRect::all(px(3)),
                             justify_content: JustifyContent::Center,
@@ -152,6 +167,12 @@ fn menu_keyboard(
     if keys.just_pressed(KeyCode::ArrowUp) {
         menu.select_previous();
     }
+    if keys.any_just_pressed([KeyCode::ArrowRight, KeyCode::Digit2]) {
+        menu.two_players = true;
+    }
+    if keys.any_just_pressed([KeyCode::ArrowLeft, KeyCode::Digit1]) {
+        menu.two_players = false;
+    }
     if keys.any_just_pressed([KeyCode::Enter, KeyCode::Space]) {
         activate_item(menu.selected(), &mut next_state, &mut exit);
     }
@@ -189,6 +210,26 @@ fn on_button_activated(
     if let Ok(button) = buttons.get(activate.entity) {
         menu.select(button.0);
         activate_item(button.0, &mut next_state, &mut exit);
+    }
+}
+
+/// Show the number of players on the 'Start' button
+fn update_labels(
+    mut commands: Commands,
+    menu: Res<Menu>,
+    mut images: ResMut<Assets<Image>>,
+    buttons: Query<(&MenuButton, &Children)>,
+    texts: Query<&crate::svg::OutlinedText>,
+) {
+    for (button, children) in &buttons {
+        let label = menu.label(button.0);
+        for &child in children {
+            if texts.get(child).is_ok_and(|text| text.0 != label) {
+                commands
+                    .entity(child)
+                    .insert(outlined_text(&mut images, &label, 32.0));
+            }
+        }
     }
 }
 

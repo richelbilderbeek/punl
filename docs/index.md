@@ -34,7 +34,7 @@ The main menu has three items:
 
 | Menu item | What it does                                  |
 |-----------|-----------------------------------------------|
-| Start     | Play the level, see [how to play](how_to_play.md) |
+| Start 1 player game | Play the level, see [how to play](how_to_play.md). Press the right arrow or '2' to change it to 'Start 2 player game', and the left arrow or '1' to change it back. A 2 player game is not there yet |
 | About     | Show information about the game               |
 | Quit      | Quit the game                                 |
 
