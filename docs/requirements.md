@@ -23,7 +23,7 @@ Requirements that are no longer needed are removed.
 - [x] There are no coins: they are not relevant to this game
 - [ ] One piece of retro game music that fits the game.
   It starts playing when the game starts and stops when the game quits
-- [ ] F1 is the debug key: pressing it enters debug mode, pressing it again
+- [x] F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen
 - [ ] Postponed until Richel says so: the game can be played online,
@@ -42,6 +42,10 @@ Requirements that are no longer needed are removed.
 - [x] The player can move to the left too
 - [x] Left of the level there is nothing, so the player falls down when moving there
 - [x] 'Q' zooms in and 'E' zooms out
+- [ ] The outline of the player looks like the continuous track of a tank,
+  with alternating color and thickness. When the player moves to the right,
+  the track rotates clockwise; to the left, counter-clockwise,
+  so that the player seems to drive itself
 
 ## Images and text
 

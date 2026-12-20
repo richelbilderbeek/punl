@@ -36,16 +36,35 @@ impl Plugin for DebugPlugin {
 
 /// The debug text, at the top-left of the screen, above everything else
 fn spawn_debug_text(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
-        todo!()
-    }
+    commands.spawn((
+        DebugText,
+        outlined_text(&mut images, DEBUG_TEXT, 24.0),
+        Node {
+            position_type: PositionType::Absolute,
+            left: px(8),
+            top: px(8),
+            ..default()
+        },
+        GlobalZIndex(i32::MAX),
+        Visibility::Hidden,
+    ));
+}
 
 fn toggle_debug_mode(keys: Res<ButtonInput<KeyCode>>, mut debug_mode: ResMut<DebugMode>) {
-        todo!()
+    if keys.just_pressed(DEBUG_KEY) {
+        debug_mode.0 = !debug_mode.0;
     }
+}
 
 fn show_debug_text(debug_mode: Res<DebugMode>, mut texts: Query<&mut Visibility, With<DebugText>>) {
-        todo!()
+    for mut visibility in &mut texts {
+        *visibility = if debug_mode.0 {
+            Visibility::Inherited
+        } else {
+            Visibility::Hidden
+        };
     }
+}
 
 #[cfg(test)]
 mod tests {
@@ -55,7 +74,9 @@ mod tests {
     use crate::test_utils::*;
 
     fn debug_text_visibility(app: &mut App) -> Visibility {
-        let mut query = app.world_mut().query_filtered::<&Visibility, With<DebugText>>();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&Visibility, With<DebugText>>();
         *query.single(app.world()).unwrap()
     }
 
@@ -80,7 +101,9 @@ mod tests {
     #[test]
     fn debug_mode_shows_debug_mode_as_outlined_text() {
         let mut app = test_app();
-        let mut query = app.world_mut().query_filtered::<&OutlinedText, With<DebugText>>();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&OutlinedText, With<DebugText>>();
         assert_eq!(query.single(app.world()).unwrap().0, "Debug mode");
     }
 

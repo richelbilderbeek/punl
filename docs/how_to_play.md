@@ -12,6 +12,7 @@ Walk and jump around, jump on enemies and do not fall down.
 | ++q++                        | Zoom in              |
 | ++e++                        | Zoom out             |
 | Escape                       | Back to the main menu |
+| F1                           | Debug mode on or off |
 
 ## Rules
 

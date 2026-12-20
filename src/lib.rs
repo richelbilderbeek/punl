@@ -26,7 +26,12 @@ impl Plugin for GamePlugin {
     fn build(&self, app: &mut App) {
         app.init_state::<app_state::AppState>()
             .insert_resource(ClearColor(Color::BLACK))
-            .add_plugins((menu::MenuPlugin, about::AboutPlugin, game::GamePlayPlugin))
+            .add_plugins((
+                menu::MenuPlugin,
+                about::AboutPlugin,
+                game::GamePlayPlugin,
+                debug::DebugPlugin,
+            ))
             .init_asset_loader::<svg::SvgLoader>()
             .add_systems(Startup, (spawn_camera, assets::load_assets));
     }

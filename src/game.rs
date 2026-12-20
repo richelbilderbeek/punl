@@ -350,7 +350,10 @@ mod tests {
     #[test]
     fn there_is_no_score_or_other_text_while_playing() {
         let mut app = play(&small_level());
-        assert_eq!(count::<crate::svg::OutlinedText>(&mut app), 0);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, Without<crate::debug::DebugText>>();
+        assert_eq!(query.iter(app.world()).count(), 0);
     }
 
     #[test]

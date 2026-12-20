@@ -231,7 +231,9 @@ mod tests {
     #[test]
     fn menu_text_is_outlined() {
         let mut app = test_app();
-        let mut query = app.world_mut().query::<&crate::svg::OutlinedText>();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, Without<crate::debug::DebugText>>();
         let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
         assert_eq!(
             texts,
