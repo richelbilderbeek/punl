@@ -5,3 +5,17 @@
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 0.04em currentColor;
 }
+
+/* Outline letters are harder to read, so the text is twice as big
+   as the theme's default sizes */
+.md-typeset {
+  font-size: 1.6rem;
+}
+.md-nav,
+.md-search__input,
+.md-footer {
+  font-size: 1.4rem;
+}
+.md-header__title {
+  font-size: 1.8rem;
+}
