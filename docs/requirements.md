@@ -26,8 +26,8 @@ Requirements that are no longer needed are removed.
 - [x] F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen
-- [ ] Postponed until Richel says so: the game can be played online,
-  on the website. A script converts the game to WebAssembly, which Bevy supports
+- [ ] The game can be played online, on the website.
+  A script converts the game to WebAssembly, which Bevy supports
 
 ## Nsana View
 
@@ -77,6 +77,14 @@ Requirements that are no longer needed are removed.
 - [x] When the player dies, the regular view is shown for 5 seconds,
   with the text 'You died'. Then the level restarts
 - [x] When the player dies, a 5 second long song that fits the game and the situation is played
+
+## Finishing
+
+- [ ] At the end of level 1, the ground is extended with 10 white finish blocks
+- [ ] When the player stands on a finish block, a 5 second happy song plays:
+  the level has been cleared
+- [ ] Clearing the last level shows the 'Game Won' screen: it shows that the player
+  has beaten the game, and plays a 10 second happy song
 
 ## Levels
 
@@ -155,6 +163,8 @@ Requirements that are no longer needed are removed.
 - [x] A 'Sprites' page with a table with the columns 'Sprite' (showing the sprite),
   'Filename' (the name of the sprite's file, linking to it) and 'Description'
 - [x] No image is stored in two places: the CI scripts copy files to the website
+- [x] The website has a logo: the player in the Nsana View
+- [x] The sprites of the game are part of the website's theme
 
 ## Release
 
@@ -162,3 +172,4 @@ Requirements that are no longer needed are removed.
   when a version tag is pushed, and attaches it to a GitHub release
 - [x] A release called `v0.1`
 - [x] A release called `v0.2`
+- [ ] A release called `v0.3`

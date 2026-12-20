@@ -14,11 +14,13 @@ nav = [
   { "Requirements" = "requirements.md" },
   { "FAQ" = "faq.md" },
 ]
-extra_css = ["stylesheets/outline_fonts.css"]
+extra_css = ["stylesheets/theme.css"]
 
 [project.theme]
 language = "en"
 font = false
+logo = "images/logo.png"
+favicon = "images/logo.png"
 features = [
   "content.code.copy",
   "navigation.footer",
@@ -28,9 +30,9 @@ features = [
 ]
 
 [[project.theme.palette]]
-scheme = "default"
-primary = "red"
-accent = "amber"
+scheme = "slate"
+primary = "black"
+accent = "red"
 
 [project.markdown_extensions]
 admonition = {}

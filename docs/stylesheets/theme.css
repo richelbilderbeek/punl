@@ -1,0 +1,81 @@
+/* All text uses the Nsana font, which only shows the outer outlines of letters */
+@font-face {
+  font-family: "Nsana";
+  src: url("../fonts/NsanaFont.ttf") format("truetype");
+}
+
+:root {
+  --md-text-font: "Nsana";
+  --md-code-font: "Nsana";
+}
+
+body,
+input,
+code,
+kbd,
+pre {
+  font-family: "Nsana", sans-serif;
+}
+
+/* The table with all characters of the Nsana font */
+.font-table td {
+  font-size: 1.3em;
+  text-align: center;
+}
+
+/* The Nsana font has no bold or italic: do not let the browser fake these */
+* {
+  font-synthesis: none;
+}
+
+/* The sprites are drawn on black, as in the game */
+.sprite-table td:first-child {
+  background-color: black;
+}
+
+/* The theme uses the sprites of the game, on black, as in the game */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #000000;
+  --md-default-fg-color: #ffffff;
+  --md-typeset-a-color: #ff5030;
+}
+
+/* A row of ground tiles below the header */
+.md-header {
+  border-bottom: 16px solid transparent;
+  border-image: url("../sprites/tiles/ground.svg") 0 0 100% 0 round;
+  background-color: #000000;
+}
+
+/* A row of bricks above the footer */
+.md-footer {
+  border-top: 16px solid transparent;
+  border-image: url("../sprites/tiles/brick.svg") 100% 0 0 0 round;
+  background-color: #000000;
+}
+
+/* A question block before each section heading */
+.md-typeset h2::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.1em;
+  background: url("../sprites/tiles/question.svg") no-repeat center / contain;
+}
+
+/* The walk_enemy as the bullet of lists */
+.md-typeset ul:not(.task-list) > li {
+  list-style: none;
+}
+.md-typeset ul:not(.task-list) > li::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: -1.3em;
+  margin-right: 0.4em;
+  vertical-align: -0.1em;
+  background: url("../sprites/walk_enemy.svg") no-repeat center / contain;
+}
