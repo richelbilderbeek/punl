@@ -43,7 +43,7 @@ Requirements that are no longer needed are removed.
 - [x] The Nsana View is the default and only view.
   Only in debug mode is the regular view shown
 - [x] The Nsana View also sees enemies, with the same rules as tiles
-- [ ] Whatever the zoom, the character sees 10 blocks far in all directions
+- [x] Whatever the zoom, the character sees 10 blocks far in all directions in the Nsana View
 
 ## Enemies and items
 

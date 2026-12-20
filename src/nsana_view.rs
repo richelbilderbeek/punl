@@ -21,8 +21,8 @@ pub const THICKNESS_PIXELS: f32 = 10.0;
 pub const WINDOW_HEIGHT_PIXELS: f32 = 720.0;
 /// The color of a segment in a direction in which the character sees nothing
 pub const NOTHING_COLOR: Color = Color::srgb(0.15, 0.15, 0.15);
-/// How far the character can see, in pixels
-pub const SIGHT_DISTANCE: f32 = 2.0 * crate::game::VIEW_WIDTH;
+/// How far the character can see, in pixels, whatever the zoom: 10 blocks
+pub const SIGHT_DISTANCE: f32 = 10.0 * TILE_SIZE;
 /// The Nsana View is drawn over everything else
 pub const NSANA_VIEW_Z: f32 = 10.0;
 

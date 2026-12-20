@@ -8,7 +8,8 @@ The twist of the game is the Nsana View: how the character perceives the world.
 It is the circle around the character.
 At each angle, the circle shows the color of the first block
 that the character sees in that direction.
-The character cannot look behind anything.
+The character cannot look behind anything,
+and sees 10 blocks far in all directions, whatever the zoom.
 Where the character sees nothing, the circle is dark gray.
 A horizontal outline is shown in a lighter color than a vertical outline.
 
