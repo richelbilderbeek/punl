@@ -3,6 +3,7 @@
 use crate::MainCamera;
 use crate::app_state::{AppState, escape_to_menu};
 use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of, track_frame};
+use crate::debug::DebugMode;
 use crate::level::{Level, TILE_SIZE, Tile, level_path};
 use crate::physics::{
     BOUNCE_SPEED, Body, Contact, Controls, apply_controls, contact, step, tile_center, walk_step,
@@ -90,6 +91,7 @@ impl Plugin for GamePlayPlugin {
                         drive_track,
                         follow_player,
                         zoom,
+                        show_regular_view,
                         escape_to_menu,
                     ),
                 )
@@ -115,6 +117,14 @@ fn setup_level(
             return;
         }
     };
+    let regular_view = commands
+        .spawn((
+            DespawnOnExit(AppState::Playing),
+            RegularView,
+            Transform::default(),
+            Visibility::Hidden,
+        ))
+        .id();
     for (column, row) in level.find(Tile::PlayerStart) {
         commands.spawn((
             DespawnOnExit(AppState::Playing),
@@ -129,6 +139,7 @@ fn setup_level(
     for (column, row) in level.find(Tile::WalkEnemy) {
         commands.spawn((
             DespawnOnExit(AppState::Playing),
+            ChildOf(regular_view),
             WalkEnemy { direction: -1.0 },
             Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
             sprite_of(&assets.walk_enemy),
@@ -136,7 +147,7 @@ fn setup_level(
         ));
         level.set_tile(column, row, Tile::Empty);
     }
-    spawn_tiles(&mut commands, &level, &assets, AppState::Playing);
+    spawn_tiles(&mut commands, &level, &assets, regular_view);
     commands.insert_resource(CurrentLevel(level));
 }
 
@@ -275,6 +286,20 @@ pub fn zoomed(zoom: f32, zoom_in: bool) -> f32 {
         zoom * ZOOM_STEP
     };
     new_zoom.clamp(MIN_ZOOM, MAX_ZOOM)
+}
+
+/// The regular view is only shown in debug mode
+fn show_regular_view(
+    debug_mode: Res<DebugMode>,
+    mut views: Query<&mut Visibility, With<RegularView>>,
+) {
+    for mut visibility in &mut views {
+        *visibility = if debug_mode.0 {
+            Visibility::Inherited
+        } else {
+            Visibility::Hidden
+        };
+    }
 }
 
 /// 'Q' zooms in, 'E' zooms out

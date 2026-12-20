@@ -1,6 +1,5 @@
 //! Images and the sprites made from them.
 
-use crate::app_state::AppState;
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::tile_center;
 use crate::svg::{SVG_SCALE, svg_to_image};
@@ -117,13 +116,13 @@ pub fn tile_visibility(tile: Tile) -> Visibility {
     }
 }
 
-/// Spawn a sprite for every cell of the level, removed when leaving the state
-pub fn spawn_tiles(commands: &mut Commands, level: &Level, assets: &GameAssets, state: AppState) {
+/// Spawn a sprite for every cell of the level, as children of a parent
+pub fn spawn_tiles(commands: &mut Commands, level: &Level, assets: &GameAssets, parent: Entity) {
     for row in 0..level.height() {
         for column in 0..level.width() {
             let tile = level.tile(column as i32, row as i32);
             commands.spawn((
-                DespawnOnExit(state),
+                ChildOf(parent),
                 TileCell { column, row },
                 tile_sprite(assets, tile),
                 tile_visibility(tile),

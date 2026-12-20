@@ -40,7 +40,7 @@ Requirements that are no longer needed are removed.
 - [x] The Nsana View is drawn over the regular view
 - [x] The Nsana View shows the lighter color when it sees a horizontal outline,
   and the darker color when it sees a vertical outline
-- [ ] The Nsana View is the default and only view.
+- [x] The Nsana View is the default and only view.
   Only in debug mode is the regular view shown
 
 ## Levels
@@ -122,4 +122,4 @@ Requirements that are no longer needed are removed.
 - [x] A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
 - [x] A release called `v0.1`
-- [ ] A release called `v0.2`
+- [x] A release called `v0.2`

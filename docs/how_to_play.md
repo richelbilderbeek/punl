@@ -10,6 +10,10 @@ At each angle, the circle shows the color of the first block
 that the character sees in that direction.
 The character cannot look behind anything.
 Where the character sees nothing, the circle is dark gray.
+A horizontal outline is shown in a lighter color than a vertical outline.
+
+The Nsana View is the only view: you see the world as the character does.
+In debug mode (press F1), the regular view with the blocks and enemies is shown too.
 
 ## Controls
 
@@ -21,7 +25,7 @@ Where the character sees nothing, the circle is dark gray.
 | ++q++                        | Zoom in              |
 | ++e++                        | Zoom out             |
 | Escape                       | Back to the main menu |
-| F1                           | Debug mode on or off |
+| F1                           | Debug mode on or off: shows the regular view too |
 
 ## Rules
 

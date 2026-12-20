@@ -5,6 +5,18 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-20: the Nsana View is the only view
+
+Changes:
+
+- The Nsana View is the only view. The regular view is only shown in debug mode
+- The Nsana View shows horizontal outlines in a lighter color than vertical outlines
+- The track of the player has longer parts of one color
+
+Level 1, after walking to the right, as the character sees it:
+
+![Only the Nsana View](screenshots/2026-12-20_only_nsana_view/walking.png)
+
 ## 2026-12-20: the Nsana View
 
 Changes:
