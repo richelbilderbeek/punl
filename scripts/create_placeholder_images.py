@@ -61,7 +61,7 @@ TRACK_DASH = 1.5
 
 def player_with_track():
     thick = (
-        f'<g stroke="#ff3030" fill="none" stroke-width="1.75" stroke-linejoin="round" '
+        f'<g stroke="#ff3030" fill="none" stroke-width="0.75" stroke-linejoin="round" '
         f'stroke-dasharray="{TRACK_DASH} {TRACK_DASH}" stroke-dashoffset="0">{PLAYER}</g>'
     )
     thin = (

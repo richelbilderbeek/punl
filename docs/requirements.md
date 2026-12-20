@@ -42,8 +42,8 @@ Requirements that are no longer needed are removed.
 - [x] The player can move to the left too
 - [x] Left of the level there is nothing, so the player falls down when moving there
 - [x] 'Q' zooms in and 'E' zooms out
-- [ ] The outline of the player looks like the continuous track of a tank,
-  with alternating color and thickness. When the player moves to the right,
+- [x] The outline of the player looks like the continuous track of a tank,
+  with alternating colors and one thin line. When the player moves to the right,
   the track rotates clockwise; to the left, counter-clockwise,
   so that the player seems to drive itself
 

@@ -13,7 +13,7 @@ For this page, each tile is put in a file of its own.
 
 | Sprite | Filename | Description |
 |:-:|---|---|
-| ![player.svg](sprites/player.svg){ width="64" } | [player.svg](sprites/player.svg) | The player: a person, in red. The tile `player_start.svg` marks where the player starts |
+| ![player.svg](sprites/player.svg){ width="64" } | [player.svg](sprites/player.svg) | The player: a person, of which the outline looks like the track of a tank, in two alternating reds. The track turns when the player moves. The tile `player_start.svg` marks where the player starts |
 | ![walk_enemy.svg](sprites/walk_enemy.svg){ width="64" } | [walk_enemy.svg](sprites/walk_enemy.svg) | The walk_enemy: an enemy that walks, in orange. Jump on it to remove it. In the tileset, the same image marks where a walk_enemy starts |
 | ![ground.svg](sprites/tiles/ground.svg){ width="64" } | [ground.svg](sprites/tiles/ground.svg) | A tile in `tileset.svg`. Ground, to walk on |
 | ![brick.svg](sprites/tiles/brick.svg){ width="64" } | [brick.svg](sprites/tiles/brick.svg) | A tile in `tileset.svg`. A brick block, which is solid |
