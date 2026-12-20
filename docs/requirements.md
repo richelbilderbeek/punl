@@ -61,8 +61,8 @@ Requirements that are no longer needed are removed.
   it moves to the right, turns around at walls and falls down
 - [x] When the player touches a cross, the player gets twice as big
 - [x] A 1 second sound effect is played when the player takes a cross and grows
-- [ ] A player can only grow once: when a big player touches a cross, nothing happens
-- [ ] The Nsana View also sees crosses
+- [x] A player can only grow once: when a big player touches a cross, nothing happens
+- [x] The Nsana View also sees crosses
 - [x] When a big player touches an enemy, the player becomes small again
   and is invincible for 5 seconds. The player sprite flickers while invincible
 - [x] A 1 second sound effect is played when the player is hit, yet invincible

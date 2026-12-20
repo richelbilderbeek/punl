@@ -306,7 +306,8 @@ fn cross_contacts(
 ) {
     for (mut player, mut sprite) in &mut players {
         for (entity, cross) in &crosses {
-            if player.overlaps(cross) {
+            // A player can only grow once
+            if player.overlaps(cross) && player.size.y <= TILE_SIZE {
                 commands.entity(entity).despawn();
                 commands.spawn((
                     DespawnOnExit(AppState::Playing),

@@ -6,7 +6,7 @@
 
 use crate::MainCamera;
 use crate::app_state::AppState;
-use crate::game::{CurrentLevel, Player, VIEW_HEIGHT, WalkEnemy};
+use crate::game::{Cross, CurrentLevel, Player, VIEW_HEIGHT, WalkEnemy};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
 use bevy::asset::RenderAssetUsages;
@@ -43,9 +43,13 @@ pub enum Thing {
     Cross,
 }
 
-/// The color of the outline of a side of a thing
-pub fn thing_color(_thing: Thing, _side: Side) -> Option<Color> {
-    todo!()
+/// The color of the outline of a side of a thing, as in its image
+pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
+    let svg = match thing {
+        Thing::WalkEnemy => WALK_ENEMY_SVG,
+        Thing::Cross => CROSS_SVG,
+    };
+    outline_color(svg.split("<g ").nth(1)?, side)
 }
 
 /// Marks the Nsana View
@@ -68,6 +72,9 @@ impl Plugin for NsanaViewPlugin {
 
 /// The walk_enemy, from which the colors of enemies are read
 const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
+
+/// The cross item, from which the color of crosses is read
+const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 
 /// The color of a side of an outline, from the SVG group that draws it.
 /// The vertical outline has the color of the group, the horizontal outline its own color.
@@ -96,11 +103,6 @@ pub fn tile_color(tile: Tile, side: Side) -> Option<Color> {
         .split("</g>")
         .next()?;
     outline_color(group, side)
-}
-
-/// The color of the outline of a side of an enemy, as in its image
-pub fn enemy_color(side: Side) -> Option<Color> {
-    outline_color(WALK_ENEMY_SVG.split("<g ").nth(1)?, side)
 }
 
 /// The first tile that is not empty, seen from an origin in a direction,
@@ -198,24 +200,26 @@ pub fn box_hit(
     Some((enter, side))
 }
 
-/// The color of the first thing seen: a tile or an enemy.
-/// The enemies are given by their centers, and are the size of a tile
+/// The color of the first thing seen: a tile, an enemy or an item.
+/// The things are given by their centers, and are the size of a tile
 pub fn color_seen(
     level: &Level,
-    enemies: &[Vec2],
+    things: &[(Vec2, Thing)],
     origin: Vec2,
     direction: Vec2,
     max_distance: f32,
 ) -> Option<Color> {
     let tile = tile_hit(level, origin, direction, max_distance)
         .map(|(tile, side, distance)| (distance, tile_color(tile, side)));
-    let enemy = enemies
+    let thing = things
         .iter()
-        .filter_map(|&center| box_hit(origin, direction, center, Vec2::splat(TILE_SIZE / 2.0)))
+        .filter_map(|&(center, thing)| {
+            box_hit(origin, direction, center, Vec2::splat(TILE_SIZE / 2.0))
+                .map(|(distance, side)| (distance, thing_color(thing, side)))
+        })
         .filter(|&(distance, _)| distance <= max_distance)
-        .min_by(|a, b| a.0.total_cmp(&b.0))
-        .map(|(distance, side)| (distance, enemy_color(side)));
-    [tile, enemy]
+        .min_by(|a, b| a.0.total_cmp(&b.0));
+    [tile, thing]
         .into_iter()
         .flatten()
         .min_by(|a, b| a.0.total_cmp(&b.0))
@@ -223,12 +227,17 @@ pub fn color_seen(
 }
 
 /// The colors of the segments of the Nsana View, counter-clockwise, starting at the right
-pub fn view_colors(level: &Level, enemies: &[Vec2], origin: Vec2, max_distance: f32) -> Vec<Color> {
+pub fn view_colors(
+    level: &Level,
+    things: &[(Vec2, Thing)],
+    origin: Vec2,
+    max_distance: f32,
+) -> Vec<Color> {
     (0..SEGMENTS)
         .map(|segment| {
             let angle = (segment as f32 + 0.5) / SEGMENTS as f32 * std::f32::consts::TAU;
             let direction = Vec2::from_angle(angle);
-            color_seen(level, enemies, origin, direction, max_distance).unwrap_or(NOTHING_COLOR)
+            color_seen(level, things, origin, direction, max_distance).unwrap_or(NOTHING_COLOR)
         })
         .collect()
 }
@@ -299,6 +308,7 @@ fn update_nsana_view(
     level: Res<CurrentLevel>,
     players: Query<&Body, With<Player>>,
     walk_enemies: Query<&Body, (With<WalkEnemy>, Without<Player>)>,
+    crosses: Query<&Body, (With<Cross>, Without<Player>)>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<NsanaView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -306,8 +316,12 @@ fn update_nsana_view(
     for projection in &cameras {
         let (inner, outer) = view_radii(camera_zoom(projection));
         for player in &players {
-            let enemies: Vec<Vec2> = walk_enemies.iter().map(|enemy| enemy.position).collect();
-            let colors = view_colors(&level.0, &enemies, player.position, SIGHT_DISTANCE);
+            let things: Vec<(Vec2, Thing)> = walk_enemies
+                .iter()
+                .map(|enemy| (enemy.position, Thing::WalkEnemy))
+                .chain(crosses.iter().map(|cross| (cross.position, Thing::Cross)))
+                .collect();
+            let colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
             for (mesh, mut transform) in &mut views {
                 transform.translation.x = player.position.x;
                 transform.translation.y = player.position.y;

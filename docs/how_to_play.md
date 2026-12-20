@@ -12,6 +12,7 @@ The character cannot look behind anything,
 and sees 10 blocks far in all directions, whatever the zoom.
 Where the character sees nothing, the circle is dark gray.
 A horizontal outline is shown in a lighter color than a vertical outline.
+The Nsana View sees enemies (purple) and crosses (red) too.
 
 The Nsana View is the only view: you see the world as the character does.
 In debug mode (press F1), the regular view with the blocks and enemies is shown too.
@@ -34,7 +35,7 @@ In debug mode (press F1), the regular view with the blocks and enemies is shown 
 - Jump on an enemy to remove it
 - Bump a question block from below to make a cross come out of it.
   A cross moves to the right, turns around at walls and falls down
-- Touch a cross to become twice as big
+- Touch a cross to become twice as big. You can only grow once
 - Walking into an enemy kills you. If you are big, you become small instead,
   and are invincible for 5 seconds, while you flicker
 - Falling down, into a pit or off the left or right side of the level, kills you
