@@ -41,6 +41,7 @@ pub enum Side {
 pub enum Thing {
     WalkEnemy,
     Cross,
+    Star,
 }
 
 /// The color of the outline of a side of a thing, as in its image
@@ -48,6 +49,7 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
     let svg = match thing {
         Thing::WalkEnemy => WALK_ENEMY_SVG,
         Thing::Cross => CROSS_SVG,
+        Thing::Star => todo!(),
     };
     outline_color(svg.split("<g ").nth(1)?, side)
 }
@@ -683,5 +685,13 @@ mod tests {
             color_seen(&level, &[far, near], center_of(4, 5), Vec2::X, 1000.0),
             thing_color(Thing::Cross, Side::Vertical)
         );
+    }
+
+    #[test]
+    fn sees_stars_in_their_colors() {
+        let white = Color::from(Srgba::hex("#ffffff").unwrap());
+        assert_eq!(thing_color(Thing::Star, Side::Horizontal), Some(white));
+        let light_red = thing_color(Thing::Star, Side::Vertical).unwrap().to_srgba();
+        assert_eq!(light_red.red, 1.0);
     }
 }

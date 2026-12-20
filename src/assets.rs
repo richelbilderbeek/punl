@@ -432,4 +432,27 @@ mod tests {
             assert!(std::path::Path::new("assets").join(path).exists(), "{path}");
         }
     }
+
+    #[test]
+    fn star_is_made_of_white_horizontal_and_light_red_vertical_lines() {
+        let svg = std::fs::read_to_string("assets/sprites/star.svg").unwrap();
+        for path in attribute_values(&svg, "d") {
+            for line in path.split('M').filter(|line| !line.trim().is_empty()) {
+                let numbers: Vec<f32> = line
+                    .replace('L', " ")
+                    .split_whitespace()
+                    .map(|number| number.parse().unwrap())
+                    .collect();
+                assert!(
+                    numbers[0] == numbers[2] || numbers[1] == numbers[3],
+                    "{line}"
+                );
+            }
+        }
+        let strokes = attribute_values(&svg, "stroke");
+        let (vertical, horizontal) = (&strokes[0], &strokes[1]);
+        assert_eq!(horizontal, "#ffffff");
+        let vertical = Srgba::hex(vertical).unwrap();
+        assert!(vertical.red == 1.0 && vertical.green > 0.4 && vertical.green == vertical.blue);
+    }
 }

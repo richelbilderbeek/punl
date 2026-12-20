@@ -104,6 +104,10 @@ pub struct Cross {
     pub direction: f32,
 }
 
+/// A star: an item that comes out of a question block bumped by a big player
+#[derive(Component, Debug)]
+pub struct Star;
+
 /// A walking enemy
 #[derive(Component, Debug)]
 pub struct WalkEnemy {
@@ -806,6 +810,30 @@ mod tests {
         assert_eq!(player_body(&mut app).size, big.size);
         assert_eq!(count::<Cross>(&mut app), 1);
         assert_eq!(count::<GrowSound>(&mut app), 1);
+    }
+
+    #[test]
+    fn a_big_player_bumping_a_question_block_makes_a_star_that_stays_put() {
+        let mut level = small_level();
+        level.set_tile(2, 8, Tile::Question);
+        let mut app = play(&level);
+        let player = player_body(&mut app);
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        app.update();
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..15 {
+            app.update();
+        }
+        release(&mut app, KeyCode::Space);
+        assert_eq!(count::<Star>(&mut app), 1);
+        assert_eq!(count::<Cross>(&mut app), 0);
+        let mut query = app.world_mut().query_filtered::<&Body, With<Star>>();
+        let start = *query.single(app.world()).unwrap();
+        for _ in 0..30 {
+            app.update();
+        }
+        let mut query = app.world_mut().query_filtered::<&Body, With<Star>>();
+        assert_eq!(query.single(app.world()).unwrap().position, start.position);
     }
 
     #[test]
