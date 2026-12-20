@@ -31,6 +31,7 @@ platformer
 richelbilderbeek
 spellchecker
 src
+svg
 tarpaulin
 tileset
 tmx

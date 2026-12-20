@@ -6,10 +6,14 @@ Each tile has its own color.
 Each tile and sprite is 16x16 SVG units,
 the same size as the sprites of a famous platform game.
 
+This also creates copies in docs/sprites, for the website.
+
 Usage, from the root of the repository:
 
     python3 scripts/create_placeholder_images.py
 """
+
+import os
 
 SIZE = 16
 STROKE = 'fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"'
@@ -54,14 +58,24 @@ def group(color, shapes, x=0):
     return f'<g transform="translate({x} 0)" stroke="{color}" {STROKE}>{shapes}</g>'
 
 
+def write(path, text):
+    with open(path, "w") as file:
+        file.write(text)
+
+
 def main():
     tiles = "\n".join(group(color, shapes, index * SIZE) for index, (_name, color, shapes) in enumerate(TILES))
-    with open("assets/levels/tileset.svg", "w") as file:
-        file.write(svg(SIZE * len(TILES), SIZE, tiles))
-    with open("assets/sprites/player.svg", "w") as file:
-        file.write(svg(SIZE, SIZE, group("#ff3030", PLAYER)))
-    with open("assets/sprites/walk_enemy.svg", "w") as file:
-        file.write(svg(SIZE, SIZE, group("#ffa040", WALK_ENEMY)))
+    player = svg(SIZE, SIZE, group("#ff3030", PLAYER))
+    walk_enemy = svg(SIZE, SIZE, group("#ffa040", WALK_ENEMY))
+    write("assets/levels/tileset.svg", svg(SIZE * len(TILES), SIZE, tiles))
+    write("assets/sprites/player.svg", player)
+    write("assets/sprites/walk_enemy.svg", walk_enemy)
+    # Copies for the 'Sprites' page of the website, with each tile in its own file
+    os.makedirs("docs/sprites/tiles", exist_ok=True)
+    write("docs/sprites/player.svg", player)
+    write("docs/sprites/walk_enemy.svg", walk_enemy)
+    for name, color, shapes in TILES:
+        write(f"docs/sprites/tiles/{name}.svg", svg(SIZE, SIZE, group(color, shapes)))
 
 
 if __name__ == "__main__":

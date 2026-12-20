@@ -41,3 +41,13 @@ pre {
 * {
   font-synthesis: none;
 }
+
+/* The sprites are drawn on black, as in the game */
+.sprite-table td:first-child {
+  background-color: black;
+}
+
+/* Tables have the same big text as the rest of the page */
+.md-typeset table:not([class]) {
+  font-size: 1em;
+}

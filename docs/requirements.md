@@ -80,3 +80,5 @@ add, change or remove requirements here.
 - [x] Screenshots of the game in development, including the menu,
   in `docs/screenshots`, each with the changes that caused it
 - [x] The 'Screenshots' page shows the most recent screenshots at the top
+- [x] A 'Sprites' page with a table with the columns 'Sprite' (showing the sprite),
+  'Filename' (the name of the sprite's file, linking to it) and 'Description'
