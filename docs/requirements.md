@@ -66,7 +66,6 @@ Requirements that are no longer needed are removed.
 - [x] A Zensical website that tells about the game
 - [x] The website shows these requirements
 - [x] The website uses fonts that are only outlines of the letters
-- [x] The font of the website is twice as big, to make it readable
 - [x] The website has an FAQ page
 - [x] The FAQ has the question 'Why is the font so big?', answered with 'To make it readable.'
 - [x] The FAQ has the question 'Which font do you use?',

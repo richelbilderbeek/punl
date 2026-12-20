@@ -17,20 +17,6 @@ pre {
   font-family: "Nsana", sans-serif;
 }
 
-/* Outline letters are harder to read, so the text is twice as big
-   as the theme's default sizes */
-.md-typeset {
-  font-size: 1.6rem;
-}
-.md-nav,
-.md-search__input,
-.md-footer {
-  font-size: 1.4rem;
-}
-.md-header__title {
-  font-size: 1.8rem;
-}
-
 /* The table with all characters of the Nsana font */
 .font-table td {
   font-size: 1.3em;
@@ -45,9 +31,4 @@ pre {
 /* The sprites are drawn on black, as in the game */
 .sprite-table td:first-child {
   background-color: black;
-}
-
-/* Tables have the same big text as the rest of the page */
-.md-typeset table:not([class]) {
-  font-size: 1em;
 }
