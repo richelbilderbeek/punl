@@ -282,7 +282,8 @@ mod tests {
         level.set_tile(2, 1, Tile::Question);
         let mut body = player_at(40.0, 39.5);
         body.velocity.y = 100.0;
-        step(&mut body, &level, DT);
+        let result = step(&mut body, &level, DT);
+        assert_eq!(result.bumped, Some((2, 1)));
         assert_eq!(body.position.y, 40.0);
         assert_eq!(body.velocity.y, 0.0);
     }

@@ -497,6 +497,85 @@ mod tests {
             .unwrap()
     }
 
+    fn add_cross(app: &mut App, position: Vec2) {
+        let assets = app.world().resource::<GameAssets>().clone();
+        spawn_cross(&mut app.world_mut().commands(), &assets, position);
+        app.world_mut().flush();
+    }
+
+    fn cross_body(app: &mut App) -> Body {
+        *app.world_mut()
+            .query_filtered::<&Body, With<Cross>>()
+            .single(app.world())
+            .unwrap()
+    }
+
+    #[test]
+    fn bumping_a_question_block_makes_a_cross() {
+        let mut level = small_level();
+        level.set_tile(2, 9, Tile::Question);
+        let mut app = play(&level);
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..15 {
+            app.update();
+        }
+        release(&mut app, KeyCode::Space);
+        assert_eq!(count::<Cross>(&mut app), 1);
+        assert_eq!(app.world().resource::<CurrentLevel>().0.tile(2, 9), Tile::HardBlock);
+    }
+
+    #[test]
+    fn cross_moves_right_and_turns_around_at_a_wall() {
+        let mut level = small_level();
+        level.set_tile(20, 12, Tile::Empty);
+        level.set_tile(14, 12, Tile::PipeLeft);
+        let mut app = play(&level);
+        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        app.update();
+        assert!(cross_body(&mut app).velocity.x > 0.0);
+        for _ in 0..60 {
+            app.update();
+        }
+        assert!(cross_body(&mut app).velocity.x < 0.0);
+    }
+
+    #[test]
+    fn cross_track_turns_when_it_moves() {
+        let mut app = play(&small_level());
+        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        for _ in 0..5 {
+            app.update();
+        }
+        let mut query = app.world_mut().query_filtered::<(&Track, &Sprite), With<Cross>>();
+        let (track, sprite) = query.single(app.world()).unwrap();
+        assert!(track.distance > 0.0);
+        let expected = app.world().resource::<GameAssets>().cross_frames[track_frame(track.distance)].clone();
+        assert_eq!(sprite.image, expected);
+    }
+
+    #[test]
+    fn crosses_fall_into_pits() {
+        let mut app = play(&small_level());
+        add_cross(&mut app, Vec2::new(30.5 * TILE_SIZE, DEATH_HEIGHT - 1.0));
+        app.update();
+        assert_eq!(count::<Cross>(&mut app), 0);
+    }
+
+    #[test]
+    fn touching_a_cross_makes_the_player_twice_as_big() {
+        let mut app = play(&small_level());
+        let zoom = camera_zoom(&mut app);
+        let player = player_body(&mut app);
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        app.update();
+        assert_eq!(count::<Cross>(&mut app), 0);
+        assert_eq!(player_body(&mut app).size, 2.0 * player.size);
+        let mut query = app.world_mut().query_filtered::<&Sprite, With<Player>>();
+        assert_eq!(query.single(app.world()).unwrap().custom_size, Some(2.0 * player.size));
+        // The player still fills half of the screen's height
+        assert!((camera_zoom(&mut app) - 2.0 * zoom).abs() < 0.0001);
+    }
+
     fn walk(app: &mut App, key: KeyCode, updates: usize) {
         hold(app, key);
         for _ in 0..updates {

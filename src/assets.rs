@@ -358,4 +358,35 @@ mod tests {
         );
         assert!(brightness(horizontal) < brightness(vertical));
     }
+
+    #[test]
+    fn cross_is_an_outline_of_horizontal_and_vertical_lines_in_alternating_reds() {
+        let svg = std::fs::read_to_string("assets/sprites/cross.svg").unwrap();
+        let colors: std::collections::HashSet<_> =
+            attribute_values(&svg, "stroke").into_iter().collect();
+        assert_eq!(colors.len(), 2);
+        assert!(colors.iter().all(|color| {
+            let color = Srgba::hex(color).unwrap();
+            color.red > color.green && color.red > color.blue
+        }));
+        assert_eq!(attribute_values(&svg, "stroke-dasharray").len(), 2);
+        let path = &attribute_values(&svg, "d")[0];
+        let corners: Vec<Vec<f32>> = path
+            .trim_start_matches('M')
+            .trim_end_matches(" Z")
+            .split(" L")
+            .map(|corner| corner.split(' ').map(|n| n.parse().unwrap()).collect())
+            .collect();
+        for (a, b) in corners.iter().zip(corners.iter().cycle().skip(1)) {
+            assert!(a[0] == b[0] || a[1] == b[1]);
+        }
+    }
+
+    #[test]
+    fn all_cross_frames_are_loaded() {
+        let app = test_app();
+        let assets = app.world().resource::<GameAssets>();
+        assert_eq!(assets.cross_frames.len(), TRACK_FRAMES);
+        assert_ne!(assets.cross_frames[0], assets.player_frames[0]);
+    }
 }
