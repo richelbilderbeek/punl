@@ -8,6 +8,7 @@ pub mod game;
 pub mod level;
 pub mod menu;
 pub mod music;
+pub mod nsana_view;
 pub mod physics;
 pub mod svg;
 #[cfg(test)]
@@ -33,6 +34,7 @@ impl Plugin for GamePlugin {
                 game::GamePlayPlugin,
                 debug::DebugPlugin,
                 music::MusicPlugin,
+                nsana_view::NsanaViewPlugin,
             ))
             .init_asset_loader::<svg::SvgLoader>()
             .add_systems(Startup, (spawn_camera, assets::load_assets));

@@ -15,6 +15,8 @@ pub fn test_app() -> App {
         .init_asset::<Image>()
         .init_asset::<TextureAtlasLayout>()
         .init_asset::<AudioSource>()
+        .init_asset::<Mesh>()
+        .init_asset::<ColorMaterial>()
         .init_resource::<ButtonInput<KeyCode>>()
         .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(
             20,
