@@ -177,6 +177,7 @@ impl Plugin for GamePlayPlugin {
                         move_stars,
                         enemy_contacts,
                         cross_contacts,
+                        fire_flower_contacts,
                         check_fall,
                         check_finish,
                     )
@@ -435,6 +436,40 @@ fn cross_contacts(
     }
 }
 
+/// When a big player touches a fire flower, a smaller player is drawn inside it,
+/// that does not turn. A small player cannot take a fire flower.
+/// A player that already has an inner player only removes the fire flower.
+fn fire_flower_contacts(
+    mut commands: Commands,
+    assets: Res<GameAssets>,
+    players: Query<(Entity, &Body), With<Player>>,
+    fire_flowers: Query<(Entity, &Body), (With<FireFlower>, Without<Player>)>,
+    inner_players: Query<(), With<InnerPlayer>>,
+) {
+    for (player_entity, player) in &players {
+        let mut has_inner_player = !inner_players.is_empty();
+        for (entity, fire_flower) in &fire_flowers {
+            if !player.overlaps(fire_flower) || player.size.y <= TILE_SIZE {
+                continue;
+            }
+            commands.entity(entity).despawn();
+            if !has_inner_player {
+                has_inner_player = true;
+                commands.spawn((
+                    InnerPlayer,
+                    ChildOf(player_entity),
+                    Sprite {
+                        image: assets.player_frames[0].clone(),
+                        custom_size: Some(player.size / 2.0),
+                        ..default()
+                    },
+                    Transform::from_xyz(0.0, 0.0, 0.1),
+                ));
+            }
+        }
+    }
+}
+
 fn move_walk_enemies(
     mut commands: Commands,
     time: Res<Time>,
@@ -465,8 +500,10 @@ fn enemy_contacts(
     assets: Res<GameAssets>,
     mut players: Query<(Entity, &mut Body, &mut Sprite, Has<Invincible>), With<Player>>,
     walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
+    inner_players: Query<Entity, With<InnerPlayer>>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
+    let has_inner_player = !inner_players.is_empty();
     for (player_entity, mut player, mut sprite, invincible) in &mut players {
         for (entity, walk_enemy) in &walk_enemies {
             match contact(&player, walk_enemy) {
@@ -482,13 +519,21 @@ fn enemy_contacts(
                 }
                 Contact::Hurt if invincible => {}
                 Contact::Hurt if player.size.y > TILE_SIZE => {
-                    // A big player becomes small again, and is invincible for a while
-                    player.size.y /= 2.0;
-                    player.position.y -= player.size.y / 2.0;
-                    sprite.custom_size = Some(player.size);
-                    for mut projection in &mut projections {
-                        if let Projection::Orthographic(orthographic) = &mut *projection {
-                            orthographic.scale /= 2.0;
+                    // A player with an inner player loses it,
+                    // a big player becomes small again.
+                    // Both are invincible for a while
+                    if has_inner_player {
+                        for inner_player in &inner_players {
+                            commands.entity(inner_player).despawn();
+                        }
+                    } else {
+                        player.size.y /= 2.0;
+                        player.position.y -= player.size.y / 2.0;
+                        sprite.custom_size = Some(player.size);
+                        for mut projection in &mut projections {
+                            if let Projection::Orthographic(orthographic) = &mut *projection {
+                                orthographic.scale /= 2.0;
+                            }
                         }
                     }
                     commands
