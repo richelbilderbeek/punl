@@ -1,0 +1,78 @@
+# Development
+
+## Build and run
+
+On Linux, first install the libraries [Bevy](https://bevy.org/) needs:
+
+```bash
+sudo apt install libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
+```
+
+Then, from the root of the repository:
+
+```bash
+cargo run --release
+```
+
+## Tests
+
+Run the tests with:
+
+```bash
+cargo test
+```
+
+The game is developed using test-driven development:
+first a test is written and committed,
+then it is confirmed that the test fails,
+then the code is fixed,
+then it is confirmed that the test passes,
+after which the code is committed and pushed.
+
+All game code is in the library (`src/lib.rs` and its modules),
+where Bevy systems are tested with an `App` without a window.
+`src/main.rs` only starts the game in a window.
+
+## Continuous integration
+
+Every push is checked by GitHub Actions:
+
+| Workflow            | What it checks                              |
+|---------------------|---------------------------------------------|
+| Build               | The game builds and all tests pass          |
+| Check code coverage | The tests cover 100% of the code            |
+| Check spelling      | The Markdown files are spelled correctly    |
+| Check links         | The Markdown files have no broken links     |
+| Deploy website      | Builds this website and puts it online      |
+
+Code coverage is measured with
+[cargo-tarpaulin](https://github.com/xd009642/tarpaulin):
+
+```bash
+cargo tarpaulin --engine llvm --exclude-files src/main.rs --fail-under 100
+```
+
+Correctly spelled words that the spellchecker does not know
+go in `.wordlist.txt`.
+
+## Placeholder images
+
+The placeholder images are SVG files with outlines only.
+They are created by a Python script:
+
+```bash
+python3 scripts/create_placeholder_images.py
+```
+
+The order of the tiles in `assets/levels/tileset.svg`
+must match the order of `Tile::ALL` in `src/level.rs`.
+
+## Website
+
+This website is made with [Zensical](https://zensical.org/).
+To view it locally:
+
+```bash
+pip install zensical
+zensical serve
+```

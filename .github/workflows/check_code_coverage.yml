@@ -1,0 +1,20 @@
+# Check that the tests cover all code.
+# src/main.rs only starts the game with a window, so it is not measured
+name: Check code coverage
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check_code_coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the libraries Bevy needs
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@cargo-tarpaulin
+      - name: Measure code coverage, fail if below 100%
+        run: cargo tarpaulin --engine llvm --exclude-files src/main.rs --fail-under 100 --out Stdout

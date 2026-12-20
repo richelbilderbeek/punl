@@ -1,0 +1,7 @@
+/* Show all text as outlines of the letters only:
+   the inside of each letter is transparent,
+   its edge is drawn in the color of the text */
+* {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.04em currentColor;
+}

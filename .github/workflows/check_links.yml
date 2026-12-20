@@ -1,0 +1,18 @@
+# Check for broken links in all Markdown files
+name: Check links
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+
+jobs:
+  check_links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress './*.md' './docs/**/*.md'
+          fail: true

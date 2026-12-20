@@ -1,0 +1,41 @@
+[project]
+site_name = "Super Nsana Brothers"
+site_description = "A platformer inspired by Super Mario Bros, made with Rust and Bevy"
+site_url = "https://richelbilderbeek.github.io/super_nsana_brothers/"
+repo_url = "https://github.com/richelbilderbeek/super_nsana_brothers"
+repo_name = "richelbilderbeek/super_nsana_brothers"
+nav = [
+  { "Home" = "index.md" },
+  { "How to play" = "how_to_play.md" },
+  { "Development" = "development.md" },
+  { "Requirements" = "requirements.md" },
+]
+extra_css = ["stylesheets/outline_fonts.css"]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "red"
+accent = "amber"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.superfences = {}
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}

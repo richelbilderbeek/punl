@@ -1,0 +1,16 @@
+# Spellcheck all Markdown files.
+# Add correctly spelled words that are unknown to the spellchecker to .wordlist.txt
+name: Check spelling
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check_spelling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: rojopolis/spellcheck-github-actions@v0
+        with:
+          config_path: .spellcheck.yml
