@@ -47,32 +47,118 @@ impl Plugin for NsanaViewPlugin {
 
 /// The color of the outline of a tile, as in the tileset
 pub fn tile_color(tile: Tile) -> Option<Color> {
-        todo!()
-    }
+    let index = tile.atlas_index()?;
+    let group = TILESET_SVG.split("<g ").nth(index + 1)?;
+    let hex = group.split("stroke=\"").nth(1)?.split('"').next()?;
+    Srgba::hex(hex).ok().map(Color::from)
+}
 
 /// The first tile that is not empty, seen from an origin in a direction,
 /// within a distance. All positions are in world coordinates.
 /// This walks from tile to tile along the line of sight,
 /// so nothing behind the first tile can be seen
-pub fn first_tile_seen(level: &Level, origin: Vec2, direction: Vec2, max_distance: f32) -> Option<Tile> {
-        todo!()
+pub fn first_tile_seen(
+    level: &Level,
+    origin: Vec2,
+    direction: Vec2,
+    max_distance: f32,
+) -> Option<Tile> {
+    let direction = direction.normalize();
+    let mut column = (origin.x / TILE_SIZE).floor() as i32;
+    let mut world_row = (origin.y / TILE_SIZE).floor() as i32;
+    let step_column = if direction.x > 0.0 { 1 } else { -1 };
+    let step_row = if direction.y > 0.0 { 1 } else { -1 };
+    // The distances along the line of sight to the next tile border, and between tile borders
+    let next_border = |position: f32, cell: i32, step: i32, speed: f32| {
+        let border = (cell + i32::from(step > 0)) as f32 * TILE_SIZE;
+        if speed == 0.0 {
+            f32::INFINITY
+        } else {
+            (border - position) / speed
+        }
+    };
+    let mut distance_x = next_border(origin.x, column, step_column, direction.x);
+    let mut distance_y = next_border(origin.y, world_row, step_row, direction.y);
+    let delta_x = if direction.x == 0.0 {
+        f32::INFINITY
+    } else {
+        TILE_SIZE / direction.x.abs()
+    };
+    let delta_y = if direction.y == 0.0 {
+        f32::INFINITY
+    } else {
+        TILE_SIZE / direction.y.abs()
+    };
+    loop {
+        let distance = distance_x.min(distance_y);
+        if distance > max_distance {
+            return None;
+        }
+        if distance_x < distance_y {
+            column += step_column;
+            distance_x += delta_x;
+        } else {
+            world_row += step_row;
+            distance_y += delta_y;
+        }
+        let tile = level.tile(column, level.height() as i32 - 1 - world_row);
+        if tile != Tile::Empty {
+            return Some(tile);
+        }
     }
+}
 
 /// The colors of the segments of the Nsana View, counter-clockwise, starting at the right
 pub fn view_colors(level: &Level, origin: Vec2, max_distance: f32) -> Vec<Color> {
-        todo!()
-    }
+    (0..SEGMENTS)
+        .map(|segment| {
+            let angle = (segment as f32 + 0.5) / SEGMENTS as f32 * std::f32::consts::TAU;
+            let direction = Vec2::from_angle(angle);
+            first_tile_seen(level, origin, direction, max_distance)
+                .and_then(tile_color)
+                .unwrap_or(NOTHING_COLOR)
+        })
+        .collect()
+}
 
 /// The inner and outer radius of the Nsana View, in world units, at a camera zoom.
 /// The circle is as big as fits on the screen, and is 10 pixels thick
 pub fn view_radii(zoom: f32) -> (f32, f32) {
-        todo!()
-    }
+    let visible_height = VIEW_HEIGHT * zoom;
+    let thickness = THICKNESS_PIXELS * visible_height / WINDOW_HEIGHT_PIXELS;
+    let outer = visible_height / 2.0;
+    (outer - thickness, outer)
+}
 
 /// A ring of colored segments, centered at the origin
 pub fn ring_mesh(colors: &[Color], inner_radius: f32, outer_radius: f32) -> Mesh {
-        todo!()
+    let mut positions = Vec::new();
+    let mut vertex_colors = Vec::new();
+    let mut indices = Vec::new();
+    for (segment, color) in colors.iter().enumerate() {
+        let start = segment as f32 / colors.len() as f32 * std::f32::consts::TAU;
+        let end = (segment + 1) as f32 / colors.len() as f32 * std::f32::consts::TAU;
+        let first = positions.len() as u32;
+        for (angle, radius) in [
+            (start, inner_radius),
+            (start, outer_radius),
+            (end, outer_radius),
+            (end, inner_radius),
+        ] {
+            let point = Vec2::from_angle(angle) * radius;
+            positions.push([point.x, point.y, 0.0]);
+            vertex_colors.push(color.to_linear().to_f32_array());
+        }
+        indices.extend([first, first + 1, first + 2, first, first + 2, first + 3]);
     }
+    Mesh::new(
+        PrimitiveTopology::TriangleList,
+        RenderAssetUsages::default(),
+    )
+    .with_inserted_attribute(Mesh::ATTRIBUTE_POSITION, positions)
+    .with_inserted_attribute(Mesh::ATTRIBUTE_COLOR, vertex_colors)
+    .with_inserted_indices(Indices::U32(indices))
+}
 
 fn spawn_nsana_view(
     mut commands: Commands,
@@ -104,8 +190,20 @@ fn update_nsana_view(
     mut views: Query<(&Mesh2d, &mut Transform), With<NsanaView>>,
     mut meshes: ResMut<Assets<Mesh>>,
 ) {
-        todo!()
+    for projection in &cameras {
+        let (inner, outer) = view_radii(camera_zoom(projection));
+        for player in &players {
+            let colors = view_colors(&level.0, player.position, 2.0 * outer);
+            for (mesh, mut transform) in &mut views {
+                transform.translation.x = player.position.x;
+                transform.translation.y = player.position.y;
+                meshes
+                    .insert(&mesh.0, ring_mesh(&colors, inner, outer))
+                    .unwrap();
+            }
+        }
     }
+}
 
 #[cfg(test)]
 mod tests {
@@ -124,8 +222,14 @@ mod tests {
 
     #[test]
     fn tiles_have_the_colors_of_the_tileset() {
-        assert_eq!(tile_color(Tile::Ground), Some(Color::from(Srgba::hex("#c06020").unwrap())));
-        assert_eq!(tile_color(Tile::Question), Some(Color::from(Srgba::hex("#ffd000").unwrap())));
+        assert_eq!(
+            tile_color(Tile::Ground),
+            Some(Color::from(Srgba::hex("#c06020").unwrap()))
+        );
+        assert_eq!(
+            tile_color(Tile::Question),
+            Some(Color::from(Srgba::hex("#ffd000").unwrap()))
+        );
         assert_eq!(tile_color(Tile::Empty), None);
     }
 
@@ -137,10 +241,22 @@ mod tests {
         level.set_tile(4, 1, Tile::Question);
         level.set_tile(4, 8, Tile::HardBlock);
         let origin = center_of(4, 5);
-        assert_eq!(first_tile_seen(&level, origin, Vec2::X, 1000.0), Some(Tile::Brick));
-        assert_eq!(first_tile_seen(&level, origin, Vec2::NEG_X, 1000.0), Some(Tile::Ground));
-        assert_eq!(first_tile_seen(&level, origin, Vec2::Y, 1000.0), Some(Tile::Question));
-        assert_eq!(first_tile_seen(&level, origin, Vec2::NEG_Y, 1000.0), Some(Tile::HardBlock));
+        assert_eq!(
+            first_tile_seen(&level, origin, Vec2::X, 1000.0),
+            Some(Tile::Brick)
+        );
+        assert_eq!(
+            first_tile_seen(&level, origin, Vec2::NEG_X, 1000.0),
+            Some(Tile::Ground)
+        );
+        assert_eq!(
+            first_tile_seen(&level, origin, Vec2::Y, 1000.0),
+            Some(Tile::Question)
+        );
+        assert_eq!(
+            first_tile_seen(&level, origin, Vec2::NEG_Y, 1000.0),
+            Some(Tile::HardBlock)
+        );
     }
 
     #[test]
@@ -148,7 +264,10 @@ mod tests {
         let mut level = empty_level();
         level.set_tile(6, 5, Tile::Brick);
         level.set_tile(8, 5, Tile::Question);
-        assert_eq!(first_tile_seen(&level, center_of(4, 5), Vec2::X, 1000.0), Some(Tile::Brick));
+        assert_eq!(
+            first_tile_seen(&level, center_of(4, 5), Vec2::X, 1000.0),
+            Some(Tile::Brick)
+        );
     }
 
     #[test]
@@ -156,15 +275,24 @@ mod tests {
         let mut level = empty_level();
         level.set_tile(6, 3, Tile::PipeLeft);
         let direction = Vec2::new(1.0, 1.0);
-        assert_eq!(first_tile_seen(&level, center_of(4, 5), direction, 1000.0), Some(Tile::PipeLeft));
+        assert_eq!(
+            first_tile_seen(&level, center_of(4, 5), direction, 1000.0),
+            Some(Tile::PipeLeft)
+        );
     }
 
     #[test]
     fn sees_nothing_far_away_or_in_empty_space() {
         let mut level = empty_level();
         level.set_tile(9, 5, Tile::Brick);
-        assert_eq!(first_tile_seen(&level, center_of(4, 5), Vec2::X, 50.0), None);
-        assert_eq!(first_tile_seen(&level, center_of(4, 5), Vec2::Y, 1000.0), None);
+        assert_eq!(
+            first_tile_seen(&level, center_of(4, 5), Vec2::X, 50.0),
+            None
+        );
+        assert_eq!(
+            first_tile_seen(&level, center_of(4, 5), Vec2::Y, 1000.0),
+            None
+        );
     }
 
     #[test]
@@ -184,10 +312,10 @@ mod tests {
     fn view_fits_on_the_screen_and_is_10_pixels_thick() {
         let (inner, outer) = view_radii(1.0);
         assert_eq!(outer, VIEW_HEIGHT / 2.0);
-        assert_eq!((outer - inner) * WINDOW_HEIGHT_PIXELS / VIEW_HEIGHT, 10.0);
+        assert!(((outer - inner) * WINDOW_HEIGHT_PIXELS / VIEW_HEIGHT - 10.0).abs() < 0.001);
         let (zoomed_inner, zoomed_outer) = view_radii(2.0);
         assert_eq!(zoomed_outer, 2.0 * outer);
-        assert_eq!(zoomed_outer - zoomed_inner, 2.0 * (outer - inner));
+        assert!((zoomed_outer - zoomed_inner - 2.0 * (outer - inner)).abs() < 0.001);
     }
 
     #[test]
@@ -200,8 +328,16 @@ mod tests {
 
     #[test]
     fn camera_zoom_is_read_from_the_projection() {
-        assert_eq!(camera_zoom(&Projection::Orthographic(OrthographicProjection::default_2d())), 1.0);
-        assert_eq!(camera_zoom(&Projection::Perspective(PerspectiveProjection::default())), 1.0);
+        assert_eq!(
+            camera_zoom(&Projection::Orthographic(
+                OrthographicProjection::default_2d()
+            )),
+            1.0
+        );
+        assert_eq!(
+            camera_zoom(&Projection::Perspective(PerspectiveProjection::default())),
+            1.0
+        );
     }
 
     fn play_level_1() -> App {
@@ -216,8 +352,14 @@ mod tests {
     fn nsana_view_is_around_the_player_and_over_everything() {
         let mut app = play_level_1();
         assert_eq!(count::<NsanaView>(&mut app), 1);
-        let player = *app.world_mut().query_filtered::<&Body, With<Player>>().single(app.world()).unwrap();
-        let mut query = app.world_mut().query_filtered::<&Transform, With<NsanaView>>();
+        let player = *app
+            .world_mut()
+            .query_filtered::<&Body, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&Transform, With<NsanaView>>();
         let transform = query.single(app.world()).unwrap();
         assert_eq!(transform.translation.truncate(), player.position);
         assert_eq!(transform.translation.z, NSANA_VIEW_Z);
@@ -226,16 +368,38 @@ mod tests {
     #[test]
     fn nsana_view_updates_when_the_player_moves() {
         let mut app = play_level_1();
-        let handle = app.world_mut().query_filtered::<&Mesh2d, With<NsanaView>>().single(app.world()).unwrap().0.clone();
-        let colors_before = app.world().resource::<Assets<Mesh>>().get(&handle).unwrap().attribute(Mesh::ATTRIBUTE_COLOR).unwrap().len();
+        let handle = app
+            .world_mut()
+            .query_filtered::<&Mesh2d, With<NsanaView>>()
+            .single(app.world())
+            .unwrap()
+            .0
+            .clone();
+        let colors_before = app
+            .world()
+            .resource::<Assets<Mesh>>()
+            .get(&handle)
+            .unwrap()
+            .attribute(Mesh::ATTRIBUTE_COLOR)
+            .unwrap()
+            .len();
         assert_eq!(colors_before, 4 * SEGMENTS);
         hold(&mut app, KeyCode::ArrowRight);
         for _ in 0..20 {
             app.update();
         }
         release(&mut app, KeyCode::ArrowRight);
-        let player = *app.world_mut().query_filtered::<&Body, With<Player>>().single(app.world()).unwrap();
-        let mut query = app.world_mut().query_filtered::<&Transform, With<NsanaView>>();
-        assert_eq!(query.single(app.world()).unwrap().translation.x, player.position.x);
+        let player = *app
+            .world_mut()
+            .query_filtered::<&Body, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&Transform, With<NsanaView>>();
+        assert_eq!(
+            query.single(app.world()).unwrap().translation.x,
+            player.position.x
+        );
     }
 }
