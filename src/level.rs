@@ -40,12 +40,15 @@ impl Tile {
 
     /// The Tiled global tile ID, where 0 means 'no tile'
     pub fn gid(self) -> u32 {
-        todo!()
+        Tile::ALL
+            .iter()
+            .position(|&tile| tile == self)
+            .expect("Every tile is in Tile::ALL") as u32
     }
 
     /// The tile with the Tiled global tile ID. Unknown IDs give an empty tile.
-    pub fn from_gid(_gid: u32) -> Tile {
-        todo!()
+    pub fn from_gid(gid: u32) -> Tile {
+        Tile::ALL.get(gid as usize).copied().unwrap_or(Tile::Empty)
     }
 }
 
