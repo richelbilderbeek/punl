@@ -67,14 +67,26 @@ pub fn track_frame(distance: f32) -> usize {
     (fraction * TRACK_FRAMES as f32).floor() as usize % TRACK_FRAMES
 }
 
-/// All animation frames of an image with a track
-fn track_frames(source: &str, images: &mut Assets<Image>) -> Vec<Handle<Image>> {
+/// All animation frames of an image with a track, drawn
+fn draw_track_frames(source: &str) -> Vec<Image> {
     (0..TRACK_FRAMES)
         .map(|frame| {
             let distance = frame as f32 * track_period() / TRACK_FRAMES as f32;
             let svg = track_svg(source, distance);
-            images.add(svg_to_image(svg.as_bytes(), PLAYER_SVG_SCALE).expect("The image is valid"))
+            svg_to_image(svg.as_bytes(), PLAYER_SVG_SCALE).expect("The image is valid")
         })
+        .collect()
+}
+
+/// The animation frames of the player and the cross, drawn only once
+static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 2]> =
+    std::sync::LazyLock::new(|| [draw_track_frames(PLAYER_SVG), draw_track_frames(CROSS_SVG)]);
+
+/// All animation frames of an image with a track: 0 is the player, 1 is the cross
+fn track_frames(which: usize, images: &mut Assets<Image>) -> Vec<Handle<Image>> {
+    TRACK_FRAME_IMAGES[which]
+        .iter()
+        .map(|image| images.add(image.clone()))
         .collect()
 }
 
@@ -92,8 +104,8 @@ pub fn load_assets(
     commands.insert_resource(GameAssets {
         tileset: asset_server.load("levels/tileset.svg"),
         tileset_layout: layouts.add(layout),
-        player_frames: track_frames(PLAYER_SVG, &mut images),
-        cross_frames: track_frames(CROSS_SVG, &mut images),
+        player_frames: track_frames(0, &mut images),
+        cross_frames: track_frames(1, &mut images),
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
     });
 }

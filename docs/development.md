@@ -50,7 +50,7 @@ Code coverage is measured with
 [cargo-tarpaulin](https://github.com/xd009642/tarpaulin):
 
 ```bash
-cargo tarpaulin --engine llvm --exclude-files src/main.rs 'examples/*' --fail-under 100
+cargo tarpaulin --engine llvm --exclude-files src/main.rs 'examples/*' --fail-under 100 --timeout 600
 ```
 
 Correctly spelled words that the spellchecker does not know

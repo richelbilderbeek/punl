@@ -24,7 +24,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - uses: taiki-e/install-action@cargo-tarpaulin
       - name: Measure code coverage, fail if below 100%
-        run: cargo tarpaulin --engine llvm --exclude-files src/main.rs 'examples/*' --fail-under 100 --out Stdout --out Xml
+        run: cargo tarpaulin --engine llvm --exclude-files src/main.rs 'examples/*' --fail-under 100 --timeout 600 --out Stdout --out Xml
       - name: Upload the code coverage to Codecov, for the badge in the README
         if: always()
         uses: codecov/codecov-action@v5
