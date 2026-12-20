@@ -226,6 +226,13 @@ mod tests {
     }
 
     #[test]
+    fn there_are_no_flag_and_castle_tiles() {
+        let names: Vec<_> = Tile::ALL.iter().map(|tile| tile.name()).collect();
+        assert!(!names.iter().any(|name| name.contains("flag") || name.contains("castle")));
+        assert_eq!(Tile::ALL.len(), 11);
+    }
+
+    #[test]
     fn empty_tile_has_gid_zero() {
         assert_eq!(Tile::Empty.gid(), 0);
     }
@@ -246,7 +253,7 @@ mod tests {
     fn empty_tile_has_no_image() {
         assert_eq!(Tile::Empty.atlas_index(), None);
         assert_eq!(Tile::Ground.atlas_index(), Some(0));
-        assert_eq!(Tile::WalkEnemy.atlas_index(), Some(12));
+        assert_eq!(Tile::WalkEnemy.atlas_index(), Some(9));
     }
 
     #[test]
@@ -254,7 +261,7 @@ mod tests {
         assert!(Tile::Ground.is_solid());
         assert!(Tile::PipeRight.is_solid());
         assert!(!Tile::Empty.is_solid());
-        assert!(!Tile::FlagPole.is_solid());
+        assert!(!Tile::PlayerStart.is_solid());
         assert!(!Tile::WalkEnemy.is_solid());
     }
 
@@ -300,10 +307,9 @@ mod tests {
     }
 
     #[test]
-    fn level_1_has_one_player_start_and_a_flag() {
+    fn level_1_has_one_player_start() {
         let level = Level::load(level_path(1)).unwrap();
         assert_eq!(level.find(Tile::PlayerStart).len(), 1);
-        assert_eq!(level.find(Tile::FlagTop).len(), 1);
         assert!(!level.find(Tile::WalkEnemy).is_empty());
         assert_eq!(level.tile(0, 14), Tile::Ground);
     }

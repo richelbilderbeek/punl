@@ -193,6 +193,7 @@ pub fn walk_step(body: &mut Body, direction: &mut f32, level: &Level, delta_seco
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::level::Tile;
 
     const DT: f32 = 1.0 / 60.0;
 
@@ -289,12 +290,13 @@ mod tests {
     }
 
     #[test]
-    fn left_side_of_the_level_is_a_wall() {
+    fn outside_of_the_level_there_is_nothing() {
         let level = floor_level();
-        let mut body = player_at(8.5, 24.0);
-        body.velocity.x = -100.0;
-        assert!(step(&mut body, &level, DT).hit_wall);
-        assert_eq!(body.position.x, 8.0);
+        let mut body = player_at(-8.0, 24.0);
+        let result = step(&mut body, &level, DT);
+        assert!(!result.on_ground);
+        assert!(!result.hit_wall);
+        assert!(body.position.y < 24.0);
     }
 
     #[test]
@@ -303,26 +305,9 @@ mod tests {
         level.set_tile(2, 1, Tile::Question);
         let mut body = player_at(40.0, 39.5);
         body.velocity.y = 100.0;
-        let result = step(&mut body, &level, DT);
-        assert_eq!(result.bumped, Some((2, 1)));
+        step(&mut body, &level, DT);
         assert_eq!(body.position.y, 40.0);
         assert_eq!(body.velocity.y, 0.0);
-    }
-
-    #[test]
-    fn touches_tile_detects_the_flag() {
-        let mut level = floor_level();
-        level.set_tile(5, 3, Tile::FlagPole);
-        assert!(touches_tile(
-            &level,
-            &player_at(85.0, 24.0),
-            &[Tile::FlagPole]
-        ));
-        assert!(!touches_tile(
-            &level,
-            &player_at(40.0, 24.0),
-            &[Tile::FlagPole]
-        ));
     }
 
     #[test]

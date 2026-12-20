@@ -356,7 +356,7 @@ mod tests {
     use super::*;
     use crate::test_utils::*;
 
-    /// A level with a floor, a player start, a walk_enemy, a question block, a pit and a flag.
+    /// A level with a floor, a player start, a walk_enemy and a pit.
     /// The pit is at columns 30 and 31.
     fn small_level() -> Level {
         let mut level = Level::new(40, 15);
@@ -367,9 +367,7 @@ mod tests {
             }
         }
         level.set_tile(2, 12, Tile::PlayerStart);
-        level.set_tile(2, 9, Tile::Question);
         level.set_tile(20, 12, Tile::WalkEnemy);
-        level.set_tile(38, 12, Tile::FlagPole);
         level
     }
 
@@ -394,18 +392,22 @@ mod tests {
         *query.single_mut(app.world_mut()).unwrap() = body;
     }
 
-    #[test]
-    fn start_plays_level_1() {
-        assert_eq!(LevelPath::default().0, PathBuf::from(level_path(1)));
+    fn camera_position(app: &mut App) -> Vec2 {
+        let mut query = app.world_mut().query_filtered::<&Transform, With<MainCamera>>();
+        query.single(app.world()).unwrap().translation.truncate()
+    }
+
+    fn camera_zoom(app: &mut App) -> f32 {
+        let mut query = app.world_mut().query_filtered::<&Projection, With<MainCamera>>();
+        match query.single(app.world()).unwrap() {
+            Projection::Orthographic(orthographic) => orthographic.scale,
+            _ => panic!("The camera must have an orthographic projection"),
+        }
     }
 
     #[test]
-    fn score_text_shows_points_and_coins() {
-        let score = Score {
-            points: 300,
-            coins: 2,
-        };
-        assert_eq!(score.text(), "SCORE 000300   COINS 02");
+    fn start_plays_level_1() {
+        assert_eq!(LevelPath::default().0, PathBuf::from(level_path(1)));
     }
 
     #[test]
@@ -415,7 +417,12 @@ mod tests {
         assert_eq!(count::<Player>(&mut app), 1);
         assert!(count::<WalkEnemy>(&mut app) > 10);
         assert_eq!(count::<TileCell>(&mut app), 212 * 15);
-        assert_eq!(count::<ScoreText>(&mut app), 1);
+    }
+
+    #[test]
+    fn there_is_no_score_or_other_text_while_playing() {
+        let mut app = play(&small_level());
+        assert_eq!(count::<crate::svg::OutlinedText>(&mut app), 0);
     }
 
     #[test]
@@ -448,59 +455,61 @@ mod tests {
     }
 
     #[test]
-    fn player_faces_left_when_walking_left() {
+    fn player_walks_left_and_faces_left() {
         let mut app = play(&small_level());
-        let mut body = player_body(&mut app);
-        body.position.x = 100.0;
-        set_player_body(&mut app, body);
+        let start = player_body(&mut app).position.x;
         hold(&mut app, KeyCode::ArrowLeft);
         for _ in 0..5 {
             app.update();
         }
         release(&mut app, KeyCode::ArrowLeft);
+        assert!(player_body(&mut app).position.x < start);
         let mut query = app.world_mut().query_filtered::<&Sprite, With<Player>>();
         assert!(query.single(app.world()).unwrap().flip_x);
     }
 
     #[test]
-    fn jumping_into_a_question_block_gives_a_coin() {
+    fn player_falls_down_left_of_the_level() {
         let mut app = play(&small_level());
-        for _ in 0..10 {
+        hold(&mut app, KeyCode::ArrowLeft);
+        for _ in 0..60 {
             app.update();
         }
-        hold(&mut app, KeyCode::Space);
-        for _ in 0..30 {
-            app.update();
-        }
-        release(&mut app, KeyCode::Space);
-        let score = *app.world().resource::<Score>();
-        assert_eq!(
-            score,
-            Score {
-                points: 200,
-                coins: 1
-            }
-        );
-        assert_eq!(
-            app.world().resource::<CurrentLevel>().0.tile(2, 9),
-            Tile::HardBlock
-        );
-    }
-
-    fn score_text(app: &mut App) -> String {
-        let mut query = app
-            .world_mut()
-            .query_filtered::<&OutlinedText, With<ScoreText>>();
-        query.single(app.world()).unwrap().0.clone()
+        release(&mut app, KeyCode::ArrowLeft);
+        // The player fell off the left side, so the level restarted
+        assert_eq!(state(&app), AppState::Playing);
+        assert!(player_body(&mut app).position.x > 0.0);
     }
 
     #[test]
-    fn score_is_shown_as_outlined_text() {
+    fn player_is_always_in_the_center_of_the_screen() {
         let mut app = play(&small_level());
-        assert_eq!(score_text(&mut app), "SCORE 000000   COINS 00");
-        app.world_mut().resource_mut::<Score>().points = 100;
         app.update();
-        assert_eq!(score_text(&mut app), "SCORE 000100   COINS 00");
+        assert_eq!(camera_position(&mut app), player_body(&mut app).position);
+        let mut body = player_body(&mut app);
+        body.position = Vec2::new(100.0, 150.0);
+        set_player_body(&mut app, body);
+        app.update();
+        assert_eq!(camera_position(&mut app), player_body(&mut app).position);
+    }
+
+    #[test]
+    fn q_zooms_in_and_e_zooms_out() {
+        let mut app = play(&small_level());
+        let start = camera_zoom(&mut app);
+        press(&mut app, KeyCode::KeyQ);
+        assert!(camera_zoom(&mut app) < start);
+        press(&mut app, KeyCode::KeyE);
+        press(&mut app, KeyCode::KeyE);
+        assert!(camera_zoom(&mut app) > start);
+    }
+
+    #[test]
+    fn zoom_has_limits() {
+        assert_eq!(zoomed(1.0, true), 1.0 / ZOOM_STEP);
+        assert_eq!(zoomed(1.0, false), ZOOM_STEP);
+        assert_eq!(zoomed(MIN_ZOOM, true), MIN_ZOOM);
+        assert_eq!(zoomed(MAX_ZOOM, false), MAX_ZOOM);
     }
 
     #[test]
@@ -518,7 +527,6 @@ mod tests {
         app.update();
         app.update();
         assert_eq!(count::<WalkEnemy>(&mut app), 0);
-        assert_eq!(app.world().resource::<Score>().points, 100);
     }
 
     #[test]
@@ -576,50 +584,12 @@ mod tests {
     }
 
     #[test]
-    fn touching_the_flag_completes_the_level() {
-        let mut app = play(&small_level());
-        let mut body = player_body(&mut app);
-        body.position.x = 38.5 * TILE_SIZE;
-        set_player_body(&mut app, body);
-        app.update();
-        app.update();
-        assert_eq!(state(&app), AppState::LevelComplete);
-        assert_eq!(count::<LevelCompleteText>(&mut app), 1);
-        press(&mut app, KeyCode::Enter);
-        // Level 2 cannot be reached yet: back to the menu
-        assert_eq!(state(&app), AppState::Menu);
-    }
-
-    #[test]
     fn escape_goes_back_to_the_menu() {
         let mut app = play(&small_level());
         press(&mut app, KeyCode::Escape);
         assert_eq!(state(&app), AppState::Menu);
         assert_eq!(count::<Player>(&mut app), 0);
         assert!(app.world().get_resource::<CurrentLevel>().is_none());
-    }
-
-    #[test]
-    fn camera_follows_the_player_forwards_only() {
-        assert_eq!(camera_x(128.0, 50.0, 212), 128.0);
-        assert_eq!(camera_x(128.0, 300.0, 212), 300.0);
-        assert_eq!(camera_x(300.0, 200.0, 212), 300.0);
-        assert_eq!(camera_x(128.0, 10000.0, 212), 212.0 * 16.0 - 128.0);
-        assert_eq!(camera_x(128.0, 300.0, 2), 128.0);
-    }
-
-    #[test]
-    fn player_cannot_walk_out_of_view_to_the_left() {
-        let mut app = play(&small_level());
-        let mut body = player_body(&mut app);
-        body.position.x = 25.0 * TILE_SIZE;
-        set_player_body(&mut app, body);
-        app.update();
-        let mut body = player_body(&mut app);
-        body.position.x = 2.0 * TILE_SIZE;
-        set_player_body(&mut app, body);
-        app.update();
-        assert!(player_body(&mut app).position.x > 10.0 * TILE_SIZE);
     }
 
     #[test]
