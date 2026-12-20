@@ -127,4 +127,34 @@ mod tests {
         let sprite = sprite_of(&Handle::default());
         assert_eq!(sprite.custom_size, Some(Vec2::splat(TILE_SIZE)));
     }
+    /// The values of an attribute in an SVG file, such as all stroke colors
+    fn attribute_values(svg: &str, attribute: &str) -> Vec<String> {
+        svg.split(&format!(" {attribute}=\""))
+            .skip(1)
+            .map(|rest| rest.split('"').next().unwrap().to_string())
+            .collect()
+    }
+
+    #[test]
+    fn every_tile_has_its_own_color() {
+        let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        let colors: std::collections::HashSet<_> = attribute_values(&svg, "stroke").into_iter().collect();
+        assert_eq!(colors.len(), Tile::ALL.len() - 1);
+    }
+
+    #[test]
+    fn sprites_have_thick_outlines() {
+        for path in [
+            "assets/levels/tileset.svg",
+            "assets/sprites/player.svg",
+            "assets/sprites/walk_enemy.svg",
+        ] {
+            let svg = std::fs::read_to_string(path).unwrap();
+            let widths = attribute_values(&svg, "stroke-width");
+            assert!(!widths.is_empty());
+            for width in widths {
+                assert!(width.parse::<f32>().unwrap() >= 1.5, "{path}");
+            }
+        }
+    }
 }
