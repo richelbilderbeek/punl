@@ -2,6 +2,7 @@
 
 [![Build](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/build.yml/badge.svg)](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/build.yml)
 [![Check code coverage](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/check_code_coverage.yml/badge.svg)](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/check_code_coverage.yml)
+[![codecov](https://codecov.io/gh/richelbilderbeek/super_nsana_brothers/branch/main/graph/badge.svg)](https://codecov.io/gh/richelbilderbeek/super_nsana_brothers)
 [![Check spelling](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/check_spelling.yml/badge.svg)](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/check_spelling.yml)
 [![Check links](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/check_links.yml/badge.svg)](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/check_links.yml)
 

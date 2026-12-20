@@ -75,6 +75,7 @@ Requirements that are no longer needed are removed.
 - [x] A CI script that checks for 100% code coverage
 - [x] A CI script that spellchecks all Markdown files
 - [x] A CI script that checks for broken links
+- [ ] The README on GitHub shows the code coverage with a badge
 
 ## Website
 
