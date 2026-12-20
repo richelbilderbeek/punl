@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the music and sounds of Super Nsana Brothers.
+"""Create the music and sounds of Super Ardean Brothers.
 
 - assets/music/theme.ogg: the song that plays during the game
 - assets/music/death.ogg: a 5 second song for when the player dies

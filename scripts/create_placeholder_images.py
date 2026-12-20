@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the placeholder images used by Super Nsana Brothers.
+"""Create the placeholder images used by Super Ardean Brothers.
 
 All images are SVG files that are mostly an outline, with a thick line.
 Each tile has its own color.

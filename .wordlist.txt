@@ -1,11 +1,16 @@
+Arde
+Ardean
 Bevy
 CI
 DejaVu
+Dewdney
+Drabk
 GPL
 Goomba
 Markdown
 Nsana
 PNG
+Planiverse
 README
 Richel
 Rust
@@ -13,6 +18,7 @@ SVG
 TDD
 Tiled
 WebAssembly
+Yendred
 Zensical
 apt
 cargo

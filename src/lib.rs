@@ -1,4 +1,4 @@
-//! Super Nsana Brothers: a platformer like a famous platform game made with Bevy.
+//! Super Ardean Brothers: a platformer like a famous platform game made with Bevy.
 
 pub mod about;
 pub mod app_state;

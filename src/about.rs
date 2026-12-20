@@ -5,7 +5,7 @@ use crate::svg::outlined_text;
 use bevy::prelude::*;
 
 /// The text on the About screen
-pub const ABOUT_TEXT: &str = "Super Nsana Brothers
+pub const ABOUT_TEXT: &str = "Super Ardean Brothers
 
 A platformer inspired by a famous platform game,
 made with Rust and the Bevy game engine.

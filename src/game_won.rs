@@ -9,7 +9,7 @@ use bevy::prelude::*;
 /// The text on the 'Game Won' screen
 pub const GAME_WON_TEXT: &str = "Game Won!
 
-You have beaten Super Nsana Brothers!
+You have beaten Super Ardean Brothers!
 
 Press Enter to go back to the menu";
 

@@ -88,7 +88,7 @@ impl Plugin for MenuPlugin {
 }
 
 fn spawn_menu(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
-    let title = outlined_text(&mut images, "Super Nsana Brothers", 48.0);
+    let title = outlined_text(&mut images, "Super Ardean Brothers", 48.0);
     let mut labels = Vec::new();
     for item in MenuItem::ALL {
         labels.push(outlined_text(&mut images, item.label(), 32.0));

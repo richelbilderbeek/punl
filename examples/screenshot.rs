@@ -41,7 +41,7 @@ fn main() {
                 .set(ImagePlugin::default_nearest())
                 .set(WindowPlugin {
                     primary_window: Some(Window {
-                        title: "Super Nsana Brothers".to_string(),
+                        title: "Super Ardean Brothers".to_string(),
                         resolution: (768, 720).into(),
                         ..default()
                     }),

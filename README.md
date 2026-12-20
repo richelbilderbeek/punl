@@ -1,4 +1,4 @@
-# Super Nsana Brothers
+# Super Ardean Brothers
 
 [![Build](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/build.yml/badge.svg)](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/build.yml)
 [![Check code coverage](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/check_code_coverage.yml/badge.svg)](https://github.com/richelbilderbeek/super_nsana_brothers/actions/workflows/check_code_coverage.yml)

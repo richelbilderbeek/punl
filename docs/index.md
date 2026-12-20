@@ -1,6 +1,8 @@
-# Super Nsana Brothers
+# Super Ardean Brothers
 
-Super Nsana Brothers is a platformer inspired by a famous platform game,
+![Super Ardean Brothers](images/logo.png){ width="200" }
+
+Super Ardean Brothers is a platformer inspired by a famous platform game,
 made with [Rust](https://www.rust-lang.org/)
 and the [Bevy](https://bevy.org/) game engine.
 
@@ -14,6 +16,12 @@ Levels are edited with Tiled, see [editing levels](editing_levels.md).
 The images are placeholders: SVG outlines of the characters and blocks,
 of the same size as the sprites of a famous platform game (16 by 16 pixels).
 All text in the game is only outlines of the letters.
+
+## Inspiration
+
+The game is inspired by the book 'The Planiverse'
+by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney),
+about a two-dimensional world called Arde, and its people.
 
 ## Main menu
 
@@ -37,5 +45,5 @@ See [development](development.md) for how to build and run it.
 
 ## License
 
-Super Nsana Brothers is free software, licensed under the
+Super Ardean Brothers is free software, licensed under the
 [GPL-3.0](https://github.com/richelbilderbeek/super_nsana_brothers/blob/main/LICENSE).

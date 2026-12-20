@@ -1,6 +1,6 @@
 # Requirements
 
-These are the requirements of Super Nsana Brothers.
+These are the requirements of Super Ardean Brothers.
 A checked box means the requirement is done.
 This file is used to communicate about the game:
 add, change or remove requirements here.
@@ -8,6 +8,11 @@ Requirements that are no longer needed are removed.
 
 ## General
 
+- [x] The game is called 'Super Ardean Brothers'
+- [ ] The repository is called `richelbilderbeek/super_ardean_brothers`
+- [ ] There are two players: Yendred and Drabk
+- [x] The website mentions that the game is inspired by the book 'The Planiverse'
+  by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney)
 - [x] A game like a famous platform game, with some twists (the twists are yet to be decided)
 - [x] The game and website do not refer to the famous platform game by name:
   use 'a famous platform game' instead
