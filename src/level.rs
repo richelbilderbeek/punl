@@ -171,7 +171,33 @@ impl Level {
 
     /// The level as a Tiled map, using the tileset image `tileset.svg`
     pub fn to_tmx(&self) -> String {
-        todo!()
+        let tile_count = Tile::ALL.len() - 1;
+        let rows: Vec<String> = (0..self.height)
+            .map(|row| {
+                (0..self.width)
+                    .map(|column| self.tile(column as i32, row as i32).gid().to_string())
+                    .collect::<Vec<_>>()
+                    .join(",")
+            })
+            .collect();
+        format!(
+            r#"<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="{width}" height="{height}" tilewidth="16" tileheight="16" infinite="0" nextlayerid="2" nextobjectid="1">
+ <tileset firstgid="1" name="tileset" tilewidth="16" tileheight="16" tilecount="{tile_count}" columns="{tile_count}">
+  <image source="tileset.svg" width="{image_width}" height="16"/>
+ </tileset>
+ <layer id="1" name="level" width="{width}" height="{height}">
+  <data encoding="csv">
+{data}
+</data>
+ </layer>
+</map>
+"#,
+            width = self.width,
+            height = self.height,
+            image_width = tile_count * 16,
+            data = rows.join(",\n"),
+        )
     }
 
     /// Save the level as a Tiled map file
@@ -185,8 +211,8 @@ pub const LEVEL_COUNT: usize = 10;
 
 /// The path of the Tiled map of a level. The first level is number 1.
 pub fn level_path(number: usize) -> String {
-        todo!()
-    }
+    format!("assets/levels/level_{number}.tmx")
+}
 
 #[cfg(test)]
 mod tests {
