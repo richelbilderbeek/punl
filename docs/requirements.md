@@ -7,7 +7,10 @@ add, change or remove requirements here.
 
 ## General
 
-- [ ] A game like Super Mario Bros, with some twists (the twists are yet to be decided)
+- [ ] A game like a famous platform game, with some twists (the twists are yet to be decided)
+- [ ] The game and website do not refer to the famous platform game by name:
+  use 'a famous platform game' instead
+- [ ] The walking enemy is called 'walk_enemy'
 - [x] Written in Rust, using the Bevy game engine
 - [x] The code is at <https://github.com/richelbilderbeek/super_nsana_brothers>
 - [x] Developed using test-driven development: write a minimal test first,
@@ -22,7 +25,7 @@ add, change or remove requirements here.
 ## Levels
 
 - [x] The game has 10 levels
-- [x] Level 1 is similar to Super Mario Bros level 1-1
+- [x] Level 1 is similar to level 1-1 of a famous platform game
 - [x] Levels 2 to 10 are empty and cannot yet be reached
 - [x] The levels are stored in Tiled maps, read with the
   [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
@@ -39,6 +42,13 @@ add, change or remove requirements here.
 - [x] The images are SVG files, with placeholder outlines of the characters,
   for all sprites
 - [x] All text in the game is only outlines of the letters
+- [ ] The sprites are simplified to be mostly an outline, with a thicker outline
+- [ ] Different tiles have different colors, to distinguish them
+- [ ] A font that only shows the outer outline of letters:
+  for a letter such as 'A', the triangle inside the 'A' is absent.
+  If created, it is called the Nsana font
+- [ ] This font is used in the game
+- [ ] This font is used on the website
 
 ## Menu
 
@@ -49,7 +59,7 @@ add, change or remove requirements here.
 
 ## Continuous integration
 
-- [ ] A CI script that checks if the build works
+- [x] A CI script that checks if the build works
 - [ ] A CI script that checks for 100% code coverage
 - [x] A CI script that spellchecks all Markdown files
 - [x] A CI script that checks for broken links
@@ -61,6 +71,10 @@ add, change or remove requirements here.
 - [x] The website uses fonts that are only outlines of the letters
 - [x] The font of the website is twice as big, to make it readable
 - [x] The website has an FAQ page
+- [x] The FAQ has the question 'Why is the font so big?', answered with 'To make it readable.'
+- [ ] The FAQ has the question 'Which font do you use?',
+  answered with the name of the font and a table with all characters of the font
 - [x] The website documents that levels are edited with Tiled
 - [x] Screenshots of the game in development, including the menu,
   in `docs/screenshots`, each with the changes that caused it
+- [x] The 'Screenshots' page shows the most recent screenshots at the top
