@@ -25,6 +25,13 @@ Then, from the root of this repository:
 cargo run --release
 ```
 
+## Releases
+
+Each [release](https://github.com/richelbilderbeek/super_nsana_brothers/releases)
+has the game for Linux, Windows and macOS.
+Unpack it, then run the game from the unpacked folder,
+so that it can find its `assets` folder.
+
 ## Files
 
 - `src`: the Rust code

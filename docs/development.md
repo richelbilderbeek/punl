@@ -44,6 +44,7 @@ Every push is checked by GitHub Actions:
 | Check spelling      | The Markdown files are spelled correctly    |
 | Check links         | The Markdown files have no broken links     |
 | Deploy website      | Builds this website and puts it online      |
+| Release             | Builds the game when a version tag is pushed |
 
 Code coverage is measured with
 [cargo-tarpaulin](https://github.com/xd009642/tarpaulin):
@@ -66,6 +67,18 @@ python3 scripts/create_placeholder_images.py
 
 The order of the tiles in `assets/levels/tileset.svg`
 must match the order of `Tile::ALL` in `src/level.rs`.
+
+## Releases
+
+A release is made by pushing a version tag, for example:
+
+```bash
+git tag v0.1
+git push origin v0.1
+```
+
+The `Release` CI script then builds the game for Linux, Windows and macOS
+and attaches these to a GitHub release with the same name as the tag.
 
 ## Screenshots
 

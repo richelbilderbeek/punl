@@ -25,6 +25,7 @@ libasound
 libudev
 libwayland
 libxkbcommon
+macOS
 mapeditor
 nsana
 platformer

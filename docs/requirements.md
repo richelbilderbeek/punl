@@ -1,13 +1,16 @@
 # Requirements
 
-These are the requirements of Super Nsana Brothers.
+These are the requirements of Super Nsana Brothers, per version.
 A checked box means the requirement is done.
 This file is used to communicate about the game:
 add, change or remove requirements here.
+Requirements that are no longer needed are removed.
 
-## General
+## Version 0.1
 
-- [ ] A game like a famous platform game, with some twists (the twists are yet to be decided)
+### General
+
+- [x] A game like a famous platform game, with some twists (the twists are yet to be decided)
 - [x] The game and website do not refer to the famous platform game by name:
   use 'a famous platform game' instead
 - [x] The walking enemy is called 'walk_enemy'
@@ -18,11 +21,8 @@ add, change or remove requirements here.
   confirm that the code works again, then commit and push
 - [x] All requirements are kept in `docs/requirements.md`,
   with a checkbox in front of each requirement
-- [ ] Postponed until Richel says so:
-  a script that converts the game so that it can be played online
-  on the website (Bevy can be compiled to WebAssembly)
 
-## Levels
+### Levels
 
 - [x] The game has 10 levels
 - [x] Level 1 is similar to level 1-1 of a famous platform game
@@ -31,14 +31,9 @@ add, change or remove requirements here.
   [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
 - [x] Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
-- [ ] ~~'Create' starts a level editor~~:
-  removed, levels are edited with Tiled instead
 
-## Images and text
+### Images and text
 
-- [ ] ~~Placeholder images in the PNG format,
-  of the same size as the sprites of a famous platform game~~:
-  replaced by the SVG requirement below
 - [x] The images are SVG files, with placeholder outlines of the characters,
   for all sprites
 - [x] All text in the game is only outlines of the letters
@@ -52,21 +47,21 @@ add, change or remove requirements here.
 - [x] This font is used in the game
 - [x] This font is used on the website
 
-## Menu
+### Menu
 
 - [x] A menu screen with 'Start', 'About' and 'Quit'
 - [x] 'Start' plays the first level
 - [x] 'About' shows information about the game
 - [x] 'Quit' quits the game
 
-## Continuous integration
+### Continuous integration
 
 - [x] A CI script that checks if the build works
 - [x] A CI script that checks for 100% code coverage
 - [x] A CI script that spellchecks all Markdown files
 - [x] A CI script that checks for broken links
 
-## Website
+### Website
 
 - [x] A Zensical website that tells about the game
 - [x] The website shows these requirements
@@ -83,3 +78,14 @@ add, change or remove requirements here.
 - [x] A 'Sprites' page with a table with the columns 'Sprite' (showing the sprite),
   'Filename' (the name of the sprite's file, linking to it) and 'Description'
 - [x] No image is stored in two places: the CI scripts copy files to the website
+
+### Release
+
+- [x] A CI script that builds the game for Linux, Windows and macOS
+  when a version tag is pushed, and attaches it to a GitHub release
+- [ ] A release called `v0.1`, made when all other requirements of version 0.1 are done
+
+## Version 1.1
+
+- [ ] The game can be played online, on the website:
+  a script converts the game to WebAssembly, which Bevy supports
