@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Copy the sprites to docs/sprites, for the 'Sprites' page of the website.
+
+The tiles in assets/levels/tileset.svg are each put in a file of their own,
+named after the id of the tile in the tileset.
+This is done by the CI scripts, so that no image is stored twice.
+
+Usage, from the root of the repository:
+
+    python3 scripts/copy_sprites_to_website.py
+"""
+
+import os
+import re
+import shutil
+
+SIZE = 16
+
+
+def main():
+    os.makedirs("docs/sprites/tiles", exist_ok=True)
+    for name in ["player", "walk_enemy"]:
+        shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
+    with open("assets/levels/tileset.svg") as file:
+        tileset = file.read()
+    for group in re.findall(r'<g id="[^"]+".*?</g>', tileset, re.DOTALL):
+        name = re.search(r'id="([^"]+)"', group).group(1)
+        tile = re.sub(r'transform="translate\([^)]*\)"', 'transform="translate(0 0)"', group)
+        with open(f"docs/sprites/tiles/{name}.svg", "w") as file:
+            file.write(
+                f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" '
+                f'viewBox="0 0 {SIZE} {SIZE}">\n{tile}\n</svg>\n'
+            )
+
+
+if __name__ == "__main__":
+    main()

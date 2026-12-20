@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Copy the sprites to the website, so that links to these can be checked
+        run: python3 scripts/copy_sprites_to_website.py
       - uses: lycheeverse/lychee-action@v2
         with:
           args: --verbose --no-progress './*.md' './docs/**/*.md'
