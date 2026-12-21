@@ -93,6 +93,14 @@ Requirements that are no longer needed are removed.
     - [x] the question blocks that produce crosses or fire flowers, produce fire flowers
     - [x] when the player touches another fire flower, the fire flower disappears,
       and nothing else happens
+- [ ] When the player touches a (moving) star, the star disappears
+  and the player becomes invincible for 30 seconds. In those 30 seconds:
+    - [ ] music plays to indicate the invincibility
+    - [ ] the player sprite flickers bright to indicate the invincibility
+    - [ ] whenever the player touches an enemy, the enemy dies,
+      with a sound effect to indicate that the invincibility killed it
+- [ ] When the player touches a star while invincible, the star disappears,
+  and the invincibility restarts to last 30 seconds again
 - [x] A star moves in a direction (chosen as in a famous platform game:
   to the right, turning around at walls), jumping as it goes
 - [x] When a player grows, the player only gets twice as tall,
