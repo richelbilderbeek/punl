@@ -38,4 +38,5 @@ Every level ends with a row of 10 finish blocks, that the player can reach.
 - A **power-up block** looks like a question block, and gives a cross
   (to a small player) or a fire flower (to a big player)
 - A **star block** looks like a question block, and gives a star
+- A **pipe with an enemy** looks like a pipe with a hole in its top
 - An **extra life block** looks like a question block, and gives an extra life

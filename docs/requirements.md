@@ -147,6 +147,11 @@ Requirements that are no longer needed are removed.
 - [x] The Ardean View also sees fire flowers
 - [x] A player can only grow once: when a big player touches a cross, nothing happens
 - [x] The Ardean View also sees crosses
+- [x] There are two kinds of pipes: empty pipes and pipes with an enemy.
+  A pipe with an enemy is made of four tiles, together the same pipe,
+  with a hole in the middle of its top, big enough for a plant_enemy without overlap.
+  Pipes with an enemy are used in the same places as in a famous platform game:
+  not in level 1, and from level 2 on
 - [x] As in a famous platform game, some question blocks give an extra life.
   In level 1 this is the block where the famous platform game hides an extra life.
   An extra life is a blocky heart in greens, `extra_life.svg`,

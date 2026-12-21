@@ -93,6 +93,12 @@ TILES = [
     ("power_up_block", "#e0b400", outline("#e0b400", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     ("star_block", "#e0b800", outline("#e0b800", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     ("extra_life_block", "#e0bc00", outline("#e0bc00", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
+    # A pipe with an enemy looks like a pipe, with a hole in the middle of its top,
+    # wide enough for a plant_enemy (16 pixels wide) to come out of it
+    ("enemy_pipe_top_left", "#00d800", outline("#00d800", "M6 1 L1 1 M1 7 L3 7", "M1 1 L1 7 M3 7 L3 16")),
+    ("enemy_pipe_top_right", "#00a868", outline("#00a868", "M10 1 L15 1 M15 7 L13 7", "M15 1 L15 7 M13 7 L13 16")),
+    ("enemy_pipe_left", "#00a000", outline("#00a000", None, "M3 0 L3 16")),
+    ("enemy_pipe_right", "#007048", outline("#007048", None, "M13 0 L13 16")),
 ]
 
 

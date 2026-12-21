@@ -26,6 +26,7 @@ HEIGHT = 15
 EMPTY, GROUND, BRICK, QUESTION, HARD_BLOCK = 0, 1, 2, 3, 4
 PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 5, 6, 7, 8
 PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, STAR_BLOCK, EXTRA_LIFE_BLOCK = 9, 10, 11, 12, 13, 14
+ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 15, 16, 17, 18
 
 # The rows of the ground: the player walks on row 13, standing in row 12
 GROUND_ROW = 13
@@ -89,9 +90,13 @@ class Level:
             self.set(column, row, tile)
 
     def pipe(self, column, height, top=GROUND_ROW):
-        """A pipe, two blocks wide, standing on the ground"""
+        """A pipe, two blocks wide, standing on the ground.
+        As in a famous platform game, from level 2 on, pipes hold an enemy"""
         for row in range(top - height, top):
-            left, right = (PIPE_TOP_LEFT, PIPE_TOP_RIGHT) if row == top - height else (PIPE_LEFT, PIPE_RIGHT)
+            if row == top - height:
+                left, right = ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT
+            else:
+                left, right = ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT
             self.set(column, row, left)
             self.set(column + 1, row, right)
 
@@ -104,7 +109,7 @@ class Level:
 
     def to_tmx(self):
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 14
+        tile_count = 18
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '

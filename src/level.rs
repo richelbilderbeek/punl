@@ -90,6 +90,10 @@ impl Tile {
                 | Tile::PowerUpBlock
                 | Tile::StarBlock
                 | Tile::ExtraLifeBlock
+                | Tile::EnemyPipeTopLeft
+                | Tile::EnemyPipeTopRight
+                | Tile::EnemyPipeLeft
+                | Tile::EnemyPipeRight
         )
     }
 
