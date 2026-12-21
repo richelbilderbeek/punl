@@ -24,6 +24,10 @@ and the kinds of question blocks have a letter: '?' for a question block,
 'P' for a power-up block, 'S' for a star block and '+1' for an extra life block.
 The game itself only shows the outlines of the tiles, from `tileset.svg`.
 
+The tileset for level design:
+
+![The tileset for level design](sprites/tileset_design.svg){ width="100%" }
+
 The menu screens have levels too: `menu.tmx`, `about.tmx` and `controls.tmx`,
 made by the script `scripts/create_menu_levels.py`.
 The player start tile is where the invisible, flying character is.

@@ -50,9 +50,10 @@ Requirements that are no longer needed are removed.
 - [x] The main menu has 'Start 1 player game', 'Controls', 'About' and 'Quit'
 - [x] Pressing the right arrow or '2' changes 'Start 1 player game' into
   'Start 2 player game'. Pressing the left arrow or '1' changes it back
-- [x] With 'Start 1 player game', the menu shows the sprite of player 1 above the title.
+- [x] With 'Start 1 player game', the menu shows the sprite of player 1.
   With 'Start 2 player game', it shows the sprites of both players.
-  The sprites are centered horizontally
+  The sprites are in the center of the Ardean View, with the title above them
+  and the buttons below them, so that these do not overlap
 - [x] 'Start 1 player game' and 'Start 2 player game' start a game at level 1,
   for one or two players
 - [x] 'Controls' shows the 'Controls' screen, in which the player can set the keys
@@ -288,12 +289,14 @@ Requirements that are no longer needed are removed.
 - [x] The website has a logo: the player in the Ardean View
 - [x] The sprites of the game are part of the website's theme
 - [x] A button on the website switches between the Ardean font and a readable font
+- [x] The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
 
 ## Release
 
 - [x] A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
 - [x] Releases `v0.1`, `v0.2`, `v0.3`, `v0.4`, `v0.5` and `v0.6`
-- [ ] Release `v0.7`
+- [x] Release `v0.7`
+- [ ] Release `v0.8`
 - [x] The version of the game in `Cargo.toml` matches the latest release,
   which the release workflow checks

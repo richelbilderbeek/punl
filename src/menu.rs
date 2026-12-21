@@ -96,6 +96,18 @@ pub struct MenuHint {
     pub fraction: f32,
 }
 
+/// The sprites of the players, in the center of the screen
+#[derive(Component)]
+pub struct MenuPlayers;
+
+/// The buttons of the main menu, below the players
+#[derive(Component)]
+pub struct MenuButtons;
+
+/// The title of the game, above the players
+#[derive(Component)]
+pub struct MenuTitle;
+
 /// A button in the main menu
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct MenuButton(pub MenuItem);
@@ -156,14 +168,40 @@ fn spawn_menu(
     commands
         .spawn(screen(AppState::Menu, Color::NONE))
         .with_children(|parent| {
-            // The sprites of the players, centered above the title
+            // The title, above the players
             parent
-                .spawn(Node {
-                    flex_direction: FlexDirection::Row,
-                    justify_content: JustifyContent::Center,
-                    column_gap: px(16),
-                    ..default()
-                })
+                .spawn((
+                    MenuTitle,
+                    Node {
+                        position_type: PositionType::Absolute,
+                        top: percent(20),
+                        left: px(0),
+                        right: px(0),
+                        flex_direction: FlexDirection::Column,
+                        align_items: AlignItems::Center,
+                        ..default()
+                    },
+                ))
+                .with_children(|row| {
+                    row.spawn(title);
+                });
+            // The sprites of the players, in the center of the screen,
+            // which is the center of the Ardean View
+            parent
+                .spawn((
+                    MenuPlayers,
+                    Node {
+                        position_type: PositionType::Absolute,
+                        top: percent(50),
+                        margin: UiRect::top(px(-MENU_PLAYER_SIZE / 2.0)),
+                        left: px(0),
+                        right: px(0),
+                        flex_direction: FlexDirection::Row,
+                        justify_content: JustifyContent::Center,
+                        column_gap: px(16),
+                        ..default()
+                    },
+                ))
                 .with_children(|row| {
                     for player in [1, 2] {
                         row.spawn((
@@ -175,27 +213,44 @@ fn spawn_menu(
                         ));
                     }
                 });
-            parent.spawn(title);
-            for (item, label) in MenuItem::ALL.into_iter().zip(labels) {
-                parent
-                    .spawn((
-                        Button,
-                        Hovered::default(),
-                        MenuButton(item),
-                        Node {
-                            width: px(480),
-                            height: px(56),
-                            border: UiRect::all(px(3)),
-                            justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
-                            ..default()
-                        },
-                        BorderColor::all(NORMAL_COLOR),
-                    ))
-                    .with_children(|button| {
-                        button.spawn(label);
-                    });
-            }
+            // The buttons, below the players
+            parent
+                .spawn((
+                    MenuButtons,
+                    Node {
+                        position_type: PositionType::Absolute,
+                        top: percent(50),
+                        margin: UiRect::top(px(MENU_PLAYER_SIZE / 2.0 + 16.0)),
+                        left: px(0),
+                        right: px(0),
+                        flex_direction: FlexDirection::Column,
+                        align_items: AlignItems::Center,
+                        row_gap: px(8),
+                        ..default()
+                    },
+                ))
+                .with_children(|column| {
+                    for (item, label) in MenuItem::ALL.into_iter().zip(labels) {
+                        column
+                            .spawn((
+                                Button,
+                                Hovered::default(),
+                                MenuButton(item),
+                                Node {
+                                    width: px(480),
+                                    height: px(44),
+                                    border: UiRect::all(px(3)),
+                                    justify_content: JustifyContent::Center,
+                                    align_items: AlignItems::Center,
+                                    ..default()
+                                },
+                                BorderColor::all(NORMAL_COLOR),
+                            ))
+                            .with_children(|button| {
+                                button.spawn(label);
+                            });
+                    }
+                });
         });
 }
 
@@ -374,6 +429,37 @@ fn highlight_selected(menu: Res<Menu>, mut buttons: Query<(&MenuButton, &mut Bor
 mod tests {
     use super::*;
     use crate::test_utils::*;
+
+    fn node_of<T: Component>(app: &mut App) -> Node {
+        app.world_mut()
+            .query_filtered::<&Node, With<T>>()
+            .single(app.world())
+            .unwrap()
+            .clone()
+    }
+
+    #[test]
+    fn the_players_are_in_the_center_of_the_ardean_view_and_the_buttons_below_them() {
+        let mut app = test_app();
+        let players = node_of::<MenuPlayers>(&mut app);
+        assert_eq!(players.position_type, PositionType::Absolute);
+        assert_eq!(players.top, percent(50));
+        assert_eq!(players.margin.top, px(-MENU_PLAYER_SIZE / 2.0));
+        let buttons = node_of::<MenuButtons>(&mut app);
+        assert_eq!(buttons.position_type, PositionType::Absolute);
+        assert_eq!(buttons.top, percent(50));
+        // The buttons start below the players
+        let Val::Px(margin) = buttons.margin.top else {
+            panic!("The margin of the buttons is in pixels");
+        };
+        assert!(margin >= MENU_PLAYER_SIZE / 2.0);
+        // The title is above the players
+        let title = node_of::<MenuTitle>(&mut app);
+        let Val::Percent(top) = title.top else {
+            panic!("The top of the title is a percentage");
+        };
+        assert!(top < 50.0);
+    }
 
     #[test]
     fn menu_has_start_about_quit() {

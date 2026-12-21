@@ -29,6 +29,8 @@ def main():
     "cloud_enemy", "spike_enemy", "fish_enemy", "squid_enemy", "bullet_enemy",
     "lava_ball_enemy", "fire_bar_enemy", "boss_enemy", "shell_enemy_shell", "beetle_enemy_shell", "hammer", "boss_fire"]:
         shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
+    # The tileset for level design, as shown on the 'Editing levels' page
+    shutil.copy("assets/levels/tileset_design.svg", "docs/sprites/tileset_design.svg")
     with open("assets/levels/tileset.svg") as file:
         tileset = file.read()
     for group in re.findall(r'<g id="[^"]+".*?</g>', tileset, re.DOTALL):
