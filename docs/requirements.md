@@ -93,6 +93,10 @@ Requirements that are no longer needed are removed.
     - [x] the question blocks that produce crosses or fire flowers, produce fire flowers
     - [x] when the player touches another fire flower, the fire flower disappears,
       and nothing else happens
+- [ ] When debug mode is turned on (by pressing F1), the zoom becomes the regular zoom
+  of a famous platform game: the screen is around 20 blocks wide.
+  When debug mode is turned off, the zoom is set back,
+  so that the player is half the screen tall
 - [ ] When a brick is bumped from below, it disappears,
   with a sound effect to indicate this
 - [ ] When the player touches a (moving) star, the star disappears
