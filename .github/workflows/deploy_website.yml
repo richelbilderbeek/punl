@@ -42,6 +42,8 @@ jobs:
           tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
       - name: Build the game for web browsers, to be played on the website
         run: ./scripts/build_web.sh
+      - name: Build the documentation of the code, for the 'Documentation' page
+        run: ./scripts/build_code_documentation.sh
       - name: Copy the sprites and the font to the website
         run: python3 scripts/copy_assets_to_website.py
       - run: zensical build --clean

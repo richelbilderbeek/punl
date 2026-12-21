@@ -18,5 +18,5 @@ matrix:
             - code
             - pre
     sources:
-      - "**/*.md|!target/**|!site/**"
+      - "**/*.md|!target/**|!site/**|!docs/code/**"
     default_encoding: utf-8

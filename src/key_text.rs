@@ -1,7 +1,7 @@
 //! Text in which keys are shown as images of keys, instead of words.
 //!
 //! In a text, a key is written between square brackets, such as
-//! 'Press [Enter] to start'. The key is then shown as an image of that key:
+//! 'Press \[Enter\] to start'. The key is then shown as an image of that key:
 //! the outline of a key, with on it an arrow, a symbol or a short label.
 
 use crate::svg::{OutlinedText, TEXT_COLOR, outlined_text_image, svg_to_image};

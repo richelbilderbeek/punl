@@ -12,6 +12,7 @@ nav = [
   { "Sprites" = "sprites.md" },
   { "Screenshots" = "screenshots.md" },
   { "Development" = "development.md" },
+  { "Documentation" = "documentation.md" },
   { "Requirements" = "requirements.md" },
   { "FAQ" = "faq.md" },
 ]

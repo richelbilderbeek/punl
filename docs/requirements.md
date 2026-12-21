@@ -293,6 +293,10 @@ Requirements that are no longer needed are removed.
     - [x] 'What is the inspiration for this game?', answered with the book
       'The Planiverse' by A. K. Dewdney
 - [x] The website documents that levels are edited with Tiled
+- [x] A 'Documentation' page shows the documentation generated from the code, with rustdoc:
+  all types, free functions and member functions, also the private ones.
+  It is updated by the CI script that builds the website, which runs at every change,
+  so also when the code (the `.rs` files) changes
 - [x] Screenshots of the game in development, including the menu,
   in `docs/screenshots`, each with the changes that caused it,
   with the most recent at the top
