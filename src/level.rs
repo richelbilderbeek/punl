@@ -338,8 +338,12 @@ fn read_map(path: &Path) -> Result<tiled::Map, String> {
 /// as Bevy uses for its assets, so that the game works wherever it is started from
 #[cfg(not(target_arch = "wasm32"))]
 pub fn game_path(path: &Path) -> std::path::PathBuf {
-        todo!()
+    if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        bevy::asset::io::file::FileAssetReader::get_base_path().join(path)
     }
+}
 
 /// In a web browser, the levels are part of the game, at their own paths
 #[cfg(target_arch = "wasm32")]
