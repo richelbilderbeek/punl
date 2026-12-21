@@ -107,6 +107,10 @@ pub struct DeathText;
 #[derive(Component)]
 pub struct DeathMusic;
 
+/// Marks the sound played when the player bumps a brick away
+#[derive(Component)]
+pub struct BrickSound;
+
 /// Marks the sound played when the player jumps on an enemy
 #[derive(Component)]
 pub struct StompSound;
@@ -1051,7 +1055,7 @@ mod tests {
     }
 
     #[test]
-    fn bumping_a_brick_does_nothing() {
+    fn bumping_a_brick_makes_it_disappear_with_a_sound() {
         let mut level = small_level();
         level.set_tile(2, 9, Tile::Brick);
         let mut app = play(&level);
@@ -1061,8 +1065,25 @@ mod tests {
         }
         assert_eq!(
             app.world().resource::<CurrentLevel>().0.tile(2, 9),
-            Tile::Brick
+            Tile::Empty
         );
+        assert_eq!(count::<BrickSound>(&mut app), 1);
+    }
+
+    #[test]
+    fn bumping_a_hard_block_does_nothing() {
+        let mut level = small_level();
+        level.set_tile(2, 9, Tile::HardBlock);
+        let mut app = play(&level);
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..15 {
+            app.update();
+        }
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(2, 9),
+            Tile::HardBlock
+        );
+        assert_eq!(count::<BrickSound>(&mut app), 0);
     }
 
     #[test]

@@ -449,6 +449,7 @@ mod tests {
             "sounds/hit.ogg",
             "sounds/grow.ogg",
             "sounds/stomp.ogg",
+            "sounds/brick.ogg",
             "music/level_cleared.ogg",
             "music/game_won.ogg",
         ] {
