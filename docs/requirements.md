@@ -119,12 +119,24 @@ Requirements that are no longer needed are removed.
 - [x] R4.6: The Ardean View sees the outlines of enemies as they are drawn, at any angle.
   A slanted line has a color between the lighter and the darker color:
   the steeper the line, the darker
-- [x] R4.7: The Ardean View sees enemies and items too, with the same rules as tiles.
-  Enemies and items are not shown as images outside of debug mode
+- [x] R4.7: The Ardean View sees enemies and power-ups too, with the same rules as tiles.
+  Enemies and power-ups are not shown as images outside of debug mode
 - [x] R4.8: The Ardean View updates when the character moves
 - [x] R4.9: Whatever the zoom, the character sees 10 blocks far in all directions in the Ardean View
 - [x] R4.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
   the player is small or big: the view of a big player is twice as thick
+
+## Sprites
+
+- [x] R11.1: The images are SVG files, with placeholder outlines of the characters
+- [x] R11.2: Every sprite and tile is only an outline, without lines inside it
+- [x] R11.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
+  as vertical lines are more dangerous: these indicate cliffs.
+  The steeper a line, the darker
+- [x] R6.3: The players and the power-ups (the cross, the fire flower, the star and the extra life)
+  are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
+  The Ardean View sees the outlines of power-ups as they are drawn
+- [x] R11.8: There are no flag and castle sprites: they are not used in this game
 
 ## The player
 
@@ -162,7 +174,7 @@ Requirements that are no longer needed are removed.
   and the invincibility restarts to last 10 seconds again
 - [x] R5.12: When the player touches an extra life, the player gets one more life, with a sound
 
-## Blocks and items
+## Blocks
 
 - [x] R6.1: When a brick is bumped from below, it disappears, with a sound effect
 - [x] R6.2: A question block, when bumped from below, does one of four things,
@@ -172,19 +184,6 @@ Requirements that are no longer needed are removed.
     - [x] R6.2.3: create a star
     - [x] R6.2.4: create an extra life. In level 1 this is the block where the famous platform game
       hides an extra life
-- [x] R6.3: The players and the items (the cross, the fire flower, the star and the extra life)
-  are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
-  The Ardean View sees the outlines of items as they are drawn
-- [x] R6.4: The cross is the outline of a cross, of the same size as a block.
-  Like the player, it is colored in alternating reds, that move as if it is a tank track.
-  It moves as the first item does in a famous platform game:
-  to the right, turning around at walls and falling down
-- [x] R6.5: The fire flower, `fire_flower.svg`, is a flower
-  with yellow horizontal lines and red vertical lines. It stays put
-- [x] R6.6: The star is a 4-point X shaped star: its flattest lines are white, its steepest lines light red.
-  It moves as in a famous platform game: to the right, jumping,
-  and turning around at walls
-- [x] R6.7: The extra life, `extra_life.svg`, is a heart in greens, that moves like a cross
 - [x] R6.8: There are two kinds of pipes: empty pipes and pipes with an enemy.
   A pipe with an enemy is made of four tiles, together the same pipe,
   with a hole in the middle of its top, big enough for a plant_enemy without overlap.
@@ -194,10 +193,25 @@ Requirements that are no longer needed are removed.
   two vertical lines down from the sides of the hole, and a horizontal line at the bottom,
   in the colors of the pipe. The space is in the top tiles of the pipe
   and in the tiles just below these. Below the space, the pipe is an empty pipe
-- [x] R6.10: Items that move (the cross, the star and the extra life) never overlap with an enemy:
-  when one bumps into an enemy, it bounces back
 - [x] R6.11: There is a sprite of a balloon, `balloon.svg`: two blocks high and one block wide,
   with a rope at the bottom. It will be used to hold other blocks in the air
+- [x] R11.4: Different tiles have different colors, to distinguish them
+- [x] R11.5: The lower vertical part of a pipe is a bit darker than its upper part
+
+## Power-ups
+
+- [x] R6.4: The cross is the outline of a cross, of the same size as a block.
+  Like the player, it is colored in alternating reds, that move as if it is a tank track.
+  It moves as the first power-up does in a famous platform game:
+  to the right, turning around at walls and falling down
+- [x] R6.5: The fire flower, `fire_flower.svg`, is a flower
+  with yellow horizontal lines and red vertical lines. It stays put
+- [x] R6.6: The star is a 4-point X shaped star: its flattest lines are white, its steepest lines light red.
+  It moves as in a famous platform game: to the right, jumping,
+  and turning around at walls
+- [x] R6.7: The extra life, `extra_life.svg`, is a heart in greens, that moves like a cross
+- [x] R6.10: Power-ups that move (the cross, the star and the extra life) never overlap with an enemy:
+  when one bumps into an enemy, it bounces back
 
 ## Enemies
 
@@ -305,21 +319,13 @@ Requirements that are no longer needed are removed.
   The mood of the song fits the kind of level: for example,
   slow and in minor under the ground, fast and in minor in castles
 
-## Images and text
+## Text
 
-- [x] R11.1: The images are SVG files, with placeholder outlines of the characters
-- [x] R11.2: Every sprite and tile is only an outline, without lines inside it
-- [x] R11.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
-  as vertical lines are more dangerous: these indicate cliffs.
-  The steeper a line, the darker
-- [x] R11.4: Different tiles have different colors, to distinguish them
-- [x] R11.5: The lower vertical part of a pipe is a bit darker than its upper part
 - [x] R11.6: All text in the game is only outlines of the letters
 - [x] R11.7: The game and the website use the Ardean font: a font that only shows
   the outer outline of letters. For a letter such as 'A', the triangle inside the 'A' is absent.
   Each letter is drawn as one line that is its outline
   (characters with separate parts, such as 'i', have one outline per part)
-- [x] R11.8: There are no flag and castle sprites: they are not used in this game
 
 ## Continuous integration
 
