@@ -726,6 +726,54 @@ mod tests {
         assert!(horizontal_lines(&tileset, "pipe_top_left")[0].1 >= 16.0);
     }
 
+    /// The vertical lines of a tile, as (x, top, bottom)
+    fn vertical_lines(tileset: &str, id: &str) -> Vec<(f32, f32, f32)> {
+        let group = tile_group(tileset, id);
+        let path = group
+            .split("class=\"vertical\"")
+            .nth(1)
+            .unwrap()
+            .split("d=\"")
+            .nth(1)
+            .unwrap()
+            .split('"')
+            .next()
+            .unwrap()
+            .to_string();
+        path.split('M')
+            .filter(|line| !line.trim().is_empty())
+            .map(|line| {
+                let numbers: Vec<f32> = line
+                    .replace('L', " ")
+                    .split_whitespace()
+                    .map(|number| number.parse().unwrap())
+                    .collect();
+                (numbers[0], numbers[1].min(numbers[3]), numbers[1].max(numbers[3]))
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_pipe_with_an_enemy_has_a_space_for_the_plant_enemy() {
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        let left_end = horizontal_lines(&tileset, "enemy_pipe_top_left")[0].1;
+        let right_start = horizontal_lines(&tileset, "enemy_pipe_top_right")[0].0;
+        // The sides of the space go down from the sides of the hole, through the top tiles
+        assert!(vertical_lines(&tileset, "enemy_pipe_top_left").contains(&(left_end, 1.0, 16.0)));
+        assert!(vertical_lines(&tileset, "enemy_pipe_top_right").contains(&(right_start, 1.0, 16.0)));
+        // Below the top tiles, the sides go on until the bottom of the space
+        let depth = crate::plant_enemy::PLANT_HEIGHT + crate::plant_enemy::PLANT_SINK - 16.0;
+        let left = vertical_lines(&tileset, "enemy_pipe_left");
+        let side = left.iter().find(|line| line.0 == left_end).unwrap();
+        assert_eq!(side.1, 0.0);
+        assert!(side.2 > depth);
+        let right = vertical_lines(&tileset, "enemy_pipe_right");
+        assert!(right.iter().any(|line| line.0 == right_start && line.2 == side.2));
+        // The bottom of the space is a horizontal line, from side to side
+        assert_eq!(horizontal_lines(&tileset, "enemy_pipe_left"), vec![(left_end, 16.0)]);
+        assert_eq!(horizontal_lines(&tileset, "enemy_pipe_right"), vec![(0.0, right_start)]);
+    }
+
     /// The ids of the tiles of a tileset, in order
     fn tile_ids(svg: &str) -> Vec<String> {
         attribute_values(svg, "id")

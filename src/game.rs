@@ -1622,7 +1622,8 @@ mod tests {
             .query_filtered::<&Visibility, With<PlantEnemy>>()
             .single(app.world())
             .unwrap();
-        assert_eq!(hidden, Visibility::Hidden);
+        // A plant that hides in its pipe can still be seen, in the space for it in the pipe
+        assert_eq!(hidden, Visibility::Inherited);
         // The plant is drawn as big as its image
         let size = app
             .world_mut()

@@ -538,6 +538,20 @@ mod tests {
     }
 
     #[test]
+    fn below_the_space_for_the_plant_a_pipe_with_an_enemy_is_an_empty_pipe() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            for (column, row) in level.find(Tile::EnemyPipeTopLeft) {
+                let (column, row) = (column as i32, row as i32);
+                assert_eq!(level.tile(column, row + 1), Tile::EnemyPipeLeft);
+                assert_eq!(level.tile(column + 1, row + 1), Tile::EnemyPipeRight);
+                assert_ne!(level.tile(column, row + 2), Tile::EnemyPipeLeft);
+                assert_ne!(level.tile(column + 1, row + 2), Tile::EnemyPipeRight);
+            }
+        }
+    }
+
+    #[test]
     fn level_1_ends_with_10_white_finish_blocks() {
         let level = Level::load(level_path(1)).unwrap();
         assert_eq!(level.width(), 222);
