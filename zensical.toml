@@ -6,7 +6,6 @@ repo_url = "https://github.com/richelbilderbeek/super_ardean_brothers"
 repo_name = "richelbilderbeek/super_ardean_brothers"
 nav = [
   { "Home" = "index.md" },
-  { "Play online" = "web/index.html" },
   { "How to play" = "how_to_play.md" },
   { "Editing levels" = "editing_levels.md" },
   { "Sprites" = "sprites.md" },
