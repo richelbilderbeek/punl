@@ -4,7 +4,7 @@ These are the requirements of Super Ardean Brothers.
 A checked box means the requirement is done.
 This file is used to communicate about the game:
 add, change or remove requirements here.
-Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place in the section,
+Each requirement has a number, `Ra.b`, where `a` is the section it was first in and `b` its place there,
 such as R1.2 for the second general requirement.
 Each requirement that is done is tested by one minimal test,
 of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...`.
@@ -33,7 +33,7 @@ Requirements that are no longer needed are removed.
   A script converts the game to WebAssembly, which Bevy supports.
   Clicking 'Play online' opens the game on a page of its own, in a new tab
 - [x] R1.13: The game finds its levels wherever it is started from, as it finds its images
-- [x] R1.14: Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place
+- [x] R1.14: Each requirement has a number, `Ra.b`, where `a` is the section it was first in and `b` its place
   in the section (and `Ra.b.c` for a part of a requirement).
   Each requirement that is done is tested by one minimal test,
   of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...`
@@ -65,6 +65,18 @@ Requirements that are no longer needed are removed.
 
 ## Menu
 
+- [x] R3.11: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
+  bigger than the items of the menu. The Ardean View works the same as in the game,
+  except that the character is invisible and flies.
+  Each menu screen has its own level, that matches its size,
+  with at least one enemy that moves, so that the Ardean View changes.
+  The level of the 'Controls' screen has a pipe with a plant_enemy in the bottom right corner.
+  As in the game, the regular view is only shown in debug mode.
+  The menu screens have no enemies outside their level: the Ardean View shows the enemies
+  of the level only
+
+## Main menu
+
 - [x] R3.1: The main menu has 'Start 1 player game', 'Controls', 'About' and 'Quit'
 - [x] R3.2: In the main menu, the first letter of every item is an image of its key,
   such as the 'S' key for 'Start'. These images of keys are twice as big as elsewhere.
@@ -77,24 +89,21 @@ Requirements that are no longer needed are removed.
   and the buttons below them, so that these do not overlap
 - [x] R3.5: 'Start 1 player game' and 'Start 2 player game' start a game at level 1,
   for one or two players
-- [x] R3.6: 'Controls' shows the 'Controls' screen, in which the player can set the keys
-  for left, right, up, down, jump and run
-- [x] R3.7: 'About' shows information about the game, without the controls, with the description
-  'Super Ardean Brothers is a true 2D platformer, that shows the 1D world how a 2D character would see it'
 - [x] R3.8: 'Quit' quits the game
 - [x] R3.9: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
   'A' shows the 'About' screen and 'Q' or Escape quits the game
 - [x] R3.10: The first time the menu is shown, the text 'First time? Press' and an image of the F1 key flies over it.
   After pressing F1, the hint is gone: there is only one hint
-- [x] R3.11: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
-  bigger than the items of the menu. The Ardean View works the same as in the game,
-  except that the character is invisible and flies.
-  Each menu screen has its own level, that matches its size,
-  with at least one enemy that moves, so that the Ardean View changes.
-  The level of the 'Controls' screen has a pipe with a plant_enemy in the bottom right corner.
-  As in the game, the regular view is only shown in debug mode.
-  The menu screens have no enemies outside their level: the Ardean View shows the enemies
-  of the level only
+
+## Controls screen
+
+- [x] R3.6: 'Controls' shows the 'Controls' screen, in which the player can set the keys
+  for left, right, up, down, jump and run
+
+## About screen
+
+- [x] R3.7: 'About' shows information about the game, without the controls, with the description
+  'Super Ardean Brothers is a true 2D platformer, that shows the 1D world how a 2D character would see it'
 
 ## Ardean View
 
