@@ -22,11 +22,12 @@ pub enum Tile {
     Finish,
     PowerUpBlock,
     StarBlock,
+    ExtraLifeBlock,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 14] = [
+    pub const ALL: [Tile; 15] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Brick,
@@ -41,6 +42,7 @@ impl Tile {
         Tile::Finish,
         Tile::PowerUpBlock,
         Tile::StarBlock,
+        Tile::ExtraLifeBlock,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -99,6 +101,7 @@ impl Tile {
             Tile::Finish => "finish",
             Tile::PowerUpBlock => "power-up block",
             Tile::StarBlock => "star block",
+            Tile::ExtraLifeBlock => "extra life block",
         }
     }
 }
@@ -299,7 +302,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 14);
+        assert_eq!(Tile::ALL.len(), 15);
     }
 
     #[test]
@@ -442,6 +445,7 @@ mod tests {
         assert!(Tile::Finish.is_solid());
         assert!(Tile::PowerUpBlock.is_solid());
         assert!(Tile::StarBlock.is_solid());
+        assert!(Tile::ExtraLifeBlock.is_solid());
         assert_eq!(Tile::Finish.name(), "finish");
     }
 
@@ -527,5 +531,7 @@ mod tests {
             assert_eq!(level.tile(column, row), Tile::PowerUpBlock);
         }
         assert_eq!(level.tile(101, 9), Tile::StarBlock);
+        // The hidden extra life of the famous platform game is not hidden here
+        assert_eq!(level.tile(64, 8), Tile::ExtraLifeBlock);
     }
 }

@@ -43,6 +43,7 @@ pub enum Thing {
     Cross,
     Star,
     FireFlower,
+    ExtraLife,
 }
 
 /// The color of the outline of a side of a thing, as in its image
@@ -52,6 +53,7 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
         Thing::Cross => CROSS_SVG,
         Thing::Star => STAR_SVG,
         Thing::FireFlower => FIRE_FLOWER_SVG,
+        Thing::ExtraLife => "",
     };
     outline_color(svg.split("<g ").nth(1)?, side)
 }
@@ -724,8 +726,16 @@ mod tests {
     }
 
     #[test]
+    fn sees_extra_lives_in_greens() {
+        for side in [Side::Horizontal, Side::Vertical] {
+            let color = thing_color(Thing::ExtraLife, side).unwrap().to_srgba();
+            assert!(color.green > color.red && color.green > color.blue);
+        }
+    }
+
+    #[test]
     fn power_up_and_star_blocks_look_like_question_blocks() {
-        for tile in [Tile::PowerUpBlock, Tile::StarBlock] {
+        for tile in [Tile::PowerUpBlock, Tile::StarBlock, Tile::ExtraLifeBlock] {
             for side in [Side::Horizontal, Side::Vertical] {
                 let color = tile_color(tile, side).unwrap().to_srgba();
                 let question = tile_color(Tile::Question, side).unwrap().to_srgba();

@@ -182,6 +182,7 @@ impl Plugin for GamePlayPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<LevelPath>()
             .init_resource::<LevelNumber>()
+            .insert_resource(Lives(0))
             .add_systems(OnEnter(AppState::Menu), start_again_at_level_1)
             .add_systems(OnEnter(AppState::Playing), setup_level)
             .add_systems(OnExit(AppState::Playing), remove_level)
@@ -355,6 +356,24 @@ pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2)
         Transform::from_translation(position.extend(1.5)),
     ));
 }
+
+/// An extra life: an item that moves like a cross, and gives one more life
+#[derive(Component)]
+pub struct ExtraLife {
+    /// 1.0 when moving to the right, -1.0 when moving to the left
+    pub direction: f32,
+}
+
+/// Marks the sound played when the player takes an extra life
+#[derive(Component)]
+pub struct ExtraLifeSound;
+
+/// The number of lives the player has left
+#[derive(Resource, Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Lives(pub usize);
+
+/// Spawn an extra life, that starts moving to the right
+pub fn spawn_extra_life(_commands: &mut Commands, _assets: &GameAssets, _position: Vec2) {}
 
 /// A fire flower, an item that stays where it is
 #[derive(Component)]
@@ -1222,6 +1241,65 @@ mod tests {
         }
         let mut query = app.world_mut().query_filtered::<&Body, With<FireFlower>>();
         assert_eq!(query.single(app.world()).unwrap().position, start.position);
+    }
+
+    #[test]
+    fn bumping_an_extra_life_block_makes_an_extra_life() {
+        for big in [false, true] {
+            let mut app = bump(Tile::ExtraLifeBlock, if big { 8 } else { 9 }, big);
+            assert_eq!(count::<ExtraLife>(&mut app), 1);
+        }
+    }
+
+    fn add_extra_life(app: &mut App, position: Vec2) {
+        let assets = app.world().resource::<GameAssets>().clone();
+        spawn_extra_life(&mut app.world_mut().commands(), &assets, position);
+        app.world_mut().flush();
+    }
+
+    #[test]
+    fn an_extra_life_moves_like_a_cross() {
+        let mut level = small_level();
+        level.set_tile(20, 12, Tile::Empty);
+        level.set_tile(14, 12, Tile::PipeLeft);
+        let mut app = play(&level);
+        add_extra_life(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        let body = |app: &mut App| {
+            *app.world_mut()
+                .query_filtered::<&Body, With<ExtraLife>>()
+                .single(app.world())
+                .unwrap()
+        };
+        app.update();
+        assert!(body(&mut app).velocity.x > 0.0);
+        for _ in 0..60 {
+            app.update();
+        }
+        assert!(body(&mut app).velocity.x < 0.0);
+    }
+
+    #[test]
+    fn an_extra_life_that_falls_down_a_pit_disappears() {
+        let mut app = play(&small_level());
+        add_extra_life(&mut app, Vec2::new(30.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        for _ in 0..100 {
+            app.update();
+        }
+        assert_eq!(count::<ExtraLife>(&mut app), 0);
+    }
+
+    #[test]
+    fn touching_an_extra_life_gives_one_more_life() {
+        let mut app = play(&small_level());
+        assert_eq!(*app.world().resource::<Lives>(), Lives(3));
+        let player = player_body(&mut app);
+        add_extra_life(&mut app, player.position + Vec2::new(4.0, 0.0));
+        app.update();
+        assert_eq!(count::<ExtraLife>(&mut app), 0);
+        assert_eq!(*app.world().resource::<Lives>(), Lives(4));
+        assert_eq!(count::<ExtraLifeSound>(&mut app), 1);
+        // The player does not change
+        assert_eq!(player_body(&mut app).size, player.size);
     }
 
     #[test]
