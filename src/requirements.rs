@@ -494,12 +494,19 @@ mod tests {
             .split("](")
             .skip(1)
             .map(|rest| rest.split(')').next().unwrap())
-            .filter(|path| std::path::Path::new(path).extension().is_some())
+            .filter(|path| {
+                std::path::Path::new(path)
+                    .extension()
+                    .is_some_and(|extension| extension == "png" || extension == "svg")
+            })
             .collect();
         assert!(images.len() > 30);
         for image in images {
             let url = format!("https://richelbilderbeek.github.io/super_ardean_brothers/{image}");
-            assert!(code.contains(&url), "{image} is not in the code documentation");
+            assert!(
+                code.contains(&url),
+                "{image} is not in the code documentation"
+            );
         }
     }
 
