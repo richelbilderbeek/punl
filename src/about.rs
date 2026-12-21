@@ -11,7 +11,8 @@ Super Ardean Brothers is a true 2D platformer,
 that shows the 1D world
 how a 2D character would see it.
 Inspired by Super Mario Bros. by Nintendo,
-which is not affiliated with this game.
+which is not affiliated with this game,
+and by the book 'The Planiverse' by A. K. Dewdney.
 Made with Rust and the Bevy game engine.
 
 Source code and license (GPL-3.0):

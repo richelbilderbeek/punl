@@ -22,7 +22,7 @@ Requirements that are no longer needed are removed.
   with a checkbox in front of each requirement
 - [x] R1.6: It is a game inspired by the Nintendo game 'Super Mario Brothers'
   and the book 'The Planiverse' by A.K. Dewdney
-- [ ] R1.7: The game and website properly attribute the game and the book as its source of inspiration
+- [x] R1.7: The game and website properly attribute the game and the book as its source of inspiration
 - [x] R1.8: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
 - [ ] R1.9: The game makes clear somewhere what the story is:
   the player travels over the land of Arde, eastwards,
