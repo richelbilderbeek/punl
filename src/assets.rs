@@ -129,7 +129,7 @@ pub fn load_assets(
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
         star: asset_server.load("sprites/star.svg"),
         fire_flower: asset_server.load("sprites/fire_flower.svg"),
-        player_solid: Handle::default(),
+        player_solid: asset_server.load("sprites/player_1_solid.svg"),
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),

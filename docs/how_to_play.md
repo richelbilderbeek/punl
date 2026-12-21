@@ -45,8 +45,8 @@ zoomed out so that the screen is about 20 blocks wide.
 - A cross moves to the right, turns around at walls and falls down
 - Touch a cross to become twice as tall. You can only grow once
 - Fire flowers stay put. When you are big and touch a fire flower,
-  a smaller version of you is drawn inside you.
-  When you are hit, you lose it and stay big
+  you are drawn solid (filled in).
+  When you are hit, you stop being solid and stay big
 - A star moves to the right, jumping, and turns around at walls
 - Walking into an enemy kills you. If you are big, you become small instead,
   and are invincible for 5 seconds, while you flicker

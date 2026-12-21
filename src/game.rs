@@ -348,7 +348,7 @@ pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2)
 #[derive(Component)]
 pub struct FireFlower;
 
-/// The smaller player drawn inside a player that has touched a fire flower
+/// The filled-in player, drawn behind the outline of a player that has touched a fire flower
 #[derive(Component)]
 pub struct SolidPlayer;
 
@@ -454,9 +454,9 @@ fn cross_contacts(
     }
 }
 
-/// When a big player touches a fire flower, a smaller player is drawn inside it,
-/// that does not turn. A small player cannot take a fire flower.
-/// A player that already has an inner player only removes the fire flower.
+/// When a big player touches a fire flower, it is drawn solid:
+/// filled in, behind its outline, which does not turn. A small player cannot take a fire flower.
+/// A solid player only removes the fire flower.
 fn fire_flower_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
@@ -477,11 +477,12 @@ fn fire_flower_contacts(
                     SolidPlayer,
                     ChildOf(player_entity),
                     Sprite {
-                        image: assets.player_frames[0].clone(),
-                        custom_size: Some(player.size / 2.0),
+                        image: assets.player_solid.clone(),
+                        custom_size: Some(player.size),
                         ..default()
                     },
-                    Transform::from_xyz(0.0, 0.0, 0.1),
+                    // Behind the outline of the player
+                    Transform::from_xyz(0.0, 0.0, -0.1),
                 ));
             }
         }
@@ -537,7 +538,7 @@ fn enemy_contacts(
                 }
                 Contact::Hurt if invincible => {}
                 Contact::Hurt if player.size.y > TILE_SIZE => {
-                    // A player with an inner player loses it,
+                    // A solid player stops being solid,
                     // a big player becomes small again.
                     // Both are invincible for a while
                     if has_solid_player {
@@ -1555,7 +1556,7 @@ mod tests {
     #[test]
     fn the_solid_player_does_not_turn_when_the_player_moves() {
         let mut app = fire_player();
-        let inner_image = |app: &mut App| {
+        let solid_image = |app: &mut App| {
             app.world_mut()
                 .query_filtered::<&Sprite, With<SolidPlayer>>()
                 .single(app.world())
@@ -1571,13 +1572,13 @@ mod tests {
                 .image
                 .clone()
         };
-        let (inner, outer) = (inner_image(&mut app), outer_image(&mut app));
+        let (solid, outer) = (solid_image(&mut app), outer_image(&mut app));
         hold(&mut app, KeyCode::ArrowRight);
         for _ in 0..20 {
             app.update();
         }
         assert_ne!(outer_image(&mut app), outer);
-        assert_eq!(inner_image(&mut app), inner);
+        assert_eq!(solid_image(&mut app), solid);
     }
 
     #[test]

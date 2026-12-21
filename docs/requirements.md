@@ -83,7 +83,7 @@ Requirements that are no longer needed are removed.
 - [x] The fire flower, `fire_flower.svg`, is a blocky flower
   with yellow horizontal lines and red vertical lines. It stays put
 - [x] A small player cannot take a fire flower
-- [ ] When a big player touches a fire flower, the player changes again:
+- [x] When a big player touches a fire flower, the player changes again:
   the player stays big, and is drawn solid (filled in).
   No smaller version of the player is drawn inside its sprite.
   In this state:
