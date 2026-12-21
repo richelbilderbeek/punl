@@ -131,7 +131,14 @@ impl EnemyKind {
     /// Does the enemy have a moving outline, like the track of the player?
     /// Enemies that walk do, those that fly, float or swim do not
     pub fn has_moving_outline(self) -> bool {
-        todo!()
+        matches!(
+            self,
+            EnemyKind::Shell
+                | EnemyKind::Beetle
+                | EnemyKind::Spike
+                | EnemyKind::Hammer
+                | EnemyKind::Boss
+        )
     }
 
     pub fn walks(self) -> bool {
@@ -345,8 +352,21 @@ impl MovingOutline {
 
 /// The image with a moving outline of an enemy in a state, if it has one
 pub fn moving_outline(enemy: &Enemy) -> Option<MovingSprite> {
-        todo!()
+    match (enemy.kind, enemy.state) {
+        (EnemyKind::Shell | EnemyKind::FlyingShell, EnemyState::InShell | EnemyState::Sliding) => {
+            Some(MovingSprite::ShellEnemyShell)
+        }
+        (EnemyKind::Beetle, EnemyState::InShell | EnemyState::Sliding) => {
+            Some(MovingSprite::BeetleShell)
+        }
+        (EnemyKind::Shell, _) => Some(MovingSprite::ShellEnemy),
+        (EnemyKind::Beetle, _) => Some(MovingSprite::BeetleEnemy),
+        (EnemyKind::Spike, _) => Some(MovingSprite::SpikeEnemy),
+        (EnemyKind::Hammer, _) => Some(MovingSprite::HammerEnemy),
+        (EnemyKind::Boss, _) => Some(MovingSprite::BossEnemy),
+        _ => None,
     }
+}
 
 /// The frame of a moving outline, after it moved over a distance, if the frames are loaded
 fn moving_outline_frame(

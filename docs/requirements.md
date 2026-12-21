@@ -91,7 +91,7 @@ Requirements that are no longer needed are removed.
   that the character sees in that direction. The character cannot look behind anything
 - [x] The Ardean View shows the lighter color when it sees a horizontal outline,
   and the darker color when it sees a vertical outline
-- [ ] The Ardean View sees the outlines of enemies as they are drawn, at any angle.
+- [x] The Ardean View sees the outlines of enemies as they are drawn, at any angle.
   A slanted line has a color between the lighter and the darker color:
   the steeper the line, the darker
 - [x] The Ardean View sees enemies and items too, with the same rules as tiles.
@@ -169,11 +169,11 @@ Requirements that are no longer needed are removed.
 
 ## Enemies
 
-- [ ] Every enemy, and what enemies throw, is an original outline,
+- [x] Every enemy, and what enemies throw, is an original outline,
   of lines at any angle and curves, in its own color, darker than blocks.
   It is not a copy of an enemy of a famous platform game
 - [x] A sound effect is played when the player jumps on an enemy
-- [ ] The outline of an enemy that walks (not one that flies, floats or swims)
+- [x] The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
   counter-clockwise when it goes left
 - [x] There are 14 enemies, based on the enemies of a famous platform game.

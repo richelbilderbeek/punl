@@ -76,8 +76,14 @@ static OUTLINES: std::sync::LazyLock<
 /// The lines of the outline of an enemy, as the Ardean View sees these.
 /// Items, plants and fire bars are seen as boxes instead
 pub fn thing_outline(thing: Thing) -> Option<&'static [crate::outline::Segment]> {
-        todo!()
-    }
+    let svg = outline_svg(thing)?;
+    let mut outlines = OUTLINES.lock().unwrap();
+    Some(
+        *outlines
+            .entry(svg.as_ptr() as usize)
+            .or_insert_with(|| Box::leak(crate::outline::outline_segments(svg).into_boxed_slice())),
+    )
+}
 
 /// The color of the outline of a side of a thing, as in its image.
 /// For an enemy, its flattest line is its horizontal side, its steepest line its vertical side
