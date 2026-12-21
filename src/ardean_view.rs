@@ -57,10 +57,16 @@ pub enum Thing {
 const SHELL_ENEMY_SHELL_SVG: &str = include_str!("../assets/sprites/shell_enemy_shell.svg");
 const BEETLE_ENEMY_SHELL_SVG: &str = include_str!("../assets/sprites/beetle_enemy_shell.svg");
 
-/// The image of an enemy, of which the Ardean View sees the outline, if it is one
+/// The image of an enemy or item, of which the Ardean View sees the outline, if it is one
 fn outline_svg(thing: Thing) -> Option<&'static str> {
     match thing {
-        Thing::WalkEnemy | Thing::Enemy(_) | Thing::Thrown(_) => thing_svg(thing),
+        Thing::WalkEnemy
+        | Thing::Enemy(_)
+        | Thing::Thrown(_)
+        | Thing::Cross
+        | Thing::Star
+        | Thing::FireFlower
+        | Thing::ExtraLife => thing_svg(thing),
         Thing::Shell(crate::enemies::EnemyKind::Beetle) => Some(BEETLE_ENEMY_SHELL_SVG),
         Thing::Shell(_) => Some(SHELL_ENEMY_SHELL_SVG),
         _ => None,

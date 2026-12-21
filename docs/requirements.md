@@ -148,7 +148,7 @@ Requirements that are no longer needed are removed.
     - [x] create a star
     - [x] create an extra life. In level 1 this is the block where the famous platform game
       hides an extra life
-- [ ] The players and the items (the cross, the fire flower, the star and the extra life)
+- [x] The players and the items (the cross, the fire flower, the star and the extra life)
   are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
   The Ardean View sees the outlines of items as they are drawn
 - [x] The cross is the outline of a cross, of the same size as a block.

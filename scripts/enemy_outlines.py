@@ -92,6 +92,45 @@ OUTLINES = {
         False),
 }
 
+# The players, items and the tile where the player starts, which are not enemies
+PLAYER_OUTLINE = (
+    "M6.5 1.5 Q8 0.5 9.5 1.5 Q10.5 3 9.5 4.5 L10 5.5 L13.5 8.5 L12.5 10 L10 8.3 L10 10.5 "
+    "L11.5 15 L9 15 L8 12 L7 15 L4.5 15 L6 10.5 L6 8.3 L3.5 10 L2.5 8.5 L6 5.5 L6.5 4.5 "
+    "Q5.5 3 6.5 1.5 Z"
+)
+OUTLINES.update({
+    # Player 1 is Yendred, in reds. Player 2 is Drabk, in greens
+    "player_1": ("#d01818", "#ff4040", 16, 16, PLAYER_OUTLINE, True),
+    "player_2": ("#108a10", "#30d030", 16, 16, PLAYER_OUTLINE, True),
+    # The tile that marks where the player starts
+    "player_start": ("#c020c0", "#ff40ff", 16, 16, PLAYER_OUTLINE, False),
+    "cross": ("#d02020", "#ff3030", 16, 16,
+        "M5.5 1 L10.5 1 L9 7 L15 5.5 L15 10.5 L9 9 L10.5 15 L5.5 15 L7 9 L1 10.5 L1 5.5 L7 7 Z",
+        True),
+    "fire_flower": ("#ff3030", "#ffd000", 16, 16,
+        "M8 1 Q11 0 12 2.5 Q14.5 3 13.5 5.5 Q12 7.5 9 7 L9 9 Q12 7.5 14 9 Q12 11.5 9 11 "
+        "L9 15 L7 15 L7 11 Q4 11.5 2 9 Q4 7.5 7 9 L7 7 Q4 7.5 2.5 5.5 Q1.5 3 4 2.5 Q5 0 8 1 Z",
+        False),
+    "star": ("#ff9090", "#ffffff", 16, 16,
+        "M1 1 L8 5 L15 1 L11 8 L15 15 L8 11 L1 15 L5 8 Z",
+        False),
+    "extra_life": ("#20a020", "#60e060", 16, 16,
+        "M8 4 Q10 0.5 13 1.5 Q16 3 14.5 7 L8 14.5 L1.5 7 Q0 3 3 1.5 Q6 0.5 8 4 Z",
+        False),
+})
+# What is drawn only as a tile, not as a sprite of its own
+TILE_ONLY = ["player_start"]
+
+
+def solid_svg(name, fill):
+    """A player, filled in, with the same moving outline: as drawn after taking a fire flower"""
+    svg = enemy_svg(name)
+    _, _, _, _, outline, _ = OUTLINES[name]
+    path = "M" + " L".join(f"{number(x)} {number(y)}" for x, y in points(outline)) + " Z"
+    filled = f'<path d="{path}" fill="{fill}"/>'
+    return svg.replace("\n<g ", f"\n{filled}\n<g ", 1)
+
+
 # The enemies of which the shell is drawn after being jumped on
 SHELLS = ["shell_enemy_shell", "beetle_enemy_shell"]
 # What enemies throw
