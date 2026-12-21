@@ -76,14 +76,48 @@ impl PlantEnemy {
 
     /// Let time pass. A plant that is hidden does not come out while the player is near
     pub fn update(&mut self, seconds: f32, player_is_near: bool) {
-        todo!()
+        match self.phase {
+            PlantPhase::Hidden => {
+                self.timer.tick(std::time::Duration::from_secs_f32(seconds));
+                if self.timer.is_finished() && !player_is_near {
+                    self.phase = PlantPhase::Rising;
+                }
+            }
+            PlantPhase::Rising => {
+                self.out = (self.out + PLANT_SPEED * seconds).min(PLANT_HEIGHT);
+                if self.out >= PLANT_HEIGHT {
+                    self.phase = PlantPhase::Up;
+                    self.timer = Timer::from_seconds(PLANT_UP_SECONDS, TimerMode::Once);
+                }
+            }
+            PlantPhase::Up => {
+                self.timer.tick(std::time::Duration::from_secs_f32(seconds));
+                if self.timer.is_finished() {
+                    self.phase = PlantPhase::Lowering;
+                }
+            }
+            PlantPhase::Lowering => {
+                self.out = (self.out - PLANT_SPEED * seconds).max(0.0);
+                if self.out <= 0.0 {
+                    self.phase = PlantPhase::Hidden;
+                    self.timer = Timer::from_seconds(PLANT_HIDDEN_SECONDS, TimerMode::Once);
+                }
+            }
+        }
     }
 }
 
 /// The plants of a level: for every pipe with an enemy, the middle of its top,
 /// as the x coordinate of the plant and the height of the top of the pipe
 pub fn plants_in(level: &Level) -> Vec<(f32, f32)> {
-    todo!()
+    level
+        .find(Tile::EnemyPipeTopLeft)
+        .into_iter()
+        .map(|(column, row)| {
+            let center = tile_center(level, column, row);
+            (center.x + TILE_SIZE / 2.0, center.y + TILE_SIZE / 2.0)
+        })
+        .collect()
 }
 
 #[cfg(test)]

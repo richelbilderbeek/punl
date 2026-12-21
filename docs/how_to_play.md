@@ -49,6 +49,8 @@ can be changed in the 'Controls' screen of the main menu.
 
 - The player is always in the center of the screen
 - Jump on an enemy to remove it
+- Some pipes hold a plant_enemy, that comes out every few seconds.
+  You cannot jump on it. It stays in its pipe while you stand next to or on the pipe
 - Bump a brick from below to make it disappear
 - Bump a question block from below to see what it does.
   Most question blocks only turn into a solid block.

@@ -163,6 +163,11 @@ Requirements that are no longer needed are removed.
   with a hole in the middle of its top, big enough for a plant_enemy without overlap.
   Pipes with an enemy are used in the same places as in a famous platform game:
   not in level 1, and from level 2 on
+- [x] Every pipe with an enemy has a plant_enemy, that behaves as in a famous platform game:
+  it hides in its pipe for 2 seconds, rises out of it in 1 second, stays up for 1 second,
+  then goes back. It does not come out while the player is next to or on its pipe.
+  It cannot be jumped on: touching it hurts the player.
+  A player that is invincible by a star kills it
 - [x] As in a famous platform game, some question blocks give an extra life.
   In level 1 this is the block where the famous platform game hides an extra life.
   An extra life is a blocky heart in greens, `extra_life.svg`,

@@ -21,7 +21,7 @@ For this page, each tile is put in a file of its own.
 | ![shell_enemy.svg](sprites/shell_enemy.svg){ width="64" } | [shell_enemy.svg](sprites/shell_enemy.svg) | An enemy that walks, with a shell on its back. Not used yet |
 | ![beetle_enemy.svg](sprites/beetle_enemy.svg){ width="64" } | [beetle_enemy.svg](sprites/beetle_enemy.svg) | An enemy that walks, low and with a hard shell. Not used yet |
 | ![flying_shell_enemy.svg](sprites/flying_shell_enemy.svg){ width="64" } | [flying_shell_enemy.svg](sprites/flying_shell_enemy.svg) | An enemy with a shell on its back and wings, that flies. Not used yet |
-| ![plant_enemy.svg](sprites/plant_enemy.svg){ width="64" } | [plant_enemy.svg](sprites/plant_enemy.svg) | An enemy plant, that comes out of pipes. Not used yet |
+| ![plant_enemy.svg](sprites/plant_enemy.svg){ width="64" } | [plant_enemy.svg](sprites/plant_enemy.svg) | An enemy plant, that comes out of pipes with an enemy. You cannot jump on it |
 | ![hammer_enemy.svg](sprites/hammer_enemy.svg){ width="64" } | [hammer_enemy.svg](sprites/hammer_enemy.svg) | An enemy that throws hammers. Not used yet |
 | ![cloud_enemy.svg](sprites/cloud_enemy.svg){ width="64" } | [cloud_enemy.svg](sprites/cloud_enemy.svg) | An enemy riding a cloud, that throws spike_enemies. Not used yet |
 | ![spike_enemy.svg](sprites/spike_enemy.svg){ width="64" } | [spike_enemy.svg](sprites/spike_enemy.svg) | An enemy that walks, with spikes on its back. Not used yet |

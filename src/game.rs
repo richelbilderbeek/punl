@@ -434,7 +434,21 @@ fn move_plants(
         Without<Player>,
     >,
 ) {
-    todo!()
+    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    for (mut plant, mut body, mut transform, mut visibility) in &mut plants {
+        let x = body.position.x;
+        let player_is_near = players
+            .iter()
+            .any(|player| (player.position.x - x).abs() < PLANT_SHY_DISTANCE);
+        plant.update(delta_seconds, player_is_near);
+        body.position = plant.center(x);
+        transform.translation.y = body.position.y;
+        *visibility = if plant.out > 0.0 {
+            Visibility::Inherited
+        } else {
+            Visibility::Hidden
+        };
+    }
 }
 
 /// Extra lives move like crosses: to the right, turning around at walls, falling down
@@ -1016,7 +1030,11 @@ fn put_items_in_regular_view(
         ),
     >,
 ) {
-    todo!()
+    for view in &views {
+        for item in &items {
+            commands.entity(item).insert(ChildOf(view));
+        }
+    }
 }
 
 /// The regular view is shown in debug mode, and after the player died
