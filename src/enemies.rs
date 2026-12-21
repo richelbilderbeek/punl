@@ -128,6 +128,12 @@ impl EnemyKind {
     }
 
     /// Does this kind of enemy walk on the ground?
+    /// Does the enemy have a moving outline, like the track of the player?
+    /// Enemies that walk do, those that fly, float or swim do not
+    pub fn has_moving_outline(self) -> bool {
+        todo!()
+    }
+
     pub fn walks(self) -> bool {
         matches!(
             self,
@@ -277,6 +283,130 @@ pub struct Launcher {
     pub seconds: f32,
 }
 
+/// The images with a moving outline, of enemies that walk
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MovingSprite {
+    WalkEnemy,
+    ShellEnemy,
+    BeetleEnemy,
+    SpikeEnemy,
+    HammerEnemy,
+    BossEnemy,
+    ShellEnemyShell,
+    BeetleShell,
+}
+
+impl MovingSprite {
+    pub const ALL: [MovingSprite; 8] = [
+        MovingSprite::WalkEnemy,
+        MovingSprite::ShellEnemy,
+        MovingSprite::BeetleEnemy,
+        MovingSprite::SpikeEnemy,
+        MovingSprite::HammerEnemy,
+        MovingSprite::BossEnemy,
+        MovingSprite::ShellEnemyShell,
+        MovingSprite::BeetleShell,
+    ];
+
+    /// The SVG image, with the dashes of its moving outline
+    pub fn svg(self) -> &'static str {
+        match self {
+            MovingSprite::WalkEnemy => include_str!("../assets/sprites/walk_enemy.svg"),
+            MovingSprite::ShellEnemy => include_str!("../assets/sprites/shell_enemy.svg"),
+            MovingSprite::BeetleEnemy => include_str!("../assets/sprites/beetle_enemy.svg"),
+            MovingSprite::SpikeEnemy => include_str!("../assets/sprites/spike_enemy.svg"),
+            MovingSprite::HammerEnemy => include_str!("../assets/sprites/hammer_enemy.svg"),
+            MovingSprite::BossEnemy => include_str!("../assets/sprites/boss_enemy.svg"),
+            MovingSprite::ShellEnemyShell => {
+                include_str!("../assets/sprites/shell_enemy_shell.svg")
+            }
+            MovingSprite::BeetleShell => include_str!("../assets/sprites/beetle_enemy_shell.svg"),
+        }
+    }
+}
+
+/// The outline of an enemy that walks moves along, like the track of the player:
+/// clockwise when it goes right, counter-clockwise when it goes left
+#[derive(Component, Debug, Clone, Copy, PartialEq, Default)]
+pub struct MovingOutline {
+    /// How far the outline moved clockwise, in pixels
+    pub distance: f32,
+    /// Where the enemy was, to know how far it moved
+    pub last_x: Option<f32>,
+}
+
+impl MovingOutline {
+    /// The enemy is now at a place: its outline moves as far as the enemy moved
+    pub fn move_to(&mut self, x: f32) {
+        self.distance += x - self.last_x.unwrap_or(x);
+        self.last_x = Some(x);
+    }
+}
+
+/// The image with a moving outline of an enemy in a state, if it has one
+pub fn moving_outline(enemy: &Enemy) -> Option<MovingSprite> {
+        todo!()
+    }
+
+/// The frame of a moving outline, after it moved over a distance, if the frames are loaded
+fn moving_outline_frame(
+    assets: &GameAssets,
+    sprite: MovingSprite,
+    distance: f32,
+) -> Option<Handle<Image>> {
+    assets
+        .moving_outline_frames
+        .get(sprite as usize)?
+        .get(crate::assets::track_frame(distance))
+        .cloned()
+}
+
+/// The outlines of the enemies that walk move along as they walk
+fn move_outlines(
+    mut commands: Commands,
+    assets: Res<GameAssets>,
+    mut enemies: Query<(
+        Entity,
+        &Enemy,
+        &Body,
+        &mut Sprite,
+        Option<&mut MovingOutline>,
+    )>,
+    mut walk_enemies: Query<
+        (&Body, &mut Sprite, &mut MovingOutline),
+        (With<crate::game::WalkEnemy>, Without<Enemy>),
+    >,
+) {
+    for (entity, enemy, body, mut sprite, outline) in &mut enemies {
+        match (moving_outline(enemy), outline) {
+            (Some(moving), Some(mut outline)) => {
+                outline.move_to(body.position.x);
+                if let Some(frame) = moving_outline_frame(&assets, moving, outline.distance) {
+                    sprite.image = frame;
+                }
+            }
+            (Some(_), None) => {
+                commands.entity(entity).try_insert(MovingOutline {
+                    distance: 0.0,
+                    last_x: Some(body.position.x),
+                });
+            }
+            (None, Some(_)) => {
+                commands.entity(entity).try_remove::<MovingOutline>();
+            }
+            (None, None) => {}
+        }
+    }
+    for (body, mut sprite, mut outline) in &mut walk_enemies {
+        outline.move_to(body.position.x);
+        if let Some(frame) =
+            moving_outline_frame(&assets, MovingSprite::WalkEnemy, outline.distance)
+        {
+            sprite.image = frame;
+        }
+    }
+}
+
 /// The image of an enemy in a state
 fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
     match (enemy.kind, enemy.state) {
@@ -373,6 +503,7 @@ impl Plugin for EnemiesPlugin {
                 enemy_contacts,
                 sliding_shells_kill_enemies,
                 show_enemies,
+                move_outlines,
             )
                 .chain()
                 .run_if(crate::game::in_a_scene)
@@ -964,6 +1095,74 @@ mod tests {
             }
             assert!(enemy(&mut app).1.position.x < start.position.x);
         }
+    }
+
+    #[test]
+    fn walking_enemies_have_a_moving_outline() {
+        for kind in [
+            EnemyKind::Shell,
+            EnemyKind::Beetle,
+            EnemyKind::Spike,
+            EnemyKind::Hammer,
+            EnemyKind::Boss,
+        ] {
+            assert!(kind.has_moving_outline());
+            let mut app = play_with(kind);
+            for _ in 0..30 {
+                app.update();
+            }
+            let (outline, body, sprite) = {
+                let (outline, body, sprite) = app
+                    .world_mut()
+                    .query::<(&MovingOutline, &Body, &Sprite)>()
+                    .single(app.world())
+                    .unwrap();
+                (*outline, *body, sprite.image.clone())
+            };
+            assert_ne!(outline.distance, 0.0, "{kind:?}");
+            let (enemy, _) = enemy(&mut app);
+            let frames = &app.world().resource::<GameAssets>().moving_outline_frames
+                [moving_outline(&enemy).unwrap() as usize];
+            assert_eq!(
+                sprite,
+                frames[crate::assets::track_frame(outline.distance)],
+                "{kind:?}"
+            );
+            let _ = body;
+        }
+        // Walking to the left moves the outline counter-clockwise
+        let mut app = play_with(EnemyKind::Shell);
+        for _ in 0..10 {
+            app.update();
+        }
+        let mut query = app.world_mut().query::<&MovingOutline>();
+        assert!(query.single(app.world()).unwrap().distance < 0.0);
+        // Enemies that fly, float or swim do not have a moving outline
+        for kind in [
+            EnemyKind::FlyingShell,
+            EnemyKind::Fish,
+            EnemyKind::Squid,
+            EnemyKind::Cloud,
+            EnemyKind::LavaBall,
+            EnemyKind::FireBar,
+        ] {
+            assert!(!kind.has_moving_outline());
+            let mut app = play_with(kind);
+            app.update();
+            assert_eq!(count::<MovingOutline>(&mut app), 0, "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn a_shell_has_the_moving_outline_of_a_shell() {
+        let mut app = play_with(EnemyKind::Beetle);
+        jump_on_enemy(&mut app);
+        let (enemy, _) = enemy(&mut app);
+        assert_eq!(moving_outline(&enemy), Some(MovingSprite::BeetleShell));
+        let mut shell = Enemy::new(EnemyKind::FlyingShell);
+        shell.state = EnemyState::Sliding;
+        assert_eq!(moving_outline(&shell), Some(MovingSprite::ShellEnemyShell));
+        assert_eq!(moving_outline(&Enemy::new(EnemyKind::FlyingShell)), None);
     }
 
     #[test]

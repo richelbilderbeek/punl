@@ -48,12 +48,68 @@ pub enum Thing {
     ExtraLife,
     PlantEnemy,
     Enemy(crate::enemies::EnemyKind),
+    /// An enemy that hides in its shell, or slides as a shell
+    Shell(crate::enemies::EnemyKind),
     Thrown(crate::enemies::Thrown),
 }
 
-/// The color of the outline of a side of a thing, as in its image
+/// The shells of enemies that hide in their shell
+const SHELL_ENEMY_SHELL_SVG: &str = include_str!("../assets/sprites/shell_enemy_shell.svg");
+const BEETLE_ENEMY_SHELL_SVG: &str = include_str!("../assets/sprites/beetle_enemy_shell.svg");
+
+/// The image of an enemy, of which the Ardean View sees the outline, if it is one
+fn outline_svg(thing: Thing) -> Option<&'static str> {
+    match thing {
+        Thing::WalkEnemy | Thing::Enemy(_) | Thing::Thrown(_) => thing_svg(thing),
+        Thing::Shell(crate::enemies::EnemyKind::Beetle) => Some(BEETLE_ENEMY_SHELL_SVG),
+        Thing::Shell(_) => Some(SHELL_ENEMY_SHELL_SVG),
+        _ => None,
+    }
+    .filter(|_| thing != Thing::Enemy(crate::enemies::EnemyKind::FireBar))
+}
+
+/// The outlines of the enemies, read from their images only once
+static OUTLINES: std::sync::LazyLock<
+    std::sync::Mutex<std::collections::HashMap<usize, &'static [crate::outline::Segment]>>,
+> = std::sync::LazyLock::new(Default::default);
+
+/// The lines of the outline of an enemy, as the Ardean View sees these.
+/// Items, plants and fire bars are seen as boxes instead
+pub fn thing_outline(thing: Thing) -> Option<&'static [crate::outline::Segment]> {
+        todo!()
+    }
+
+/// The color of the outline of a side of a thing, as in its image.
+/// For an enemy, its flattest line is its horizontal side, its steepest line its vertical side
 pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
-    let svg = match thing {
+    let svg = thing_svg(thing)?;
+    let parsed;
+    let segments = match thing_outline(thing) {
+        Some(segments) => Some(segments),
+        None if svg.contains("class=\"segment\"") => {
+            parsed = crate::outline::outline_segments(svg);
+            Some(parsed.as_slice())
+        }
+        None => None,
+    };
+    if let Some(segments) = segments {
+        let steepness = |segment: &&crate::outline::Segment| segment.steepness();
+        let segment = match side {
+            Side::Horizontal => segments
+                .iter()
+                .min_by(|a, b| steepness(a).total_cmp(&steepness(b))),
+            Side::Vertical => segments
+                .iter()
+                .max_by(|a, b| steepness(a).total_cmp(&steepness(b))),
+        };
+        return segment.map(|segment| segment.color);
+    }
+    outline_color(svg.split("<g ").nth(1)?, side)
+}
+
+/// The image of a thing
+fn thing_svg(thing: Thing) -> Option<&'static str> {
+    Some(match thing {
         Thing::WalkEnemy => WALK_ENEMY_SVG,
         Thing::Cross => CROSS_SVG,
         Thing::Star => STAR_SVG,
@@ -74,8 +130,8 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
         Thing::Enemy(crate::enemies::EnemyKind::Boss) => BOSS_ENEMY_SVG,
         Thing::Thrown(crate::enemies::Thrown::Hammer) => HAMMER_SVG,
         Thing::Thrown(crate::enemies::Thrown::BossFire) => BOSS_FIRE_SVG,
-    };
-    outline_color(svg.split("<g ").nth(1)?, side)
+        Thing::Shell(_) => return outline_svg(thing),
+    })
 }
 
 /// Marks the Ardean View
@@ -269,9 +325,13 @@ pub fn color_seen(
         .map(|(tile, side, distance)| (distance, tile_color(tile, side)));
     let thing = things
         .iter()
-        .filter_map(|&(center, thing)| {
-            box_hit(origin, direction, center, Vec2::splat(TILE_SIZE / 2.0))
-                .map(|(distance, side)| (distance, thing_color(thing, side)))
+        .filter_map(|&(center, thing)| match thing_outline(thing) {
+            Some(segments) => {
+                crate::outline::outline_hit(segments, origin, direction, center, TILE_SIZE)
+                    .map(|(distance, color)| (distance, Some(color)))
+            }
+            None => box_hit(origin, direction, center, Vec2::splat(TILE_SIZE / 2.0))
+                .map(|(distance, side)| (distance, thing_color(thing, side))),
         })
         .filter(|&(distance, _)| distance <= max_distance)
         .min_by(|a, b| a.0.total_cmp(&b.0));
@@ -415,7 +475,18 @@ fn update_ardean_view(
                     enemy
                         .parts(body)
                         .into_iter()
-                        .map(|part| (part.position, Thing::Enemy(enemy.kind)))
+                        .map(|part| {
+                            let thing = if matches!(
+                                enemy.state,
+                                crate::enemies::EnemyState::InShell
+                                    | crate::enemies::EnemyState::Sliding
+                            ) {
+                                Thing::Shell(enemy.kind)
+                            } else {
+                                Thing::Enemy(enemy.kind)
+                            };
+                            (part.position, thing)
+                        })
                         .collect::<Vec<_>>()
                 }))
                 .chain(
@@ -673,16 +744,15 @@ mod tests {
         level.set_tile(8, 5, Tile::Brick);
         let origin = center_of(4, 5);
         let enemy = center_of(6, 5);
-        assert_eq!(
-            color_seen(
-                &level,
-                &[(enemy, Thing::WalkEnemy)],
-                origin,
-                Vec2::X,
-                1000.0
-            ),
-            thing_color(Thing::WalkEnemy, Side::Vertical)
-        );
+        let seen = color_seen(
+            &level,
+            &[(enemy, Thing::WalkEnemy)],
+            origin,
+            Vec2::X,
+            1000.0,
+        )
+        .unwrap();
+        assert!(outline_colors(Thing::WalkEnemy).contains(&seen));
         // Without the enemy, the brick is seen
         assert_eq!(
             color_seen(&level, &[], origin, Vec2::X, 1000.0),
@@ -700,6 +770,85 @@ mod tests {
             ),
             tile_color(Tile::Brick, Side::Vertical)
         );
+    }
+
+    /// The colors of the lines of the outline of a thing
+    fn outline_colors(thing: Thing) -> Vec<Color> {
+        thing_outline(thing)
+            .unwrap()
+            .iter()
+            .map(|segment| segment.color)
+            .collect()
+    }
+
+    #[test]
+    fn the_ardean_view_sees_the_outlines_of_enemies_at_any_angle() {
+        let level = empty_level();
+        let origin = center_of(2, 5);
+        let enemy = center_of(6, 5);
+        for thing in [
+            Thing::WalkEnemy,
+            Thing::Enemy(crate::enemies::EnemyKind::Shell),
+            Thing::Enemy(crate::enemies::EnemyKind::Boss),
+            Thing::Shell(crate::enemies::EnemyKind::Beetle),
+            Thing::Thrown(crate::enemies::Thrown::Hammer),
+        ] {
+            let mut seen = Vec::new();
+            for step in -20..=20 {
+                let direction = (enemy + Vec2::new(0.0, step as f32 * 0.4)) - origin;
+                if let Some(color) =
+                    color_seen(&level, &[(enemy, thing)], origin, direction, 1000.0)
+                {
+                    assert!(outline_colors(thing).contains(&color), "{thing:?}");
+                    if !seen.contains(&color) {
+                        seen.push(color);
+                    }
+                }
+            }
+            // Slanted lines are seen in colors between the lighter and the darker color
+            assert!(seen.len() >= 3, "{thing:?}");
+        }
+    }
+
+    #[test]
+    fn the_ardean_view_does_not_see_an_enemy_where_its_outline_is_not() {
+        // The top corners of the walk_enemy are outside of its outline
+        let level = empty_level();
+        let enemy = center_of(6, 5);
+        let origin = enemy + Vec2::new(-40.0, 7.5);
+        assert_eq!(
+            color_seen(
+                &level,
+                &[(enemy, Thing::WalkEnemy)],
+                origin,
+                Vec2::X,
+                1000.0
+            ),
+            None
+        );
+    }
+
+    #[test]
+    fn a_line_of_an_enemy_outline_is_darker_when_steeper() {
+        for thing in [
+            Thing::WalkEnemy,
+            Thing::Enemy(crate::enemies::EnemyKind::Fish),
+        ] {
+            let vertical = thing_color(thing, Side::Vertical).unwrap();
+            let horizontal = thing_color(thing, Side::Horizontal).unwrap();
+            let steepest = thing_outline(thing)
+                .unwrap()
+                .iter()
+                .max_by(|a, b| a.steepness().total_cmp(&b.steepness()))
+                .unwrap()
+                .color;
+            assert_eq!(vertical, steepest);
+            assert_ne!(vertical, horizontal);
+        }
+        // Items and fire bars are seen as boxes
+        assert!(thing_outline(Thing::Cross).is_none());
+        assert!(thing_outline(Thing::Enemy(crate::enemies::EnemyKind::FireBar)).is_none());
+        assert!(thing_outline(Thing::PlantEnemy).is_none());
     }
 
     #[test]

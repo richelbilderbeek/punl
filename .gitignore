@@ -10,3 +10,4 @@ wordlist.dic
 /docs/web/game/
 /docs/web/assets/
 /docs/code/
+__pycache__/

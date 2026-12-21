@@ -369,6 +369,7 @@ pub fn spawn_level(
             DespawnOnExit(state),
             ChildOf(regular_view),
             WalkEnemy { direction: -1.0 },
+            crate::enemies::MovingOutline::default(),
             Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
             sprite_of(&assets.walk_enemy),
             Transform::from_translation(tile_center(&level, column, row).extend(1.0)),
@@ -1290,6 +1291,33 @@ mod tests {
             .world_mut()
             .query_filtered::<&Transform, With<MainCamera>>();
         query.single(app.world()).unwrap().translation.truncate()
+    }
+
+    #[test]
+    fn a_walk_enemy_has_a_moving_outline() {
+        let mut app = play(&small_level());
+        // Near the player, so that it walks
+        let player = player_body(&mut app);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&mut Body, With<WalkEnemy>>();
+        query.single_mut(app.world_mut()).unwrap().position.x = player.position.x + 4.0 * TILE_SIZE;
+        for _ in 0..30 {
+            app.update();
+        }
+        let (outline, image) = {
+            let (outline, sprite) = app
+                .world_mut()
+                .query_filtered::<(&crate::enemies::MovingOutline, &Sprite), With<WalkEnemy>>()
+                .single(app.world())
+                .unwrap();
+            (*outline, sprite.image.clone())
+        };
+        // It walks to the left, so its outline moves counter-clockwise
+        assert!(outline.distance < 0.0);
+        let frames = &app.world().resource::<GameAssets>().moving_outline_frames
+            [crate::enemies::MovingSprite::WalkEnemy as usize];
+        assert_eq!(image, frames[track_frame(outline.distance)]);
     }
 
     #[test]

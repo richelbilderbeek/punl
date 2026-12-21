@@ -53,6 +53,8 @@ pub struct GameAssets {
     /// The animation frames of player 2, Drabk, and of Drabk filled in
     pub player_2_frames: Vec<Handle<Image>>,
     pub player_2_solid_frames: Vec<Handle<Image>>,
+    /// The animation frames of the enemies with a moving outline, per `MovingSprite`
+    pub moving_outline_frames: Vec<Vec<Handle<Image>>>,
     /// The song played when the player died
     pub death_music: Handle<AudioSource>,
     /// The sound played when the player is hit, yet invincible
@@ -106,15 +108,13 @@ pub fn player_track_svg(distance: f32) -> String {
 /// An image with a track, with its track moved along the outline over a distance.
 /// A positive distance moves the track clockwise
 pub fn track_svg(source: &str, distance: f32) -> String {
-    // Adding 0.0 turns -0.0 into 0.0
-    let offsets = [
-        (-distance).rem_euclid(track_period()) + 0.0,
-        (TRACK_DASH - distance).rem_euclid(track_period()) + 0.0,
-    ];
     let mut parts = source.split("stroke-dashoffset=\"");
     let mut svg = parts.next().unwrap().to_string();
-    for (part, offset) in parts.zip(offsets) {
-        let rest = part.split_once('"').unwrap().1;
+    for part in parts {
+        let (offset, rest) = part.split_once('"').unwrap();
+        let offset: f32 = offset.parse().unwrap();
+        // Adding 0.0 turns -0.0 into 0.0
+        let offset = (offset - distance).rem_euclid(track_period()) + 0.0;
         svg += &format!("stroke-dashoffset=\"{offset}\"{rest}");
     }
     svg
@@ -128,14 +128,28 @@ pub fn track_frame(distance: f32) -> usize {
 
 /// All animation frames of an image with a track, drawn
 fn draw_track_frames(source: &str) -> Vec<Image> {
+    draw_track_frames_at(source, PLAYER_SVG_SCALE)
+}
+
+/// All animation frames of an image with a track, drawn with `scale` pixels per SVG unit
+fn draw_track_frames_at(source: &str, scale: f32) -> Vec<Image> {
     (0..TRACK_FRAMES)
         .map(|frame| {
             let distance = frame as f32 * track_period() / TRACK_FRAMES as f32;
             let svg = track_svg(source, distance);
-            svg_to_image(svg.as_bytes(), PLAYER_SVG_SCALE).expect("The image is valid")
+            svg_to_image(svg.as_bytes(), scale).expect("The image is valid")
         })
         .collect()
 }
+
+/// The animation frames of the enemies with a moving outline, drawn only once
+static MOVING_OUTLINE_IMAGES: std::sync::LazyLock<Vec<Vec<Image>>> =
+    std::sync::LazyLock::new(|| {
+        crate::enemies::MovingSprite::ALL
+            .iter()
+            .map(|sprite| draw_track_frames_at(sprite.svg(), SVG_SCALE))
+            .collect()
+    });
 
 /// The animation frames of the player and the cross, drawn only once
 static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 5]> = std::sync::LazyLock::new(|| {
@@ -201,6 +215,15 @@ pub fn load_assets(
         player_solid_frames: track_frames(2, &mut images),
         player_2_frames: track_frames(3, &mut images),
         player_2_solid_frames: track_frames(4, &mut images),
+        moving_outline_frames: MOVING_OUTLINE_IMAGES
+            .iter()
+            .map(|frames| {
+                frames
+                    .iter()
+                    .map(|image| images.add(image.clone()))
+                    .collect()
+            })
+            .collect(),
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),
@@ -375,7 +398,7 @@ mod tests {
     #[test]
     fn sprites_have_thick_outlines() {
         // The player has a thin track instead
-        for path in ["assets/levels/tileset.svg", "assets/sprites/walk_enemy.svg"] {
+        for path in ["assets/levels/tileset.svg"] {
             let svg = std::fs::read_to_string(path).unwrap();
             let widths: Vec<f32> = attribute_values(&svg, "stroke-width")
                 .iter()
@@ -398,8 +421,11 @@ mod tests {
                 .split("</g>")
                 .next()
                 .unwrap();
-            // At most a horizontal and a vertical part, without anything filled
-            assert!(content.matches('<').count() <= 2, "{tile}");
+            // At most a horizontal and a vertical part, without anything filled.
+            // The tiles of enemies are their outlines, of which every line has its own color
+            if !content.contains("class=\"segment\"") {
+                assert!(content.matches('<').count() <= 2, "{tile}");
+            }
             assert!(tile.contains(r#"fill="none""#), "{tile}");
         }
     }
@@ -457,22 +483,6 @@ mod tests {
             images.get(&assets.player_frames[0]).unwrap().width(),
             16 * PLAYER_SVG_SCALE as u32
         );
-    }
-
-    #[test]
-    fn walk_enemy_is_made_of_horizontal_and_vertical_lines() {
-        let svg = std::fs::read_to_string("assets/sprites/walk_enemy.svg").unwrap();
-        for path in attribute_values(&svg, "d") {
-            for line in path.split('M').filter(|line| !line.trim().is_empty()) {
-                let numbers: Vec<f32> = line
-                    .replace('L', " ")
-                    .split_whitespace()
-                    .map(|number| number.parse().unwrap())
-                    .collect();
-                let (x1, y1, x2, y2) = (numbers[0], numbers[1], numbers[2], numbers[3]);
-                assert!(x1 == x2 || y1 == y2, "{line}");
-            }
-        }
     }
 
     #[test]
@@ -631,37 +641,93 @@ mod tests {
     ];
 
     #[test]
-    fn enemies_are_blocky_with_darker_vertical_lines_and_darker_than_blocks() {
+    fn enemies_are_original_outlines_at_any_angle_darker_when_steeper_and_darker_than_blocks() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         // The lighter color of every block
         let block_brightness = tileset
             .split("<g ")
             .skip(1)
-            .filter(|group| {
-                group.contains("class=\"horizontal\"")
-                    && !group.split('"').nth(1).unwrap().ends_with("_enemy")
-            })
+            .filter(|group| group.contains("class=\"horizontal\""))
             .map(|group| brightness(&attribute_values(group, "stroke")[1]))
             .fold(f32::MAX, f32::min);
-        for enemy in ENEMIES {
-            let svg = std::fs::read_to_string(format!("assets/sprites/{enemy}.svg")).unwrap();
-            let strokes = attribute_values(&svg, "stroke");
-            let (vertical, horizontal) = (&strokes[0], &strokes[1]);
-            assert!(brightness(vertical) < brightness(horizontal), "{enemy}");
+        let names = ENEMIES.into_iter().chain([
+            "walk_enemy",
+            "shell_enemy_shell",
+            "beetle_enemy_shell",
+            "hammer",
+            "boss_fire",
+        ]);
+        for name in names {
+            let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
+            let segments = crate::outline::outline_segments(&svg);
+            assert!(segments.len() > 4, "{name}");
+            // One outline: every line starts where the previous one ends
+            for (previous, segment) in segments.iter().zip(segments.iter().cycle().skip(1)) {
+                assert!(previous.end.distance(segment.start) < 0.001, "{name}");
+            }
+            // Lines at any angle, not only horizontal and vertical
             assert!(
-                brightness(horizontal) < block_brightness,
-                "{enemy} {horizontal} {block_brightness}"
+                segments
+                    .iter()
+                    .any(|segment| segment.steepness() > 0.1 && segment.steepness() < 0.9),
+                "{name}"
             );
-            for path in attribute_values(&svg, "d") {
-                for line in path.split('M').filter(|line| !line.trim().is_empty()) {
-                    let numbers: Vec<f32> = line
-                        .replace('L', " ")
-                        .split_whitespace()
-                        .map(|number| number.parse().unwrap())
-                        .collect();
-                    assert!(numbers[0] == numbers[2] || numbers[1] == numbers[3]);
+            // The steeper the line, the darker, and all darker than blocks
+            let shade = |segment: &crate::outline::Segment| {
+                let color = segment.color.to_srgba();
+                color.red + color.green + color.blue
+            };
+            for a in &segments {
+                assert!(shade(a) < block_brightness, "{name}");
+                for b in &segments {
+                    if a.steepness() > b.steepness() + 0.01 {
+                        assert!(shade(a) <= shade(b) + 0.001, "{name}");
+                    }
                 }
             }
+        }
+    }
+
+    #[test]
+    fn walking_enemies_have_a_moving_outline_that_moves_like_the_track_of_the_player() {
+        for name in [
+            "walk_enemy",
+            "shell_enemy",
+            "beetle_enemy",
+            "spike_enemy",
+            "hammer_enemy",
+            "boss_enemy",
+            "shell_enemy_shell",
+            "beetle_enemy_shell",
+        ] {
+            let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
+            let offsets = attribute_values(&svg, "stroke-dashoffset");
+            assert_eq!(
+                offsets.len(),
+                crate::outline::outline_segments(&svg).len(),
+                "{name}"
+            );
+            // Moving the track moves every dash along the outline
+            let moved = attribute_values(&track_svg(&svg, 1.0), "stroke-dashoffset");
+            for (offset, moved) in offsets.iter().zip(moved) {
+                let offset: f32 = offset.parse().unwrap();
+                let moved: f32 = moved.parse().unwrap();
+                assert!(((offset - 1.0).rem_euclid(track_period()) - moved).abs() < 0.001);
+            }
+        }
+        // Enemies that fly, float or swim do not have a moving outline
+        for name in [
+            "flying_shell_enemy",
+            "fish_enemy",
+            "squid_enemy",
+            "cloud_enemy",
+            "bullet_enemy",
+            "lava_ball_enemy",
+            "fire_bar_enemy",
+            "plant_enemy",
+        ] {
+            let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
+            assert!(!svg.contains("stroke-dashoffset"), "{name}");
         }
     }
 

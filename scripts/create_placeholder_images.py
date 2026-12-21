@@ -11,6 +11,8 @@ Usage, from the root of the repository:
     python3 scripts/create_placeholder_images.py
 """
 
+from enemy_outlines import OUTLINES, enemy_svg, tile_shapes
+
 SIZE = 16
 STROKE = 'fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"'
 
@@ -19,39 +21,6 @@ PLAYER = (
     '<path d="M6 1 L10 1 L10 5.5 L13.5 8.5 L12.5 10 L10 8.5 L10 10.5 L11.5 15 '
     'L9 15 L8 12 L7 15 L4.5 15 L6 10.5 L6 8.5 L3.5 10 L2.5 8.5 L6 5.5 Z"/>'
 )
-
-# The walk_enemy is made of horizontal and vertical lines only.
-# These are the corners of its outline, going around
-WALK_ENEMY_CORNERS = [
-    (4, 2), (12, 2), (12, 4), (14, 4), (14, 10), (11, 10), (11, 12), (13, 12), (13, 14),
-    (9, 14), (9, 12), (7, 12), (7, 14), (3, 14), (3, 12), (5, 12), (5, 10), (2, 10), (2, 4), (4, 4),
-]
-
-# Enemies have their own colors: purple.
-# Like all sprites, their vertical lines are darker than their horizontal lines,
-# as vertical lines are more dangerous: these indicate cliffs
-WALK_ENEMY_COLOR = "#6018a0"
-WALK_ENEMY_HORIZONTAL_COLOR = "#9030d0"
-
-
-def split_outline(corners):
-    """The horizontal and the vertical lines of a closed outline, as SVG path data"""
-    horizontal, vertical = [], []
-    for (x1, y1), (x2, y2) in zip(corners, corners[1:] + corners[:1]):
-        line = f"M{x1} {y1} L{x2} {y2}"
-        (horizontal if y1 == y2 else vertical).append(line)
-    return " ".join(horizontal), " ".join(vertical)
-
-
-def walk_enemy_outline():
-    horizontal, vertical = split_outline(WALK_ENEMY_CORNERS)
-    return (
-        f'<path class="horizontal" stroke="{WALK_ENEMY_HORIZONTAL_COLOR}" stroke-linecap="square" d="{horizontal}"/>'
-        f'<path class="vertical" stroke-linecap="square" d="{vertical}"/>'
-    )
-
-
-WALK_ENEMY = walk_enemy_outline()
 
 def lighter(color, amount=0.35):
     """A lighter version of a color such as '#c06020', mixed with white"""
@@ -87,7 +56,7 @@ TILES = [
     ("pipe_left", "#00a800", outline("#00a800", None, "M3 0 L3 16")),
     ("pipe_right", "#007850", outline("#007850", None, "M13 0 L13 16")),
     ("player_start", "#ff40ff", PLAYER),
-    ("walk_enemy", WALK_ENEMY_COLOR, WALK_ENEMY),
+    ("walk_enemy", OUTLINES["walk_enemy"][0], tile_shapes("walk_enemy")),
     ("finish", "#d8d8d8", outline("#d8d8d8", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
     # Question blocks with something in them look almost the same as a question block
     ("power_up_block", "#e0b400", outline("#e0b400", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
@@ -221,200 +190,6 @@ def with_track(shape, colors=("#ff3030", "#ffd0d0")):
     return thick + "\n" + thin
 
 
-# Enemy sprites: each one is a grid of cells ('#'), outlined with horizontal and vertical lines.
-# The vertical lines are darker than the horizontal lines, and enemies are darker than blocks.
-ENEMIES = {
-    # name: (vertical color, horizontal color, rows of cells, where '#' is a cell)
-    "shell_enemy": ("#2a8a2a", "#40b040", [
-        "...##...",
-        "..####..",
-        "..##.#..",
-        "...##...",
-        ".######.",
-        "########",
-        "########",
-        ".######.",
-        "..#..#..",
-        ".##..##.",
-    ]),
-    "beetle_enemy": ("#304080", "#4a60b0", [
-        "..####..",
-        ".######.",
-        "########",
-        "########",
-        "#.####.#",
-        ".##..##.",
-    ]),
-    "flying_shell_enemy": ("#a02020", "#d04040", [
-        "##..##..",
-        "###.##..",
-        ".####...",
-        "...##...",
-        ".######.",
-        "########",
-        "########",
-        ".######.",
-        "..#..#..",
-        ".##..##.",
-    ]),
-    "plant_enemy": ("#a02040", "#d04060", [
-        "##....##",
-        "###..###",
-        ".######.",
-        "..####..",
-        "...##...",
-        "...##...",
-        "#..##..#",
-        "##.##.##",
-        ".######.",
-        "...##...",
-        "...##...",
-    ]),
-    "hammer_enemy": ("#2a7a5a", "#40a080", [
-        "...###..",
-        "..#####.",
-        "..##.##.",
-        "#..###..",
-        "##.####.",
-        "#.######",
-        "..######",
-        "..#####.",
-        "..##.##.",
-        ".##..##.",
-    ]),
-    "cloud_enemy": ("#707020", "#a0a040", [
-        "...##...",
-        "..####..",
-        "..#..#..",
-        "..####..",
-        ".##..##.",
-        "########",
-        "########",
-        ".##..##.",
-    ]),
-    "spike_enemy": ("#b03010", "#e05030", [
-        "#..#..#.",
-        "########",
-        ".######.",
-        "########",
-        "########",
-        ".##..##.",
-    ]),
-    "fish_enemy": ("#c03030", "#f05050", [
-        "..####..#",
-        ".######.##",
-        "##.#######",
-        "#########.",
-        ".######.##",
-        "..####..#",
-    ]),
-    "squid_enemy": ("#505070", "#7878a0", [
-        "...##...",
-        "..####..",
-        ".######.",
-        ".######.",
-        ".#.##.#.",
-        ".######.",
-        "#.#..#.#",
-        "#.#..#.#",
-    ]),
-    "bullet_enemy": ("#404040", "#707070", [
-        "..######",
-        ".#######",
-        "##.#####",
-        "########",
-        "########",
-        "##.#####",
-        ".#######",
-        "..######",
-    ]),
-    "lava_ball_enemy": ("#c04000", "#f07020", [
-        "..####..",
-        ".######.",
-        "########",
-        "########",
-        "########",
-        ".######.",
-        "..#..#..",
-        "...##...",
-    ]),
-    "fire_bar_enemy": ("#b05000", "#e08020", [
-        "##.##.##.##.##.##",
-        "#################",
-    ]),
-    "boss_enemy": ("#406010", "#709030", [
-        ".#..#......#..#.",
-        ".##.##....##.##.",
-        "..#####..#####..",
-        "...##########...",
-        "..############..",
-        ".####.####.####.",
-        ".##############.",
-        "..############..",
-        "#.############.#",
-        "################",
-        "################",
-        "################",
-        ".##############.",
-        "..##.######.##..",
-        ".###..####..###.",
-        "####........####",
-    ]),
-}
-
-
-def without_holes(rows):
-    """The cells of the rows, where empty cells that are enclosed by cells are filled,
-    so that the shape has one outline only"""
-    width = max(len(row) for row in rows)
-    height = len(rows)
-    cells = {(x, y) for y, row in enumerate(rows) for x, cell in enumerate(row) if cell == "#"}
-    # Flood the empty cells from outside of the grid
-    outside = set()
-    todo = [(-1, -1)]
-    while todo:
-        x, y = todo.pop()
-        if (x, y) in outside or (x, y) in cells or not (-1 <= x <= width and -1 <= y <= height):
-            continue
-        outside.add((x, y))
-        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
-    return [(x, y) for x in range(width) for y in range(height) if (x, y) not in outside]
-
-
-def enemy_svg(vertical_color, horizontal_color, rows):
-    """An enemy, of which the outline is made of square cells"""
-    cell_size = 1.75
-    cells = without_holes(rows)
-    horizontal, vertical = cells_outline(cells, cell_size, 1)
-    width = max(len(row) for row in rows) * cell_size + 2
-    height = len(rows) * cell_size + 2
-    shapes = (
-        f'<path class="horizontal" stroke="{horizontal_color}" stroke-linecap="square" d="{horizontal}"/>'
-        f'<path class="vertical" stroke-linecap="square" d="{vertical}"/>'
-    )
-    body = group(vertical_color, shapes).replace('stroke-width="1.5"', 'stroke-width="0.75"')
-    return svg(f"{width:g}", f"{height:g}", body)
-
-
-# The shells of the enemies that hide in their shell after being jumped on:
-# a blocky dome, in the colors of the enemy
-SHELLS = {
-    "shell_enemy_shell": ("shell_enemy", [
-        "..####..",
-        ".######.",
-        "########",
-        "########",
-        "########",
-    ]),
-    "beetle_enemy_shell": ("beetle_enemy", [
-        "...##...",
-        ".######.",
-        "########",
-        "########",
-        "########",
-    ]),
-}
-
 # The enemies that can be put in a level have a tile in the tileset, that marks where they start
 ENEMY_TILES = [
     "shell_enemy", "beetle_enemy", "flying_shell_enemy", "spike_enemy",
@@ -422,53 +197,7 @@ ENEMY_TILES = [
     "hammer_enemy", "cloud_enemy", "boss_enemy",
 ]
 
-# What enemies throw: a hammer of the hammer_enemy, and the fire of the boss_enemy
-THROWN = {
-    "hammer": ("#505050", "#808080", [
-        "######",
-        "######",
-        "..##..",
-        "..##..",
-        "..##..",
-    ]),
-    "boss_fire": ("#c04010", "#e07030", [
-        "..####...",
-        "#########",
-        "#########",
-        "..####...",
-    ]),
-}
-
-
-def enemy_tile(name):
-    """The tile of an enemy: its outline, made smaller to fit in a tile"""
-    vertical_color, horizontal_color, rows = ENEMIES[name]
-    cells = without_holes(rows)
-    width = max(len(row) for row in rows)
-    cell_size = 14 / max(width, len(rows))
-    # Center the enemy in the tile
-    x_offset = 1 + (14 - width * cell_size) / 2
-    y_offset = 1 + (14 - len(rows) * cell_size) / 2
-    horizontal, vertical = cells_outline(cells, cell_size, 0)
-
-    def moved(path):
-        """Move every point of a path by the offsets"""
-        parts = path.split()
-        result = []
-        for index, part in enumerate(parts):
-            command, number = part[0] if part[0] in "ML" else "", part.lstrip("ML")
-            offset = x_offset if (index % 2 == 0) else y_offset
-            result.append(f"{command}{float(number) + offset:.3g}")
-        return " ".join(result)
-
-    shapes = (
-        f'<path class="horizontal" stroke="{horizontal_color}" d="{moved(horizontal)}"/>'
-        f'<path class="vertical" d="{moved(vertical)}"/>'
-    )
-    return (name, vertical_color, shapes)
-
-
-TILES.extend(enemy_tile(name) for name in ENEMY_TILES)
+TILES.extend((name, OUTLINES[name][0], tile_shapes(name)) for name in ENEMY_TILES)
 
 
 # In level design, with Tiled, tiles show what they will be in the game:
@@ -511,7 +240,6 @@ def main():
     player_1 = svg(SIZE, SIZE, with_track(PLAYER))
     player_2 = svg(SIZE, SIZE, with_track(PLAYER, ("#20c020", "#c0ffc0")))
     cross = svg(SIZE, SIZE, with_track(CROSS))
-    walk_enemy = svg(SIZE, SIZE, group(WALK_ENEMY_COLOR, WALK_ENEMY))
     write("assets/levels/tileset.svg", svg(SIZE * len(TILES), SIZE, tiles))
     design_tiles = "\n".join(
         group(color, design_tile(name, color, shapes), index * SIZE, name)
@@ -520,7 +248,6 @@ def main():
     write("assets/levels/tileset_design.svg", svg(SIZE * len(TILES), SIZE, design_tiles))
     write("assets/sprites/player_1.svg", player_1)
     write("assets/sprites/player_2.svg", player_2)
-    write("assets/sprites/walk_enemy.svg", walk_enemy)
     write("assets/sprites/cross.svg", cross)
     star = group(STAR_COLOR, star_outline()).replace('stroke-width="1.5"', 'stroke-width="0.75"')
     write("assets/sprites/star.svg", svg(SIZE, SIZE, star))
@@ -533,13 +260,10 @@ def main():
     write("assets/sprites/player_1_solid.svg", svg(SIZE, SIZE, player_1_solid))
     player_2_solid = f'<g fill="#187018">{PLAYER}</g>\n' + with_track(PLAYER, ("#20c020", "#c0ffc0"))
     write("assets/sprites/player_2_solid.svg", svg(SIZE, SIZE, player_2_solid))
-    for name, (vertical_color, horizontal_color, rows) in ENEMIES.items():
-        write(f"assets/sprites/{name}.svg", enemy_svg(vertical_color, horizontal_color, rows))
-    for name, (vertical_color, horizontal_color, rows) in THROWN.items():
-        write(f"assets/sprites/{name}.svg", enemy_svg(vertical_color, horizontal_color, rows))
-    for name, (enemy, rows) in SHELLS.items():
-        vertical_color, horizontal_color, _ = ENEMIES[enemy]
-        write(f"assets/sprites/{name}.svg", enemy_svg(vertical_color, horizontal_color, rows))
+    # The enemies, their shells, and what they throw
+    for name in OUTLINES:
+        write(f"assets/sprites/{name}.svg", enemy_svg(name))
+
 
 if __name__ == "__main__":
     main()
