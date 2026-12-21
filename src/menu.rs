@@ -234,28 +234,49 @@ fn spawn_menu(
                     },
                 ))
                 .with_children(|column| {
-                    for (item, label) in MenuItem::ALL.into_iter().zip(labels) {
-                        column
-                            .spawn((
-                                Button,
-                                Hovered::default(),
-                                MenuButton(item),
-                                Node {
-                                    width: px(480),
-                                    height: px(88),
-                                    border: UiRect::all(px(3)),
-                                    justify_content: JustifyContent::Center,
-                                    align_items: AlignItems::Center,
-                                    ..default()
-                                },
-                                BorderColor::all(NORMAL_COLOR),
-                            ))
-                            .with_children(|button| {
-                                button.spawn(label);
-                            });
-                    }
+                    let mut labels = labels.into_iter();
+                    // 'Start' is wide, the others are next to each other below it
+                    let start = labels.next().unwrap();
+                    column
+                        .spawn(menu_button(MenuItem::Start, px(480)))
+                        .with_children(|button| {
+                            button.spawn(start);
+                        });
+                    column
+                        .spawn(Node {
+                            flex_direction: FlexDirection::Row,
+                            column_gap: px(8),
+                            ..default()
+                        })
+                        .with_children(|row| {
+                            for (item, label) in MenuItem::ALL.into_iter().skip(1).zip(labels) {
+                                row.spawn(menu_button(item, Val::Auto))
+                                    .with_children(|button| {
+                                        button.spawn(label);
+                                    });
+                            }
+                        });
                 });
         });
+}
+
+/// A button of the main menu, as wide as given
+fn menu_button(item: MenuItem, width: Val) -> impl Bundle {
+    (
+        Button,
+        Hovered::default(),
+        MenuButton(item),
+        Node {
+            width,
+            height: px(88),
+            padding: UiRect::horizontal(px(6)),
+            border: UiRect::all(px(3)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        BorderColor::all(NORMAL_COLOR),
+    )
 }
 
 /// The hint flies from the right of the screen to the left, then starts again
