@@ -2,8 +2,8 @@
 
 use crate::app_state::{AppState, return_to_menu, screen};
 use crate::assets::GameAssets;
+use crate::key_text::key_text;
 use crate::music::Music;
-use crate::svg::outlined_text;
 use bevy::prelude::*;
 
 /// The text on the 'Game Won' screen
@@ -11,7 +11,7 @@ pub const GAME_WON_TEXT: &str = "Game Won!
 
 You have beaten Super Ardean Brothers!
 
-Press Enter to go back to the menu";
+Press [Enter] to go back to the menu";
 
 /// Marks the text on the 'Game Won' screen
 #[derive(Component)]
@@ -37,7 +37,7 @@ fn spawn_game_won(
     mut images: ResMut<Assets<Image>>,
     assets: Res<GameAssets>,
 ) {
-    let text = outlined_text(&mut images, GAME_WON_TEXT, 32.0);
+    let text = key_text(&mut images, GAME_WON_TEXT, 32.0);
     commands
         .spawn(screen(AppState::GameWon, Color::BLACK))
         .with_children(|parent| {

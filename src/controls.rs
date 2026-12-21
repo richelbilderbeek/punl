@@ -5,6 +5,7 @@
 //! Escape goes back to the menu.
 
 use crate::app_state::{AppState, screen};
+use crate::key_text::{Part, parts_text};
 use crate::menu::{NORMAL_COLOR, SELECTED_COLOR};
 use crate::svg::outlined_text;
 use bevy::prelude::*;
@@ -104,12 +105,25 @@ pub struct ControlsScreen {
     pub waiting_for_key: bool,
 }
 
-/// The text shown for an action on the 'Controls' screen
+/// The text shown for an action on the 'Controls' screen,
+/// with its key between square brackets
 pub fn action_text(bindings: &KeyBindings, action: Action, waiting: bool) -> String {
     if waiting {
         format!("{}: press a key", action.name())
     } else {
-        format!("{}: {}", action.name(), key_name(bindings.key(action)))
+        format!("{}: [{:?}]", action.name(), bindings.key(action))
+    }
+}
+
+/// What is shown for an action on the 'Controls' screen: its name and an image of its key
+fn action_parts(bindings: &KeyBindings, action: Action, waiting: bool) -> Vec<Part> {
+    if waiting {
+        vec![Part::Text(format!("{}: press a key", action.name()))]
+    } else {
+        vec![
+            Part::Text(format!("{}:", action.name())),
+            Part::Key(bindings.key(action)),
+        ]
     }
 }
 
@@ -140,10 +154,11 @@ fn action_line(
     waiting: bool,
 ) -> impl Bundle {
     let text = action_text(bindings, action, waiting);
-    let image = crate::svg::outlined_text_image(&text, 32.0, crate::svg::TEXT_COLOR);
-    (
-        crate::svg::OutlinedText(text),
-        ImageNode::new(images.add(image)),
+    parts_text(
+        images,
+        vec![action_parts(bindings, action, waiting)],
+        &text,
+        32.0,
     )
 }
 
@@ -154,7 +169,7 @@ fn spawn_controls(
 ) {
     commands.insert_resource(ControlsScreen::default());
     let title = outlined_text(&mut images, "Controls", 48.0);
-    let hint = outlined_text(&mut images, "Enter: change key, Escape: back", 24.0);
+    let hint = crate::key_text::key_text(&mut images, "[Enter]: change key, [Escape]: back", 24.0);
     let mut lines = Vec::new();
     for action in Action::ALL {
         lines.push(action_line(&mut images, &bindings, action, false));
@@ -240,6 +255,7 @@ fn show_controls(
             if texts.get(child).is_ok_and(|shown| shown.0 != text) {
                 commands
                     .entity(child)
+                    .despawn_related::<Children>()
                     .insert(action_line(&mut images, &bindings, line.0, waiting));
             }
         }

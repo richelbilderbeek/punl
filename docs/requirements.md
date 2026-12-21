@@ -46,7 +46,7 @@ Requirements that are no longer needed are removed.
 - [x] F2 zooms in and F3 zooms out
 - [x] F4 skips to the next level: it does the same as standing on a finish tile
 - [x] Escape goes back to the main menu
-- [ ] Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
+- [x] Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
   and on the website
 
@@ -67,8 +67,8 @@ Requirements that are no longer needed are removed.
 - [x] 'Quit' quits the game
 - [x] In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
   'A' shows the 'About' screen and 'Q' or Escape quits the game
-- [x] The first time the menu is shown, the text 'First time? Press F1' flies over it.
-  After pressing F1, the text 'Now press Enter to start the game :-)' flies instead
+- [x] The first time the menu is shown, the text 'First time? Press' and an image of the F1 key flies over it.
+  After pressing F1, 'Now press', an image of the Enter key, and 'to start the game :-)' fly instead
 - [x] All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
   bigger than the items of the menu. The Ardean View works the same as in the game,
   except that the character is invisible and flies.

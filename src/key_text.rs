@@ -89,16 +89,14 @@ enum Cap {
 /// What is on a key. Symbols are drawn in a 10 by 10 square
 fn cap(key: KeyCode) -> Cap {
     match key {
-        KeyCode::ArrowLeft => Cap::Symbol("M1 5 L5 1 L5 3.5 L9 3.5 L9 6.5 L5 6.5 L5 9 Z"),
-        KeyCode::ArrowRight => Cap::Symbol("M9 5 L5 1 L5 3.5 L1 3.5 L1 6.5 L5 6.5 L5 9 Z"),
-        KeyCode::ArrowUp => Cap::Symbol("M5 1 L9 5 L6.5 5 L6.5 9 L3.5 9 L3.5 5 L1 5 Z"),
-        KeyCode::ArrowDown => Cap::Symbol("M5 9 L9 5 L6.5 5 L6.5 1 L3.5 1 L3.5 5 L1 5 Z"),
+        KeyCode::ArrowLeft => Cap::Symbol("M9 5 L1 5 M4.5 1.5 L1 5 L4.5 8.5"),
+        KeyCode::ArrowRight => Cap::Symbol("M1 5 L9 5 M5.5 1.5 L9 5 L5.5 8.5"),
+        KeyCode::ArrowUp => Cap::Symbol("M5 9 L5 1 M1.5 4.5 L5 1 L8.5 4.5"),
+        KeyCode::ArrowDown => Cap::Symbol("M5 1 L5 9 M1.5 5.5 L5 9 L8.5 5.5"),
         KeyCode::ShiftLeft | KeyCode::ShiftRight => {
             Cap::Symbol("M5 1 L9.5 5.5 L7 5.5 L7 9 L3 9 L3 5.5 L0.5 5.5 Z")
         }
-        KeyCode::Enter | KeyCode::NumpadEnter => {
-            Cap::Symbol("M9 1 L9 6 L3 6 M4.5 4 L2 6 L4.5 8")
-        }
+        KeyCode::Enter | KeyCode::NumpadEnter => Cap::Symbol("M9 1 L9 6 L3 6 M4.5 4 L2 6 L4.5 8"),
         KeyCode::Space => Cap::Symbol("M1 5 L1 8 L9 8 L9 5"),
         KeyCode::Escape => Cap::Label("Esc".to_string()),
         _ => Cap::Label(crate::controls::key_name(key)),
@@ -112,12 +110,20 @@ pub fn key_svg(key: KeyCode, font_size: f32) -> String {
     let (width, inside) = match cap(key) {
         Cap::Symbol(path) => {
             // A space bar is wide, other keys are square
-            let width = if key == KeyCode::Space { 3.0 * height } else { height };
+            let width = if key == KeyCode::Space {
+                3.0 * height
+            } else {
+                height
+            };
             let scale = height * 0.6 / 10.0;
             let x = (width - 10.0 * scale) / 2.0;
             let y = height * 0.2;
             let stretch = if key == KeyCode::Space { 2.5 } else { 1.0 };
-            let x = if key == KeyCode::Space { (width - 10.0 * scale * stretch) / 2.0 } else { x };
+            let x = if key == KeyCode::Space {
+                (width - 10.0 * scale * stretch) / 2.0
+            } else {
+                x
+            };
             (
                 width,
                 format!(
@@ -166,7 +172,18 @@ fn part_image(part: &Part, font_size: f32) -> Image {
 /// A UI node that shows text as outlines, with keys written between square brackets
 /// shown as images of keys. The whole text is in its `OutlinedText`
 pub fn key_text(images: &mut Assets<Image>, text: &str, font_size: f32) -> impl Bundle + use<> {
-    parts_text(images, parse(text), text, font_size)
+    key_text_in(images, text, font_size, Node::default())
+}
+
+/// A key text in a UI node that places it, such as an absolutely positioned node.
+/// Its lines are put below each other, centered
+pub fn key_text_in(
+    images: &mut Assets<Image>,
+    text: &str,
+    font_size: f32,
+    node: Node,
+) -> impl Bundle + use<> {
+    parts_text_in(images, parse(text), text, font_size, node)
 }
 
 /// A UI node that shows lines of words and keys, of which the whole text is `text`
@@ -175,6 +192,17 @@ pub fn parts_text(
     lines: Vec<Vec<Part>>,
     text: &str,
     font_size: f32,
+) -> impl Bundle + use<> {
+    parts_text_in(images, lines, text, font_size, Node::default())
+}
+
+/// A UI node that shows lines of words and keys, in a UI node that places it
+fn parts_text_in(
+    images: &mut Assets<Image>,
+    lines: Vec<Vec<Part>>,
+    text: &str,
+    font_size: f32,
+    node: Node,
 ) -> impl Bundle + use<> {
     let rows: Vec<_> = lines
         .into_iter()
@@ -204,7 +232,7 @@ pub fn parts_text(
         Node {
             flex_direction: FlexDirection::Column,
             align_items: AlignItems::Center,
-            ..default()
+            ..node
         },
         Children::spawn(SpawnIter(rows.into_iter())),
     )
@@ -262,6 +290,11 @@ mod tests {
             assert!(!svg.contains("<text"), "{key:?} has no words");
             assert!(key_image(key, 32.0).width() > 0);
         }
+        // The up arrow and Shift look different
+        assert_ne!(
+            key_svg(KeyCode::ArrowUp, 32.0),
+            key_svg(KeyCode::ShiftLeft, 32.0)
+        );
         // Other keys show a short label
         assert!(key_svg(KeyCode::Escape, 32.0).contains(">Esc<"));
         assert!(key_svg(KeyCode::KeyJ, 32.0).contains(">J<"));
@@ -270,7 +303,9 @@ mod tests {
 
     #[test]
     fn the_space_bar_is_wider_than_other_keys() {
-        assert!(key_image(KeyCode::Space, 32.0).width() > 2 * key_image(KeyCode::Enter, 32.0).width());
+        assert!(
+            key_image(KeyCode::Space, 32.0).width() > 2 * key_image(KeyCode::Enter, 32.0).width()
+        );
     }
 
     #[test]

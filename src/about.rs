@@ -1,7 +1,7 @@
 //! The About screen.
 
 use crate::app_state::{AppState, return_to_menu, screen};
-use crate::svg::outlined_text;
+use crate::key_text::key_text;
 use bevy::prelude::*;
 
 /// The text on the About screen
@@ -11,15 +11,17 @@ A platformer inspired by a famous platform game,
 made with Rust and the Bevy game engine.
 
 Controls:
-Arrow keys or A and D: walk
-Space, W or Up: jump
-Q and E: zoom in and out
-Escape: back to the menu
+[ArrowLeft] [ArrowRight]: walk
+[Space]: jump
+[ShiftLeft]: run
+[F2] [F3]: zoom in and out
+[F4]: skip to the next level
+[Escape]: back to the menu
 
 Source code and license (GPL-3.0):
 https://github.com/richelbilderbeek/super_ardean_brothers
 
-Press Enter or Escape to go back";
+Press [Enter] or [Escape] to go back";
 
 /// Marks the text on the About screen
 #[derive(Component)]
@@ -35,7 +37,7 @@ impl Plugin for AboutPlugin {
 }
 
 fn spawn_about(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
-    let text = outlined_text(&mut images, ABOUT_TEXT, 22.0);
+    let text = key_text(&mut images, ABOUT_TEXT, 22.0);
     commands
         .spawn(screen(AppState::About, Color::NONE))
         .with_children(|parent| {
