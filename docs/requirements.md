@@ -522,7 +522,7 @@ The maps of all levels, from level 1 at the top:
   with how these relate: a type that has another type in it, and a type that implements a trait
   It is updated by the CI script that builds the website.
   The class diagram is big: the page has no side bars, and the diagram scrolls sideways
-- [ ] R13.14: The requirements show the maps of all levels, drawn by a CI script
+- [x] R13.14: The requirements show the maps of all levels, drawn by a CI script
 
 ## Release
 
@@ -531,4 +531,5 @@ The maps of all levels, from level 1 at the top:
 - [x] R14.2: Releases `v0.1` to `v0.9`
 - [x] R14.3: The version of the game in `Cargo.toml` matches the latest release,
   which the release workflow checks
-- [ ] R14.4: Release `v0.10`
+- [x] R14.4: Release `v0.10`
+- [ ] R14.5: Release `v0.11`

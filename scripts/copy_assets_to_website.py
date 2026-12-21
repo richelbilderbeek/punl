@@ -49,6 +49,44 @@ def main():
                     f'viewBox="0 0 {SIZE} {SIZE}">\n{tile}\n</svg>\n'
                 )
 
+    # The maps of all levels, for the requirements
+    with open("docs/sprites/level_maps.svg", "w") as file:
+        file.write(level_maps())
+
+
+def level_maps(level_count=16, scale=2):
+    """The maps of all levels, from level 1 at the top, as one SVG image.
+    Every tile is a square in the color of its tile in the tileset"""
+    with open("assets/levels/tileset.svg") as file:
+        tileset = file.read()
+    # The color of every tile, by its Tiled global tile ID
+    colors = {
+        index + 1: re.search(r'stroke="([^"]+)"', group).group(1)
+        for index, group in enumerate(re.findall(r'<g id="[^"]+"[^>]*>', tileset))
+    }
+    rows_svg = []
+    y = 0
+    width = 0
+    for number in range(1, level_count + 1):
+        with open(f"assets/levels/level_{number}.tmx") as file:
+            text = file.read()
+        data = re.search(r'<data encoding="csv">(.*?)</data>', text, re.DOTALL).group(1)
+        rows = [[int(tile) for tile in line.strip().strip(",").split(",")] for line in data.strip().split("\n")]
+        rows_svg.append(f'<text x="0" y="{y + 7 * scale}" fill="white" font-size="{6 * scale}">{number}</text>')
+        for row_index, row in enumerate(rows):
+            for column, tile in enumerate(row):
+                if tile:
+                    rows_svg.append(
+                        f'<rect x="{(column + 12) * scale}" y="{y + row_index * scale}" '
+                        f'width="{scale}" height="{scale}" fill="{colors[tile]}"/>'
+                    )
+        width = max(width, (len(rows[0]) + 12) * scale)
+        y += (len(rows) + 2) * scale
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{y}" viewBox="0 0 {width} {y}">\n'
+        f'<rect width="{width}" height="{y}" fill="black"/>\n' + "\n".join(rows_svg) + "\n</svg>\n"
+    )
+
 
 if __name__ == "__main__":
     main()

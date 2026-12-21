@@ -5,6 +5,19 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: the About screen, power-ups and 16 levels
+
+Changes:
+
+- The 'About' screen shows the game, its website, its license and how to go back
+- The game has 16 levels, each with at least 6 power-up blocks, 2 star blocks and 1 extra life block
+- The requirements show the maps of all levels
+- The Magic Mushroom replaces the cross
+
+The 'About' screen:
+
+![The 'About' screen](screenshots/2026-12-21_about/about.png)
+
 ## 2026-12-21: the screens of the game
 
 Changes:
