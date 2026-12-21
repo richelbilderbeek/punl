@@ -65,9 +65,12 @@ Requirements that are no longer needed are removed.
   After pressing F1, the text 'Now press Enter to start the game :-)' flies instead
 - [x] A walk_enemy walks left and right at the bottom of the main menu
 - [x] All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
-  bigger than the items of the menu. Each has at least one enemy that moves around,
-  so that the Ardean View changes. The 'Controls' screen has a pipe with a plant_enemy
-  in the bottom right corner
+  bigger than the items of the menu. The Ardean View works the same as in the game,
+  except that the character is invisible and flies.
+  Each menu screen has its own level, that matches its size,
+  with at least one enemy that moves, so that the Ardean View changes.
+  The level of the 'Controls' screen has a pipe with a plant_enemy in the bottom right corner.
+  As in the game, the regular view is only shown in debug mode
 
 ## Ardean View
 

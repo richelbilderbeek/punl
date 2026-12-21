@@ -321,7 +321,13 @@ pub fn in_a_menu(state: Option<Res<State<AppState>>>) -> bool {
 
 /// Show the level of a menu screen, seen by an invisible, flying character
 fn setup_menu_level(mut commands: Commands, assets: Res<GameAssets>, state: Res<State<AppState>>) {
-    todo!()
+    for (menu, name) in MENU_SCENES {
+        if menu == *state.get() {
+            let level =
+                Level::load(menu_level_path(name)).expect("The menu levels are part of the game");
+            spawn_level(&mut commands, &assets, level, menu, true);
+        }
+    }
 }
 
 /// Show a level, in a screen. A flying character is invisible, and does not move

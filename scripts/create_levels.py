@@ -71,12 +71,13 @@ LEVELS = {
 
 
 class Level:
-    def __init__(self, width):
+    def __init__(self, width, height=HEIGHT):
         self.width = width
-        self.tiles = [[EMPTY] * width for _ in range(HEIGHT)]
+        self.height = height
+        self.tiles = [[EMPTY] * width for _ in range(height)]
 
     def set(self, column, row, tile):
-        if 0 <= column < self.width and 0 <= row < HEIGHT:
+        if 0 <= column < self.width and 0 <= row < self.height:
             self.tiles[row][column] = tile
 
     def get(self, column, row):
@@ -85,7 +86,7 @@ class Level:
     def ground(self, first, last, tile=GROUND, top=GROUND_ROW):
         """Ground from column first to last, both included, from the top row down"""
         for column in range(first, last + 1):
-            for row in range(top, HEIGHT):
+            for row in range(top, self.height):
                 self.set(column, row, tile)
 
     def row_of(self, first, last, row, tile):
@@ -116,13 +117,13 @@ class Level:
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
-            f'width="{self.width}" height="{HEIGHT}" tilewidth="16" tileheight="16" infinite="0" '
+            f'width="{self.width}" height="{self.height}" tilewidth="16" tileheight="16" infinite="0" '
             'nextlayerid="2" nextobjectid="1">\n'
             f' <tileset firstgid="1" name="tileset" tilewidth="16" tileheight="16" '
             f'tilecount="{tile_count}" columns="{tile_count}">\n'
             f'  <image source="tileset.svg" width="{16 * tile_count}" height="16"/>\n'
             ' </tileset>\n'
-            f' <layer id="1" name="level" width="{self.width}" height="{HEIGHT}">\n'
+            f' <layer id="1" name="level" width="{self.width}" height="{self.height}">\n'
             '  <data encoding="csv">\n'
             f'{data}\n'
             '</data>\n'

@@ -18,6 +18,10 @@ For levels that have two parts, only the bigger part is used.
 
 Every level ends with a row of 10 finish blocks, that the player can reach.
 
+The menu screens have levels too: `menu.tmx`, `about.tmx` and `controls.tmx`,
+made by the script `scripts/create_menu_levels.py`.
+The player start tile is where the invisible, flying character is.
+
 ## How to edit a level
 
 1. Install [Tiled](https://www.mapeditor.org/)

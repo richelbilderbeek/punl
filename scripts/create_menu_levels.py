@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Create the levels of the menu screens: assets/levels/menu.tmx, about.tmx and controls.tmx.
+
+Each level is as big as the screen at the regular zoom: 20 blocks wide and 18 blocks high.
+In the middle is where the character starts: in the menu screens,
+it is invisible and flies, and the Ardean View looks from there.
+Each level has enemies that move, so that the Ardean View changes.
+The level of the 'Controls' screen has a pipe with an enemy in its bottom right corner.
+
+Usage, from the root of the repository:
+
+  python3 scripts/create_menu_levels.py
+"""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from create_levels import (  # noqa: E402
+    BEETLE_ENEMY, BRICK, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT, ENEMY_PIPE_TOP_LEFT,
+    ENEMY_PIPE_TOP_RIGHT, FLYING_SHELL_ENEMY, GROUND, HARD_BLOCK, PLAYER_START, QUESTION,
+    SHELL_ENEMY, WALK_ENEMY, Level,
+)
+
+WIDTH = 20
+HEIGHT = 18
+
+
+def room():
+    """A room: a brick ceiling, hard block walls, and a floor of ground"""
+    level = Level(WIDTH, HEIGHT)
+    for column in range(WIDTH):
+        level.set(column, 0, BRICK)
+        level.set(column, HEIGHT - 2, GROUND)
+        level.set(column, HEIGHT - 1, GROUND)
+    for row in range(HEIGHT):
+        level.set(0, row, HARD_BLOCK)
+        level.set(WIDTH - 1, row, HARD_BLOCK)
+    level.set(WIDTH // 2, HEIGHT // 2, PLAYER_START)
+    return level
+
+
+def menu():
+    level = room()
+    level.row_of(3, 6, 12, BRICK)
+    level.set(4, 12, QUESTION)
+    level.row_of(13, 16, 12, BRICK)
+    level.set(15, 12, QUESTION)
+    level.set(3, HEIGHT - 3, WALK_ENEMY)
+    level.set(15, HEIGHT - 3, SHELL_ENEMY)
+    return level
+
+
+def about():
+    level = room()
+    for step in range(4):
+        for row in range(HEIGHT - 3 - step, HEIGHT - 2):
+            level.set(WIDTH - 2 - step, row, HARD_BLOCK)
+    level.row_of(3, 5, 5, BRICK)
+    level.set(3, HEIGHT - 3, BEETLE_ENEMY)
+    level.set(9, HEIGHT - 3, FLYING_SHELL_ENEMY)
+    return level
+
+
+def controls():
+    level = room()
+    # A pipe with an enemy in the bottom right corner
+    column = WIDTH - 3
+    level.set(column, HEIGHT - 4, ENEMY_PIPE_TOP_LEFT)
+    level.set(column + 1, HEIGHT - 4, ENEMY_PIPE_TOP_RIGHT)
+    level.set(column, HEIGHT - 3, ENEMY_PIPE_LEFT)
+    level.set(column + 1, HEIGHT - 3, ENEMY_PIPE_RIGHT)
+    level.row_of(4, 8, 12, BRICK)
+    level.set(3, HEIGHT - 3, WALK_ENEMY)
+    level.set(12, HEIGHT - 3, WALK_ENEMY)
+    return level
+
+
+def main():
+    for name, create in [("menu", menu), ("about", about), ("controls", controls)]:
+        with open(f"assets/levels/{name}.tmx", "w") as file:
+            file.write(create().to_tmx())
+
+
+if __name__ == "__main__":
+    main()
