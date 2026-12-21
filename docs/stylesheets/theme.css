@@ -32,7 +32,7 @@
 
 /* The sprites are drawn on black, as in the game */
 .sprite-table td:first-child,
-.sprite-table td:nth-child(2) {
+.sprite-table td:nth-child(3) {
   background-color: black;
 }
 
