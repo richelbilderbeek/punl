@@ -258,6 +258,7 @@ Requirements that are no longer needed are removed.
   [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
 - [x] In level design, with Tiled, the tiles show what they will be in the game:
   blocks and pipes are filled in, and the kinds of question blocks look different.
+  Enemies are fully filled in, in their own color.
   This tileset for level design is `tileset_design.svg`; the game itself only uses outlines
 - [x] Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor

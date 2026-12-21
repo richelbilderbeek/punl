@@ -892,5 +892,26 @@ mod tests {
             letters.insert(letter.split('<').next().unwrap().to_string());
         }
         assert_eq!(letters.len(), 4);
+        // Enemies are fully filled in, in their own color
+        for id in [
+            "walk_enemy",
+            "shell_enemy",
+            "beetle_enemy",
+            "flying_shell_enemy",
+            "spike_enemy",
+            "fish_enemy",
+            "squid_enemy",
+            "bullet_enemy",
+            "lava_ball_enemy",
+            "fire_bar_enemy",
+            "hammer_enemy",
+            "cloud_enemy",
+            "boss_enemy",
+        ] {
+            let group = tile_group(&design, id);
+            let color = attribute_values(&group, "stroke")[0].clone();
+            assert!(group.contains(&format!("fill=\"{color}\"")), "{id}");
+            assert!(!tile_group(&tileset, id).contains(&format!("fill=\"{color}\"")), "{id}");
+        }
     }
 }
