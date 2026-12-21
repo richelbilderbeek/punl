@@ -5,6 +5,21 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: the level and lives while playing, and the world of Arde
+
+Changes:
+
+- While playing, the level is shown at the top right and the lives at the bottom left
+- The 'Start level' screen shows the world of Arde: the continent Ajam Kollosh,
+  with the cities Vanizla and Kollosh
+- The documentation of the code shows the images of the screens, sprites and levels,
+  and has the theme of the website
+- There is a class diagram for every group of related types
+
+![The 'Start level' screen](screenshots/2026-12-21_release_0_12/level_start.png)
+![Playing](screenshots/2026-12-21_release_0_12/playing.png)
+![Walking](screenshots/2026-12-21_release_0_12/walking.png)
+
 ## 2026-12-21: the About screen, power-ups and 16 levels
 
 Changes:
