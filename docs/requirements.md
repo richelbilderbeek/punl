@@ -104,7 +104,7 @@ The requirements of these requirements.
 
 ## About screen
 
-- [ ] R3.7: 'About' shows (1) information about the game, (2) the URL to the Zensical pages of the game,
+- [x] R3.7: 'About' shows (1) information about the game, (2) the URL to the Zensical pages of the game,
   (3) the software license and (4) how to return to the main menu screen.
   The information about the game is 'Super Ardean Brothers is a true 2D platformer,
   that shows the 1D world view of a 2D character'

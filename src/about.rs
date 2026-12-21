@@ -8,17 +8,16 @@ use bevy::prelude::*;
 pub const ABOUT_TEXT: &str = "Super Ardean Brothers
 
 Super Ardean Brothers is a true 2D platformer,
-that shows the 1D world
-how a 2D character would see it.
+that shows the 1D world view of a 2D character.
 Inspired by Super Mario Bros. by Nintendo,
 which is not affiliated with this game,
 and by the book 'The Planiverse' by A. K. Dewdney.
-Made with Rust and the Bevy game engine.
 
-Source code and license (GPL-3.0):
-https://github.com/richelbilderbeek/super_ardean_brothers
+https://richelbilderbeek.github.io/super_ardean_brothers
 
-Press [Enter] or [Escape] to go back";
+License: GPL-3.0
+
+Press [Escape] to go back to the main menu";
 
 /// Marks the text on the About screen
 #[derive(Component)]
@@ -74,18 +73,12 @@ mod tests {
     }
 
     #[test]
-    fn about_text_mentions_the_game_and_bevy() {
-        assert!(ABOUT_TEXT.contains("Super Ardean Brothers"));
-        assert!(ABOUT_TEXT.contains("Bevy"));
-    }
-
-    #[test]
     fn about_screen_shows_keys_as_images_of_keys() {
         let mut app = test_app();
         go_to(&mut app, AppState::About);
         app.update();
         let keys = keys_shown(&mut app);
-        for key in [KeyCode::Escape, KeyCode::Enter] {
+        for key in [KeyCode::Escape] {
             assert!(keys.contains(&key), "{key:?} is shown");
         }
         assert!(!ABOUT_TEXT.contains("Arrow keys"));
