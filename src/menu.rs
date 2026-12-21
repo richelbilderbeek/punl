@@ -578,6 +578,32 @@ mod tests {
         assert_eq!(count::<MenuHint>(&mut app), 0);
     }
 
+    fn hint_texts(app: &mut App) -> Vec<String> {
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, With<MenuHint>>();
+        query.iter(app.world()).map(|text| text.0.clone()).collect()
+    }
+
+    #[test]
+    fn after_pressing_f1_the_hint_says_to_press_enter() {
+        let mut app = test_app();
+        assert_eq!(hint_texts(&mut app), vec!["First time? Press F1"]);
+        press(&mut app, KeyCode::F1);
+        app.update();
+        assert_eq!(
+            hint_texts(&mut app),
+            vec!["Now press Enter to start the game :-)"]
+        );
+        // Pressing F1 again does not change the hint back
+        press(&mut app, KeyCode::F1);
+        app.update();
+        assert_eq!(
+            hint_texts(&mut app),
+            vec!["Now press Enter to start the game :-)"]
+        );
+    }
+
     fn selected_item(app: &App) -> MenuItem {
         app.world().resource::<Menu>().selected()
     }
