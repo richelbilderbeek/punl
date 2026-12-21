@@ -7,6 +7,7 @@
 #![cfg_attr(test, allow(clippy::float_cmp))]
 
 pub mod about;
+pub mod bounce;
 pub mod app_state;
 pub mod ardean_view;
 pub mod assets;
@@ -57,6 +58,7 @@ impl Plugin for GamePlugin {
                 debug::DebugPlugin,
                 music::MusicPlugin,
                 ardean_view::ArdeanViewPlugin,
+                bounce::BouncePlugin,
             ))
             .init_asset_loader::<svg::SvgLoader>()
             .add_systems(Startup, (spawn_camera, assets::load_assets));
