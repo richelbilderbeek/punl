@@ -1979,12 +1979,12 @@ mod tests {
     }
 
     #[test]
-    fn touching_a_star_removes_it_and_makes_the_player_invincible_for_30_seconds() {
+    fn touching_a_star_removes_it_and_makes_the_player_invincible_for_10_seconds() {
         let mut app = star_player();
         assert_eq!(count::<Star>(&mut app), 0);
         let left = star_power_left(&mut app).unwrap();
         assert!(left > STAR_POWER_SECONDS - 0.1 && left <= STAR_POWER_SECONDS);
-        assert_eq!(STAR_POWER_SECONDS, 30.0);
+        assert_eq!(STAR_POWER_SECONDS, 10.0);
         for _ in 0..((STAR_POWER_SECONDS / 0.02) as usize + 5) {
             app.update();
         }
