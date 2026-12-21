@@ -7,7 +7,7 @@ Because it shows the world from a true 2D character: 1D.
 ## What is the story?
 
 The brothers Yendred and Drabk travels over the land of Arde,
-westwards, from Kollosh to Vanizla,
+eastwards, from Vanizla to Kollosh,
 on the continent of Ajam Kollosh.
 
 ## What is the game inspired on?

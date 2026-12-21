@@ -101,7 +101,7 @@ fn journey_place(images: &mut Assets<Image>, name: &str, at_right: bool) -> impl
     )
 }
 
-/// The journey of the brothers, from Kollosh to Vanizla, at the bottom of the screen:
+/// The journey of the brothers, eastwards from Vanizla to Kollosh, at the bottom of the screen:
 /// a thick line with a dot for every level
 fn journey(images: &mut Assets<Image>, level_number: usize) -> impl Bundle + use<> {
     let dots: Vec<_> = (1..=crate::level::LEVEL_COUNT)
@@ -131,8 +131,8 @@ fn journey(images: &mut Assets<Image>, level_number: usize) -> impl Bundle + use
                 BackgroundColor(Color::WHITE),
             )),
             bevy::ecs::spawn::SpawnIter(dots.into_iter()),
-            Spawn(journey_place(images, "Kollosh", false)),
-            Spawn(journey_place(images, "Vanizla", true)),
+            Spawn(journey_place(images, "Vanizla", false)),
+            Spawn(journey_place(images, "Kollosh", true)),
         )),
     )
 }

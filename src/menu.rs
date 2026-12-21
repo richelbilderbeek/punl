@@ -132,7 +132,8 @@ impl Plugin for MenuPlugin {
                     update_labels.run_if(resource_changed::<Menu>),
                     show_menu_players.run_if(resource_changed::<Menu>),
                     fly_menu_hint,
-                    hint_to_press_enter.run_if(resource_changed::<crate::debug::DebugMode>),
+                    remove_hint_after_debug_mode
+                        .run_if(resource_changed::<crate::debug::DebugMode>),
                 )
                     .chain()
                     .run_if(in_state(AppState::Menu)),
@@ -294,31 +295,16 @@ fn hint_node(hint: &MenuHint) -> Node {
 /// The speed of the hint in the menu, in fractions of its flight per second
 pub const MENU_HINT_SPEED: f32 = 0.125;
 
-/// The hint after pressing F1
-pub const ENTER_HINT: &str = "Now press [Enter] to start the game :-)";
-
-/// After pressing F1 for debug mode, the hint says to press Enter
-fn hint_to_press_enter(
+/// After pressing F1 for debug mode, the hint is gone: there is only one hint
+fn remove_hint_after_debug_mode(
     mut commands: Commands,
     debug_mode: Res<crate::debug::DebugMode>,
-    mut images: ResMut<Assets<Image>>,
-    hints: Query<(Entity, &crate::svg::OutlinedText, &MenuHint)>,
+    hints: Query<Entity, With<MenuHint>>,
 ) {
-    if !debug_mode.0 {
-        return;
-    }
-    for (entity, text, hint) in &hints {
-        if text.0 != ENTER_HINT {
-            commands
-                .entity(entity)
-                .despawn_related::<Children>()
-                .insert(crate::key_text::key_text_in(
-                    &mut images,
-                    ENTER_HINT,
-                    32.0,
-                    hint_node(hint),
-                ));
-        }
+    if debug_mode.0 {
+        hints
+            .iter()
+            .for_each(|entity| commands.entity(entity).try_despawn());
     }
 }
 
