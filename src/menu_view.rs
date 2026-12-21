@@ -109,4 +109,26 @@ mod tests {
         app.update();
         assert!(shown(&mut app));
     }
+
+    #[test]
+    fn menu_screens_have_no_enemies_outside_their_level() {
+        let mut app = test_app();
+        for state in [AppState::Menu, AppState::About, AppState::Controls] {
+            if state != AppState::Menu {
+                go_to(&mut app, state);
+            }
+            app.update();
+            let mut query = app.world_mut().query::<&ImageNode>();
+            let enemy_images = query
+                .iter(app.world())
+                .filter(|image| {
+                    image
+                        .image
+                        .path()
+                        .is_some_and(|path| path.to_string().contains("enemy"))
+                })
+                .count();
+            assert_eq!(enemy_images, 0, "{state:?}");
+        }
+    }
 }
