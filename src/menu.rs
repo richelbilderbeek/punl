@@ -638,6 +638,35 @@ mod tests {
     }
 
     #[test]
+    fn the_first_letter_of_every_menu_item_is_an_image_of_its_key() {
+        let mut app = test_app();
+        app.update();
+        let keys = keys_shown(&mut app);
+        for item in MenuItem::ALL {
+            assert!(keys.contains(&item.key()), "{item:?}");
+        }
+        let texts: Vec<_> = app
+            .world_mut()
+            .query::<&crate::key_text::Part>()
+            .iter(app.world())
+            .cloned()
+            .collect();
+        assert!(texts.contains(&crate::key_text::Part::Text("tart 1 player game".to_string())));
+        assert!(texts.contains(&crate::key_text::Part::Text("uit".to_string())));
+        // With 2 players, the label changes, still with the image of the key
+        press(&mut app, KeyCode::ArrowRight);
+        app.update();
+        let texts: Vec<_> = app
+            .world_mut()
+            .query::<&crate::key_text::Part>()
+            .iter(app.world())
+            .cloned()
+            .collect();
+        assert!(texts.contains(&crate::key_text::Part::Text("tart 2 player game".to_string())));
+        assert!(keys_shown(&mut app).contains(&KeyCode::KeyS));
+    }
+
+    #[test]
     fn arrow_keys_change_the_selection() {
         let mut app = test_app();
         press(&mut app, KeyCode::ArrowDown);
