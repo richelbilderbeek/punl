@@ -550,7 +550,94 @@ fn move_thrower(
     seconds: f32,
     spikes: usize,
 ) -> Vec<(Throw, Vec2, Vec2)> {
-    todo!()
+    let towards_player = if player.position.x >= body.position.x {
+        1.0
+    } else {
+        -1.0
+    };
+    enemy.seconds += seconds;
+    enemy.jump_seconds += seconds;
+    let mut throws = Vec::new();
+    match enemy.kind {
+        EnemyKind::Cloud => {
+            // Follow the player, high in the air
+            let distance = player.position.x - body.position.x;
+            if distance.abs() > TILE_SIZE / 2.0 {
+                body.position.x += distance.signum() * CLOUD_SPEED * seconds;
+            }
+            body.position.y = enemy.start.y;
+            if enemy.seconds >= CLOUD_THROW_SECONDS {
+                enemy.seconds = 0.0;
+                if spikes < MAX_SPIKES {
+                    throws.push((
+                        Throw::Spike,
+                        body.position,
+                        Vec2::new(towards_player, SPIKE_THROW_SPEED),
+                    ));
+                }
+            }
+        }
+        _ if enemy.state == EnemyState::Falling => {
+            // A boss that the player got past falls, through its bridge
+            body.velocity.y += crate::physics::GRAVITY * seconds;
+            body.position += body.velocity * seconds;
+        }
+        _ => {
+            let (pacing, jump_seconds, jump_speed, throw_seconds) = if enemy.kind == EnemyKind::Boss
+            {
+                (
+                    BOSS_PACING,
+                    BOSS_JUMP_SECONDS,
+                    BOSS_JUMP_SPEED,
+                    BOSS_FIRE_SECONDS,
+                )
+            } else {
+                (
+                    HAMMER_PACING,
+                    HAMMER_JUMP_SECONDS,
+                    HAMMER_JUMP_SPEED,
+                    HAMMER_THROW_SECONDS,
+                )
+            };
+            // Walk back and forth around the start
+            if (body.position.x - enemy.start.x).abs() > pacing {
+                enemy.direction = (enemy.start.x - body.position.x).signum();
+            }
+            body.velocity.x = enemy.direction * PACING_SPEED;
+            let result = step(body, level, seconds);
+            if result.hit_wall {
+                enemy.direction = -enemy.direction;
+            }
+            if result.on_ground && enemy.jump_seconds >= jump_seconds {
+                enemy.jump_seconds = 0.0;
+                body.velocity.y = jump_speed;
+            }
+            if enemy.seconds >= throw_seconds {
+                enemy.seconds = 0.0;
+                throws.push(if enemy.kind == EnemyKind::Boss {
+                    (
+                        Throw::Thing(Thrown::BossFire),
+                        body.position + Vec2::new(towards_player * body.size.x / 2.0, 4.0),
+                        Vec2::new(towards_player * BOSS_FIRE_SPEED, 0.0),
+                    )
+                } else {
+                    (
+                        Throw::Thing(Thrown::Hammer),
+                        body.position + Vec2::new(0.0, body.size.y / 2.0),
+                        Vec2::new(towards_player * HAMMER_THROW.x, HAMMER_THROW.y),
+                    )
+                });
+            }
+            // The player got past the boss: the boss falls
+            if enemy.kind == EnemyKind::Boss
+                && player.position.x > enemy.start.x + BOSS_PASSED_DISTANCE
+            {
+                enemy.state = EnemyState::Falling;
+                body.velocity = Vec2::ZERO;
+            }
+        }
+    }
+    throws
 }
 
 /// Spawn what an enemy throws
@@ -610,7 +697,26 @@ fn move_thrown(
     players: Query<(Entity, &Body), With<Player>>,
     mut thrown: Query<(Entity, &Thrown, &mut Body, &mut Transform), Without<Player>>,
 ) {
-    todo!()
+    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    for (player_entity, player) in &players {
+        for (entity, thrown, mut body, mut transform) in &mut thrown {
+            if *thrown == Thrown::Hammer {
+                body.velocity.y += crate::physics::GRAVITY * delta_seconds;
+            }
+            let velocity = body.velocity;
+            body.position += velocity * delta_seconds;
+            transform.translation.x = body.position.x;
+            transform.translation.y = body.position.y;
+            if body.overlaps(player) {
+                commands.entity(player_entity).insert(Hurt);
+            }
+            if body.position.y < DEATH_HEIGHT
+                || (body.position.x - player.position.x).abs() > ACTIVATION_DISTANCE
+            {
+                commands.entity(entity).despawn();
+            }
+        }
+    }
 }
 
 /// Launchers shoot a bullet at the player every few seconds,

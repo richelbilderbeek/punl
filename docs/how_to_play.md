@@ -54,6 +54,9 @@ can be changed in the 'Controls' screen of the main menu.
   but also hurts you. Jump on a sliding shell to stop it
 - Jump on a flying_shell_enemy to make it lose its wings
 - Do not jump on a spike_enemy: that hurts
+- Other enemies leap, float, fly, jump out of lava, turn, or throw things at you.
+  Lava balls, fire bars and the boss cannot be killed
+- At the end of every castle is the boss. Get past it, and it falls into the pit
 - Some pipes hold a plant_enemy, that comes out every few seconds.
   You cannot jump on it. It stays in its pipe while you stand next to or on the pipe
 - Bump a brick from below to make it disappear

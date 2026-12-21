@@ -191,8 +191,15 @@ Requirements that are no longer needed are removed.
       It cannot be jumped on or killed
     - [x] a fire_bar_enemy is a bar of fire balls that turns around its middle,
       in castles. It cannot be jumped on or killed
-- [ ] The hammer_enemy, cloud_enemy (that throws spike_enemies) and boss_enemy
-  are in the levels, and behave as in a famous platform game
+- [x] The hammer_enemy, cloud_enemy and boss_enemy are in the levels,
+  each with a tile to mark where it starts, and behave as in a famous platform game:
+    - [x] a hammer_enemy moves back and forth, jumps now and then,
+      and throws hammers at the player. It can be jumped on
+    - [x] a cloud_enemy follows the player high in the air,
+      and throws spike_enemies, at most 3 at a time. It can be jumped on
+    - [x] a boss_enemy is on the bridge at the end of every castle. It walks back and forth,
+      jumps and breathes fire at the player. It cannot be jumped on or killed.
+      When the player gets past it, it falls into the pit below its bridge
 - [x] Every pipe with an enemy has a plant_enemy, that behaves as in a famous platform game:
   it hides in its pipe for 2 seconds, rises out of it in 1 second, stays up for 1 second,
   then goes back. It does not come out while the player is next to or on its pipe.
