@@ -289,6 +289,7 @@ Requirements that are no longer needed are removed.
 - [x] The website has a logo: the player in the Ardean View
 - [x] The sprites of the game are part of the website's theme
 - [x] A button on the website switches between the Ardean font and a readable font
+- [x] The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
 
 ## Release
 
