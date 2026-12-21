@@ -166,8 +166,8 @@ mod tests {
     }
 
     #[test]
-    fn the_start_level_screen_lasts_3_seconds() {
-        assert_eq!(LEVEL_START_SECONDS, 3.0);
+    fn the_start_level_screen_lasts_2_seconds() {
+        assert_eq!(LEVEL_START_SECONDS, 2.0);
     }
 
     #[test]
