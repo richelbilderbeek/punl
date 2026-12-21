@@ -457,4 +457,19 @@ mod tests {
             assert!(position(pair[0]) < position(pair[1]), "{pair:?}");
         }
     }
+
+    /// Tests R15.2: All levels are made by the script `scripts/create_levels.py`, level 1 too
+    #[test]
+    fn all_levels_are_made_by_a_script() {
+        let script = read("scripts/create_levels.py");
+        assert!(script.contains("def level_1()"));
+        assert!(script.contains("for number in range(1, len(LEVELS) + 2)"));
+        assert!(!read("docs/editing_levels.md").contains("made by hand"));
+    }
+
+    /// Tests R8.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
+    #[test]
+    fn the_ardean_view_is_inspired_by_the_planiverse() {
+        assert!(read("src/ardean_view.rs").contains("inspired by the book 'The Planiverse'"));
+    }
 }
