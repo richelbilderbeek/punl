@@ -436,7 +436,11 @@ mod tests {
         assert!(text.contains("| Filename | Level |"));
         let names = (1..=crate::level::LEVEL_COUNT)
             .map(|number| format!("level_{number}"))
-            .chain(crate::level::MENU_LEVELS.iter().map(|name| (*name).to_string()));
+            .chain(
+                crate::level::MENU_LEVELS
+                    .iter()
+                    .map(|name| (*name).to_string()),
+            );
         for name in names {
             let row = format!(
                 "| [`{name}.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/{name}.tmx) | ![{name}](sprites/levels/{name}.svg) |"
@@ -452,7 +456,13 @@ mod tests {
     fn the_pages_of_the_website_are_in_order() {
         let config = read("zensical.toml");
         let position = |page: &str| config.find(&format!("{{ \"{page}\" = ")).unwrap();
-        let pages = ["Home", "How to play", "Screenshots", "FAQ", "Editing levels"];
+        let pages = [
+            "Home",
+            "How to play",
+            "Screenshots",
+            "FAQ",
+            "Editing levels",
+        ];
         for pair in pages.windows(2) {
             assert!(position(pair[0]) < position(pair[1]), "{pair:?}");
         }

@@ -188,6 +188,79 @@ pub struct LivesText;
 #[derive(Component)]
 pub struct LivesImage;
 
+/// The text of the lives left: their number and an 'x'
+fn lives_text(players: &Players) -> String {
+    format!("{}x", players.lives())
+}
+
+/// Show the level at the top right of the game screen,
+/// and the lives left at the bottom left
+fn spawn_hud(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    asset_server: Res<AssetServer>,
+    players: Res<Players>,
+    level_number: Res<LevelNumber>,
+) {
+    let level = format!("Level {}", crate::players::level_name(level_number.0));
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        LevelText,
+        outlined_text(&mut images, &level, 32.0),
+        Node {
+            position_type: PositionType::Absolute,
+            top: px(12),
+            right: px(12),
+            ..default()
+        },
+    ));
+    let lives = outlined_text(&mut images, &lives_text(&players), 32.0);
+    let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
+    commands
+        .spawn((
+            DespawnOnExit(AppState::Playing),
+            LivesDisplay,
+            Node {
+                position_type: PositionType::Absolute,
+                bottom: px(12),
+                left: px(12),
+                flex_direction: FlexDirection::Row,
+                align_items: AlignItems::Center,
+                column_gap: px(8),
+                ..default()
+            },
+        ))
+        .with_children(|row| {
+            row.spawn((LivesText, lives));
+            row.spawn((
+                LivesImage,
+                ImageNode::new(sprite),
+                Node {
+                    width: px(32),
+                    height: px(32),
+                    ..default()
+                },
+            ));
+        });
+}
+
+/// The number of lives left changes, for example after taking an extra life
+fn update_lives_text(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    players: Res<Players>,
+    texts: Query<(Entity, &crate::svg::OutlinedText), With<LivesText>>,
+) {
+    let text = lives_text(&players);
+    for (entity, shown) in &texts {
+        if shown.0 != text {
+            commands
+                .entity(entity)
+                .try_insert(outlined_text(&mut images, &text, 32.0));
+        }
+    }
+}
+
 /// A walking enemy
 #[derive(Component, Debug)]
 pub struct WalkEnemy {
@@ -226,7 +299,13 @@ impl Plugin for GamePlayPlugin {
         app.init_resource::<LevelPath>()
             .init_resource::<LevelNumber>()
             .add_systems(OnEnter(AppState::Menu), start_again_at_level_1)
-            .add_systems(OnEnter(AppState::Playing), setup_level)
+            .add_systems(OnEnter(AppState::Playing), (setup_level, spawn_hud))
+            .add_systems(
+                Update,
+                update_lives_text
+                    .run_if(in_state(AppState::Playing))
+                    .run_if(resource_changed::<Players>),
+            )
             .add_systems(OnExit(AppState::Playing), remove_level)
             // A menu screen shows its level as soon as the images of the game are loaded
             .add_systems(

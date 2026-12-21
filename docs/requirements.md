@@ -404,8 +404,8 @@ The screen while playing: the player in the Ardean View.
 
 ![Game screen](screenshots/2026-12-21_screens/game.png){ width="384" }
 
-- [ ] R14.7: At the top right of the game screen is the level, e.g. 'Level 1-1' for the first level
-- [ ] R14.8: At the bottom left of the game screen are the lives left: their number, an 'x'
+- [x] R14.7: At the top right of the game screen is the level, e.g. 'Level 1-1' for the first level
+- [x] R14.8: At the bottom left of the game screen are the lives left: their number, an 'x'
   and a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left
 
 ### 'Start level' screen

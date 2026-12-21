@@ -79,7 +79,9 @@ fn main() {
         // 'level:4:180' is level 4, around column 180, in debug mode, with an invincible player
         other if other.starts_with("level:") => AppState::Playing,
         "about" => AppState::About,
-        "playing" | "ardean_view" | "walking" | "dying" | "items" | "star_power" | "level_2" => AppState::Playing,
+        "playing" | "ardean_view" | "walking" | "dying" | "items" | "star_power" | "level_2" => {
+            AppState::Playing
+        }
         other => panic!("Unknown screen '{other}'"),
     };
     App::new()
