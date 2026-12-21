@@ -22,13 +22,6 @@ Run the tests with:
 cargo test
 ```
 
-The game is developed using test-driven development:
-first a test is written and committed,
-then it is confirmed that the test fails,
-then the code is fixed,
-then it is confirmed that the test passes,
-after which the code is committed and pushed.
-
 All game code is in the library (`src/lib.rs` and its modules),
 where Bevy systems are tested with an `App` without a window.
 `src/main.rs` only starts the game in a window.

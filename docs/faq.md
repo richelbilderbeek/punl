@@ -1,19 +1,36 @@
 # FAQ
 
-## Why is the font so big?
+## Why is the game 'a true 2D platformer'?
 
-To make it readable.
+Because it shows the world from a true 2D character: 1D.
 
-## How can I read this?
+## What is the story?
 
-Click the book icon at the top of the page, next to the search box:
-the website then uses a readable font.
-Click the game controller icon to use the Ardean font again.
+The brothers Yendred and Drabk travels over the land of Arde,
+westwards, from Kollosh to Vanizla,
+on the continent of Ajam Kollosh.
 
-## Which font do you use?
+## What is the game inspired on?
 
-The Ardean font.
-It is a font that only shows the outer outlines of letters:
+The game is inspired by the book
+'![The Planiverse](https://en.wikipedia.org/wiki/The_Planiverse)'
+by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).
+
+It took me 20 years of waiting for the right moment to finally build it.
+
+## How do I change the font of this website?
+
+Click the game controller at the top of the page, next to the search box:
+the website then uses the Ardean font.
+
+Click the book icon to use the reabable font again.
+
+## What is that weird second font?
+
+The Ardean font is suitable for Areans. Therefore,
+only the outline of the font can be observered.
+
+The Ardean font only shows the outer outlines of letters:
 for a letter such as 'A', the triangle inside the 'A' is absent.
 The Ardean font is used in the game and on this website.
 
@@ -53,9 +70,3 @@ These are all the characters of the Ardean font:
 
 </div>
 
-## What is the inspiration for this game?
-
-The book called
-['The Planiverse'](https://en.wikipedia.org/wiki/The_Planiverse)
-by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).
-It took me 20 years before finally building it.
