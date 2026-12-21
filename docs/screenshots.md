@@ -5,6 +5,23 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: all enemies, and the Ardean View in the menus
+
+Changes:
+
+- All enemies are in the levels, and behave as in a famous platform game
+- The main menu, 'About' and 'Controls' show an Ardean View of a room, with an enemy walking in it.
+  In 'Controls', a pipe with a plant_enemy is in the bottom right corner
+- The 'Start level' screen lasts 2 seconds
+
+The main menu, with its Ardean View:
+
+![The main menu with an Ardean View](screenshots/2026-12-21_menu_ardean_view/menu.png)
+
+The 'Controls' screen, with a pipe with a plant_enemy at the bottom right:
+
+![The 'Controls' screen with an Ardean View](screenshots/2026-12-21_menu_ardean_view/controls.png)
+
 ## 2026-12-21: controls, plants, running and zoom keys
 
 Changes:

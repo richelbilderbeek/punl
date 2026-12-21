@@ -76,12 +76,27 @@ impl MenuScene {
 
     /// Let time pass: the enemy walks back and forth, the plant comes out of its pipe
     pub fn update(&mut self, seconds: f32) {
-        todo!()
+        self.enemy.x += self.direction * ROOM_ENEMY_SPEED * seconds;
+        let left = 1.5 * TILE_SIZE;
+        let right = (ROOM_WIDTH as f32 - 4.5) * TILE_SIZE;
+        if self.enemy.x > right || self.enemy.x < left {
+            self.enemy.x = self.enemy.x.clamp(left, right);
+            self.direction = -self.direction;
+        }
+        if let Some((_, plant)) = &mut self.plant {
+            plant.update(seconds, false);
+        }
     }
 
     /// The things in the room that the Ardean View sees
     pub fn things(&self) -> Vec<(Vec2, Thing)> {
-        todo!()
+        let mut things = vec![(self.enemy, Thing::WalkEnemy)];
+        if let Some((x, plant)) = &self.plant
+            && let Some(exposed) = plant.exposed(*x)
+        {
+            things.push((exposed.position, Thing::PlantEnemy));
+        }
+        things
     }
 
     /// The colors the Ardean View sees
