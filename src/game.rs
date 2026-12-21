@@ -26,6 +26,9 @@ pub const DEATH_HEIGHT: f32 = -2.0 * TILE_SIZE;
 pub const MAX_DELTA_SECONDS: f32 = 1.0 / 30.0;
 /// The zoom at the start: the player fills half of the height of the screen
 pub const DEFAULT_ZOOM: f32 = 2.0 * TILE_SIZE / VIEW_HEIGHT;
+/// The zoom in debug mode, as in a famous platform game:
+/// in a 768 x 720 window, the screen is about 20 blocks wide
+pub const REGULAR_ZOOM: f32 = 0.0;
 /// How much one zoom step changes the size of what is shown
 pub const ZOOM_STEP: f32 = 1.25;
 /// The smallest zoom: things are shown at most this many times bigger
@@ -835,6 +838,32 @@ mod tests {
             .world_mut()
             .query_filtered::<&Transform, With<MainCamera>>();
         query.single(app.world()).unwrap().translation.truncate()
+    }
+
+    #[test]
+    fn debug_mode_uses_the_regular_zoom_and_back() {
+        let mut app = play(&small_level());
+        press(&mut app, KeyCode::F1);
+        app.update();
+        assert!((camera_zoom(&mut app) - REGULAR_ZOOM).abs() < 0.0001);
+        press(&mut app, KeyCode::F1);
+        app.update();
+        assert!((camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
+        // A big player fills half of the screen too, after debug mode
+        let player = player_body(&mut app);
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        app.update();
+        press(&mut app, KeyCode::F1);
+        app.update();
+        press(&mut app, KeyCode::F1);
+        app.update();
+        assert!((camera_zoom(&mut app) - 2.0 * DEFAULT_ZOOM).abs() < 0.0001);
+    }
+
+    #[test]
+    fn the_regular_zoom_shows_about_20_blocks_wide() {
+        let width = REGULAR_ZOOM * VIEW_HEIGHT * 768.0 / 720.0;
+        assert!((width / TILE_SIZE - 20.0).abs() < 0.5);
     }
 
     fn camera_zoom(app: &mut App) -> f32 {
