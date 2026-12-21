@@ -867,16 +867,25 @@ fn check_fall(mut commands: Commands, players: Query<&Body, With<Player>>) {
     }
 }
 
-/// The level is cleared when the player stands on a finish block,
-/// or when F4 is pressed, to skip to the next level
+/// The level is cleared when the player stands on a finish block.
+/// F4 skips to the next level directly
 fn check_finish(
     mut commands: Commands,
     keys: Res<ButtonInput<KeyCode>>,
     level: Res<CurrentLevel>,
+    level_number: Res<LevelNumber>,
+    mut all_players: ResMut<Players>,
+    mut next_state: ResMut<NextState<AppState>>,
     players: Query<(&Body, &Player)>,
 ) {
     if keys.just_pressed(KeyCode::F4) {
-        commands.insert_resource(LevelCleared::new());
+        go_to_next_level(
+            &mut commands,
+            level_number.0,
+            &mut all_players,
+            &mut next_state,
+        );
+        return;
     }
     for (body, player) in &players {
         if player.on_ground && stands_on(&level.0, body, Tile::Finish) {
@@ -916,16 +925,26 @@ fn wait_after_level_cleared(
 ) {
     if cleared.0.tick(time.delta()).just_finished() {
         commands.remove_resource::<LevelCleared>();
-        if level_number.0 < LEVEL_COUNT {
-            // This player goes to the next level, and with two players, the other player plays next
-            let current = players.current;
-            players.levels[current] = level_number.0 + 1;
-            players.next();
-            go_to_level_of(&players, &mut commands);
-            next_state.set(AppState::LevelStart);
-        } else {
-            next_state.set(AppState::GameWon);
-        }
+        go_to_next_level(&mut commands, level_number.0, &mut players, &mut next_state);
+    }
+}
+
+/// This player goes to the next level, and with two players, the other player plays next.
+/// After the last level, the game is won
+fn go_to_next_level(
+    commands: &mut Commands,
+    level_number: usize,
+    players: &mut Players,
+    next_state: &mut NextState<AppState>,
+) {
+    if level_number < LEVEL_COUNT {
+        let current = players.current;
+        players.levels[current] = level_number + 1;
+        players.next();
+        go_to_level_of(players, commands);
+        next_state.set(AppState::LevelStart);
+    } else {
+        next_state.set(AppState::GameWon);
     }
 }
 
