@@ -28,6 +28,7 @@ Requirements that are no longer needed are removed.
 - [x] There are no coins: they are not relevant to this game
 - [x] The game can be played online, on the website.
   A script converts the game to WebAssembly, which Bevy supports
+- [x] The game finds its levels wherever it is started from, as it finds its images
 
 ## Controls
 

@@ -215,7 +215,7 @@ impl Level {
 
     /// Load a level from a Tiled map file
     pub fn load(path: impl AsRef<Path>) -> Result<Level, String> {
-        let map = read_map(path.as_ref())?;
+        let map = read_map(&game_path(path.as_ref()))?;
         let layer = map
             .layers()
             .find_map(|layer| layer.as_tile_layer())
@@ -332,6 +332,19 @@ fn read_map(path: &Path) -> Result<tiled::Map, String> {
     tiled::Loader::with_reader(reader)
         .load_tmx_map(path)
         .map_err(|error| error.to_string())
+}
+
+/// Where a file of the game is: a relative path is relative to the folder of the game,
+/// as Bevy uses for its assets, so that the game works wherever it is started from
+#[cfg(not(target_arch = "wasm32"))]
+pub fn game_path(path: &Path) -> std::path::PathBuf {
+        todo!()
+    }
+
+/// In a web browser, the levels are part of the game, at their own paths
+#[cfg(target_arch = "wasm32")]
+pub fn game_path(path: &Path) -> std::path::PathBuf {
+    path.to_path_buf()
 }
 
 /// The number of levels in the game
@@ -494,6 +507,17 @@ mod tests {
         let level = Level::new(1, 1);
         assert!(level.save("missing_folder/level.tmx").is_err());
     }
+    #[test]
+    fn levels_are_found_relative_to_the_game() {
+        let base = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        assert_eq!(
+            game_path(Path::new("assets/levels/menu.tmx")),
+            base.join("assets/levels/menu.tmx")
+        );
+        let absolute = base.join("x.tmx");
+        assert_eq!(game_path(&absolute), absolute);
+    }
+
     #[test]
     fn level_paths_are_numbered_from_one() {
         assert_eq!(level_path(1), "assets/levels/level_1.tmx");
