@@ -553,7 +553,7 @@ mod tests {
         let block_brightness = tileset
             .split("<g ")
             .skip(1)
-            .filter(|group| group.contains("class=\"horizontal\""))
+            .filter(|group| group.contains("class=\"horizontal\"") && !group.contains("walk_enemy"))
             .map(|group| brightness(&attribute_values(group, "stroke")[1]))
             .fold(f32::MAX, f32::min);
         for enemy in ENEMIES {
@@ -561,7 +561,10 @@ mod tests {
             let strokes = attribute_values(&svg, "stroke");
             let (vertical, horizontal) = (&strokes[0], &strokes[1]);
             assert!(brightness(vertical) < brightness(horizontal), "{enemy}");
-            assert!(brightness(horizontal) < block_brightness, "{enemy}");
+            assert!(
+                brightness(horizontal) < block_brightness,
+                "{enemy} {horizontal} {block_brightness}"
+            );
             for path in attribute_values(&svg, "d") {
                 for line in path.split('M').filter(|line| !line.trim().is_empty()) {
                     let numbers: Vec<f32> = line

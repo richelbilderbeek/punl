@@ -186,6 +186,181 @@ def with_track(shape, colors=("#ff3030", "#ffd0d0")):
     return thick + "\n" + thin
 
 
+# Enemy sprites: each one is a grid of cells ('#'), outlined with horizontal and vertical lines.
+# The vertical lines are darker than the horizontal lines, and enemies are darker than blocks.
+ENEMIES = {
+    # name: (vertical color, horizontal color, rows of cells, where '#' is a cell)
+    "shell_enemy": ("#2a8a2a", "#40b040", [
+        "...##...",
+        "..####..",
+        "..##.#..",
+        "...##...",
+        ".######.",
+        "########",
+        "########",
+        ".######.",
+        "..#..#..",
+        ".##..##.",
+    ]),
+    "beetle_enemy": ("#304080", "#4a60b0", [
+        "..####..",
+        ".######.",
+        "########",
+        "########",
+        "#.####.#",
+        ".##..##.",
+    ]),
+    "flying_shell_enemy": ("#a02020", "#d04040", [
+        "##..##..",
+        "###.##..",
+        ".####...",
+        "...##...",
+        ".######.",
+        "########",
+        "########",
+        ".######.",
+        "..#..#..",
+        ".##..##.",
+    ]),
+    "plant_enemy": ("#a02040", "#d04060", [
+        "##....##",
+        "###..###",
+        ".######.",
+        "..####..",
+        "...##...",
+        "...##...",
+        "#..##..#",
+        "##.##.##",
+        ".######.",
+        "...##...",
+        "...##...",
+    ]),
+    "hammer_enemy": ("#2a7a5a", "#40a080", [
+        "...###..",
+        "..#####.",
+        "..##.##.",
+        "#..###..",
+        "##.####.",
+        "#.######",
+        "..######",
+        "..#####.",
+        "..##.##.",
+        ".##..##.",
+    ]),
+    "cloud_enemy": ("#707020", "#a0a040", [
+        "...##...",
+        "..####..",
+        "..#..#..",
+        "..####..",
+        ".##..##.",
+        "########",
+        "########",
+        ".##..##.",
+    ]),
+    "spike_enemy": ("#b03010", "#e05030", [
+        "#..#..#.",
+        "########",
+        ".######.",
+        "########",
+        "########",
+        ".##..##.",
+    ]),
+    "fish_enemy": ("#c03030", "#f05050", [
+        "..####..#",
+        ".######.##",
+        "##.#######",
+        "#########.",
+        ".######.##",
+        "..####..#",
+    ]),
+    "squid_enemy": ("#505070", "#7878a0", [
+        "...##...",
+        "..####..",
+        ".######.",
+        ".######.",
+        ".#.##.#.",
+        ".######.",
+        "#.#..#.#",
+        "#.#..#.#",
+    ]),
+    "bullet_enemy": ("#404040", "#707070", [
+        "..######",
+        ".#######",
+        "##.#####",
+        "########",
+        "########",
+        "##.#####",
+        ".#######",
+        "..######",
+    ]),
+    "lava_ball_enemy": ("#c04000", "#f07020", [
+        "..####..",
+        ".######.",
+        "########",
+        "########",
+        "########",
+        ".######.",
+        "..#..#..",
+        "...##...",
+    ]),
+    "fire_bar_enemy": ("#b05000", "#e08020", [
+        "##.##.##.##.##.##",
+        "#################",
+    ]),
+    "boss_enemy": ("#406010", "#709030", [
+        ".#..#......#..#.",
+        ".##.##....##.##.",
+        "..#####..#####..",
+        "...##########...",
+        "..############..",
+        ".####.####.####.",
+        ".##############.",
+        "..############..",
+        "#.############.#",
+        "################",
+        "################",
+        "################",
+        ".##############.",
+        "..##.######.##..",
+        ".###..####..###.",
+        "####........####",
+    ]),
+}
+
+
+def without_holes(rows):
+    """The cells of the rows, where empty cells that are enclosed by cells are filled,
+    so that the shape has one outline only"""
+    width = max(len(row) for row in rows)
+    height = len(rows)
+    cells = {(x, y) for y, row in enumerate(rows) for x, cell in enumerate(row) if cell == "#"}
+    # Flood the empty cells from outside of the grid
+    outside = set()
+    todo = [(-1, -1)]
+    while todo:
+        x, y = todo.pop()
+        if (x, y) in outside or (x, y) in cells or not (-1 <= x <= width and -1 <= y <= height):
+            continue
+        outside.add((x, y))
+        todo += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    return [(x, y) for x in range(width) for y in range(height) if (x, y) not in outside]
+
+
+def enemy_svg(vertical_color, horizontal_color, rows):
+    """An enemy, of which the outline is made of square cells"""
+    cell_size = 1.75
+    cells = without_holes(rows)
+    horizontal, vertical = cells_outline(cells, cell_size, 1)
+    width = max(len(row) for row in rows) * cell_size + 2
+    height = len(rows) * cell_size + 2
+    shapes = (
+        f'<path class="horizontal" stroke="{horizontal_color}" stroke-linecap="square" d="{horizontal}"/>'
+        f'<path class="vertical" stroke-linecap="square" d="{vertical}"/>'
+    )
+    body = group(vertical_color, shapes).replace('stroke-width="1.5"', 'stroke-width="0.75"')
+    return svg(f"{width:g}", f"{height:g}", body)
+
+
 def write(path, text):
     with open(path, "w") as file:
         file.write(text)
@@ -207,6 +382,8 @@ def main():
     write("assets/sprites/star.svg", svg(SIZE, SIZE, star))
     fire_flower = group(FIRE_FLOWER_COLOR, fire_flower_outline()).replace('stroke-width="1.5"', 'stroke-width="0.75"')
     write("assets/sprites/fire_flower.svg", svg(SIZE, SIZE, fire_flower))
+    for name, (vertical_color, horizontal_color, rows) in ENEMIES.items():
+        write(f"assets/sprites/{name}.svg", enemy_svg(vertical_color, horizontal_color, rows))
 
 if __name__ == "__main__":
     main()

@@ -97,6 +97,12 @@ Requirements that are no longer needed are removed.
   of a famous platform game: the screen is around 20 blocks wide.
   When debug mode is turned off, the zoom is set back,
   so that the player is half the screen tall
+- [x] There are sprites for 13 more enemies, based on the enemies of a famous platform game:
+  shell_enemy, beetle_enemy, flying_shell_enemy, plant_enemy, hammer_enemy, cloud_enemy,
+  spike_enemy, fish_enemy, squid_enemy, bullet_enemy, lava_ball_enemy, fire_bar_enemy
+  and boss_enemy. They are not used yet.
+  They are outlines only, made of horizontal and vertical lines,
+  with vertical lines darker than horizontal lines, and darker than blocks
 - [ ] When a brick is bumped from below, it disappears,
   with a sound effect to indicate this
 - [ ] When the player touches a (moving) star, the star disappears
