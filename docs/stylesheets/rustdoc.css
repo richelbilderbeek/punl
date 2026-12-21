@@ -1,0 +1,35 @@
+/* The theme of the website, for the documentation of the code made by rustdoc:
+   black, with the sprites of level design, and the readable font of the website.
+   scripts/build_code_documentation.sh adds this to rustdoc */
+:root {
+  --main-background-color: #000000 !important;
+  --main-color: #ffffff !important;
+  --sidebar-background-color: #000000 !important;
+  --sidebar-background-color-hover: #202020 !important;
+  --code-block-background-color: #181818 !important;
+  --link-color: #ff5030 !important;
+  --sidebar-link-color: #ff5030 !important;
+  --headings-border-bottom-color: #ff5030 !important;
+  --border-color: #404040 !important;
+  --search-input-focused-border-color: #ff5030 !important;
+  --button-background-color: #181818 !important;
+  --settings-button-border-focus: #ff5030 !important;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+.sidebar, .mobile-topbar, .search-input, .docblock, .item-table, .main-heading {
+  font-family: "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* A row of ground tiles at the top, and a row of bricks at the bottom */
+body {
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent;
+  border-image: url("https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/ground.svg") 100% 0 round;
+}
+
+/* The sprites are drawn on black, as in the game */
+.docblock img {
+  background-color: #000000;
+}

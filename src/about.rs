@@ -1,4 +1,8 @@
 //! The About screen.
+//!
+//! Screenshots:
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/about.png" alt="About screen" width="384">
 
 use crate::app_state::{AppState, return_to_menu, screen};
 use crate::key_text::key_text;

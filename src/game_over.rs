@@ -2,6 +2,10 @@
 //! It shows which player died, that for this player the game is over,
 //! and plays 5 seconds of sad music. Then the other player plays, if there is one left,
 //! else the game goes back to the menu.
+//!
+//! Screenshots:
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/game_over.png" alt="'Game Over' screen" width="384">
 
 use crate::app_state::{AppState, screen};
 use crate::assets::GameAssets;

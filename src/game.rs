@@ -1,4 +1,16 @@
 //! Playing a level.
+//!
+//! Screenshots:
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/game.png" alt="Game screen" width="384">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/dying.png" alt="Dying" width="384">
+//!
+//! The sprites:
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/magic_mushroom.svg" alt="magic_mushroom" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fire_flower.svg" alt="fire_flower" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/star.svg" alt="star" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/extra_life.svg" alt="extra_life" width="48">
 
 use crate::MainCamera;
 use crate::app_state::{AppState, escape_to_menu, screen};

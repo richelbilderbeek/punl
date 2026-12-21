@@ -1,4 +1,35 @@
 //! A level: a grid of tiles, loaded from and saved to a Tiled map.
+//!
+//! The map of all levels, and the sprites:
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/brick.svg" alt="brick" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/brick.svg" alt="brick" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/question.svg" alt="question" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/question.svg" alt="question" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/power_up_block.svg" alt="power_up_block" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/power_up_block.svg" alt="power_up_block" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/star_block.svg" alt="star_block" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/star_block.svg" alt="star_block" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/extra_life_block.svg" alt="extra_life_block" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/extra_life_block.svg" alt="extra_life_block" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pipe_top_left.svg" alt="pipe_top_left" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pipe_top_left.svg" alt="pipe_top_left" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pipe_top_right.svg" alt="pipe_top_right" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pipe_top_right.svg" alt="pipe_top_right" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pipe_left.svg" alt="pipe_left" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pipe_left.svg" alt="pipe_left" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pipe_right.svg" alt="pipe_right" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pipe_right.svg" alt="pipe_right" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/enemy_pipe_top_left.svg" alt="enemy_pipe_top_left" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_top_left.svg" alt="enemy_pipe_top_left" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/enemy_pipe_top_right.svg" alt="enemy_pipe_top_right" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_top_right.svg" alt="enemy_pipe_top_right" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/enemy_pipe_left.svg" alt="enemy_pipe_left" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_left.svg" alt="enemy_pipe_left" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/enemy_pipe_right.svg" alt="enemy_pipe_right" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_right.svg" alt="enemy_pipe_right" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balloon.svg" alt="balloon" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/level_maps.svg" alt="The maps of all levels" width="100%">
 
 use std::path::Path;
 

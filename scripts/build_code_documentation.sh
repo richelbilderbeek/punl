@@ -7,6 +7,7 @@
 #
 #   ./scripts/build_code_documentation.sh
 set -e
-cargo doc --no-deps --document-private-items
+# It uses the theme of the website, from docs/stylesheets/rustdoc.css
+RUSTDOCFLAGS="--extend-css docs/stylesheets/rustdoc.css" cargo doc --no-deps --document-private-items
 rm -rf docs/code
 cp -r target/doc docs/code

@@ -5,6 +5,10 @@
 //! The Ardean View is a circle around the character, as big as fits on the screen.
 //! At each angle, the circle shows the color of the outline of the first block
 //! that the character sees in that direction. The character cannot look behind anything.
+//!
+//! Screenshots:
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/ardean_view.png" alt="The Ardean View" width="384">
 
 use crate::MainCamera;
 use crate::app_state::AppState;

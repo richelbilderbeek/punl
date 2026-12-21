@@ -494,7 +494,7 @@ mod tests {
             .split("](")
             .skip(1)
             .map(|rest| rest.split(')').next().unwrap())
-            .filter(|path| path.ends_with(".png") || path.ends_with(".svg"))
+            .filter(|path| std::path::Path::new(path).extension().is_some())
             .collect();
         assert!(images.len() > 30);
         for image in images {
