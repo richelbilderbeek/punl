@@ -688,7 +688,7 @@ mod tests {
             let level = Level::load(level_path(number)).unwrap();
             assert!(level.find(Tile::PowerUpBlock).len() >= 6, "level {number}");
             assert!(level.find(Tile::StarBlock).len() >= 2, "level {number}");
-            assert!(level.find(Tile::ExtraLifeBlock).len() >= 1, "level {number}");
+            assert!(!level.find(Tile::ExtraLifeBlock).is_empty(), "level {number}");
         }
     }
 
