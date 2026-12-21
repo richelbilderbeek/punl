@@ -122,6 +122,10 @@ pub struct DeathMusic;
 #[derive(Component)]
 pub struct BrickSound;
 
+/// The player touched something that hurts, see `hurt_players`
+#[derive(Component)]
+pub struct Hurt;
+
 /// Marks the sound played when the player jumps on an enemy
 #[derive(Component)]
 pub struct StompSound;
@@ -218,6 +222,7 @@ impl Plugin for GamePlayPlugin {
                         move_plants,
                         extra_life_contacts,
                         enemy_contacts,
+                        hurt_players,
                         cross_contacts,
                         fire_flower_contacts,
                         star_contacts,
@@ -661,20 +666,9 @@ fn move_walk_enemies(
 fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
-    mut players: Query<
-        (
-            Entity,
-            &mut Body,
-            &mut Sprite,
-            Has<Invincible>,
-            Has<Solid>,
-            Has<StarPower>,
-        ),
-        With<Player>,
-    >,
+    mut players: Query<(Entity, &mut Body, Has<StarPower>), With<Player>>,
     walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
     plants: Query<(Entity, &Body, &PlantEnemy), Without<Player>>,
-    mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
     // Walk enemies can be jumped on, plants cannot: only the part out of the pipe counts
     let enemies: Vec<(Entity, Body, bool)> = walk_enemies
@@ -686,7 +680,7 @@ fn enemy_contacts(
                 .map(|exposed| (entity, exposed, false))
         }))
         .collect();
-    for (player_entity, mut player, mut sprite, invincible, solid, star_power) in &mut players {
+    for (player_entity, mut player, star_power) in &mut players {
         for (entity, enemy, can_be_jumped_on) in &enemies {
             let entity = *entity;
             let touch = match contact(&player, enemy) {
@@ -696,58 +690,85 @@ fn enemy_contacts(
             match touch {
                 // A player that is invincible by a star kills every enemy it touches
                 Contact::Stomp | Contact::Hurt if star_power => {
-                    commands.entity(entity).despawn();
-                    commands.spawn((
-                        DespawnOnExit(AppState::Playing),
-                        StarKillSound,
-                        AudioPlayer::new(assets.star_kill_sound.clone()),
-                        PlaybackSettings::DESPAWN,
-                    ));
+                    star_kill(&mut commands, &assets, entity);
                 }
                 Contact::Stomp => {
                     commands.entity(entity).despawn();
                     player.velocity.y = BOUNCE_SPEED;
-                    commands.spawn((
-                        DespawnOnExit(AppState::Playing),
-                        StompSound,
-                        AudioPlayer::new(assets.stomp_sound.clone()),
-                        PlaybackSettings::DESPAWN,
-                    ));
+                    play_sound(&mut commands, StompSound, &assets.stomp_sound);
                 }
-                Contact::Hurt if invincible => {}
-                Contact::Hurt if player.size.y > TILE_SIZE => {
-                    // A solid player stops being solid,
-                    // a big player becomes small again.
-                    // Both are invincible for a while
-                    if solid {
-                        commands.entity(player_entity).remove::<Solid>();
-                    } else {
-                        player.size.y /= 2.0;
-                        player.position.y -= player.size.y / 2.0;
-                        sprite.custom_size = Some(player.size);
-                        for mut projection in &mut projections {
-                            if let Projection::Orthographic(orthographic) = &mut *projection {
-                                orthographic.scale /= 2.0;
-                            }
-                        }
-                    }
-                    commands
-                        .entity(player_entity)
-                        .insert(Invincible(Timer::from_seconds(
-                            INVINCIBLE_SECONDS,
-                            TimerMode::Once,
-                        )));
-                    commands.spawn((
-                        DespawnOnExit(AppState::Playing),
-                        HitSound,
-                        AudioPlayer::new(assets.hit_sound.clone()),
-                        PlaybackSettings::DESPAWN,
-                    ));
+                Contact::Hurt => {
+                    commands.entity(player_entity).insert(Hurt);
                 }
-                Contact::Hurt => commands.insert_resource(Death::new()),
                 Contact::None => {}
             }
         }
+    }
+}
+
+/// Play a sound once, while playing
+pub fn play_sound(commands: &mut Commands, marker: impl Component, sound: &Handle<AudioSource>) {
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        marker,
+        AudioPlayer::new(sound.clone()),
+        PlaybackSettings::DESPAWN,
+    ));
+}
+
+/// A player that is invincible by a star kills an enemy
+pub fn star_kill(commands: &mut Commands, assets: &GameAssets, enemy: Entity) {
+    commands.entity(enemy).despawn();
+    play_sound(commands, StarKillSound, &assets.star_kill_sound);
+}
+
+/// The player touched something that hurts: an invincible player is not hurt,
+/// a solid player stops being solid, a big player becomes small again,
+/// and a small player dies. A player that was hurt is invincible for a while
+fn hurt_players(
+    mut commands: Commands,
+    assets: Res<GameAssets>,
+    mut players: Query<
+        (
+            Entity,
+            &mut Body,
+            &mut Sprite,
+            Has<Invincible>,
+            Has<Solid>,
+            Has<StarPower>,
+        ),
+        (With<Player>, With<Hurt>),
+    >,
+    mut projections: Query<&mut Projection, With<MainCamera>>,
+) {
+    for (player_entity, mut player, mut sprite, invincible, solid, star_power) in &mut players {
+        commands.entity(player_entity).remove::<Hurt>();
+        if invincible || star_power {
+            continue;
+        }
+        if player.size.y <= TILE_SIZE {
+            commands.insert_resource(Death::new());
+            continue;
+        }
+        if solid {
+            commands.entity(player_entity).remove::<Solid>();
+        } else {
+            player.size.y /= 2.0;
+            player.position.y -= player.size.y / 2.0;
+            sprite.custom_size = Some(player.size);
+            for mut projection in &mut projections {
+                if let Projection::Orthographic(orthographic) = &mut *projection {
+                    orthographic.scale /= 2.0;
+                }
+            }
+        }
+        commands
+            .entity(player_entity)
+            .insert(Invincible(Timer::from_seconds(
+                INVINCIBLE_SECONDS,
+                TimerMode::Once,
+            )));
+        play_sound(&mut commands, HitSound, &assets.hit_sound);
     }
 }
 
