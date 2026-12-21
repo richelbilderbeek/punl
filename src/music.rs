@@ -1,14 +1,17 @@
-//! The music of the game: one retro game song,
-//! created by `scripts/create_music.py`
+//! The music of the game: retro game songs.
+//! The menu song is created by `scripts/create_music.py`,
+//! the song of every level by `scripts/create_level_music.py`
 
+use crate::app_state::AppState;
+use crate::game::LevelNumber;
 use bevy::prelude::*;
 
 /// The path of the song, in the assets folder
 pub const MUSIC_PATH: &str = "music/theme.ogg";
 
 /// The path of the song of a level, in the assets folder
-pub fn level_music_path(_number: usize) -> String {
-    String::new()
+pub fn level_music_path(number: usize) -> String {
+    format!("music/level_{number}.ogg")
 }
 
 /// Marks the music
@@ -19,18 +22,60 @@ pub struct MusicPlugin;
 
 impl Plugin for MusicPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Startup, start_music);
+        app.add_systems(OnEnter(AppState::Playing), play_level_song)
+            .add_systems(OnEnter(AppState::Menu), play_menu_song);
     }
 }
 
-/// Start playing the song when the game starts, over and over again.
-/// The music stops when the game quits
-fn start_music(mut commands: Commands, asset_server: Res<AssetServer>) {
+/// Play a song over and over again, instead of the song that played
+fn play_song(
+    commands: &mut Commands,
+    asset_server: &AssetServer,
+    music: &Query<Entity, With<Music>>,
+    path: String,
+) {
+    for entity in music {
+        commands.entity(entity).despawn();
+    }
     commands.spawn((
         Music,
-        AudioPlayer::<AudioSource>::new(asset_server.load(MUSIC_PATH)),
+        AudioPlayer::<AudioSource>::new(asset_server.load(path)),
         PlaybackSettings::LOOP,
     ));
+}
+
+/// When a level starts, its own song plays
+fn play_level_song(
+    mut commands: Commands,
+    asset_server: Res<AssetServer>,
+    level_number: Res<LevelNumber>,
+    music: Query<Entity, With<Music>>,
+) {
+    play_song(
+        &mut commands,
+        &asset_server,
+        &music,
+        level_music_path(level_number.0),
+    );
+}
+
+/// In the menu, the menu song plays, also when the game starts.
+/// The music stops when the game quits
+fn play_menu_song(
+    mut commands: Commands,
+    asset_server: Res<AssetServer>,
+    music: Query<Entity, With<Music>>,
+    players: Query<&AudioPlayer<AudioSource>, With<Music>>,
+) {
+    let menu_song_plays = players.iter().any(|player| {
+        player
+            .0
+            .path()
+            .is_some_and(|path| path.to_string() == MUSIC_PATH)
+    });
+    if !menu_song_plays {
+        play_song(&mut commands, &asset_server, &music, MUSIC_PATH.to_string());
+    }
 }
 
 #[cfg(test)]

@@ -37,6 +37,10 @@ Requirements that are no longer needed are removed.
 - [x] There are no coins: they are not relevant to this game
 - [x] One piece of retro game music that fits the game.
   It starts playing when the game starts and stops when the game quits
+- [x] Every level has its own song, which plays when the level starts.
+  The mood of the song fits the kind of level: for example,
+  slow and in minor under the ground, fast and in minor in castles.
+  In the menu, the first song plays
 - [x] F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen

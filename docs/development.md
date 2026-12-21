@@ -110,6 +110,13 @@ which needs numpy and ffmpeg:
 python3 scripts/create_music.py
 ```
 
+The song of every level is created by another script,
+that picks the mood from the kind of level, and the key, chords and melody from the level number:
+
+```bash
+python3 scripts/create_level_music.py
+```
+
 ## Website
 
 This website is made with [Zensical](https://zensical.org/).

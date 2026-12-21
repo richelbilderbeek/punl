@@ -253,8 +253,8 @@ def extra_life_sound():
     return np.concatenate(parts)
 
 
-def write_ogg(samples, target):
-    """Save samples, between -1 and 1, as an OGG file"""
+def write_ogg(samples, target, quality=4):
+    """Save samples, between -1 and 1, as an OGG file, of a quality from 0 to 10"""
     samples = (samples * 32767).astype(np.int16)
     with tempfile.NamedTemporaryFile(suffix=".wav") as wav_file:
         with wave.open(wav_file.name, "wb") as file:
@@ -264,7 +264,7 @@ def write_ogg(samples, target):
             file.writeframes(samples.tobytes())
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-i", wav_file.name,
-             "-c:a", "libvorbis", "-q:a", "4", target],
+             "-c:a", "libvorbis", "-q:a", str(quality), target],
             check=True,
         )
 
