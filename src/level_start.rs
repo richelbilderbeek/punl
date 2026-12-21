@@ -97,6 +97,49 @@ pub struct WorldOfArde;
 #[derive(Component)]
 pub struct WorldName;
 
+/// A name in the world of Arde, centered at a place in that view, in percentages
+fn world_name(images: &mut Assets<Image>, name: &str, left: f32, top: f32) -> impl Bundle + use<> {
+    let width = 400.0;
+    (
+        Node {
+            position_type: PositionType::Absolute,
+            left: percent(left),
+            top: percent(top),
+            width: px(width),
+            height: px(40),
+            margin: UiRect::left(px(-width / 2.0)),
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Center,
+            ..default()
+        },
+        children![(WorldName, outlined_text(images, name, 28.0))],
+    )
+}
+
+/// The simplified view of the world of Arde, under the journey: the brothers travel
+/// from one side of the continent Ajam Kollosh to the other,
+/// from the city Vanizla to the city Kollosh. The continent is surrounded by water
+fn world_of_arde(images: &mut Assets<Image>, asset_server: &AssetServer) -> impl Bundle + use<> {
+    (
+        WorldOfArde,
+        ImageNode::new(asset_server.load("sprites/arde.svg")),
+        Node {
+            position_type: PositionType::Absolute,
+            left: px(0),
+            right: px(0),
+            bottom: percent(0),
+            aspect_ratio: Some(4.0),
+            ..default()
+        },
+        Children::spawn((
+            Spawn(world_name(images, "Ajam Kollosh", 50.0, 10.0)),
+            Spawn(world_name(images, "Arde", 50.0, 72.0)),
+            Spawn(world_name(images, "Vanizla", 12.0, 62.0)),
+            Spawn(world_name(images, "Kollosh", 88.0, 66.0)),
+        )),
+    )
+}
+
 /// The name of a place under an end of the journey: at the left or at the right
 fn journey_place(images: &mut Assets<Image>, name: &str, at_right: bool) -> impl Bundle + use<> {
     let width = 300.0;
@@ -125,7 +168,7 @@ fn journey(images: &mut Assets<Image>, level_number: usize) -> impl Bundle + use
             position_type: PositionType::Absolute,
             left: percent(12),
             right: percent(12),
-            bottom: percent(16),
+            bottom: percent(38),
             height: px(CURRENT_DOT_SIZE),
             ..default()
         },
@@ -225,6 +268,7 @@ fn spawn_level_start(
     }
     let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
     let journey = journey(&mut images, level_number.0);
+    let world = world_of_arde(&mut images, &asset_server);
     commands
         .spawn(screen(AppState::LevelStart, Color::BLACK))
         .with_children(|parent| {
@@ -234,6 +278,8 @@ fn spawn_level_start(
                     flex_direction: FlexDirection::Row,
                     align_items: AlignItems::Center,
                     column_gap: px(32),
+                    // Above the journey and the world of Arde
+                    margin: UiRect::bottom(px(260)),
                     ..default()
                 })
                 .with_children(|row| {
@@ -258,6 +304,7 @@ fn spawn_level_start(
                     });
                 });
             parent.spawn(journey);
+            parent.spawn(world);
         });
     commands.insert_resource(LevelStartTimer(Timer::from_seconds(
         LEVEL_START_SECONDS,
