@@ -87,6 +87,10 @@ const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 /// The image of player 1, filled in, with its moving outline
 const PLAYER_SOLID_SVG: &str = include_str!("../assets/sprites/player_1_solid.svg");
 
+/// The images of player 2, Drabk, and of Drabk filled in
+const PLAYER_2_SVG: &str = include_str!("../assets/sprites/player_2.svg");
+const PLAYER_2_SOLID_SVG: &str = include_str!("../assets/sprites/player_2_solid.svg");
+
 /// The distance after which the track looks the same again, in pixels:
 /// a thick dash and a thin dash
 pub fn track_period() -> f32 {
@@ -134,16 +138,18 @@ fn draw_track_frames(source: &str) -> Vec<Image> {
 }
 
 /// The animation frames of the player and the cross, drawn only once
-static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 3]> = std::sync::LazyLock::new(|| {
+static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 5]> = std::sync::LazyLock::new(|| {
     [
         draw_track_frames(PLAYER_SVG),
         draw_track_frames(CROSS_SVG),
         draw_track_frames(PLAYER_SOLID_SVG),
+        draw_track_frames(PLAYER_2_SVG),
+        draw_track_frames(PLAYER_2_SOLID_SVG),
     ]
 });
 
 /// All animation frames of an image with a track:
-/// 0 is the player, 1 is the cross, 2 is the solid player
+/// 0 is player 1, 1 is the cross, 2 is the solid player 1, 3 is player 2, 4 is the solid player 2
 fn track_frames(which: usize, images: &mut Assets<Image>) -> Vec<Handle<Image>> {
     TRACK_FRAME_IMAGES[which]
         .iter()
@@ -193,8 +199,8 @@ pub fn load_assets(
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
         player_solid_frames: track_frames(2, &mut images),
-        player_2_frames: Vec::new(),
-        player_2_solid_frames: Vec::new(),
+        player_2_frames: track_frames(3, &mut images),
+        player_2_solid_frames: track_frames(4, &mut images),
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),

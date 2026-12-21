@@ -1011,17 +1011,20 @@ fn sync_transforms(mut bodies: Query<(&Body, &mut Transform), Changed<Body>>) {
 fn drive_track(
     time: Res<Time>,
     assets: Res<GameAssets>,
+    players: Res<Players>,
     mut tracks: Query<(&Body, &mut Track, &mut Sprite, Has<Cross>, Has<Solid>)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    // Player 1 is Yendred, player 2 is Drabk
+    let drabk = players.number() == 2;
     for (body, mut track, mut sprite, is_cross, is_solid) in &mut tracks {
         track.distance += body.velocity.x * delta_seconds;
-        let frames = if is_cross {
-            &assets.cross_frames
-        } else if is_solid {
-            &assets.player_solid_frames
-        } else {
-            &assets.player_frames
+        let frames = match (is_cross, is_solid, drabk) {
+            (true, _, _) => &assets.cross_frames,
+            (false, true, false) => &assets.player_solid_frames,
+            (false, true, true) => &assets.player_2_solid_frames,
+            (false, false, false) => &assets.player_frames,
+            (false, false, true) => &assets.player_2_frames,
         };
         sprite.image = frames[track_frame(track.distance)].clone();
     }

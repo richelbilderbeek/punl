@@ -11,7 +11,7 @@ Requirements that are no longer needed are removed.
 - [x] The game is called 'Super Ardean Brothers'
 - [x] 'Ardean' is used instead of 'Nsana' everywhere, such as the Ardean View and the Ardean font
 - [x] The repository is called `richelbilderbeek/super_ardean_brothers`
-- [ ] There are two players: Yendred and Drabk
+- [x] There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
 - [ ] The game makes clear somewhere what the story is:
   the player travels over the land of Arde, westwards,
   from Kollosh to Vanizla, on the continent of Ajam Kollosh
@@ -19,7 +19,7 @@ Requirements that are no longer needed are removed.
 - [x] The FAQ has the question 'What is the inspiration for this game?',
   answered with the book 'The Planiverse' by A. K. Dewdney
 - [x] The sprite of player 1, Yendred, is `player_1.svg`, in reds
-- [x] The sprite of player 2, Drabk, is `player_2.svg`, in greens. It is not used yet
+- [x] The sprite of player 2, Drabk, is `player_2.svg`, in greens
 - [x] The website mentions that the game is inspired by the book 'The Planiverse'
   by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney)
 - [x] A game like a famous platform game, with some twists (the twists are yet to be decided)
