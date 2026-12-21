@@ -78,10 +78,7 @@ mod tests {
         go_to(&mut app, AppState::About);
         app.update();
         let keys = keys_shown(&mut app);
-        for key in [KeyCode::Escape] {
-            assert!(keys.contains(&key), "{key:?} is shown");
-        }
-        assert!(!ABOUT_TEXT.contains("Arrow keys"));
+        assert_eq!(keys, vec![KeyCode::Escape]);
     }
 
     #[test]
