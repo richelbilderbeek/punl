@@ -4,6 +4,7 @@ Ardean
 Ardeans
 Bevy
 CI
+Clippy
 DejaVu
 Dewdney
 Drabk
@@ -42,6 +43,7 @@ libasound
 libudev
 libwayland
 libxkbcommon
+linter
 macOS
 mapeditor
 numpy
