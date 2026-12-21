@@ -415,4 +415,11 @@ mod tests {
         assert!(read(".github/workflows/check_style.yml").contains("cargo clippy"));
         assert!(read("Cargo.toml").contains("pedantic = { level = \"warn\""));
     }
+
+    /// Tests R13.14: The requirements show the maps of all levels, drawn by a CI script
+    #[test]
+    fn the_requirements_show_the_maps_of_all_levels() {
+        assert!(read("docs/requirements.md").contains("](sprites/level_maps.svg)"));
+        assert!(read("scripts/copy_assets_to_website.py").contains("def level_maps"));
+    }
 }

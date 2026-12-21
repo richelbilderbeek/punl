@@ -441,6 +441,10 @@ Every screen of the game, apart from the menu screens, with an example of each.
 
 ## Levels
 
+The maps of all levels, from level 1 at the top:
+
+![The maps of all levels](sprites/level_maps.svg){ width="100%" }
+
 - [x] R9.1: The game has 16 levels. After completing level 1, the game starts level 2, etc.
 - [x] R9.2: Level 1 is similar to level 1-1 of a famous platform game.
   Levels 2 to 16 are recreated by the kind and length of their level
@@ -518,6 +522,7 @@ Every screen of the game, apart from the menu screens, with an example of each.
   with how these relate: a type that has another type in it, and a type that implements a trait
   It is updated by the CI script that builds the website.
   The class diagram is big: the page has no side bars, and the diagram scrolls sideways
+- [ ] R13.14: The requirements show the maps of all levels, drawn by a CI script
 
 ## Release
 
