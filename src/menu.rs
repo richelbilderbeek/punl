@@ -154,8 +154,12 @@ fn spawn_menu(
         let hint = MenuHint::default();
         commands.spawn((
             DespawnOnExit(AppState::Menu),
-            outlined_text(&mut images, "First time? Press F1", 32.0),
-            hint_node(&hint),
+            crate::key_text::key_text_in(
+                &mut images,
+                "First time? Press [F1]",
+                32.0,
+                hint_node(&hint),
+            ),
             hint,
             ZIndex(1),
         ));
@@ -260,6 +264,8 @@ fn hint_node(hint: &MenuHint) -> Node {
         position_type: PositionType::Absolute,
         top: percent(12.0),
         left: percent(100.0 - 160.0 * hint.fraction),
+        flex_direction: FlexDirection::Column,
+        align_items: AlignItems::Center,
         ..default()
     }
 }
@@ -268,23 +274,29 @@ fn hint_node(hint: &MenuHint) -> Node {
 pub const MENU_HINT_SPEED: f32 = 0.125;
 
 /// The hint after pressing F1
-pub const ENTER_HINT: &str = "Now press Enter to start the game :-)";
+pub const ENTER_HINT: &str = "Now press [Enter] to start the game :-)";
 
 /// After pressing F1 for debug mode, the hint says to press Enter
 fn hint_to_press_enter(
     mut commands: Commands,
     debug_mode: Res<crate::debug::DebugMode>,
     mut images: ResMut<Assets<Image>>,
-    hints: Query<(Entity, &crate::svg::OutlinedText), With<MenuHint>>,
+    hints: Query<(Entity, &crate::svg::OutlinedText, &MenuHint)>,
 ) {
     if !debug_mode.0 {
         return;
     }
-    for (entity, text) in &hints {
+    for (entity, text, hint) in &hints {
         if text.0 != ENTER_HINT {
             commands
                 .entity(entity)
-                .insert(outlined_text(&mut images, ENTER_HINT, 32.0));
+                .despawn_related::<Children>()
+                .insert(crate::key_text::key_text_in(
+                    &mut images,
+                    ENTER_HINT,
+                    32.0,
+                    hint_node(hint),
+                ));
         }
     }
 }
@@ -571,7 +583,12 @@ mod tests {
         let mut query = app
             .world_mut()
             .query_filtered::<&crate::svg::OutlinedText, With<MenuHint>>();
-        assert_eq!(query.single(app.world()).unwrap().0, "First time? Press F1");
+        assert_eq!(
+            query.single(app.world()).unwrap().0,
+            "First time? Press [F1]"
+        );
+        app.update();
+        assert!(keys_shown(&mut app).contains(&KeyCode::F1));
         let left = |app: &mut App| {
             let mut query = app.world_mut().query_filtered::<&Node, With<MenuHint>>();
             format!("{:?}", query.single(app.world()).unwrap().left)
@@ -597,19 +614,22 @@ mod tests {
     #[test]
     fn after_pressing_f1_the_hint_says_to_press_enter() {
         let mut app = test_app();
-        assert_eq!(hint_texts(&mut app), vec!["First time? Press F1"]);
+        assert_eq!(hint_texts(&mut app), vec!["First time? Press [F1]"]);
         press(&mut app, KeyCode::F1);
         app.update();
         assert_eq!(
             hint_texts(&mut app),
-            vec!["Now press Enter to start the game :-)"]
+            vec!["Now press [Enter] to start the game :-)"]
         );
+        app.update();
+        assert!(keys_shown(&mut app).contains(&KeyCode::Enter));
+        assert!(!keys_shown(&mut app).contains(&KeyCode::F1));
         // Pressing F1 again does not change the hint back
         press(&mut app, KeyCode::F1);
         app.update();
         assert_eq!(
             hint_texts(&mut app),
-            vec!["Now press Enter to start the game :-)"]
+            vec!["Now press [Enter] to start the game :-)"]
         );
     }
 

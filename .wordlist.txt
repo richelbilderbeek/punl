@@ -46,6 +46,7 @@ mapeditor
 numpy
 platformer
 richelbilderbeek
+rustdoc
 spellchecker
 src
 svg

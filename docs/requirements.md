@@ -46,7 +46,7 @@ Requirements that are no longer needed are removed.
 - [x] F2 zooms in and F3 zooms out
 - [x] F4 skips to the next level: it does the same as standing on a finish tile
 - [x] Escape goes back to the main menu
-- [ ] Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
+- [x] Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
   and on the website
 
@@ -67,8 +67,8 @@ Requirements that are no longer needed are removed.
 - [x] 'Quit' quits the game
 - [x] In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
   'A' shows the 'About' screen and 'Q' or Escape quits the game
-- [x] The first time the menu is shown, the text 'First time? Press F1' flies over it.
-  After pressing F1, the text 'Now press Enter to start the game :-)' flies instead
+- [x] The first time the menu is shown, the text 'First time? Press' and an image of the F1 key flies over it.
+  After pressing F1, 'Now press', an image of the Enter key, and 'to start the game :-)' fly instead
 - [x] All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
   bigger than the items of the menu. The Ardean View works the same as in the game,
   except that the character is invisible and flies.
@@ -293,6 +293,10 @@ Requirements that are no longer needed are removed.
     - [x] 'What is the inspiration for this game?', answered with the book
       'The Planiverse' by A. K. Dewdney
 - [x] The website documents that levels are edited with Tiled
+- [x] A 'Documentation' page shows the documentation generated from the code, with rustdoc:
+  all types, free functions and member functions, also the private ones.
+  It is updated by the CI script that builds the website, which runs at every change,
+  so also when the code (the `.rs` files) changes
 - [x] Screenshots of the game in development, including the menu,
   in `docs/screenshots`, each with the changes that caused it,
   with the most recent at the top
