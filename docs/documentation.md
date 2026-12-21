@@ -1,3 +1,9 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
 # Documentation
 
 The documentation of the code, generated from the code by

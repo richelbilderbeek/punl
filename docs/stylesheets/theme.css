@@ -88,3 +88,12 @@
   vertical-align: -0.1em;
   background: url("../sprites/design_tiles/walk_enemy.svg") no-repeat center / contain;
 }
+
+/* The class diagram is big: it is wider than the page, and scrolls sideways */
+.md-typeset .mermaid {
+  overflow-x: auto;
+}
+.md-typeset .mermaid svg {
+  min-width: 2400px;
+  max-width: none !important;
+}
