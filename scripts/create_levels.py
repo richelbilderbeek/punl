@@ -29,6 +29,7 @@ PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, STAR_BLOCK, EXTRA_LIFE_BLOCK =
 ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 15, 16, 17, 18
 SHELL_ENEMY, BEETLE_ENEMY, FLYING_SHELL_ENEMY, SPIKE_ENEMY = 19, 20, 21, 22
 FISH_ENEMY, SQUID_ENEMY, BULLET_ENEMY, LAVA_BALL_ENEMY, FIRE_BAR_ENEMY = 23, 24, 25, 26, 27
+HAMMER_ENEMY, CLOUD_ENEMY, BOSS_ENEMY = 28, 29, 30
 
 # The rows of the ground: the player walks on row 13, standing in row 12
 GROUND_ROW = 13
@@ -111,7 +112,7 @@ class Level:
 
     def to_tmx(self):
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 27
+        tile_count = 30
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -186,6 +187,17 @@ def hazards(level, number, kind, length):
         for column in range(30, length - 35, 25):
             if level.get(column, 8) == EMPTY:
                 level.set(column, 8, FIRE_BAR_ENEMY)
+    if kind == "overground" and world >= 3:
+        # A thrower of hammers, before the last stairs
+        column = length - 40
+        if level.get(column, GROUND_ROW - 1) == EMPTY:
+            level.set(column, GROUND_ROW - 1, HAMMER_ENEMY)
+    if number in (13, 21, 30):
+        # A cloud_enemy, that throws spike_enemies, as in 4-1, 6-1 and 8-2
+        level.set(30, 3, CLOUD_ENEMY)
+    if kind == "castle" and number % 4 == 0:
+        # The boss, on the bridge at the end of the castle
+        level.set(length - 25, GROUND_ROW - 1, BOSS_ENEMY)
     if kind == "overground" and world >= 5:
         # Launchers of bullets, above the ground
         for column in range(40, length - 30, 40):

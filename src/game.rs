@@ -1060,7 +1060,14 @@ fn put_items_in_regular_view(
     items: Query<
         Entity,
         (
-            Or<(With<Cross>, With<Star>, With<FireFlower>, With<ExtraLife>)>,
+            Or<(
+                With<Cross>,
+                With<Star>,
+                With<FireFlower>,
+                With<ExtraLife>,
+                With<crate::enemies::Enemy>,
+                With<crate::enemies::Thrown>,
+            )>,
             Without<ChildOf>,
         ),
     >,

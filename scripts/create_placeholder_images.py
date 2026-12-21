@@ -417,7 +417,25 @@ SHELLS = {
 ENEMY_TILES = [
     "shell_enemy", "beetle_enemy", "flying_shell_enemy", "spike_enemy",
     "fish_enemy", "squid_enemy", "bullet_enemy", "lava_ball_enemy", "fire_bar_enemy",
+    "hammer_enemy", "cloud_enemy", "boss_enemy",
 ]
+
+# What enemies throw: a hammer of the hammer_enemy, and the fire of the boss_enemy
+THROWN = {
+    "hammer": ("#505050", "#808080", [
+        "######",
+        "######",
+        "..##..",
+        "..##..",
+        "..##..",
+    ]),
+    "boss_fire": ("#c04010", "#e07030", [
+        "..####...",
+        "#########",
+        "#########",
+        "..####...",
+    ]),
+}
 
 
 def enemy_tile(name):
@@ -480,6 +498,8 @@ def main():
     player_2_solid = f'<g fill="#187018">{PLAYER}</g>\n' + with_track(PLAYER, ("#20c020", "#c0ffc0"))
     write("assets/sprites/player_2_solid.svg", svg(SIZE, SIZE, player_2_solid))
     for name, (vertical_color, horizontal_color, rows) in ENEMIES.items():
+        write(f"assets/sprites/{name}.svg", enemy_svg(vertical_color, horizontal_color, rows))
+    for name, (vertical_color, horizontal_color, rows) in THROWN.items():
         write(f"assets/sprites/{name}.svg", enemy_svg(vertical_color, horizontal_color, rows))
     for name, (enemy, rows) in SHELLS.items():
         vertical_color, horizontal_color, _ = ENEMIES[enemy]

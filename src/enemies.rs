@@ -17,6 +17,13 @@
 //!   It cannot be jumped on or killed
 //! - fire_bar_enemy: a bar of fire balls that turns around its block.
 //!   It cannot be jumped on or killed
+//! - hammer_enemy: moves back and forth, jumps now and then, and throws hammers in arcs
+//!   at the player. It can be jumped on
+//! - cloud_enemy: flies high, follows the player, and throws spike_enemies.
+//!   It can be jumped on
+//! - boss_enemy: at the end of a castle, walks back and forth, jumps,
+//!   and breathes fire at the player. It cannot be jumped on or killed.
+//!   When the player gets past it, it falls into the pit below its bridge
 //!
 //! An enemy starts moving when the player comes near.
 
@@ -43,10 +50,13 @@ pub enum EnemyKind {
     Bullet,
     LavaBall,
     FireBar,
+    Hammer,
+    Cloud,
+    Boss,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 9] = [
+    pub const ALL: [EnemyKind; 12] = [
         EnemyKind::Shell,
         EnemyKind::Beetle,
         EnemyKind::FlyingShell,
@@ -56,6 +66,9 @@ impl EnemyKind {
         EnemyKind::Bullet,
         EnemyKind::LavaBall,
         EnemyKind::FireBar,
+        EnemyKind::Hammer,
+        EnemyKind::Cloud,
+        EnemyKind::Boss,
     ];
 
     /// The tile that marks where an enemy of this kind starts
@@ -70,6 +83,9 @@ impl EnemyKind {
             EnemyKind::Bullet => Tile::BulletEnemy,
             EnemyKind::LavaBall => Tile::LavaBallEnemy,
             EnemyKind::FireBar => Tile::FireBarEnemy,
+            EnemyKind::Hammer => Tile::HammerEnemy,
+            EnemyKind::Cloud => Tile::CloudEnemy,
+            EnemyKind::Boss => Tile::BossEnemy,
         }
     }
 
@@ -85,6 +101,9 @@ impl EnemyKind {
             EnemyKind::Bullet => "bullet_enemy",
             EnemyKind::LavaBall => "lava_ball_enemy",
             EnemyKind::FireBar => "fire_bar_enemy",
+            EnemyKind::Hammer => "hammer_enemy",
+            EnemyKind::Cloud => "cloud_enemy",
+            EnemyKind::Boss => "boss_enemy",
         }
     }
 
@@ -97,13 +116,20 @@ impl EnemyKind {
     pub fn can_be_jumped_on(self) -> bool {
         !matches!(
             self,
-            EnemyKind::Spike | EnemyKind::Squid | EnemyKind::LavaBall | EnemyKind::FireBar
+            EnemyKind::Spike
+                | EnemyKind::Squid
+                | EnemyKind::LavaBall
+                | EnemyKind::FireBar
+                | EnemyKind::Boss
         )
     }
 
     /// Can this kind of enemy be killed?
     pub fn can_be_killed(self) -> bool {
-        !matches!(self, EnemyKind::LavaBall | EnemyKind::FireBar)
+        !matches!(
+            self,
+            EnemyKind::LavaBall | EnemyKind::FireBar | EnemyKind::Boss
+        )
     }
 
     /// Does this kind of enemy walk on the ground?
@@ -123,6 +149,8 @@ pub enum EnemyState {
     InShell,
     /// Hiding in its shell, sliding fast
     Sliding,
+    /// A boss that the player got past, falling into the pit below its bridge
+    Falling,
 }
 
 /// The speed of a sliding shell, in pixels per second
@@ -157,6 +185,43 @@ pub const FIRE_BALL_DISTANCE: f32 = 5.25;
 pub const FIRE_BALL_SIZE: f32 = 3.5;
 /// The size of the image of a fire bar, in pixels
 pub const FIRE_BAR_SIZE: Vec2 = Vec2::new(31.75, 5.5);
+/// The speed of a hammer_enemy and a boss_enemy, in pixels per second
+pub const PACING_SPEED: f32 = 20.0;
+/// How far a hammer_enemy walks away from its start, in pixels
+pub const HAMMER_PACING: f32 = TILE_SIZE;
+/// How far a boss_enemy walks away from its start, in pixels
+pub const BOSS_PACING: f32 = 2.0 * TILE_SIZE;
+/// The time between two jumps, and the upwards speed of a jump, of a hammer_enemy
+pub const HAMMER_JUMP_SECONDS: f32 = 3.0;
+pub const HAMMER_JUMP_SPEED: f32 = 300.0;
+/// The time between two hammers, and the speed of a thrown hammer
+pub const HAMMER_THROW_SECONDS: f32 = 1.0;
+pub const HAMMER_THROW: Vec2 = Vec2::new(70.0, 250.0);
+/// The speed of a cloud_enemy following the player, in pixels per second
+pub const CLOUD_SPEED: f32 = 60.0;
+/// The time between two spike_enemies thrown by a cloud_enemy, in seconds
+pub const CLOUD_THROW_SECONDS: f32 = 4.0;
+/// The most spike_enemies there can be at the same time
+pub const MAX_SPIKES: usize = 3;
+/// The upwards speed of a thrown spike_enemy, in pixels per second
+pub const SPIKE_THROW_SPEED: f32 = 150.0;
+/// The time between two jumps, and the upwards speed of a jump, of a boss_enemy
+pub const BOSS_JUMP_SECONDS: f32 = 4.0;
+pub const BOSS_JUMP_SPEED: f32 = 250.0;
+/// The time between two breaths of fire of a boss_enemy, and the speed of its fire
+pub const BOSS_FIRE_SECONDS: f32 = 3.0;
+pub const BOSS_FIRE_SPEED: f32 = 70.0;
+/// When the player is this far past the start of a boss_enemy, the boss falls, in pixels
+pub const BOSS_PASSED_DISTANCE: f32 = 8.0 * TILE_SIZE;
+/// The size of a boss_enemy, in pixels
+pub const BOSS_SIZE: Vec2 = Vec2::new(30.0, 30.0);
+
+/// What an enemy throws: a hammer, or the fire of a boss. It hurts the player
+#[derive(Component, Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Thrown {
+    Hammer,
+    BossFire,
+}
 
 /// A walking enemy
 #[derive(Component, Debug, Clone, PartialEq)]
@@ -171,6 +236,8 @@ pub struct Enemy {
     pub seconds: f32,
     /// The angle of a fire bar, in radians
     pub angle: f32,
+    /// The time since the last jump, in seconds
+    pub jump_seconds: f32,
 }
 
 impl Enemy {
@@ -182,6 +249,7 @@ impl Enemy {
             start: Vec2::ZERO,
             seconds: 0.0,
             angle: 0.0,
+            jump_seconds: 0.0,
         }
     }
 
@@ -232,6 +300,9 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
         (EnemyKind::Bullet, _) => assets.bullet_enemy.clone(),
         (EnemyKind::LavaBall, _) => assets.lava_ball_enemy.clone(),
         (EnemyKind::FireBar, _) => assets.fire_bar_enemy.clone(),
+        (EnemyKind::Hammer, _) => assets.hammer_enemy.clone(),
+        (EnemyKind::Cloud, _) => assets.cloud_enemy.clone(),
+        (EnemyKind::Boss, _) => assets.boss_enemy.clone(),
     }
 }
 
@@ -240,6 +311,7 @@ pub fn size(enemy: &Enemy) -> Vec2 {
     match (enemy.kind, enemy.state) {
         (EnemyKind::Fish, _) => Vec2::new(TILE_SIZE, TILE_SIZE * 0.625),
         (EnemyKind::FireBar, _) => FIRE_BAR_SIZE,
+        (EnemyKind::Boss, _) => BOSS_SIZE,
         (_, EnemyState::Walking) => Vec2::splat(TILE_SIZE),
         _ => Vec2::new(TILE_SIZE, TILE_SIZE * 0.75),
     }
@@ -302,6 +374,7 @@ impl Plugin for EnemiesPlugin {
             (
                 launch_bullets,
                 move_enemies,
+                move_thrown,
                 enemy_contacts,
                 sliding_shells_kill_enemies,
                 show_enemies,
@@ -319,10 +392,15 @@ impl Plugin for EnemiesPlugin {
 fn move_enemies(
     mut commands: Commands,
     time: Res<Time>,
+    assets: Res<GameAssets>,
     level: Res<CurrentLevel>,
     players: Query<&Body, With<Player>>,
     mut enemies: Query<(Entity, &mut Body, &mut Enemy), Without<Player>>,
 ) {
+    let spikes = enemies
+        .iter()
+        .filter(|(_, _, enemy)| enemy.kind == EnemyKind::Spike)
+        .count();
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     for player in &players {
         for (entity, mut body, mut enemy) in &mut enemies {
@@ -333,13 +411,32 @@ fn move_enemies(
                 }
                 continue;
             }
+            if matches!(
+                enemy.kind,
+                EnemyKind::Hammer | EnemyKind::Cloud | EnemyKind::Boss
+            ) {
+                for (thrown, position, velocity) in move_thrower(
+                    &mut enemy,
+                    &mut body,
+                    player,
+                    &level.0,
+                    delta_seconds,
+                    spikes,
+                ) {
+                    spawn_thrown(&mut commands, &assets, thrown, position, velocity);
+                }
+                if body.position.y < DEATH_HEIGHT {
+                    commands.entity(entity).despawn();
+                }
+                continue;
+            }
             if !enemy.kind.walks() {
                 move_flying(&mut enemy, &mut body, player, &level.0, delta_seconds);
                 continue;
             }
             let speed = match enemy.state {
                 EnemyState::Walking => ENEMY_SPEED,
-                EnemyState::InShell => 0.0,
+                EnemyState::InShell | EnemyState::Falling => 0.0,
                 EnemyState::Sliding => SHELL_SPEED,
             };
             if enemy.kind == EnemyKind::FlyingShell && enemy.state == EnemyState::Walking {
@@ -434,6 +531,86 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         }
     }
     body.position += body.velocity * seconds;
+}
+
+/// What an enemy throws: a spike_enemy, or something that hurts
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Throw {
+    Spike,
+    Thing(Thrown),
+}
+
+/// Move an enemy that throws things, and return what it throws:
+/// what, from where, and at what speed
+fn move_thrower(
+    enemy: &mut Enemy,
+    body: &mut Body,
+    player: &Body,
+    level: &Level,
+    seconds: f32,
+    spikes: usize,
+) -> Vec<(Throw, Vec2, Vec2)> {
+    todo!()
+}
+
+/// Spawn what an enemy throws
+fn spawn_thrown(
+    commands: &mut Commands,
+    assets: &GameAssets,
+    throw: Throw,
+    position: Vec2,
+    velocity: Vec2,
+) {
+    match throw {
+        Throw::Spike => {
+            // A thrown spike_enemy walks towards the player
+            let mut enemy = Enemy::new(EnemyKind::Spike);
+            enemy.start = position;
+            enemy.direction = velocity.x.signum();
+            let entity = spawn_enemy(commands, assets, EnemyKind::Spike, position);
+            commands.entity(entity).insert((
+                Body {
+                    position,
+                    velocity: Vec2::new(0.0, velocity.y),
+                    size: Vec2::splat(TILE_SIZE),
+                },
+                enemy,
+            ));
+        }
+        Throw::Thing(thrown) => {
+            let (image, size) = match thrown {
+                Thrown::Hammer => (assets.hammer.clone(), Vec2::new(10.0, 9.0)),
+                Thrown::BossFire => (assets.boss_fire.clone(), Vec2::new(16.0, 7.0)),
+            };
+            commands.spawn((
+                DespawnOnExit(AppState::Playing),
+                thrown,
+                Body {
+                    position,
+                    velocity,
+                    size,
+                },
+                Sprite {
+                    image,
+                    custom_size: Some(size),
+                    flip_x: velocity.x > 0.0,
+                    ..default()
+                },
+                Transform::from_translation(position.extend(1.5)),
+            ));
+        }
+    }
+}
+
+/// What enemies throw flies through the level: a hammer falls, fire flies straight.
+/// It hurts the player, and is gone when it is below the level or far away
+fn move_thrown(
+    mut commands: Commands,
+    time: Res<Time>,
+    players: Query<(Entity, &Body), With<Player>>,
+    mut thrown: Query<(Entity, &Thrown, &mut Body, &mut Transform), Without<Player>>,
+) {
+    todo!()
 }
 
 /// Launchers shoot a bullet at the player every few seconds,
@@ -969,6 +1146,175 @@ mod tests {
         app.update();
         app.update();
         assert!(died(&app));
+    }
+
+    /// Let the player not be hurt for a long while
+    fn make_invincible(app: &mut App, invincible: bool) {
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        if invincible {
+            app.world_mut()
+                .entity_mut(player)
+                .insert(crate::game::Invincible(Timer::from_seconds(
+                    1000.0,
+                    TimerMode::Once,
+                )));
+        } else {
+            app.world_mut()
+                .entity_mut(player)
+                .remove::<crate::game::Invincible>();
+        }
+    }
+
+    fn thrown(app: &mut App) -> Vec<(Thrown, Body)> {
+        app.world_mut()
+            .query::<(&Thrown, &Body)>()
+            .iter(app.world())
+            .map(|(thrown, body)| (*thrown, *body))
+            .collect()
+    }
+
+    #[test]
+    fn a_hammer_enemy_paces_jumps_and_throws_hammers_that_hurt() {
+        let mut app = play_with(EnemyKind::Hammer);
+        make_invincible(&mut app, true);
+        let start = enemy(&mut app).1.position;
+        let mut highest = start.y;
+        let mut hammers = 0;
+        for _ in 0..((HAMMER_JUMP_SECONDS / 0.02) as usize + 30) {
+            app.update();
+            let (_, body) = enemy(&mut app);
+            highest = highest.max(body.position.y);
+            assert!((body.position.x - start.x).abs() <= HAMMER_PACING + 2.0);
+            hammers = hammers.max(thrown(&mut app).len());
+        }
+        assert!(highest > start.y + TILE_SIZE);
+        assert!(hammers > 0);
+        // A hammer flies towards the player, at the left
+        make_invincible(&mut app, false);
+        let (_, hammer) = thrown(&mut app)[0];
+        assert!(hammer.velocity.x < 0.0);
+        set_player(
+            &mut app,
+            Vec2::new(hammer.position.x, 2.5 * TILE_SIZE),
+            Vec2::ZERO,
+        );
+        let mut query = app.world_mut().query_filtered::<&mut Body, With<Thrown>>();
+        for mut body in query.iter_mut(app.world_mut()) {
+            body.position = Vec2::new(hammer.position.x, 2.5 * TILE_SIZE);
+            body.velocity = Vec2::ZERO;
+        }
+        app.update();
+        app.update();
+        assert!(died(&app));
+    }
+
+    #[test]
+    fn jumping_on_a_hammer_enemy_kills_it() {
+        let mut app = play_with(EnemyKind::Hammer);
+        jump_on_enemy(&mut app);
+        assert_eq!(count::<Enemy>(&mut app), 0);
+        assert!(!died(&app));
+    }
+
+    #[test]
+    fn a_cloud_enemy_follows_the_player_and_throws_at_most_3_spike_enemies() {
+        let mut level = flat_level();
+        level.set_tile(12, 3, Tile::CloudEnemy);
+        // Walls, so that the spike_enemies stay in the level
+        for row in 10..13 {
+            level.set_tile(0, row, Tile::HardBlock);
+            level.set_tile(39, row, Tile::HardBlock);
+        }
+        let mut app = test_app();
+        let path = temp_level_path("cloud");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        make_invincible(&mut app, true);
+        let start = enemy_of(&mut app, EnemyKind::Cloud).1.position;
+        for _ in 0..((4.0 * CLOUD_THROW_SECONDS / 0.02) as usize + 10) {
+            app.update();
+            // Keep the player away from the spike_enemies
+            set_player(
+                &mut app,
+                Vec2::new(2.5 * TILE_SIZE, 6.5 * TILE_SIZE),
+                Vec2::ZERO,
+            );
+        }
+        let (_, cloud) = enemy_of(&mut app, EnemyKind::Cloud);
+        assert!(cloud.position.x < start.x);
+        assert_eq!(cloud.position.y, start.y);
+        let spikes = app
+            .world_mut()
+            .query::<&Enemy>()
+            .iter(app.world())
+            .filter(|enemy| enemy.kind == EnemyKind::Spike)
+            .count();
+        assert_eq!(spikes, MAX_SPIKES);
+        // Jumping on a cloud_enemy kills it
+        let mut level = flat_level();
+        level.set_tile(6, 12, Tile::CloudEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("cloud_on_ground");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        jump_on_enemy(&mut app);
+        assert_eq!(count::<Enemy>(&mut app), 0);
+    }
+
+    #[test]
+    fn a_boss_breathes_fire_cannot_be_jumped_on_and_falls_when_the_player_gets_past() {
+        let mut app = play_with(EnemyKind::Boss);
+        make_invincible(&mut app, true);
+        assert_eq!(enemy(&mut app).1.size, BOSS_SIZE);
+        let start = enemy(&mut app).1.position;
+        let mut highest = start.y;
+        let mut fires = 0;
+        for _ in 0..((BOSS_JUMP_SECONDS / 0.02) as usize + 30) {
+            app.update();
+            highest = highest.max(enemy(&mut app).1.position.y);
+            fires = fires.max(thrown(&mut app).len());
+            set_player(
+                &mut app,
+                Vec2::new(2.5 * TILE_SIZE, 8.5 * TILE_SIZE),
+                Vec2::ZERO,
+            );
+        }
+        assert!(highest > start.y + TILE_SIZE);
+        assert!(fires > 0);
+        assert_eq!(thrown(&mut app)[0].0, Thrown::BossFire);
+        make_invincible(&mut app, false);
+        jump_on_enemy(&mut app);
+        assert!(died(&app));
+        // A player that is invincible by a star does not kill the boss
+        let mut app = play_with(EnemyKind::Boss);
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        app.world_mut()
+            .entity_mut(player)
+            .insert(StarPower(Timer::from_seconds(10.0, TimerMode::Once)));
+        jump_on_enemy(&mut app);
+        assert_eq!(count::<Enemy>(&mut app), 1);
+        // When the player got past the boss, it falls into the pit
+        set_player(
+            &mut app,
+            Vec2::new(start.x + BOSS_PASSED_DISTANCE + TILE_SIZE, 2.5 * TILE_SIZE),
+            Vec2::ZERO,
+        );
+        app.update();
+        assert_eq!(enemy(&mut app).0.state, EnemyState::Falling);
+        for _ in 0..60 {
+            app.update();
+        }
+        assert_eq!(count::<Enemy>(&mut app), 0);
     }
 
     #[test]

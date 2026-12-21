@@ -48,6 +48,7 @@ pub enum Thing {
     ExtraLife,
     PlantEnemy,
     Enemy(crate::enemies::EnemyKind),
+    Thrown(crate::enemies::Thrown),
 }
 
 /// The color of the outline of a side of a thing, as in its image
@@ -68,6 +69,11 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
         Thing::Enemy(crate::enemies::EnemyKind::Bullet) => BULLET_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::LavaBall) => LAVA_BALL_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::FireBar) => FIRE_BAR_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Hammer) => HAMMER_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Cloud) => CLOUD_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Boss) => BOSS_ENEMY_SVG,
+        Thing::Thrown(crate::enemies::Thrown::Hammer) => HAMMER_SVG,
+        Thing::Thrown(crate::enemies::Thrown::BossFire) => BOSS_FIRE_SVG,
     };
     outline_color(svg.split("<g ").nth(1)?, side)
 }
@@ -106,6 +112,11 @@ const SQUID_ENEMY_SVG: &str = include_str!("../assets/sprites/squid_enemy.svg");
 const BULLET_ENEMY_SVG: &str = include_str!("../assets/sprites/bullet_enemy.svg");
 const LAVA_BALL_ENEMY_SVG: &str = include_str!("../assets/sprites/lava_ball_enemy.svg");
 const FIRE_BAR_ENEMY_SVG: &str = include_str!("../assets/sprites/fire_bar_enemy.svg");
+const HAMMER_ENEMY_SVG: &str = include_str!("../assets/sprites/hammer_enemy.svg");
+const CLOUD_ENEMY_SVG: &str = include_str!("../assets/sprites/cloud_enemy.svg");
+const BOSS_ENEMY_SVG: &str = include_str!("../assets/sprites/boss_enemy.svg");
+const HAMMER_SVG: &str = include_str!("../assets/sprites/hammer.svg");
+const BOSS_FIRE_SVG: &str = include_str!("../assets/sprites/boss_fire.svg");
 
 /// The plant_enemy, from which the colors of plants are read
 const PLANT_ENEMY_SVG: &str = include_str!("../assets/sprites/plant_enemy.svg");
@@ -368,6 +379,7 @@ fn update_ardean_view(
     extra_lives: Query<&Body, (With<ExtraLife>, Without<Player>)>,
     plants: Query<(&Body, &crate::plant_enemy::PlantEnemy), Without<Player>>,
     enemies: Query<(&Body, &crate::enemies::Enemy), Without<Player>>,
+    thrown: Query<(&Body, &crate::enemies::Thrown), Without<Player>>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -403,6 +415,11 @@ fn update_ardean_view(
                         .map(|part| (part.position, Thing::Enemy(enemy.kind)))
                         .collect::<Vec<_>>()
                 }))
+                .chain(
+                    thrown
+                        .iter()
+                        .map(|(body, thrown)| (body.position, Thing::Thrown(*thrown))),
+                )
                 .collect();
             let colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
             for (mesh, mut transform) in &mut views {
@@ -807,6 +824,12 @@ mod tests {
             colors.insert(format!("{vertical:?}"));
         }
         assert_eq!(colors.len(), crate::enemies::EnemyKind::ALL.len());
+        for thrown in [
+            crate::enemies::Thrown::Hammer,
+            crate::enemies::Thrown::BossFire,
+        ] {
+            assert!(thing_color(Thing::Thrown(thrown), Side::Vertical).is_some());
+        }
     }
 
     #[test]

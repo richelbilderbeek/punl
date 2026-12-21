@@ -34,6 +34,12 @@ pub struct GameAssets {
     pub bullet_enemy: Handle<Image>,
     pub lava_ball_enemy: Handle<Image>,
     pub fire_bar_enemy: Handle<Image>,
+    pub hammer_enemy: Handle<Image>,
+    pub cloud_enemy: Handle<Image>,
+    pub boss_enemy: Handle<Image>,
+    /// What enemies throw
+    pub hammer: Handle<Image>,
+    pub boss_fire: Handle<Image>,
     /// The sound played when a player that is invincible by a star kills an enemy
     pub star_kill_sound: Handle<AudioSource>,
     /// The music played while the player is invincible by a star
@@ -174,6 +180,11 @@ pub fn load_assets(
         bullet_enemy: asset_server.load("sprites/bullet_enemy.svg"),
         lava_ball_enemy: asset_server.load("sprites/lava_ball_enemy.svg"),
         fire_bar_enemy: asset_server.load("sprites/fire_bar_enemy.svg"),
+        hammer_enemy: asset_server.load("sprites/hammer_enemy.svg"),
+        cloud_enemy: asset_server.load("sprites/cloud_enemy.svg"),
+        boss_enemy: asset_server.load("sprites/boss_enemy.svg"),
+        hammer: asset_server.load("sprites/hammer.svg"),
+        boss_fire: asset_server.load("sprites/boss_fire.svg"),
         star_kill_sound: asset_server.load("sounds/star_kill.ogg"),
         star_power_music: asset_server.load("music/star_power.ogg"),
         game_over_music: asset_server.load("music/game_over.ogg"),

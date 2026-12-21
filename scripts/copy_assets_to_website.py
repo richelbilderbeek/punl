@@ -27,7 +27,7 @@ def main():
     for name in ["player_1", "player_1_solid", "player_2", "player_2_solid", "walk_enemy", "cross", "star", "fire_flower", "extra_life",
     "shell_enemy", "beetle_enemy", "flying_shell_enemy", "plant_enemy", "hammer_enemy",
     "cloud_enemy", "spike_enemy", "fish_enemy", "squid_enemy", "bullet_enemy",
-    "lava_ball_enemy", "fire_bar_enemy", "boss_enemy", "shell_enemy_shell", "beetle_enemy_shell"]:
+    "lava_ball_enemy", "fire_bar_enemy", "boss_enemy", "shell_enemy_shell", "beetle_enemy_shell", "hammer", "boss_fire"]:
         shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
     with open("assets/levels/tileset.svg") as file:
         tileset = file.read()
