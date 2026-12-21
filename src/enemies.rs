@@ -1228,6 +1228,24 @@ mod tests {
         }
     }
 
+    /// Tests R7.5: A kicked shell keeps sliding, also when it is far away from the player
+    #[test]
+    fn a_kicked_shell_keeps_sliding_far_away_from_the_player() {
+        let mut app = play_with(EnemyKind::Shell);
+        jump_on_enemy(&mut app);
+        walk_into_enemy(&mut app);
+        // The player stays far behind
+        set_player(&mut app, Vec2::new(-100.0 * TILE_SIZE, 2.5 * TILE_SIZE), Vec2::ZERO);
+        let start = enemy(&mut app).1.position.x;
+        for _ in 0..10 {
+            set_player(&mut app, Vec2::new(-100.0 * TILE_SIZE, 2.5 * TILE_SIZE), Vec2::ZERO);
+            app.update();
+        }
+        let (shell, body) = enemy(&mut app);
+        assert_eq!(shell.state, EnemyState::Sliding);
+        assert!(body.position.x > start);
+    }
+
     #[test]
     fn a_sliding_shell_hurts_the_player() {
         let mut app = play_with(EnemyKind::Shell);
