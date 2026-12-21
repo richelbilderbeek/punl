@@ -299,6 +299,16 @@ fn move_player(
             continue;
         };
         let tile = level.0.tile(column, row);
+        if tile == Tile::Brick {
+            level.0.set_tile(column as usize, row as usize, Tile::Empty);
+            commands.spawn((
+                DespawnOnExit(AppState::Playing),
+                BrickSound,
+                AudioPlayer::new(assets.brick_sound.clone()),
+                PlaybackSettings::DESPAWN,
+            ));
+            continue;
+        }
         if !matches!(tile, Tile::Question | Tile::PowerUpBlock | Tile::StarBlock) {
             continue;
         }

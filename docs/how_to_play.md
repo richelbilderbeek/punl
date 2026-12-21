@@ -36,6 +36,7 @@ In debug mode (press F1), the regular view with the blocks and enemies is shown 
 
 - The player is always in the center of the screen
 - Jump on an enemy to remove it
+- Bump a brick from below to make it disappear
 - Bump a question block from below to see what it does.
   Most question blocks only turn into a solid block.
   Some give a cross, or a fire flower if you are big.

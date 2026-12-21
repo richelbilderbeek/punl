@@ -5,6 +5,7 @@
 - assets/music/death.ogg: a 5 second song for when the player dies
 - assets/sounds/hit.ogg: a 1 second sound for when the player is hit, yet invincible
 - assets/sounds/grow.ogg: a 1 second sound for when the player takes a cross and grows
+- assets/sounds/brick.ogg: a short crumbling sound for when a brick is bumped away
 - assets/sounds/stomp.ogg: a short sound for when the player jumps on an enemy
 - assets/music/level_cleared.ogg: a 5 second happy song for when a level is cleared
 - assets/music/game_won.ogg: a 10 second happy song for when the game is won
@@ -227,6 +228,19 @@ def stomp_sound():
     return np.where(phase % 1.0 < 0.5, 1.0, -1.0) * np.exp(-t * 8) * envelope(len(t)) * 0.8
 
 
+def brick_sound():
+    """A short crumbling sound: noise that falls in pitch and fades out"""
+    duration = 0.4
+    n = int(duration * SAMPLE_RATE)
+    t = np.arange(n) / SAMPLE_RATE
+    rng = np.random.default_rng(42)
+    # Noise that is held for a while, so it sounds lower as time goes on
+    hold = (1 + t * 60).astype(int)
+    noise = rng.uniform(-1, 1, n)
+    crumble = noise[(np.arange(n) // hold) * hold]
+    return crumble * np.exp(-t * 7) * envelope(n) * 0.7
+
+
 def write_ogg(samples, target):
     """Save samples, between -1 and 1, as an OGG file"""
     samples = (samples * 32767).astype(np.int16)
@@ -250,6 +264,7 @@ def main():
     write_ogg(hit_sound(), "assets/sounds/hit.ogg")
     write_ogg(grow_sound(), "assets/sounds/grow.ogg")
     write_ogg(stomp_sound(), "assets/sounds/stomp.ogg")
+    write_ogg(brick_sound(), "assets/sounds/brick.ogg")
     write_ogg(happy_song(LEVEL_CLEARED_MELODY, LEVEL_CLEARED_BASS, 5.0), "assets/music/level_cleared.ogg")
     write_ogg(happy_song(GAME_WON_MELODY, GAME_WON_BASS, 10.0), "assets/music/game_won.ogg")
 

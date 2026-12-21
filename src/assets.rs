@@ -27,6 +27,8 @@ pub struct GameAssets {
     pub grow_sound: Handle<AudioSource>,
     /// The sound played when the player jumps on an enemy
     pub stomp_sound: Handle<AudioSource>,
+    /// The sound played when the player bumps a brick away
+    pub brick_sound: Handle<AudioSource>,
     /// The song played when a level is cleared
     pub level_cleared_music: Handle<AudioSource>,
     /// The song played when the game is won
@@ -129,6 +131,7 @@ pub fn load_assets(
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),
         stomp_sound: asset_server.load("sounds/stomp.ogg"),
+        brick_sound: asset_server.load("sounds/brick.ogg"),
         level_cleared_music: asset_server.load("music/level_cleared.ogg"),
         game_won_music: asset_server.load("music/game_won.ogg"),
     });

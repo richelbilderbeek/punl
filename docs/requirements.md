@@ -103,7 +103,7 @@ Requirements that are no longer needed are removed.
   and boss_enemy. They are not used yet.
   They are outlines only, made of horizontal and vertical lines,
   with vertical lines darker than horizontal lines, and darker than blocks
-- [ ] When a brick is bumped from below, it disappears,
+- [x] When a brick is bumped from below, it disappears,
   with a sound effect to indicate this
 - [ ] When the player touches a (moving) star, the star disappears
   and the player becomes invincible for 30 seconds. In those 30 seconds:

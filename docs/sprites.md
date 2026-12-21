@@ -33,7 +33,7 @@ For this page, each tile is put in a file of its own.
 | ![star.svg](sprites/star.svg){ width="64" } | [star.svg](sprites/star.svg) | The star: an item that comes out of a star block. It is a 4-point X shaped star that moves to the right, jumping, made of white horizontal and light red vertical lines |
 | ![walk_enemy.svg](sprites/walk_enemy.svg){ width="64" } | [walk_enemy.svg](sprites/walk_enemy.svg) | The walk_enemy: an enemy that walks, made of horizontal and vertical lines, in purple. Its horizontal lines are darker. Jump on it to remove it. In the tileset, the same image marks where a walk_enemy starts |
 | ![ground.svg](sprites/tiles/ground.svg){ width="64" } | [ground.svg](sprites/tiles/ground.svg) | A tile in `tileset.svg`. Ground, to walk on |
-| ![brick.svg](sprites/tiles/brick.svg){ width="64" } | [brick.svg](sprites/tiles/brick.svg) | A tile in `tileset.svg`. A brick block, which is solid |
+| ![brick.svg](sprites/tiles/brick.svg){ width="64" } | [brick.svg](sprites/tiles/brick.svg) | A tile in `tileset.svg`. A brick block, which is solid. Bumped from below, it disappears |
 | ![question.svg](sprites/tiles/question.svg){ width="64" } | [question.svg](sprites/tiles/question.svg) | A tile in `tileset.svg`. A question block, which is solid. Bumped from below, it turns into a hard block |
 | ![hard_block.svg](sprites/tiles/hard_block.svg){ width="64" } | [hard_block.svg](sprites/tiles/hard_block.svg) | A tile in `tileset.svg`. A hard block, which is solid |
 | ![pipe_top_left.svg](sprites/tiles/pipe_top_left.svg){ width="64" } | [pipe_top_left.svg](sprites/tiles/pipe_top_left.svg) | A tile in `tileset.svg`. The top left part of a pipe, which is solid |
