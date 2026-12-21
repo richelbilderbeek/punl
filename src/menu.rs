@@ -120,6 +120,13 @@ pub const MENU_WALKER_SPEED: f32 = 0.1;
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct MenuPlayer(pub usize);
 
+/// The hint 'First time? Press F1', that flies over the first menu
+#[derive(Component, Debug, Default)]
+pub struct MenuHint {
+    /// How far the hint has flown, from 0.0 (at the right) to 1.0 (at the left)
+    pub fraction: f32,
+}
+
 /// A button in the main menu
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct MenuButton(pub MenuItem);
@@ -512,6 +519,29 @@ mod tests {
         assert_eq!(shown_players(&mut app), vec![1, 2]);
         press(&mut app, KeyCode::ArrowLeft);
         assert_eq!(shown_players(&mut app), vec![1]);
+    }
+
+    #[test]
+    fn the_first_menu_shows_a_flying_hint_to_press_f1() {
+        let mut app = test_app();
+        assert_eq!(count::<MenuHint>(&mut app), 1);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, With<MenuHint>>();
+        assert_eq!(query.single(app.world()).unwrap().0, "First time? Press F1");
+        let left = |app: &mut App| {
+            let mut query = app.world_mut().query_filtered::<&Node, With<MenuHint>>();
+            format!("{:?}", query.single(app.world()).unwrap().left)
+        };
+        let before = left(&mut app);
+        for _ in 0..10 {
+            app.update();
+        }
+        assert_ne!(left(&mut app), before);
+        // The second time the menu is shown, there is no hint
+        go_to(&mut app, AppState::About);
+        go_to(&mut app, AppState::Menu);
+        assert_eq!(count::<MenuHint>(&mut app), 0);
     }
 
     fn selected_item(app: &App) -> MenuItem {

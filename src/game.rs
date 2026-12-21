@@ -883,6 +883,39 @@ mod tests {
     }
 
     #[test]
+    fn debug_mode_turned_on_before_playing_zooms_out_the_game() {
+        let mut app = test_app();
+        let path = temp_level_path("debug_before_playing");
+        small_level().save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        press(&mut app, KeyCode::F1);
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        assert!((camera_zoom(&mut app) - REGULAR_ZOOM).abs() < 0.0001);
+    }
+
+    #[test]
+    fn debug_mode_stays_zoomed_out_after_the_level_restarts() {
+        let mut app = play(&small_level());
+        press(&mut app, KeyCode::F1);
+        app.update();
+        go_to(&mut app, AppState::Menu);
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        assert!((camera_zoom(&mut app) - REGULAR_ZOOM).abs() < 0.0001);
+        // Without debug mode, a new level has the default zoom
+        press(&mut app, KeyCode::F1);
+        app.update();
+        let player = player_body(&mut app);
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        app.update();
+        go_to(&mut app, AppState::Menu);
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        assert!((camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
+    }
+
+    #[test]
     fn the_regular_zoom_shows_about_20_blocks_wide() {
         let width = REGULAR_ZOOM * VIEW_HEIGHT * 768.0 / 720.0;
         assert!((width / TILE_SIZE - 20.0).abs() < 0.5);
