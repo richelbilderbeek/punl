@@ -553,6 +553,10 @@ The maps of all levels, from level 1 at the top:
   and a table like it of the levels of the menu screens
 - [x] R19.16: The order of the pages of the website is: 'Home', 'How to play', 'Screenshots', 'FAQ',
   then the other pages
+- [ ] R19.17: Like the requirements, the documentation of the code shows the images
+  of the screens, the sprites and the maps of the levels
+- [ ] R19.18: The documentation of the code has the same theme as the website,
+  with the readable font
 
 ## Release
 

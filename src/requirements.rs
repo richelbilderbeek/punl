@@ -480,4 +480,37 @@ mod tests {
     fn the_ardean_view_is_inspired_by_the_planiverse() {
         assert!(read("src/ardean_view.rs").contains("inspired by the book 'The Planiverse'"));
     }
+
+    /// Tests R19.17: Like the requirements, the documentation of the code shows the images
+    /// of the screens, the sprites and the maps of the levels
+    #[test]
+    fn the_code_documentation_shows_the_images_of_the_requirements() {
+        let code: String = std::fs::read_dir("src")
+            .unwrap()
+            .map(|entry| read(entry.unwrap().path().to_str().unwrap()))
+            .collect();
+        let requirements = read("docs/requirements.md");
+        let images: Vec<&str> = requirements
+            .split("](")
+            .skip(1)
+            .map(|rest| rest.split(')').next().unwrap())
+            .filter(|path| path.ends_with(".png") || path.ends_with(".svg"))
+            .collect();
+        assert!(images.len() > 30);
+        for image in images {
+            let url = format!("https://richelbilderbeek.github.io/super_ardean_brothers/{image}");
+            assert!(code.contains(&url), "{image} is not in the code documentation");
+        }
+    }
+
+    /// Tests R19.18: The documentation of the code has the same theme as the website,
+    /// with the readable font
+    #[test]
+    fn the_code_documentation_has_the_theme_of_the_website() {
+        assert!(read("scripts/build_code_documentation.sh").contains("--extend-css"));
+        let css = read("docs/stylesheets/rustdoc.css");
+        assert!(css.contains("#000000"));
+        assert!(css.contains("Helvetica Neue"));
+        assert!(css.contains("design_tiles/ground.svg"));
+    }
 }
