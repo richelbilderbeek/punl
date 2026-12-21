@@ -43,7 +43,7 @@ Requirements that are no longer needed are removed.
   so that the player is half the screen tall.
   This is so wherever debug mode is turned on: in the menu, in the game or elsewhere
 - [x] F2 zooms in and F3 zooms out
-- [ ] F4 skips to the next level: it does the same as standing on a finish tile
+- [x] F4 skips to the next level: it does the same as standing on a finish tile
 - [x] Escape goes back to the main menu
 
 ## Menu

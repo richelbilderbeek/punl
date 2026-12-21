@@ -16,6 +16,7 @@ would observe it.
 | Left Shift                   | Run, while walking   |
 | F2                           | Zoom in              |
 | F3                           | Zoom out             |
+| F4                           | Skip to the next level |
 | Escape                       | Back to the main menu |
 | F1                           | Debug mode on or off: shows the regular view too |
 

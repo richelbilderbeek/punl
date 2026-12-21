@@ -867,12 +867,17 @@ fn check_fall(mut commands: Commands, players: Query<&Body, With<Player>>) {
     }
 }
 
-/// The level is cleared when the player stands on a finish block
+/// The level is cleared when the player stands on a finish block,
+/// or when F4 is pressed, to skip to the next level
 fn check_finish(
     mut commands: Commands,
+    keys: Res<ButtonInput<KeyCode>>,
     level: Res<CurrentLevel>,
     players: Query<(&Body, &Player)>,
 ) {
+    if keys.just_pressed(KeyCode::F4) {
+        commands.insert_resource(LevelCleared::new());
+    }
     for (body, player) in &players {
         if player.on_ground && stands_on(&level.0, body, Tile::Finish) {
             commands.insert_resource(LevelCleared::new());
