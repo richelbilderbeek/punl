@@ -160,7 +160,7 @@ fn spawn_controls(
         lines.push(action_line(&mut images, &bindings, action, false));
     }
     commands
-        .spawn(screen(AppState::Controls, Color::BLACK))
+        .spawn(screen(AppState::Controls, Color::NONE))
         .with_children(|parent| {
             parent.spawn(title);
             for (action, line) in Action::ALL.into_iter().zip(lines) {

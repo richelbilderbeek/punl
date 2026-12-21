@@ -194,7 +194,7 @@ fn spawn_menu(
         labels.push(outlined_text(&mut images, &menu.label(item), 32.0));
     }
     commands
-        .spawn(screen(AppState::Menu, Color::BLACK))
+        .spawn(screen(AppState::Menu, Color::NONE))
         .with_children(|parent| {
             // The sprites of the players, centered above the title
             parent

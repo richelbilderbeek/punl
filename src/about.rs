@@ -37,7 +37,7 @@ impl Plugin for AboutPlugin {
 fn spawn_about(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
     let text = outlined_text(&mut images, ABOUT_TEXT, 22.0);
     commands
-        .spawn(screen(AppState::About, Color::BLACK))
+        .spawn(screen(AppState::About, Color::NONE))
         .with_children(|parent| {
             parent.spawn((AboutText, text));
         });

@@ -13,6 +13,7 @@ pub mod game_won;
 pub mod level;
 pub mod level_start;
 pub mod menu;
+pub mod menu_view;
 pub mod music;
 pub mod physics;
 pub mod plant_enemy;
@@ -44,6 +45,7 @@ impl Plugin for GamePlugin {
                 game_over::GameOverPlugin,
                 controls::ControlsPlugin,
                 enemies::EnemiesPlugin,
+                menu_view::MenuViewPlugin,
                 debug::DebugPlugin,
                 music::MusicPlugin,
                 ardean_view::ArdeanViewPlugin,
