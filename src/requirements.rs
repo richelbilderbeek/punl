@@ -323,7 +323,8 @@ mod tests {
     #[test]
     fn the_sprites_page_shows_both_kinds_of_sprites_linking_to_github() {
         let text = read("docs/sprites.md");
-        assert!(text.contains("| In-game sprite | Level design sprite | Description |"));
+        assert!(text.contains("| In-game sprite | Filename | Level design sprite | Description |"));
+        assert!(text.contains("| [`player_1.svg`](sprites/player_1.svg) |"));
         assert!(text.contains(
             "](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/"
         ));

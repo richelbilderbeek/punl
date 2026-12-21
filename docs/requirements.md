@@ -511,6 +511,7 @@ The maps of all levels, from level 1 at the top:
   in `docs/screenshots`, each with the changes that caused it,
   with the most recent at the top
 - [x] R13.7: A 'Sprites' page with a table with the columns 'In-game sprite',
+  'Filename' (the name of the in-game sprite, in code markup, linking to the sprite on the website),
   'Level design sprite' (the tile in Tiled, if any) and 'Description'.
   A sprite and its level design sprite are in the same row.
   Clicking a sprite goes to its file in the GitHub repository
