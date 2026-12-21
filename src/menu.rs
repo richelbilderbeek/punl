@@ -77,6 +77,45 @@ impl Menu {
     }
 }
 
+/// The walk enemy that walks from left to right and back at the bottom of the menu
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct MenuWalker {
+    /// How far the walker is from the left (0.0) to the right (1.0) of the screen
+    pub fraction: f32,
+    /// 1.0 when walking to the right, -1.0 when walking to the left
+    pub direction: f32,
+}
+
+impl Default for MenuWalker {
+    fn default() -> Self {
+        MenuWalker {
+            fraction: 0.0,
+            direction: 1.0,
+        }
+    }
+}
+
+impl MenuWalker {
+    /// Walk for some time, turning around at the left and right of the screen
+    pub fn walk(&mut self, seconds: f32) {
+        self.fraction += self.direction * MENU_WALKER_SPEED * seconds;
+        if self.fraction >= 1.0 {
+            self.fraction = 2.0 - self.fraction;
+            self.direction = -1.0;
+        }
+        if self.fraction <= 0.0 {
+            self.fraction = -self.fraction;
+            self.direction = 1.0;
+        }
+        self.fraction = self.fraction.clamp(0.0, 1.0);
+    }
+}
+
+/// The width and height of the walker in the menu, in pixels
+pub const MENU_WALKER_SIZE: f32 = 64.0;
+/// The speed of the walker in the menu, in screen widths per second
+pub const MENU_WALKER_SPEED: f32 = 0.1;
+
 /// A button in the main menu
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct MenuButton(pub MenuItem);
@@ -99,6 +138,7 @@ impl Plugin for MenuPlugin {
                     select_hovered,
                     highlight_selected,
                     update_labels.run_if(resource_changed::<Menu>),
+                    move_menu_walker,
                 )
                     .chain()
                     .run_if(in_state(AppState::Menu)),
@@ -107,7 +147,12 @@ impl Plugin for MenuPlugin {
     }
 }
 
-fn spawn_menu(mut commands: Commands, menu: Res<Menu>, mut images: ResMut<Assets<Image>>) {
+fn spawn_menu(
+    mut commands: Commands,
+    menu: Res<Menu>,
+    mut images: ResMut<Assets<Image>>,
+    asset_server: Res<AssetServer>,
+) {
     let title = outlined_text(&mut images, "Super Ardean Brothers", 48.0);
     let mut labels = Vec::new();
     for item in MenuItem::ALL {
@@ -137,7 +182,34 @@ fn spawn_menu(mut commands: Commands, menu: Res<Menu>, mut images: ResMut<Assets
                         button.spawn(label);
                     });
             }
+            let walker = MenuWalker::default();
+            parent.spawn((
+                walker,
+                ImageNode::new(asset_server.load("sprites/walk_enemy.svg")),
+                walker_node(&walker),
+            ));
         });
+}
+
+/// Where the walker in the menu is shown: at the bottom of the screen,
+/// from touching the left side (at 0.0) to touching the right side (at 1.0)
+fn walker_node(walker: &MenuWalker) -> Node {
+    Node {
+        position_type: PositionType::Absolute,
+        bottom: px(0),
+        left: percent(100.0 * walker.fraction),
+        margin: UiRect::left(px(-MENU_WALKER_SIZE * walker.fraction)),
+        width: px(MENU_WALKER_SIZE),
+        height: px(MENU_WALKER_SIZE),
+        ..default()
+    }
+}
+
+fn move_menu_walker(time: Res<Time>, mut walkers: Query<(&mut MenuWalker, &mut Node)>) {
+    for (mut walker, mut node) in &mut walkers {
+        walker.walk(time.delta_secs());
+        *node = walker_node(&walker);
+    }
 }
 
 /// Do what a menu item is for
@@ -248,6 +320,52 @@ fn highlight_selected(menu: Res<Menu>, mut buttons: Query<(&MenuButton, &mut Bor
 mod tests {
     use super::*;
     use crate::test_utils::*;
+
+    #[test]
+    fn menu_shows_a_walker_at_the_bottom() {
+        let mut app = test_app();
+        assert_eq!(count::<MenuWalker>(&mut app), 1);
+        let mut query = app.world_mut().query_filtered::<&Node, With<MenuWalker>>();
+        let node = query.single(app.world()).unwrap();
+        assert_eq!(node.position_type, PositionType::Absolute);
+        assert_eq!(node.bottom, px(0));
+    }
+
+    fn walker(app: &mut App) -> MenuWalker {
+        let mut query = app.world_mut().query::<&MenuWalker>();
+        *query.single(app.world()).unwrap()
+    }
+
+    #[test]
+    fn menu_walker_walks_to_the_right_first() {
+        let mut app = test_app();
+        let before = walker(&mut app).fraction;
+        app.update();
+        let after = walker(&mut app);
+        assert!(after.fraction > before);
+        assert_eq!(after.direction, 1.0);
+    }
+
+    #[test]
+    fn menu_walker_turns_around_at_the_sides() {
+        let mut walker = MenuWalker::default();
+        walker.walk(0.5 / MENU_WALKER_SPEED);
+        assert!((walker.fraction - 0.5).abs() < 1e-5);
+        assert_eq!(walker.direction, 1.0);
+        walker.walk(0.75 / MENU_WALKER_SPEED);
+        assert!((walker.fraction - 0.75).abs() < 1e-5);
+        assert_eq!(walker.direction, -1.0);
+        walker.walk(1.0 / MENU_WALKER_SPEED);
+        assert!((walker.fraction - 0.25).abs() < 1e-5);
+        assert_eq!(walker.direction, 1.0);
+    }
+
+    #[test]
+    fn menu_walker_is_removed_when_leaving_the_menu() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::About);
+        assert_eq!(count::<MenuWalker>(&mut app), 0);
+    }
 
     #[test]
     fn menu_has_start_about_quit() {
