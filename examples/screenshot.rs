@@ -7,7 +7,8 @@
 //! ```
 //!
 //! The screen is one of `menu`, `menu_2_players`, `about`, `playing`, `walking`,
-//! `dying`, `items`, `menu_enter`, `star_power`, `level_2`, `level_start`, `controls`
+//! `dying`, `items`, `menu_enter`, `star_power`, `level_2`, `level_start`, `controls`,
+//! `level:<number>:<column>`
 //! or `game_over`,
 //! where `menu_2_players` is the menu after pressing the right arrow,
 //! `walking` is playing after walking to the right for a while,
@@ -25,11 +26,31 @@ use bevy::render::view::screenshot::{Screenshot, save_to_disk};
 use super_ardean_brothers::app_state::AppState;
 use super_ardean_brothers::assets::GameAssets;
 use super_ardean_brothers::game::{
-    LevelNumber, LevelPath, Player, spawn_cross, spawn_extra_life, spawn_fire_flower, spawn_star,
+    Invincible, LevelNumber, LevelPath, Player, spawn_cross, spawn_extra_life, spawn_fire_flower,
+    spawn_star,
 };
 use super_ardean_brothers::level::level_path;
 use super_ardean_brothers::physics::Body;
 use super_ardean_brothers::players::Players;
+
+/// The player cannot be hurt, so that a screenshot shows the level with its enemies
+#[derive(Resource)]
+struct PlayerInvincible;
+
+/// Keep the player invincible
+fn keep_invincible(
+    mut commands: Commands,
+    invincible: Option<Res<PlayerInvincible>>,
+    players: Query<Entity, With<Player>>,
+) {
+    if invincible.is_some() {
+        for player in &players {
+            commands
+                .entity(player)
+                .insert(Invincible(Timer::from_seconds(1000.0, TimerMode::Once)));
+        }
+    }
+}
 
 #[derive(Resource)]
 struct Target {
@@ -49,6 +70,8 @@ fn main() {
         "menu" | "menu_2_players" | "menu_enter" | "level_start" => AppState::Menu,
         "game_over" => AppState::GameOver,
         "controls" => AppState::Controls,
+        // 'level:4:180' is level 4, around column 180, in debug mode, with an invincible player
+        other if other.starts_with("level:") => AppState::Playing,
         "about" => AppState::About,
         "playing" | "walking" | "dying" | "items" | "star_power" | "level_2" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
@@ -77,6 +100,7 @@ fn main() {
             name: arguments[1].clone(),
         })
         .add_systems(PreUpdate, take_screenshot.after(bevy::input::InputSystems))
+        .add_systems(Update, keep_invincible)
         .run();
 }
 
@@ -106,6 +130,29 @@ fn take_screenshot(
         let mut players = Players::new(1);
         players.game_over[0] = true;
         commands.insert_resource(players);
+    }
+    if let Some(place) = name.strip_prefix("level:") {
+        let (number, column) = place.split_once(':').expect("Use 'level:number:column'");
+        let number: usize = number.parse().unwrap();
+        let column: f32 = column.parse().unwrap();
+        if *frame == 5 {
+            commands.insert_resource(LevelNumber(number));
+            commands.insert_resource(LevelPath(level_path(number).into()));
+        }
+        if *frame == 15
+            && let Ok(mut player) = players.single_mut()
+        {
+            player.position = Vec2::new(column * 16.0, 7.0 * 16.0);
+            player.velocity = Vec2::ZERO;
+        }
+        if *frame == 16 {
+            commands.insert_resource(PlayerInvincible);
+        }
+        if *frame == 60 {
+            keys.press(KeyCode::F1);
+        } else if *frame == 61 {
+            keys.release(KeyCode::F1);
+        }
     }
     if name == "level_2" && *frame == 5 {
         commands.insert_resource(LevelNumber(2));
@@ -159,7 +206,11 @@ fn take_screenshot(
         commands.insert_resource(super_ardean_brothers::game::Death::new());
     }
     // In level 2, wait until the plant has come out of its pipe
-    let screenshot_frame = if name == "level_2" { 250 } else { 100 };
+    let screenshot_frame = if name == "level_2" || name.starts_with("level:") {
+        250
+    } else {
+        100
+    };
     if *frame == screenshot_frame {
         commands
             .spawn(Screenshot::primary_window())

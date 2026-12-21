@@ -5,6 +5,39 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: the enemies in the levels
+
+Changes:
+
+- All 14 enemies are in the levels, and behave as in a famous platform game
+- Player 2 is drawn as Drabk, in greens
+
+These screenshots are in debug mode, so that the enemies are shown as images too.
+
+Level 4-1, with a hammer_enemy, and pipes with a plant_enemy:
+
+![A hammer_enemy and plant_enemies](screenshots/2026-12-21_enemies/level_13_186.png)
+
+Level 4-1, near its start, with a cloud_enemy at the top:
+
+![A cloud_enemy](screenshots/2026-12-21_enemies/level_13_30.png)
+
+Level 1-4, a castle, with the boss_enemy breathing fire:
+
+![The boss_enemy](screenshots/2026-12-21_enemies/level_4_118.png)
+
+Level 1-4, a castle, with a fire_bar_enemy:
+
+![A fire_bar_enemy](screenshots/2026-12-21_enemies/level_4_28.png)
+
+Level 2-2, with a squid_enemy:
+
+![A squid_enemy](screenshots/2026-12-21_enemies/level_6_48.png)
+
+Level 2-3, with fish_enemies leaping up next to the bridge:
+
+![fish_enemies](screenshots/2026-12-21_enemies/level_7_34.png)
+
 ## 2026-12-21: all enemies, and the Ardean View in the menus
 
 Changes:
