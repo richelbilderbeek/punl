@@ -404,6 +404,10 @@ The screen while playing: the player in the Ardean View.
 
 ![Game screen](screenshots/2026-12-21_screens/game.png){ width="384" }
 
+- [ ] R14.7: At the top right of the game screen is the level, e.g. 'Level 1-1' for the first level
+- [ ] R14.8: At the bottom left of the game screen are the lives left: their number, an 'x'
+  and a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left
+
 ### 'Start level' screen
 
 !['Start level' screen](screenshots/2026-12-21_screens/level_start.png){ width="384" }
@@ -480,6 +484,9 @@ The maps of all levels, from level 1 at the top:
   on a balloon at a height that (1) is low enough so that the player can pounce into it by jumping,
   (2) is high enough so that the player cannot jump on top of the block
 - [x] R15.8: Each level has at least 6 Magic Mushroom/fire flower power-ups, 2 star power-ups and 1 extra life
+- [ ] R15.9: A level never has more than 30 floating blocks
+- [ ] R15.10: Floating blocks may touch each other horizontally
+- [ ] R15.11: There is never a floating block above a floating block
 
 ## Music and sound
 

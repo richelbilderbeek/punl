@@ -172,6 +172,22 @@ pub struct Star {
     pub direction: f32,
 }
 
+/// The level, at the top right of the game screen
+#[derive(Component)]
+pub struct LevelText;
+
+/// The lives left, at the bottom left of the game screen
+#[derive(Component)]
+pub struct LivesDisplay;
+
+/// The number of lives left, followed by an 'x'
+#[derive(Component)]
+pub struct LivesText;
+
+/// The smaller image of the player, after the number of lives
+#[derive(Component)]
+pub struct LivesImage;
+
 /// A walking enemy
 #[derive(Component, Debug)]
 pub struct WalkEnemy {
@@ -1494,10 +1510,77 @@ mod tests {
     #[test]
     fn there_is_no_score_or_other_text_while_playing() {
         let mut app = play(&small_level());
-        let mut query = app
+        app.update();
+        let mut texts: Vec<String> = app
             .world_mut()
-            .query_filtered::<&crate::svg::OutlinedText, Without<crate::debug::DebugText>>();
-        assert_eq!(query.iter(app.world()).count(), 0);
+            .query_filtered::<&crate::svg::OutlinedText, Without<crate::debug::DebugText>>()
+            .iter(app.world())
+            .map(|text| text.0.clone())
+            .collect();
+        texts.sort();
+        // Only the lives and the level
+        assert_eq!(texts, vec!["3x", "Level 1-1"]);
+    }
+
+    /// Tests R14.7: At the top right of the game screen is the level, e.g. 'Level 1-1'
+    #[test]
+    fn the_level_is_shown_at_the_top_right() {
+        let mut app = play(&small_level());
+        app.update();
+        let (text, node) = {
+            let (text, node) = app
+                .world_mut()
+                .query_filtered::<(&crate::svg::OutlinedText, &Node), With<LevelText>>()
+                .single(app.world())
+                .unwrap();
+            (text.0.clone(), node.clone())
+        };
+        assert_eq!(text, "Level 1-1");
+        assert_eq!(node.position_type, PositionType::Absolute);
+        assert_ne!(node.top, Val::Auto);
+        assert_ne!(node.right, Val::Auto);
+    }
+
+    /// Tests R14.8: At the bottom left of the game screen are the lives left:
+    /// their number, an 'x' and a smaller image of the player
+    #[test]
+    fn the_lives_are_shown_at_the_bottom_left() {
+        let mut app = play(&small_level());
+        app.update();
+        let lives_text = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&crate::svg::OutlinedText, With<LivesText>>()
+                .single(app.world())
+                .unwrap()
+                .0
+                .clone()
+        };
+        assert_eq!(lives_text(&mut app), "3x");
+        let node = app
+            .world_mut()
+            .query_filtered::<&Node, With<LivesDisplay>>()
+            .single(app.world())
+            .unwrap()
+            .clone();
+        assert_eq!(node.position_type, PositionType::Absolute);
+        assert_ne!(node.bottom, Val::Auto);
+        assert_ne!(node.left, Val::Auto);
+        let image = app
+            .world_mut()
+            .query_filtered::<&ImageNode, With<LivesImage>>()
+            .single(app.world())
+            .unwrap()
+            .image
+            .clone();
+        assert_eq!(image.path().unwrap().to_string(), "sprites/player_1.svg");
+        // Taking an extra life shows one more
+        let player = player_body(&mut app);
+        let assets = app.world().resource::<GameAssets>().clone();
+        spawn_extra_life(&mut app.world_mut().commands(), &assets, player.position);
+        app.world_mut().flush();
+        app.update();
+        app.update();
+        assert_eq!(lives_text(&mut app), "4x");
     }
 
     #[test]
