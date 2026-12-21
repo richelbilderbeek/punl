@@ -35,7 +35,7 @@ fn play_song(
     path: String,
 ) {
     for entity in music {
-        commands.entity(entity).despawn();
+        commands.entity(entity).try_despawn();
     }
     commands.spawn((
         Music,

@@ -80,7 +80,7 @@ fn spawn_level_start(
 ) {
     music
         .iter()
-        .for_each(|entity| commands.entity(entity).despawn());
+        .for_each(|entity| commands.entity(entity).try_despawn());
     let mut texts = Vec::new();
     for text in level_start_texts(&players, level_number.0) {
         texts.push(outlined_text(&mut images, &text, 48.0));

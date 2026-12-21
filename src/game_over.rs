@@ -62,7 +62,7 @@ fn spawn_game_over(
     let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
     music
         .iter()
-        .for_each(|entity| commands.entity(entity).despawn());
+        .for_each(|entity| commands.entity(entity).try_despawn());
     let mut texts = Vec::new();
     for text in game_over_texts(&players) {
         texts.push(outlined_text(&mut images, &text, 48.0));

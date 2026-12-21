@@ -1,6 +1,7 @@
 Ajam
 Arde
 Ardean
+Ardeans
 Bevy
 CI
 DejaVu
@@ -30,6 +31,7 @@ blocky
 cargo
 com
 crate
+dimensionally
 ffmpeg
 github
 goatcounter

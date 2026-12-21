@@ -23,12 +23,12 @@ It took me 20 years of waiting for the right moment to finally build it.
 Click the game controller at the top of the page, next to the search box:
 the website then uses the Ardean font.
 
-Click the book icon to use the reabable font again.
+Click the book icon to use the readable font again.
 
 ## What is that weird second font?
 
-The Ardean font is suitable for Areans. Therefore,
-only the outline of the font can be observered.
+The Ardean font is suitable for Ardeans. Therefore,
+only the outline of the font can be observed.
 
 The Ardean font only shows the outer outlines of letters:
 for a letter such as 'A', the triangle inside the 'A' is absent.

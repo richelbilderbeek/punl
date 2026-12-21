@@ -889,7 +889,7 @@ fn start_level_cleared(
 ) {
     star_music
         .iter()
-        .for_each(|entity| commands.entity(entity).despawn());
+        .for_each(|entity| commands.entity(entity).try_despawn());
     commands.spawn((
         DespawnOnExit(AppState::Playing),
         LevelClearedMusic,
@@ -940,7 +940,7 @@ fn start_dying(
 ) {
     star_music
         .iter()
-        .for_each(|entity| commands.entity(entity).despawn());
+        .for_each(|entity| commands.entity(entity).try_despawn());
     let text = outlined_text(&mut images, DEATH_TEXT, 48.0);
     commands
         .spawn(screen(AppState::Playing, Color::NONE))
@@ -1035,7 +1035,7 @@ fn wear_off_star_power(
             sprite.color = Color::WHITE;
             star_music
                 .iter()
-                .for_each(|music| commands.entity(music).despawn());
+                .for_each(|music| commands.entity(music).try_despawn());
             music.iter().for_each(|sink| sink.play());
             continue;
         }
