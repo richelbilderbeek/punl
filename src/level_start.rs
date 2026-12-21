@@ -23,6 +23,24 @@ pub struct LevelStartText;
 #[derive(Component)]
 pub struct LevelStartSprite;
 
+/// The size of a dot of a level on the journey, in pixels
+pub const DOT_SIZE: f32 = 14.0;
+
+/// The thick line of the journey of the brothers, at the bottom of the 'Start level' screen
+#[derive(Component)]
+pub struct JourneyLine;
+
+/// The dot of a level on the journey. The current level is the level about to be played
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct JourneyDot {
+    pub level: usize,
+    pub current: bool,
+}
+
+/// The name of a place on the journey: where it starts, and where it ends
+#[derive(Component)]
+pub struct JourneyPlace;
+
 /// The time until the level starts
 #[derive(Resource, Debug)]
 pub struct LevelStartTimer(pub Timer);
@@ -215,6 +233,79 @@ mod tests {
             FlexDirection::Row
         );
         assert!(app.world().get::<LevelStartSprite>(children[0]).is_some());
+    }
+
+    /// Show the 'Start level' screen at a level
+    fn start_level(level: usize) -> App {
+        let mut app = test_app();
+        app.insert_resource(LevelNumber(level));
+        go_to(&mut app, AppState::About);
+        go_to(&mut app, AppState::LevelStart);
+        app.update();
+        app
+    }
+
+    fn dots(app: &mut App) -> Vec<(JourneyDot, Node, BackgroundColor)> {
+        let mut query = app
+            .world_mut()
+            .query::<(&JourneyDot, &Node, &BackgroundColor)>();
+        let mut dots: Vec<_> = query
+            .iter(app.world())
+            .map(|(dot, node, color)| (*dot, node.clone(), *color))
+            .collect();
+        dots.sort_by_key(|(dot, _, _)| dot.level);
+        dots
+    }
+
+    #[test]
+    fn the_journey_shows_a_dot_for_every_level_with_the_current_level_red_and_bigger() {
+        for level in [1, 5, crate::level::LEVEL_COUNT] {
+            let mut app = start_level(level);
+            assert_eq!(count::<JourneyLine>(&mut app), 1);
+            let dots = dots(&mut app);
+            assert_eq!(dots.len(), crate::level::LEVEL_COUNT);
+            for (dot, node, color) in &dots {
+                // Equally spaced, from left to right
+                let fraction = (dot.level - 1) as f32 / (crate::level::LEVEL_COUNT - 1) as f32;
+                assert_eq!(node.left, percent(100.0 * fraction));
+                if dot.level == level {
+                    assert!(dot.current);
+                    assert!(matches!(node.width, Val::Px(width) if width > DOT_SIZE));
+                    assert_ne!(color.0, Color::WHITE);
+                } else {
+                    assert!(!dot.current);
+                    assert_eq!(node.width, px(DOT_SIZE));
+                    assert_eq!(color.0, Color::WHITE);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn the_dot_of_the_current_level_vibrates_in_color() {
+        let mut app = start_level(3);
+        let mut colors = Vec::new();
+        for _ in 0..20 {
+            app.update();
+            let color = dots(&mut app)[2].2.0;
+            let red = color.to_srgba();
+            assert!(red.red > red.green && red.red > red.blue);
+            if !colors.contains(&color) {
+                colors.push(color);
+            }
+        }
+        assert!(colors.len() > 2);
+    }
+
+    #[test]
+    fn the_journey_goes_from_kollosh_to_vanizla() {
+        let mut app = start_level(1);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&OutlinedText, With<JourneyPlace>>();
+        let mut places: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
+        places.sort();
+        assert_eq!(places, vec!["Kollosh", "Vanizla"]);
     }
 
     #[test]
