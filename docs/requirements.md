@@ -40,7 +40,7 @@ Requirements that are no longer needed are removed.
 - [x] F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen
-- [ ] The game can be played online, on the website.
+- [x] The game can be played online, on the website.
   A script converts the game to WebAssembly, which Bevy supports
 
 ## Ardean View
