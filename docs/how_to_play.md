@@ -6,6 +6,8 @@ to the right, to the end of the level.
 The level is perceived one dimensionally, similar to how a true 2D character
 would observe it.
 
+![The Ardean View](ardean_view.png)
+
 ## Controls
 
 | Key                          | Action               |
@@ -19,6 +21,3 @@ would observe it.
 | ++f4++                       | Skip to the next level |
 | ++escape++                   | Back to the main menu |
 | ++f1++                       | Debug mode on or off: shows the regular view too |
-
-The keys to walk, jump and run, and the up and down keys,
-can be changed in the 'Controls' screen of the main menu.
