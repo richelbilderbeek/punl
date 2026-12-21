@@ -469,7 +469,6 @@ mod tests {
         assert_eq!(level.tile(0, 2), Tile::Empty);
     }
 
-    /// Tests R15.2: Level 1 is similar to level 1-1 of a famous platform game
     #[test]
     fn level_1_has_the_size_of_level_1_1_of_a_famous_platform_game_and_10_finish_blocks() {
         let level = Level::load(level_path(1)).unwrap();
