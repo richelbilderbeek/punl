@@ -4,10 +4,6 @@ These are the requirements of Super Ardean Brothers.
 A checked box means the requirement is done.
 This file is used to communicate about the game:
 add, change or remove requirements here.
-Each requirement has a number, `Ra.b`, where `a` is the section it was first in and `b` its place there,
-such as R1.2 for the second general requirement.
-Each requirement that is done is tested by one minimal test,
-of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...`.
 Requirements that are no longer needed are removed.
 
 ## Requirement
