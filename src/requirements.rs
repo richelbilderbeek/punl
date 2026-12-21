@@ -369,14 +369,12 @@ mod tests {
         assert!(read("zensical.toml").contains("javascripts/goatcounter.js"));
     }
 
-    /// Tests R19.13: The 'Documentation' page shows a class diagram of all structs and enums
+    /// Tests R19.13: The 'Documentation' page shows class diagrams of the structs and enums,
+    /// one for every group of types that are related
     #[test]
-    fn the_documentation_page_shows_a_class_diagram() {
+    fn the_documentation_page_shows_a_class_diagram_per_group_of_related_types() {
         let page = read("docs/documentation.md");
-        assert!(page.contains("classDiagram"));
-        // The class diagram is big: no side bars, and it scrolls sideways
-        assert!(page.starts_with("---\nhide:\n  - navigation\n  - toc\n---\n"));
-        assert!(read("docs/stylesheets/theme.css").contains(".md-typeset .mermaid svg"));
+        assert!(page.matches("```mermaid\nclassDiagram").count() >= 2);
         assert!(read(".github/workflows/deploy_website.yml").contains("create_class_diagram.py"));
     }
 
