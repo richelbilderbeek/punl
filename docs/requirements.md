@@ -63,14 +63,15 @@ Requirements that are no longer needed are removed.
   'A' shows the 'About' screen and 'Q' or Escape quits the game
 - [x] The first time the menu is shown, the text 'First time? Press F1' flies over it.
   After pressing F1, the text 'Now press Enter to start the game :-)' flies instead
-- [x] A walk_enemy walks left and right at the bottom of the main menu
 - [x] All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
   bigger than the items of the menu. The Ardean View works the same as in the game,
   except that the character is invisible and flies.
   Each menu screen has its own level, that matches its size,
   with at least one enemy that moves, so that the Ardean View changes.
   The level of the 'Controls' screen has a pipe with a plant_enemy in the bottom right corner.
-  As in the game, the regular view is only shown in debug mode
+  As in the game, the regular view is only shown in debug mode.
+  The menu screens have no enemies outside their level: the Ardean View shows the enemies
+  of the level only
 
 ## Ardean View
 
