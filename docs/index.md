@@ -11,7 +11,8 @@ that shows the color of the first block the character sees in each direction,
 see [how to play](how_to_play.md).
 
 It has a menu and 32 levels, one for each level of a famous platform game.
-Level 1 is similar to level 1-1 of that game. Levels 2 to 32 cannot yet be reached.
+Level 1 is similar to level 1-1 of that game.
+After clearing a level, the next level starts. After the last level, you win the game.
 Levels are edited with Tiled, see [editing levels](editing_levels.md).
 The images are placeholders: SVG outlines of the characters and blocks,
 of the same size as the sprites of a famous platform game (16 by 16 pixels).

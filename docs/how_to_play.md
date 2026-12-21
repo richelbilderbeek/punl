@@ -2,6 +2,7 @@
 
 Walk to the right, jump on enemies, do not fall down,
 and reach the white finish blocks at the end of the level.
+Then the next level starts. After the last of the 32 levels, you win the game.
 As there is only one level for now, clearing it wins the game.
 
 ## The Ardean View

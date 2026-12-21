@@ -14,7 +14,7 @@ For levels that have two parts, only the bigger part is used.
 | File                   | Level                                     |
 |------------------------|-------------------------------------------|
 | `level_1.tmx`          | Level 1, similar to level 1-1 of a famous platform game, made by hand |
-| `level_2.tmx` to `level_32.tmx` | Levels made by the script `scripts/create_levels.py`, with the kind (above the ground, under the ground, treetops, castle, bridge or water) and length of the level of the famous platform game. These cannot yet be reached |
+| `level_2.tmx` to `level_32.tmx` | Levels made by the script `scripts/create_levels.py`, with the kind (above the ground, under the ground, treetops, castle, bridge or water) and length of the level of the famous platform game. |
 
 Every level ends with a row of 10 finish blocks, that the player can reach.
 

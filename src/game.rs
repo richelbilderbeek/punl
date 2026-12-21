@@ -181,6 +181,8 @@ pub struct GamePlayPlugin;
 impl Plugin for GamePlayPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<LevelPath>()
+            .init_resource::<LevelNumber>()
+            .add_systems(OnEnter(AppState::Menu), start_again_at_level_1)
             .add_systems(OnEnter(AppState::Playing), setup_level)
             .add_systems(OnExit(AppState::Playing), remove_level)
             .add_systems(
@@ -624,16 +626,30 @@ fn start_level_cleared(
 
 /// After the happy song, go to the next screen.
 /// As there is only one level, clearing it wins the game
+/// After the happy song, play the next level, or win the game after the last level
 fn wait_after_level_cleared(
     mut commands: Commands,
     time: Res<Time>,
     mut cleared: ResMut<LevelCleared>,
+    mut level_number: ResMut<LevelNumber>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
     if cleared.0.tick(time.delta()).just_finished() {
         commands.remove_resource::<LevelCleared>();
-        next_state.set(AppState::GameWon);
+        if level_number.0 < LEVEL_COUNT {
+            level_number.0 += 1;
+            commands.insert_resource(LevelPath(PathBuf::from(level_path(level_number.0))));
+            next_state.set(AppState::Playing);
+        } else {
+            next_state.set(AppState::GameWon);
+        }
     }
+}
+
+/// In the menu, a new game starts at level 1
+fn start_again_at_level_1(mut commands: Commands) {
+    commands.insert_resource(LevelNumber::default());
+    commands.insert_resource(LevelPath::default());
 }
 
 /// The player died: show 'You died', play the death song and pause the music
