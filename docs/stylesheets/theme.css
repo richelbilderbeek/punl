@@ -31,7 +31,8 @@
 }
 
 /* The sprites are drawn on black, as in the game */
-.sprite-table td:first-child {
+.sprite-table td:first-child,
+.sprite-table td:nth-child(2) {
   background-color: black;
 }
 
@@ -41,7 +42,7 @@
   --md-code-font-family: monospace;
 }
 
-/* The theme uses the sprites of the game, on black, as in the game */
+/* The theme uses the sprites of level design, on black, as in the game */
 [data-md-color-scheme="slate"] {
   --md-default-bg-color: #000000;
   --md-default-fg-color: #ffffff;
@@ -51,14 +52,14 @@
 /* A row of ground tiles below the header */
 .md-header {
   border-bottom: 16px solid transparent;
-  border-image: url("../sprites/tiles/ground.svg") 0 0 100% 0 round;
+  border-image: url("../sprites/design_tiles/ground.svg") 0 0 100% 0 round;
   background-color: #000000;
 }
 
 /* A row of bricks above the footer */
 .md-footer {
   border-top: 16px solid transparent;
-  border-image: url("../sprites/tiles/brick.svg") 100% 0 0 0 round;
+  border-image: url("../sprites/design_tiles/brick.svg") 100% 0 0 0 round;
   background-color: #000000;
 }
 
@@ -70,7 +71,7 @@
   height: 1em;
   margin-right: 0.4em;
   vertical-align: -0.1em;
-  background: url("../sprites/tiles/question.svg") no-repeat center / contain;
+  background: url("../sprites/design_tiles/question.svg") no-repeat center / contain;
 }
 
 /* The walk_enemy as the bullet of lists */
@@ -85,5 +86,5 @@
   margin-left: -1.3em;
   margin-right: 0.4em;
   vertical-align: -0.1em;
-  background: url("../sprites/walk_enemy.svg") no-repeat center / contain;
+  background: url("../sprites/design_tiles/walk_enemy.svg") no-repeat center / contain;
 }

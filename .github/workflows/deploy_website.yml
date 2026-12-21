@@ -46,6 +46,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
       - name: Build the documentation of the code, for the 'Documentation' page
         run: ./scripts/build_code_documentation.sh
+      - name: Create the class diagram, for the 'Documentation' page
+        run: python3 scripts/create_class_diagram.py
       - name: Copy the sprites and the font to the website
         run: python3 scripts/copy_assets_to_website.py
       - run: zensical build --clean
