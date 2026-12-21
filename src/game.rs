@@ -2497,6 +2497,16 @@ mod tests {
     }
 
     #[test]
+    fn pressing_f4_clears_the_level() {
+        let mut app = play(&small_level());
+        app.update();
+        assert!(!cleared(&app));
+        press(&mut app, KeyCode::F4);
+        assert!(cleared(&app));
+        assert_eq!(count::<LevelClearedMusic>(&mut app), 1);
+    }
+
+    #[test]
     fn clearing_a_level_starts_the_next_level() {
         let mut app = play(&level_with_finish());
         assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(1));

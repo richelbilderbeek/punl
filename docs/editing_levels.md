@@ -30,6 +30,7 @@ The tileset for level design:
 
 The menu screens have levels too: `menu.tmx`, `about.tmx` and `controls.tmx`,
 made by the script `scripts/create_menu_levels.py`.
+These are 20 by 18 tiles, to fit the screens, so these should probably not be resized.
 The player start tile is where the invisible, flying character is.
 
 ## How to edit a level
@@ -43,7 +44,7 @@ The player start tile is where the invisible, flying character is.
 ## Rules for levels
 
 - A level has one tile layer
-- A level uses the tileset `tileset.svg`, in the same folder as the level
+- A level uses the tileset `tileset_design.svg`, in the same folder as the level
 - Each tile is 16 by 16 pixels
 - The **player start** tile (a person) is where the player starts
 - The **walk_enemy** tile is where an enemy starts.
