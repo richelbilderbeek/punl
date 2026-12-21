@@ -7,13 +7,13 @@ repo_name = "richelbilderbeek/super_ardean_brothers"
 nav = [
   { "Home" = "index.md" },
   { "How to play" = "how_to_play.md" },
+  { "Screenshots" = "screenshots.md" },
+  { "FAQ" = "faq.md" },
   { "Editing levels" = "editing_levels.md" },
   { "Sprites" = "sprites.md" },
-  { "Screenshots" = "screenshots.md" },
   { "Development" = "development.md" },
   { "Documentation" = "documentation.md" },
   { "Requirements" = "requirements.md" },
-  { "FAQ" = "faq.md" },
 ]
 extra_css = ["stylesheets/theme.css"]
 extra_javascript = ["javascripts/goatcounter.js", "javascripts/play_online.js"]

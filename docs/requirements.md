@@ -525,10 +525,10 @@ The maps of all levels, from level 1 at the top:
   It is updated by the CI script that builds the website.
   The class diagram is big: the page has no side bars, and the diagram scrolls sideways
 - [x] R19.14: The requirements show the maps of all levels, drawn by a CI script
-- [ ] R19.15: The 'Editing levels' page has a table of the levels, with the columns 'Filename'
+- [x] R19.15: The 'Editing levels' page has a table of the levels, with the columns 'Filename'
   (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),
   and a table like it of the levels of the menu screens
-- [ ] R19.16: The order of the pages of the website is: 'Home', 'How to play', 'Screenshots', 'FAQ',
+- [x] R19.16: The order of the pages of the website is: 'Home', 'How to play', 'Screenshots', 'FAQ',
   then the other pages
 
 ## Release
