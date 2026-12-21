@@ -196,7 +196,7 @@ Requirements that are no longer needed are removed.
   and in the tiles just below these. Below the space, the pipe is an empty pipe
 - [x] R6.10: Items that move (the cross, the star and the extra life) never overlap with an enemy:
   when one bumps into an enemy, it bounces back
-- [ ] R6.11: There is a sprite of a balloon, `balloon.svg`: two blocks high and one block wide,
+- [x] R6.11: There is a sprite of a balloon, `balloon.svg`: two blocks high and one block wide,
   with a rope at the bottom. It will be used to hold other blocks in the air
 
 ## Enemies
