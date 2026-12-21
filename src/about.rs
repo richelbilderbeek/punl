@@ -62,6 +62,17 @@ mod tests {
         assert_eq!(texts, vec![ABOUT_TEXT.to_string()]);
     }
 
+    /// Tests R2.8: The game makes clear somewhere what the story is
+    #[test]
+    fn about_tells_the_story() {
+        let text = ABOUT_TEXT.replace('\n', " ");
+        assert!(text.contains(
+            "The brothers travel over the land of Arde, eastwards, from Vanizla to Kollosh, \
+             on the continent of Ajam Kollosh. The levels scroll from left to right: \
+             from west to east."
+        ));
+    }
+
     /// Tests R7.1: 'About' shows information about the game, the URL to the website,
     /// the software license and how to return to the main menu screen
     #[test]
