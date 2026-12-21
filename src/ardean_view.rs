@@ -268,9 +268,15 @@ pub fn view_radii(zoom: f32) -> (f32, f32) {
     (outer - thickness, outer)
 }
 
-/// The inner and outer radius of the Ardean View of a small or big player
-pub fn view_radii_of(zoom: f32, _big: bool) -> (f32, f32) {
-    view_radii(zoom)
+/// The inner and outer radius of the Ardean View of a small or big player:
+/// the view of a big player is twice as thick, so one can see the player is big
+pub fn view_radii_of(zoom: f32, big: bool) -> (f32, f32) {
+    let (inner, outer) = view_radii(zoom);
+    if big {
+        (outer - 2.0 * (outer - inner), outer)
+    } else {
+        (inner, outer)
+    }
 }
 
 /// A ring of colored segments, centered at the origin
@@ -339,8 +345,9 @@ fn update_ardean_view(
     mut meshes: ResMut<Assets<Mesh>>,
 ) {
     for projection in &cameras {
-        let (inner, outer) = view_radii(camera_zoom(projection));
         for player in &players {
+            let big = player.size.y > crate::level::TILE_SIZE;
+            let (inner, outer) = view_radii_of(camera_zoom(projection), big);
             let things: Vec<(Vec2, Thing)> = walk_enemies
                 .iter()
                 .map(|enemy| (enemy.position, Thing::WalkEnemy))

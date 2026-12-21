@@ -41,7 +41,8 @@ Requirements that are no longer needed are removed.
   The mood of the song fits the kind of level: for example,
   slow and in minor under the ground, fast and in minor in castles.
   In the menu, the first song plays
-- [ ] In the Ardean View, it is visible whether the player is small or big
+- [x] In the Ardean View, it is visible whether the player is small or big:
+  the view of a big player is twice as thick
 - [ ] There is a key for running: Left Shift, as is most standard for running
   in platform games played with a keyboard
 - [ ] The main menu has an item 'Controls'. In the 'Controls' screen,
