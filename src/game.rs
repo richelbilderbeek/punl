@@ -397,7 +397,6 @@ pub fn spawn_level(
                 ..default()
             },
             Transform::from_translation(center.extend(0.5)),
-            Visibility::Hidden,
             plant,
         ));
     }
@@ -522,13 +521,10 @@ pub fn spawn_extra_life(commands: &mut Commands, assets: &GameAssets, position: 
 fn move_plants(
     time: Res<Time>,
     players: Query<&Body, With<Player>>,
-    mut plants: Query<
-        (&mut PlantEnemy, &mut Body, &mut Transform, &mut Visibility),
-        Without<Player>,
-    >,
+    mut plants: Query<(&mut PlantEnemy, &mut Body, &mut Transform), Without<Player>>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (mut plant, mut body, mut transform, mut visibility) in &mut plants {
+    for (mut plant, mut body, mut transform) in &mut plants {
         let x = body.position.x;
         let player_is_near = players
             .iter()
@@ -536,11 +532,6 @@ fn move_plants(
         plant.update(delta_seconds, player_is_near);
         body.position = plant.center(x);
         transform.translation.y = body.position.y;
-        *visibility = if plant.out > 0.0 {
-            Visibility::Inherited
-        } else {
-            Visibility::Hidden
-        };
     }
 }
 

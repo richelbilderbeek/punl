@@ -159,7 +159,7 @@ Requirements that are no longer needed are removed.
 - [x] There are two kinds of pipes: empty pipes and pipes with an enemy.
   A pipe with an enemy is made of four tiles, together the same pipe,
   with a hole in the middle of its top, big enough for a plant_enemy without overlap.
-- [ ] Below the hole, a pipe with an enemy has a space for the plant_enemy, as deep as the plant:
+- [x] Below the hole, a pipe with an enemy has a space for the plant_enemy, as deep as the plant:
   two vertical lines down from the sides of the hole, and a horizontal line at the bottom,
   in the colors of the pipe. The space is in the top tiles of the pipe
   and in the tiles just below these. Below the space, the pipe is an empty pipe
@@ -187,7 +187,7 @@ Requirements that are no longer needed are removed.
     - [x] a beetle_enemy behaves as a shell_enemy
     - [x] a flying_shell_enemy hops. Jumped on, it becomes a shell_enemy
     - [x] a spike_enemy walks, and cannot be jumped on
-    - [ ] a plant_enemy is always visible, also when it hides in its pipe
+    - [x] a plant_enemy is always visible, also when it hides in its pipe
     - [x] a plant_enemy lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
       rises out of it in 1 second, stays up for 1 second, then goes back.
       It does not come out while the player is next to or on its pipe.

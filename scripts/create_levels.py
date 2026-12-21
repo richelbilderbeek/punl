@@ -95,12 +95,15 @@ class Level:
 
     def pipe(self, column, height, top=GROUND_ROW):
         """A pipe, two blocks wide, standing on the ground.
-        As in a famous platform game, from level 2 on, pipes hold an enemy"""
+        As in a famous platform game, from level 2 on, pipes hold an enemy.
+        The space for the plant ends in the tiles below the top: below that, it is an empty pipe"""
         for row in range(top - height, top):
             if row == top - height:
                 left, right = ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT
-            else:
+            elif row == top - height + 1:
                 left, right = ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT
+            else:
+                left, right = PIPE_LEFT, PIPE_RIGHT
             self.set(column, row, left)
             self.set(column + 1, row, right)
 

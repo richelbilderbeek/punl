@@ -748,7 +748,11 @@ mod tests {
                     .split_whitespace()
                     .map(|number| number.parse().unwrap())
                     .collect();
-                (numbers[0], numbers[1].min(numbers[3]), numbers[1].max(numbers[3]))
+                (
+                    numbers[0],
+                    numbers[1].min(numbers[3]),
+                    numbers[1].max(numbers[3]),
+                )
             })
             .collect()
     }
@@ -760,7 +764,11 @@ mod tests {
         let right_start = horizontal_lines(&tileset, "enemy_pipe_top_right")[0].0;
         // The sides of the space go down from the sides of the hole, through the top tiles
         assert!(vertical_lines(&tileset, "enemy_pipe_top_left").contains(&(left_end, 1.0, 16.0)));
-        assert!(vertical_lines(&tileset, "enemy_pipe_top_right").contains(&(right_start, 1.0, 16.0)));
+        assert!(vertical_lines(&tileset, "enemy_pipe_top_right").contains(&(
+            right_start,
+            1.0,
+            16.0
+        )));
         // Below the top tiles, the sides go on until the bottom of the space
         let depth = crate::plant_enemy::PLANT_HEIGHT + crate::plant_enemy::PLANT_SINK - 16.0;
         let left = vertical_lines(&tileset, "enemy_pipe_left");
@@ -768,10 +776,20 @@ mod tests {
         assert_eq!(side.1, 0.0);
         assert!(side.2 > depth);
         let right = vertical_lines(&tileset, "enemy_pipe_right");
-        assert!(right.iter().any(|line| line.0 == right_start && line.2 == side.2));
+        assert!(
+            right
+                .iter()
+                .any(|line| line.0 == right_start && line.2 == side.2)
+        );
         // The bottom of the space is a horizontal line, from side to side
-        assert_eq!(horizontal_lines(&tileset, "enemy_pipe_left"), vec![(left_end, 16.0)]);
-        assert_eq!(horizontal_lines(&tileset, "enemy_pipe_right"), vec![(0.0, right_start)]);
+        assert_eq!(
+            horizontal_lines(&tileset, "enemy_pipe_left"),
+            vec![(left_end, 16.0)]
+        );
+        assert_eq!(
+            horizontal_lines(&tileset, "enemy_pipe_right"),
+            vec![(0.0, right_start)]
+        );
     }
 
     /// The ids of the tiles of a tileset, in order
