@@ -452,6 +452,7 @@ Every screen of the game, apart from the menu screens, with an example of each.
 - [ ] R9.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
   on a balloon at a height that (1) is low enough so that the player can pounce into it by jumping,
   (2) is high enough so that the player cannot jump on top of the block
+- [ ] R9.8: Each level has at least 6 Magic Mushroom/fire flower power-ups, 2 star power-ups and 1 extra life
 
 ## Music and sound
 

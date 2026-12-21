@@ -680,6 +680,18 @@ mod tests {
         }
     }
 
+    /// Tests R9.8: Each level has at least 6 Magic Mushroom/fire flower power-ups,
+    /// 2 star power-ups and 1 extra life
+    #[test]
+    fn every_level_has_enough_power_ups() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            assert!(level.find(Tile::PowerUpBlock).len() >= 6, "level {number}");
+            assert!(level.find(Tile::StarBlock).len() >= 2, "level {number}");
+            assert!(level.find(Tile::ExtraLifeBlock).len() >= 1, "level {number}");
+        }
+    }
+
     /// Tests R9.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
     #[test]
     fn saved_levels_use_the_tileset_for_level_design() {
