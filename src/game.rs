@@ -561,7 +561,7 @@ fn move_extra_lives(
             delta_seconds,
         );
         if body.position.y < DEATH_HEIGHT {
-            commands.entity(entity).despawn();
+            commands.entity(entity).try_despawn();
         }
     }
 }
@@ -577,7 +577,7 @@ fn extra_life_contacts(
     for player in &players {
         for (entity, extra_life) in &extra_lives {
             if player.overlaps(extra_life) {
-                commands.entity(entity).despawn();
+                commands.entity(entity).try_despawn();
                 let current = players_lives.current;
                 players_lives.lives[current] += 1;
                 commands.spawn((
@@ -638,7 +638,7 @@ fn move_crosses(
             delta_seconds,
         );
         if body.position.y < DEATH_HEIGHT {
-            commands.entity(entity).despawn();
+            commands.entity(entity).try_despawn();
         }
     }
 }
@@ -662,7 +662,7 @@ fn move_stars(
             body.velocity.y = STAR_JUMP_SPEED;
         }
         if body.position.y < DEATH_HEIGHT {
-            commands.entity(entity).despawn();
+            commands.entity(entity).try_despawn();
         }
     }
 }
@@ -680,7 +680,7 @@ fn cross_contacts(
         for (entity, cross) in &crosses {
             // A player can only grow once
             if player.overlaps(cross) && player.size.y <= TILE_SIZE {
-                commands.entity(entity).despawn();
+                commands.entity(entity).try_despawn();
                 commands.spawn((
                     DespawnOnExit(AppState::Playing),
                     GrowSound,
@@ -714,7 +714,7 @@ fn fire_flower_contacts(
             if !player.overlaps(fire_flower) || player.size.y <= TILE_SIZE {
                 continue;
             }
-            commands.entity(entity).despawn();
+            commands.entity(entity).try_despawn();
             if !solid {
                 commands.entity(player_entity).insert(Solid);
             }
@@ -741,7 +741,7 @@ fn move_walk_enemies(
                 );
             }
             if body.position.y < DEATH_HEIGHT {
-                commands.entity(entity).despawn();
+                commands.entity(entity).try_despawn();
             }
         }
     }
@@ -777,7 +777,7 @@ fn enemy_contacts(
                     star_kill(&mut commands, &assets, entity);
                 }
                 Contact::Stomp => {
-                    commands.entity(entity).despawn();
+                    commands.entity(entity).try_despawn();
                     player.velocity.y = BOUNCE_SPEED;
                     play_sound(&mut commands, StompSound, &assets.stomp_sound);
                 }
@@ -800,9 +800,11 @@ pub fn play_sound(commands: &mut Commands, marker: impl Component, sound: &Handl
     ));
 }
 
-/// A player that is invincible by a star kills an enemy
+/// A player that is invincible by a star kills an enemy.
+/// Enemies are removed with `try_despawn` everywhere, as an enemy can be removed
+/// twice in the same frame, such as when it falls down a pit while being killed
 pub fn star_kill(commands: &mut Commands, assets: &GameAssets, enemy: Entity) {
-    commands.entity(enemy).despawn();
+    commands.entity(enemy).try_despawn();
     play_sound(commands, StarKillSound, &assets.star_kill_sound);
 }
 
@@ -995,7 +997,7 @@ fn star_contacts(
             if !player.overlaps(star) {
                 continue;
             }
-            commands.entity(entity).despawn();
+            commands.entity(entity).try_despawn();
             if let Some(star_power) = star_power.as_mut() {
                 star_power.0.reset();
                 continue;

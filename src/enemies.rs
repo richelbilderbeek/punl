@@ -402,7 +402,7 @@ fn move_enemies(
             if (body.position.x - player.position.x).abs() >= ACTIVATION_DISTANCE {
                 // A bullet that flew far away from the player is gone
                 if enemy.kind == EnemyKind::Bullet {
-                    commands.entity(entity).despawn();
+                    commands.entity(entity).try_despawn();
                 }
                 continue;
             }
@@ -421,7 +421,7 @@ fn move_enemies(
                     spawn_thrown(&mut commands, &assets, thrown, position, velocity);
                 }
                 if body.position.y < DEATH_HEIGHT {
-                    commands.entity(entity).despawn();
+                    commands.entity(entity).try_despawn();
                 }
                 continue;
             }
@@ -449,7 +449,7 @@ fn move_enemies(
                 body.velocity.y = HOP_SPEED;
             }
             if body.position.y < DEATH_HEIGHT {
-                commands.entity(entity).despawn();
+                commands.entity(entity).try_despawn();
             }
         }
     }
@@ -704,7 +704,7 @@ fn move_thrown(
             if body.position.y < DEATH_HEIGHT
                 || (body.position.x - player.position.x).abs() > ACTIVATION_DISTANCE
             {
-                commands.entity(entity).despawn();
+                commands.entity(entity).try_despawn();
             }
         }
     }
@@ -813,7 +813,7 @@ fn enemy_contacts(
             }
             if !enemy.kind.walks() {
                 if touch == Contact::Stomp && enemy.kind.can_be_jumped_on() {
-                    commands.entity(entity).despawn();
+                    commands.entity(entity).try_despawn();
                     bounce(&mut player, &body);
                     play_sound(&mut commands, StompSound, &assets.stomp_sound);
                 } else {
