@@ -28,6 +28,7 @@ PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 5, 6, 7, 8
 PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, STAR_BLOCK, EXTRA_LIFE_BLOCK = 9, 10, 11, 12, 13, 14
 ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 15, 16, 17, 18
 SHELL_ENEMY, BEETLE_ENEMY, FLYING_SHELL_ENEMY, SPIKE_ENEMY = 19, 20, 21, 22
+FISH_ENEMY, SQUID_ENEMY, BULLET_ENEMY, LAVA_BALL_ENEMY, FIRE_BAR_ENEMY = 23, 24, 25, 26, 27
 
 # The rows of the ground: the player walks on row 13, standing in row 12
 GROUND_ROW = 13
@@ -110,7 +111,7 @@ class Level:
 
     def to_tmx(self):
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 22
+        tile_count = 27
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -158,6 +159,38 @@ def enemy_kinds(number, kind):
             kinds.append(FLYING_SHELL_ENEMY)
         return kinds
     return [WALK_ENEMY]
+
+
+def hazards(level, number, kind, length):
+    """The enemies that do not walk, in the same kinds of places as in a famous platform game"""
+    world = (number - 1) // 4 + 1
+    rng = level.enemy_kind_random
+    pits = [
+        column for column in range(20, length - 20)
+        if level.get(column, HEIGHT - 1) == EMPTY and level.get(column - 1, HEIGHT - 1) != EMPTY
+    ]
+    if kind == "bridge":
+        # Fish leap up from under the bridge
+        for column in range(24, length - 20, 12):
+            level.set(column, HEIGHT - 1, FISH_ENEMY)
+    if kind == "water":
+        for column in range(30, length - 30, 20):
+            if level.get(column, 9) == EMPTY:
+                level.set(column, 9, SQUID_ENEMY)
+        for column in pits:
+            level.set(column, HEIGHT - 1, FISH_ENEMY)
+    if kind == "castle":
+        # Lava balls jump out of the pits, fire bars turn in the air
+        for column in pits:
+            level.set(column, HEIGHT - 1, LAVA_BALL_ENEMY)
+        for column in range(30, length - 35, 25):
+            if level.get(column, 8) == EMPTY:
+                level.set(column, 8, FIRE_BAR_ENEMY)
+    if kind == "overground" and world >= 5:
+        # Launchers of bullets, above the ground
+        for column in range(40, length - 30, 40):
+            if level.get(column, 10) == EMPTY and rng.random() < 0.7:
+                level.set(column, 10, BULLET_ENEMY)
 
 
 def overground(level, rng, length):
@@ -363,6 +396,7 @@ def create_level(number):
     for column in range(length, length + WIDTH_OF_FINISH):
         level.ground(column, column)
         level.set(column, GROUND_ROW, FINISH)
+    hazards(level, number, kind, length)
     # As in a famous platform game, some levels have an extra life in a question block
     if kind in ("overground", "underground"):
         questions = [

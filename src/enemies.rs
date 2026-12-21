@@ -8,6 +8,16 @@
 //! - flying_shell_enemy: walks while hopping. Jumped on, it becomes a shell_enemy
 //! - spike_enemy: walks. It cannot be jumped on: that hurts the player
 //!
+//! - fish_enemy: leaps out from below in an arc towards the player, again and again.
+//!   It can be jumped on
+//! - squid_enemy: sinks slowly, then darts up towards the player. It cannot be jumped on
+//! - bullet_enemy: its tile is a launcher, that shoots bullets towards the player.
+//!   A bullet flies straight, and can be jumped on
+//! - lava_ball_enemy: jumps up out of its pit and falls back.
+//!   It cannot be jumped on or killed
+//! - fire_bar_enemy: a bar of fire balls that turns around its block.
+//!   It cannot be jumped on or killed
+//!
 //! An enemy starts moving when the player comes near.
 
 use crate::app_state::AppState;
@@ -28,14 +38,24 @@ pub enum EnemyKind {
     Beetle,
     FlyingShell,
     Spike,
+    Fish,
+    Squid,
+    Bullet,
+    LavaBall,
+    FireBar,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 4] = [
+    pub const ALL: [EnemyKind; 9] = [
         EnemyKind::Shell,
         EnemyKind::Beetle,
         EnemyKind::FlyingShell,
         EnemyKind::Spike,
+        EnemyKind::Fish,
+        EnemyKind::Squid,
+        EnemyKind::Bullet,
+        EnemyKind::LavaBall,
+        EnemyKind::FireBar,
     ];
 
     /// The tile that marks where an enemy of this kind starts
@@ -45,6 +65,11 @@ impl EnemyKind {
             EnemyKind::Beetle => Tile::BeetleEnemy,
             EnemyKind::FlyingShell => Tile::FlyingShellEnemy,
             EnemyKind::Spike => Tile::SpikeEnemy,
+            EnemyKind::Fish => Tile::FishEnemy,
+            EnemyKind::Squid => Tile::SquidEnemy,
+            EnemyKind::Bullet => Tile::BulletEnemy,
+            EnemyKind::LavaBall => Tile::LavaBallEnemy,
+            EnemyKind::FireBar => Tile::FireBarEnemy,
         }
     }
 
@@ -55,12 +80,38 @@ impl EnemyKind {
             EnemyKind::Beetle => "beetle_enemy",
             EnemyKind::FlyingShell => "flying_shell_enemy",
             EnemyKind::Spike => "spike_enemy",
+            EnemyKind::Fish => "fish_enemy",
+            EnemyKind::Squid => "squid_enemy",
+            EnemyKind::Bullet => "bullet_enemy",
+            EnemyKind::LavaBall => "lava_ball_enemy",
+            EnemyKind::FireBar => "fire_bar_enemy",
         }
     }
 
     /// Can this kind of enemy hide in its shell?
     pub fn has_a_shell(self) -> bool {
         matches!(self, EnemyKind::Shell | EnemyKind::Beetle)
+    }
+
+    /// Can this kind of enemy be jumped on?
+    pub fn can_be_jumped_on(self) -> bool {
+        !matches!(
+            self,
+            EnemyKind::Spike | EnemyKind::Squid | EnemyKind::LavaBall | EnemyKind::FireBar
+        )
+    }
+
+    /// Can this kind of enemy be killed?
+    pub fn can_be_killed(self) -> bool {
+        !matches!(self, EnemyKind::LavaBall | EnemyKind::FireBar)
+    }
+
+    /// Does this kind of enemy walk on the ground?
+    pub fn walks(self) -> bool {
+        matches!(
+            self,
+            EnemyKind::Shell | EnemyKind::Beetle | EnemyKind::FlyingShell | EnemyKind::Spike
+        )
     }
 }
 
@@ -80,6 +131,32 @@ pub const SHELL_SPEED: f32 = 200.0;
 pub const HOP_SPEED: f32 = 250.0;
 /// The walking speed of these enemies, in pixels per second
 pub const ENEMY_SPEED: f32 = 30.0;
+/// The speed at the start of a leap of a fish, in pixels per second
+pub const FISH_LEAP: Vec2 = Vec2::new(50.0, 400.0);
+/// How long a fish waits below the level before leaping again, in seconds
+pub const FISH_WAIT_SECONDS: f32 = 1.5;
+/// How long a squid sinks, then darts, in seconds
+pub const SQUID_SINK_SECONDS: f32 = 1.0;
+pub const SQUID_DART_SECONDS: f32 = 0.5;
+/// The speed of a sinking squid, and of a darting squid, in pixels per second
+pub const SQUID_SINK: Vec2 = Vec2::new(0.0, -30.0);
+pub const SQUID_DART: Vec2 = Vec2::new(60.0, 90.0);
+/// The speed of a bullet, in pixels per second
+pub const BULLET_SPEED: f32 = 80.0;
+/// The time between two bullets of a launcher, in seconds
+pub const BULLET_SECONDS: f32 = 3.0;
+/// The speed at the start of a jump of a lava ball, in pixels per second
+pub const LAVA_BALL_JUMP: f32 = 450.0;
+/// The time between two jumps of a lava ball, in seconds
+pub const LAVA_BALL_SECONDS: f32 = 3.0;
+/// How fast a fire bar turns, in radians per second, clockwise
+pub const FIRE_BAR_TURN: f32 = 1.5;
+/// The number of fire balls of a fire bar, their distance and size, in pixels
+pub const FIRE_BALLS: usize = 6;
+pub const FIRE_BALL_DISTANCE: f32 = 5.25;
+pub const FIRE_BALL_SIZE: f32 = 3.5;
+/// The size of the image of a fire bar, in pixels
+pub const FIRE_BAR_SIZE: Vec2 = Vec2::new(31.75, 5.5);
 
 /// A walking enemy
 #[derive(Component, Debug, Clone, PartialEq)]
@@ -88,6 +165,12 @@ pub struct Enemy {
     pub state: EnemyState,
     /// 1.0 when moving to the right, -1.0 when moving to the left
     pub direction: f32,
+    /// Where the enemy started, for enemies that come back there
+    pub start: Vec2,
+    /// The time in the current part of what the enemy does, in seconds
+    pub seconds: f32,
+    /// The angle of a fire bar, in radians
+    pub angle: f32,
 }
 
 impl Enemy {
@@ -96,8 +179,35 @@ impl Enemy {
             kind,
             state: EnemyState::Walking,
             direction: -1.0,
+            start: Vec2::ZERO,
+            seconds: 0.0,
+            angle: 0.0,
         }
     }
+
+    /// The centers of the fire balls of a fire bar, that turns around a center
+    pub fn fire_balls(&self, center: Vec2) -> Vec<Vec2> {
+        todo!()
+    }
+
+    /// The parts of the enemy that touch the player: one body, or the fire balls of a fire bar
+    pub fn parts(&self, body: &Body) -> Vec<Body> {
+        if self.kind == EnemyKind::FireBar {
+            self.fire_balls(self.start)
+                .into_iter()
+                .map(|ball| Body::new(ball, Vec2::splat(FIRE_BALL_SIZE)))
+                .collect()
+        } else {
+            vec![*body]
+        }
+    }
+}
+
+/// A launcher of bullets, at the tile of a bullet_enemy
+#[derive(Component, Debug, Clone, PartialEq)]
+pub struct Launcher {
+    /// The time since the last bullet, in seconds
+    pub seconds: f32,
 }
 
 /// The image of an enemy in a state
@@ -113,13 +223,20 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
         (EnemyKind::Beetle, _) => assets.beetle_enemy.clone(),
         (EnemyKind::FlyingShell, _) => assets.flying_shell_enemy.clone(),
         (EnemyKind::Spike, _) => assets.spike_enemy.clone(),
+        (EnemyKind::Fish, _) => assets.fish_enemy.clone(),
+        (EnemyKind::Squid, _) => assets.squid_enemy.clone(),
+        (EnemyKind::Bullet, _) => assets.bullet_enemy.clone(),
+        (EnemyKind::LavaBall, _) => assets.lava_ball_enemy.clone(),
+        (EnemyKind::FireBar, _) => assets.fire_bar_enemy.clone(),
     }
 }
 
 /// The size of an enemy: a shell is lower
 pub fn size(enemy: &Enemy) -> Vec2 {
-    match enemy.state {
-        EnemyState::Walking => Vec2::splat(TILE_SIZE),
+    match (enemy.kind, enemy.state) {
+        (EnemyKind::Fish, _) => Vec2::new(TILE_SIZE, TILE_SIZE * 0.625),
+        (EnemyKind::FireBar, _) => FIRE_BAR_SIZE,
+        (_, EnemyState::Walking) => Vec2::splat(TILE_SIZE),
         _ => Vec2::new(TILE_SIZE, TILE_SIZE * 0.75),
     }
 }
@@ -144,7 +261,19 @@ pub fn spawn_enemy(
     kind: EnemyKind,
     position: Vec2,
 ) -> Entity {
-    let enemy = Enemy::new(kind);
+    // A bullet_enemy tile is a launcher of bullets
+    if kind == EnemyKind::Bullet {
+        return commands
+            .spawn((
+                DespawnOnExit(AppState::Playing),
+                Launcher { seconds: 0.0 },
+                Transform::from_translation(position.extend(1.0)),
+                Visibility::Hidden,
+            ))
+            .id();
+    }
+    let mut enemy = Enemy::new(kind);
+    enemy.start = position;
     commands
         .spawn((
             DespawnOnExit(AppState::Playing),
@@ -166,7 +295,13 @@ impl Plugin for EnemiesPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(
             Update,
-            (move_enemies, enemy_contacts, sliding_shells_kill_enemies)
+            (
+                launch_bullets,
+                move_enemies,
+                enemy_contacts,
+                sliding_shells_kill_enemies,
+                show_enemies,
+            )
                 .chain()
                 .run_if(in_state(AppState::Playing))
                 .run_if(resource_exists::<CurrentLevel>)
@@ -188,6 +323,14 @@ fn move_enemies(
     for player in &players {
         for (entity, mut body, mut enemy) in &mut enemies {
             if (body.position.x - player.position.x).abs() >= ACTIVATION_DISTANCE {
+                // A bullet that flew far away from the player is gone
+                if enemy.kind == EnemyKind::Bullet {
+                    commands.entity(entity).despawn();
+                }
+                continue;
+            }
+            if !enemy.kind.walks() {
+                move_flying(&mut enemy, &mut body, player, &level.0, delta_seconds);
                 continue;
             }
             let speed = match enemy.state {
@@ -220,6 +363,45 @@ fn move_enemies(
     }
 }
 
+/// Move an enemy that does not walk: apart from a squid, it moves through the level,
+/// not touching its tiles
+fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level, seconds: f32) {
+    todo!()
+}
+
+/// Launchers shoot a bullet at the player every few seconds,
+/// but not when the player is close or far away
+fn launch_bullets(
+    mut commands: Commands,
+    time: Res<Time>,
+    assets: Res<GameAssets>,
+    players: Query<&Body, With<Player>>,
+    mut launchers: Query<(&mut Launcher, &Transform)>,
+) {
+    todo!()
+}
+
+/// A fire bar is drawn turned, a lava ball is only shown when it jumps
+fn show_enemies(mut enemies: Query<(&Enemy, &Body, &mut Transform, &mut Visibility)>) {
+    for (enemy, body, mut transform, mut visibility) in &mut enemies {
+        match enemy.kind {
+            EnemyKind::FireBar => {
+                transform.translation.x = body.position.x;
+                transform.translation.y = body.position.y;
+                transform.rotation = Quat::from_rotation_z(enemy.angle);
+            }
+            EnemyKind::LavaBall => {
+                *visibility = if body.velocity.y == 0.0 {
+                    Visibility::Hidden
+                } else {
+                    Visibility::Inherited
+                };
+            }
+            _ => {}
+        }
+    }
+}
+
 /// Change what an enemy is doing, and how it looks
 fn change(enemy: &mut Enemy, body: &mut Body, sprite: &mut Sprite, assets: &GameAssets) {
     let bottom = body.position.y - body.size.y / 2.0;
@@ -244,12 +426,29 @@ fn enemy_contacts(
 ) {
     for (player_entity, mut player, star_power) in &mut players {
         for (entity, mut body, mut enemy, mut sprite) in &mut enemies {
-            let touch = contact(&player, &body);
+            let touch = enemy
+                .parts(&body)
+                .iter()
+                .map(|part| contact(&player, part))
+                .find(|&touch| touch != Contact::None)
+                .unwrap_or(Contact::None);
             if touch == Contact::None {
                 continue;
             }
             if star_power {
-                star_kill(&mut commands, &assets, entity);
+                if enemy.kind.can_be_killed() {
+                    star_kill(&mut commands, &assets, entity);
+                }
+                continue;
+            }
+            if !enemy.kind.walks() {
+                if touch == Contact::Stomp && enemy.kind.can_be_jumped_on() {
+                    commands.entity(entity).despawn();
+                    bounce(&mut player, &body);
+                    play_sound(&mut commands, StompSound, &assets.stomp_sound);
+                } else {
+                    commands.entity(player_entity).insert(Hurt);
+                }
                 continue;
             }
             // Kick a shell away from the player
@@ -313,6 +512,7 @@ fn sliding_shells_kill_enemies(
         .collect();
     let others: Vec<(Entity, Body)> = enemies
         .iter()
+        .filter(|(_, _, enemy)| enemy.kind.can_be_killed())
         .map(|(entity, body, _)| (entity, *body))
         .chain(walk_enemies.iter().map(|(entity, body)| (entity, *body)))
         .chain(plants.iter().filter_map(|(entity, body, plant)| {
@@ -383,10 +583,11 @@ mod tests {
 
     #[test]
     fn enemies_are_spawned_from_their_tiles_and_walk() {
-        for kind in EnemyKind::ALL {
+        for kind in EnemyKind::ALL.into_iter().filter(|kind| kind.walks()) {
             let mut app = play_with(kind);
             let (walking, start) = enemy(&mut app);
-            assert_eq!(walking, Enemy::new(kind));
+            assert_eq!(walking.kind, kind);
+            assert_eq!(walking.state, EnemyState::Walking);
             assert_eq!(walking.kind.name(), kind.name());
             for _ in 0..30 {
                 app.update();
@@ -517,6 +718,158 @@ mod tests {
         walk_into_enemy(&mut app);
         assert_eq!(count::<Enemy>(&mut app), 0);
         assert!(!died(&app));
+    }
+
+    fn enemy_of(app: &mut App, kind: EnemyKind) -> (Enemy, Body) {
+        let (enemy, body) = app
+            .world_mut()
+            .query::<(&Enemy, &Body)>()
+            .iter(app.world())
+            .find(|(enemy, _)| enemy.kind == kind)
+            .unwrap();
+        (enemy.clone(), *body)
+    }
+
+    #[test]
+    fn a_fish_leaps_in_an_arc_and_comes_back() {
+        let mut level = flat_level();
+        level.set_tile(10, 14, Tile::Empty);
+        level.set_tile(10, 13, Tile::Empty);
+        level.set_tile(10, 14, Tile::FishEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("fish");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        let start = enemy_of(&mut app, EnemyKind::Fish).1.position;
+        let mut highest = start.y;
+        let mut went_below = false;
+        for _ in 0..200 {
+            app.update();
+            let (_, body) = enemy_of(&mut app, EnemyKind::Fish);
+            highest = highest.max(body.position.y);
+            went_below |= body.position.y < DEATH_HEIGHT;
+        }
+        assert!(highest > start.y + 4.0 * TILE_SIZE);
+        assert!(went_below);
+        // It leaps towards the player, at the left
+        assert!(enemy_of(&mut app, EnemyKind::Fish).1.velocity.x <= 0.0);
+    }
+
+    #[test]
+    fn a_squid_sinks_and_darts_and_cannot_be_jumped_on() {
+        // A squid high in the air
+        let mut level = flat_level();
+        level.set_tile(6, 8, Tile::SquidEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("squid");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        let start = enemy(&mut app).1.position;
+        for _ in 0..25 {
+            app.update();
+        }
+        assert!(enemy(&mut app).1.position.y < start.y);
+        for _ in 0..25 {
+            app.update();
+        }
+        let darting = enemy(&mut app).1;
+        assert!(darting.velocity.y > 0.0 && darting.velocity.x < 0.0);
+        jump_on_enemy(&mut app);
+        assert!(died(&app));
+    }
+
+    #[test]
+    fn a_launcher_shoots_bullets_at_the_player_that_can_be_jumped_on() {
+        let mut app = play_with(EnemyKind::Bullet);
+        assert_eq!(count::<Launcher>(&mut app), 1);
+        assert_eq!(count::<Enemy>(&mut app), 0);
+        for _ in 0..((BULLET_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(count::<Enemy>(&mut app), 1);
+        let (bullet, body) = enemy(&mut app);
+        assert_eq!(bullet.kind, EnemyKind::Bullet);
+        assert_eq!(body.velocity, Vec2::new(-BULLET_SPEED, 0.0));
+        jump_on_enemy(&mut app);
+        assert!(!died(&app));
+        assert_eq!(count::<Enemy>(&mut app), 0);
+        // A launcher does not shoot when the player is close
+        set_player(
+            &mut app,
+            Vec2::new(6.5 * TILE_SIZE, 2.5 * TILE_SIZE),
+            Vec2::ZERO,
+        );
+        for _ in 0..((BULLET_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(count::<Enemy>(&mut app), 0);
+    }
+
+    #[test]
+    fn a_bullet_far_away_from_the_player_disappears() {
+        let mut app = play_with(EnemyKind::Bullet);
+        for _ in 0..((BULLET_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        set_player(
+            &mut app,
+            Vec2::new(39.0 * TILE_SIZE, 2.5 * TILE_SIZE),
+            Vec2::ZERO,
+        );
+        app.update();
+        app.update();
+        assert_eq!(count::<Enemy>(&mut app), 0);
+    }
+
+    #[test]
+    fn a_lava_ball_jumps_and_cannot_be_killed() {
+        let mut app = play_with(EnemyKind::LavaBall);
+        let start = enemy(&mut app).1.position;
+        let mut highest = start.y;
+        let mut shown = false;
+        for _ in 0..((LAVA_BALL_SECONDS / 0.02) as usize + 60) {
+            app.update();
+            highest = highest.max(enemy(&mut app).1.position.y);
+            shown |= *app
+                .world_mut()
+                .query_filtered::<&Visibility, With<Enemy>>()
+                .single(app.world())
+                .unwrap()
+                == Visibility::Inherited;
+        }
+        assert!(highest > start.y + 4.0 * TILE_SIZE);
+        assert!(shown);
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        app.world_mut()
+            .entity_mut(player)
+            .insert(StarPower(Timer::from_seconds(10.0, TimerMode::Once)));
+        let (_, body) = enemy(&mut app);
+        set_player(&mut app, body.position, Vec2::ZERO);
+        app.update();
+        assert_eq!(count::<Enemy>(&mut app), 1);
+    }
+
+    #[test]
+    fn a_fire_bar_turns_and_hurts_the_player() {
+        let mut app = play_with(EnemyKind::FireBar);
+        let (bar, _) = enemy(&mut app);
+        for _ in 0..10 {
+            app.update();
+        }
+        let (turned, _) = enemy(&mut app);
+        assert!(turned.angle < bar.angle);
+        let balls = turned.fire_balls(turned.start);
+        assert_eq!(balls.len(), FIRE_BALLS);
+        set_player(&mut app, Vec2::new(balls[0].x, 2.5 * TILE_SIZE), Vec2::ZERO);
+        app.update();
+        app.update();
+        assert!(died(&app));
     }
 
     #[test]

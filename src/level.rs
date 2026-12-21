@@ -31,11 +31,16 @@ pub enum Tile {
     BeetleEnemy,
     FlyingShellEnemy,
     SpikeEnemy,
+    FishEnemy,
+    SquidEnemy,
+    BulletEnemy,
+    LavaBallEnemy,
+    FireBarEnemy,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 23] = [
+    pub const ALL: [Tile; 28] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Brick,
@@ -59,6 +64,11 @@ impl Tile {
         Tile::BeetleEnemy,
         Tile::FlyingShellEnemy,
         Tile::SpikeEnemy,
+        Tile::FishEnemy,
+        Tile::SquidEnemy,
+        Tile::BulletEnemy,
+        Tile::LavaBallEnemy,
+        Tile::FireBarEnemy,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -131,6 +141,11 @@ impl Tile {
             Tile::BeetleEnemy => "beetle_enemy",
             Tile::FlyingShellEnemy => "flying_shell_enemy",
             Tile::SpikeEnemy => "spike_enemy",
+            Tile::FishEnemy => "fish_enemy",
+            Tile::SquidEnemy => "squid_enemy",
+            Tile::BulletEnemy => "bullet_enemy",
+            Tile::LavaBallEnemy => "lava_ball_enemy",
+            Tile::FireBarEnemy => "fire_bar_enemy",
         }
     }
 }
@@ -331,7 +346,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 23);
+        assert_eq!(Tile::ALL.len(), 28);
     }
 
     #[test]

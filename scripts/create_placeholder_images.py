@@ -414,7 +414,10 @@ SHELLS = {
 }
 
 # The enemies that can be put in a level have a tile in the tileset, that marks where they start
-ENEMY_TILES = ["shell_enemy", "beetle_enemy", "flying_shell_enemy", "spike_enemy"]
+ENEMY_TILES = [
+    "shell_enemy", "beetle_enemy", "flying_shell_enemy", "spike_enemy",
+    "fish_enemy", "squid_enemy", "bullet_enemy", "lava_ball_enemy", "fire_bar_enemy",
+]
 
 
 def enemy_tile(name):

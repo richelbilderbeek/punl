@@ -63,6 +63,11 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
         Thing::Enemy(crate::enemies::EnemyKind::Beetle) => BEETLE_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::FlyingShell) => FLYING_SHELL_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Spike) => SPIKE_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Fish) => FISH_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Squid) => SQUID_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Bullet) => BULLET_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::LavaBall) => LAVA_BALL_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::FireBar) => FIRE_BAR_ENEMY_SVG,
     };
     outline_color(svg.split("<g ").nth(1)?, side)
 }
@@ -96,6 +101,11 @@ const SHELL_ENEMY_SVG: &str = include_str!("../assets/sprites/shell_enemy.svg");
 const BEETLE_ENEMY_SVG: &str = include_str!("../assets/sprites/beetle_enemy.svg");
 const FLYING_SHELL_ENEMY_SVG: &str = include_str!("../assets/sprites/flying_shell_enemy.svg");
 const SPIKE_ENEMY_SVG: &str = include_str!("../assets/sprites/spike_enemy.svg");
+const FISH_ENEMY_SVG: &str = include_str!("../assets/sprites/fish_enemy.svg");
+const SQUID_ENEMY_SVG: &str = include_str!("../assets/sprites/squid_enemy.svg");
+const BULLET_ENEMY_SVG: &str = include_str!("../assets/sprites/bullet_enemy.svg");
+const LAVA_BALL_ENEMY_SVG: &str = include_str!("../assets/sprites/lava_ball_enemy.svg");
+const FIRE_BAR_ENEMY_SVG: &str = include_str!("../assets/sprites/fire_bar_enemy.svg");
 
 /// The plant_enemy, from which the colors of plants are read
 const PLANT_ENEMY_SVG: &str = include_str!("../assets/sprites/plant_enemy.svg");
@@ -386,11 +396,13 @@ fn update_ardean_view(
                         .exposed(body.position.x)
                         .map(|exposed| (exposed.position, Thing::PlantEnemy))
                 }))
-                .chain(
-                    enemies
-                        .iter()
-                        .map(|(body, enemy)| (body.position, Thing::Enemy(enemy.kind))),
-                )
+                .chain(enemies.iter().flat_map(|(body, enemy)| {
+                    enemy
+                        .parts(body)
+                        .into_iter()
+                        .map(|part| (part.position, Thing::Enemy(enemy.kind)))
+                        .collect::<Vec<_>>()
+                }))
                 .collect();
             let colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
             for (mesh, mut transform) in &mut views {
@@ -794,7 +806,7 @@ mod tests {
             assert_ne!(vertical, horizontal);
             colors.insert(format!("{vertical:?}"));
         }
-        assert_eq!(colors.len(), 4);
+        assert_eq!(colors.len(), crate::enemies::EnemyKind::ALL.len());
     }
 
     #[test]
