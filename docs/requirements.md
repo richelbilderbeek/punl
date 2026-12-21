@@ -20,9 +20,8 @@ Requirements that are no longer needed are removed.
   confirm that the code works again, then commit and push
 - [x] R1.5: All requirements are kept in `docs/requirements.md`,
   with a checkbox in front of each requirement
-- [x] R1.6: A game like a famous platform game, with twists, such as the Ardean View
-- [x] R1.7: The game and website do not refer to the famous platform game by name:
-  use 'a famous platform game' instead
+- [x] R1.6: A game inspired by Super Mario Brothers
+- [ ] R1.7: The game and website properly attribute 'Super Mario Brothers' as inspiration
 - [x] R1.8: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
 - [ ] R1.9: The game makes clear somewhere what the story is:
   the player travels over the land of Arde, eastwards,
@@ -139,7 +138,8 @@ Requirements that are no longer needed are removed.
       (the state after touching a cross)
     - [x] R5.7.3: when the player touches another fire flower, the fire flower disappears,
       and nothing else happens
-- [x] R5.8: A small player cannot take a fire flower
+- [ ] R5.8: When a small player takes a fire flower, the player becomes big only
+  (i.e. cannot throw fire balls)
 - [x] R5.9: When a big player is hit, the player becomes small again
   and is invincible for 5 seconds, with a 1 second sound effect.
   The player sprite flickers while invincible

@@ -1451,7 +1451,7 @@ mod tests {
         assert_eq!(LevelPath::default().0, PathBuf::from(level_path(1)));
     }
 
-    /// Tests R1.6: A game like a famous platform game, with twists, such as the Ardean View
+    /// Tests R1.6: A game inspired by Super Mario Brothers
     #[test]
     fn playing_level_1_spawns_player_enemies_and_tiles() {
         let mut app = test_app();
@@ -2352,14 +2352,15 @@ mod tests {
         assert!(frames.contains(&after));
     }
 
-    /// Tests R5.8: A small player cannot take a fire flower
+    /// Tests R5.8: When a small player takes a fire flower, the player becomes big only
     #[test]
-    fn a_small_player_touching_a_fire_flower_does_nothing() {
+    fn a_small_player_taking_a_fire_flower_becomes_big_only() {
         let mut app = play(&small_level());
         let player = player_body(&mut app);
         add_fire_flower(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
-        assert_eq!(count::<FireFlower>(&mut app), 1);
+        assert_eq!(count::<FireFlower>(&mut app), 0);
+        assert_eq!(player_body(&mut app).size.y, 2.0 * player.size.y);
         assert!(!is_solid(&mut app));
     }
 

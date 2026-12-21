@@ -146,25 +146,13 @@ mod tests {
         }
     }
 
-    /// Tests R1.7: The game and website do not refer to the famous platform game by name
+    /// Tests R1.7: The game and website properly attribute 'Super Mario Brothers' as inspiration
     #[test]
-    fn the_famous_platform_game_is_not_named() {
-        let name = ["Ma", "rio"].concat().to_lowercase();
-        let mut paths = vec!["README.md".to_string()];
-        for folder in ["docs", "src"] {
-            for entry in std::fs::read_dir(folder).unwrap().flatten() {
-                let path = entry.path();
-                if path
-                    .extension()
-                    .is_some_and(|extension| extension == "md" || extension == "rs")
-                {
-                    paths.push(path.display().to_string());
-                }
-            }
-        }
-        for path in paths {
-            assert!(!read(&path).to_lowercase().contains(&name), "{path}");
-        }
+    fn super_mario_bros_is_attributed_as_inspiration() {
+        let attribution = "Super Mario Bros. by Nintendo";
+        assert!(crate::about::ABOUT_TEXT.contains(attribution));
+        assert!(read("docs/index.md").contains(attribution));
+        assert!(read("README.md").contains(attribution));
     }
 
     /// Tests R1.11: There are no coins: they are not relevant to this game
