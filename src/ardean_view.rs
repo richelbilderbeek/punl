@@ -676,7 +676,7 @@ mod tests {
         app
     }
 
-    /// Tests R4.1: The twist of the game is the Ardean View: how the character perceives the world
+    /// Tests R4.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
     #[test]
     fn ardean_view_is_around_the_player_and_over_everything() {
         let mut app = play_level_1();

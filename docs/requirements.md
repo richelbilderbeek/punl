@@ -51,13 +51,13 @@ Requirements that are no longer needed are removed.
 - [x] R2.3: F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen
-- [x] R2.4: In debug mode, the regular view is shown, at the regular zoom of
+- [x] R2.4: In debug mode, the 2D view is shown, at the zoom of
   a famous platform game: the screen is around 20 blocks wide.
   When debug mode is turned off, the zoom is set back,
   so that the player is half the screen tall.
   This is so wherever debug mode is turned on: in the menu, in the game or elsewhere
 - [x] R2.5: F2 zooms in and F3 zooms out
-- [x] R2.6: F4 skips to the next level: it does the same as standing on a finish tile
+- [ ] R2.6: F4 skips to the next level directly
 - [x] R2.7: Escape goes back to the main menu
 - [x] R2.8: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
@@ -71,7 +71,7 @@ Requirements that are no longer needed are removed.
   Each menu screen has its own level, that matches its size,
   with at least one enemy that moves, so that the Ardean View changes.
   The level of the 'Controls' screen has a pipe with a plant_enemy in the bottom right corner.
-  As in the game, the regular view is only shown in debug mode.
+  As in the game, the 2D view is only shown in debug mode.
   The menu screens have no enemies outside their level: the Ardean View shows the enemies
   of the level only
 
@@ -107,11 +107,11 @@ Requirements that are no longer needed are removed.
 
 ## Ardean View
 
-- [x] R4.1: The twist of the game is the Ardean View: how the character perceives the world
-- [x] R4.2: The Ardean View is the default and only view.
-  Only in debug mode is the regular view shown
+- [x] R4.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
+- [x] R4.2: Outside of debug mode, the Ardean View is the only view.
+  Only in debug mode is the 2D view shown
 - [x] R4.3: The Ardean View is a circle around the character, as big as fits on the screen,
-  drawn over the regular view
+  drawn over the 2D view
 - [x] R4.4: At each angle, the circle shows the color of the outline of the first block
   that the character sees in that direction. The character cannot look behind anything
 - [x] R4.5: The Ardean View shows the lighter color when it sees a horizontal outline,
@@ -261,7 +261,7 @@ Requirements that are no longer needed are removed.
       equally spaced. The dot of the level that is about to be played is red, bigger,
       and vibrates in color. Under the left-most dot is the start of the journey, 'Vanizla',
       under the right-most dot its destination, 'Kollosh': the brothers travel eastwards
-- [x] R8.2: When the player dies, the regular view is shown for 5 seconds,
+- [x] R8.2: When the player dies, the 2D view is shown for 5 seconds,
   with the text 'You died', and a 5 second song that fits the situation.
   The player loses a life. Then the 'Start level' screen is shown.
   With two players, the other player then plays: if player 1 just died, player 2 plays next

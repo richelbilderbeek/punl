@@ -1332,7 +1332,7 @@ mod tests {
         assert_eq!(image, frames[track_frame(outline.distance)]);
     }
 
-    /// Tests R2.4: In debug mode, the regular view is shown, at the regular zoom of
+    /// Tests R2.4: In debug mode, the 2D view is shown, at the zoom of
     #[test]
     fn debug_mode_uses_the_regular_zoom_and_back() {
         let mut app = play(&small_level());
@@ -1409,7 +1409,7 @@ mod tests {
         *query.single(app.world()).unwrap()
     }
 
-    /// Tests R4.2: The Ardean View is the default and only view
+    /// Tests R4.2: Outside of debug mode, the Ardean View is the only view
     #[test]
     fn regular_view_is_hidden_in_normal_mode() {
         let mut app = play(&small_level());
@@ -2200,7 +2200,7 @@ mod tests {
         assert!(player_body(&mut app).position.x < 10.0 * TILE_SIZE);
     }
 
-    /// Tests R8.2: When the player dies, the regular view is shown for 5 seconds,
+    /// Tests R8.2: When the player dies, the 2D view is shown for 5 seconds,
     #[test]
     fn dying_shows_the_regular_view_and_you_died_and_plays_the_death_song() {
         let mut app = play(&small_level());
@@ -2564,15 +2564,17 @@ mod tests {
         assert_eq!(player_body(&mut app).position, start);
     }
 
-    /// Tests R2.6: F4 skips to the next level: it does the same as standing on a finish tile
+    /// Tests R2.6: F4 skips to the next level directly
     #[test]
-    fn pressing_f4_clears_the_level() {
+    fn pressing_f4_skips_to_the_next_level_directly() {
         let mut app = play(&small_level());
         app.update();
-        assert!(!cleared(&app));
         press(&mut app, KeyCode::F4);
-        assert!(cleared(&app));
-        assert_eq!(count::<LevelClearedMusic>(&mut app), 1);
+        app.update();
+        assert!(!cleared(&app));
+        assert_eq!(count::<LevelClearedMusic>(&mut app), 0);
+        assert_eq!(state(&app), AppState::LevelStart);
+        assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(2));
     }
 
     #[test]
