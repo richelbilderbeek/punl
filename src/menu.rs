@@ -687,6 +687,24 @@ mod tests {
     }
 
     #[test]
+    fn the_keys_in_the_menu_are_twice_as_big() {
+        let mut app = test_app();
+        app.update();
+        let handle = app
+            .world_mut()
+            .query::<(&crate::key_text::Part, &ImageNode)>()
+            .iter(app.world())
+            .find(|(part, _)| **part == crate::key_text::Part::Key(KeyCode::KeyS))
+            .unwrap()
+            .1
+            .image
+            .clone();
+        let height = app.world().resource::<Assets<Image>>().get(&handle).unwrap().height();
+        let normal = crate::key_text::key_image(KeyCode::KeyS, 32.0).height();
+        assert!(height >= 2 * normal - 4 && height <= 2 * normal, "{height} {normal}");
+    }
+
+    #[test]
     fn arrow_keys_change_the_selection() {
         let mut app = test_app();
         press(&mut app, KeyCode::ArrowDown);

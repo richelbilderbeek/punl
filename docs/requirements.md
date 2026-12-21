@@ -54,7 +54,7 @@ Requirements that are no longer needed are removed.
 
 - [x] The main menu has 'Start 1 player game', 'Controls', 'About' and 'Quit'
 - [x] In the main menu, the first letter of every item is an image of its key,
-  such as the 'S' key for 'Start'
+  such as the 'S' key for 'Start'. These images of keys are twice as big as elsewhere
 - [x] Pressing the right arrow or '2' changes 'Start 1 player game' into
   'Start 2 player game'. Pressing the left arrow or '1' changes it back
 - [x] With 'Start 1 player game', the menu shows the sprite of player 1.
