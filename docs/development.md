@@ -117,6 +117,14 @@ that picks the mood from the kind of level, and the key, chords and melody from 
 python3 scripts/create_level_music.py
 ```
 
+## The font image
+
+The image of the Ardean font on the FAQ page is created by a Python script, which needs Pillow:
+
+```bash
+python3 scripts/create_font_image.py
+```
+
 ## Website
 
 This website is made with [Zensical](https://zensical.org/).
