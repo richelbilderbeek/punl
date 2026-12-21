@@ -98,7 +98,7 @@ fn take_screenshot(
     } else {
         keys.release(KeyCode::ArrowRight);
     }
-    if *frame == 10 {
+    if *frame == 10 && target.state != AppState::Menu {
         next_state.set(target.state);
     }
     if target.die && *frame == 60 {

@@ -203,7 +203,7 @@ impl Plugin for GamePlayPlugin {
                         sync_transforms,
                         drive_track,
                         follow_player,
-                        zoom_for_debug_mode.run_if(resource_changed::<DebugMode>),
+                        zoom_for_debug_mode,
                         zoom,
                         show_regular_view,
                         put_items_in_regular_view,
@@ -779,12 +779,17 @@ fn show_regular_view(
 
 /// In debug mode, use the regular zoom of a famous platform game.
 /// Else, zoom so that the player fills half of the screen's height
+/// This is done when debug mode is turned on or off, also outside of the game,
+/// and when a level starts
 fn zoom_for_debug_mode(
     debug_mode: Res<DebugMode>,
-    players: Query<&Body, With<Player>>,
+    players: Query<(&Body, Ref<Player>)>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
-    for player in &players {
+    for (player, added) in &players {
+        if !debug_mode.is_changed() && !added.is_added() {
+            continue;
+        }
         for mut projection in &mut projections {
             if let Projection::Orthographic(orthographic) = &mut *projection {
                 orthographic.scale = if debug_mode.0 {

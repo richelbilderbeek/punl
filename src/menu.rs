@@ -151,6 +151,7 @@ impl Plugin for MenuPlugin {
                     update_labels.run_if(resource_changed::<Menu>),
                     show_menu_players.run_if(resource_changed::<Menu>),
                     move_menu_walker,
+                    fly_menu_hint,
                 )
                     .chain()
                     .run_if(in_state(AppState::Menu)),
@@ -164,7 +165,20 @@ fn spawn_menu(
     menu: Res<Menu>,
     mut images: ResMut<Assets<Image>>,
     asset_server: Res<AssetServer>,
+    mut hint_shown: Local<bool>,
 ) {
+    // The first time the menu is shown, a hint flies over it
+    if !*hint_shown {
+        *hint_shown = true;
+        let hint = MenuHint::default();
+        commands.spawn((
+            DespawnOnExit(AppState::Menu),
+            outlined_text(&mut images, "First time? Press F1", 32.0),
+            hint_node(&hint),
+            hint,
+            ZIndex(1),
+        ));
+    }
     let title = outlined_text(&mut images, "Super Ardean Brothers", 48.0);
     let mut labels = Vec::new();
     for item in MenuItem::ALL {
@@ -220,6 +234,26 @@ fn spawn_menu(
                 walker_node(&walker),
             ));
         });
+}
+
+/// The hint flies from the right of the screen to the left, then starts again
+fn hint_node(hint: &MenuHint) -> Node {
+    Node {
+        position_type: PositionType::Absolute,
+        top: percent(12.0),
+        left: percent(100.0 - 160.0 * hint.fraction),
+        ..default()
+    }
+}
+
+/// The speed of the hint in the menu, in fractions of its flight per second
+pub const MENU_HINT_SPEED: f32 = 0.125;
+
+fn fly_menu_hint(time: Res<Time>, mut hints: Query<(&mut MenuHint, &mut Node)>) {
+    for (mut hint, mut node) in &mut hints {
+        hint.fraction = (hint.fraction + MENU_HINT_SPEED * time.delta_secs()) % 1.0;
+        *node = hint_node(&hint);
+    }
 }
 
 /// The sprite of a player is shown only if the game is for that many players
@@ -455,7 +489,7 @@ mod tests {
         let mut app = test_app();
         let mut query = app
             .world_mut()
-            .query_filtered::<&crate::svg::OutlinedText, Without<crate::debug::DebugText>>();
+            .query_filtered::<&crate::svg::OutlinedText, (Without<crate::debug::DebugText>, Without<MenuHint>)>();
         let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
         assert_eq!(
             texts,

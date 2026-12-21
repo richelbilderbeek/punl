@@ -5,6 +5,17 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: a hint in the first menu
+
+Changes:
+
+- The first time the menu is shown, 'First time? Press F1' flies over it
+- Debug mode is zoomed out, wherever it is turned on
+
+The first menu, with the hint flying from right to left:
+
+![The first menu, with a hint](screenshots/2026-12-21_menu_hint/menu.png)
+
 ## 2026-12-21: the players in the menu
 
 Changes:

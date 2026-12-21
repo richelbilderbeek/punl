@@ -97,6 +97,9 @@ Requirements that are no longer needed are removed.
   of a famous platform game: the screen is around 20 blocks wide.
   When debug mode is turned off, the zoom is set back,
   so that the player is half the screen tall
+- [x] Wherever debug mode is turned on (in the menu, in the game or elsewhere),
+  the game is zoomed out in debug mode
+- [x] The first time the menu is shown, the text 'First time? Press F1' flies over it
 - [x] There are sprites for 13 more enemies, based on the enemies of a famous platform game:
   shell_enemy, beetle_enemy, flying_shell_enemy, plant_enemy, hammer_enemy, cloud_enemy,
   spike_enemy, fish_enemy, squid_enemy, bullet_enemy, lava_ball_enemy, fire_bar_enemy
