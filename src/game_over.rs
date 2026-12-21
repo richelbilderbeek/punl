@@ -22,6 +22,10 @@ pub struct GameOverText;
 #[derive(Component)]
 pub struct GameOverMusic;
 
+/// Marks the sprite of the player on the 'Game Over' screen
+#[derive(Component)]
+pub struct GameOverSprite;
+
 /// The time until the 'Game Over' screen closes
 #[derive(Resource, Debug)]
 pub struct GameOverTimer(pub Timer);
@@ -131,6 +135,23 @@ mod tests {
         assert_eq!(count::<Music>(&mut app), 0);
         wait(&mut app);
         assert_eq!(state(&app), AppState::Menu);
+    }
+
+    #[test]
+    fn the_sprite_of_the_player_is_at_the_bottom_right() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::GameOver);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<(&ImageNode, &Node), With<GameOverSprite>>();
+        let (image, node) = query.single(app.world()).unwrap();
+        assert_eq!(
+            image.image.path().unwrap().to_string(),
+            "sprites/player_1.svg"
+        );
+        assert_eq!(node.position_type, PositionType::Absolute);
+        assert_eq!(node.right, px(0));
+        assert_eq!(node.bottom, px(0));
     }
 
     #[test]

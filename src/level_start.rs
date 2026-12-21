@@ -19,6 +19,10 @@ pub const LEVEL_START_SECONDS: f32 = 3.0;
 #[derive(Component)]
 pub struct LevelStartText;
 
+/// Marks the sprite of the player on the 'Start level' screen
+#[derive(Component)]
+pub struct LevelStartSprite;
+
 /// The time until the level starts
 #[derive(Resource, Debug)]
 pub struct LevelStartTimer(pub Timer);
@@ -151,6 +155,31 @@ mod tests {
             level_start_texts(&players, 5),
             ["Player 2", "Lives: 1", "Level 2-1"]
         );
+    }
+
+    #[test]
+    fn the_sprite_of_the_player_is_shown_left_of_the_text() {
+        let mut app = test_app();
+        let mut players = Players::new(2);
+        players.next();
+        app.insert_resource(players);
+        go_to(&mut app, AppState::LevelStart);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<(&ImageNode, &ChildOf), With<LevelStartSprite>>();
+        let (image, child_of) = query.single(app.world()).unwrap();
+        assert_eq!(
+            image.image.path().unwrap().to_string(),
+            "sprites/player_2.svg"
+        );
+        // The sprite is the first in a row, so it is left of the text
+        let row = child_of.parent();
+        let children = app.world().get::<Children>(row).unwrap();
+        assert_eq!(
+            app.world().get::<Node>(row).unwrap().flex_direction,
+            FlexDirection::Row
+        );
+        assert!(app.world().get::<LevelStartSprite>(children[0]).is_some());
     }
 
     #[test]
