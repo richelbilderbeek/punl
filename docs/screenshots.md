@@ -5,6 +5,28 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: question blocks, new items and a 2 player option
+
+Changes:
+
+- Question blocks do one of four things, at the same places in level 1 as in a famous platform game:
+  turn into a solid block, give a cross, give a fire flower or give a star
+- A star moves to the right, jumping
+- A growing player gets twice as tall, and stays as wide
+- A big player that touches a fire flower gets a smaller player drawn inside,
+  that does not turn
+- The menu has 'Start 1 player game', which the right arrow or '2'
+  turns into 'Start 2 player game'
+- Jumping on an enemy makes a sound
+
+A player with an inner player, between a fire flower and a jumping star, in debug mode:
+
+![A player with an inner player, a fire flower and a star](screenshots/2026-12-21_blocks_items_and_two_players/items.png)
+
+The menu, after pressing the right arrow:
+
+![The menu with 'Start 2 player game'](screenshots/2026-12-21_blocks_items_and_two_players/menu_2_players.png)
+
 ## 2026-12-20: items, dying and zooming in
 
 Changes:

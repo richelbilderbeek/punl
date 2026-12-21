@@ -6,13 +6,20 @@
 //! cargo run --example screenshot -- menu docs/screenshots/menu.png
 //! ```
 //!
-//! The screen is one of `menu`, `about`, `playing`, `walking` or `dying`,
-//! where `walking` is playing after walking to the right for a while,
-//! and `dying` is what is shown just after the player died.
+//! The screen is one of `menu`, `menu_2_players`, `about`, `playing`, `walking`,
+//! `dying` or `items`,
+//! where `menu_2_players` is the menu after pressing the right arrow,
+//! `walking` is playing after walking to the right for a while,
+//! `dying` is what is shown just after the player died,
+//! and `items` is the player with an inner player, next to a star and a fire flower,
+//! in debug mode.
 
 use bevy::prelude::*;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
 use super_ardean_brothers::app_state::AppState;
+use super_ardean_brothers::assets::GameAssets;
+use super_ardean_brothers::game::{Player, spawn_cross, spawn_fire_flower, spawn_star};
+use super_ardean_brothers::physics::Body;
 
 #[derive(Resource)]
 struct Target {
@@ -20,19 +27,17 @@ struct Target {
     path: String,
     walk: bool,
     die: bool,
+    items: bool,
+    two_players: bool,
 }
 
 fn main() {
     let arguments: Vec<String> = std::env::args().collect();
-    assert_eq!(
-        arguments.len(),
-        3,
-        "Usage: screenshot [menu|about|playing] [file.png]"
-    );
+    assert_eq!(arguments.len(), 3, "Usage: screenshot [screen] [file.png]");
     let state = match arguments[1].as_str() {
-        "menu" => AppState::Menu,
+        "menu" | "menu_2_players" => AppState::Menu,
         "about" => AppState::About,
-        "playing" | "walking" | "dying" => AppState::Playing,
+        "playing" | "walking" | "dying" | "items" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
     };
     App::new()
@@ -54,8 +59,10 @@ fn main() {
             path: arguments[2].clone(),
             walk: arguments[1] == "walking",
             die: arguments[1] == "dying",
+            items: arguments[1] == "items",
+            two_players: arguments[1] == "menu_2_players",
         })
-        .add_systems(Update, take_screenshot)
+        .add_systems(PreUpdate, take_screenshot.after(bevy::input::InputSystems))
         .run();
 }
 
@@ -66,8 +73,26 @@ fn take_screenshot(
     mut next_state: ResMut<NextState<AppState>>,
     mut keys: ResMut<ButtonInput<KeyCode>>,
     mut exit: MessageWriter<AppExit>,
+    assets: Option<Res<GameAssets>>,
+    players: Query<&Body, With<Player>>,
 ) {
     *frame += 1;
+    if target.two_players && *frame == 30 {
+        keys.press(KeyCode::ArrowRight);
+    }
+    if target.items
+        && let (Some(assets), Ok(player)) = (assets, players.single())
+    {
+        let position = player.position;
+        match *frame {
+            30 => spawn_cross(&mut commands, &assets, position),
+            40 => spawn_fire_flower(&mut commands, &assets, position),
+            50 => spawn_fire_flower(&mut commands, &assets, position + Vec2::new(-22.0, -8.0)),
+            95 => spawn_star(&mut commands, &assets, position + Vec2::new(22.0, 0.0)),
+            60 => keys.press(KeyCode::F1),
+            _ => keys.release(KeyCode::F1),
+        }
+    }
     if target.walk && (20..90).contains(&*frame) {
         keys.press(KeyCode::ArrowRight);
     } else {

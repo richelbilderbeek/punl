@@ -10,7 +10,7 @@
 set -e
 folder="docs/screenshots/${1:?Usage: take_screenshots.sh folder_name}"
 mkdir -p "$folder"
-for screen in menu about playing walking dying; do
+for screen in ${SCREENS:-menu menu_2_players about playing walking dying items}; do
   if [ -n "$DISPLAY" ]; then
     cargo run --example screenshot -- "$screen" "$folder/$screen.png"
   else
