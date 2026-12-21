@@ -364,6 +364,10 @@ pub struct FireFlower;
 #[derive(Component)]
 pub struct SolidPlayer;
 
+/// A player that has touched a fire flower is drawn solid, with its moving outline
+#[derive(Component)]
+pub struct Solid;
+
 /// Spawn a fire flower, that stays where it is
 pub fn spawn_fire_flower(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
     commands.spawn((
@@ -1589,60 +1593,62 @@ mod tests {
         app
     }
 
+    /// The image of the player
+    fn player_image(app: &mut App) -> Handle<Image> {
+        app.world_mut()
+            .query_filtered::<&Sprite, With<Player>>()
+            .single(app.world())
+            .unwrap()
+            .image
+            .clone()
+    }
+
+    fn is_solid(app: &mut App) -> bool {
+        app.world_mut()
+            .query_filtered::<(), (With<Player>, With<Solid>)>()
+            .iter(app.world())
+            .count()
+            == 1
+    }
+
     #[test]
     fn a_big_player_touching_a_fire_flower_stays_big_and_is_drawn_solid() {
         let mut app = fire_player();
         assert_eq!(count::<FireFlower>(&mut app), 0);
-        let size = player_body(&mut app).size;
-        let solid = app.world().resource::<GameAssets>().player_solid.clone();
-        let player = app
-            .world_mut()
-            .query_filtered::<Entity, With<Player>>()
-            .single(app.world())
-            .unwrap();
-        let mut query = app
-            .world_mut()
-            .query_filtered::<(&ChildOf, &Sprite), With<SolidPlayer>>();
-        let (child_of, sprite) = query.single(app.world()).unwrap();
-        assert_eq!(child_of.parent(), player);
-        // The solid player fills the whole player, behind its outline
-        assert_eq!(sprite.custom_size, Some(size));
-        assert_eq!(sprite.image, solid);
+        assert!(is_solid(&mut app));
+        app.update();
+        let frames = app
+            .world()
+            .resource::<GameAssets>()
+            .player_solid_frames
+            .clone();
+        assert!(frames.contains(&player_image(&mut app)));
         // Touching another fire flower removes it, and does nothing else
         let body = player_body(&mut app);
         add_fire_flower(&mut app, body.position);
         app.update();
         assert_eq!(count::<FireFlower>(&mut app), 0);
-        assert_eq!(count::<SolidPlayer>(&mut app), 1);
+        assert!(is_solid(&mut app));
         assert_eq!(player_body(&mut app).size, body.size);
     }
 
     #[test]
-    fn the_solid_player_does_not_turn_when_the_player_moves() {
+    fn a_solid_player_keeps_its_moving_outline() {
         let mut app = fire_player();
-        let solid_image = |app: &mut App| {
-            app.world_mut()
-                .query_filtered::<&Sprite, With<SolidPlayer>>()
-                .single(app.world())
-                .unwrap()
-                .image
-                .clone()
-        };
-        let outer_image = |app: &mut App| {
-            app.world_mut()
-                .query_filtered::<&Sprite, With<Player>>()
-                .single(app.world())
-                .unwrap()
-                .image
-                .clone()
-        };
-        let (solid, outer) = (solid_image(&mut app), outer_image(&mut app));
+        app.update();
+        let frames = app
+            .world()
+            .resource::<GameAssets>()
+            .player_solid_frames
+            .clone();
+        let before = player_image(&mut app);
         hold(&mut app, KeyCode::ArrowRight);
         for _ in 0..20 {
             app.update();
         }
-        assert_ne!(outer_image(&mut app), outer);
-        assert_eq!(solid_image(&mut app), solid);
+        let after = player_image(&mut app);
+        assert_ne!(after, before);
+        assert!(frames.contains(&after));
     }
 
     #[test]
@@ -1652,11 +1658,11 @@ mod tests {
         add_fire_flower(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         assert_eq!(count::<FireFlower>(&mut app), 1);
-        assert_eq!(count::<SolidPlayer>(&mut app), 0);
+        assert!(!is_solid(&mut app));
     }
 
     #[test]
-    fn a_hurt_player_with_an_solid_player_only_loses_the_solid_player() {
+    fn a_hurt_solid_player_only_stops_being_solid() {
         let mut app = fire_player();
         let mut body = player_body(&mut app);
         let big_size = body.size;
@@ -1667,7 +1673,7 @@ mod tests {
         }
         assert!(!died(&app));
         assert_eq!(player_body(&mut app).size, big_size);
-        assert_eq!(count::<SolidPlayer>(&mut app), 0);
+        assert!(!is_solid(&mut app));
         assert!(invincible(&mut app));
         assert_eq!(count::<HitSound>(&mut app), 1);
     }

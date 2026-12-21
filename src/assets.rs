@@ -21,6 +21,8 @@ pub struct GameAssets {
     pub fire_flower: Handle<Image>,
     /// Player 1, filled in, as drawn after taking a fire flower
     pub player_solid: Handle<Image>,
+    /// The animation frames of player 1, filled in, with its moving outline
+    pub player_solid_frames: Vec<Handle<Image>>,
     /// The song played when the player died
     pub death_music: Handle<AudioSource>,
     /// The sound played when the player is hit, yet invincible
@@ -130,6 +132,7 @@ pub fn load_assets(
         star: asset_server.load("sprites/star.svg"),
         fire_flower: asset_server.load("sprites/fire_flower.svg"),
         player_solid: asset_server.load("sprites/player_1_solid.svg"),
+        player_solid_frames: Vec::new(),
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),
@@ -584,6 +587,25 @@ mod tests {
                     assert!(numbers[0] == numbers[2] || numbers[1] == numbers[3]);
                 }
             }
+        }
+    }
+
+    #[test]
+    fn solid_players_are_filled_in_and_keep_their_moving_outlines() {
+        for (number, solid) in [(1, "player_1_solid.svg"), (2, "player_2_solid.svg")] {
+            let svg = std::fs::read_to_string(format!("assets/sprites/{solid}")).unwrap();
+            let outline =
+                std::fs::read_to_string(format!("assets/sprites/player_{number}.svg")).unwrap();
+            assert!(svg.contains("fill=\"#"), "{solid}");
+            assert_eq!(
+                attribute_values(&svg, "stroke-dasharray"),
+                attribute_values(&outline, "stroke-dasharray"),
+                "{solid}"
+            );
+            assert_eq!(
+                attribute_values(&svg, "stroke"),
+                attribute_values(&outline, "stroke")
+            );
         }
     }
 }
