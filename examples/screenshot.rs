@@ -7,14 +7,16 @@
 //! ```
 //!
 //! The screen is one of `menu`, `menu_2_players`, `about`, `playing`, `walking`,
-//! `dying`, `items`, `menu_enter`, `star_power` or `level_2`,
+//! `dying`, `items`, `menu_enter`, `star_power`, `level_2`, `level_start` or `game_over`,
 //! where `menu_2_players` is the menu after pressing the right arrow,
 //! `walking` is playing after walking to the right for a while,
 //! `dying` is what is shown just after the player died,
 //! `items` is a solid player, next to a star and a fire flower, in debug mode,
 //! `menu_enter` is the first menu after pressing F1,
 //! `star_power` is a player that touched a star, next to an extra life, in debug mode,
-//! and `level_2` is level 2 after walking to the right for a while, in debug mode.
+//! `level_2` is level 2 next to a pipe with an enemy, in debug mode,
+//! `level_start` is the 'Start level' screen after starting a game,
+//! and `game_over` is the 'Game Over' screen.
 
 use bevy::prelude::*;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
@@ -25,6 +27,7 @@ use super_ardean_brothers::game::{
 };
 use super_ardean_brothers::level::level_path;
 use super_ardean_brothers::physics::Body;
+use super_ardean_brothers::players::Players;
 
 #[derive(Resource)]
 struct Target {
@@ -41,7 +44,8 @@ fn main() {
     let arguments: Vec<String> = std::env::args().collect();
     assert_eq!(arguments.len(), 3, "Usage: screenshot [screen] [file.png]");
     let state = match arguments[1].as_str() {
-        "menu" | "menu_2_players" | "menu_enter" => AppState::Menu,
+        "menu" | "menu_2_players" | "menu_enter" | "level_start" => AppState::Menu,
+        "game_over" => AppState::GameOver,
         "about" => AppState::About,
         "playing" | "walking" | "dying" | "items" | "star_power" | "level_2" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
@@ -91,6 +95,14 @@ fn take_screenshot(
         } else {
             keys.release(KeyCode::F1);
         }
+    }
+    if name == "level_start" && *frame == 30 {
+        keys.press(KeyCode::Enter);
+    }
+    if name == "game_over" && *frame == 5 {
+        let mut players = Players::new(1);
+        players.game_over[0] = true;
+        commands.insert_resource(players);
     }
     if name == "level_2" && *frame == 5 {
         commands.insert_resource(LevelNumber(2));

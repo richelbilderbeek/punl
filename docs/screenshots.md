@@ -5,6 +5,23 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: the 'Start level' and 'Game Over' screens
+
+Changes:
+
+- Before every level, the 'Start level' screen shows the player, the lives left and the level
+- Players start with 3 lives. With two players, the players take turns
+- When a player without lives left dies, the 'Game Over' screen is shown, with sad music
+- A star makes the player invincible for 10 seconds
+
+The 'Start level' screen, after starting a game:
+
+![The 'Start level' screen](screenshots/2026-12-21_start_level_and_game_over/level_start.png)
+
+The 'Game Over' screen:
+
+![The 'Game Over' screen](screenshots/2026-12-21_start_level_and_game_over/game_over.png)
+
 ## 2026-12-21: star power, extra lives, pipes with an enemy and level songs
 
 Changes:
