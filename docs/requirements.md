@@ -334,6 +334,10 @@ Requirements that are no longer needed are removed.
 - [x] R13.10: The sprites of the game are part of the website's theme
 - [x] R13.11: A button on the website switches between the Ardean font and a readable font
 - [x] R13.12: The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
+- [x] R13.13: The 'Documentation' page shows a class diagram of all structs and enums, per module,
+  with how these relate: a type that has another type in it, and a type that implements a trait
+  (Rust has no inheritance). It is updated by the CI script that builds the website
+- [x] R13.14: The theme of the website uses the sprites of level design
 
 ## Release
 
