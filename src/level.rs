@@ -70,11 +70,15 @@ pub enum Tile {
     HammerEnemy,
     CloudEnemy,
     BossEnemy,
+    /// The top half of a balloon, that holds a block in the air
+    BalloonTop,
+    /// The bottom half of a balloon, with its rope, right above the block it holds
+    BalloonBottom,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 31] = [
+    pub const ALL: [Tile; 33] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Brick,
@@ -106,6 +110,8 @@ impl Tile {
         Tile::HammerEnemy,
         Tile::CloudEnemy,
         Tile::BossEnemy,
+        Tile::BalloonTop,
+        Tile::BalloonBottom,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -189,6 +195,8 @@ impl Tile {
             Tile::HammerEnemy => "hammer_enemy",
             Tile::CloudEnemy => "cloud_enemy",
             Tile::BossEnemy => "boss_enemy",
+            Tile::BalloonTop => "balloon top",
+            Tile::BalloonBottom => "balloon bottom",
         }
     }
 }
@@ -430,7 +438,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 31);
+        assert_eq!(Tile::ALL.len(), 33);
     }
 
     #[test]
@@ -722,6 +730,181 @@ mod tests {
                 !level.find(Tile::ExtraLifeBlock).is_empty(),
                 "level {number}"
             );
+        }
+    }
+
+    /// The types of enemies, in the order that the levels introduce these.
+    /// A `plant_enemy` is in a pipe with an enemy
+    const ENEMY_ORDER: [Tile; 14] = [
+        Tile::WalkEnemy,
+        Tile::EnemyPipeTopLeft,
+        Tile::ShellEnemy,
+        Tile::BeetleEnemy,
+        Tile::FlyingShellEnemy,
+        Tile::SpikeEnemy,
+        Tile::FishEnemy,
+        Tile::SquidEnemy,
+        Tile::BulletEnemy,
+        Tile::LavaBallEnemy,
+        Tile::FireBarEnemy,
+        Tile::HammerEnemy,
+        Tile::CloudEnemy,
+        Tile::BossEnemy,
+    ];
+
+    /// The number of enemies of each type in a level, in the order of `ENEMY_ORDER`
+    fn enemy_counts(number: usize) -> Vec<usize> {
+        let level = Level::load(level_path(number)).unwrap();
+        ENEMY_ORDER
+            .iter()
+            .map(|tile| level.find(*tile).len())
+            .collect()
+    }
+
+    /// Tests R13.6: Each level introduces one new type of enemy
+    #[test]
+    fn each_level_introduces_one_new_type_of_enemy() {
+        for number in 1..=LEVEL_COUNT {
+            let counts = enemy_counts(number);
+            for (index, count) in counts.iter().enumerate() {
+                if index + 1 > number {
+                    assert_eq!(*count, 0, "level {number}, {:?}", ENEMY_ORDER[index]);
+                }
+            }
+            if number <= ENEMY_ORDER.len() {
+                assert!(counts[number - 1] > 0, "level {number}");
+            }
+        }
+    }
+
+    /// Tests R13.7: In each level, at least 1 in 3 enemies is of the newly introduced type
+    #[test]
+    fn at_least_1_in_3_enemies_is_of_the_new_type() {
+        for number in 1..=ENEMY_ORDER.len() {
+            let counts = enemy_counts(number);
+            let total: usize = counts.iter().sum();
+            assert!(3 * counts[number - 1] >= total, "level {number}");
+        }
+    }
+
+    /// Tests R13.8: In the levels that cannot introduce a new type of enemy anymore,
+    /// use random amounts of each enemy
+    #[test]
+    fn the_last_levels_have_enemies_of_every_type() {
+        for number in ENEMY_ORDER.len() + 1..=LEVEL_COUNT {
+            let counts = enemy_counts(number);
+            assert!(counts.iter().all(|count| *count > 0), "level {number}");
+            let different: std::collections::HashSet<_> = counts.iter().collect();
+            assert!(different.len() > 2, "level {number}");
+        }
+    }
+
+    /// Tests R13.9: The number of enemies goes up by 5 per level
+    #[test]
+    fn the_number_of_enemies_goes_up_by_5_per_level() {
+        for number in 1..=LEVEL_COUNT {
+            let total: usize = enemy_counts(number).iter().sum();
+            assert_eq!(total, 20 + 5 * (number - 1), "level {number}");
+        }
+    }
+
+    /// Tests R11.8: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
+    /// that show the top and bottom half of the balloon. Players and enemies go through balloons
+    #[test]
+    fn a_balloon_is_two_tiles_that_are_not_solid() {
+        assert!(!Tile::BalloonTop.is_solid());
+        assert!(!Tile::BalloonBottom.is_solid());
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        assert!(tileset.contains(r#"id="balloon_top""#));
+        assert!(tileset.contains(r#"id="balloon_bottom""#));
+    }
+
+    /// The blocks of a level that are not connected to the bottom of the level by other blocks
+    fn floating_blocks(level: &Level) -> Vec<(i32, i32)> {
+        let (width, height) = (level.width() as i32, level.height() as i32);
+        let mut connected = std::collections::HashSet::new();
+        let mut todo: Vec<(i32, i32)> = (0..width)
+            .map(|column| (column, height - 1))
+            .filter(|&(column, row)| level.tile(column, row).is_solid())
+            .collect();
+        while let Some((column, row)) = todo.pop() {
+            if !level.tile(column, row).is_solid() || !connected.insert((column, row)) {
+                continue;
+            }
+            todo.extend([
+                (column - 1, row),
+                (column + 1, row),
+                (column, row - 1),
+                (column, row + 1),
+            ]);
+        }
+        (0..width)
+            .flat_map(|column| (0..height).map(move |row| (column, row)))
+            .filter(|&(column, row)| {
+                level.tile(column, row).is_solid() && !connected.contains(&(column, row))
+            })
+            .collect()
+    }
+
+    /// Tests R15.7: Levels never have free-floating ceilings. Instead, there will only be blocks
+    /// floating on a balloon at a height that the player can pounce into it by jumping,
+    /// but cannot jump on top of
+    #[test]
+    fn floating_blocks_hang_on_a_balloon_4_tiles_above_the_ground() {
+        let level = Level::load(level_path(1)).unwrap();
+        assert!(!floating_blocks(&level).is_empty());
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            for (column, row) in floating_blocks(&level) {
+                let place = format!("level {number}, column {column}, row {row}");
+                assert_eq!(level.tile(column, row - 1), Tile::BalloonBottom, "{place}");
+                assert_eq!(level.tile(column, row - 2), Tile::BalloonTop, "{place}");
+                for below in row + 1..=row + 4 {
+                    assert!(!level.tile(column, below).is_solid(), "{place}");
+                }
+                assert!(level.tile(column, row + 5).is_solid(), "{place}");
+            }
+        }
+        // A jump is high enough to bump a block 4 tiles above the ground with the head,
+        // but not to land on it
+        let jump_height = crate::physics::JUMP_SPEED.powi(2) / (-2.0 * crate::physics::GRAVITY);
+        assert!(jump_height + TILE_SIZE >= 4.0 * TILE_SIZE);
+        assert!(jump_height < 5.0 * TILE_SIZE);
+    }
+
+    /// Tests R15.9: A level never has more than 30 floating blocks
+    #[test]
+    fn a_level_has_at_most_30_floating_blocks() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            assert!(floating_blocks(&level).len() <= 30, "level {number}");
+        }
+    }
+
+    /// Tests R15.10: Floating blocks may touch each other horizontally
+    #[test]
+    fn floating_blocks_may_touch_each_other_horizontally() {
+        let level = Level::load(level_path(1)).unwrap();
+        let floating = floating_blocks(&level);
+        assert!(
+            floating
+                .iter()
+                .any(|&(column, row)| floating.contains(&(column + 1, row)))
+        );
+    }
+
+    /// Tests R15.11: There is never a floating block above a floating block
+    #[test]
+    fn there_is_never_a_floating_block_above_a_floating_block() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let floating = floating_blocks(&level);
+            for &(column, row) in &floating {
+                assert!(
+                    !floating.iter().any(|&(other, above)| other == column && above < row),
+                    "level {number}, column {column}"
+                );
+            }
         }
     }
 
