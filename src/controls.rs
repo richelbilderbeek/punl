@@ -67,18 +67,34 @@ impl Default for KeyBindings {
 impl KeyBindings {
     /// The key of an action
     pub fn key(&self, action: Action) -> KeyCode {
-        todo!()
+        self.keys[Action::ALL.iter().position(|&a| a == action).unwrap()]
     }
 
     /// Set the key of an action
     pub fn set(&mut self, action: Action, key: KeyCode) {
-        todo!()
+        self.keys[Action::ALL.iter().position(|&a| a == action).unwrap()] = key;
     }
 }
 
 /// A readable name of a key, such as 'Arrow Left' or 'Space'
 pub fn key_name(key: KeyCode) -> String {
-    todo!()
+    let name = format!("{key:?}");
+    let name = name
+        .strip_prefix("Key")
+        .or_else(|| name.strip_prefix("Digit"))
+        .unwrap_or(&name)
+        .to_string();
+    // Put a space before every capital letter that follows a lower case letter
+    let mut readable = String::new();
+    let mut previous_is_lower = false;
+    for character in name.chars() {
+        if character.is_uppercase() && previous_is_lower {
+            readable.push(' ');
+        }
+        previous_is_lower = character.is_lowercase();
+        readable.push(character);
+    }
+    readable
 }
 
 /// The 'Controls' screen: which action is selected, and if its key is being changed
@@ -90,7 +106,11 @@ pub struct ControlsScreen {
 
 /// The text shown for an action on the 'Controls' screen
 pub fn action_text(bindings: &KeyBindings, action: Action, waiting: bool) -> String {
-    todo!()
+    if waiting {
+        format!("{}: press a key", action.name())
+    } else {
+        format!("{}: {}", action.name(), key_name(bindings.key(action)))
+    }
 }
 
 /// A line on the 'Controls' screen, for an action
@@ -172,7 +192,29 @@ fn controls_keyboard(
     mut bindings: ResMut<KeyBindings>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
-    todo!()
+    if controls.waiting_for_key {
+        // Escape stops changing the key; any other key becomes the key of the action
+        if let Some(&key) = keys.get_just_pressed().next() {
+            if key != KeyCode::Escape {
+                bindings.set(Action::ALL[controls.selected], key);
+            }
+            controls.waiting_for_key = false;
+        }
+        return;
+    }
+    let count = Action::ALL.len();
+    if keys.just_pressed(KeyCode::ArrowDown) {
+        controls.selected = (controls.selected + 1) % count;
+    }
+    if keys.just_pressed(KeyCode::ArrowUp) {
+        controls.selected = (controls.selected + count - 1) % count;
+    }
+    if keys.just_pressed(KeyCode::Enter) {
+        controls.waiting_for_key = true;
+    }
+    if keys.just_pressed(KeyCode::Escape) {
+        next_state.set(AppState::Menu);
+    }
 }
 
 /// Show the keys of the actions, and which action is selected

@@ -148,7 +148,15 @@ pub struct Controls {
 
 /// Change the velocity of the player according to the controls
 pub fn apply_controls(velocity: &mut Vec2, controls: Controls, on_ground: bool) {
-    todo!()
+    let speed = if controls.run { RUN_SPEED } else { WALK_SPEED };
+    velocity.x = match (controls.left, controls.right) {
+        (true, false) => -speed,
+        (false, true) => speed,
+        _ => 0.0,
+    };
+    if controls.jump && on_ground {
+        velocity.y = JUMP_SPEED;
+    }
 }
 
 /// The result of a player touching an enemy

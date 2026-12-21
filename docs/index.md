@@ -31,11 +31,12 @@ about a two-dimensional world called Arde, and its people.
 
 ## Main menu
 
-The main menu has three items:
+The main menu has four items:
 
 | Menu item | What it does                                  |
 |-----------|-----------------------------------------------|
 | Start 1 player game | Play the level, see [how to play](how_to_play.md). Press the right arrow or '2' to change it to 'Start 2 player game', and the left arrow or '1' to change it back. A 2 player game is not there yet |
+| Controls  | Set the keys for left, right, up, down, jump and run |
 | About     | Show information about the game               |
 | Quit      | Quit the game                                 |
 

@@ -43,10 +43,11 @@ Requirements that are no longer needed are removed.
   In the menu, the first song plays
 - [x] In the Ardean View, it is visible whether the player is small or big:
   the view of a big player is twice as thick
-- [ ] There is a key for running: Left Shift, as is most standard for running
-  in platform games played with a keyboard
-- [ ] The main menu has an item 'Controls'. In the 'Controls' screen,
-  the player can set the keys for left, right, up, down, jump (now Space) and run
+- [x] There is a key for running: Left Shift, as is most standard for running
+  in platform games played with a keyboard. Running is 1.5 times as fast as walking
+- [x] The main menu has an item 'Controls'. In the 'Controls' screen,
+  the player can set the keys for left, right, up, down, jump (now Space) and run.
+  By default, the arrow keys move, Space jumps and Left Shift runs
 - [x] F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen
