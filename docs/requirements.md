@@ -279,3 +279,5 @@ Requirements that are no longer needed are removed.
 - [x] A release called `v0.2`
 - [x] A release called `v0.3`
 - [x] A release called `v0.4`
+- [x] The version of the game in `Cargo.toml` matches the latest release,
+  which the release workflow checks

@@ -1980,6 +1980,18 @@ mod tests {
     }
 
     #[test]
+    fn star_music_stops_when_the_player_dies_or_clears_the_level() {
+        let mut app = star_player();
+        app.world_mut().insert_resource(Death::new());
+        app.update();
+        assert_eq!(count::<StarPowerMusic>(&mut app), 0);
+        let mut app = star_player();
+        app.world_mut().insert_resource(LevelCleared::new());
+        app.update();
+        assert_eq!(count::<StarPowerMusic>(&mut app), 0);
+    }
+
+    #[test]
     fn while_invincible_by_a_star_touching_an_enemy_kills_it_with_a_sound() {
         let mut app = star_player();
         let mut body = player_body(&mut app);

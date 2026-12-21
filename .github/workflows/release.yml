@@ -28,6 +28,15 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+      - name: Check that the version of the game matches the tag
+        shell: bash
+        run: |
+          version=$(grep -m 1 '^version' Cargo.toml | cut -d '"' -f 2)
+          # A tag v0.5 matches version 0.5.0, a tag v0.5.1 matches version 0.5.1
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ] && [ "v${version}" != "${GITHUB_REF_NAME}.0" ]; then
+            echo "The version in Cargo.toml (${version}) does not match the tag (${GITHUB_REF_NAME})"
+            exit 1
+          fi
       - name: Install the libraries Bevy needs
         if: matrix.platform == 'linux'
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
