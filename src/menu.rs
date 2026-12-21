@@ -167,7 +167,7 @@ fn spawn_menu(
     let title = outlined_text(&mut images, "Super Ardean Brothers", 48.0);
     let mut labels = Vec::new();
     for item in MenuItem::ALL {
-        labels.push(outlined_text(&mut images, &menu.label(item), 32.0));
+        labels.push(button_label(&mut images, &menu, item));
     }
     commands
         .spawn(screen(AppState::Menu, Color::NONE))
@@ -406,6 +406,21 @@ fn on_button_activated(
     }
 }
 
+/// The label of a menu button: the image of its key, as its first letter, and the rest of its text
+fn button_label(images: &mut Assets<Image>, menu: &Menu, item: MenuItem) -> impl Bundle + use<> {
+    let label = menu.label(item);
+    let rest: String = label.chars().skip(1).collect();
+    crate::key_text::parts_text(
+        images,
+        vec![vec![
+            crate::key_text::Part::Key(item.key()),
+            crate::key_text::Part::Text(rest),
+        ]],
+        &label,
+        32.0,
+    )
+}
+
 /// Show the number of players on the 'Start' button
 fn update_labels(
     mut commands: Commands,
@@ -420,7 +435,8 @@ fn update_labels(
             if texts.get(child).is_ok_and(|text| text.0 != label) {
                 commands
                     .entity(child)
-                    .insert(outlined_text(&mut images, &label, 32.0));
+                    .despawn_related::<Children>()
+                    .insert(button_label(&mut images, &menu, button.0));
             }
         }
     }
@@ -651,7 +667,9 @@ mod tests {
             .iter(app.world())
             .cloned()
             .collect();
-        assert!(texts.contains(&crate::key_text::Part::Text("tart 1 player game".to_string())));
+        assert!(texts.contains(&crate::key_text::Part::Text(
+            "tart 1 player game".to_string()
+        )));
         assert!(texts.contains(&crate::key_text::Part::Text("uit".to_string())));
         // With 2 players, the label changes, still with the image of the key
         press(&mut app, KeyCode::ArrowRight);
@@ -662,7 +680,9 @@ mod tests {
             .iter(app.world())
             .cloned()
             .collect();
-        assert!(texts.contains(&crate::key_text::Part::Text("tart 2 player game".to_string())));
+        assert!(texts.contains(&crate::key_text::Part::Text(
+            "tart 2 player game".to_string()
+        )));
         assert!(keys_shown(&mut app).contains(&KeyCode::KeyS));
     }
 
