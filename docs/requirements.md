@@ -433,12 +433,10 @@ Every screen of the game, apart from the menu screens, with an example of each.
 
 ## Levels
 
-- [x] R9.1: The game has 32 levels: one for each level of a famous platform game.
-  For levels that have two parts, only the bigger part is used.
-  All levels can be reached: after completing level 1, the game starts level 2, etc.
+- [ ] R9.1: The game has 16 levels. After completing level 1, the game starts level 2, etc.
 - [x] R9.2: Level 1 is similar to level 1-1 of a famous platform game.
-  Levels 2 to 32 are recreated by the kind and length of their level
-  in a famous platform game, by a script
+  Levels 2 to 16 are recreated by the kind and length of their level
+  in a famous platform game, by a script. For levels that have two parts, only the bigger part is used
 - [x] R9.3: Every level ends with a row of 10 white finish blocks at the right,
   that the player can reach
 - [x] R9.4: The levels are stored in Tiled maps, read with the
