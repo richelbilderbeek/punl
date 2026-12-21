@@ -417,6 +417,9 @@ def main():
     for number in LEVELS:
         with open(f"assets/levels/level_{number}.tmx", "w") as file:
             file.write(create_level(number).to_tmx())
+    # Then make sure every level has enough power-ups
+    import ensure_power_ups
+    ensure_power_ups.main()
 
 
 if __name__ == "__main__":

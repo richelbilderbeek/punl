@@ -274,6 +274,12 @@ The requirements of these requirements.
   each with a tile to mark where it starts, and behave as in a famous platform game, as below
 - [x] R7.6: Sprites never overlap: walking enemies cannot walk through each other.
   When two walking enemies bump into each other, both bounce back
+- [ ] R7.7: Each level introduces one new type of enemy.
+  For example, level 1 introduces the walk_enemy, level 2 introduces the plant_enemy, etc.
+- [ ] R7.8: In each level, at least 1 in 3 enemies is of the newly introduced type
+- [ ] R7.9: In the levels that cannot introduce a new type of enemy anymore
+  (level 15 and higher, as there are only 14 types of enemies), use random amounts of each enemy
+- [ ] R7.10: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
 
 ### walk_enemy
 
@@ -452,7 +458,7 @@ Every screen of the game, apart from the menu screens, with an example of each.
 - [ ] R9.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
   on a balloon at a height that (1) is low enough so that the player can pounce into it by jumping,
   (2) is high enough so that the player cannot jump on top of the block
-- [ ] R9.8: Each level has at least 6 Magic Mushroom/fire flower power-ups, 2 star power-ups and 1 extra life
+- [x] R9.8: Each level has at least 6 Magic Mushroom/fire flower power-ups, 2 star power-ups and 1 extra life
 
 ## Music and sound
 
