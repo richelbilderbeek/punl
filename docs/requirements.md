@@ -31,7 +31,8 @@ Requirements that are no longer needed are removed.
 - [x] R1.10: There is no score: it is not relevant to this game
 - [x] R1.11: There are no coins: they are not relevant to this game
 - [x] R1.12: The game can be played online, on the website.
-  A script converts the game to WebAssembly, which Bevy supports
+  A script converts the game to WebAssembly, which Bevy supports.
+  Clicking 'Play online' opens the game on a page of its own, in a new tab
 - [x] R1.13: The game finds its levels wherever it is started from, as it finds its images
 - [x] R1.14: Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place
   in the section (and `Ra.b.c` for a part of a requirement).
