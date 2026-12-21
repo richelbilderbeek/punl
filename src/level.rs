@@ -23,11 +23,15 @@ pub enum Tile {
     PowerUpBlock,
     StarBlock,
     ExtraLifeBlock,
+    EnemyPipeTopLeft,
+    EnemyPipeTopRight,
+    EnemyPipeLeft,
+    EnemyPipeRight,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 15] = [
+    pub const ALL: [Tile; 19] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Brick,
@@ -43,6 +47,10 @@ impl Tile {
         Tile::PowerUpBlock,
         Tile::StarBlock,
         Tile::ExtraLifeBlock,
+        Tile::EnemyPipeTopLeft,
+        Tile::EnemyPipeTopRight,
+        Tile::EnemyPipeLeft,
+        Tile::EnemyPipeRight,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -103,6 +111,10 @@ impl Tile {
             Tile::PowerUpBlock => "power-up block",
             Tile::StarBlock => "star block",
             Tile::ExtraLifeBlock => "extra life block",
+            Tile::EnemyPipeTopLeft => "pipe with an enemy top left",
+            Tile::EnemyPipeTopRight => "pipe with an enemy top right",
+            Tile::EnemyPipeLeft => "pipe with an enemy left",
+            Tile::EnemyPipeRight => "pipe with an enemy right",
         }
     }
 }
@@ -303,7 +315,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 15);
+        assert_eq!(Tile::ALL.len(), 19);
     }
 
     #[test]
@@ -447,6 +459,14 @@ mod tests {
         assert!(Tile::PowerUpBlock.is_solid());
         assert!(Tile::StarBlock.is_solid());
         assert!(Tile::ExtraLifeBlock.is_solid());
+        for tile in [
+            Tile::EnemyPipeTopLeft,
+            Tile::EnemyPipeTopRight,
+            Tile::EnemyPipeLeft,
+            Tile::EnemyPipeRight,
+        ] {
+            assert!(tile.is_solid());
+        }
         assert_eq!(Tile::Finish.name(), "finish");
     }
 
@@ -505,6 +525,15 @@ mod tests {
                 "The finish of level {number} cannot be reached"
             );
         }
+    }
+
+    #[test]
+    fn level_1_has_no_pipes_with_an_enemy_and_level_2_has() {
+        let level_1 = Level::load(level_path(1)).unwrap();
+        assert!(level_1.find(Tile::EnemyPipeTopLeft).is_empty());
+        assert!(!level_1.find(Tile::PipeTopLeft).is_empty());
+        let level_2 = Level::load(level_path(2)).unwrap();
+        assert!(!level_2.find(Tile::EnemyPipeTopLeft).is_empty());
     }
 
     #[test]

@@ -621,4 +621,46 @@ mod tests {
             );
         }
     }
+
+    /// The x coordinates of the start and end of every horizontal line in a tile
+    fn horizontal_lines(tileset: &str, id: &str) -> Vec<(f32, f32)> {
+        let group = tile_group(tileset, id);
+        let path = group
+            .split("class=\"horizontal\"")
+            .nth(1)
+            .unwrap()
+            .split("d=\"")
+            .nth(1)
+            .unwrap()
+            .split('"')
+            .next()
+            .unwrap()
+            .to_string();
+        path.split('M')
+            .filter(|line| !line.trim().is_empty())
+            .map(|line| {
+                let numbers: Vec<f32> = line
+                    .replace('L', " ")
+                    .split_whitespace()
+                    .map(|number| number.parse().unwrap())
+                    .collect();
+                (numbers[0].min(numbers[2]), numbers[0].max(numbers[2]))
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_pipe_with_an_enemy_has_a_hole_in_the_middle_for_the_plant_enemy() {
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        // The top line of the pipe, at y = 1, ends left of the hole and starts right of it
+        let left_end = horizontal_lines(&tileset, "enemy_pipe_top_left")[0].1;
+        let right_start = 16.0 + horizontal_lines(&tileset, "enemy_pipe_top_right")[0].0;
+        let plant = std::fs::read_to_string("assets/sprites/plant_enemy.svg").unwrap();
+        let plant_width: f32 = attribute_values(&plant, "width")[0].parse().unwrap();
+        // The pipe's lines are 1.5 pixels wide
+        assert!(right_start - left_end - 1.5 >= plant_width);
+        assert_eq!((left_end + right_start) / 2.0, 16.0);
+        // The pipe without an enemy has no hole
+        assert!(horizontal_lines(&tileset, "pipe_top_left")[0].1 >= 16.0);
+    }
 }
