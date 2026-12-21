@@ -7,16 +7,10 @@ use bevy::prelude::*;
 /// The text on the About screen
 pub const ABOUT_TEXT: &str = "Super Ardean Brothers
 
-A platformer inspired by a famous platform game,
-made with Rust and the Bevy game engine.
-
-Controls:
-[ArrowLeft] [ArrowRight]: walk
-[Space]: jump
-[ShiftLeft]: run
-[F2] [F3]: zoom in and out
-[F4]: skip to the next level
-[Escape]: back to the menu
+Super Ardean Brothers is a true 2D platformer,
+that shows the 1D world
+how a 2D character would see it.
+Made with Rust and the Bevy game engine.
 
 Source code and license (GPL-3.0):
 https://github.com/richelbilderbeek/super_ardean_brothers
@@ -83,17 +77,7 @@ mod tests {
         go_to(&mut app, AppState::About);
         app.update();
         let keys = keys_shown(&mut app);
-        for key in [
-            KeyCode::ArrowLeft,
-            KeyCode::ArrowRight,
-            KeyCode::Space,
-            KeyCode::ShiftLeft,
-            KeyCode::F2,
-            KeyCode::F3,
-            KeyCode::F4,
-            KeyCode::Escape,
-            KeyCode::Enter,
-        ] {
+        for key in [KeyCode::Escape, KeyCode::Enter] {
             assert!(keys.contains(&key), "{key:?} is shown");
         }
         assert!(!ABOUT_TEXT.contains("Arrow keys"));

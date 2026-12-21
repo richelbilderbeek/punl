@@ -63,7 +63,8 @@ Requirements that are no longer needed are removed.
   for one or two players
 - [x] 'Controls' shows the 'Controls' screen, in which the player can set the keys
   for left, right, up, down, jump and run
-- [x] 'About' shows information about the game
+- [x] 'About' shows information about the game, without the controls, with the description
+  'Super Ardean Brothers is a true 2D platformer, that shows the 1D world how a 2D character would see it'
 - [x] 'Quit' quits the game
 - [x] In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
   'A' shows the 'About' screen and 'Q' or Escape quits the game
