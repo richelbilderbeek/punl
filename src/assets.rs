@@ -405,7 +405,7 @@ mod tests {
     }
 
     #[test]
-    fn walk_enemy_is_purple_and_darker_horizontally() {
+    fn walk_enemy_is_purple_darker_vertically_and_darker_than_blocks() {
         let svg = std::fs::read_to_string("assets/sprites/walk_enemy.svg").unwrap();
         let strokes = attribute_values(&svg, "stroke");
         let (vertical, horizontal) = (&strokes[0], &strokes[1]);
@@ -414,7 +414,9 @@ mod tests {
             color.blue > color.green && color.red > color.green,
             "{vertical}"
         );
-        assert!(brightness(horizontal) < brightness(vertical));
+        assert!(brightness(vertical) < brightness(horizontal));
+        // Darker than the lighter color of every block
+        assert!(brightness(horizontal) < brightness("#59eb59"));
     }
 
     #[test]

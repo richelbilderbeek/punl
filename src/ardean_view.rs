@@ -609,7 +609,7 @@ mod tests {
     }
 
     #[test]
-    fn enemies_are_darker_horizontally() {
+    fn enemies_are_darker_vertically() {
         let vertical = thing_color(Thing::WalkEnemy, Side::Vertical)
             .unwrap()
             .to_srgba();
@@ -617,8 +617,8 @@ mod tests {
             .unwrap()
             .to_srgba();
         assert!(
-            horizontal.red + horizontal.green + horizontal.blue
-                < vertical.red + vertical.green + vertical.blue
+            vertical.red + vertical.green + vertical.blue
+                < horizontal.red + horizontal.green + horizontal.blue
         );
     }
 
