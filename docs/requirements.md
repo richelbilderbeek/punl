@@ -25,9 +25,9 @@ Requirements that are no longer needed are removed.
   use 'a famous platform game' instead
 - [x] R1.8: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
 - [ ] R1.9: The game makes clear somewhere what the story is:
-  the player travels over the land of Arde, westwards,
-  from Kollosh to Vanizla, on the continent of Ajam Kollosh.
-  Even though the player moves westwards, the levels scroll from left to right
+  the player travels over the land of Arde, eastwards,
+  from Vanizla to Kollosh, on the continent of Ajam Kollosh.
+  The levels scroll from left to right: from west to east
 - [x] R1.10: There is no score: it is not relevant to this game
 - [x] R1.11: There are no coins: they are not relevant to this game
 - [x] R1.12: The game can be played online, on the website.
@@ -80,7 +80,7 @@ Requirements that are no longer needed are removed.
 - [x] R3.9: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
   'A' shows the 'About' screen and 'Q' or Escape quits the game
 - [x] R3.10: The first time the menu is shown, the text 'First time? Press' and an image of the F1 key flies over it.
-  After pressing F1, 'Now press', an image of the Enter key, and 'to start the game :-)' fly instead
+  After pressing F1, the hint is gone: there is only one hint
 - [x] R3.11: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
   bigger than the items of the menu. The Ardean View works the same as in the game,
   except that the character is invisible and flies.
@@ -236,8 +236,8 @@ Requirements that are no longer needed are removed.
     - [x] R8.1.5: at the bottom, the journey of the brothers: a thick white line from left to right,
       with on it a bigger white dot for every level of the game (not the levels of the menus),
       equally spaced. The dot of the level that is about to be played is red, bigger,
-      and vibrates in color. Under the left-most dot is the start of the journey, 'Kollosh',
-      under the right-most dot its destination, 'Vanizla'
+      and vibrates in color. Under the left-most dot is the start of the journey, 'Vanizla',
+      under the right-most dot its destination, 'Kollosh': the brothers travel eastwards
 - [x] R8.2: When the player dies, the regular view is shown for 5 seconds,
   with the text 'You died', and a 5 second song that fits the situation.
   The player loses a life. Then the 'Start level' screen is shown.

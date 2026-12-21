@@ -411,14 +411,28 @@ mod tests {
     }
 
     #[test]
-    fn the_journey_goes_from_kollosh_to_vanizla() {
+    fn the_journey_goes_eastwards_from_vanizla_to_kollosh() {
         let mut app = start_level(1);
         let mut query = app
             .world_mut()
-            .query_filtered::<&OutlinedText, With<JourneyPlace>>();
-        let mut places: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
-        places.sort();
-        assert_eq!(places, vec!["Kollosh", "Vanizla"]);
+            .query_filtered::<(&OutlinedText, &ChildOf), With<JourneyPlace>>();
+        let places: Vec<(String, Entity)> = query
+            .iter(app.world())
+            .map(|(text, child_of)| (text.0.clone(), child_of.parent()))
+            .collect();
+        let mut lefts: Vec<(Val, String)> = places
+            .into_iter()
+            .map(|(name, parent)| (app.world().get::<Node>(parent).unwrap().left, name))
+            .collect();
+        lefts.sort_by_key(|(_, name)| name.clone());
+        // The journey starts at the left, in Vanizla, and ends at the right, in Kollosh
+        assert_eq!(
+            lefts,
+            vec![
+                (percent(100), "Kollosh".to_string()),
+                (percent(0), "Vanizla".to_string())
+            ]
+        );
     }
 
     #[test]
