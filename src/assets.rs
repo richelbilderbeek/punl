@@ -474,6 +474,8 @@ mod tests {
             "sounds/stomp.ogg",
             "sounds/brick.ogg",
             "sounds/extra_life.ogg",
+            "sounds/star_kill.ogg",
+            "music/star_power.ogg",
             "music/level_cleared.ogg",
             "music/game_won.ogg",
         ] {

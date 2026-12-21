@@ -58,6 +58,8 @@ pub struct Track {
 pub const DEATH_SECONDS: f32 = 5.0;
 /// How long the player is invincible after being hit while big, in seconds
 pub const INVINCIBLE_SECONDS: f32 = 5.0;
+/// How long the player is invincible after touching a star, in seconds
+pub const STAR_POWER_SECONDS: f32 = 0.0;
 /// How long the player is shown or hidden while flickering, in seconds
 pub const FLICKER_SECONDS: f32 = 0.1;
 /// The text shown when the player died
@@ -129,6 +131,18 @@ pub struct HitSound;
 /// The player cannot be hurt: the time until it can be hurt again
 #[derive(Component, Debug)]
 pub struct Invincible(pub Timer);
+
+/// The player touched a star: the time the player is invincible
+#[derive(Component, Debug)]
+pub struct StarPower(pub Timer);
+
+/// Marks the music played while the player is invincible by a star
+#[derive(Component)]
+pub struct StarPowerMusic;
+
+/// Marks the sound played when an invincible player kills an enemy
+#[derive(Component)]
+pub struct StarKillSound;
 
 /// A cross: an item that comes out of a question block.
 /// When the player touches it, the player gets twice as big
@@ -1794,6 +1808,95 @@ mod tests {
         assert!(!is_solid(&mut app));
         assert!(invincible(&mut app));
         assert_eq!(count::<HitSound>(&mut app), 1);
+    }
+
+    /// The time left of the invincibility a star gave, in seconds
+    fn star_power_left(app: &mut App) -> Option<f32> {
+        app.world_mut()
+            .query_filtered::<&StarPower, With<Player>>()
+            .iter(app.world())
+            .next()
+            .map(|star_power| star_power.0.remaining_secs())
+    }
+
+    /// A player that has touched a star
+    fn star_player() -> App {
+        let mut app = play(&small_level());
+        let player = player_body(&mut app);
+        add_star(&mut app, player.position + Vec2::new(4.0, 0.0));
+        app.update();
+        app
+    }
+
+    #[test]
+    fn touching_a_star_removes_it_and_makes_the_player_invincible_for_30_seconds() {
+        let mut app = star_player();
+        assert_eq!(count::<Star>(&mut app), 0);
+        let left = star_power_left(&mut app).unwrap();
+        assert!(left > STAR_POWER_SECONDS - 0.1 && left <= STAR_POWER_SECONDS);
+        assert_eq!(STAR_POWER_SECONDS, 30.0);
+        for _ in 0..((STAR_POWER_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(star_power_left(&mut app), None);
+    }
+
+    #[test]
+    fn touching_a_star_while_invincible_restarts_the_invincibility() {
+        let mut app = star_player();
+        for _ in 0..100 {
+            app.update();
+        }
+        assert!(star_power_left(&mut app).unwrap() < STAR_POWER_SECONDS - 1.0);
+        let player = player_body(&mut app);
+        add_star(&mut app, player.position);
+        app.update();
+        assert_eq!(count::<Star>(&mut app), 0);
+        assert!(star_power_left(&mut app).unwrap() > STAR_POWER_SECONDS - 0.1);
+    }
+
+    #[test]
+    fn while_invincible_by_a_star_music_plays_and_the_player_flickers_bright() {
+        let mut app = star_player();
+        assert_eq!(count::<StarPowerMusic>(&mut app), 1);
+        let mut colors = std::collections::HashSet::new();
+        for _ in 0..20 {
+            app.update();
+            let color = app
+                .world_mut()
+                .query_filtered::<&Sprite, With<Player>>()
+                .single(app.world())
+                .unwrap()
+                .color;
+            colors.insert(format!("{color:?}"));
+        }
+        assert_eq!(colors.len(), 2);
+        for _ in 0..((STAR_POWER_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(count::<StarPowerMusic>(&mut app), 0);
+        let color = app
+            .world_mut()
+            .query_filtered::<&Sprite, With<Player>>()
+            .single(app.world())
+            .unwrap()
+            .color;
+        assert_eq!(color, Color::WHITE);
+    }
+
+    #[test]
+    fn while_invincible_by_a_star_touching_an_enemy_kills_it_with_a_sound() {
+        let mut app = star_player();
+        let mut body = player_body(&mut app);
+        body.position.x = 20.0 * TILE_SIZE;
+        set_player_body(&mut app, body);
+        for _ in 0..3 {
+            app.update();
+        }
+        assert!(!died(&app));
+        assert_eq!(count::<WalkEnemy>(&mut app), 0);
+        assert_eq!(count::<StarKillSound>(&mut app), 1);
+        assert_eq!(player_body(&mut app).size, body.size);
     }
 
     fn invincible(app: &mut App) -> bool {
