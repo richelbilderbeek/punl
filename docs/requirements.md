@@ -108,6 +108,15 @@ Requirements that are no longer needed are removed.
   with vertical lines darker than horizontal lines, and darker than blocks
 - [x] When a brick is bumped from below, it disappears,
   with a sound effect to indicate this
+- [ ] When the game is started, a level start screen is shown. It is mostly black,
+  without music, and shows:
+    - [ ] which player is playing
+    - [ ] how many lives the player has left
+    - [ ] which level, as in a famous platform game:
+      world and level within the world, e.g. 2-1 is the fifth level
+- [ ] The level start screen is also shown after a player has died.
+  With two players, the other player then plays:
+  if player 1 just died, player 2 plays next
 - [ ] When the player touches a (moving) star, the star disappears
   and the player becomes invincible for 30 seconds. In those 30 seconds:
     - [ ] music plays to indicate the invincibility
