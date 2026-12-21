@@ -23,6 +23,7 @@ pub mod outline;
 pub mod physics;
 pub mod plant_enemy;
 pub mod players;
+pub mod requirements;
 pub mod svg;
 #[cfg(test)]
 pub mod test_utils;
