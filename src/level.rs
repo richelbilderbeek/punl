@@ -397,12 +397,12 @@ mod tests {
     #[test]
     fn level_paths_are_numbered_from_one() {
         assert_eq!(level_path(1), "assets/levels/level_1.tmx");
-        assert_eq!(level_path(10), "assets/levels/level_10.tmx");
+        assert_eq!(level_path(32), "assets/levels/level_32.tmx");
     }
 
     #[test]
-    fn there_are_ten_levels() {
-        assert_eq!(LEVEL_COUNT, 10);
+    fn there_are_32_levels() {
+        assert_eq!(LEVEL_COUNT, 32);
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             assert_eq!(level.height(), 15);
@@ -423,11 +423,67 @@ mod tests {
         assert_eq!(Tile::Finish.name(), "finish");
     }
 
+    /// Can the player stand at this column and row?
+    fn can_stand(level: &Level, column: i32, row: i32) -> bool {
+        !level.tile(column, row).is_solid() && level.tile(column, row + 1).is_solid()
+    }
+
+    /// The places where the player can stand, that the player can reach from the start,
+    /// with jumps of at most 4 tiles up, and 3 tiles to the left or right
+    /// (or 4 tiles when jumping down)
+    fn reachable(level: &Level) -> std::collections::HashSet<(i32, i32)> {
+        let (start_column, start_row) = level.find(Tile::PlayerStart)[0];
+        let mut row = start_row as i32;
+        while !can_stand(level, start_column as i32, row) {
+            row += 1;
+        }
+        let mut reached = std::collections::HashSet::new();
+        let mut todo = vec![(start_column as i32, row)];
+        while let Some((column, row)) = todo.pop() {
+            if !reached.insert((column, row)) {
+                continue;
+            }
+            for to_column in (column - 4)..=(column + 4) {
+                for to_row in (row - 4)..=(row + 15) {
+                    let up = to_row < row;
+                    let across = (to_column - column).abs();
+                    if (up && across > 3) || !can_stand(level, to_column, to_row) {
+                        continue;
+                    }
+                    todo.push((to_column, to_row));
+                }
+            }
+        }
+        reached
+    }
+
     #[test]
-    fn levels_2_to_10_are_empty() {
-        for number in 2..=LEVEL_COUNT {
+    fn every_level_ends_with_10_finish_blocks_the_player_can_reach() {
+        for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
-            assert_eq!(level, Level::new(212, 15));
+            assert_eq!(level.find(Tile::PlayerStart).len(), 1, "level {number}");
+            let width = level.width() as i32;
+            let finish = level.find(Tile::Finish);
+            assert_eq!(finish.len(), 10, "level {number}");
+            for (column, _) in &finish {
+                assert!(*column as i32 >= width - 10, "level {number}");
+            }
+            let reached = reachable(&level);
+            assert!(
+                finish
+                    .iter()
+                    .any(|&(column, row)| reached.contains(&(column as i32, row as i32 - 1))),
+                "The finish of level {number} cannot be reached"
+            );
+        }
+    }
+
+    #[test]
+    fn every_level_has_enemies_and_question_blocks() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            assert!(!level.find(Tile::WalkEnemy).is_empty(), "level {number}");
+            assert!(!level.find(Tile::Question).is_empty(), "level {number}");
         }
     }
 
