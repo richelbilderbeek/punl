@@ -933,10 +933,12 @@ mod tests {
     #[test]
     fn level_1_has_power_up_and_star_blocks_where_the_famous_game_has_them() {
         let level = Level::load(level_path(1)).unwrap();
-        for (column, row) in [(21, 9), (78, 9), (109, 5)] {
+        // These hang on balloons, a row lower than in the famous game,
+        // so that the player cannot jump on top of these
+        for (column, row) in [(21, 8), (78, 8), (109, 8)] {
             assert_eq!(level.tile(column, row), Tile::PowerUpBlock);
         }
-        assert_eq!(level.tile(101, 9), Tile::StarBlock);
+        assert_eq!(level.tile(101, 8), Tile::StarBlock);
         // The hidden extra life of the famous platform game is not hidden here
         assert_eq!(level.tile(64, 8), Tile::ExtraLifeBlock);
     }

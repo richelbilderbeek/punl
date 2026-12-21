@@ -186,7 +186,7 @@ The requirements of these requirements.
 
 - [x] R11.7: There is a sprite of a balloon, `balloon.svg`: two blocks high and one block wide,
   with a rope at the bottom. It will be used to hold other blocks in the air
-- [ ] R11.8: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
+- [x] R11.8: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
   that show the top and bottom half of the balloon. Players and enemies go through balloons
 
 ## Power-ups
@@ -240,17 +240,17 @@ The requirements of these requirements.
   each with a tile to mark where it starts, and behave as in a famous platform game, as below
 - [x] R13.5: Sprites never overlap: walking enemies cannot walk through each other.
   When two walking enemies bump into each other, both bounce back
-- [ ] R13.6: Each level introduces one new type of enemy.
+- [x] R13.6: Each level introduces one new type of enemy.
   For example, level 1 introduces the walk_enemy, level 2 introduces the plant_enemy, etc.
   The order is: walk_enemy, plant_enemy, shell_enemy, beetle_enemy, flying_shell_enemy,
   spike_enemy, fish_enemy, squid_enemy, bullet_enemy, lava_ball_enemy, fire_bar_enemy,
   hammer_enemy, cloud_enemy and boss_enemy.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in a pipe with an enemy
-- [ ] R13.7: In each level, at least 1 in 3 enemies is of the newly introduced type
-- [ ] R13.8: In the levels that cannot introduce a new type of enemy anymore
+- [x] R13.7: In each level, at least 1 in 3 enemies is of the newly introduced type
+- [x] R13.8: In the levels that cannot introduce a new type of enemy anymore
   (level 15 and higher, as there are only 14 types of enemies), use random amounts of each enemy
-- [ ] R13.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
+- [x] R13.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
 
 ### walk_enemy
 
@@ -495,16 +495,16 @@ The maps of all levels, from level 1 at the top:
   This tileset for level design is `tileset_design.svg`; the game itself only uses outlines
 - [x] R15.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
-- [ ] R15.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
+- [x] R15.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
   on a balloon at a height that (1) is low enough so that the player can pounce into it by jumping,
   (2) is high enough so that the player cannot jump on top of the block.
   This is: a floating block has a balloon directly above it,
   and has 4 empty tiles between it and the ground below it.
   A floating block is a block that is not connected to the bottom of the level by other blocks
 - [x] R15.8: Each level has at least 6 Magic Mushroom/fire flower power-ups, 2 star power-ups and 1 extra life
-- [ ] R15.9: A level never has more than 30 floating blocks
-- [ ] R15.10: Floating blocks may touch each other horizontally
-- [ ] R15.11: There is never a floating block above a floating block
+- [x] R15.9: A level never has more than 30 floating blocks
+- [x] R15.10: Floating blocks may touch each other horizontally
+- [x] R15.11: There is never a floating block above a floating block
 
 ## Music and sound
 

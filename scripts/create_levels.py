@@ -12,6 +12,10 @@ not block for block.
 Every level ends with a row of 10 finish blocks, that the player can reach:
 steps are at most 4 blocks high and gaps at most 3 blocks wide.
 
+Then every level is made to follow the rules for blocks and enemies:
+floating blocks hang on a balloon, 4 tiles above the ground, and there are at most 30 of these.
+Each level introduces a new type of enemy, and has 5 enemies more than the level before.
+
 Usage, from the root of the repository:
 
   python3 scripts/create_levels.py
@@ -100,7 +104,7 @@ class Level:
 
     def to_tmx(self):
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 30
+        tile_count = 32
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -333,6 +337,8 @@ def bridge(level, rng, length):
         if rng.random() < 0.35:
             blocks_in_the_air(level, rng, column + 3, 6)
         column += rng.randint(12, 18)
+    # The end of the bridge is held up too
+    level.ground(length - 16, length - 15, HARD_BLOCK, 11)
     enemies(level, rng, 18, length - 18, row=9)
     enemies(level, rng, 4, 12)
 
@@ -413,6 +419,330 @@ def create_level(number):
     return level
 
 
+# The tiles of a balloon, that holds a floating block in the air
+BALLOON_TOP, BALLOON_BOTTOM = 31, 32
+
+# The tiles that a player and enemies can stand on, as `Tile::is_solid` in src/level.rs
+SOLID = {
+    GROUND, BRICK, QUESTION, HARD_BLOCK, PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT,
+    FINISH, POWER_UP_BLOCK, STAR_BLOCK, EXTRA_LIFE_BLOCK,
+    ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT,
+}
+
+# The most floating blocks a level has, and the fewest
+MAX_FLOATING = 30
+MIN_FLOATING = 14
+
+# The number of empty tiles between the ground and a floating block:
+# a player can bump a floating block from below, but cannot jump on top of it
+FLOATING_GAP = 4
+
+# How much a floating block is worth keeping: the most valuable are kept first
+VALUE = {EXTRA_LIFE_BLOCK: 5, STAR_BLOCK: 4, POWER_UP_BLOCK: 3, QUESTION: 2, BRICK: 1}
+
+# A plant_enemy is not a tile: it is in a pipe with an enemy
+PLANT = "plant"
+
+# The types of enemies, in the order that the levels introduce these
+ENEMY_ORDER = [
+    WALK_ENEMY, PLANT, SHELL_ENEMY, BEETLE_ENEMY, FLYING_SHELL_ENEMY, SPIKE_ENEMY,
+    FISH_ENEMY, SQUID_ENEMY, BULLET_ENEMY, LAVA_BALL_ENEMY, FIRE_BAR_ENEMY,
+    HAMMER_ENEMY, CLOUD_ENEMY, BOSS_ENEMY,
+]
+
+# Where each type of enemy starts: standing on something, in a pit, in the air or in the sky
+PLACE = {
+    WALK_ENEMY: "stand", SHELL_ENEMY: "stand", BEETLE_ENEMY: "stand",
+    FLYING_SHELL_ENEMY: "stand", SPIKE_ENEMY: "stand", BULLET_ENEMY: "stand",
+    HAMMER_ENEMY: "stand", BOSS_ENEMY: "stand",
+    FISH_ENEMY: "pit", LAVA_BALL_ENEMY: "pit",
+    SQUID_ENEMY: "air", FIRE_BAR_ENEMY: "air",
+    CLOUD_ENEMY: "sky",
+    PLANT: "pipe",
+}
+
+# Enemies and blocks are not put this close to the start or the finish
+MARGIN = 12
+
+
+def number_of_enemies(number):
+    """Level 1 has 20 enemies, and every next level has 5 more"""
+    return 20 + 5 * (number - 1)
+
+
+def is_solid(level, column, row):
+    if not (0 <= column < level.width and 0 <= row < level.height):
+        return False
+    return level.get(column, row) in SOLID
+
+
+def floating_blocks(level):
+    """The blocks that are not connected to the bottom of the level by other blocks"""
+    connected = set()
+    todo = [(column, level.height - 1) for column in range(level.width)]
+    while todo:
+        column, row = todo.pop()
+        if (column, row) in connected or not is_solid(level, column, row):
+            continue
+        connected.add((column, row))
+        todo += [(column - 1, row), (column + 1, row), (column, row - 1), (column, row + 1)]
+    return [
+        (column, row)
+        for column in range(level.width)
+        for row in range(level.height)
+        if is_solid(level, column, row) and (column, row) not in connected
+    ]
+
+
+def ground_below(level, column):
+    """The highest row with a block in a column, if any"""
+    for row in range(level.height):
+        if is_solid(level, column, row):
+            return row
+    return None
+
+
+def floating_place(level, column):
+    """The row where a block in this column would float on a balloon, if it can"""
+    if column < 8 or column >= level.width - WIDTH_OF_FINISH - MARGIN:
+        return None
+    ground = ground_below(level, column)
+    if ground is None:
+        return None
+    row = ground - FLOATING_GAP - 1
+    if row - 2 < 0:
+        return None
+    # The balloon, the block and the space below it are free
+    if any(level.get(column, above) not in (EMPTY,) + tuple(ENEMY_TILES) for above in range(row - 2, ground)):
+        return None
+    # The block does not touch the blocks next to it, apart from other floating blocks
+    for side in (column - 1, column + 1):
+        if is_solid(level, side, row) and level.get(side, row - 1) != BALLOON_BOTTOM:
+            return None
+    return row
+
+
+def float_blocks_on_balloons(level, rng):
+    """No free-floating ceilings: every floating block hangs on a balloon, 4 tiles above the
+    ground. Floating blocks that the player cannot bump, such as ceilings, are removed"""
+    removed = {}
+    for column, row in floating_blocks(level):
+        tile = level.get(column, row)
+        level.set(column, row, EMPTY)
+        # Only blocks the player could bump are kept: no ceilings
+        if tile in VALUE and (tile != BRICK or row >= 6):
+            if VALUE[tile] > VALUE.get(removed.get(column), 0):
+                removed[column] = tile
+    # The most valuable blocks first, from left to right
+    wanted = sorted(removed.items(), key=lambda item: (-VALUE[item[1]], item[0]))
+    placed = 0
+    for column, tile in wanted:
+        if placed == MAX_FLOATING:
+            break
+        row = floating_place(level, column)
+        if row is not None:
+            put_floating_block(level, column, row, tile)
+            placed += 1
+    # Every level has some floating blocks, for the power-ups
+    columns = list(range(level.width))
+    rng.shuffle(columns)
+    for column in columns:
+        if placed >= MIN_FLOATING:
+            break
+        row = floating_place(level, column)
+        if row is not None:
+            put_floating_block(level, column, row, rng.choice([BRICK, QUESTION]))
+            placed += 1
+
+
+def put_floating_block(level, column, row, tile):
+    level.set(column, row, tile)
+    level.set(column, row - 1, BALLOON_BOTTOM)
+    level.set(column, row - 2, BALLOON_TOP)
+
+
+ENEMY_TILES = [
+    WALK_ENEMY, SHELL_ENEMY, BEETLE_ENEMY, FLYING_SHELL_ENEMY, SPIKE_ENEMY, FISH_ENEMY,
+    SQUID_ENEMY, BULLET_ENEMY, LAVA_BALL_ENEMY, FIRE_BAR_ENEMY, HAMMER_ENEMY, CLOUD_ENEMY,
+    BOSS_ENEMY,
+]
+
+
+def in_middle(level, column):
+    return MARGIN <= column < level.width - WIDTH_OF_FINISH - MARGIN
+
+
+def enemies_of(level):
+    """Where the enemies of each type are: a plant_enemy by the top left of its pipe"""
+    found = {kind: [] for kind in ENEMY_ORDER}
+    for row in range(level.height):
+        for column in range(level.width):
+            tile = level.get(column, row)
+            if tile in ENEMY_TILES:
+                found[tile].append((column, row))
+            elif tile == ENEMY_PIPE_TOP_LEFT:
+                found[PLANT].append((column, row))
+    return found
+
+
+def remove_enemy(level, kind, column, row):
+    if kind == PLANT:
+        # The pipe stays, without an enemy
+        level.set(column, row, PIPE_TOP_LEFT)
+        level.set(column + 1, row, PIPE_TOP_RIGHT)
+        level.set(column, row + 1, PIPE_LEFT)
+        level.set(column + 1, row + 1, PIPE_RIGHT)
+    else:
+        level.set(column, row, EMPTY)
+
+
+def free(level, column, row):
+    return 0 <= row < level.height and level.get(column, row) == EMPTY
+
+
+def nothing_around(level, column, row):
+    return all(
+        free(level, column + dx, row + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+    )
+
+
+def places_for(level, kind):
+    """Where an enemy of this type can start"""
+    place = PLACE[kind]
+    places = []
+    for column in range(level.width):
+        if not in_middle(level, column):
+            continue
+        if place == "stand":
+            for row in range(1, level.height - 1):
+                below = level.get(column, row + 1)
+                if free(level, column, row) and free(level, column, row - 1) \
+                        and below in SOLID and below != FINISH:
+                    places.append((column, row))
+        elif place == "pit":
+            bottom = level.height - 1
+            if free(level, column, bottom) and free(level, column, bottom - 1):
+                places.append((column, bottom))
+        elif place == "air":
+            ground = ground_below(level, column)
+            if ground is not None:
+                row = ground - 4
+                if row >= 2 and nothing_around(level, column, row):
+                    places.append((column, row))
+        elif place == "sky":
+            if nothing_around(level, column, 3) and column % 3 == 0:
+                places.append((column, 3))
+        elif place == "pipe":
+            for row in range(level.height - 1):
+                if level.get(column, row) == PIPE_TOP_LEFT and level.get(column, row + 1) == PIPE_LEFT:
+                    places.append((column, row))
+    return places
+
+
+def carve_pit(level, rng):
+    """A pit, two tiles wide, in flat ground with nothing above it"""
+    bottom = level.height - 1
+    candidates = []
+    for column in range(MARGIN, level.width - WIDTH_OF_FINISH - MARGIN - 1):
+        if all(is_solid(level, near, bottom) for near in range(column - 2, column + 4)) and all(
+            level.get(near, row) == EMPTY
+            for near in (column, column + 1)
+            for row in range(0, GROUND_ROW)
+        ) and all(level.get(near, row) in (GROUND, HARD_BLOCK)
+                  for near in (column, column + 1) for row in range(GROUND_ROW, level.height)):
+            candidates.append(column)
+    if not candidates:
+        return False
+    column = rng.choice(candidates)
+    level.ground(column, column + 1, EMPTY, 0)
+    return True
+
+
+def build_pipe(level, rng):
+    """A pipe, two tiles high, on flat ground with nothing above it"""
+    candidates = []
+    for column in range(MARGIN, level.width - WIDTH_OF_FINISH - MARGIN - 1):
+        ground = ground_below(level, column)
+        # Flat ground around the pipe, so that the player can always walk up to it
+        if ground is None or ground < 4 or any(
+            ground_below(level, near) != ground for near in range(column - 1, column + 3)
+        ):
+            continue
+        if all(level.get(near, row) == EMPTY
+               for near in range(column - 1, column + 3) for row in range(0, ground)
+               if 0 <= near < level.width):
+            candidates.append((column, ground))
+    if not candidates:
+        return False
+    column, ground = rng.choice(candidates)
+    level.pipe(column, 2, top=ground)
+    remove_enemy(level, PLANT, column, ground - 2)
+    return True
+
+
+def add_enemy(level, kind, rng):
+    """Put an enemy of a type in the level, if there is room for it"""
+    places = places_for(level, kind)
+    if not places:
+        made = carve_pit(level, rng) if PLACE[kind] == "pit" else (
+            build_pipe(level, rng) if kind == PLANT else False)
+        if not made:
+            return False
+        places = places_for(level, kind)
+    column, row = rng.choice(places)
+    if kind == PLANT:
+        level.set(column, row, ENEMY_PIPE_TOP_LEFT)
+        level.set(column + 1, row, ENEMY_PIPE_TOP_RIGHT)
+        level.set(column, row + 1, ENEMY_PIPE_LEFT)
+        level.set(column + 1, row + 1, ENEMY_PIPE_RIGHT)
+    else:
+        level.set(column, row, kind)
+    return True
+
+
+def wanted_enemies(number, rng):
+    """How many enemies of each type a level has.
+    Each level introduces a new type of enemy, of which there are at least 1 in 3 enemies.
+    The other enemies are of the types that earlier levels introduced.
+    After all types are introduced, there are random amounts of each type"""
+    total = number_of_enemies(number)
+    wanted = {kind: 0 for kind in ENEMY_ORDER}
+    if number <= len(ENEMY_ORDER):
+        known = ENEMY_ORDER[:number - 1]
+        new = ENEMY_ORDER[number - 1]
+        wanted[new] = total if not known else -(-total // 3)
+        for _ in range(total - wanted[new]):
+            wanted[rng.choice(known)] += 1
+    else:
+        for kind in ENEMY_ORDER:
+            wanted[kind] = 1
+        for _ in range(total - len(ENEMY_ORDER)):
+            wanted[rng.choice(ENEMY_ORDER)] += 1
+    return wanted
+
+
+def put_enemies(level, number, rng):
+    """Keep the enemies that are already in the level where possible,
+    and add or remove enemies until each type has the number it should have"""
+    wanted = wanted_enemies(number, rng)
+    for kind, places in enemies_of(level).items():
+        rng.shuffle(places)
+        for column, row in places[wanted[kind]:]:
+            remove_enemy(level, kind, column, row)
+    # The enemies that are hardest to place first
+    for kind in sorted(ENEMY_ORDER, key=lambda kind: ["pipe", "pit", "sky", "air", "stand"].index(PLACE[kind])):
+        while len(enemies_of(level)[kind]) < wanted[kind]:
+            if not add_enemy(level, kind, rng):
+                raise RuntimeError(f"No room for enemy {kind} in level {number}")
+
+
+def finish_level(level, number):
+    """Make a level follow the rules for blocks and enemies"""
+    rng = random.Random(1000 + number)
+    float_blocks_on_balloons(level, rng)
+    put_enemies(level, number, rng)
+
+
 # Level 1, similar to level 1-1 of a famous platform game, row by row, from the top.
 # Every character is a tile:
 LEVEL_1_TILES = {
@@ -464,6 +794,7 @@ def level_1():
 def main():
     for number in range(1, len(LEVELS) + 2):
         level = level_1() if number == 1 else create_level(number)
+        finish_level(level, number)
         with open(f"assets/levels/level_{number}.tmx", "w") as file:
             file.write(level.to_tmx())
     # Then make sure every level has enough power-ups
