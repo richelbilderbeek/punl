@@ -5,6 +5,27 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: keys as images, and a space for the plant
+
+Changes:
+
+- Keys are shown as images of keys, in the game and on the website
+- F4 skips to the next level
+- The plant_enemy is always visible, in a space in its pipe
+- A 'Documentation' page shows the documentation of the code
+
+The 'Controls' screen:
+
+![The 'Controls' screen](screenshots/2026-12-21_keys_and_pipes/controls.png)
+
+The 'About' screen:
+
+![The 'About' screen](screenshots/2026-12-21_keys_and_pipes/about.png)
+
+Pipes with a plant_enemy, in debug mode:
+
+![Pipes with a plant_enemy](screenshots/2026-12-21_keys_and_pipes/plant_in_pipe.png)
+
 ## 2026-12-21: a level for every menu screen
 
 Changes:
