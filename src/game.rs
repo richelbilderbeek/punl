@@ -350,7 +350,7 @@ pub struct FireFlower;
 
 /// The smaller player drawn inside a player that has touched a fire flower
 #[derive(Component)]
-pub struct InnerPlayer;
+pub struct SolidPlayer;
 
 /// Spawn a fire flower, that stays where it is
 pub fn spawn_fire_flower(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
@@ -462,19 +462,19 @@ fn fire_flower_contacts(
     assets: Res<GameAssets>,
     players: Query<(Entity, &Body), With<Player>>,
     fire_flowers: Query<(Entity, &Body), (With<FireFlower>, Without<Player>)>,
-    inner_players: Query<(), With<InnerPlayer>>,
+    solid_players: Query<(), With<SolidPlayer>>,
 ) {
     for (player_entity, player) in &players {
-        let mut has_inner_player = !inner_players.is_empty();
+        let mut has_solid_player = !solid_players.is_empty();
         for (entity, fire_flower) in &fire_flowers {
             if !player.overlaps(fire_flower) || player.size.y <= TILE_SIZE {
                 continue;
             }
             commands.entity(entity).despawn();
-            if !has_inner_player {
-                has_inner_player = true;
+            if !has_solid_player {
+                has_solid_player = true;
                 commands.spawn((
-                    InnerPlayer,
+                    SolidPlayer,
                     ChildOf(player_entity),
                     Sprite {
                         image: assets.player_frames[0].clone(),
@@ -518,10 +518,10 @@ fn enemy_contacts(
     assets: Res<GameAssets>,
     mut players: Query<(Entity, &mut Body, &mut Sprite, Has<Invincible>), With<Player>>,
     walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
-    inner_players: Query<Entity, With<InnerPlayer>>,
+    solid_players: Query<Entity, With<SolidPlayer>>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
-    let has_inner_player = !inner_players.is_empty();
+    let has_solid_player = !solid_players.is_empty();
     for (player_entity, mut player, mut sprite, invincible) in &mut players {
         for (entity, walk_enemy) in &walk_enemies {
             match contact(&player, walk_enemy) {
@@ -540,9 +540,9 @@ fn enemy_contacts(
                     // A player with an inner player loses it,
                     // a big player becomes small again.
                     // Both are invincible for a while
-                    if has_inner_player {
-                        for inner_player in &inner_players {
-                            commands.entity(inner_player).despawn();
+                    if has_solid_player {
+                        for solid_player in &solid_players {
+                            commands.entity(solid_player).despawn();
                         }
                     } else {
                         player.size.y /= 2.0;
@@ -1525,9 +1525,11 @@ mod tests {
     }
 
     #[test]
-    fn a_big_player_touching_a_fire_flower_stays_big_with_a_player_inside() {
+    fn a_big_player_touching_a_fire_flower_stays_big_and_is_drawn_solid() {
         let mut app = fire_player();
         assert_eq!(count::<FireFlower>(&mut app), 0);
+        let size = player_body(&mut app).size;
+        let solid = app.world().resource::<GameAssets>().player_solid.clone();
         let player = app
             .world_mut()
             .query_filtered::<Entity, With<Player>>()
@@ -1535,26 +1537,27 @@ mod tests {
             .unwrap();
         let mut query = app
             .world_mut()
-            .query_filtered::<(&ChildOf, &Sprite), With<InnerPlayer>>();
+            .query_filtered::<(&ChildOf, &Sprite), With<SolidPlayer>>();
         let (child_of, sprite) = query.single(app.world()).unwrap();
         assert_eq!(child_of.parent(), player);
-        let size = sprite.custom_size.unwrap();
-        assert!(size.x < TILE_SIZE && size.y < 2.0 * TILE_SIZE);
+        // The solid player fills the whole player, behind its outline
+        assert_eq!(sprite.custom_size, Some(size));
+        assert_eq!(sprite.image, solid);
         // Touching another fire flower removes it, and does nothing else
         let body = player_body(&mut app);
         add_fire_flower(&mut app, body.position);
         app.update();
         assert_eq!(count::<FireFlower>(&mut app), 0);
-        assert_eq!(count::<InnerPlayer>(&mut app), 1);
+        assert_eq!(count::<SolidPlayer>(&mut app), 1);
         assert_eq!(player_body(&mut app).size, body.size);
     }
 
     #[test]
-    fn the_inner_player_does_not_turn_when_the_player_moves() {
+    fn the_solid_player_does_not_turn_when_the_player_moves() {
         let mut app = fire_player();
         let inner_image = |app: &mut App| {
             app.world_mut()
-                .query_filtered::<&Sprite, With<InnerPlayer>>()
+                .query_filtered::<&Sprite, With<SolidPlayer>>()
                 .single(app.world())
                 .unwrap()
                 .image
@@ -1584,11 +1587,11 @@ mod tests {
         add_fire_flower(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         assert_eq!(count::<FireFlower>(&mut app), 1);
-        assert_eq!(count::<InnerPlayer>(&mut app), 0);
+        assert_eq!(count::<SolidPlayer>(&mut app), 0);
     }
 
     #[test]
-    fn a_hurt_player_with_an_inner_player_only_loses_the_inner_player() {
+    fn a_hurt_player_with_an_solid_player_only_loses_the_solid_player() {
         let mut app = fire_player();
         let mut body = player_body(&mut app);
         let big_size = body.size;
@@ -1599,7 +1602,7 @@ mod tests {
         }
         assert!(!died(&app));
         assert_eq!(player_body(&mut app).size, big_size);
-        assert_eq!(count::<InnerPlayer>(&mut app), 0);
+        assert_eq!(count::<SolidPlayer>(&mut app), 0);
         assert!(invincible(&mut app));
         assert_eq!(count::<HitSound>(&mut app), 1);
     }
