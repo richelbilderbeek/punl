@@ -36,7 +36,7 @@ so that it can find its `assets` folder.
 ## Files
 
 - `src`: the Rust code
-- `assets/levels`: the 10 levels, as [Tiled](https://www.mapeditor.org/) maps
+- `assets/levels`: the 32 levels, as [Tiled](https://www.mapeditor.org/) maps
 - `assets/levels/tileset.svg` and `assets/sprites`: placeholder images (SVG outlines)
 - `docs`: the website
 - `docs/requirements.md`: the requirements, with a checkbox for each
