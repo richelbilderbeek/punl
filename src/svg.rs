@@ -138,7 +138,11 @@ pub struct OutlinedText(pub String);
 pub const TEXT_COLOR: &str = "white";
 
 /// A UI node showing text as outlines
-pub fn outlined_text(images: &mut Assets<Image>, text: &str, font_size: f32) -> impl Bundle {
+pub fn outlined_text(
+    images: &mut Assets<Image>,
+    text: &str,
+    font_size: f32,
+) -> impl Bundle + use<> {
     (
         OutlinedText(text.to_string()),
         ImageNode::new(images.add(outlined_text_image(text, font_size, TEXT_COLOR))),

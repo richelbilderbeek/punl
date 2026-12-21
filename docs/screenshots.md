@@ -5,6 +5,19 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: the journey from Kollosh to Vanizla
+
+Changes:
+
+- The 'Start level' screen shows the journey of the brothers, from Kollosh to Vanizla,
+  with a dot for every level. The red dot is the level about to be played
+- The 'About' screen describes the game, without the controls
+- The 'Sprites' page shows the sprites in the game and in level design side by side
+
+The 'Start level' screen of the first level:
+
+![The 'Start level' screen](screenshots/2026-12-21_journey/level_start.png)
+
 ## 2026-12-21: keys as images, and a space for the plant
 
 Changes:

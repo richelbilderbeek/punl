@@ -41,6 +41,111 @@ pub struct JourneyDot {
 #[derive(Component)]
 pub struct JourneyPlace;
 
+/// The size of the dot of the level that is about to be played, in pixels
+pub const CURRENT_DOT_SIZE: f32 = 26.0;
+
+/// The thickness of the line of the journey, in pixels
+pub const JOURNEY_LINE_THICKNESS: f32 = 6.0;
+
+/// The color of the dot of the level about to be played, which vibrates over time
+pub fn current_dot_color(seconds: f32) -> Color {
+    let vibration = (seconds * 40.0).sin().abs();
+    Color::srgb(1.0, 0.1 + 0.3 * vibration, 0.1 + 0.2 * vibration)
+}
+
+/// A dot on the journey, centered on the line, at its place from left to right
+fn journey_dot(level: usize, level_number: usize) -> impl Bundle {
+    let current = level == level_number;
+    let size = if current { CURRENT_DOT_SIZE } else { DOT_SIZE };
+    let fraction = (level - 1) as f32 / (crate::level::LEVEL_COUNT - 1) as f32;
+    (
+        JourneyDot { level, current },
+        Node {
+            position_type: PositionType::Absolute,
+            left: percent(100.0 * fraction),
+            top: percent(50),
+            width: px(size),
+            height: px(size),
+            margin: UiRect {
+                left: px(-size / 2.0),
+                top: px(-size / 2.0),
+                ..default()
+            },
+            border_radius: BorderRadius::MAX,
+            ..default()
+        },
+        BackgroundColor(if current {
+            current_dot_color(0.0)
+        } else {
+            Color::WHITE
+        }),
+        // The dot of the current level is in front of the others
+        ZIndex(i32::from(current)),
+    )
+}
+
+/// The name of a place under an end of the journey: at the left or at the right
+fn journey_place(images: &mut Assets<Image>, name: &str, at_right: bool) -> impl Bundle + use<> {
+    let width = 300.0;
+    (
+        Node {
+            position_type: PositionType::Absolute,
+            left: percent(if at_right { 100.0 } else { 0.0 }),
+            top: px(CURRENT_DOT_SIZE + 8.0),
+            width: px(width),
+            margin: UiRect::left(px(-width / 2.0)),
+            justify_content: JustifyContent::Center,
+            ..default()
+        },
+        children![(JourneyPlace, outlined_text(images, name, 32.0))],
+    )
+}
+
+/// The journey of the brothers, from Kollosh to Vanizla, at the bottom of the screen:
+/// a thick line with a dot for every level
+fn journey(images: &mut Assets<Image>, level_number: usize) -> impl Bundle + use<> {
+    let dots: Vec<_> = (1..=crate::level::LEVEL_COUNT)
+        .map(|level| journey_dot(level, level_number))
+        .collect();
+    (
+        Node {
+            position_type: PositionType::Absolute,
+            left: percent(12),
+            right: percent(12),
+            bottom: percent(16),
+            height: px(CURRENT_DOT_SIZE),
+            ..default()
+        },
+        Children::spawn((
+            Spawn((
+                JourneyLine,
+                Node {
+                    position_type: PositionType::Absolute,
+                    left: px(0),
+                    right: px(0),
+                    top: percent(50),
+                    height: px(JOURNEY_LINE_THICKNESS),
+                    margin: UiRect::top(px(-JOURNEY_LINE_THICKNESS / 2.0)),
+                    ..default()
+                },
+                BackgroundColor(Color::WHITE),
+            )),
+            bevy::ecs::spawn::SpawnIter(dots.into_iter()),
+            Spawn(journey_place(images, "Kollosh", false)),
+            Spawn(journey_place(images, "Vanizla", true)),
+        )),
+    )
+}
+
+/// The dot of the level about to be played vibrates in color
+fn vibrate_current_dot(time: Res<Time>, mut dots: Query<(&JourneyDot, &mut BackgroundColor)>) {
+    for (dot, mut color) in &mut dots {
+        if dot.current {
+            color.0 = current_dot_color(time.elapsed_secs());
+        }
+    }
+}
+
 /// The time until the level starts
 #[derive(Resource, Debug)]
 pub struct LevelStartTimer(pub Timer);
@@ -60,7 +165,8 @@ impl Plugin for LevelStartPlugin {
             .add_systems(OnEnter(AppState::LevelStart), spawn_level_start)
             .add_systems(
                 Update,
-                (wait_for_level_start, escape_to_menu).run_if(in_state(AppState::LevelStart)),
+                (wait_for_level_start, escape_to_menu, vibrate_current_dot)
+                    .run_if(in_state(AppState::LevelStart)),
             );
     }
 }
@@ -104,6 +210,7 @@ fn spawn_level_start(
         texts.push(outlined_text(&mut images, &text, 48.0));
     }
     let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
+    let journey = journey(&mut images, level_number.0);
     commands
         .spawn(screen(AppState::LevelStart, Color::BLACK))
         .with_children(|parent| {
@@ -136,6 +243,7 @@ fn spawn_level_start(
                         }
                     });
                 });
+            parent.spawn(journey);
         });
     commands.insert_resource(LevelStartTimer(Timer::from_seconds(
         LEVEL_START_SECONDS,

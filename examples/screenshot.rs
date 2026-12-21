@@ -208,6 +208,9 @@ fn take_screenshot(
     // In level 2, wait until the plant has come out of its pipe
     let screenshot_frame = if name == "level_2" || name.starts_with("level:") {
         250
+    } else if name == "level_start" {
+        // Soon after starting the game, while the 'Start level' screen is shown
+        40
     } else {
         100
     };

@@ -220,7 +220,7 @@ Requirements that are no longer needed are removed.
     - [x] which level, as in a famous platform game:
       world and level within the world, e.g. 2-1 is the fifth level
     - [x] the player's sprite, left of the text
-    - [ ] at the bottom, the journey of the brothers: a thick white line from left to right,
+    - [x] at the bottom, the journey of the brothers: a thick white line from left to right,
       with on it a bigger white dot for every level of the game (not the levels of the menus),
       equally spaced. The dot of the level that is about to be played is red, bigger,
       and vibrates in color. Under the left-most dot is the start of the journey, 'Kollosh',
