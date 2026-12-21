@@ -10,8 +10,8 @@ Its twist is the Ardean View: a circle around the character
 that shows the color of the first block the character sees in each direction,
 see [how to play](how_to_play.md).
 
-It has a menu and 10 levels, of which level 1 is similar to level 1-1
-of a famous platform game. Levels 2 to 10 are empty and cannot yet be reached.
+It has a menu and 32 levels, one for each level of a famous platform game.
+Level 1 is similar to level 1-1 of that game. Levels 2 to 32 cannot yet be reached.
 Levels are edited with Tiled, see [editing levels](editing_levels.md).
 The images are placeholders: SVG outlines of the characters and blocks,
 of the same size as the sprites of a famous platform game (16 by 16 pixels).

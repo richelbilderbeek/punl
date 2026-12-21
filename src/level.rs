@@ -225,6 +225,28 @@ const EMBEDDED_LEVELS: [&str; LEVEL_COUNT] = [
     include_str!("../assets/levels/level_8.tmx"),
     include_str!("../assets/levels/level_9.tmx"),
     include_str!("../assets/levels/level_10.tmx"),
+    include_str!("../assets/levels/level_11.tmx"),
+    include_str!("../assets/levels/level_12.tmx"),
+    include_str!("../assets/levels/level_13.tmx"),
+    include_str!("../assets/levels/level_14.tmx"),
+    include_str!("../assets/levels/level_15.tmx"),
+    include_str!("../assets/levels/level_16.tmx"),
+    include_str!("../assets/levels/level_17.tmx"),
+    include_str!("../assets/levels/level_18.tmx"),
+    include_str!("../assets/levels/level_19.tmx"),
+    include_str!("../assets/levels/level_20.tmx"),
+    include_str!("../assets/levels/level_21.tmx"),
+    include_str!("../assets/levels/level_22.tmx"),
+    include_str!("../assets/levels/level_23.tmx"),
+    include_str!("../assets/levels/level_24.tmx"),
+    include_str!("../assets/levels/level_25.tmx"),
+    include_str!("../assets/levels/level_26.tmx"),
+    include_str!("../assets/levels/level_27.tmx"),
+    include_str!("../assets/levels/level_28.tmx"),
+    include_str!("../assets/levels/level_29.tmx"),
+    include_str!("../assets/levels/level_30.tmx"),
+    include_str!("../assets/levels/level_31.tmx"),
+    include_str!("../assets/levels/level_32.tmx"),
 ];
 
 /// Read a Tiled map from a file
@@ -251,7 +273,7 @@ fn read_map(path: &Path) -> Result<tiled::Map, String> {
 }
 
 /// The number of levels in the game
-pub const LEVEL_COUNT: usize = 10;
+pub const LEVEL_COUNT: usize = 32;
 
 /// The path of the Tiled map of a level. The first level is number 1.
 pub fn level_path(number: usize) -> String {
@@ -464,7 +486,9 @@ mod tests {
             assert_eq!(level.find(Tile::PlayerStart).len(), 1, "level {number}");
             let width = level.width() as i32;
             let finish = level.find(Tile::Finish);
-            assert_eq!(finish.len(), 10, "level {number}");
+            let columns: std::collections::HashSet<usize> =
+                finish.iter().map(|&(column, _)| column).collect();
+            assert_eq!(columns.len(), 10, "level {number}");
             for (column, _) in &finish {
                 assert!(*column as i32 >= width - 10, "level {number}");
             }

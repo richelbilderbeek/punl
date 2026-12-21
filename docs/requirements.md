@@ -144,9 +144,13 @@ Requirements that are no longer needed are removed.
 
 ## Levels
 
-- [x] The game has 10 levels
+- [x] The game has 32 levels: one for each level of a famous platform game.
+  For levels that have two parts, only the bigger part is used
 - [x] Level 1 is similar to level 1-1 of a famous platform game
-- [x] Levels 2 to 10 are empty and cannot yet be reached
+- [x] Levels 2 to 32 are recreated by the kind and length of their level
+  in a famous platform game, and cannot yet be reached
+- [x] Every level ends with a row of 10 finish blocks at the right,
+  that the player can reach
 - [x] The levels are stored in Tiled maps, read with the
   [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
 - [x] Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
