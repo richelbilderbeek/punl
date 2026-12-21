@@ -41,6 +41,11 @@ Requirements that are no longer needed are removed.
   The mood of the song fits the kind of level: for example,
   slow and in minor under the ground, fast and in minor in castles.
   In the menu, the first song plays
+- [ ] In the Ardean View, it is visible whether the player is small or big
+- [ ] There is a key for running: Left Shift, as is most standard for running
+  in platform games played with a keyboard
+- [ ] The main menu has an item 'Controls'. In the 'Controls' screen,
+  the player can set the keys for left, right, up, down, jump (now Space) and run
 - [x] F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen
@@ -123,6 +128,7 @@ Requirements that are no longer needed are removed.
     - [x] how many lives the player has left
     - [x] which level, as in a famous platform game:
       world and level within the world, e.g. 2-1 is the fifth level
+    - [ ] the player's sprite, left of the text
 - [x] The level start screen is also shown after a player has died.
   With two players, the other player then plays:
   if player 1 just died, player 2 plays next
@@ -130,7 +136,8 @@ Requirements that are no longer needed are removed.
   the level start screen is shown for the other player
 - [x] When a player without lives left dies, a 'Game Over' screen is shown.
   It shows which player died, and that for this player the game is over,
-  and plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes
+  and plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes.
+  It shows the player's sprite at the bottom-right of the screen
 - [x] When the 'Game Over' screen closes and no other player has lives left,
   the game goes back to the main menu.
   Else, the level start screen is shown for the other player
