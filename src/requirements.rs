@@ -5,6 +5,7 @@
 //! of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...`.
 
 /// The numbers of the requirements, and if these are done
+#[must_use]
 pub fn requirements(text: &str) -> Vec<(String, bool)> {
     text.lines()
         .filter_map(|line| {
@@ -20,6 +21,7 @@ pub fn requirements(text: &str) -> Vec<(String, bool)> {
 }
 
 /// The numbers of the requirements that a source file tests, one for every test
+#[must_use]
 pub fn tested(source: &str) -> Vec<String> {
     source
         .lines()
@@ -235,7 +237,7 @@ mod tests {
         read("docs/faq.md")
             .lines()
             .filter_map(|line| line.strip_prefix("## "))
-            .map(|question| question.to_string())
+            .map(std::string::ToString::to_string)
             .collect()
     }
 
@@ -355,7 +357,7 @@ mod tests {
         assert!(config.contains("toggle.name = \"Use the Ardean font\""));
     }
 
-    /// Tests R13.12: The website counts its visitors with GoatCounter
+    /// Tests R13.12: The website counts its visitors with `GoatCounter`
     #[test]
     fn the_website_counts_its_visitors() {
         assert!(

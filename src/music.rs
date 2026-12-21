@@ -10,6 +10,7 @@ use bevy::prelude::*;
 pub const MUSIC_PATH: &str = "music/theme.ogg";
 
 /// The path of the song of a level, in the assets folder
+#[must_use]
 pub fn level_music_path(number: usize) -> String {
     format!("music/level_{number}.ogg")
 }

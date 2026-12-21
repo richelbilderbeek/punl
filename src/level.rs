@@ -78,19 +78,20 @@ impl Tile {
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
+    #[must_use]
     pub fn gid(self) -> u32 {
-        Tile::ALL
-            .iter()
-            .position(|&tile| tile == self)
-            .expect("Every tile is in Tile::ALL") as u32
+        // The tiles are in the same order as in `Tile::ALL`
+        self as u32
     }
 
     /// The tile with the Tiled global tile ID. Unknown IDs give an empty tile.
+    #[must_use]
     pub fn from_gid(gid: u32) -> Tile {
         Tile::ALL.get(gid as usize).copied().unwrap_or(Tile::Empty)
     }
 
     /// The index of the tile in the tileset image, if it has an image
+    #[must_use]
     pub fn atlas_index(self) -> Option<usize> {
         match self.gid() {
             0 => None,
@@ -99,6 +100,7 @@ impl Tile {
     }
 
     /// Can a player or enemy stand on this tile?
+    #[must_use]
     pub fn is_solid(self) -> bool {
         matches!(
             self,
@@ -122,6 +124,7 @@ impl Tile {
     }
 
     /// A human-readable name, as shown in the level editor
+    #[must_use]
     pub fn name(self) -> &'static str {
         match self {
             Tile::Empty => "empty",
@@ -169,6 +172,7 @@ pub struct Level {
 
 impl Level {
     /// Create an empty level
+    #[must_use]
     pub fn new(width: usize, height: usize) -> Self {
         Level {
             width,
@@ -177,15 +181,18 @@ impl Level {
         }
     }
 
+    #[must_use]
     pub fn width(&self) -> usize {
         self.width
     }
 
+    #[must_use]
     pub fn height(&self) -> usize {
         self.height
     }
 
     /// The tile at a column and row. Outside of the level, tiles are empty.
+    #[must_use]
     pub fn tile(&self, column: i32, row: i32) -> Tile {
         if column < 0 || row < 0 || column as usize >= self.width || row as usize >= self.height {
             return Tile::Empty;
@@ -201,6 +208,7 @@ impl Level {
     }
 
     /// The columns and rows of all tiles of a kind, row by row
+    #[must_use]
     pub fn find(&self, tile: Tile) -> Vec<(usize, usize)> {
         let mut positions = Vec::new();
         for row in 0..self.height {
@@ -214,11 +222,15 @@ impl Level {
     }
 
     /// Load a level from a Tiled map file
+    ///
+    /// # Errors
+    ///
+    /// When the file cannot be read, or has no tile layer
     pub fn load(path: impl AsRef<Path>) -> Result<Level, String> {
         let map = read_map(&game_path(path.as_ref()))?;
         let layer = map
             .layers()
-            .find_map(|layer| layer.as_tile_layer())
+            .find_map(tiled::Layer::as_tile_layer)
             .ok_or("The Tiled map has no tile layer")?;
         let mut level = Level::new(map.width as usize, map.height as usize);
         for row in 0..level.height {
@@ -232,6 +244,7 @@ impl Level {
     }
 
     /// The level as a Tiled map, using the tileset image for level design, `tileset_design.svg`
+    #[must_use]
     pub fn to_tmx(&self) -> String {
         let tile_count = Tile::ALL.len() - 1;
         let rows: Vec<String> = (0..self.height)
@@ -263,6 +276,10 @@ impl Level {
     }
 
     /// Save the level as a Tiled map file
+    ///
+    /// # Errors
+    ///
+    /// When the file cannot be written
     pub fn save(&self, path: impl AsRef<Path>) -> Result<(), String> {
         std::fs::write(path, self.to_tmx()).map_err(|error| error.to_string())
     }
@@ -337,6 +354,7 @@ fn read_map(path: &Path) -> Result<tiled::Map, String> {
 /// Where a file of the game is: a relative path is relative to the folder of the game,
 /// as Bevy uses for its assets, so that the game works wherever it is started from
 #[cfg(not(target_arch = "wasm32"))]
+#[must_use]
 pub fn game_path(path: &Path) -> std::path::PathBuf {
     if path.is_absolute() {
         path.to_path_buf()
@@ -358,6 +376,7 @@ pub const LEVEL_COUNT: usize = 32;
 pub const MENU_LEVELS: [&str; 3] = ["menu", "about", "controls"];
 
 /// The path of the Tiled map of the level of a menu screen
+#[must_use]
 pub fn menu_level_path(name: &str) -> String {
     format!("assets/levels/{name}.tmx")
 }
@@ -371,6 +390,7 @@ const EMBEDDED_MENU_LEVELS: [&str; 3] = [
 ];
 
 /// The path of the Tiled map of a level. The first level is number 1.
+#[must_use]
 pub fn level_path(number: usize) -> String {
     format!("assets/levels/level_{number}.tmx")
 }
@@ -680,7 +700,7 @@ mod tests {
     /// Tests R6.2: A question block, when bumped from below, does one of four things,
     #[test]
     fn level_1_has_power_up_and_star_blocks_where_the_famous_game_has_them() {
-        let level = Level::load(&level_path(1)).unwrap();
+        let level = Level::load(level_path(1)).unwrap();
         for (column, row) in [(21, 9), (78, 9), (109, 5)] {
             assert_eq!(level.tile(column, row), Tile::PowerUpBlock);
         }

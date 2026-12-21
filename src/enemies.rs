@@ -1,27 +1,27 @@
 //! The enemies that walk, as in a famous platform game:
 //!
-//! - shell_enemy: walks. Jumped on, it hides in its shell.
+//! - `shell_enemy`: walks. Jumped on, it hides in its shell.
 //!   Touching or jumping on a shell kicks it: it slides away fast,
 //!   killing the enemies it touches and hurting the player.
 //!   Jumping on a sliding shell stops it
-//! - beetle_enemy: behaves as a shell_enemy
-//! - flying_shell_enemy: walks while hopping. Jumped on, it becomes a shell_enemy
-//! - spike_enemy: walks. It cannot be jumped on: that hurts the player
+//! - `beetle_enemy`: behaves as a `shell_enemy`
+//! - `flying_shell_enemy`: walks while hopping. Jumped on, it becomes a `shell_enemy`
+//! - `spike_enemy`: walks. It cannot be jumped on: that hurts the player
 //!
-//! - fish_enemy: leaps out from below in an arc towards the player, again and again.
+//! - `fish_enemy`: leaps out from below in an arc towards the player, again and again.
 //!   It can be jumped on
-//! - squid_enemy: sinks slowly, then darts up towards the player. It cannot be jumped on
-//! - bullet_enemy: its tile is a launcher, that shoots bullets towards the player.
+//! - `squid_enemy`: sinks slowly, then darts up towards the player. It cannot be jumped on
+//! - `bullet_enemy`: its tile is a launcher, that shoots bullets towards the player.
 //!   A bullet flies straight, and can be jumped on
-//! - lava_ball_enemy: jumps up out of its pit and falls back.
+//! - `lava_ball_enemy`: jumps up out of its pit and falls back.
 //!   It cannot be jumped on or killed
-//! - fire_bar_enemy: a bar of fire balls that turns around its block.
+//! - `fire_bar_enemy`: a bar of fire balls that turns around its block.
 //!   It cannot be jumped on or killed
-//! - hammer_enemy: moves back and forth, jumps now and then, and throws hammers in arcs
+//! - `hammer_enemy`: moves back and forth, jumps now and then, and throws hammers in arcs
 //!   at the player. It can be jumped on
-//! - cloud_enemy: flies high, follows the player, and throws spike_enemies.
+//! - `cloud_enemy`: flies high, follows the player, and throws `spike_enemies`.
 //!   It can be jumped on
-//! - boss_enemy: at the end of a castle, walks back and forth, jumps,
+//! - `boss_enemy`: at the end of a castle, walks back and forth, jumps,
 //!   and breathes fire at the player. It cannot be jumped on or killed.
 //!   When the player gets past it, it falls into the pit below its bridge
 //!
@@ -72,6 +72,7 @@ impl EnemyKind {
     ];
 
     /// The tile that marks where an enemy of this kind starts
+    #[must_use]
     pub fn tile(self) -> Tile {
         match self {
             EnemyKind::Shell => Tile::ShellEnemy,
@@ -90,6 +91,7 @@ impl EnemyKind {
     }
 
     /// The name of the enemy, as in the name of its image
+    #[must_use]
     pub fn name(self) -> &'static str {
         match self {
             EnemyKind::Shell => "shell_enemy",
@@ -108,6 +110,7 @@ impl EnemyKind {
     }
 
     /// Can this kind of enemy be jumped on?
+    #[must_use]
     pub fn can_be_jumped_on(self) -> bool {
         !matches!(
             self,
@@ -120,6 +123,7 @@ impl EnemyKind {
     }
 
     /// Can this kind of enemy be killed?
+    #[must_use]
     pub fn can_be_killed(self) -> bool {
         !matches!(
             self,
@@ -130,6 +134,7 @@ impl EnemyKind {
     /// Does this kind of enemy walk on the ground?
     /// Does the enemy have a moving outline, like the track of the player?
     /// Enemies that walk do, those that fly, float or swim do not
+    #[must_use]
     pub fn has_moving_outline(self) -> bool {
         matches!(
             self,
@@ -141,6 +146,7 @@ impl EnemyKind {
         )
     }
 
+    #[must_use]
     pub fn walks(self) -> bool {
         matches!(
             self,
@@ -163,7 +169,7 @@ pub enum EnemyState {
 
 /// The speed of a sliding shell, in pixels per second
 pub const SHELL_SPEED: f32 = 200.0;
-/// The upwards speed of a hop of a flying_shell_enemy, in pixels per second
+/// The upwards speed of a hop of a `flying_shell_enemy`, in pixels per second
 pub const HOP_SPEED: f32 = 250.0;
 /// The walking speed of these enemies, in pixels per second
 pub const ENEMY_SPEED: f32 = 30.0;
@@ -193,35 +199,35 @@ pub const FIRE_BALL_DISTANCE: f32 = 5.25;
 pub const FIRE_BALL_SIZE: f32 = 3.5;
 /// The size of the image of a fire bar, in pixels
 pub const FIRE_BAR_SIZE: Vec2 = Vec2::new(31.75, 5.5);
-/// The speed of a hammer_enemy and a boss_enemy, in pixels per second
+/// The speed of a `hammer_enemy` and a `boss_enemy`, in pixels per second
 pub const PACING_SPEED: f32 = 20.0;
-/// How far a hammer_enemy walks away from its start, in pixels
+/// How far a `hammer_enemy` walks away from its start, in pixels
 pub const HAMMER_PACING: f32 = TILE_SIZE;
-/// How far a boss_enemy walks away from its start, in pixels
+/// How far a `boss_enemy` walks away from its start, in pixels
 pub const BOSS_PACING: f32 = 2.0 * TILE_SIZE;
-/// The time between two jumps, and the upwards speed of a jump, of a hammer_enemy
+/// The time between two jumps, and the upwards speed of a jump, of a `hammer_enemy`
 pub const HAMMER_JUMP_SECONDS: f32 = 3.0;
 pub const HAMMER_JUMP_SPEED: f32 = 300.0;
 /// The time between two hammers, and the speed of a thrown hammer
 pub const HAMMER_THROW_SECONDS: f32 = 1.0;
 pub const HAMMER_THROW: Vec2 = Vec2::new(70.0, 250.0);
-/// The speed of a cloud_enemy following the player, in pixels per second
+/// The speed of a `cloud_enemy` following the player, in pixels per second
 pub const CLOUD_SPEED: f32 = 60.0;
-/// The time between two spike_enemies thrown by a cloud_enemy, in seconds
+/// The time between two `spike_enemies` thrown by a `cloud_enemy`, in seconds
 pub const CLOUD_THROW_SECONDS: f32 = 4.0;
-/// The most spike_enemies there can be at the same time
+/// The most `spike_enemies` there can be at the same time
 pub const MAX_SPIKES: usize = 3;
-/// The upwards speed of a thrown spike_enemy, in pixels per second
+/// The upwards speed of a thrown `spike_enemy`, in pixels per second
 pub const SPIKE_THROW_SPEED: f32 = 150.0;
-/// The time between two jumps, and the upwards speed of a jump, of a boss_enemy
+/// The time between two jumps, and the upwards speed of a jump, of a `boss_enemy`
 pub const BOSS_JUMP_SECONDS: f32 = 4.0;
 pub const BOSS_JUMP_SPEED: f32 = 250.0;
-/// The time between two breaths of fire of a boss_enemy, and the speed of its fire
+/// The time between two breaths of fire of a `boss_enemy`, and the speed of its fire
 pub const BOSS_FIRE_SECONDS: f32 = 3.0;
 pub const BOSS_FIRE_SPEED: f32 = 70.0;
-/// When the player is this far past the start of a boss_enemy, the boss falls, in pixels
+/// When the player is this far past the start of a `boss_enemy`, the boss falls, in pixels
 pub const BOSS_PASSED_DISTANCE: f32 = 8.0 * TILE_SIZE;
-/// The size of a boss_enemy, in pixels
+/// The size of a `boss_enemy`, in pixels
 pub const BOSS_SIZE: Vec2 = Vec2::new(30.0, 30.0);
 
 /// What an enemy throws: a hammer, or the fire of a boss. It hurts the player
@@ -249,6 +255,7 @@ pub struct Enemy {
 }
 
 impl Enemy {
+    #[must_use]
     pub fn new(kind: EnemyKind) -> Self {
         Enemy {
             kind,
@@ -262,6 +269,7 @@ impl Enemy {
     }
 
     /// The centers of the fire balls of a fire bar, that turns around a center
+    #[must_use]
     pub fn fire_balls(&self, center: Vec2) -> Vec<Vec2> {
         (0..FIRE_BALLS)
             .map(|ball| {
@@ -271,6 +279,7 @@ impl Enemy {
     }
 
     /// The parts of the enemy that touch the player: one body, or the fire balls of a fire bar
+    #[must_use]
     pub fn parts(&self, body: &Body) -> Vec<Body> {
         if self.kind == EnemyKind::FireBar {
             self.fire_balls(self.start)
@@ -283,7 +292,7 @@ impl Enemy {
     }
 }
 
-/// A launcher of bullets, at the tile of a bullet_enemy
+/// A launcher of bullets, at the tile of a `bullet_enemy`
 #[derive(Component, Debug, Clone, PartialEq)]
 pub struct Launcher {
     /// The time since the last bullet, in seconds
@@ -316,6 +325,7 @@ impl MovingSprite {
     ];
 
     /// The SVG image, with the dashes of its moving outline
+    #[must_use]
     pub fn svg(self) -> &'static str {
         match self {
             MovingSprite::WalkEnemy => include_str!("../assets/sprites/walk_enemy.svg"),
@@ -351,6 +361,7 @@ impl MovingOutline {
 }
 
 /// The image with a moving outline of an enemy in a state, if it has one
+#[must_use]
 pub fn moving_outline(enemy: &Enemy) -> Option<MovingSprite> {
     match (enemy.kind, enemy.state) {
         (EnemyKind::Shell | EnemyKind::FlyingShell, EnemyState::InShell | EnemyState::Sliding) => {
@@ -450,6 +461,7 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
 }
 
 /// The size of an enemy: a shell is lower
+#[must_use]
 pub fn size(enemy: &Enemy) -> Vec2 {
     match (enemy.kind, enemy.state) {
         (EnemyKind::Fish, _) => Vec2::new(TILE_SIZE, TILE_SIZE * 0.625),
@@ -461,6 +473,7 @@ pub fn size(enemy: &Enemy) -> Vec2 {
 }
 
 /// The enemies of a level, with where they start
+#[must_use]
 pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
     EnemyKind::ALL
         .iter()
@@ -673,7 +686,7 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
     body.position += body.velocity * seconds;
 }
 
-/// What an enemy throws: a spike_enemy, or something that hurts
+/// What an enemy throws: a `spike_enemy`, or something that hurts
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Throw {
     Spike,
@@ -872,7 +885,7 @@ fn launch_bullets(
         for (mut launcher, transform) in &mut launchers {
             let position = transform.translation.truncate();
             let distance = (player.position.x - position.x).abs();
-            if distance >= ACTIVATION_DISTANCE || distance < 2.0 * TILE_SIZE {
+            if !(2.0 * TILE_SIZE..ACTIVATION_DISTANCE).contains(&distance) {
                 continue;
             }
             launcher.seconds += time.delta_secs().min(MAX_DELTA_SECONDS);
@@ -933,7 +946,7 @@ fn change(enemy: &mut Enemy, body: &mut Body, sprite: &mut Sprite, assets: &Game
 /// After jumping on an enemy, the player bounces up from the top of the enemy
 fn bounce(player: &mut Body, enemy: &Body) {
     player.velocity.y = BOUNCE_SPEED;
-    player.position.y = enemy.position.y + (enemy.size.y + player.size.y) / 2.0 + 1.0;
+    player.position.y = enemy.position.y + f32::midpoint(enemy.size.y, player.size.y) + 1.0;
 }
 
 /// The player touches an enemy
@@ -1172,7 +1185,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.4.3: a beetle_enemy behaves as a shell_enemy
+    /// Tests R7.4.3: a `beetle_enemy` behaves as a `shell_enemy`
     #[test]
     fn a_shell_has_the_moving_outline_of_a_shell() {
         let mut app = play_with(EnemyKind::Beetle);
@@ -1185,7 +1198,7 @@ mod tests {
         assert_eq!(moving_outline(&Enemy::new(EnemyKind::FlyingShell)), None);
     }
 
-    /// Tests R7.4.2: a shell_enemy walks. Jumped on, it hides in its shell
+    /// Tests R7.4.2: a `shell_enemy` walks. Jumped on, it hides in its shell
     #[test]
     fn jumping_on_a_shell_enemy_makes_it_hide_in_its_shell_then_kicking_it_makes_it_slide() {
         for kind in [EnemyKind::Shell, EnemyKind::Beetle] {
@@ -1259,7 +1272,7 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 1);
     }
 
-    /// Tests R7.4.4: a flying_shell_enemy hops. Jumped on, it becomes a shell_enemy
+    /// Tests R7.4.4: a `flying_shell_enemy` hops. Jumped on, it becomes a `shell_enemy`
     #[test]
     fn jumping_on_a_flying_shell_enemy_makes_it_a_shell_enemy_and_it_hops() {
         let mut app = play_with(EnemyKind::FlyingShell);
@@ -1280,7 +1293,7 @@ mod tests {
         assert_eq!(stomped.state, EnemyState::Walking);
     }
 
-    /// Tests R7.4.5: a spike_enemy walks, and cannot be jumped on
+    /// Tests R7.4.5: a `spike_enemy` walks, and cannot be jumped on
     #[test]
     fn jumping_on_a_spike_enemy_hurts_the_player() {
         let mut app = play_with(EnemyKind::Spike);
@@ -1322,7 +1335,7 @@ mod tests {
         (enemy.clone(), *body)
     }
 
-    /// Tests R7.4.8: a fish_enemy leaps out from below in an arc, again and again,
+    /// Tests R7.4.8: a `fish_enemy` leaps out from below in an arc, again and again,
     #[test]
     fn a_fish_leaps_in_an_arc_and_comes_back() {
         let mut level = flat_level();
@@ -1349,7 +1362,7 @@ mod tests {
         assert!(enemy_of(&mut app, EnemyKind::Fish).1.velocity.x <= 0.0);
     }
 
-    /// Tests R7.4.9: a squid_enemy sinks slowly, then darts up towards the player
+    /// Tests R7.4.9: a `squid_enemy` sinks slowly, then darts up towards the player
     #[test]
     fn a_squid_sinks_and_darts_and_cannot_be_jumped_on() {
         // A squid high in the air
@@ -1379,7 +1392,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R7.4.10: the tile of a bullet_enemy is a launcher, that shoots bullets at the player
+    /// Tests R7.4.10: the tile of a `bullet_enemy` is a launcher, that shoots bullets at the player
     #[test]
     fn a_launcher_shoots_bullets_at_the_player_that_can_be_jumped_on() {
         let mut app = play_with(EnemyKind::Bullet);
@@ -1423,7 +1436,7 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 0);
     }
 
-    /// Tests R7.4.11: a lava_ball_enemy jumps out of a pit in a castle, and falls back
+    /// Tests R7.4.11: a `lava_ball_enemy` jumps out of a pit in a castle, and falls back
     #[test]
     fn a_lava_ball_jumps_and_cannot_be_killed() {
         let mut app = play_with(EnemyKind::LavaBall);
@@ -1456,7 +1469,7 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 1);
     }
 
-    /// Tests R7.4.12: a fire_bar_enemy is a bar of fire balls that turns around its middle,
+    /// Tests R7.4.12: a `fire_bar_enemy` is a bar of fire balls that turns around its middle,
     #[test]
     fn a_fire_bar_turns_and_hurts_the_player() {
         let mut app = play_with(EnemyKind::FireBar);
@@ -1503,7 +1516,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R7.4.13: a hammer_enemy moves back and forth, jumps now and then,
+    /// Tests R7.4.13: a `hammer_enemy` moves back and forth, jumps now and then,
     #[test]
     fn a_hammer_enemy_paces_jumps_and_throws_hammers_that_hurt() {
         let mut app = play_with(EnemyKind::Hammer);
@@ -1547,7 +1560,7 @@ mod tests {
         assert!(!died(&app));
     }
 
-    /// Tests R7.4.14: a cloud_enemy follows the player high in the air,
+    /// Tests R7.4.14: a `cloud_enemy` follows the player high in the air,
     #[test]
     fn a_cloud_enemy_follows_the_player_and_throws_at_most_3_spike_enemies() {
         let mut level = flat_level();
@@ -1595,7 +1608,7 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 0);
     }
 
-    /// Tests R7.4.15: a boss_enemy is on the bridge at the end of every castle. It walks back and forth,
+    /// Tests R7.4.15: a `boss_enemy` is on the bridge at the end of every castle. It walks back and forth,
     #[test]
     fn a_boss_breathes_fire_cannot_be_jumped_on_and_falls_when_the_player_gets_past() {
         let mut app = play_with(EnemyKind::Boss);

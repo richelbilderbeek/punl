@@ -28,6 +28,7 @@ impl Default for Players {
 
 impl Players {
     /// A new game for one or two players, who all start at level 1
+    #[must_use]
     pub fn new(count: usize) -> Self {
         Players {
             count,
@@ -39,16 +40,19 @@ impl Players {
     }
 
     /// The number of the player that plays: 1 or 2
+    #[must_use]
     pub fn number(&self) -> usize {
         self.current + 1
     }
 
     /// The lives left of the player that plays
+    #[must_use]
     pub fn lives(&self) -> usize {
         self.lives[self.current]
     }
 
     /// The level of the player that plays
+    #[must_use]
     pub fn level(&self) -> usize {
         self.levels[self.current]
     }
@@ -73,6 +77,7 @@ impl Players {
     }
 
     /// Is there a player for whom the game is not over?
+    #[must_use]
     pub fn anyone_left(&self) -> bool {
         (0..self.count).any(|player| !self.game_over[player])
     }
@@ -80,6 +85,7 @@ impl Players {
 
 /// The name of a level, as in a famous platform game: world and level within that world.
 /// For example, level 5 is '2-1'
+#[must_use]
 pub fn level_name(number: usize) -> String {
     format!("{}-{}", (number - 1) / 4 + 1, (number - 1) % 4 + 1)
 }

@@ -71,7 +71,11 @@ static OUTLINES: std::sync::LazyLock<
 > = std::sync::LazyLock::new(Default::default);
 
 /// The lines of the outline of an enemy, as the Ardean View sees these.
-/// Items, plants and fire bars are seen as boxes instead
+/// Plants and fire bars are seen as boxes instead
+///
+/// # Panics
+///
+/// When another thread panicked while reading the outlines
 pub fn thing_outline(thing: Thing) -> Option<&'static [crate::outline::Segment]> {
     let svg = outline_svg(thing)?;
     let mut outlines = OUTLINES.lock().unwrap();
@@ -84,6 +88,7 @@ pub fn thing_outline(thing: Thing) -> Option<&'static [crate::outline::Segment]>
 
 /// The color of the outline of a side of a thing, as in its image.
 /// For an enemy, its flattest line is its horizontal side, its steepest line its vertical side
+#[must_use]
 pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
     // Plants and fire bars are seen as boxes, but are drawn as outlines too
     let segments = crate::outline::outline_segments(thing_svg(thing));
@@ -147,7 +152,7 @@ impl Plugin for ArdeanViewPlugin {
     }
 }
 
-/// The walk_enemy, from which the colors of enemies are read
+/// The `walk_enemy`, from which the colors of enemies are read
 const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
 
 /// The cross item, from which the color of crosses is read
@@ -169,7 +174,7 @@ const BOSS_ENEMY_SVG: &str = include_str!("../assets/sprites/boss_enemy.svg");
 const HAMMER_SVG: &str = include_str!("../assets/sprites/hammer.svg");
 const BOSS_FIRE_SVG: &str = include_str!("../assets/sprites/boss_fire.svg");
 
-/// The plant_enemy, from which the colors of plants are read
+/// The `plant_enemy`, from which the colors of plants are read
 const PLANT_ENEMY_SVG: &str = include_str!("../assets/sprites/plant_enemy.svg");
 
 /// The extra life item, from which the colors of extra lives are read
@@ -200,6 +205,7 @@ fn outline_color(group: &str, side: Side) -> Option<Color> {
 }
 
 /// The color of the outline of a side of a tile, as in the tileset
+#[must_use]
 pub fn tile_color(tile: Tile, side: Side) -> Option<Color> {
     let index = tile.atlas_index()?;
     let group = TILESET_SVG
@@ -214,6 +220,7 @@ pub fn tile_color(tile: Tile, side: Side) -> Option<Color> {
 /// within a distance. All positions are in world coordinates.
 /// This walks from tile to tile along the line of sight,
 /// so nothing behind the first tile can be seen
+#[must_use]
 pub fn first_tile_seen(
     level: &Level,
     origin: Vec2,
@@ -225,6 +232,7 @@ pub fn first_tile_seen(
 
 /// The first tile that is not empty, seen from an origin in a direction,
 /// with the side seen and the distance to it
+#[must_use]
 pub fn tile_hit(
     level: &Level,
     origin: Vec2,
@@ -281,6 +289,7 @@ pub fn tile_hit(
 
 /// Where a line of sight enters a box, and which side of the box it sees.
 /// Nothing is seen when looking away from the box, or from inside it
+#[must_use]
 pub fn box_hit(
     origin: Vec2,
     direction: Vec2,
@@ -307,6 +316,7 @@ pub fn box_hit(
 
 /// The color of the first thing seen: a tile, an enemy or an item.
 /// The things are given by their centers, and are the size of a tile
+#[must_use]
 pub fn color_seen(
     level: &Level,
     things: &[(Vec2, Thing)],
@@ -336,6 +346,7 @@ pub fn color_seen(
 }
 
 /// The colors of the segments of the Ardean View, counter-clockwise, starting at the right
+#[must_use]
 pub fn view_colors(
     level: &Level,
     things: &[(Vec2, Thing)],
@@ -353,6 +364,7 @@ pub fn view_colors(
 
 /// The inner and outer radius of the Ardean View, in world units, at a camera zoom.
 /// The circle is as big as fits on the screen, and is 10 pixels thick
+#[must_use]
 pub fn view_radii(zoom: f32) -> (f32, f32) {
     let visible_height = VIEW_HEIGHT * zoom;
     let thickness = THICKNESS_PIXELS * visible_height / WINDOW_HEIGHT_PIXELS;
@@ -362,6 +374,7 @@ pub fn view_radii(zoom: f32) -> (f32, f32) {
 
 /// The inner and outer radius of the Ardean View of a small or big player:
 /// the view of a big player is twice as thick, so one can see the player is big
+#[must_use]
 pub fn view_radii_of(zoom: f32, big: bool) -> (f32, f32) {
     let (inner, outer) = view_radii(zoom);
     if big {
@@ -372,6 +385,7 @@ pub fn view_radii_of(zoom: f32, big: bool) -> (f32, f32) {
 }
 
 /// A ring of colored segments, centered at the origin
+#[must_use]
 pub fn ring_mesh(colors: &[Color], inner_radius: f32, outer_radius: f32) -> Mesh {
     let mut positions = Vec::new();
     let mut vertex_colors = Vec::new();
@@ -417,6 +431,7 @@ fn spawn_ardean_view(
 }
 
 /// The camera zoom: the size of what is shown, where 1.0 is the normal size
+#[must_use]
 pub fn camera_zoom(projection: &Projection) -> f32 {
     match projection {
         Projection::Orthographic(orthographic) => orthographic.scale,

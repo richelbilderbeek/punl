@@ -35,8 +35,9 @@ Every push is checked by GitHub Actions:
 
 | Workflow            | What it checks                              |
 |---------------------|---------------------------------------------|
-| Build               | The game builds and all tests pass          |
+| Build               | The game builds without warnings and all tests pass |
 | Check code coverage | The tests cover 100% of the code            |
+| Check style         | The code follows Clippy, in the pedantic setting |
 | Check spelling      | The Markdown files are spelled correctly    |
 | Check links         | The Markdown files have no broken links     |
 | Deploy website      | Builds this website and puts it online      |

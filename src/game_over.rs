@@ -43,6 +43,7 @@ impl Plugin for GameOverPlugin {
 }
 
 /// The texts on the 'Game Over' screen
+#[must_use]
 pub fn game_over_texts(players: &Players) -> [String; 2] {
     [
         format!("Player {}", players.number()),

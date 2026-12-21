@@ -3,6 +3,9 @@
 //!
 //! See [the website of the game](https://richelbilderbeek.github.io/super_ardean_brothers/).
 
+// Tests compare values that the game sets exactly
+#![cfg_attr(test, allow(clippy::float_cmp))]
+
 pub mod about;
 pub mod app_state;
 pub mod ardean_view;

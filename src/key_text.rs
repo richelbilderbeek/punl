@@ -33,6 +33,7 @@ const NAMED_KEYS: [(&str, KeyCode); 13] = [
 ];
 
 /// The key with a name, as written between square brackets
+#[must_use]
 pub fn named_key(name: &str) -> Option<KeyCode> {
     NAMED_KEYS
         .iter()
@@ -42,6 +43,7 @@ pub fn named_key(name: &str) -> Option<KeyCode> {
 
 /// The lines of a text, each split into words and keys.
 /// A name between square brackets that is not a key stays as text
+#[must_use]
 pub fn parse(text: &str) -> Vec<Vec<Part>> {
     text.lines()
         .map(|line| {
@@ -53,7 +55,7 @@ pub fn parse(text: &str) -> Vec<Vec<Part>> {
                 };
                 let name = &rest[start + 1..start + length];
                 let Some(key) = named_key(name) else {
-                    parts.push(Part::Text(rest[..start + length + 1].to_string()));
+                    parts.push(Part::Text(rest[..=start + length].to_string()));
                     rest = &rest[start + length + 1..];
                     continue;
                 };
@@ -105,6 +107,7 @@ fn cap(key: KeyCode) -> Cap {
 
 /// The SVG document of the image of a key, as tall as the font size:
 /// the outline of a key, with on it what is on that key
+#[must_use]
 pub fn key_svg(key: KeyCode, font_size: f32) -> String {
     let height = font_size * 1.2;
     let (width, inside) = match cap(key) {
@@ -157,6 +160,11 @@ pub fn key_svg(key: KeyCode, font_size: f32) -> String {
 }
 
 /// The image of a key
+///
+/// # Panics
+///
+/// Never: the SVG document of a key is always valid
+#[must_use]
 pub fn key_image(key: KeyCode, font_size: f32) -> Image {
     svg_to_image(key_svg(key, font_size).as_bytes(), 1.0).expect("The key SVG is valid")
 }

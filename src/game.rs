@@ -77,6 +77,7 @@ pub const DEATH_TEXT: &str = "You died";
 pub struct Death(pub Timer);
 
 impl Death {
+    #[must_use]
     pub fn new() -> Self {
         Death(Timer::from_seconds(DEATH_SECONDS, TimerMode::Once))
     }
@@ -96,6 +97,7 @@ pub const LEVEL_CLEARED_SECONDS: f32 = 5.0;
 pub struct LevelCleared(pub Timer);
 
 impl LevelCleared {
+    #[must_use]
     pub fn new() -> Self {
         LevelCleared(Timer::from_seconds(LEVEL_CLEARED_SECONDS, TimerMode::Once))
     }
@@ -191,7 +193,7 @@ impl Default for LevelPath {
     }
 }
 
-/// The number of the level that is played, from 1 to LEVEL_COUNT
+/// The number of the level that is played, from 1 to `LEVEL_COUNT`
 #[derive(Resource, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LevelNumber(pub usize);
 
@@ -288,6 +290,7 @@ pub const SCENES: [AppState; 4] = [
 ];
 
 /// Is a level shown in the current screen?
+#[must_use]
 pub fn in_a_scene(state: Option<Res<State<AppState>>>) -> bool {
     state.is_some_and(|state| SCENES.contains(state.get()))
 }
@@ -315,6 +318,7 @@ pub const MENU_SCENES: [(AppState, &str); 3] = [
 ];
 
 /// Is a menu screen shown?
+#[must_use]
 pub fn in_a_menu(state: Option<Res<State<AppState>>>) -> bool {
     state.is_some_and(|state| MENU_SCENES.iter().any(|(menu, _)| menu == state.get()))
 }
@@ -418,6 +422,7 @@ fn remove_level(mut commands: Commands) {
 }
 
 /// The controls from the keys pressed
+#[must_use]
 pub fn read_controls(keys: &ButtonInput<KeyCode>, bindings: &KeyBindings) -> Controls {
     Controls {
         left: keys.pressed(bindings.key(Action::Left)),
@@ -452,8 +457,8 @@ fn move_player(
         let Some((column, row)) = result.bumped else {
             continue;
         };
-        let tile = level.0.tile(column, row);
-        if tile == Tile::Brick {
+        let bumped_tile = level.0.tile(column, row);
+        if bumped_tile == Tile::Brick {
             level.0.set_tile(column as usize, row as usize, Tile::Empty);
             commands.spawn((
                 DespawnOnExit(AppState::Playing),
@@ -464,7 +469,7 @@ fn move_player(
             continue;
         }
         if !matches!(
-            tile,
+            bumped_tile,
             Tile::Question | Tile::PowerUpBlock | Tile::StarBlock | Tile::ExtraLifeBlock
         ) {
             continue;
@@ -473,12 +478,12 @@ fn move_player(
             .0
             .set_tile(column as usize, row as usize, Tile::HardBlock);
         let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;
-        match tile {
+        match bumped_tile {
             Tile::StarBlock => spawn_star(&mut commands, &assets, above),
             Tile::ExtraLifeBlock => spawn_extra_life(&mut commands, &assets, above),
             // A big player gets a fire flower, a small player a cross
             Tile::PowerUpBlock if body.size.y > TILE_SIZE => {
-                spawn_fire_flower(&mut commands, &assets, above)
+                spawn_fire_flower(&mut commands, &assets, above);
             }
             Tile::PowerUpBlock => spawn_cross(&mut commands, &assets, above),
             _ => {}
@@ -895,7 +900,7 @@ fn start_level_cleared(
         AudioPlayer::new(assets.level_cleared_music.clone()),
         PlaybackSettings::DESPAWN,
     ));
-    music.iter().for_each(|sink| sink.pause());
+    music.iter().for_each(bevy::audio::AudioSinkPlayback::pause);
 }
 
 /// After the happy song, show the 'Start level' screen for the next level,
@@ -952,7 +957,7 @@ fn start_dying(
         AudioPlayer::new(assets.death_music.clone()),
         PlaybackSettings::DESPAWN,
     ));
-    music.iter().for_each(|sink| sink.pause());
+    music.iter().for_each(bevy::audio::AudioSinkPlayback::pause);
 }
 
 /// After the player died, wait, then restart the level and the music
@@ -1013,7 +1018,7 @@ fn star_contacts(
                 AudioPlayer::new(assets.star_power_music.clone()),
                 PlaybackSettings::LOOP,
             ));
-            music.iter().for_each(|sink| sink.pause());
+            music.iter().for_each(bevy::audio::AudioSinkPlayback::pause);
         }
     }
 }
@@ -1035,11 +1040,11 @@ fn wear_off_star_power(
             star_music
                 .iter()
                 .for_each(|music| commands.entity(music).try_despawn());
-            music.iter().for_each(|sink| sink.play());
+            music.iter().for_each(bevy::audio::AudioSinkPlayback::play);
             continue;
         }
         let flicker = (star_power.0.elapsed_secs() / FLICKER_SECONDS) as u32;
-        sprite.color = if flicker % 2 == 0 {
+        sprite.color = if flicker.is_multiple_of(2) {
             STAR_POWER_COLOR
         } else {
             Color::WHITE
@@ -1120,6 +1125,7 @@ fn follow_player(
 
 /// The new zoom: zooming in shows things bigger, zooming out shows things smaller.
 /// The zoom is the size of what is shown, where 1.0 is the normal size.
+#[must_use]
 pub fn zoomed(zoom: f32, zoom_in: bool) -> f32 {
     let new_zoom = if zoom_in {
         zoom / ZOOM_STEP
@@ -1221,6 +1227,7 @@ pub mod tests_support {
 
     /// A flat level of 40 columns, with ground at rows 13 and 14,
     /// and the player starting at column 2, row 12
+    #[must_use]
     pub fn flat_level() -> Level {
         let mut level = Level::new(40, 15);
         for column in 0..40 {
@@ -1232,6 +1239,10 @@ pub mod tests_support {
     }
 
     /// Put the player somewhere, moving at a velocity
+    ///
+    /// # Panics
+    ///
+    /// When there is not exactly one player
     pub fn set_player(app: &mut App, position: Vec2, velocity: Vec2) {
         let mut query = app.world_mut().query_filtered::<&mut Body, With<Player>>();
         let mut body = query.single_mut(app.world_mut()).unwrap();
@@ -1250,7 +1261,7 @@ mod tests {
     use super::*;
     use crate::test_utils::*;
 
-    /// A level with a floor, a player start, a walk_enemy and a pit.
+    /// A level with a floor, a player start, a `walk_enemy` and a pit.
     /// The pit is at columns 30 and 31.
     fn small_level() -> Level {
         let mut level = Level::new(40, 15);
@@ -1425,10 +1436,7 @@ mod tests {
         let mut query = app
             .world_mut()
             .query_filtered::<&ChildOf, Or<(With<TileCell>, With<WalkEnemy>)>>();
-        let parents: Vec<Entity> = query
-            .iter(app.world())
-            .map(|child_of| child_of.parent())
-            .collect();
+        let parents: Vec<Entity> = query.iter(app.world()).map(ChildOf::parent).collect();
         assert_eq!(parents.len(), 40 * 15 + 1);
         assert!(parents.iter().all(|&parent| parent == root));
         // The player is not part of the regular view: it is always shown
@@ -1638,7 +1646,7 @@ mod tests {
         plant.timer = Timer::from_seconds(100.0, TimerMode::Once);
     }
 
-    /// Tests R7.4.6: a plant_enemy is always visible, also when it hides in its pipe
+    /// Tests R7.4.6: a `plant_enemy` is always visible, also when it hides in its pipe
     #[test]
     fn a_pipe_with_an_enemy_has_a_plant_that_comes_out() {
         let mut app = play(&level_with_a_plant());
@@ -1939,10 +1947,7 @@ mod tests {
             With<FireFlower>,
             With<ExtraLife>,
         )>>();
-        let parents: Vec<Entity> = query
-            .iter(app.world())
-            .map(|child_of| child_of.parent())
-            .collect();
+        let parents: Vec<Entity> = query.iter(app.world()).map(ChildOf::parent).collect();
         assert_eq!(parents, vec![root, root, root, root]);
     }
 
@@ -2253,7 +2258,7 @@ mod tests {
         assert!(!died(&app));
     }
 
-    /// Make the player big, then let it walk into a walk_enemy
+    /// Make the player big, then let it walk into a `walk_enemy`
     fn hit_big_player() -> App {
         let mut app = play(&small_level());
         let player = player_body(&mut app);

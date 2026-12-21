@@ -27,6 +27,7 @@ pub fn test_app() -> App {
 }
 
 /// A path for a level file, unique for this test run
+#[must_use]
 pub fn temp_level_path(name: &str) -> PathBuf {
     std::env::temp_dir().join(format!(
         "super_ardean_brothers_{}_{name}_{:?}.tmx",

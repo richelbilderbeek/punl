@@ -53,7 +53,7 @@ fn spawn_game_won(
 
 /// The music of the game, paused when the level was cleared, plays again
 fn resume_music(music: Query<&AudioSink, With<Music>>) {
-    music.iter().for_each(|sink| sink.play());
+    music.iter().for_each(bevy::audio::AudioSinkPlayback::play);
 }
 
 #[cfg(test)]

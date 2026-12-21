@@ -56,10 +56,6 @@ fn keep_invincible(
 struct Target {
     state: AppState,
     path: String,
-    walk: bool,
-    die: bool,
-    items: bool,
-    two_players: bool,
     name: String,
 }
 
@@ -93,15 +89,25 @@ fn main() {
         .insert_resource(Target {
             state,
             path: arguments[2].clone(),
-            walk: arguments[1] == "walking",
-            die: arguments[1] == "dying",
-            items: arguments[1] == "items",
-            two_players: arguments[1] == "menu_2_players",
             name: arguments[1].clone(),
         })
         .add_systems(PreUpdate, take_screenshot.after(bevy::input::InputSystems))
         .add_systems(Update, keep_invincible)
         .run();
+}
+
+/// Press the keys of a screen: F1 for debug mode, Enter to start a game
+fn press_keys(name: &str, frame: u32, keys: &mut ButtonInput<KeyCode>) {
+    if name == "menu_enter" || name == "level_2" || name == "star_power" {
+        if frame == 30 && name == "menu_enter" || frame == 60 && name != "menu_enter" {
+            keys.press(KeyCode::F1);
+        } else {
+            keys.release(KeyCode::F1);
+        }
+    }
+    if name == "level_start" && frame == 30 {
+        keys.press(KeyCode::Enter);
+    }
 }
 
 fn take_screenshot(
@@ -116,16 +122,7 @@ fn take_screenshot(
 ) {
     *frame += 1;
     let name = target.name.as_str();
-    if name == "menu_enter" || name == "level_2" || name == "star_power" {
-        if *frame == 30 && name == "menu_enter" || *frame == 60 && name != "menu_enter" {
-            keys.press(KeyCode::F1);
-        } else {
-            keys.release(KeyCode::F1);
-        }
-    }
-    if name == "level_start" && *frame == 30 {
-        keys.press(KeyCode::Enter);
-    }
+    press_keys(name, *frame, &mut keys);
     if name == "game_over" && *frame == 5 {
         let mut players = Players::new(1);
         players.game_over[0] = true;
@@ -178,10 +175,10 @@ fn take_screenshot(
             _ => {}
         }
     }
-    if target.two_players && *frame == 30 {
+    if name == "menu_2_players" && *frame == 30 {
         keys.press(KeyCode::ArrowRight);
     }
-    if target.items
+    if name == "items"
         && let (Some(assets), Ok(player)) = (assets, players.single())
     {
         let position = player.position;
@@ -194,7 +191,7 @@ fn take_screenshot(
             _ => keys.release(KeyCode::F1),
         }
     }
-    if target.walk && (20..90).contains(&*frame) {
+    if name == "walking" && (20..90).contains(&*frame) {
         keys.press(KeyCode::ArrowRight);
     } else {
         keys.release(KeyCode::ArrowRight);
@@ -202,7 +199,7 @@ fn take_screenshot(
     if *frame == 10 && target.state != AppState::Menu {
         next_state.set(target.state);
     }
-    if target.die && *frame == 60 {
+    if name == "dying" && *frame == 60 {
         commands.insert_resource(super_ardean_brothers::game::Death::new());
     }
     // In level 2, wait until the plant has come out of its pipe

@@ -24,6 +24,7 @@ impl MenuItem {
     ];
 
     /// The key that activates the menu item: the first letter of its label
+    #[must_use]
     pub fn key(self) -> KeyCode {
         match self {
             MenuItem::Start => KeyCode::KeyS,
@@ -34,6 +35,7 @@ impl MenuItem {
     }
 
     /// The text shown on the menu button, in a new menu
+    #[must_use]
     pub fn label(self) -> &'static str {
         match self {
             MenuItem::Start => "Start 1 player game",
@@ -54,11 +56,13 @@ pub struct Menu {
 
 impl Menu {
     /// The number of players of the game that 'Start' starts: 1 or 2
+    #[must_use]
     pub fn player_count(&self) -> usize {
         if self.two_players { 2 } else { 1 }
     }
 
     /// The text on the button of a menu item
+    #[must_use]
     pub fn label(&self, item: MenuItem) -> String {
         match item {
             MenuItem::Start => format!("Start {} player game", self.player_count()),
@@ -66,12 +70,13 @@ impl Menu {
         }
     }
 
+    #[must_use]
     pub fn selected(&self) -> MenuItem {
         MenuItem::ALL[self.selected_index]
     }
 
     pub fn select(&mut self, item: MenuItem) {
-        self.selected_index = MenuItem::ALL.iter().position(|&i| i == item).unwrap();
+        self.selected_index = item as usize;
     }
 
     /// Select the item below, going to the top after the bottom item
@@ -142,6 +147,17 @@ impl Plugin for MenuPlugin {
     }
 }
 
+/// The hint that flies over the menu the first time it is shown
+fn spawn_hint(commands: &mut Commands, images: &mut Assets<Image>) {
+    let hint = MenuHint::default();
+    commands.spawn((
+        DespawnOnExit(AppState::Menu),
+        crate::key_text::key_text_in(images, "First time? Press [F1]", 32.0, hint_node(&hint)),
+        hint,
+        ZIndex(1),
+    ));
+}
+
 fn spawn_menu(
     mut commands: Commands,
     menu: Res<Menu>,
@@ -152,18 +168,7 @@ fn spawn_menu(
     // The first time the menu is shown, a hint flies over it
     if !*hint_shown {
         *hint_shown = true;
-        let hint = MenuHint::default();
-        commands.spawn((
-            DespawnOnExit(AppState::Menu),
-            crate::key_text::key_text_in(
-                &mut images,
-                "First time? Press [F1]",
-                32.0,
-                hint_node(&hint),
-            ),
-            hint,
-            ZIndex(1),
-        ));
+        spawn_hint(&mut commands, &mut images);
     }
     let title = outlined_text(&mut images, "Super Ardean Brothers", 48.0);
     let mut labels = Vec::new();
@@ -613,7 +618,7 @@ mod tests {
             .filter(|(_, node)| node.display != Display::None)
             .map(|(player, _)| player.0)
             .collect();
-        players.sort();
+        players.sort_unstable();
         players
     }
 

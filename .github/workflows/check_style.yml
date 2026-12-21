@@ -1,0 +1,21 @@
+# Check that the code follows the style of Clippy, in the pedantic setting,
+# as set in Cargo.toml
+name: Check style
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check_style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the libraries Bevy needs
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Clippy, in the pedantic setting, fails on a warning
+        run: cargo clippy --all-targets -- -D warnings

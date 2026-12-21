@@ -24,7 +24,7 @@ pub const CROSS_SPEED: f32 = 50.0;
 pub const STAR_SPEED: f32 = 80.0;
 /// The vertical speed of a star when it jumps, in pixels per second
 pub const STAR_JUMP_SPEED: f32 = 300.0;
-/// Walking speed of a walk_enemy, in pixels per second
+/// Walking speed of a `walk_enemy`, in pixels per second
 pub const WALK_ENEMY_SPEED: f32 = 30.0;
 
 /// Something that moves and collides with the level
@@ -37,6 +37,7 @@ pub struct Body {
 }
 
 impl Body {
+    #[must_use]
     pub fn new(position: Vec2, size: Vec2) -> Self {
         Body {
             position,
@@ -46,6 +47,7 @@ impl Body {
     }
 
     /// Does this body overlap with another body?
+    #[must_use]
     pub fn overlaps(&self, other: &Body) -> bool {
         let distance = (self.position - other.position).abs();
         let reach = (self.size + other.size) / 2.0;
@@ -65,6 +67,7 @@ pub struct StepResult {
 }
 
 /// The position of the center of a tile, in world coordinates
+#[must_use]
 pub fn tile_center(level: &Level, column: usize, row: usize) -> Vec2 {
     Vec2::new(
         (column as f32 + 0.5) * TILE_SIZE,
@@ -93,6 +96,10 @@ fn solid_tiles_touched(level: &Level, position: Vec2, size: Vec2) -> Vec<(i32, i
 }
 
 /// Let gravity work on a body and move it, stopping at solid tiles
+///
+/// # Panics
+///
+/// Never: a body that touches tiles touches at least one
 pub fn step(body: &mut Body, level: &Level, delta_seconds: f32) -> StepResult {
     let mut result = StepResult::default();
     let half = body.size / 2.0;
@@ -131,13 +138,15 @@ pub fn step(body: &mut Body, level: &Level, delta_seconds: f32) -> StepResult {
 
 /// Does a body stand on a tile of a kind?
 /// The tile is the one below the middle of the body
+#[must_use]
 pub fn stands_on(level: &Level, body: &Body, kind: crate::level::Tile) -> bool {
     let column = (body.position.x / TILE_SIZE).floor() as i32;
     let world_row = ((body.position.y - body.size.y / 2.0 - 0.5) / TILE_SIZE).floor() as i32;
     level.tile(column, level.height() as i32 - 1 - world_row) == kind
 }
 
-/// The buttons the player presses
+/// The buttons the player presses: each is pressed or not
+#[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Controls {
     pub left: bool,
@@ -171,6 +180,7 @@ pub enum Contact {
 }
 
 /// What happens when a player and an enemy meet
+#[must_use]
 pub fn contact(player: &Body, enemy: &Body) -> Contact {
     if !player.overlaps(enemy) {
         Contact::None
@@ -371,7 +381,7 @@ mod tests {
             true,
         );
         assert_eq!(velocity.x, RUN_SPEED);
-        assert!(RUN_SPEED > WALK_SPEED);
+        assert_eq!(RUN_SPEED, 1.5 * WALK_SPEED);
     }
 
     fn default_controls() -> Controls {
@@ -407,7 +417,7 @@ mod tests {
         assert_eq!(contact(&player_at(0.0, 24.0), &enemy), Contact::None);
     }
 
-    /// Tests R7.4.1: a walk_enemy walks. It can be jumped on
+    /// Tests R7.4.1: a `walk_enemy` walks. It can be jumped on
     #[test]
     fn walker_turns_around_at_a_wall() {
         let mut level = floor_level();

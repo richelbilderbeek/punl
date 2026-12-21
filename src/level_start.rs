@@ -48,6 +48,7 @@ pub const CURRENT_DOT_SIZE: f32 = 26.0;
 pub const JOURNEY_LINE_THICKNESS: f32 = 6.0;
 
 /// The color of the dot of the level about to be played, which vibrates over time
+#[must_use]
 pub fn current_dot_color(seconds: f32) -> Color {
     let vibration = (seconds * 40.0).sin().abs();
     Color::srgb(1.0, 0.1 + 0.3 * vibration, 0.1 + 0.2 * vibration)
@@ -172,6 +173,7 @@ impl Plugin for LevelStartPlugin {
 }
 
 /// The texts on the 'Start level' screen
+#[must_use]
 pub fn level_start_texts(players: &Players, level_number: usize) -> [String; 3] {
     [
         format!("Player {}", players.number()),

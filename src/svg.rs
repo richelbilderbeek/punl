@@ -64,6 +64,10 @@ fn pixmap_to_image(pixmap: &tiny_skia::Pixmap) -> Image {
 }
 
 /// Draw an SVG document as an image, with `scale` pixels per SVG unit
+///
+/// # Errors
+///
+/// When the SVG document is not valid
 pub fn svg_to_image(svg: &[u8], scale: f32) -> Result<Image, String> {
     let tree = parse(svg)?;
     let size = tree.size();
@@ -84,7 +88,9 @@ fn escape_xml(text: &str) -> String {
 }
 
 /// The SVG document of centered text in the Ardean font, which only has outlines
+#[must_use]
 pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
+    use std::fmt::Write;
     let line_height = font_size * 1.3;
     let lines: Vec<&str> = text.lines().collect();
     let width = font_size
@@ -94,18 +100,16 @@ pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
             .max()
             .unwrap_or(0) as f32;
     let height = line_height * (lines.len() as f32 + 1.0);
-    let texts: String = lines
-        .iter()
-        .enumerate()
-        .map(|(index, line)| {
-            format!(
-                r#"<text x="{x}" y="{y}">{line}</text>"#,
-                x = width / 2.0,
-                y = line_height * (index as f32 + 1.0),
-                line = escape_xml(line)
-            )
-        })
-        .collect();
+    let mut texts = String::new();
+    for (index, line) in lines.iter().enumerate() {
+        let _ = write!(
+            texts,
+            r#"<text x="{x}" y="{y}">{line}</text>"#,
+            x = width / 2.0,
+            y = line_height * (index as f32 + 1.0),
+            line = escape_xml(line)
+        );
+    }
     format!(
         r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><g font-family="Ardean" font-size="{font_size}" text-anchor="middle" fill="{color}">{texts}</g></svg>"#,
         width = width.max(1.0),
@@ -115,6 +119,11 @@ pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
 
 /// An image of centered text, of which only the outlines are drawn,
 /// cut to the size of the text
+///
+/// # Panics
+///
+/// Never: the SVG document of the text is always valid
+#[must_use]
 pub fn outlined_text_image(text: &str, font_size: f32, color: &str) -> Image {
     let svg = outlined_text_svg(text, font_size, color);
     let tree = parse(svg.as_bytes()).expect("The text SVG is valid");
@@ -166,7 +175,10 @@ impl AssetLoader for SvgLoader {
     ) -> Result<Image, Self::Error> {
         let mut bytes = Vec::new();
         reader.read_to_end(&mut bytes).await?;
-        svg_to_image(&bytes, SVG_SCALE).map_err(std::io::Error::other)
+        // A moving outline is drawn without the dashed lines that show no dash
+        let text = String::from_utf8_lossy(&bytes);
+        let svg = crate::assets::track_svg(&text, 0.0);
+        svg_to_image(svg.as_bytes(), SVG_SCALE).map_err(std::io::Error::other)
     }
 
     fn extensions(&self) -> &[&str] {

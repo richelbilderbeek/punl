@@ -1,4 +1,4 @@
-//! The plant_enemy: an enemy plant that lives in a pipe with an enemy,
+//! The `plant_enemy`: an enemy plant that lives in a pipe with an enemy,
 //! and behaves as in a famous platform game.
 //!
 //! It hides in its pipe for a while, rises out of it, stays up for a while,
@@ -11,9 +11,9 @@ use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::{Body, tile_center};
 use bevy::prelude::*;
 
-/// The width of the plant_enemy, in pixels, as in its image
+/// The width of the `plant_enemy`, in pixels, as in its image
 pub const PLANT_WIDTH: f32 = 16.0;
-/// The height of the plant_enemy, in pixels, as in its image
+/// The height of the `plant_enemy`, in pixels, as in its image
 pub const PLANT_HEIGHT: f32 = 21.25;
 /// How far the plant stays in its pipe when fully out, in pixels:
 /// the image of the plant and the top of the pipe both have a margin of 1 pixel,
@@ -39,12 +39,12 @@ pub enum PlantPhase {
     Lowering,
 }
 
-/// A plant_enemy, in the pipe of which the top is at `pipe_top`
+/// A `plant_enemy`, in the pipe of which the top is at `pipe_top`
 #[derive(Component, Debug, Clone, PartialEq)]
 pub struct PlantEnemy {
     /// The height of the top of the pipe, in world units
     pub pipe_top: f32,
-    /// How far the plant is out of its pipe: from 0.0 (hidden) to PLANT_HEIGHT (fully out)
+    /// How far the plant is out of its pipe: from 0.0 (hidden) to `PLANT_HEIGHT` (fully out)
     pub out: f32,
     pub phase: PlantPhase,
     /// The time in the phase, for the phases of waiting
@@ -53,6 +53,7 @@ pub struct PlantEnemy {
 
 impl PlantEnemy {
     /// A plant that hides in the pipe of which the top is at a height
+    #[must_use]
     pub fn new(pipe_top: f32) -> Self {
         PlantEnemy {
             pipe_top,
@@ -63,6 +64,7 @@ impl PlantEnemy {
     }
 
     /// The center of the plant
+    #[must_use]
     pub fn center(&self, x: f32) -> Vec2 {
         Vec2::new(
             x,
@@ -71,6 +73,7 @@ impl PlantEnemy {
     }
 
     /// The part of the plant that is out of its pipe, if any
+    #[must_use]
     pub fn exposed(&self, x: f32) -> Option<Body> {
         if self.out <= 0.0 {
             return None;
@@ -116,6 +119,7 @@ impl PlantEnemy {
 
 /// The plants of a level: for every pipe with an enemy, the middle of its top,
 /// as the x coordinate of the plant and the height of the top of the pipe
+#[must_use]
 pub fn plants_in(level: &Level) -> Vec<(f32, f32)> {
     level
         .find(Tile::EnemyPipeTopLeft)
@@ -138,7 +142,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.4.7: a plant_enemy lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
+    /// Tests R7.4.7: a `plant_enemy` lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
     #[test]
     fn a_plant_hides_rises_stays_up_and_goes_back() {
         let mut plant = PlantEnemy::new(100.0);

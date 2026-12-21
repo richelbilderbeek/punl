@@ -19,6 +19,7 @@ pub struct Segment {
 
 impl Segment {
     /// How steep the line is: 0.0 for horizontal, 1.0 for vertical
+    #[must_use]
     pub fn steepness(&self) -> f32 {
         let delta = (self.end - self.start).abs();
         delta.y.atan2(delta.x) / std::f32::consts::FRAC_PI_2
@@ -43,6 +44,7 @@ fn numbers(path: &str) -> Vec<f32> {
 }
 
 /// The lines of the outline in an SVG image, in their colors
+#[must_use]
 pub fn outline_segments(svg: &str) -> Vec<Segment> {
     let width: f32 = attribute(svg, "width")
         .and_then(|width| width.parse().ok())
@@ -69,6 +71,7 @@ pub fn outline_segments(svg: &str) -> Vec<Segment> {
 
 /// Where a line of sight first hits an outline: the distance and the color of the line hit.
 /// The outline is drawn around a center, with its longest side `size` long
+#[must_use]
 pub fn outline_hit(
     segments: &[Segment],
     origin: Vec2,

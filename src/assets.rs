@@ -21,7 +21,7 @@ pub struct GameAssets {
     pub fire_flower: Handle<Image>,
     /// The extra life item
     pub extra_life: Handle<Image>,
-    /// The plant_enemy, that lives in a pipe with an enemy
+    /// The `plant_enemy`, that lives in a pipe with an enemy
     pub plant_enemy: Handle<Image>,
     pub shell_enemy: Handle<Image>,
     pub shell_enemy_shell: Handle<Image>,
@@ -95,39 +95,81 @@ const PLAYER_2_SOLID_SVG: &str = include_str!("../assets/sprites/player_2_solid.
 
 /// The distance after which the track looks the same again, in pixels:
 /// a thick dash and a thin dash
+#[must_use]
 pub fn track_period() -> f32 {
     2.0 * TRACK_DASH
 }
 
 /// The player's image, with its track moved along the outline over a distance.
 /// A positive distance moves the track clockwise
+#[must_use]
 pub fn player_track_svg(distance: f32) -> String {
     track_svg(PLAYER_SVG, distance)
 }
 
 /// An image with a track, with its track moved along the outline over a distance.
 /// A positive distance moves the track clockwise
+///
+/// # Panics
+///
+/// When a dash offset in the image is not a number
+#[must_use]
 pub fn track_svg(source: &str, distance: f32) -> String {
-    let mut parts = source.split("stroke-dashoffset=\"");
+    use std::fmt::Write;
+    let mut parts = source.split("<path");
     let mut svg = parts.next().unwrap().to_string();
     for part in parts {
-        let (offset, rest) = part.split_once('"').unwrap();
+        let Some((before, after)) = part.split_once("stroke-dashoffset=\"") else {
+            svg += "<path";
+            svg += part;
+            continue;
+        };
+        let (offset, rest) = after.split_once('"').unwrap();
         let offset: f32 = offset.parse().unwrap();
         // Adding 0.0 turns -0.0 into 0.0
         let offset = (offset - distance).rem_euclid(track_period()) + 0.0;
-        svg += &format!("stroke-dashoffset=\"{offset}\"{rest}");
+        // A dashed line that shows no dash is left out: drawing it gives a warning
+        if !shows_a_dash(offset, path_length(part)) {
+            svg += &part[part.find("/>").map_or(part.len(), |end| end + 2)..];
+            continue;
+        }
+        let _ = write!(svg, "<path{before}stroke-dashoffset=\"{offset}\"{rest}");
     }
     svg
 }
 
+/// The length of the lines of an SVG path element, of which the path data has only M and L
+fn path_length(element: &str) -> f32 {
+    let Some(data) = element.split(" d=\"").nth(1) else {
+        return f32::INFINITY;
+    };
+    let numbers: Vec<f32> = data
+        .split('"')
+        .next()
+        .unwrap()
+        .replace(['M', 'L', 'Z'], " ")
+        .split_whitespace()
+        .filter_map(|number| number.parse().ok())
+        .collect();
+    numbers
+        .chunks_exact(2)
+        .map(|pair| Vec2::new(pair[0], pair[1]))
+        .collect::<Vec<_>>()
+        .windows(2)
+        .map(|pair| pair[0].distance(pair[1]))
+        .sum()
+}
+
 /// Does a dashed line of a moving outline show a dash?
 /// Its dashes start `offset` into the pattern of a dash and a gap, each `TRACK_DASH` long
+#[must_use]
 pub fn shows_a_dash(offset: f32, length: f32) -> bool {
     let offset = offset.rem_euclid(track_period());
     offset < TRACK_DASH || track_period() - offset < length
 }
 
 /// The animation frame of the player's track, after it moved over a distance
+#[must_use]
 pub fn track_frame(distance: f32) -> usize {
     let fraction = distance.rem_euclid(track_period()) / track_period();
     (fraction * TRACK_FRAMES as f32).floor() as usize % TRACK_FRAMES
@@ -249,6 +291,7 @@ pub struct TileCell {
 }
 
 /// A sprite of an image, shown at the size of one tile
+#[must_use]
 pub fn sprite_of(image: &Handle<Image>) -> Sprite {
     Sprite {
         custom_size: Some(Vec2::splat(TILE_SIZE)),
@@ -257,6 +300,7 @@ pub fn sprite_of(image: &Handle<Image>) -> Sprite {
 }
 
 /// The sprite of a tile. Empty tiles get the first image, but are hidden.
+#[must_use]
 pub fn tile_sprite(assets: &GameAssets, tile: Tile) -> Sprite {
     Sprite {
         custom_size: Some(Vec2::splat(TILE_SIZE)),
@@ -271,6 +315,7 @@ pub fn tile_sprite(assets: &GameAssets, tile: Tile) -> Sprite {
 }
 
 /// Empty tiles are hidden
+#[must_use]
 pub fn tile_visibility(tile: Tile) -> Visibility {
     if tile == Tile::Empty {
         Visibility::Hidden
@@ -408,7 +453,8 @@ mod tests {
     #[test]
     fn sprites_have_thick_outlines() {
         // The player has a thin track instead
-        for path in ["assets/levels/tileset.svg"] {
+        {
+            let path = "assets/levels/tileset.svg";
             let svg = std::fs::read_to_string(path).unwrap();
             let widths: Vec<f32> = attribute_values(&svg, "stroke-width")
                 .iter()
@@ -672,6 +718,34 @@ mod tests {
         assert!(steepest.red == 1.0 && steepest.green < 0.75 && steepest.green > 0.4);
     }
 
+    /// The dash offsets of the dashed lines of an image, by their path data
+    fn dash_offsets(svg: &str) -> std::collections::HashMap<String, f32> {
+        svg.split("<path")
+            .skip(1)
+            .filter_map(|path| {
+                let offset = path
+                    .split("stroke-dashoffset=\"")
+                    .nth(1)?
+                    .split('"')
+                    .next()?;
+                let data = path.split(" d=\"").nth(1)?.split('"').next()?;
+                Some((data.to_string(), offset.parse().unwrap()))
+            })
+            .collect()
+    }
+
+    /// Moving clockwise lowers the offset of every dashed line that is still drawn,
+    /// within one period
+    fn assert_moved_along(svg: &str, distance: f32) {
+        let before = dash_offsets(svg);
+        let after = dash_offsets(&track_svg(svg, distance));
+        assert!(!after.is_empty());
+        for (data, after) in after {
+            let before = before[&data];
+            assert!(((before - distance).rem_euclid(track_period()) - after).abs() < 0.001);
+        }
+    }
+
     #[test]
     fn the_players_and_the_cross_have_a_moving_outline() {
         for name in [
@@ -692,13 +766,7 @@ mod tests {
         }
         // Moving clockwise lowers every offset, which stays within one period
         let player = std::fs::read_to_string("assets/sprites/player_1.svg").unwrap();
-        let before = attribute_values(&player, "stroke-dashoffset");
-        let after = attribute_values(&player_track_svg(0.5), "stroke-dashoffset");
-        for (before, after) in before.iter().zip(after) {
-            let before: f32 = before.parse().unwrap();
-            let after: f32 = after.parse().unwrap();
-            assert!(((before - 0.5).rem_euclid(track_period()) - after).abs() < 0.001);
-        }
+        assert_moved_along(&player, 0.5);
     }
 
     /// Tests R7.1: Every enemy, and what enemies throw, is an original outline,
@@ -770,12 +838,7 @@ mod tests {
                 "{name}"
             );
             // Moving the track moves every dash along the outline
-            let moved = attribute_values(&track_svg(&svg, 1.0), "stroke-dashoffset");
-            for (offset, moved) in offsets.iter().zip(moved) {
-                let offset: f32 = offset.parse().unwrap();
-                let moved: f32 = moved.parse().unwrap();
-                assert!(((offset - 1.0).rem_euclid(track_period()) - moved).abs() < 0.001);
-            }
+            assert_moved_along(&svg, 1.0);
         }
         // Enemies that fly, float or swim do not have a moving outline
         for name in [
@@ -850,7 +913,7 @@ mod tests {
         let plant_width: f32 = attribute_values(&plant, "width")[0].parse().unwrap();
         // The pipe's lines are 1.5 pixels wide
         assert!(right_start - left_end - 1.5 >= plant_width);
-        assert_eq!((left_end + right_start) / 2.0, 16.0);
+        assert_eq!(f32::midpoint(left_end, right_start), 16.0);
         // The pipe without an enemy has no hole
         assert!(horizontal_lines(&tileset, "pipe_top_left")[0].1 >= 16.0);
     }
@@ -886,7 +949,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R6.9: Below the hole, a pipe with an enemy has a space for the plant_enemy, as deep as the plant
+    /// Tests R6.9: Below the hole, a pipe with an enemy has a space for the `plant_enemy`, as deep as the plant
     #[test]
     fn a_pipe_with_an_enemy_has_a_space_for_the_plant_enemy() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();

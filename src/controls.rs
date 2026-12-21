@@ -31,6 +31,7 @@ impl Action {
         Action::Run,
     ];
 
+    #[must_use]
     pub fn name(self) -> &'static str {
         match self {
             Action::Left => "Left",
@@ -67,17 +68,19 @@ impl Default for KeyBindings {
 
 impl KeyBindings {
     /// The key of an action
+    #[must_use]
     pub fn key(&self, action: Action) -> KeyCode {
-        self.keys[Action::ALL.iter().position(|&a| a == action).unwrap()]
+        self.keys[action as usize]
     }
 
     /// Set the key of an action
     pub fn set(&mut self, action: Action, key: KeyCode) {
-        self.keys[Action::ALL.iter().position(|&a| a == action).unwrap()] = key;
+        self.keys[action as usize] = key;
     }
 }
 
 /// A readable name of a key, such as 'Arrow Left' or 'Space'
+#[must_use]
 pub fn key_name(key: KeyCode) -> String {
     let name = format!("{key:?}");
     let name = name
@@ -107,6 +110,7 @@ pub struct ControlsScreen {
 
 /// The text shown for an action on the 'Controls' screen,
 /// with its key between square brackets
+#[must_use]
 pub fn action_text(bindings: &KeyBindings, action: Action, waiting: bool) -> String {
     if waiting {
         format!("{}: press a key", action.name())

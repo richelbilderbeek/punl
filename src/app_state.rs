@@ -39,6 +39,7 @@ pub fn escape_to_menu(
 }
 
 /// A full-screen UI node with centered content, removed when leaving the state
+#[must_use]
 pub fn screen(state: AppState, color: Color) -> impl Bundle {
     (
         DespawnOnExit(state),
