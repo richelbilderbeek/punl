@@ -65,6 +65,7 @@ fn main() {
     let state = match arguments[1].as_str() {
         "menu" | "menu_2_players" | "menu_enter" | "level_start" => AppState::Menu,
         "game_over" => AppState::GameOver,
+        "game_won" => AppState::GameWon,
         "controls" => AppState::Controls,
         // 'level:4:180' is level 4, around column 180, in debug mode, with an invincible player
         other if other.starts_with("level:") => AppState::Playing,

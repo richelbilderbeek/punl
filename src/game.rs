@@ -1480,7 +1480,7 @@ mod tests {
         assert_eq!(LevelPath::default().0, PathBuf::from(level_path(1)));
     }
 
-    /// Tests R1.6: A game inspired by Super Mario Brothers
+    /// Tests R1.6: It is a game inspired by the Nintendo game 'Super Mario Brothers' and the book 'The Planiverse'
     #[test]
     fn playing_level_1_spawns_player_enemies_and_tiles() {
         let mut app = test_app();

@@ -20,7 +20,8 @@ Requirements that are no longer needed are removed.
   confirm that the code works again, then commit and push
 - [x] R1.5: All requirements are kept in `docs/requirements.md`,
   with a checkbox in front of each requirement
-- [x] R1.6: A game inspired by Super Mario Brothers
+- [x] R1.6: It is a game inspired by the Nintendo game 'Super Mario Brothers'
+  and the book 'The Planiverse' by A.K. Dewdney
 - [x] R1.7: The game and website properly attribute 'Super Mario Brothers' as inspiration
 - [x] R1.8: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
 - [ ] R1.9: The game makes clear somewhere what the story is:
@@ -376,6 +377,12 @@ Requirements that are no longer needed are removed.
 
 ## Screens
 
+Every screen of the game, apart from the menu screens, with an example of each.
+
+### 'Start level' screen
+
+!['Start level' screen](screenshots/2026-12-21_screens/level_start.png){ width="384" }
+
 - [x] R8.1: Before every level, the 'Start level' screen is shown for 2 seconds.
   It is mostly black, without music, and shows:
     - [x] R8.1.1: which player is playing
@@ -388,10 +395,20 @@ Requirements that are no longer needed are removed.
       equally spaced. The dot of the level that is about to be played is red, bigger,
       and vibrates in color. Under the left-most dot is the start of the journey, 'Vanizla',
       under the right-most dot its destination, 'Kollosh': the brothers travel eastwards
+
+### Dying
+
+![Dying](screenshots/2026-12-21_screens/dying.png){ width="384" }
+
 - [x] R8.2: When the player dies, the 2D view is shown for 5 seconds,
   with the text 'You died', and a 5 second song that fits the situation.
   The player loses a life. Then the 'Start level' screen is shown.
   With two players, the other player then plays: if player 1 just died, player 2 plays next
+
+### 'Game Over' screen
+
+!['Game Over' screen](screenshots/2026-12-21_screens/game_over.png){ width="384" }
+
 - [x] R8.3: When a player without lives left dies, a 'Game Over' screen is shown.
   It shows which player died, that for this player the game is over,
   and the player's sprite at the bottom-right of the screen,
@@ -399,9 +416,17 @@ Requirements that are no longer needed are removed.
 - [x] R8.4: When the 'Game Over' screen closes and no other player has lives left,
   the game goes back to the main menu.
   Else, the 'Start level' screen is shown for the other player
+
+### Level cleared
+
 - [x] R8.5: When the player stands on a finish block, a 5 second happy song plays:
   the level has been cleared. Then the 'Start level' screen is shown for the next level.
   With two players, it is shown for the other player, if that player has lives left
+
+### 'Game Won' screen
+
+!['Game Won' screen](screenshots/2026-12-21_screens/game_won.png){ width="384" }
+
 - [x] R8.6: Clearing the last level shows the 'Game Won' screen: it shows that the player
   has beaten the game, and plays a 10 second happy song
 
@@ -423,6 +448,9 @@ Requirements that are no longer needed are removed.
   This tileset for level design is `tileset_design.svg`; the game itself only uses outlines
 - [x] R9.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
+- [ ] R9.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
+  on a balloon at a height that (1) is low enough so that the player can pounce into it by jumping,
+  (2) is high enough so that the player cannot jump on top of the block
 
 ## Music and sound
 

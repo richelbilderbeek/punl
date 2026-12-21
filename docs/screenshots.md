@@ -5,6 +5,30 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: the screens of the game
+
+Changes:
+
+- The cross is now the Magic Mushroom
+- A balloon sprite, to hold blocks in the air
+- F4 skips to the next level directly
+
+The 'Start level' screen:
+
+![The 'Start level' screen](screenshots/2026-12-21_screens/level_start.png)
+
+Dying:
+
+![Dying](screenshots/2026-12-21_screens/dying.png)
+
+The 'Game Over' screen:
+
+![The 'Game Over' screen](screenshots/2026-12-21_screens/game_over.png)
+
+The 'Game Won' screen:
+
+![The 'Game Won' screen](screenshots/2026-12-21_screens/game_won.png)
+
 ## 2026-12-21: outlines at any angle, and numbered requirements
 
 Changes:
