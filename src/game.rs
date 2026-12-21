@@ -61,7 +61,7 @@ pub const DEATH_SECONDS: f32 = 5.0;
 /// How long the player is invincible after being hit while big, in seconds
 pub const INVINCIBLE_SECONDS: f32 = 5.0;
 /// How long the player is invincible after touching a star, in seconds
-pub const STAR_POWER_SECONDS: f32 = 30.0;
+pub const STAR_POWER_SECONDS: f32 = 10.0;
 /// The color of a player that is invincible by a star, when it flickers bright
 pub const STAR_POWER_COLOR: Color = Color::srgb(1.0, 1.0, 0.4);
 /// How long the player is shown or hidden while flickering, in seconds

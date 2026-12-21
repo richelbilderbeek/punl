@@ -9,7 +9,7 @@ The screenshots are taken with `scripts/take_screenshots.sh`.
 
 Changes:
 
-- Touching a star makes the player invincible for 30 seconds:
+- Touching a star makes the player invincible for 10 seconds:
   the player flickers bright, other music plays, and touched enemies die
 - Extra lives: a green heart, that moves like a cross, from extra life blocks
 - Pipes with an enemy: with a hole in the top for a plant_enemy, from level 2 on
