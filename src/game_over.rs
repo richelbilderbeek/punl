@@ -54,7 +54,30 @@ fn spawn_game_over(
     players: Res<Players>,
     music: Query<Entity, With<Music>>,
 ) {
-    todo!()
+    music
+        .iter()
+        .for_each(|entity| commands.entity(entity).despawn());
+    let mut texts = Vec::new();
+    for text in game_over_texts(&players) {
+        texts.push(outlined_text(&mut images, &text, 48.0));
+    }
+    commands
+        .spawn(screen(AppState::GameOver, Color::BLACK))
+        .with_children(|parent| {
+            for text in texts {
+                parent.spawn((GameOverText, text));
+            }
+        });
+    commands.spawn((
+        DespawnOnExit(AppState::GameOver),
+        GameOverMusic,
+        AudioPlayer::new(assets.game_over_music.clone()),
+        PlaybackSettings::DESPAWN,
+    ));
+    commands.insert_resource(GameOverTimer(Timer::from_seconds(
+        GAME_OVER_SECONDS,
+        TimerMode::Once,
+    )));
 }
 
 /// After the sad music, the other player plays, if there is one left. Else, back to the menu

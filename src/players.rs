@@ -56,24 +56,32 @@ impl Players {
     /// The player that plays died: a player without lives left is out of the game,
     /// else it loses a life. Returns if the game is over for this player
     pub fn die(&mut self) -> bool {
-        todo!()
+        if self.lives() == 0 {
+            self.game_over[self.current] = true;
+        } else {
+            self.lives[self.current] -= 1;
+        }
+        self.game_over[self.current]
     }
 
     /// With two players, the other player plays next, unless the game is over for that player
     pub fn next(&mut self) {
-        todo!()
+        let other = 1 - self.current;
+        if self.count == 2 && !self.game_over[other] {
+            self.current = other;
+        }
     }
 
     /// Is there a player for whom the game is not over?
     pub fn anyone_left(&self) -> bool {
-        todo!()
+        (0..self.count).any(|player| !self.game_over[player])
     }
 }
 
 /// The name of a level, as in a famous platform game: world and level within that world.
 /// For example, level 5 is '2-1'
 pub fn level_name(number: usize) -> String {
-    todo!()
+    format!("{}-{}", (number - 1) / 4 + 1, (number - 1) % 4 + 1)
 }
 
 #[cfg(test)]

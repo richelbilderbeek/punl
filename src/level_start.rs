@@ -60,7 +60,9 @@ pub fn go_to_level_of(players: &Players, commands: &mut Commands) {
 
 /// Start a game for as many players as the menu says, at level 1
 fn start_new_game(mut commands: Commands, menu: Res<Menu>) {
-    todo!()
+    let players = Players::new(menu.player_count());
+    go_to_level_of(&players, &mut commands);
+    commands.insert_resource(players);
 }
 
 /// Show which player plays, with how many lives, at which level. There is no music
@@ -71,7 +73,24 @@ fn spawn_level_start(
     level_number: Res<LevelNumber>,
     music: Query<Entity, With<Music>>,
 ) {
-    todo!()
+    music
+        .iter()
+        .for_each(|entity| commands.entity(entity).despawn());
+    let mut texts = Vec::new();
+    for text in level_start_texts(&players, level_number.0) {
+        texts.push(outlined_text(&mut images, &text, 48.0));
+    }
+    commands
+        .spawn(screen(AppState::LevelStart, Color::BLACK))
+        .with_children(|parent| {
+            for text in texts {
+                parent.spawn((LevelStartText, text));
+            }
+        });
+    commands.insert_resource(LevelStartTimer(Timer::from_seconds(
+        LEVEL_START_SECONDS,
+        TimerMode::Once,
+    )));
 }
 
 /// After a while, the level starts

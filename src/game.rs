@@ -792,7 +792,20 @@ fn wait_after_death(
     mut players: ResMut<Players>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
-    todo!()
+    if !death.0.tick(time.delta()).just_finished() {
+        return;
+    }
+    commands.remove_resource::<Death>();
+    if players.die() {
+        next_state.set(AppState::GameOver);
+        return;
+    }
+    let player = players.current;
+    players.next();
+    if players.current != player {
+        go_to_level_of(&players, &mut commands);
+    }
+    next_state.set(AppState::LevelStart);
 }
 
 /// An invincible player flickers, until it can be hurt again

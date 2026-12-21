@@ -2,6 +2,12 @@
 
 Walk to the right, jump on enemies, do not fall down,
 and reach the white finish blocks at the end of the level.
+Before every level, the 'Start level' screen shows which player plays,
+the lives that player has left, and the level, such as 1-1.
+You start with 3 lives. Each time you die, you lose a life.
+When you die without lives left, the game is over for you.
+With two players, the players take turns: after a player dies or clears a level,
+the other player plays.
 Then the next level starts. After the last of the 32 levels, you win the game.
 As there is only one level for now, clearing it wins the game.
 

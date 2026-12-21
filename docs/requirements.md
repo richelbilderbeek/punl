@@ -115,22 +115,23 @@ Requirements that are no longer needed are removed.
   with vertical lines darker than horizontal lines, and darker than blocks
 - [x] When a brick is bumped from below, it disappears,
   with a sound effect to indicate this
-- [ ] A player starts with 3 lives
-- [ ] When the game is started, a level start screen is shown. It is mostly black,
+- [x] A player starts with 3 lives
+- [x] When 'Start 1 player game' or 'Start 2 player game' is chosen,
+  and before every level, the 'Start level' screen is shown for 3 seconds. It is mostly black,
   without music, and shows:
-    - [ ] which player is playing
-    - [ ] how many lives the player has left
-    - [ ] which level, as in a famous platform game:
+    - [x] which player is playing
+    - [x] how many lives the player has left
+    - [x] which level, as in a famous platform game:
       world and level within the world, e.g. 2-1 is the fifth level
-- [ ] The level start screen is also shown after a player has died.
+- [x] The level start screen is also shown after a player has died.
   With two players, the other player then plays:
   if player 1 just died, player 2 plays next
-- [ ] Whenever a player finishes a level and another player has lives left,
+- [x] Whenever a player finishes a level and another player has lives left,
   the level start screen is shown for the other player
-- [ ] When a player without lives left dies, a 'Game Over' screen is shown.
+- [x] When a player without lives left dies, a 'Game Over' screen is shown.
   It shows which player died, and that for this player the game is over,
   and plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes
-- [ ] When the 'Game Over' screen closes and no other player has lives left,
+- [x] When the 'Game Over' screen closes and no other player has lives left,
   the game goes back to the main menu.
   Else, the level start screen is shown for the other player
 - [x] When the player touches a (moving) star, the star disappears
