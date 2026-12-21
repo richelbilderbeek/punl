@@ -32,6 +32,7 @@ cargo
 com
 crate
 dimensionally
+enums
 ffmpeg
 github
 goatcounter
@@ -49,6 +50,7 @@ richelbilderbeek
 rustdoc
 spellchecker
 src
+structs
 svg
 tarpaulin
 tileset
