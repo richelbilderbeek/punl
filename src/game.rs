@@ -1476,8 +1476,8 @@ mod tests {
     fn markers_are_removed_from_the_played_level() {
         let app = play(&small_level());
         let level = &app.world().resource::<CurrentLevel>().0;
-        assert!(level.find(Tile::PlayerStart).is_empty());
-        assert!(level.find(Tile::WalkEnemy).is_empty());
+        assert_eq!(level.find(Tile::PlayerStart), [] as [(usize, usize); 0]);
+        assert_eq!(level.find(Tile::WalkEnemy), [] as [(usize, usize); 0]);
     }
 
     #[test]

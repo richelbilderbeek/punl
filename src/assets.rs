@@ -100,13 +100,6 @@ pub fn track_period() -> f32 {
     2.0 * TRACK_DASH
 }
 
-/// The player's image, with its track moved along the outline over a distance.
-/// A positive distance moves the track clockwise
-#[must_use]
-pub fn player_track_svg(distance: f32) -> String {
-    track_svg(PLAYER_SVG, distance)
-}
-
 /// An image with a track, with its track moved along the outline over a distance.
 /// A positive distance moves the track clockwise
 ///
@@ -140,9 +133,7 @@ pub fn track_svg(source: &str, distance: f32) -> String {
 
 /// The length of the lines of an SVG path element, of which the path data has only M and L
 fn path_length(element: &str) -> f32 {
-    let Some(data) = element.split(" d=\"").nth(1) else {
-        return f32::INFINITY;
-    };
+    let data = element.split(" d=\"").nth(1).unwrap_or_default();
     let numbers: Vec<f32> = data
         .split('"')
         .next()
@@ -151,9 +142,10 @@ fn path_length(element: &str) -> f32 {
         .split_whitespace()
         .filter_map(|number| number.parse().ok())
         .collect();
-    numbers
-        .chunks_exact(2)
-        .map(|pair| Vec2::new(pair[0], pair[1]))
+    let (pairs, _) = numbers.as_chunks::<2>();
+    pairs
+        .iter()
+        .map(|&[x, y]| Vec2::new(x, y))
         .collect::<Vec<_>>()
         .windows(2)
         .map(|pair| pair[0].distance(pair[1]))
@@ -767,8 +759,14 @@ mod tests {
             }
         }
         // The balloon is as wide as a block
-        let width = segments.iter().map(|segment| segment.start.x).fold(f32::MIN, f32::max)
-            - segments.iter().map(|segment| segment.start.x).fold(f32::MAX, f32::min);
+        let width = segments
+            .iter()
+            .map(|segment| segment.start.x)
+            .fold(f32::MIN, f32::max)
+            - segments
+                .iter()
+                .map(|segment| segment.start.x)
+                .fold(f32::MAX, f32::min);
         assert!(width > 0.8 * 0.5, "{width}");
     }
 

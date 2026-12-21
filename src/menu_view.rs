@@ -60,7 +60,7 @@ mod tests {
             }
             app.update();
             let before = enemy_positions(&mut app);
-            assert!(!before.is_empty());
+            assert_ne!(before, [] as [Vec2; 0]);
             for _ in 0..30 {
                 app.update();
             }

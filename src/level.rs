@@ -478,7 +478,7 @@ mod tests {
         let mut level = Level::new(3, 2);
         level.set_tile(3, 0, Tile::Brick);
         level.set_tile(0, 2, Tile::Brick);
-        assert!(level.find(Tile::Brick).is_empty());
+        assert_eq!(level.find(Tile::Brick), [] as [(usize, usize); 0]);
         assert_eq!(level.tile(-1, 0), Tile::Empty);
         assert_eq!(level.tile(0, -1), Tile::Empty);
         assert_eq!(level.tile(3, 0), Tile::Empty);
@@ -497,7 +497,7 @@ mod tests {
     fn level_1_has_one_player_start() {
         let level = Level::load(level_path(1)).unwrap();
         assert_eq!(level.find(Tile::PlayerStart).len(), 1);
-        assert!(!level.find(Tile::WalkEnemy).is_empty());
+        assert_ne!(level.find(Tile::WalkEnemy), [] as [(usize, usize); 0]);
         assert_eq!(level.tile(0, 14), Tile::Ground);
     }
 
@@ -660,10 +660,16 @@ mod tests {
     #[test]
     fn level_1_has_no_pipes_with_an_enemy_and_level_2_has() {
         let level_1 = Level::load(level_path(1)).unwrap();
-        assert!(level_1.find(Tile::EnemyPipeTopLeft).is_empty());
-        assert!(!level_1.find(Tile::PipeTopLeft).is_empty());
+        assert_eq!(
+            level_1.find(Tile::EnemyPipeTopLeft),
+            [] as [(usize, usize); 0]
+        );
+        assert_ne!(level_1.find(Tile::PipeTopLeft), [] as [(usize, usize); 0]);
         let level_2 = Level::load(level_path(2)).unwrap();
-        assert!(!level_2.find(Tile::EnemyPipeTopLeft).is_empty());
+        assert_ne!(
+            level_2.find(Tile::EnemyPipeTopLeft),
+            [] as [(usize, usize); 0]
+        );
     }
 
     /// Tests R7.4: There are 14 enemies, based on the enemies of a famous platform game

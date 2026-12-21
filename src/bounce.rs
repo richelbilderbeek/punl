@@ -48,6 +48,16 @@ fn role(walk_enemy: bool, enemy: Option<&Enemy>, item: bool) -> Option<Role> {
     )
 }
 
+/// The share of the overlap that a sprite moves away, when it bumps into another:
+/// walking enemies both move half of it, an item moves all of it, an enemy none of it
+fn share(role: Role, other: Role) -> f32 {
+    match (role, other) {
+        (Role::Walker, Role::Walker) => 0.5,
+        (Role::Item, Role::Walker | Role::Enemy) => 1.0,
+        _ => 0.0,
+    }
+}
+
 /// How far a body must move sideways to no longer overlap another, and in which direction
 fn push(body: &Body, other: &Body) -> Option<(f32, f32)> {
     if !body.overlaps(other) {
@@ -95,12 +105,7 @@ fn bounce(
         let (Some(role_a), Some(role_b)) = roles else {
             continue;
         };
-        let (share_a, share_b) = match (role_a, role_b) {
-            (Role::Walker, Role::Walker) => (0.5, 0.5),
-            (Role::Item, Role::Walker | Role::Enemy) => (1.0, 0.0),
-            (Role::Walker | Role::Enemy, Role::Item) => (0.0, 1.0),
-            _ => continue,
-        };
+        let (share_a, share_b) = (share(role_a, role_b), share(role_b, role_a));
         let Some((away, overlap)) = push(&a.0, &b.0) else {
             continue;
         };
@@ -198,6 +203,12 @@ mod tests {
             &assets,
             Vec2::new(6.5 * TILE_SIZE, 2.5 * TILE_SIZE),
         );
+        // An extra life bounces back too
+        crate::game::spawn_extra_life(
+            &mut app.world_mut().commands(),
+            &assets,
+            Vec2::new(5.5 * TILE_SIZE, 2.5 * TILE_SIZE),
+        );
         app.world_mut().flush();
         // The player is far away, so that it does not take the cross
         crate::game::tests_support::set_player(
@@ -206,6 +217,7 @@ mod tests {
             Vec2::ZERO,
         );
         let mut bounced = false;
+        let mut extra_life_bounced = false;
         for _ in 0..90 {
             app.update();
             let (cross, direction) = {
@@ -217,7 +229,15 @@ mod tests {
             let enemy = *query.single(app.world()).unwrap();
             assert!(!cross.overlaps(&enemy));
             bounced |= direction < 0.0;
+            let mut query = app.world_mut().query::<(&Body, &ExtraLife)>();
+            let (extra_life, extra_life_direction) = query
+                .single(app.world())
+                .map(|(body, extra_life)| (*body, extra_life.direction))
+                .unwrap();
+            assert!(!extra_life.overlaps(&enemy));
+            extra_life_bounced |= extra_life_direction < 0.0;
         }
         assert!(bounced);
+        assert!(extra_life_bounced);
     }
 }
