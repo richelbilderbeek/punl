@@ -9,7 +9,7 @@ The screenshots are taken with `scripts/take_screenshots.sh`.
 
 Changes:
 
-- Before every level, the 'Start level' screen shows the player, the lives left and the level
+- Before every level, the 'Start level' screen shows the player's sprite, the player, the lives left and the level
 - Players start with 3 lives. With two players, the players take turns
 - When a player without lives left dies, the 'Game Over' screen is shown, with sad music
 - A star makes the player invincible for 10 seconds
