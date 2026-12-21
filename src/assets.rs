@@ -528,4 +528,50 @@ mod tests {
             }
         }
     }
+
+    /// The enemies, which are not used yet
+    const ENEMIES: [&str; 13] = [
+        "shell_enemy",
+        "beetle_enemy",
+        "flying_shell_enemy",
+        "plant_enemy",
+        "hammer_enemy",
+        "cloud_enemy",
+        "spike_enemy",
+        "fish_enemy",
+        "squid_enemy",
+        "bullet_enemy",
+        "lava_ball_enemy",
+        "fire_bar_enemy",
+        "boss_enemy",
+    ];
+
+    #[test]
+    fn enemies_are_blocky_with_darker_vertical_lines_and_darker_than_blocks() {
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        // The lighter color of every block
+        let block_brightness = tileset
+            .split("<g ")
+            .skip(1)
+            .filter(|group| group.contains("class=\"horizontal\""))
+            .map(|group| brightness(&attribute_values(group, "stroke")[1]))
+            .fold(f32::MAX, f32::min);
+        for enemy in ENEMIES {
+            let svg = std::fs::read_to_string(format!("assets/sprites/{enemy}.svg")).unwrap();
+            let strokes = attribute_values(&svg, "stroke");
+            let (vertical, horizontal) = (&strokes[0], &strokes[1]);
+            assert!(brightness(vertical) < brightness(horizontal), "{enemy}");
+            assert!(brightness(horizontal) < block_brightness, "{enemy}");
+            for path in attribute_values(&svg, "d") {
+                for line in path.split('M').filter(|line| !line.trim().is_empty()) {
+                    let numbers: Vec<f32> = line
+                        .replace('L', " ")
+                        .split_whitespace()
+                        .map(|number| number.parse().unwrap())
+                        .collect();
+                    assert!(numbers[0] == numbers[2] || numbers[1] == numbers[3]);
+                }
+            }
+        }
+    }
 }
