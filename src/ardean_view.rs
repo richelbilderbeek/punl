@@ -268,6 +268,11 @@ pub fn view_radii(zoom: f32) -> (f32, f32) {
     (outer - thickness, outer)
 }
 
+/// The inner and outer radius of the Ardean View of a small or big player
+pub fn view_radii_of(zoom: f32, _big: bool) -> (f32, f32) {
+    view_radii(zoom)
+}
+
 /// A ring of colored segments, centered at the origin
 pub fn ring_mesh(colors: &[Color], inner_radius: f32, outer_radius: f32) -> Mesh {
     let mut positions = Vec::new();
@@ -481,6 +486,15 @@ mod tests {
         let (zoomed_inner, zoomed_outer) = view_radii(2.0);
         assert_eq!(zoomed_outer, 2.0 * outer);
         assert!((zoomed_outer - zoomed_inner - 2.0 * (outer - inner)).abs() < 0.001);
+    }
+
+    #[test]
+    fn the_view_of_a_big_player_is_twice_as_thick() {
+        let (inner, outer) = view_radii(1.0);
+        let (big_inner, big_outer) = view_radii_of(1.0, true);
+        assert_eq!(big_outer, outer);
+        assert!((big_outer - big_inner - 2.0 * (outer - inner)).abs() < 0.001);
+        assert_eq!(view_radii_of(1.0, false), (inner, outer));
     }
 
     #[test]
