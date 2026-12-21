@@ -1918,6 +1918,32 @@ mod tests {
     }
 
     #[test]
+    fn player_2_is_drawn_as_drabk() {
+        let mut app = play(&small_level());
+        let mut players = Players::new(2);
+        players.next();
+        app.world_mut().insert_resource(players);
+        app.update();
+        let frames = app.world().resource::<GameAssets>().player_2_frames.clone();
+        assert_eq!(frames.len(), crate::assets::TRACK_FRAMES);
+        assert!(frames.contains(&player_image(&mut app)));
+        // A solid player 2 is drawn as a solid Drabk
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        app.world_mut().entity_mut(player).insert(Solid);
+        app.update();
+        let frames = app
+            .world()
+            .resource::<GameAssets>()
+            .player_2_solid_frames
+            .clone();
+        assert!(frames.contains(&player_image(&mut app)));
+    }
+
+    #[test]
     fn holding_the_run_key_moves_the_player_faster() {
         let walked = {
             let mut app = play(&small_level());

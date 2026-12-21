@@ -50,6 +50,9 @@ pub struct GameAssets {
     pub extra_life_sound: Handle<AudioSource>,
     /// The animation frames of player 1, filled in, with its moving outline
     pub player_solid_frames: Vec<Handle<Image>>,
+    /// The animation frames of player 2, Drabk, and of Drabk filled in
+    pub player_2_frames: Vec<Handle<Image>>,
+    pub player_2_solid_frames: Vec<Handle<Image>>,
     /// The song played when the player died
     pub death_music: Handle<AudioSource>,
     /// The sound played when the player is hit, yet invincible
@@ -190,6 +193,8 @@ pub fn load_assets(
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
         player_solid_frames: track_frames(2, &mut images),
+        player_2_frames: Vec::new(),
+        player_2_solid_frames: Vec::new(),
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),
