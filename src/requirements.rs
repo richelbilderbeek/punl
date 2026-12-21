@@ -427,4 +427,34 @@ mod tests {
         assert!(read("docs/requirements.md").contains("](sprites/level_maps.svg)"));
         assert!(read("scripts/copy_assets_to_website.py").contains("def level_maps"));
     }
+
+    /// Tests R19.15: The 'Editing levels' page has a table of the levels, and one of the levels
+    /// of the menu screens
+    #[test]
+    fn the_editing_levels_page_shows_every_level() {
+        let text = read("docs/editing_levels.md");
+        assert!(text.contains("| Filename | Level |"));
+        let names = (1..=crate::level::LEVEL_COUNT)
+            .map(|number| format!("level_{number}"))
+            .chain(crate::level::MENU_LEVELS.iter().map(|name| (*name).to_string()));
+        for name in names {
+            let row = format!(
+                "| [`{name}.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/{name}.tmx) | ![{name}](sprites/levels/{name}.svg) |"
+            );
+            assert!(text.contains(&row), "{row}");
+        }
+        assert!(read("scripts/copy_assets_to_website.py").contains("docs/sprites/levels"));
+    }
+
+    /// Tests R19.16: The order of the pages of the website is: 'Home', 'How to play',
+    /// 'Screenshots', 'FAQ', then the other pages
+    #[test]
+    fn the_pages_of_the_website_are_in_order() {
+        let config = read("zensical.toml");
+        let position = |page: &str| config.find(&format!("{{ \"{page}\" = ")).unwrap();
+        let pages = ["Home", "How to play", "Screenshots", "FAQ", "Editing levels"];
+        for pair in pages.windows(2) {
+            assert!(position(pair[0]) < position(pair[1]), "{pair:?}");
+        }
+    }
 }
