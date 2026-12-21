@@ -5,6 +5,38 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: outlines at any angle, and numbered requirements
+
+Changes:
+
+- Enemies, players and items are outlines at any angle, darker when steeper.
+  Walking enemies have a moving outline
+- Walking enemies bounce back from each other, and items bounce back from enemies
+- The main menu shows the keys of its items, twice as big, and has only one hint
+- The journey goes eastwards, from Vanizla to Kollosh
+- Every requirement has a number and is tested by one test
+- The game builds and runs without warnings, and follows Clippy in the pedantic setting
+
+The main menu:
+
+![The main menu](screenshots/2026-12-21_outlines_and_requirements/menu.png)
+
+The 'Start level' screen:
+
+![The 'Start level' screen](screenshots/2026-12-21_outlines_and_requirements/level_start.png)
+
+The 'About' screen:
+
+![The 'About' screen](screenshots/2026-12-21_outlines_and_requirements/about.png)
+
+Items, in debug mode:
+
+![Items](screenshots/2026-12-21_outlines_and_requirements/items.png)
+
+Enemies, in debug mode:
+
+![Enemies](screenshots/2026-12-21_outlines_and_requirements/enemies.png)
+
 ## 2026-12-21: the journey from Vanizla to Kollosh
 
 Changes:

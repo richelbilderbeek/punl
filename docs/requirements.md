@@ -360,3 +360,4 @@ Requirements that are no longer needed are removed.
 - [x] R14.2: Releases `v0.1` to `v0.9`
 - [x] R14.3: The version of the game in `Cargo.toml` matches the latest release,
   which the release workflow checks
+- [ ] R14.4: Release `v0.10`
