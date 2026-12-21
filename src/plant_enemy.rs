@@ -154,7 +154,7 @@ mod tests {
         );
         assert_eq!(
             plant.center(50.0),
-            Vec2::new(50.0, 100.0 + PLANT_HEIGHT / 2.0)
+            Vec2::new(50.0, 100.0 + PLANT_HEIGHT / 2.0 - PLANT_SINK)
         );
         run(&mut plant, PLANT_UP_SECONDS + 0.1, false);
         assert_eq!(plant.phase, PlantPhase::Lowering);

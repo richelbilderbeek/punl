@@ -5,6 +5,29 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: controls, plants, running and zoom keys
+
+Changes:
+
+- The main menu has a 'Controls' item, to set the keys for left, right, up, down, jump and run
+- Left Shift runs, 1.5 times as fast as walking
+- Plants live in pipes with an enemy, and come out every few seconds
+- The Ardean View of a big player is twice as thick
+- F2 zooms in and F3 zooms out
+- The 'Start level' and 'Game Over' screens show the player's sprite
+
+The 'Controls' screen:
+
+![The 'Controls' screen](screenshots/2026-12-21_controls_and_plants/controls.png)
+
+Level 2, with a plant out of its pipe at the right, in debug mode:
+
+![A plant out of its pipe](screenshots/2026-12-21_controls_and_plants/level_2.png)
+
+The menu, with the 'Controls' item:
+
+![The menu with 'Controls'](screenshots/2026-12-21_controls_and_plants/menu.png)
+
 ## 2026-12-21: the 'Start level' and 'Game Over' screens
 
 Changes:
