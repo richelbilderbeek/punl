@@ -174,7 +174,8 @@ pub enum Contact {
 pub fn contact(player: &Body, enemy: &Body) -> Contact {
     if !player.overlaps(enemy) {
         Contact::None
-    } else if player.velocity.y < 0.0 && player.position.y > enemy.position.y {
+    } else if player.velocity.y < 0.0 && player.position.y - player.size.y / 2.0 > enemy.position.y
+    {
         Contact::Stomp
     } else {
         Contact::Hurt

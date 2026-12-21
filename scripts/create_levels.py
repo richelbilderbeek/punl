@@ -27,6 +27,7 @@ EMPTY, GROUND, BRICK, QUESTION, HARD_BLOCK = 0, 1, 2, 3, 4
 PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 5, 6, 7, 8
 PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, STAR_BLOCK, EXTRA_LIFE_BLOCK = 9, 10, 11, 12, 13, 14
 ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 15, 16, 17, 18
+SHELL_ENEMY, BEETLE_ENEMY, FLYING_SHELL_ENEMY, SPIKE_ENEMY = 19, 20, 21, 22
 
 # The rows of the ground: the player walks on row 13, standing in row 12
 GROUND_ROW = 13
@@ -109,7 +110,7 @@ class Level:
 
     def to_tmx(self):
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 18
+        tile_count = 22
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -140,10 +141,23 @@ def blocks_in_the_air(level, rng, column, row):
 
 
 def enemies(level, rng, first, last, row=GROUND_ROW - 1, chance=0.35):
-    """Walk enemies on empty places with ground under them"""
+    """Enemies on empty places with ground under them, of the kinds of the level"""
     for column in range(first, last, 6):
         if rng.random() < chance and level.get(column, row) == EMPTY and level.get(column, row + 1) != EMPTY:
-            level.set(column, row, WALK_ENEMY)
+            level.set(column, row, level.enemy_kind_random.choice(level.enemy_kinds))
+
+
+def enemy_kinds(number, kind):
+    """The kinds of enemies in a level, as in a famous platform game"""
+    world = (number - 1) // 4 + 1
+    if kind == "underground":
+        return [WALK_ENEMY, WALK_ENEMY, BEETLE_ENEMY]
+    if kind in ("overground", "treetops", "bridge", "water"):
+        kinds = [WALK_ENEMY, WALK_ENEMY, SHELL_ENEMY]
+        if world >= 3:
+            kinds.append(FLYING_SHELL_ENEMY)
+        return kinds
+    return [WALK_ENEMY]
 
 
 def overground(level, rng, length):
@@ -230,7 +244,7 @@ def treetops(level, rng, length):
         if rng.random() < 0.3 and new_top >= 10:
             blocks_in_the_air(level, rng, column + 1, new_top - 4)
         if rng.random() < 0.4 and width >= 5:
-            level.set(column + width // 2, new_top - 1, WALK_ENEMY)
+            level.set(column + width // 2, new_top - 1, level.enemy_kind_random.choice(level.enemy_kinds))
         top = new_top
         column += width
     level.ground(length - 14, length - 1)
@@ -325,6 +339,9 @@ def create_level(number):
     kind, length = LEVELS[number]
     rng = random.Random(number)
     level = Level(length + WIDTH_OF_FINISH)
+    level.enemy_kinds = enemy_kinds(number, kind)
+    # A random generator of its own, so that the kinds of enemies do not change the level
+    level.enemy_kind_random = random.Random(100 + number)
     KINDS[kind](level, rng, length)
     # Every level has a question block near the start
     level.set(10, 9, QUESTION)

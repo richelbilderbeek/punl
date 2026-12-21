@@ -394,6 +394,60 @@ def enemy_svg(vertical_color, horizontal_color, rows):
     return svg(f"{width:g}", f"{height:g}", body)
 
 
+# The shells of the enemies that hide in their shell after being jumped on:
+# a blocky dome, in the colors of the enemy
+SHELLS = {
+    "shell_enemy_shell": ("shell_enemy", [
+        "..####..",
+        ".######.",
+        "########",
+        "########",
+        "########",
+    ]),
+    "beetle_enemy_shell": ("beetle_enemy", [
+        "...##...",
+        ".######.",
+        "########",
+        "########",
+        "########",
+    ]),
+}
+
+# The enemies that can be put in a level have a tile in the tileset, that marks where they start
+ENEMY_TILES = ["shell_enemy", "beetle_enemy", "flying_shell_enemy", "spike_enemy"]
+
+
+def enemy_tile(name):
+    """The tile of an enemy: its outline, made smaller to fit in a tile"""
+    vertical_color, horizontal_color, rows = ENEMIES[name]
+    cells = without_holes(rows)
+    width = max(len(row) for row in rows)
+    cell_size = 14 / max(width, len(rows))
+    # Center the enemy in the tile
+    x_offset = 1 + (14 - width * cell_size) / 2
+    y_offset = 1 + (14 - len(rows) * cell_size) / 2
+    horizontal, vertical = cells_outline(cells, cell_size, 0)
+
+    def moved(path):
+        """Move every point of a path by the offsets"""
+        parts = path.split()
+        result = []
+        for index, part in enumerate(parts):
+            command, number = part[0] if part[0] in "ML" else "", part.lstrip("ML")
+            offset = x_offset if (index % 2 == 0) else y_offset
+            result.append(f"{command}{float(number) + offset:.3g}")
+        return " ".join(result)
+
+    shapes = (
+        f'<path class="horizontal" stroke="{horizontal_color}" d="{moved(horizontal)}"/>'
+        f'<path class="vertical" d="{moved(vertical)}"/>'
+    )
+    return (name, vertical_color, shapes)
+
+
+TILES.extend(enemy_tile(name) for name in ENEMY_TILES)
+
+
 def write(path, text):
     with open(path, "w") as file:
         file.write(text)
@@ -423,6 +477,9 @@ def main():
     player_2_solid = f'<g fill="#187018">{PLAYER}</g>\n' + with_track(PLAYER, ("#20c020", "#c0ffc0"))
     write("assets/sprites/player_2_solid.svg", svg(SIZE, SIZE, player_2_solid))
     for name, (vertical_color, horizontal_color, rows) in ENEMIES.items():
+        write(f"assets/sprites/{name}.svg", enemy_svg(vertical_color, horizontal_color, rows))
+    for name, (enemy, rows) in SHELLS.items():
+        vertical_color, horizontal_color, _ = ENEMIES[enemy]
         write(f"assets/sprites/{name}.svg", enemy_svg(vertical_color, horizontal_color, rows))
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ pub mod ardean_view;
 pub mod assets;
 pub mod controls;
 pub mod debug;
+pub mod enemies;
 pub mod game;
 pub mod game_over;
 pub mod game_won;
@@ -42,6 +43,7 @@ impl Plugin for GamePlugin {
                 level_start::LevelStartPlugin,
                 game_over::GameOverPlugin,
                 controls::ControlsPlugin,
+                enemies::EnemiesPlugin,
                 debug::DebugPlugin,
                 music::MusicPlugin,
                 ardean_view::ArdeanViewPlugin,

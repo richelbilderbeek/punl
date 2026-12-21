@@ -47,6 +47,7 @@ pub enum Thing {
     FireFlower,
     ExtraLife,
     PlantEnemy,
+    Enemy(crate::enemies::EnemyKind),
 }
 
 /// The color of the outline of a side of a thing, as in its image
@@ -58,6 +59,10 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
         Thing::FireFlower => FIRE_FLOWER_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Shell) => SHELL_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Beetle) => BEETLE_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::FlyingShell) => FLYING_SHELL_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Spike) => SPIKE_ENEMY_SVG,
     };
     outline_color(svg.split("<g ").nth(1)?, side)
 }
@@ -85,6 +90,12 @@ const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
 
 /// The cross item, from which the color of crosses is read
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
+
+/// The walking enemies, from which their colors are read
+const SHELL_ENEMY_SVG: &str = include_str!("../assets/sprites/shell_enemy.svg");
+const BEETLE_ENEMY_SVG: &str = include_str!("../assets/sprites/beetle_enemy.svg");
+const FLYING_SHELL_ENEMY_SVG: &str = include_str!("../assets/sprites/flying_shell_enemy.svg");
+const SPIKE_ENEMY_SVG: &str = include_str!("../assets/sprites/spike_enemy.svg");
 
 /// The plant_enemy, from which the colors of plants are read
 const PLANT_ENEMY_SVG: &str = include_str!("../assets/sprites/plant_enemy.svg");
@@ -346,6 +357,7 @@ fn update_ardean_view(
     fire_flowers: Query<&Body, (With<FireFlower>, Without<Player>)>,
     extra_lives: Query<&Body, (With<ExtraLife>, Without<Player>)>,
     plants: Query<(&Body, &crate::plant_enemy::PlantEnemy), Without<Player>>,
+    enemies: Query<(&Body, &crate::enemies::Enemy), Without<Player>>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -374,6 +386,11 @@ fn update_ardean_view(
                         .exposed(body.position.x)
                         .map(|exposed| (exposed.position, Thing::PlantEnemy))
                 }))
+                .chain(
+                    enemies
+                        .iter()
+                        .map(|(body, enemy)| (body.position, Thing::Enemy(enemy.kind))),
+                )
                 .collect();
             let colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
             for (mesh, mut transform) in &mut views {
@@ -766,6 +783,18 @@ mod tests {
             .unwrap()
             .to_srgba();
         assert!(red.red == 1.0 && red.green < 0.3);
+    }
+
+    #[test]
+    fn sees_walking_enemies_in_their_colors() {
+        let mut colors = std::collections::HashSet::new();
+        for kind in crate::enemies::EnemyKind::ALL {
+            let vertical = thing_color(Thing::Enemy(kind), Side::Vertical).unwrap();
+            let horizontal = thing_color(Thing::Enemy(kind), Side::Horizontal).unwrap();
+            assert_ne!(vertical, horizontal);
+            colors.insert(format!("{vertical:?}"));
+        }
+        assert_eq!(colors.len(), 4);
     }
 
     #[test]

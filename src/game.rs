@@ -5,6 +5,7 @@ use crate::app_state::{AppState, escape_to_menu, screen};
 use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of, track_frame};
 use crate::controls::{Action, KeyBindings};
 use crate::debug::DebugMode;
+use crate::enemies::{EnemyKind, enemies_in, spawn_enemy};
 use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path};
 use crate::level_start::go_to_level_of;
 use crate::music::Music;
@@ -303,6 +304,15 @@ fn setup_level(
             Transform::from_translation(tile_center(&level, column, row).extend(1.0)),
         ));
         level.set_tile(column, row, Tile::Empty);
+    }
+    for (kind, position) in enemies_in(&level) {
+        let enemy = spawn_enemy(&mut commands, &assets, kind, position);
+        commands.entity(enemy).insert(ChildOf(regular_view));
+    }
+    for kind in EnemyKind::ALL {
+        for (column, row) in level.find(kind.tile()) {
+            level.set_tile(column, row, Tile::Empty);
+        }
     }
     for (x, pipe_top) in plants_in(&level) {
         let plant = PlantEnemy::new(pipe_top);
@@ -1116,6 +1126,37 @@ fn zoom(
                 orthographic.scale = zoomed(orthographic.scale, false);
             }
         }
+    }
+}
+
+/// Helpers for the tests of other modules
+#[cfg(test)]
+pub mod tests_support {
+    use super::*;
+
+    /// A flat level of 40 columns, with ground at rows 13 and 14,
+    /// and the player starting at column 2, row 12
+    pub fn flat_level() -> Level {
+        let mut level = Level::new(40, 15);
+        for column in 0..40 {
+            level.set_tile(column, 13, Tile::Ground);
+            level.set_tile(column, 14, Tile::Ground);
+        }
+        level.set_tile(2, 12, Tile::PlayerStart);
+        level
+    }
+
+    /// Put the player somewhere, moving at a velocity
+    pub fn set_player(app: &mut App, position: Vec2, velocity: Vec2) {
+        let mut query = app.world_mut().query_filtered::<&mut Body, With<Player>>();
+        let mut body = query.single_mut(app.world_mut()).unwrap();
+        body.position = position;
+        body.velocity = velocity;
+    }
+
+    /// Has the player died?
+    pub fn died(app: &App) -> bool {
+        app.world().get_resource::<Death>().is_some()
     }
 }
 

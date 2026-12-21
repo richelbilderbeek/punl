@@ -23,6 +23,12 @@ pub struct GameAssets {
     pub extra_life: Handle<Image>,
     /// The plant_enemy, that lives in a pipe with an enemy
     pub plant_enemy: Handle<Image>,
+    pub shell_enemy: Handle<Image>,
+    pub shell_enemy_shell: Handle<Image>,
+    pub beetle_enemy: Handle<Image>,
+    pub beetle_enemy_shell: Handle<Image>,
+    pub flying_shell_enemy: Handle<Image>,
+    pub spike_enemy: Handle<Image>,
     /// The sound played when a player that is invincible by a star kills an enemy
     pub star_kill_sound: Handle<AudioSource>,
     /// The music played while the player is invincible by a star
@@ -152,6 +158,12 @@ pub fn load_assets(
         fire_flower: asset_server.load("sprites/fire_flower.svg"),
         extra_life: asset_server.load("sprites/extra_life.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
+        shell_enemy: asset_server.load("sprites/shell_enemy.svg"),
+        shell_enemy_shell: asset_server.load("sprites/shell_enemy_shell.svg"),
+        beetle_enemy: asset_server.load("sprites/beetle_enemy.svg"),
+        beetle_enemy_shell: asset_server.load("sprites/beetle_enemy_shell.svg"),
+        flying_shell_enemy: asset_server.load("sprites/flying_shell_enemy.svg"),
+        spike_enemy: asset_server.load("sprites/spike_enemy.svg"),
         star_kill_sound: asset_server.load("sounds/star_kill.ogg"),
         star_power_music: asset_server.load("music/star_power.ogg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
@@ -593,7 +605,10 @@ mod tests {
         let block_brightness = tileset
             .split("<g ")
             .skip(1)
-            .filter(|group| group.contains("class=\"horizontal\"") && !group.contains("walk_enemy"))
+            .filter(|group| {
+                group.contains("class=\"horizontal\"")
+                    && !group.split('"').nth(1).unwrap().ends_with("_enemy")
+            })
             .map(|group| brightness(&attribute_values(group, "stroke")[1]))
             .fold(f32::MAX, f32::min);
         for enemy in ENEMIES {
