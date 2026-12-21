@@ -57,6 +57,7 @@ svg
 tarpaulin
 tileset
 tmx
+toc
 westwards
 xd
 xvfb
