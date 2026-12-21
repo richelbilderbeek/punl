@@ -37,7 +37,8 @@ The requirements of these requirements.
 - [x] R1.11: There are no coins: they are not relevant to this game
 - [x] R1.12: The game can be played online, on the website.
   A script converts the game to WebAssembly, which Bevy supports.
-  Clicking 'Play online' opens the game on a page of its own, in a new tab
+  The home page of the website has the link 'Play online', right after the description of the game,
+  that opens the game on a page of its own, in a new tab. There is no 'Play online' page
 - [x] R1.13: The game finds its levels wherever it is started from, as it finds its images
 - [x] R1.15: The game builds cleanly: building the game and its tests gives no warnings.
   The CI script that checks the build fails on a warning
