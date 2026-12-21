@@ -296,6 +296,7 @@ Requirements that are no longer needed are removed.
 - [x] A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
 - [x] Releases `v0.1`, `v0.2`, `v0.3`, `v0.4`, `v0.5` and `v0.6`
-- [ ] Release `v0.7`
+- [x] Release `v0.7`
+- [ ] Release `v0.8`
 - [x] The version of the game in `Cargo.toml` matches the latest release,
   which the release workflow checks

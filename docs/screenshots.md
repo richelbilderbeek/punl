@@ -12,14 +12,27 @@ Changes:
 - Every menu screen has its own level, seen in the same Ardean View as the game,
   by an invisible character that flies in the middle.
   As in the game, the regular view is only shown in debug mode
+- The menu screens have no enemies outside their level
+- In the main menu, the players are in the center of the Ardean View,
+  with the title above them and the buttons below them
+- In Tiled, the tiles show what they will be in the game, see 'Editing levels'
+- The website counts its visitors with GoatCounter
 
 The main menu:
 
 ![The main menu](screenshots/2026-12-21_menu_levels/menu.png)
 
+The main menu, for a 2 player game:
+
+![The main menu for a 2 player game](screenshots/2026-12-21_menu_levels/menu_2_players.png)
+
 The main menu in debug mode, showing its level:
 
 ![The main menu in debug mode](screenshots/2026-12-21_menu_levels/menu_enter.png)
+
+The 'About' screen:
+
+![The 'About' screen](screenshots/2026-12-21_menu_levels/about.png)
 
 The 'Controls' screen, with a pipe with a plant_enemy at the bottom right:
 
