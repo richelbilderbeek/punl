@@ -372,7 +372,11 @@ mod tests {
     /// Tests R13.13: The 'Documentation' page shows a class diagram of all structs and enums
     #[test]
     fn the_documentation_page_shows_a_class_diagram() {
-        assert!(read("docs/documentation.md").contains("classDiagram"));
+        let page = read("docs/documentation.md");
+        assert!(page.contains("classDiagram"));
+        // The class diagram is big: no side bars, and it scrolls sideways
+        assert!(page.starts_with("---\nhide:\n  - navigation\n  - toc\n---\n"));
+        assert!(read("docs/stylesheets/theme.css").contains(".md-typeset .mermaid svg"));
         assert!(read(".github/workflows/deploy_website.yml").contains("create_class_diagram.py"));
     }
 

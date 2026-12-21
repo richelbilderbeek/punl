@@ -6,7 +6,6 @@ The diagram shows all structs and enums of the game, per module, and their relat
 - a type that has another type in it (as a field, or in a variant of an enum)
 - a type that implements a trait, such as a Bevy `Plugin`
 
-Rust has no inheritance: implementing a trait is the closest to it.
 Components and resources of Bevy are marked as such.
 The diagram is put in docs/documentation.md, between the two markers.
 The CI script that builds the website runs this, after every change.

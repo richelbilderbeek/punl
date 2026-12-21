@@ -344,7 +344,8 @@ Requirements that are no longer needed are removed.
 - [x] R13.12: The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
 - [x] R13.13: The 'Documentation' page shows a class diagram of all structs and enums, per module,
   with how these relate: a type that has another type in it, and a type that implements a trait
-  (Rust has no inheritance). It is updated by the CI script that builds the website
+  It is updated by the CI script that builds the website.
+  The class diagram is big: the page has no side bars, and the diagram scrolls sideways
 
 ## Release
 

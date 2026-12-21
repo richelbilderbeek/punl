@@ -11,7 +11,6 @@ all types, functions and methods, per module.
 All structs and enums, per module, and how these relate:
 a type that has another type in it (`*--`),
 and a type that implements a trait, such as a Bevy `Plugin` (`<|..`).
-Rust has no inheritance: implementing a trait is the closest to it.
 
 <!-- The class diagram starts here, created by scripts/create_class_diagram.py -->
 
