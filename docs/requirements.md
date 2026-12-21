@@ -85,8 +85,9 @@ Requirements that are no longer needed are removed.
   with yellow horizontal lines and red vertical lines. It stays put
 - [x] A small player cannot take a fire flower
 - [x] When a big player touches a fire flower, the player changes again:
-  the player stays big, and is drawn solid (filled in).
+  the player stays big, and is drawn solid (filled in), keeping its moving outline.
   No smaller version of the player is drawn inside its sprite.
+  Both players have a solid sprite: `player_1_solid.svg` and `player_2_solid.svg`
   In this state:
     - [ ] the player can shoot fire balls (not yet)
     - [x] when the player gets hit, the player becomes big
@@ -119,6 +120,8 @@ Requirements that are no longer needed are removed.
 - [ ] The level start screen is also shown after a player has died.
   With two players, the other player then plays:
   if player 1 just died, player 2 plays next
+- [ ] Whenever a player finishes a level and another player has lives left,
+  the level start screen is shown for the other player
 - [ ] When a player without lives left dies, a 'Game Over' screen is shown.
   It shows which player died, and that for this player the game is over,
   and plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes

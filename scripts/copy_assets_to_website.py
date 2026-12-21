@@ -24,7 +24,7 @@ def main():
     os.makedirs("docs/fonts", exist_ok=True)
     shutil.copy("assets/fonts/ArdeanFont.ttf", "docs/fonts/ArdeanFont.ttf")
     os.makedirs("docs/sprites/tiles", exist_ok=True)
-    for name in ["player_1", "player_1_solid", "player_2", "walk_enemy", "cross", "star", "fire_flower",
+    for name in ["player_1", "player_1_solid", "player_2", "player_2_solid", "walk_enemy", "cross", "star", "fire_flower",
     "shell_enemy", "beetle_enemy", "flying_shell_enemy", "plant_enemy", "hammer_enemy",
     "cloud_enemy", "spike_enemy", "fish_enemy", "squid_enemy", "bullet_enemy",
     "lava_ball_enemy", "fire_bar_enemy", "boss_enemy"]:

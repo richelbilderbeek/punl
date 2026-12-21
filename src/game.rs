@@ -360,10 +360,6 @@ pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2)
 #[derive(Component)]
 pub struct FireFlower;
 
-/// The filled-in player, drawn behind the outline of a player that has touched a fire flower
-#[derive(Component)]
-pub struct SolidPlayer;
-
 /// A player that has touched a fire flower is drawn solid, with its moving outline
 #[derive(Component)]
 pub struct Solid;
@@ -471,35 +467,21 @@ fn cross_contacts(
 }
 
 /// When a big player touches a fire flower, it is drawn solid:
-/// filled in, behind its outline, which does not turn. A small player cannot take a fire flower.
+/// filled in, with its moving outline. A small player cannot take a fire flower.
 /// A solid player only removes the fire flower.
 fn fire_flower_contacts(
     mut commands: Commands,
-    assets: Res<GameAssets>,
-    players: Query<(Entity, &Body), With<Player>>,
+    players: Query<(Entity, &Body, Has<Solid>), With<Player>>,
     fire_flowers: Query<(Entity, &Body), (With<FireFlower>, Without<Player>)>,
-    solid_players: Query<(), With<SolidPlayer>>,
 ) {
-    for (player_entity, player) in &players {
-        let mut has_solid_player = !solid_players.is_empty();
+    for (player_entity, player, solid) in &players {
         for (entity, fire_flower) in &fire_flowers {
             if !player.overlaps(fire_flower) || player.size.y <= TILE_SIZE {
                 continue;
             }
             commands.entity(entity).despawn();
-            if !has_solid_player {
-                has_solid_player = true;
-                commands.spawn((
-                    SolidPlayer,
-                    ChildOf(player_entity),
-                    Sprite {
-                        image: assets.player_solid.clone(),
-                        custom_size: Some(player.size),
-                        ..default()
-                    },
-                    // Behind the outline of the player
-                    Transform::from_xyz(0.0, 0.0, -0.1),
-                ));
+            if !solid {
+                commands.entity(player_entity).insert(Solid);
             }
         }
     }
@@ -533,13 +515,11 @@ fn move_walk_enemies(
 fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
-    mut players: Query<(Entity, &mut Body, &mut Sprite, Has<Invincible>), With<Player>>,
+    mut players: Query<(Entity, &mut Body, &mut Sprite, Has<Invincible>, Has<Solid>), With<Player>>,
     walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
-    solid_players: Query<Entity, With<SolidPlayer>>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
-    let has_solid_player = !solid_players.is_empty();
-    for (player_entity, mut player, mut sprite, invincible) in &mut players {
+    for (player_entity, mut player, mut sprite, invincible, solid) in &mut players {
         for (entity, walk_enemy) in &walk_enemies {
             match contact(&player, walk_enemy) {
                 Contact::Stomp => {
@@ -557,10 +537,8 @@ fn enemy_contacts(
                     // A solid player stops being solid,
                     // a big player becomes small again.
                     // Both are invincible for a while
-                    if has_solid_player {
-                        for solid_player in &solid_players {
-                            commands.entity(solid_player).despawn();
-                        }
+                    if solid {
+                        commands.entity(player_entity).remove::<Solid>();
                     } else {
                         player.size.y /= 2.0;
                         player.position.y -= player.size.y / 2.0;
@@ -733,13 +711,15 @@ fn sync_transforms(mut bodies: Query<(&Body, &mut Transform), Changed<Body>>) {
 fn drive_track(
     time: Res<Time>,
     assets: Res<GameAssets>,
-    mut tracks: Query<(&Body, &mut Track, &mut Sprite, Has<Cross>)>,
+    mut tracks: Query<(&Body, &mut Track, &mut Sprite, Has<Cross>, Has<Solid>)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (body, mut track, mut sprite, is_cross) in &mut tracks {
+    for (body, mut track, mut sprite, is_cross, is_solid) in &mut tracks {
         track.distance += body.velocity.x * delta_seconds;
         let frames = if is_cross {
             &assets.cross_frames
+        } else if is_solid {
+            &assets.player_solid_frames
         } else {
             &assets.player_frames
         };

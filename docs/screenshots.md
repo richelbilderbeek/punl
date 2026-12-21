@@ -5,6 +5,19 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: a solid player and the debug zoom
+
+Changes:
+
+- A player that took a fire flower is drawn solid, keeping its moving outline
+- Debug mode is zoomed out, so that the screen is about 20 blocks wide
+- Bricks disappear when bumped from below
+- 32 levels, played one after the other
+
+A solid player, between a fire flower and a jumping star, in debug mode:
+
+![A solid player, in debug mode](screenshots/2026-12-21_solid_player/items.png)
+
 ## 2026-12-21: a hint in the first menu
 
 Changes:

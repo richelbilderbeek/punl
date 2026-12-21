@@ -383,9 +383,11 @@ def main():
     write("assets/sprites/star.svg", svg(SIZE, SIZE, star))
     fire_flower = group(FIRE_FLOWER_COLOR, fire_flower_outline()).replace('stroke-width="1.5"', 'stroke-width="0.75"')
     write("assets/sprites/fire_flower.svg", svg(SIZE, SIZE, fire_flower))
-    # Player 1, filled in, drawn behind its track after taking a fire flower
-    player_1_solid = f'<g fill="#a01818" stroke="none">{PLAYER}</g>'
+    # The players, filled in, with their moving outline: as drawn after taking a fire flower
+    player_1_solid = f'<g fill="#a01818">{PLAYER}</g>\n' + with_track(PLAYER)
     write("assets/sprites/player_1_solid.svg", svg(SIZE, SIZE, player_1_solid))
+    player_2_solid = f'<g fill="#187018">{PLAYER}</g>\n' + with_track(PLAYER, ("#20c020", "#c0ffc0"))
+    write("assets/sprites/player_2_solid.svg", svg(SIZE, SIZE, player_2_solid))
     for name, (vertical_color, horizontal_color, rows) in ENEMIES.items():
         write(f"assets/sprites/{name}.svg", enemy_svg(vertical_color, horizontal_color, rows))
 

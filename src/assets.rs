@@ -19,8 +19,6 @@ pub struct GameAssets {
     pub star: Handle<Image>,
     /// The fire flower item
     pub fire_flower: Handle<Image>,
-    /// Player 1, filled in, as drawn after taking a fire flower
-    pub player_solid: Handle<Image>,
     /// The animation frames of player 1, filled in, with its moving outline
     pub player_solid_frames: Vec<Handle<Image>>,
     /// The song played when the player died
@@ -53,6 +51,9 @@ const PLAYER_SVG: &str = include_str!("../assets/sprites/player_1.svg");
 
 /// The image of the cross item, of which the outline looks like the track of a tank
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
+
+/// The image of player 1, filled in, with its moving outline
+const PLAYER_SOLID_SVG: &str = include_str!("../assets/sprites/player_1_solid.svg");
 
 /// The distance after which the track looks the same again, in pixels:
 /// a thick dash and a thin dash
@@ -101,10 +102,16 @@ fn draw_track_frames(source: &str) -> Vec<Image> {
 }
 
 /// The animation frames of the player and the cross, drawn only once
-static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 2]> =
-    std::sync::LazyLock::new(|| [draw_track_frames(PLAYER_SVG), draw_track_frames(CROSS_SVG)]);
+static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 3]> = std::sync::LazyLock::new(|| {
+    [
+        draw_track_frames(PLAYER_SVG),
+        draw_track_frames(CROSS_SVG),
+        draw_track_frames(PLAYER_SOLID_SVG),
+    ]
+});
 
-/// All animation frames of an image with a track: 0 is the player, 1 is the cross
+/// All animation frames of an image with a track:
+/// 0 is the player, 1 is the cross, 2 is the solid player
 fn track_frames(which: usize, images: &mut Assets<Image>) -> Vec<Handle<Image>> {
     TRACK_FRAME_IMAGES[which]
         .iter()
@@ -131,8 +138,7 @@ pub fn load_assets(
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
         star: asset_server.load("sprites/star.svg"),
         fire_flower: asset_server.load("sprites/fire_flower.svg"),
-        player_solid: asset_server.load("sprites/player_1_solid.svg"),
-        player_solid_frames: Vec::new(),
+        player_solid_frames: track_frames(2, &mut images),
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),

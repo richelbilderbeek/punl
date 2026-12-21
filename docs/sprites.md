@@ -14,8 +14,9 @@ For this page, each tile is put in a file of its own.
 | Sprite | Filename | Description |
 |:-:|---|---|
 | ![player_1.svg](sprites/player_1.svg){ width="64" } | [player_1.svg](sprites/player_1.svg) | Player 1, Yendred: a person, of which the outline looks like the track of a tank, in two alternating reds. The track turns when the player moves. The tile `player_start.svg` marks where the player starts |
-| ![player_1_solid.svg](sprites/player_1_solid.svg){ width="64" } | [player_1_solid.svg](sprites/player_1_solid.svg) | Player 1, Yendred, filled in: drawn behind the outline of a player that took a fire flower |
+| ![player_1_solid.svg](sprites/player_1_solid.svg){ width="64" } | [player_1_solid.svg](sprites/player_1_solid.svg) | Player 1, Yendred, filled in, with the same moving outline: how Yendred looks after taking a fire flower |
 | ![player_2.svg](sprites/player_2.svg){ width="64" } | [player_2.svg](sprites/player_2.svg) | Player 2, Drabk: like Yendred, but in two alternating greens. Not used yet |
+| ![player_2_solid.svg](sprites/player_2_solid.svg){ width="64" } | [player_2_solid.svg](sprites/player_2_solid.svg) | Player 2, Drabk, filled in, with the same moving outline: how Drabk will look after taking a fire flower. Not used yet |
 | ![cross.svg](sprites/cross.svg){ width="64" } | [cross.svg](sprites/cross.svg) | The cross: an item that comes out of a power-up block bumped by a small player. Its outline looks like the track of a tank, in two alternating reds, which turns when it moves. Touch it to become twice as tall |
 | ![shell_enemy.svg](sprites/shell_enemy.svg){ width="64" } | [shell_enemy.svg](sprites/shell_enemy.svg) | An enemy that walks, with a shell on its back. Not used yet |
 | ![beetle_enemy.svg](sprites/beetle_enemy.svg){ width="64" } | [beetle_enemy.svg](sprites/beetle_enemy.svg) | An enemy that walks, low and with a hard shell. Not used yet |
