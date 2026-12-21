@@ -13,7 +13,7 @@ on the continent of Ajam Kollosh.
 ## What is the game inspired on?
 
 The game is inspired by the book
-'![The Planiverse](https://en.wikipedia.org/wiki/The_Planiverse)'
+'[The Planiverse](https://en.wikipedia.org/wiki/The_Planiverse)'
 by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).
 
 It took me 20 years of waiting for the right moment to finally build it.
