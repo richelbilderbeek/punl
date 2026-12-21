@@ -6,7 +6,7 @@ use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of,
 use crate::controls::{Action, KeyBindings};
 use crate::debug::DebugMode;
 use crate::enemies::{EnemyKind, enemies_in, spawn_enemy};
-use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path};
+use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path, menu_level_path};
 use crate::level_start::go_to_level_of;
 use crate::music::Music;
 use crate::physics::{
@@ -210,17 +210,26 @@ impl Plugin for GamePlayPlugin {
             .add_systems(OnEnter(AppState::Menu), start_again_at_level_1)
             .add_systems(OnEnter(AppState::Playing), setup_level)
             .add_systems(OnExit(AppState::Playing), remove_level)
+            // A menu screen shows its level as soon as the images of the game are loaded
+            .add_systems(
+                Update,
+                setup_menu_level
+                    .run_if(in_a_menu)
+                    .run_if(not(resource_exists::<CurrentLevel>))
+                    .run_if(resource_exists::<GameAssets>),
+            )
+            .add_systems(OnExit(AppState::Menu), remove_level)
+            .add_systems(OnExit(AppState::About), remove_level)
+            .add_systems(OnExit(AppState::Controls), remove_level)
             .add_systems(
                 Update,
                 (
                     (
                         player_controls,
                         move_player,
-                        move_walk_enemies,
                         move_crosses,
                         move_stars,
                         move_extra_lives,
-                        move_plants,
                         extra_life_contacts,
                         enemy_contacts,
                         hurt_players,
@@ -241,62 +250,115 @@ impl Plugin for GamePlayPlugin {
                         start_level_cleared.run_if(resource_added::<LevelCleared>),
                         wait_after_level_cleared.run_if(resource_exists::<LevelCleared>),
                     ),
-                    (
-                        update_tile_sprites.run_if(resource_exists_and_changed::<CurrentLevel>),
-                        sync_transforms,
-                        drive_track,
-                        follow_player,
-                        zoom_for_debug_mode,
-                        zoom,
-                        show_regular_view,
-                        put_items_in_regular_view,
-                        escape_to_menu,
-                    ),
+                    (drive_track, zoom, escape_to_menu),
                 )
                     .chain()
                     .run_if(in_state(AppState::Playing))
+                    .run_if(resource_exists::<CurrentLevel>),
+            )
+            // What happens in every screen that shows a level
+            .add_systems(
+                Update,
+                (
+                    (move_walk_enemies, move_plants)
+                        .run_if(not(resource_exists::<Death>))
+                        .run_if(not(resource_exists::<LevelCleared>)),
+                    update_tile_sprites.run_if(resource_exists_and_changed::<CurrentLevel>),
+                    sync_transforms,
+                    follow_player,
+                    zoom_for_debug_mode,
+                    show_regular_view,
+                    put_items_in_regular_view,
+                )
+                    .chain()
+                    .run_if(in_a_scene)
                     .run_if(resource_exists::<CurrentLevel>),
             );
     }
 }
 
 /// Load the level, spawn the player, the enemies and the tiles
+/// The screens that show a level: the game, and the menu screens.
+/// In the menu screens, the character is invisible and flies
+pub const SCENES: [AppState; 4] = [
+    AppState::Playing,
+    AppState::Menu,
+    AppState::About,
+    AppState::Controls,
+];
+
+/// Is a level shown in the current screen?
+pub fn in_a_scene(state: Option<Res<State<AppState>>>) -> bool {
+    state.is_some_and(|state| SCENES.contains(state.get()))
+}
+
 fn setup_level(
     mut commands: Commands,
     level_path: Res<LevelPath>,
     assets: Res<GameAssets>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
-    let mut level = match Level::load(&level_path.0) {
-        Ok(level) => level,
+    match Level::load(&level_path.0) {
+        Ok(level) => spawn_level(&mut commands, &assets, level, AppState::Playing, false),
         Err(error) => {
             error!("Cannot load level {}: {error}", level_path.0.display());
             next_state.set(AppState::Menu);
-            return;
         }
-    };
+    }
+}
+
+/// The menu screens, and the names of their levels
+pub const MENU_SCENES: [(AppState, &str); 3] = [
+    (AppState::Menu, "menu"),
+    (AppState::About, "about"),
+    (AppState::Controls, "controls"),
+];
+
+/// Is a menu screen shown?
+pub fn in_a_menu(state: Option<Res<State<AppState>>>) -> bool {
+    state.is_some_and(|state| MENU_SCENES.iter().any(|(menu, _)| menu == state.get()))
+}
+
+/// Show the level of a menu screen, seen by an invisible, flying character
+fn setup_menu_level(mut commands: Commands, assets: Res<GameAssets>, state: Res<State<AppState>>) {
+    todo!()
+}
+
+/// Show a level, in a screen. A flying character is invisible, and does not move
+pub fn spawn_level(
+    commands: &mut Commands,
+    assets: &GameAssets,
+    mut level: Level,
+    state: AppState,
+    flying: bool,
+) {
     let regular_view = commands
         .spawn((
-            DespawnOnExit(AppState::Playing),
+            DespawnOnExit(state),
             RegularView,
             Transform::default(),
             Visibility::Hidden,
         ))
         .id();
     for (column, row) in level.find(Tile::PlayerStart) {
-        commands.spawn((
-            DespawnOnExit(AppState::Playing),
-            Player::default(),
-            Track::default(),
-            Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
-            sprite_of(&assets.player_frames[0]),
-            Transform::from_translation(tile_center(&level, column, row).extend(2.0)),
-        ));
+        let player = commands
+            .spawn((
+                DespawnOnExit(state),
+                Player::default(),
+                Track::default(),
+                Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
+                sprite_of(&assets.player_frames[0]),
+                Transform::from_translation(tile_center(&level, column, row).extend(2.0)),
+            ))
+            .id();
+        if flying {
+            commands.entity(player).insert((Flying, Visibility::Hidden));
+        }
         level.set_tile(column, row, Tile::Empty);
     }
     for (column, row) in level.find(Tile::WalkEnemy) {
         commands.spawn((
-            DespawnOnExit(AppState::Playing),
+            DespawnOnExit(state),
             ChildOf(regular_view),
             WalkEnemy { direction: -1.0 },
             Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
@@ -306,8 +368,10 @@ fn setup_level(
         level.set_tile(column, row, Tile::Empty);
     }
     for (kind, position) in enemies_in(&level) {
-        let enemy = spawn_enemy(&mut commands, &assets, kind, position);
-        commands.entity(enemy).insert(ChildOf(regular_view));
+        let enemy = spawn_enemy(commands, assets, kind, position);
+        commands
+            .entity(enemy)
+            .insert((ChildOf(regular_view), DespawnOnExit(state)));
     }
     for kind in EnemyKind::ALL {
         for (column, row) in level.find(kind.tile()) {
@@ -318,7 +382,7 @@ fn setup_level(
         let plant = PlantEnemy::new(pipe_top);
         let center = plant.center(x);
         commands.spawn((
-            DespawnOnExit(AppState::Playing),
+            DespawnOnExit(state),
             ChildOf(regular_view),
             Body::new(center, Vec2::new(PLANT_WIDTH, PLANT_HEIGHT)),
             Sprite {
@@ -331,9 +395,13 @@ fn setup_level(
             plant,
         ));
     }
-    spawn_tiles(&mut commands, &level, &assets, regular_view);
+    spawn_tiles(commands, &level, assets, regular_view);
     commands.insert_resource(CurrentLevel(level));
 }
+
+/// The character of a menu screen: invisible, and flying
+#[derive(Component)]
+pub struct Flying;
 
 fn remove_level(mut commands: Commands) {
     commands.remove_resource::<CurrentLevel>();
@@ -2541,8 +2609,15 @@ mod tests {
         let mut app = play(&small_level());
         press(&mut app, KeyCode::Escape);
         assert_eq!(state(&app), AppState::Menu);
-        assert_eq!(count::<Player>(&mut app), 0);
-        assert!(app.world().get_resource::<CurrentLevel>().is_none());
+        app.update();
+        // The level of the game is gone: the menu shows its own level
+        let players = app
+            .world_mut()
+            .query_filtered::<(), (With<Player>, Without<Flying>)>()
+            .iter(app.world())
+            .count();
+        assert_eq!(players, 0);
+        assert_eq!(app.world().resource::<CurrentLevel>().0.height(), 18);
     }
 
     #[test]

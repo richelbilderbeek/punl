@@ -375,7 +375,7 @@ impl Plugin for EnemiesPlugin {
                 show_enemies,
             )
                 .chain()
-                .run_if(in_state(AppState::Playing))
+                .run_if(crate::game::in_a_scene)
                 .run_if(resource_exists::<CurrentLevel>)
                 .run_if(not(resource_exists::<crate::game::Death>))
                 .run_if(not(resource_exists::<crate::game::LevelCleared>)),

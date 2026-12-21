@@ -86,13 +86,15 @@ pub struct ArdeanViewPlugin;
 
 impl Plugin for ArdeanViewPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(OnEnter(AppState::Playing), spawn_ardean_view)
-            .add_systems(
-                PostUpdate,
-                update_ardean_view
-                    .run_if(in_state(AppState::Playing))
-                    .run_if(resource_exists::<CurrentLevel>),
-            );
+        for state in crate::game::SCENES {
+            app.add_systems(OnEnter(state), spawn_ardean_view(state));
+        }
+        app.add_systems(
+            PostUpdate,
+            update_ardean_view
+                .run_if(crate::game::in_a_scene)
+                .run_if(resource_exists::<CurrentLevel>),
+        );
     }
 }
 
@@ -346,18 +348,19 @@ pub fn ring_mesh(colors: &[Color], inner_radius: f32, outer_radius: f32) -> Mesh
     .with_inserted_indices(Indices::U32(indices))
 }
 
+/// The Ardean View of a screen that shows a level
 fn spawn_ardean_view(
-    mut commands: Commands,
-    mut meshes: ResMut<Assets<Mesh>>,
-    mut materials: ResMut<Assets<ColorMaterial>>,
-) {
-    commands.spawn((
-        DespawnOnExit(AppState::Playing),
-        ArdeanView,
-        Mesh2d(meshes.add(ring_mesh(&[], 0.0, 0.0))),
-        MeshMaterial2d(materials.add(ColorMaterial::default())),
-        Transform::from_xyz(0.0, 0.0, ARDEAN_VIEW_Z),
-    ));
+    state: AppState,
+) -> impl FnMut(Commands, ResMut<Assets<Mesh>>, ResMut<Assets<ColorMaterial>>) {
+    move |mut commands, mut meshes, mut materials| {
+        commands.spawn((
+            DespawnOnExit(state),
+            ArdeanView,
+            Mesh2d(meshes.add(ring_mesh(&[], 0.0, 0.0))),
+            MeshMaterial2d(materials.add(ColorMaterial::default())),
+            Transform::from_xyz(0.0, 0.0, ARDEAN_VIEW_Z),
+        ));
+    }
 }
 
 /// The camera zoom: the size of what is shown, where 1.0 is the normal size

@@ -45,7 +45,6 @@ impl Plugin for GamePlugin {
                 game_over::GameOverPlugin,
                 controls::ControlsPlugin,
                 enemies::EnemiesPlugin,
-                menu_view::MenuViewPlugin,
                 debug::DebugPlugin,
                 music::MusicPlugin,
                 ardean_view::ArdeanViewPlugin,

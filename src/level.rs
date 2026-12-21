@@ -316,10 +316,16 @@ fn read_map(path: &Path) -> Result<tiled::Map, String> {
 /// Read a Tiled map that is part of the game, in a web browser
 #[cfg(target_arch = "wasm32")]
 fn read_map(path: &Path) -> Result<tiled::Map, String> {
-    let number = (1..=LEVEL_COUNT)
+    let text = (1..=LEVEL_COUNT)
         .find(|&number| Path::new(&level_path(number)) == path)
+        .map(|number| EMBEDDED_LEVELS[number - 1])
+        .or_else(|| {
+            MENU_LEVELS
+                .iter()
+                .position(|name| Path::new(&menu_level_path(name)) == path)
+                .map(|index| EMBEDDED_MENU_LEVELS[index])
+        })
         .ok_or(format!("No level at {}", path.display()))?;
-    let text = EMBEDDED_LEVELS[number - 1];
     let reader = move |_: &Path| -> std::io::Result<std::io::Cursor<&'static [u8]>> {
         Ok(std::io::Cursor::new(text.as_bytes()))
     };
@@ -330,6 +336,22 @@ fn read_map(path: &Path) -> Result<tiled::Map, String> {
 
 /// The number of levels in the game
 pub const LEVEL_COUNT: usize = 32;
+
+/// The names of the levels of the menu screens: the main menu, 'About' and 'Controls'
+pub const MENU_LEVELS: [&str; 3] = ["menu", "about", "controls"];
+
+/// The path of the Tiled map of the level of a menu screen
+pub fn menu_level_path(name: &str) -> String {
+    format!("assets/levels/{name}.tmx")
+}
+
+/// The levels of the menu screens, part of the game in a web browser
+#[cfg(target_arch = "wasm32")]
+const EMBEDDED_MENU_LEVELS: [&str; 3] = [
+    include_str!("../assets/levels/menu.tmx"),
+    include_str!("../assets/levels/about.tmx"),
+    include_str!("../assets/levels/controls.tmx"),
+];
 
 /// The path of the Tiled map of a level. The first level is number 1.
 pub fn level_path(number: usize) -> String {
