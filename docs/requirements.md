@@ -140,6 +140,8 @@ Requirements that are no longer needed are removed.
 
 ## The player
 
+![player_1](sprites/player_1.svg){ width="48" } ![player_1_solid](sprites/player_1_solid.svg){ width="48" } ![player_2](sprites/player_2.svg){ width="48" } ![player_2_solid](sprites/player_2_solid.svg){ width="48" }
+
 - [x] R5.1: The game is zoomed in so that the player fills half of the screen's height
 - [x] R5.2: The player is always in the center of the screen, and can move left and right
 - [x] R5.3: Left of the level there is nothing, so the player falls down when moving there
@@ -176,7 +178,18 @@ Requirements that are no longer needed are removed.
 
 ## Blocks
 
+- [x] R11.4: Different tiles have different colors, to distinguish them
+
+### Brick
+
+![brick](sprites/tiles/brick.svg){ width="48" } ![brick](sprites/design_tiles/brick.svg){ width="48" }
+
 - [x] R6.1: When a brick is bumped from below, it disappears, with a sound effect
+
+### Question blocks
+
+![question](sprites/tiles/question.svg){ width="48" } ![question](sprites/design_tiles/question.svg){ width="48" } ![power_up_block](sprites/tiles/power_up_block.svg){ width="48" } ![power_up_block](sprites/design_tiles/power_up_block.svg){ width="48" } ![star_block](sprites/tiles/star_block.svg){ width="48" } ![star_block](sprites/design_tiles/star_block.svg){ width="48" } ![extra_life_block](sprites/tiles/extra_life_block.svg){ width="48" } ![extra_life_block](sprites/design_tiles/extra_life_block.svg){ width="48" }
+
 - [x] R6.2: A question block, when bumped from below, does one of four things,
   at the same places in level 1 as in a famous platform game:
     - [x] R6.2.1: turn into a regular solid block
@@ -184,6 +197,11 @@ Requirements that are no longer needed are removed.
     - [x] R6.2.3: create a star
     - [x] R6.2.4: create an extra life. In level 1 this is the block where the famous platform game
       hides an extra life
+
+### Pipes
+
+![pipe_top_left](sprites/tiles/pipe_top_left.svg){ width="48" } ![pipe_top_left](sprites/design_tiles/pipe_top_left.svg){ width="48" } ![pipe_top_right](sprites/tiles/pipe_top_right.svg){ width="48" } ![pipe_top_right](sprites/design_tiles/pipe_top_right.svg){ width="48" } ![pipe_left](sprites/tiles/pipe_left.svg){ width="48" } ![pipe_left](sprites/design_tiles/pipe_left.svg){ width="48" } ![pipe_right](sprites/tiles/pipe_right.svg){ width="48" } ![pipe_right](sprites/design_tiles/pipe_right.svg){ width="48" } ![enemy_pipe_top_left](sprites/tiles/enemy_pipe_top_left.svg){ width="48" } ![enemy_pipe_top_left](sprites/design_tiles/enemy_pipe_top_left.svg){ width="48" } ![enemy_pipe_top_right](sprites/tiles/enemy_pipe_top_right.svg){ width="48" } ![enemy_pipe_top_right](sprites/design_tiles/enemy_pipe_top_right.svg){ width="48" } ![enemy_pipe_left](sprites/tiles/enemy_pipe_left.svg){ width="48" } ![enemy_pipe_left](sprites/design_tiles/enemy_pipe_left.svg){ width="48" } ![enemy_pipe_right](sprites/tiles/enemy_pipe_right.svg){ width="48" } ![enemy_pipe_right](sprites/design_tiles/enemy_pipe_right.svg){ width="48" }
+
 - [x] R6.8: There are two kinds of pipes: empty pipes and pipes with an enemy.
   A pipe with an enemy is made of four tiles, together the same pipe,
   with a hole in the middle of its top, big enough for a plant_enemy without overlap.
@@ -193,25 +211,49 @@ Requirements that are no longer needed are removed.
   two vertical lines down from the sides of the hole, and a horizontal line at the bottom,
   in the colors of the pipe. The space is in the top tiles of the pipe
   and in the tiles just below these. Below the space, the pipe is an empty pipe
-- [x] R6.11: There is a sprite of a balloon, `balloon.svg`: two blocks high and one block wide,
-  with a rope at the bottom. It will be used to hold other blocks in the air
-- [x] R11.4: Different tiles have different colors, to distinguish them
 - [x] R11.5: The lower vertical part of a pipe is a bit darker than its upper part
 
+### Balloon
+
+![balloon](sprites/balloon.svg){ width="48" }
+
+- [x] R6.11: There is a sprite of a balloon, `balloon.svg`: two blocks high and one block wide,
+  with a rope at the bottom. It will be used to hold other blocks in the air
+
 ## Power-ups
+
+- [x] R6.10: Power-ups that move (the cross, the star and the extra life) never overlap with an enemy:
+  when one bumps into an enemy, it bounces back
+
+### Cross
+
+![cross](sprites/cross.svg){ width="48" }
 
 - [x] R6.4: The cross is the outline of a cross, of the same size as a block.
   Like the player, it is colored in alternating reds, that move as if it is a tank track.
   It moves as the first power-up does in a famous platform game:
   to the right, turning around at walls and falling down
+
+### Fire flower
+
+![fire_flower](sprites/fire_flower.svg){ width="48" }
+
 - [x] R6.5: The fire flower, `fire_flower.svg`, is a flower
   with yellow horizontal lines and red vertical lines. It stays put
+
+### Star
+
+![star](sprites/star.svg){ width="48" }
+
 - [x] R6.6: The star is a 4-point X shaped star: its flattest lines are white, its steepest lines light red.
   It moves as in a famous platform game: to the right, jumping,
   and turning around at walls
+
+### Extra life
+
+![extra_life](sprites/extra_life.svg){ width="48" }
+
 - [x] R6.7: The extra life, `extra_life.svg`, is a heart in greens, that moves like a cross
-- [x] R6.10: Power-ups that move (the cross, the star and the extra life) never overlap with an enemy:
-  when one bumps into an enemy, it bounces back
 
 ## Enemies
 
@@ -224,42 +266,112 @@ Requirements that are no longer needed are removed.
   counter-clockwise when it goes left
 - [x] R7.4: There are 14 enemies, based on the enemies of a famous platform game.
   All are in the levels, in the same kinds of places as in a famous platform game,
-  each with a tile to mark where it starts, and behave as in a famous platform game:
-    - [x] R7.4.1: a walk_enemy walks. It can be jumped on
-    - [x] R7.4.2: a shell_enemy walks. Jumped on, it hides in its shell.
-      Touching or jumping on a shell kicks it: it slides away fast,
-      killing the enemies it touches and hurting the player.
-      Jumping on a sliding shell stops it.
-      Level 1 has a shell_enemy before the last stairs
-    - [x] R7.4.3: a beetle_enemy behaves as a shell_enemy
-    - [x] R7.4.4: a flying_shell_enemy hops. Jumped on, it becomes a shell_enemy
-    - [x] R7.4.5: a spike_enemy walks, and cannot be jumped on
-    - [x] R7.4.6: a plant_enemy is always visible, also when it hides in its pipe
-    - [x] R7.4.7: a plant_enemy lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
-      rises out of it in 1 second, stays up for 1 second, then goes back.
-      It does not come out while the player is next to or on its pipe.
-      It cannot be jumped on
-    - [x] R7.4.8: a fish_enemy leaps out from below in an arc, again and again,
-      for example from under the bridges. It can be jumped on
-    - [x] R7.4.9: a squid_enemy sinks slowly, then darts up towards the player.
-      It cannot be jumped on
-    - [x] R7.4.10: the tile of a bullet_enemy is a launcher, that shoots bullets at the player
-      every few seconds. A bullet flies straight, and can be jumped on
-    - [x] R7.4.11: a lava_ball_enemy jumps out of a pit in a castle, and falls back.
-      It cannot be jumped on or killed
-    - [x] R7.4.12: a fire_bar_enemy is a bar of fire balls that turns around its middle,
-      in castles. It cannot be jumped on or killed
-    - [x] R7.4.13: a hammer_enemy moves back and forth, jumps now and then,
-      and throws hammers at the player. It can be jumped on
-    - [x] R7.4.14: a cloud_enemy follows the player high in the air,
-      and throws spike_enemies, at most 3 at a time. It can be jumped on
-    - [x] R7.4.15: a boss_enemy is on the bridge at the end of every castle. It walks back and forth,
-      jumps and breathes fire at the player. It cannot be jumped on or killed.
-      When the player gets past it, it falls into the pit below its bridge
-- [x] R7.5: A kicked shell keeps sliding, also when it is far away from the player, out of the screen.
-  It only disappears when it falls out of the level, into a pit
+  each with a tile to mark where it starts, and behave as in a famous platform game, as below
 - [x] R7.6: Sprites never overlap: walking enemies cannot walk through each other.
   When two walking enemies bump into each other, both bounce back
+
+### walk_enemy
+
+![walk_enemy](sprites/walk_enemy.svg){ width="48" }
+
+- [x] R7.4.1: a walk_enemy walks. It can be jumped on
+
+### shell_enemy
+
+![shell_enemy](sprites/shell_enemy.svg){ width="48" } ![shell_enemy_shell](sprites/shell_enemy_shell.svg){ width="48" }
+
+- [x] R7.4.2: a shell_enemy walks. Jumped on, it hides in its shell.
+  Touching or jumping on a shell kicks it: it slides away fast,
+  killing the enemies it touches and hurting the player.
+  Jumping on a sliding shell stops it.
+  Level 1 has a shell_enemy before the last stairs
+- [x] R7.5: A kicked shell keeps sliding, also when it is far away from the player, out of the screen.
+  It only disappears when it falls out of the level, into a pit
+
+### beetle_enemy
+
+![beetle_enemy](sprites/beetle_enemy.svg){ width="48" } ![beetle_enemy_shell](sprites/beetle_enemy_shell.svg){ width="48" }
+
+- [x] R7.4.3: a beetle_enemy behaves as a shell_enemy
+
+### flying_shell_enemy
+
+![flying_shell_enemy](sprites/flying_shell_enemy.svg){ width="48" }
+
+- [x] R7.4.4: a flying_shell_enemy hops. Jumped on, it becomes a shell_enemy
+
+### spike_enemy
+
+![spike_enemy](sprites/spike_enemy.svg){ width="48" }
+
+- [x] R7.4.5: a spike_enemy walks, and cannot be jumped on
+
+### plant_enemy
+
+![plant_enemy](sprites/plant_enemy.svg){ width="48" }
+
+- [x] R7.4.6: a plant_enemy is always visible, also when it hides in its pipe
+- [x] R7.4.7: a plant_enemy lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
+  rises out of it in 1 second, stays up for 1 second, then goes back.
+  It does not come out while the player is next to or on its pipe.
+  It cannot be jumped on
+
+### fish_enemy
+
+![fish_enemy](sprites/fish_enemy.svg){ width="48" }
+
+- [x] R7.4.8: a fish_enemy leaps out from below in an arc, again and again,
+  for example from under the bridges. It can be jumped on
+
+### squid_enemy
+
+![squid_enemy](sprites/squid_enemy.svg){ width="48" }
+
+- [x] R7.4.9: a squid_enemy sinks slowly, then darts up towards the player.
+  It cannot be jumped on
+
+### bullet_enemy
+
+![bullet_enemy](sprites/bullet_enemy.svg){ width="48" }
+
+- [x] R7.4.10: the tile of a bullet_enemy is a launcher, that shoots bullets at the player
+  every few seconds. A bullet flies straight, and can be jumped on
+
+### lava_ball_enemy
+
+![lava_ball_enemy](sprites/lava_ball_enemy.svg){ width="48" }
+
+- [x] R7.4.11: a lava_ball_enemy jumps out of a pit in a castle, and falls back.
+  It cannot be jumped on or killed
+
+### fire_bar_enemy
+
+![fire_bar_enemy](sprites/fire_bar_enemy.svg){ width="48" }
+
+- [x] R7.4.12: a fire_bar_enemy is a bar of fire balls that turns around its middle,
+  in castles. It cannot be jumped on or killed
+
+### hammer_enemy
+
+![hammer_enemy](sprites/hammer_enemy.svg){ width="48" } ![hammer](sprites/hammer.svg){ width="48" }
+
+- [x] R7.4.13: a hammer_enemy moves back and forth, jumps now and then,
+  and throws hammers at the player. It can be jumped on
+
+### cloud_enemy
+
+![cloud_enemy](sprites/cloud_enemy.svg){ width="48" }
+
+- [x] R7.4.14: a cloud_enemy follows the player high in the air,
+  and throws spike_enemies, at most 3 at a time. It can be jumped on
+
+### boss_enemy
+
+![boss_enemy](sprites/boss_enemy.svg){ width="48" } ![boss_fire](sprites/boss_fire.svg){ width="48" }
+
+- [x] R7.4.15: a boss_enemy is on the bridge at the end of every castle. It walks back and forth,
+  jumps and breathes fire at the player. It cannot be jumped on or killed.
+  When the player gets past it, it falls into the pit below its bridge
 
 ## Screens
 
