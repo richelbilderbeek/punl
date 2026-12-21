@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a song for every level: assets/music/level_1.ogg to assets/music/level_32.ogg.
+"""Create a song for every level: assets/music/level_1.ogg to assets/music/level_16.ogg.
 
 Every song is a retro game song, made of a pulse wave melody, a triangle wave bass
 and drums. The kind of the level sets the mood:

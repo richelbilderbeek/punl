@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Create levels 2 to 32, based on the levels of a famous platform game.
+"""Create levels 2 to 16, based on the levels of a famous platform game.
 
 Level 1 is made by hand and is not changed by this script.
 The levels go world by world: level 2 is world 1 level 2, level 5 is world 2 level 1,
-and so on, up to level 32, which is world 8 level 4.
+and so on, up to level 16, which is world 4 level 4.
 For levels that have two parts, only the bigger part is used.
 
 Each level is recreated by its kind (overground, underground, treetops, castle,
@@ -34,7 +34,7 @@ HAMMER_ENEMY, CLOUD_ENEMY, BOSS_ENEMY = 28, 29, 30
 # The rows of the ground: the player walks on row 13, standing in row 12
 GROUND_ROW = 13
 
-# For each level from 2 to 32: its kind and its length, in blocks, before the finish
+# For each level from 2 to 16: its kind and its length, in blocks, before the finish
 LEVELS = {
     2: ("underground", 190),
     3: ("treetops", 150),
@@ -51,22 +51,6 @@ LEVELS = {
     14: ("underground", 200),
     15: ("treetops", 150),
     16: ("castle", 200),
-    17: ("overground", 210),
-    18: ("overground", 210),
-    19: ("treetops", 160),
-    20: ("castle", 170),
-    21: ("overground", 200),
-    22: ("overground", 210),
-    23: ("treetops", 170),
-    24: ("castle", 170),
-    25: ("overground", 200),
-    26: ("water", 180),
-    27: ("bridge", 170),
-    28: ("castle", 200),
-    29: ("overground", 380),
-    30: ("overground", 230),
-    31: ("overground", 230),
-    32: ("castle", 220),
 }
 
 
@@ -202,7 +186,7 @@ def hazards(level, number, kind, length):
     if kind == "castle" and number % 4 == 0:
         # The boss, on the bridge at the end of the castle
         level.set(length - 25, GROUND_ROW - 1, BOSS_ENEMY)
-    if kind == "overground" and world >= 5:
+    if kind == "overground" and world >= 3:
         # Launchers of bullets, above the ground
         for column in range(40, length - 30, 40):
             if level.get(column, 10) == EMPTY and rng.random() < 0.7:

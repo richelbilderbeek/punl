@@ -433,7 +433,7 @@ Every screen of the game, apart from the menu screens, with an example of each.
 
 ## Levels
 
-- [ ] R9.1: The game has 16 levels. After completing level 1, the game starts level 2, etc.
+- [x] R9.1: The game has 16 levels. After completing level 1, the game starts level 2, etc.
 - [x] R9.2: Level 1 is similar to level 1-1 of a famous platform game.
   Levels 2 to 16 are recreated by the kind and length of their level
   in a famous platform game, by a script. For levels that have two parts, only the bigger part is used

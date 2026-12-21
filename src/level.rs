@@ -304,22 +304,6 @@ const EMBEDDED_LEVELS: [&str; LEVEL_COUNT] = [
     include_str!("../assets/levels/level_14.tmx"),
     include_str!("../assets/levels/level_15.tmx"),
     include_str!("../assets/levels/level_16.tmx"),
-    include_str!("../assets/levels/level_17.tmx"),
-    include_str!("../assets/levels/level_18.tmx"),
-    include_str!("../assets/levels/level_19.tmx"),
-    include_str!("../assets/levels/level_20.tmx"),
-    include_str!("../assets/levels/level_21.tmx"),
-    include_str!("../assets/levels/level_22.tmx"),
-    include_str!("../assets/levels/level_23.tmx"),
-    include_str!("../assets/levels/level_24.tmx"),
-    include_str!("../assets/levels/level_25.tmx"),
-    include_str!("../assets/levels/level_26.tmx"),
-    include_str!("../assets/levels/level_27.tmx"),
-    include_str!("../assets/levels/level_28.tmx"),
-    include_str!("../assets/levels/level_29.tmx"),
-    include_str!("../assets/levels/level_30.tmx"),
-    include_str!("../assets/levels/level_31.tmx"),
-    include_str!("../assets/levels/level_32.tmx"),
 ];
 
 /// Read a Tiled map from a file
@@ -370,7 +354,7 @@ pub fn game_path(path: &Path) -> std::path::PathBuf {
 }
 
 /// The number of levels in the game
-pub const LEVEL_COUNT: usize = 32;
+pub const LEVEL_COUNT: usize = 16;
 
 /// The names of the levels of the menu screens: the main menu, 'About' and 'Controls'
 pub const MENU_LEVELS: [&str; 3] = ["menu", "about", "controls"];
@@ -680,6 +664,19 @@ mod tests {
             let level = Level::load(level_path(number)).unwrap();
             assert!(!level.find(Tile::WalkEnemy).is_empty(), "level {number}");
             assert!(!level.find(Tile::Question).is_empty(), "level {number}");
+        }
+        // All enemies are in the levels: a spike_enemy is thrown by a cloud_enemy
+        for kind in crate::enemies::EnemyKind::ALL {
+            if kind == crate::enemies::EnemyKind::Spike {
+                continue;
+            }
+            assert!(
+                (1..=LEVEL_COUNT).any(|number| !Level::load(level_path(number))
+                    .unwrap()
+                    .find(kind.tile())
+                    .is_empty()),
+                "{kind:?}"
+            );
         }
     }
 
