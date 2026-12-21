@@ -19,6 +19,8 @@ pub struct GameAssets {
     pub star: Handle<Image>,
     /// The fire flower item
     pub fire_flower: Handle<Image>,
+    /// What a solid player shoots
+    pub fire_ball: Handle<Image>,
     /// The extra life item
     pub extra_life: Handle<Image>,
     /// The `plant_enemy`, that lives in a pipe with an enemy
@@ -231,6 +233,7 @@ pub fn load_assets(
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
         star: asset_server.load("sprites/star.svg"),
         fire_flower: asset_server.load("sprites/fire_flower.svg"),
+        fire_ball: asset_server.load("sprites/fire_ball.svg"),
         extra_life: asset_server.load("sprites/extra_life.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
         shell_enemy: asset_server.load("sprites/shell_enemy.svg"),

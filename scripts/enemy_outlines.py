@@ -90,6 +90,10 @@ OUTLINES = {
     "boss_fire": ("#c04010", "#e07030", 16, 7,
         "M1 3.5 Q4 0.5 9 1.5 L15 0.5 L12.5 2.5 L15.5 3.5 L12.5 4.5 L15 6.5 L9 5.5 Q4 6.5 1 3.5 Z",
         False),
+    # What the player shoots, after taking a fire flower: a ball of fire, as wide as half a block
+    "fire_ball": ("#ff3000", "#ffd000", 8, 8,
+        "M4 0.5 L5.2 2.2 L7.5 2 L6.3 4 L7.5 6 L5.2 5.8 L4 7.5 L2.8 5.8 L0.5 6 L1.7 4 L0.5 2 L2.8 2.2 Z",
+        False),
 }
 
 # The players, items and the tile where the player starts, which are not enemies

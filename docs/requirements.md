@@ -120,7 +120,7 @@ The requirements of these requirements.
 - [x] R10.7: When a big player touches a fire flower, the player is drawn solid (filled in),
   keeping its moving outline. Both players have a solid sprite:
   `player_1_solid.svg` and `player_2_solid.svg`. In this state:
-    - [ ] R10.7.1: the player can shoot fire balls, `fire_ball.svg`, by pressing the Run key.
+    - [x] R10.7.1: the player can shoot fire balls, `fire_ball.svg`, by pressing the Run key.
       A fire ball moves forward, bouncing over the ground, and kills the first enemy it hits.
       A fire ball disappears when it hits a wall or an enemy, or falls into a pit.
       There are at most 2 fire balls at the same time
@@ -205,6 +205,7 @@ The requirements of these requirements.
 ### Fire flower
 
 ![fire_flower](sprites/fire_flower.svg){ width="48" }
+![fire_ball](sprites/fire_ball.svg){ width="24" }
 
 - [x] R12.4: The fire flower, `fire_flower.svg`, is a flower
   with yellow horizontal lines and red vertical lines. It stays put

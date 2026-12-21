@@ -51,6 +51,8 @@ pub enum Thing {
     MagicMushroom,
     Star,
     FireFlower,
+    /// What a solid player shoots
+    FireBall,
     ExtraLife,
     PlantEnemy,
     Enemy(crate::enemies::EnemyKind),
@@ -117,6 +119,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::MagicMushroom => MAGIC_MUSHROOM_SVG,
         Thing::Star => STAR_SVG,
         Thing::FireFlower => FIRE_FLOWER_SVG,
+        Thing::FireBall => FIRE_BALL_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Shell) => SHELL_ENEMY_SVG,
@@ -188,6 +191,7 @@ const EXTRA_LIFE_SVG: &str = include_str!("../assets/sprites/extra_life.svg");
 
 /// The fire flower item, from which the colors of fire flowers are read
 const FIRE_FLOWER_SVG: &str = include_str!("../assets/sprites/fire_flower.svg");
+const FIRE_BALL_SVG: &str = include_str!("../assets/sprites/fire_ball.svg");
 
 /// The star item, from which the colors of stars are read
 const STAR_SVG: &str = include_str!("../assets/sprites/star.svg");
@@ -453,6 +457,7 @@ fn update_ardean_view(
     magic_mushrooms: Query<&Body, (With<MagicMushroom>, Without<Player>)>,
     stars: Query<&Body, (With<Star>, Without<Player>)>,
     fire_flowers: Query<&Body, (With<FireFlower>, Without<Player>)>,
+    fire_balls: Query<&Body, (With<crate::game::FireBall>, Without<Player>)>,
     extra_lives: Query<&Body, (With<ExtraLife>, Without<Player>)>,
     plants: Query<(&Body, &crate::plant_enemy::PlantEnemy), Without<Player>>,
     enemies: Query<(&Body, &crate::enemies::Enemy), Without<Player>>,
@@ -479,6 +484,7 @@ fn update_ardean_view(
                         .iter()
                         .map(|flower| (flower.position, Thing::FireFlower)),
                 )
+                .chain(fire_balls.iter().map(|ball| (ball.position, Thing::FireBall)))
                 .chain(
                     extra_lives
                         .iter()
@@ -1002,6 +1008,11 @@ mod tests {
             .unwrap()
             .to_srgba();
         assert!(red.red == 1.0 && red.green < 0.4);
+        // Fire balls are in fire colors too: from yellow to orange
+        let orange = thing_color(Thing::FireBall, Side::Vertical)
+            .unwrap()
+            .to_srgba();
+        assert!(orange.red == 1.0 && orange.green < 0.8 && orange.blue < 0.2);
     }
 
     #[test]

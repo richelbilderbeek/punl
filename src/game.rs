@@ -9,6 +9,7 @@
 //!
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/magic_mushroom.svg" alt="magic_mushroom" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fire_flower.svg" alt="fire_flower" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fire_ball.svg" alt="fire_ball" width="24">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/star.svg" alt="star" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/extra_life.svg" alt="extra_life" width="48">
 
@@ -344,6 +345,9 @@ impl Plugin for GamePlayPlugin {
                         hurt_players,
                         magic_mushroom_contacts,
                         fire_flower_contacts,
+                        shoot_fire_balls,
+                        move_fire_balls,
+                        fire_ball_contacts,
                         star_contacts,
                         check_fall,
                         check_finish,
@@ -704,13 +708,124 @@ pub struct FireBall {
     pub direction: f32,
 }
 
-/// Spawn a fire ball
+/// The horizontal speed of a fire ball, in pixels per second
+pub const FIRE_BALL_SPEED: f32 = 12.0 * TILE_SIZE;
+
+/// The upwards speed of a fire ball when it bounces on the ground, in pixels per second
+pub const FIRE_BALL_BOUNCE_SPEED: f32 = 10.0 * TILE_SIZE;
+
+/// The most fire balls there are at the same time
+pub const MAX_FIRE_BALLS: usize = 2;
+
+/// Spawn a fire ball, that moves in a direction: 1.0 to the right, -1.0 to the left
 pub fn spawn_fire_ball(
-    _commands: &mut Commands,
-    _assets: &GameAssets,
-    _position: Vec2,
-    _direction: f32,
+    commands: &mut Commands,
+    assets: &GameAssets,
+    position: Vec2,
+    direction: f32,
 ) {
+    let mut body = Body::new(position, Vec2::splat(TILE_SIZE / 2.0));
+    body.velocity.x = direction * FIRE_BALL_SPEED;
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        FireBall { direction },
+        body,
+        sprite_of(&assets.fire_ball),
+        Transform::from_translation(position.extend(1.5)),
+    ));
+}
+
+/// A solid player shoots a fire ball when the Run key is pressed,
+/// in the direction it last moved
+fn shoot_fire_balls(
+    mut commands: Commands,
+    keys: Res<ButtonInput<KeyCode>>,
+    bindings: Res<KeyBindings>,
+    assets: Res<GameAssets>,
+    mut facing: Local<f32>,
+    players: Query<&Body, (With<Player>, With<Solid>)>,
+    fire_balls: Query<(), With<FireBall>>,
+) {
+    for player in &players {
+        if player.velocity.x != 0.0 {
+            *facing = player.velocity.x.signum();
+        }
+        let direction = if *facing == 0.0 { 1.0 } else { *facing };
+        if keys.just_pressed(bindings.key(Action::Run))
+            && fire_balls.iter().count() < MAX_FIRE_BALLS
+        {
+            let position = player.position + Vec2::new(direction * player.size.x / 2.0, 0.0);
+            spawn_fire_ball(&mut commands, &assets, position, direction);
+        }
+    }
+}
+
+/// Fire balls move forward, bouncing over the ground.
+/// A fire ball disappears when it hits a wall, leaves the level or falls into a pit
+fn move_fire_balls(
+    mut commands: Commands,
+    time: Res<Time>,
+    level: Res<CurrentLevel>,
+    mut fire_balls: Query<(Entity, &mut Body, &FireBall), Without<Player>>,
+) {
+    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    let width = level.0.width() as f32 * TILE_SIZE;
+    for (entity, mut body, fire_ball) in &mut fire_balls {
+        body.velocity.x = fire_ball.direction * FIRE_BALL_SPEED;
+        let result = step(&mut body, &level.0, delta_seconds);
+        if result.on_ground {
+            body.velocity.y = FIRE_BALL_BOUNCE_SPEED;
+        }
+        if result.hit_wall
+            || body.position.y < DEATH_HEIGHT
+            || body.position.x < 0.0
+            || body.position.x > width
+        {
+            commands.entity(entity).try_despawn();
+        }
+    }
+}
+
+/// A fire ball kills the first enemy it hits, and disappears
+fn fire_ball_contacts(
+    mut commands: Commands,
+    assets: Res<GameAssets>,
+    fire_balls: Query<(Entity, &Body), With<FireBall>>,
+    walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<FireBall>)>,
+    plants: Query<(Entity, &Body, &crate::plant_enemy::PlantEnemy), Without<FireBall>>,
+    enemies: Query<(Entity, &Body, &crate::enemies::Enemy), Without<FireBall>>,
+) {
+    let mut killed = std::collections::HashSet::new();
+    for (ball_entity, ball) in &fire_balls {
+        let hit = walk_enemies
+            .iter()
+            .find(|(_, enemy)| ball.overlaps(enemy))
+            .map(|(entity, _)| entity)
+            .or_else(|| {
+                plants
+                    .iter()
+                    .find(|(_, body, plant)| {
+                        plant
+                            .exposed(body.position.x)
+                            .is_some_and(|exposed| ball.overlaps(&exposed))
+                    })
+                    .map(|(entity, _, _)| entity)
+            })
+            .or_else(|| {
+                enemies
+                    .iter()
+                    .find(|(_, body, enemy)| {
+                        enemy.kind.can_be_killed()
+                            && enemy.parts(body).iter().any(|part| ball.overlaps(part))
+                    })
+                    .map(|(entity, _, _)| entity)
+            });
+        if let Some(enemy) = hit.filter(|enemy| killed.insert(*enemy)) {
+            commands.entity(ball_entity).try_despawn();
+            commands.entity(enemy).try_despawn();
+            play_sound(&mut commands, StompSound, &assets.stomp_sound);
+        }
+    }
 }
 
 /// A fire flower, an item that stays where it is
