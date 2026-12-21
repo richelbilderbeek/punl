@@ -431,31 +431,6 @@ mod tests {
     }
 
     #[test]
-    fn player_outline_is_a_track_of_two_alternating_colors() {
-        let svg = std::fs::read_to_string("assets/sprites/player_1.svg").unwrap();
-        let colors: std::collections::HashSet<_> =
-            attribute_values(&svg, "stroke").into_iter().collect();
-        let widths: std::collections::HashSet<_> =
-            attribute_values(&svg, "stroke-width").into_iter().collect();
-        assert_eq!(colors.len(), 2);
-        // Both colors have the same, thin, line
-        assert_eq!(
-            widths,
-            std::collections::HashSet::from(["0.75".to_string()])
-        );
-        assert_eq!(attribute_values(&svg, "stroke-dasharray").len(), 2);
-    }
-
-    #[test]
-    fn track_moves_along_the_outline() {
-        assert!(player_track_svg(0.0).contains(r#"stroke-dashoffset="0""#));
-        assert!(player_track_svg(0.0).contains(r#"stroke-dashoffset="6""#));
-        // Moving clockwise lowers the offsets, which stay within one period
-        assert!(player_track_svg(0.5).contains(r#"stroke-dashoffset="11.5""#));
-        assert!(player_track_svg(0.5).contains(r#"stroke-dashoffset="5.5""#));
-    }
-
-    #[test]
     fn track_dashes_are_long_and_move_smoothly() {
         assert_eq!(TRACK_DASH, 6.0);
         // A frame for every 0.25 pixel that the track moves
@@ -501,29 +476,6 @@ mod tests {
     }
 
     #[test]
-    fn cross_is_an_outline_of_horizontal_and_vertical_lines_in_alternating_reds() {
-        let svg = std::fs::read_to_string("assets/sprites/cross.svg").unwrap();
-        let colors: std::collections::HashSet<_> =
-            attribute_values(&svg, "stroke").into_iter().collect();
-        assert_eq!(colors.len(), 2);
-        assert!(colors.iter().all(|color| {
-            let color = Srgba::hex(color).unwrap();
-            color.red > color.green && color.red > color.blue
-        }));
-        assert_eq!(attribute_values(&svg, "stroke-dasharray").len(), 2);
-        let path = &attribute_values(&svg, "d")[0];
-        let corners: Vec<Vec<f32>> = path
-            .trim_start_matches('M')
-            .trim_end_matches(" Z")
-            .split(" L")
-            .map(|corner| corner.split(' ').map(|n| n.parse().unwrap()).collect())
-            .collect();
-        for (a, b) in corners.iter().zip(corners.iter().cycle().skip(1)) {
-            assert!(a[0] == b[0] || a[1] == b[1]);
-        }
-    }
-
-    #[test]
     fn all_cross_frames_are_loaded() {
         let app = test_app();
         let assets = app.world().resource::<GameAssets>();
@@ -548,29 +500,6 @@ mod tests {
         ] {
             assert!(std::path::Path::new("assets").join(path).exists(), "{path}");
         }
-    }
-
-    #[test]
-    fn star_is_made_of_white_horizontal_and_light_red_vertical_lines() {
-        let svg = std::fs::read_to_string("assets/sprites/star.svg").unwrap();
-        for path in attribute_values(&svg, "d") {
-            for line in path.split('M').filter(|line| !line.trim().is_empty()) {
-                let numbers: Vec<f32> = line
-                    .replace('L', " ")
-                    .split_whitespace()
-                    .map(|number| number.parse().unwrap())
-                    .collect();
-                assert!(
-                    numbers[0] == numbers[2] || numbers[1] == numbers[3],
-                    "{line}"
-                );
-            }
-        }
-        let strokes = attribute_values(&svg, "stroke");
-        let (vertical, horizontal) = (&strokes[0], &strokes[1]);
-        assert_eq!(horizontal, "#ffffff");
-        let vertical = Srgba::hex(vertical).unwrap();
-        assert!(vertical.red == 1.0 && vertical.green > 0.4 && vertical.green == vertical.blue);
     }
 
     #[test]
@@ -600,30 +529,7 @@ mod tests {
         }
     }
 
-    #[test]
-    fn fire_flower_has_yellow_horizontal_and_red_vertical_lines() {
-        let svg = std::fs::read_to_string("assets/sprites/fire_flower.svg").unwrap();
-        let strokes = attribute_values(&svg, "stroke");
-        let vertical = Srgba::hex(&strokes[0]).unwrap();
-        let horizontal = Srgba::hex(&strokes[1]).unwrap();
-        assert!(vertical.red == 1.0 && vertical.green < 0.3);
-        assert!(horizontal.red == 1.0 && horizontal.green > 0.7 && horizontal.blue < 0.2);
-        for path in attribute_values(&svg, "d") {
-            for line in path.split('M').filter(|line| !line.trim().is_empty()) {
-                let numbers: Vec<f32> = line
-                    .replace('L', " ")
-                    .split_whitespace()
-                    .map(|number| number.parse().unwrap())
-                    .collect();
-                assert!(
-                    numbers[0] == numbers[2] || numbers[1] == numbers[3],
-                    "{line}"
-                );
-            }
-        }
-    }
-
-    /// The enemies, which are not used yet
+    /// The enemies
     const ENEMIES: [&str; 13] = [
         "shell_enemy",
         "beetle_enemy",
@@ -639,6 +545,82 @@ mod tests {
         "fire_bar_enemy",
         "boss_enemy",
     ];
+
+    /// The colors of an outline, flattest line first
+    fn colors_by_steepness(name: &str) -> Vec<Srgba> {
+        let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
+        let mut segments = crate::outline::outline_segments(&svg);
+        segments.sort_by(|a, b| a.steepness().total_cmp(&b.steepness()));
+        segments.iter().map(|segment| segment.color.to_srgba()).collect()
+    }
+
+    #[test]
+    fn players_and_items_are_outlines_at_any_angle_darker_when_steeper() {
+        for name in ["player_1", "player_2", "cross", "fire_flower", "star", "extra_life"] {
+            let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
+            let segments = crate::outline::outline_segments(&svg);
+            assert!(segments.len() > 4, "{name}");
+            for (previous, segment) in segments.iter().zip(segments.iter().cycle().skip(1)) {
+                assert!(previous.end.distance(segment.start) < 0.001, "{name}");
+            }
+            assert!(
+                segments
+                    .iter()
+                    .any(|segment| segment.steepness() > 0.1 && segment.steepness() < 0.9),
+                "{name}"
+            );
+            let shade = |segment: &crate::outline::Segment| {
+                let color = segment.color.to_srgba();
+                color.red + color.green + color.blue
+            };
+            for a in &segments {
+                for b in &segments {
+                    if a.steepness() > b.steepness() + 0.01 {
+                        assert!(shade(a) <= shade(b) + 0.001, "{name}");
+                    }
+                }
+            }
+        }
+        // Yendred is in reds, Drabk in greens, the cross is red, the extra life green
+        for name in ["player_1", "cross"] {
+            for color in colors_by_steepness(name) {
+                assert!(color.red > color.green && color.red > color.blue, "{name}");
+            }
+        }
+        for name in ["player_2", "extra_life"] {
+            for color in colors_by_steepness(name) {
+                assert!(color.green > color.red && color.green > color.blue, "{name}");
+            }
+        }
+        // The fire flower goes from yellow to red, the star from white to light red
+        let flower = colors_by_steepness("fire_flower");
+        let (flattest, steepest) = (flower[0], *flower.last().unwrap());
+        assert!(flattest.red == 1.0 && flattest.green > 0.6 && flattest.blue < 0.2);
+        assert!(steepest.red == 1.0 && steepest.green < 0.4);
+        let star = colors_by_steepness("star");
+        assert!(star[0].red > 0.95 && star[0].green > 0.85 && star[0].blue > 0.85);
+        let steepest = star.last().unwrap();
+        assert!(steepest.red == 1.0 && steepest.green < 0.75 && steepest.green > 0.4);
+    }
+
+    #[test]
+    fn the_players_and_the_cross_have_a_moving_outline() {
+        for name in ["player_1", "player_2", "player_1_solid", "player_2_solid", "cross"] {
+            let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
+            let offsets = attribute_values(&svg, "stroke-dashoffset");
+            assert_eq!(offsets.len(), crate::outline::outline_segments(&svg).len(), "{name}");
+            assert!(svg.contains("stroke-width=\"0.75\""), "{name}");
+        }
+        // Moving clockwise lowers every offset, which stays within one period
+        let player = std::fs::read_to_string("assets/sprites/player_1.svg").unwrap();
+        let before = attribute_values(&player, "stroke-dashoffset");
+        let after = attribute_values(&player_track_svg(0.5), "stroke-dashoffset");
+        for (before, after) in before.iter().zip(after) {
+            let before: f32 = before.parse().unwrap();
+            let after: f32 = after.parse().unwrap();
+            assert!(((before - 0.5).rem_euclid(track_period()) - after).abs() < 0.001);
+        }
+    }
 
     #[test]
     fn enemies_are_original_outlines_at_any_angle_darker_when_steeper_and_darker_than_blocks() {

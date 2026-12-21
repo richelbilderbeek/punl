@@ -851,8 +851,7 @@ mod tests {
             assert_eq!(vertical, steepest);
             assert_ne!(vertical, horizontal);
         }
-        // Items and fire bars are seen as boxes
-        assert!(thing_outline(Thing::Cross).is_none());
+        // Plants and fire bars are seen as boxes
         assert!(thing_outline(Thing::Enemy(crate::enemies::EnemyKind::FireBar)).is_none());
         assert!(thing_outline(Thing::PlantEnemy).is_none());
     }
@@ -890,18 +889,24 @@ mod tests {
     fn sees_crosses_in_red() {
         let level = empty_level();
         let cross = center_of(6, 5);
-        let red = Color::from(Srgba::hex("#ff3030").unwrap());
-        assert_eq!(thing_color(Thing::Cross, Side::Vertical), Some(red));
-        assert_eq!(
-            color_seen(
-                &level,
-                &[(cross, Thing::Cross)],
-                center_of(4, 5),
-                Vec2::X,
-                1000.0
-            ),
-            Some(red)
-        );
+        let seen = color_seen(
+            &level,
+            &[(cross, Thing::Cross)],
+            center_of(4, 5),
+            Vec2::X,
+            1000.0,
+        )
+        .unwrap();
+        assert!(outline_colors(Thing::Cross).contains(&seen));
+        let red = seen.to_srgba();
+        assert!(red.red > red.green && red.red > red.blue);
+    }
+
+    #[test]
+    fn the_ardean_view_sees_the_outlines_of_items_at_any_angle() {
+        for thing in [Thing::Cross, Thing::Star, Thing::FireFlower, Thing::ExtraLife] {
+            assert!(thing_outline(thing).is_some(), "{thing:?}");
+        }
     }
 
     #[test]
@@ -954,8 +959,8 @@ mod tests {
 
     #[test]
     fn sees_stars_in_their_colors() {
-        let white = Color::from(Srgba::hex("#ffffff").unwrap());
-        assert_eq!(thing_color(Thing::Star, Side::Horizontal), Some(white));
+        let white = thing_color(Thing::Star, Side::Horizontal).unwrap().to_srgba();
+        assert!(white.green > 0.85 && white.blue > 0.85);
         let light_red = thing_color(Thing::Star, Side::Vertical).unwrap().to_srgba();
         assert_eq!(light_red.red, 1.0);
     }
@@ -965,11 +970,11 @@ mod tests {
         let yellow = thing_color(Thing::FireFlower, Side::Horizontal)
             .unwrap()
             .to_srgba();
-        assert!(yellow.red == 1.0 && yellow.green > 0.7 && yellow.blue < 0.2);
+        assert!(yellow.red == 1.0 && yellow.green > 0.6 && yellow.blue < 0.2);
         let red = thing_color(Thing::FireFlower, Side::Vertical)
             .unwrap()
             .to_srgba();
-        assert!(red.red == 1.0 && red.green < 0.3);
+        assert!(red.red == 1.0 && red.green < 0.4);
     }
 
     #[test]

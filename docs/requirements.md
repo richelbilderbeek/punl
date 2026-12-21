@@ -148,17 +148,19 @@ Requirements that are no longer needed are removed.
     - [x] create a star
     - [x] create an extra life. In level 1 this is the block where the famous platform game
       hides an extra life
+- [ ] The players and the items (the cross, the fire flower, the star and the extra life)
+  are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
+  The Ardean View sees the outlines of items as they are drawn
 - [x] The cross is the outline of a cross, of the same size as a block.
   Like the player, it is colored in alternating reds, that move as if it is a tank track.
   It moves as the first item does in a famous platform game:
   to the right, turning around at walls and falling down
-- [x] The fire flower, `fire_flower.svg`, is a blocky flower
+- [x] The fire flower, `fire_flower.svg`, is a flower
   with yellow horizontal lines and red vertical lines. It stays put
-- [x] The star is a 4-point X shaped star, made of horizontal and
-  vertical lines only: the horizontal lines are white, the vertical lines light red.
+- [x] The star is a 4-point X shaped star: its flattest lines are white, its steepest lines light red.
   It moves as in a famous platform game: to the right, jumping,
   and turning around at walls
-- [x] The extra life, `extra_life.svg`, is a blocky heart in greens, that moves like a cross
+- [x] The extra life, `extra_life.svg`, is a heart in greens, that moves like a cross
 - [x] There are two kinds of pipes: empty pipes and pipes with an enemy.
   A pipe with an enemy is made of four tiles, together the same pipe,
   with a hole in the middle of its top, big enough for a plant_enemy without overlap.
