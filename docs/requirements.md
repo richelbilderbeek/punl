@@ -185,7 +185,7 @@ Requirements that are no longer needed are removed.
   two vertical lines down from the sides of the hole, and a horizontal line at the bottom,
   in the colors of the pipe. The space is in the top tiles of the pipe
   and in the tiles just below these. Below the space, the pipe is an empty pipe
-- [ ] R6.10: Items that move (the cross, the star and the extra life) never overlap with an enemy:
+- [x] R6.10: Items that move (the cross, the star and the extra life) never overlap with an enemy:
   when one bumps into an enemy, it bounces back
 
 ## Enemies
@@ -233,7 +233,7 @@ Requirements that are no longer needed are removed.
       When the player gets past it, it falls into the pit below its bridge
 - [x] R7.5: A kicked shell keeps sliding, also when it is far away from the player, out of the screen.
   It only disappears when it falls out of the level, into a pit
-- [ ] R7.6: Sprites never overlap: walking enemies cannot walk through each other.
+- [x] R7.6: Sprites never overlap: walking enemies cannot walk through each other.
   When two walking enemies bump into each other, both bounce back
 
 ## Screens

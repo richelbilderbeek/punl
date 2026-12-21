@@ -7,10 +7,10 @@
 #![cfg_attr(test, allow(clippy::float_cmp))]
 
 pub mod about;
-pub mod bounce;
 pub mod app_state;
 pub mod ardean_view;
 pub mod assets;
+pub mod bounce;
 pub mod controls;
 pub mod debug;
 pub mod enemies;
