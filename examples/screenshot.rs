@@ -7,15 +7,17 @@
 //! ```
 //!
 //! The screen is one of `menu`, `menu_2_players`, `about`, `playing`, `walking`,
-//! `dying`, `items`, `menu_enter`, `star_power`, `level_2`, `level_start` or `game_over`,
+//! `dying`, `items`, `menu_enter`, `star_power`, `level_2`, `level_start`, `controls`
+//! or `game_over`,
 //! where `menu_2_players` is the menu after pressing the right arrow,
 //! `walking` is playing after walking to the right for a while,
 //! `dying` is what is shown just after the player died,
 //! `items` is a solid player, next to a star and a fire flower, in debug mode,
 //! `menu_enter` is the first menu after pressing F1,
 //! `star_power` is a player that touched a star, next to an extra life, in debug mode,
-//! `level_2` is level 2 next to a pipe with an enemy, in debug mode,
+//! `level_2` is level 2 near a pipe with an enemy, with its plant out, in debug mode,
 //! `level_start` is the 'Start level' screen after starting a game,
+//! `controls` is the 'Controls' screen,
 //! and `game_over` is the 'Game Over' screen.
 
 use bevy::prelude::*;
@@ -46,6 +48,7 @@ fn main() {
     let state = match arguments[1].as_str() {
         "menu" | "menu_2_players" | "menu_enter" | "level_start" => AppState::Menu,
         "game_over" => AppState::GameOver,
+        "controls" => AppState::Controls,
         "about" => AppState::About,
         "playing" | "walking" | "dying" | "items" | "star_power" | "level_2" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
@@ -155,12 +158,14 @@ fn take_screenshot(
     if target.die && *frame == 60 {
         commands.insert_resource(super_ardean_brothers::game::Death::new());
     }
-    if *frame == 100 {
+    // In level 2, wait until the plant has come out of its pipe
+    let screenshot_frame = if name == "level_2" { 250 } else { 100 };
+    if *frame == screenshot_frame {
         commands
             .spawn(Screenshot::primary_window())
             .observe(save_to_disk(target.path.clone()));
     }
-    if *frame == 160 {
+    if *frame == screenshot_frame + 60 {
         exit.write(AppExit::Success);
     }
 }

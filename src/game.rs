@@ -306,7 +306,11 @@ fn setup_level(
             DespawnOnExit(AppState::Playing),
             ChildOf(regular_view),
             Body::new(center, Vec2::new(PLANT_WIDTH, PLANT_HEIGHT)),
-            sprite_of(&assets.plant_enemy),
+            Sprite {
+                image: assets.plant_enemy.clone(),
+                custom_size: Some(Vec2::new(PLANT_WIDTH, PLANT_HEIGHT)),
+                ..default()
+            },
             Transform::from_translation(center.extend(0.5)),
             Visibility::Hidden,
             plant,
@@ -1466,6 +1470,14 @@ mod tests {
             .single(app.world())
             .unwrap();
         assert_eq!(hidden, Visibility::Hidden);
+        // The plant is drawn as big as its image
+        let size = app
+            .world_mut()
+            .query_filtered::<&Sprite, With<PlantEnemy>>()
+            .single(app.world())
+            .unwrap()
+            .custom_size;
+        assert_eq!(size, Some(Vec2::new(PLANT_WIDTH, PLANT_HEIGHT)));
         for _ in 0..((crate::plant_enemy::PLANT_HIDDEN_SECONDS / 0.02) as usize + 60) {
             app.update();
         }

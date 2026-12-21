@@ -15,6 +15,10 @@ use bevy::prelude::*;
 pub const PLANT_WIDTH: f32 = 16.0;
 /// The height of the plant_enemy, in pixels, as in its image
 pub const PLANT_HEIGHT: f32 = 21.25;
+/// How far the plant stays in its pipe when fully out, in pixels:
+/// the image of the plant and the top of the pipe both have a margin of 1 pixel,
+/// so that the stem of the plant then touches the top of its pipe
+pub const PLANT_SINK: f32 = 2.0;
 /// How long the plant hides in its pipe, in seconds
 pub const PLANT_HIDDEN_SECONDS: f32 = 2.0;
 /// How long the plant stays out of its pipe, in seconds
@@ -60,7 +64,10 @@ impl PlantEnemy {
 
     /// The center of the plant
     pub fn center(&self, x: f32) -> Vec2 {
-        Vec2::new(x, self.pipe_top + self.out - PLANT_HEIGHT / 2.0)
+        Vec2::new(
+            x,
+            self.pipe_top + self.out - PLANT_HEIGHT / 2.0 - PLANT_SINK,
+        )
     }
 
     /// The part of the plant that is out of its pipe, if any
