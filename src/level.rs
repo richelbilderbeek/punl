@@ -81,6 +81,7 @@ impl Tile {
                 | Tile::Finish
                 | Tile::PowerUpBlock
                 | Tile::StarBlock
+                | Tile::ExtraLifeBlock
         )
     }
 

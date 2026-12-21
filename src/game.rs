@@ -182,7 +182,7 @@ impl Plugin for GamePlayPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<LevelPath>()
             .init_resource::<LevelNumber>()
-            .insert_resource(Lives(0))
+            .insert_resource(Lives(3))
             .add_systems(OnEnter(AppState::Menu), start_again_at_level_1)
             .add_systems(OnEnter(AppState::Playing), setup_level)
             .add_systems(OnExit(AppState::Playing), remove_level)
@@ -195,6 +195,8 @@ impl Plugin for GamePlayPlugin {
                         move_walk_enemies,
                         move_crosses,
                         move_stars,
+                        move_extra_lives,
+                        extra_life_contacts,
                         enemy_contacts,
                         cross_contacts,
                         fire_flower_contacts,
@@ -326,7 +328,10 @@ fn move_player(
             ));
             continue;
         }
-        if !matches!(tile, Tile::Question | Tile::PowerUpBlock | Tile::StarBlock) {
+        if !matches!(
+            tile,
+            Tile::Question | Tile::PowerUpBlock | Tile::StarBlock | Tile::ExtraLifeBlock
+        ) {
             continue;
         }
         level
@@ -335,6 +340,7 @@ fn move_player(
         let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;
         match tile {
             Tile::StarBlock => spawn_star(&mut commands, &assets, above),
+            Tile::ExtraLifeBlock => spawn_extra_life(&mut commands, &assets, above),
             // A big player gets a fire flower, a small player a cross
             Tile::PowerUpBlock if body.size.y > TILE_SIZE => {
                 spawn_fire_flower(&mut commands, &assets, above)
@@ -373,7 +379,61 @@ pub struct ExtraLifeSound;
 pub struct Lives(pub usize);
 
 /// Spawn an extra life, that starts moving to the right
-pub fn spawn_extra_life(_commands: &mut Commands, _assets: &GameAssets, _position: Vec2) {}
+pub fn spawn_extra_life(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        ExtraLife { direction: 1.0 },
+        Body::new(position, Vec2::splat(TILE_SIZE)),
+        sprite_of(&assets.extra_life),
+        Transform::from_translation(position.extend(1.5)),
+    ));
+}
+
+/// Extra lives move like crosses: to the right, turning around at walls, falling down
+fn move_extra_lives(
+    mut commands: Commands,
+    time: Res<Time>,
+    level: Res<CurrentLevel>,
+    mut extra_lives: Query<(Entity, &mut Body, &mut ExtraLife), Without<Player>>,
+) {
+    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    for (entity, mut body, mut extra_life) in &mut extra_lives {
+        walk_step_at(
+            &mut body,
+            &mut extra_life.direction,
+            CROSS_SPEED,
+            &level.0,
+            delta_seconds,
+        );
+        if body.position.y < DEATH_HEIGHT {
+            commands.entity(entity).despawn();
+        }
+    }
+}
+
+/// Touching an extra life gives one more life
+fn extra_life_contacts(
+    mut commands: Commands,
+    assets: Res<GameAssets>,
+    mut lives: ResMut<Lives>,
+    players: Query<&Body, With<Player>>,
+    extra_lives: Query<(Entity, &Body), (With<ExtraLife>, Without<Player>)>,
+) {
+    for player in &players {
+        for (entity, extra_life) in &extra_lives {
+            if player.overlaps(extra_life) {
+                commands.entity(entity).despawn();
+                lives.0 += 1;
+                commands.spawn((
+                    DespawnOnExit(AppState::Playing),
+                    ExtraLifeSound,
+                    AudioPlayer::new(assets.extra_life_sound.clone()),
+                    PlaybackSettings::DESPAWN,
+                ));
+            }
+        }
+    }
+}
 
 /// A fire flower, an item that stays where it is
 #[derive(Component)]

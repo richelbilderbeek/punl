@@ -19,6 +19,10 @@ pub struct GameAssets {
     pub star: Handle<Image>,
     /// The fire flower item
     pub fire_flower: Handle<Image>,
+    /// The extra life item
+    pub extra_life: Handle<Image>,
+    /// The sound played when the player takes an extra life
+    pub extra_life_sound: Handle<AudioSource>,
     /// The animation frames of player 1, filled in, with its moving outline
     pub player_solid_frames: Vec<Handle<Image>>,
     /// The song played when the player died
@@ -138,6 +142,8 @@ pub fn load_assets(
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
         star: asset_server.load("sprites/star.svg"),
         fire_flower: asset_server.load("sprites/fire_flower.svg"),
+        extra_life: asset_server.load("sprites/extra_life.svg"),
+        extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
         player_solid_frames: track_frames(2, &mut images),
         death_music: asset_server.load("music/death.ogg"),
         hit_sound: asset_server.load("sounds/hit.ogg"),

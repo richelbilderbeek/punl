@@ -25,7 +25,7 @@ HEIGHT = 15
 # The Tiled global tile IDs, as in Tile::ALL in src/level.rs
 EMPTY, GROUND, BRICK, QUESTION, HARD_BLOCK = 0, 1, 2, 3, 4
 PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 5, 6, 7, 8
-PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, STAR_BLOCK = 9, 10, 11, 12, 13
+PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, STAR_BLOCK, EXTRA_LIFE_BLOCK = 9, 10, 11, 12, 13, 14
 
 # The rows of the ground: the player walks on row 13, standing in row 12
 GROUND_ROW = 13
@@ -104,7 +104,7 @@ class Level:
 
     def to_tmx(self):
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 13
+        tile_count = 14
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -341,6 +341,17 @@ def create_level(number):
     for column in range(length, length + WIDTH_OF_FINISH):
         level.ground(column, column)
         level.set(column, GROUND_ROW, FINISH)
+    # As in a famous platform game, some levels have an extra life in a question block
+    if kind in ("overground", "underground"):
+        questions = [
+            (column, row)
+            for column in range(40, length - 30)
+            for row in range(HEIGHT)
+            if level.get(column, row) == QUESTION
+        ]
+        if questions:
+            column, row = questions[0]
+            level.set(column, row, EXTRA_LIFE_BLOCK)
     if kind not in ("overground", "treetops", "bridge"):
         final_staircase(level, length - 20, 4)
     return level

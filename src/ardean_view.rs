@@ -6,7 +6,9 @@
 
 use crate::MainCamera;
 use crate::app_state::AppState;
-use crate::game::{Cross, CurrentLevel, FireFlower, Player, Star, VIEW_HEIGHT, WalkEnemy};
+use crate::game::{
+    Cross, CurrentLevel, ExtraLife, FireFlower, Player, Star, VIEW_HEIGHT, WalkEnemy,
+};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
 use bevy::asset::RenderAssetUsages;
@@ -53,7 +55,7 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
         Thing::Cross => CROSS_SVG,
         Thing::Star => STAR_SVG,
         Thing::FireFlower => FIRE_FLOWER_SVG,
-        Thing::ExtraLife => "",
+        Thing::ExtraLife => EXTRA_LIFE_SVG,
     };
     outline_color(svg.split("<g ").nth(1)?, side)
 }
@@ -81,6 +83,9 @@ const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
 
 /// The cross item, from which the color of crosses is read
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
+
+/// The extra life item, from which the colors of extra lives are read
+const EXTRA_LIFE_SVG: &str = include_str!("../assets/sprites/extra_life.svg");
 
 /// The fire flower item, from which the colors of fire flowers are read
 const FIRE_FLOWER_SVG: &str = include_str!("../assets/sprites/fire_flower.svg");
@@ -323,6 +328,7 @@ fn update_ardean_view(
     crosses: Query<&Body, (With<Cross>, Without<Player>)>,
     stars: Query<&Body, (With<Star>, Without<Player>)>,
     fire_flowers: Query<&Body, (With<FireFlower>, Without<Player>)>,
+    extra_lives: Query<&Body, (With<ExtraLife>, Without<Player>)>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -339,6 +345,11 @@ fn update_ardean_view(
                     fire_flowers
                         .iter()
                         .map(|flower| (flower.position, Thing::FireFlower)),
+                )
+                .chain(
+                    extra_lives
+                        .iter()
+                        .map(|extra_life| (extra_life.position, Thing::ExtraLife)),
                 )
                 .collect();
             let colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);

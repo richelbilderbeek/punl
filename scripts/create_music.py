@@ -6,6 +6,7 @@
 - assets/sounds/hit.ogg: a 1 second sound for when the player is hit, yet invincible
 - assets/sounds/grow.ogg: a 1 second sound for when the player takes a cross and grows
 - assets/sounds/brick.ogg: a short crumbling sound for when a brick is bumped away
+- assets/sounds/extra_life.ogg: a 1 second happy sound for taking an extra life
 - assets/sounds/stomp.ogg: a short sound for when the player jumps on an enemy
 - assets/music/level_cleared.ogg: a 5 second happy song for when a level is cleared
 - assets/music/game_won.ogg: a 10 second happy song for when the game is won
@@ -241,6 +242,17 @@ def brick_sound():
     return crumble * np.exp(-t * 7) * envelope(n) * 0.7
 
 
+def extra_life_sound():
+    """A 1 second happy sound: six quick notes going up"""
+    notes = [659.26, 783.99, 1318.51, 1046.50, 1174.66, 1567.98]
+    parts = []
+    for frequency in notes:
+        n = int(SAMPLE_RATE / 6)
+        t = np.arange(n) / SAMPLE_RATE
+        parts.append(np.where((t * frequency) % 1.0 < 0.5, 1.0, -1.0) * envelope(n) * 0.5)
+    return np.concatenate(parts)
+
+
 def write_ogg(samples, target):
     """Save samples, between -1 and 1, as an OGG file"""
     samples = (samples * 32767).astype(np.int16)
@@ -265,6 +277,7 @@ def main():
     write_ogg(grow_sound(), "assets/sounds/grow.ogg")
     write_ogg(stomp_sound(), "assets/sounds/stomp.ogg")
     write_ogg(brick_sound(), "assets/sounds/brick.ogg")
+    write_ogg(extra_life_sound(), "assets/sounds/extra_life.ogg")
     write_ogg(happy_song(LEVEL_CLEARED_MELODY, LEVEL_CLEARED_BASS, 5.0), "assets/music/level_cleared.ogg")
     write_ogg(happy_song(GAME_WON_MELODY, GAME_WON_BASS, 10.0), "assets/music/game_won.ogg")
 

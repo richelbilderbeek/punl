@@ -31,6 +31,7 @@ For this page, each tile is put in a file of its own.
 | ![lava_ball_enemy.svg](sprites/lava_ball_enemy.svg){ width="64" } | [lava_ball_enemy.svg](sprites/lava_ball_enemy.svg) | An enemy ball of lava, that jumps out of lava. Not used yet |
 | ![fire_bar_enemy.svg](sprites/fire_bar_enemy.svg){ width="64" } | [fire_bar_enemy.svg](sprites/fire_bar_enemy.svg) | An enemy bar of fire, that turns around one end. Not used yet |
 | ![boss_enemy.svg](sprites/boss_enemy.svg){ width="64" } | [boss_enemy.svg](sprites/boss_enemy.svg) | The boss: the biggest enemy, at the end of the last level. Not used yet |
+| ![extra_life.svg](sprites/extra_life.svg){ width="64" } | [extra_life.svg](sprites/extra_life.svg) | The extra life: an item that comes out of an extra life block. A blocky heart in greens, that moves like a cross. Touch it to get one more life |
 | ![fire_flower.svg](sprites/fire_flower.svg){ width="64" } | [fire_flower.svg](sprites/fire_flower.svg) | The fire flower: an item that comes out of a power-up block bumped by a big player. A flower made of yellow horizontal and red vertical lines, that stays put. A big player that touches it is drawn solid |
 | ![star.svg](sprites/star.svg){ width="64" } | [star.svg](sprites/star.svg) | The star: an item that comes out of a star block. It is a 4-point X shaped star that moves to the right, jumping, made of white horizontal and light red vertical lines |
 | ![walk_enemy.svg](sprites/walk_enemy.svg){ width="64" } | [walk_enemy.svg](sprites/walk_enemy.svg) | The walk_enemy: an enemy that walks, made of horizontal and vertical lines, in purple. Its vertical lines are darker. Jump on it to remove it. In the tileset, the same image marks where a walk_enemy starts |
@@ -44,6 +45,7 @@ For this page, each tile is put in a file of its own.
 | ![pipe_right.svg](sprites/tiles/pipe_right.svg){ width="64" } | [pipe_right.svg](sprites/tiles/pipe_right.svg) | A tile in `tileset.svg`. The right part of a pipe, below its top, which is solid |
 | ![finish.svg](sprites/tiles/finish.svg){ width="64" } | [finish.svg](sprites/tiles/finish.svg) | A tile in `tileset.svg`. A white finish block: standing on it clears the level |
 | ![power_up_block.svg](sprites/tiles/power_up_block.svg){ width="64" } | [power_up_block.svg](sprites/tiles/power_up_block.svg) | A tile in `tileset.svg`. A power-up block: looks like a question block, and gives a cross or a fire flower |
+| ![extra_life_block.svg](sprites/tiles/extra_life_block.svg){ width="64" } | [extra_life_block.svg](sprites/tiles/extra_life_block.svg) | A tile in `tileset.svg`. An extra life block: looks like a question block, and gives an extra life |
 | ![star_block.svg](sprites/tiles/star_block.svg){ width="64" } | [star_block.svg](sprites/tiles/star_block.svg) | A tile in `tileset.svg`. A star block: looks like a question block, and gives a star |
 | ![player_start.svg](sprites/tiles/player_start.svg){ width="64" } | [player_start.svg](sprites/tiles/player_start.svg) | A tile in `tileset.svg`. Where the player starts. Only used in level files, not shown in the game |
 

@@ -92,6 +92,7 @@ TILES = [
     # Question blocks with something in them look almost the same as a question block
     ("power_up_block", "#e0b400", outline("#e0b400", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     ("star_block", "#e0b800", outline("#e0b800", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
+    ("extra_life_block", "#e0bc00", outline("#e0bc00", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
 ]
 
 
@@ -154,6 +155,31 @@ def fire_flower_outline():
     horizontal, vertical = cells_outline(FIRE_FLOWER_CELLS, 1.75, 1)
     return (
         f'<path class="horizontal" stroke="{FIRE_FLOWER_HORIZONTAL_COLOR}" stroke-linecap="square" d="{horizontal}"/>'
+        f'<path class="vertical" stroke-linecap="square" d="{vertical}"/>'
+    )
+
+
+# The extra life is an item: a blocky heart, made of square cells,
+# so it has horizontal and vertical lines only.
+# Its vertical lines are darker green than its horizontal lines
+EXTRA_LIFE_ROWS = [
+    ".##..##.",
+    "########",
+    "########",
+    "########",
+    ".######.",
+    "..####..",
+    "...##...",
+]
+EXTRA_LIFE_COLOR = "#20a020"
+EXTRA_LIFE_HORIZONTAL_COLOR = "#60e060"
+
+
+def extra_life_outline():
+    cells = [(x, y) for y, row in enumerate(EXTRA_LIFE_ROWS) for x, cell in enumerate(row) if cell == "#"]
+    horizontal, vertical = cells_outline(cells, 1.75, 1)
+    return (
+        f'<path class="horizontal" stroke="{EXTRA_LIFE_HORIZONTAL_COLOR}" stroke-linecap="square" d="{horizontal}"/>'
         f'<path class="vertical" stroke-linecap="square" d="{vertical}"/>'
     )
 
@@ -383,6 +409,8 @@ def main():
     write("assets/sprites/star.svg", svg(SIZE, SIZE, star))
     fire_flower = group(FIRE_FLOWER_COLOR, fire_flower_outline()).replace('stroke-width="1.5"', 'stroke-width="0.75"')
     write("assets/sprites/fire_flower.svg", svg(SIZE, SIZE, fire_flower))
+    extra_life = group(EXTRA_LIFE_COLOR, extra_life_outline()).replace('stroke-width="1.5"', 'stroke-width="0.75"')
+    write("assets/sprites/extra_life.svg", svg(SIZE, SIZE, extra_life))
     # The players, filled in, with their moving outline: as drawn after taking a fire flower
     player_1_solid = f'<g fill="#a01818">{PLAYER}</g>\n' + with_track(PLAYER)
     write("assets/sprites/player_1_solid.svg", svg(SIZE, SIZE, player_1_solid))

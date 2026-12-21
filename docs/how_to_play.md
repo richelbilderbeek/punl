@@ -44,6 +44,8 @@ zoomed out so that the screen is about 20 blocks wide.
   Some give a cross, or a fire flower if you are big.
   One gives a star
 - A cross moves to the right, turns around at walls and falls down
+- Some question blocks give an extra life, a green heart, that moves like a cross.
+  Touch it to get one more life
 - Touch a cross to become twice as tall. You can only grow once
 - Fire flowers stay put. When you are big and touch a fire flower,
   you are drawn solid (filled in).

@@ -143,6 +143,11 @@ Requirements that are no longer needed are removed.
 - [x] The Ardean View also sees fire flowers
 - [x] A player can only grow once: when a big player touches a cross, nothing happens
 - [x] The Ardean View also sees crosses
+- [x] As in a famous platform game, some question blocks give an extra life.
+  In level 1 this is the block where the famous platform game hides an extra life.
+  An extra life is a blocky heart in greens, `extra_life.svg`,
+  that moves like a cross. Touching it gives one more life, with a sound
+- [x] The Ardean View also sees extra lives
 - [x] The star is a 4-point X shaped star, made of horizontal and
   vertical lines only: the horizontal lines are white, the vertical lines light red
 - [x] Items are not shown as images outside of debug mode:
