@@ -59,14 +59,18 @@ mod tests {
         assert_eq!(texts, vec![ABOUT_TEXT.to_string()]);
     }
 
-    /// Tests R3.7: 'About' shows information about the game, without the controls, with the description
+    /// Tests R3.7: 'About' shows information about the game, the URL to the website,
+    /// the software license and how to return to the main menu screen
     #[test]
-    fn about_text_describes_the_game_and_shows_no_controls() {
-        assert!(ABOUT_TEXT.contains(
-            "Super Ardean Brothers is a true 2D platformer,\nthat shows the 1D world\nhow a 2D character would see it"
+    fn about_shows_the_game_its_website_its_license_and_how_to_go_back() {
+        let text = ABOUT_TEXT.replace('\n', " ");
+        assert!(text.contains(
+            "Super Ardean Brothers is a true 2D platformer, that shows the 1D world view of a 2D character"
         ));
-        assert!(!ABOUT_TEXT.contains("Controls"));
-        assert!(!ABOUT_TEXT.contains("walk"));
+        assert!(text.contains("https://richelbilderbeek.github.io/super_ardean_brothers"));
+        assert!(text.contains("GPL-3.0"));
+        assert!(text.contains("Press [Escape] to go back to the main menu"));
+        assert!(!text.contains("Controls"));
     }
 
     #[test]
