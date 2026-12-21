@@ -11,7 +11,7 @@ one for each level of a famous platform game, world by world:
 up to `level_16.tmx`, which is world 4 level 4.
 For levels that have two parts, only the bigger part is used.
 
-Level 1 is made by hand. The others are made by the script `scripts/create_levels.py`.
+All levels are made by the script `scripts/create_levels.py`.
 
 | Filename | Level |
 |---|---|

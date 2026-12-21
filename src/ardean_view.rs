@@ -1,4 +1,6 @@
 //! The Ardean View: how the character perceives the world.
+//! It is inspired by the book 'The Planiverse' by A. K. Dewdney,
+//! in which two-dimensional beings see their world in one dimension.
 //!
 //! The Ardean View is a circle around the character, as big as fits on the screen.
 //! At each angle, the circle shows the color of the outline of the first block

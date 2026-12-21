@@ -130,7 +130,7 @@ The requirements of these requirements.
 - [x] R8.9: Whatever the zoom, the character sees 10 blocks far in all directions in the Ardean View
 - [x] R8.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
   the player is small or big: the view of a big player is twice as thick
-- [ ] R8.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
+- [x] R8.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
 
 ## Sprites
 
@@ -448,7 +448,7 @@ The maps of all levels, from level 1 at the top:
 ![The maps of all levels](sprites/level_maps.svg){ width="100%" }
 
 - [x] R15.1: The game has 16 levels. After completing level 1, the game starts level 2, etc.
-- [ ] R15.2: All levels are made by the script `scripts/create_levels.py`, level 1 too.
+- [x] R15.2: All levels are made by the script `scripts/create_levels.py`, level 1 too.
   Level 1 is similar to level 1-1 of a famous platform game.
   Levels 2 to 16 are recreated by the kind and length of their level
   in a famous platform game. For levels that have two parts, only the bigger part is used
