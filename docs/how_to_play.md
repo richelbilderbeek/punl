@@ -18,7 +18,8 @@ The Ardean View sees enemies (purple), crosses (red) and stars (white and light 
 Outside of debug mode, these are only shown by the Ardean View.
 
 The Ardean View is the only view: you see the world as the character does.
-In debug mode (press F1), the regular view with the blocks and enemies is shown too.
+In debug mode (press F1), the regular view with the blocks and enemies is shown too,
+zoomed out so that the screen is about 20 blocks wide.
 
 ## Controls
 

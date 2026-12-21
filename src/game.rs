@@ -28,7 +28,7 @@ pub const MAX_DELTA_SECONDS: f32 = 1.0 / 30.0;
 pub const DEFAULT_ZOOM: f32 = 2.0 * TILE_SIZE / VIEW_HEIGHT;
 /// The zoom in debug mode, as in a famous platform game:
 /// in a 768 x 720 window, the screen is about 20 blocks wide
-pub const REGULAR_ZOOM: f32 = 0.0;
+pub const REGULAR_ZOOM: f32 = 20.0 * TILE_SIZE * 720.0 / 768.0 / VIEW_HEIGHT;
 /// How much one zoom step changes the size of what is shown
 pub const ZOOM_STEP: f32 = 1.25;
 /// The smallest zoom: things are shown at most this many times bigger
@@ -203,6 +203,7 @@ impl Plugin for GamePlayPlugin {
                         sync_transforms,
                         drive_track,
                         follow_player,
+                        zoom_for_debug_mode.run_if(resource_changed::<DebugMode>),
                         zoom,
                         show_regular_view,
                         put_items_in_regular_view,
@@ -772,6 +773,26 @@ fn show_regular_view(
         } else {
             Visibility::Hidden
         };
+    }
+}
+
+/// In debug mode, use the regular zoom of a famous platform game.
+/// Else, zoom so that the player fills half of the screen's height
+fn zoom_for_debug_mode(
+    debug_mode: Res<DebugMode>,
+    players: Query<&Body, With<Player>>,
+    mut projections: Query<&mut Projection, With<MainCamera>>,
+) {
+    for player in &players {
+        for mut projection in &mut projections {
+            if let Projection::Orthographic(orthographic) = &mut *projection {
+                orthographic.scale = if debug_mode.0 {
+                    REGULAR_ZOOM
+                } else {
+                    DEFAULT_ZOOM * player.size.y / TILE_SIZE
+                };
+            }
+        }
     }
 }
 
