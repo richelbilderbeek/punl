@@ -116,6 +116,10 @@ pub const MENU_WALKER_SIZE: f32 = 64.0;
 /// The speed of the walker in the menu, in screen widths per second
 pub const MENU_WALKER_SPEED: f32 = 0.1;
 
+/// The sprite of a player above the title, by the number of the player: 1 or 2
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct MenuPlayer(pub usize);
+
 /// A button in the main menu
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct MenuButton(pub MenuItem);
@@ -442,6 +446,28 @@ mod tests {
             );
         }
         assert_eq!(count::<MenuButton>(&mut app), 3);
+    }
+
+    /// The numbers of the players shown above the title
+    fn shown_players(app: &mut App) -> Vec<usize> {
+        let mut query = app.world_mut().query::<(&MenuPlayer, &Node)>();
+        let mut players: Vec<usize> = query
+            .iter(app.world())
+            .filter(|(_, node)| node.display != Display::None)
+            .map(|(player, _)| player.0)
+            .collect();
+        players.sort();
+        players
+    }
+
+    #[test]
+    fn the_menu_shows_the_sprites_of_the_players_above_the_title() {
+        let mut app = test_app();
+        assert_eq!(shown_players(&mut app), vec![1]);
+        press(&mut app, KeyCode::ArrowRight);
+        assert_eq!(shown_players(&mut app), vec![1, 2]);
+        press(&mut app, KeyCode::ArrowLeft);
+        assert_eq!(shown_players(&mut app), vec![1]);
     }
 
     fn selected_item(app: &App) -> MenuItem {
