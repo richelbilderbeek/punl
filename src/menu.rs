@@ -152,6 +152,7 @@ impl Plugin for MenuPlugin {
                     show_menu_players.run_if(resource_changed::<Menu>),
                     move_menu_walker,
                     fly_menu_hint,
+                    hint_to_press_enter.run_if(resource_changed::<crate::debug::DebugMode>),
                 )
                     .chain()
                     .run_if(in_state(AppState::Menu)),
@@ -248,6 +249,28 @@ fn hint_node(hint: &MenuHint) -> Node {
 
 /// The speed of the hint in the menu, in fractions of its flight per second
 pub const MENU_HINT_SPEED: f32 = 0.125;
+
+/// The hint after pressing F1
+pub const ENTER_HINT: &str = "Now press Enter to start the game :-)";
+
+/// After pressing F1 for debug mode, the hint says to press Enter
+fn hint_to_press_enter(
+    mut commands: Commands,
+    debug_mode: Res<crate::debug::DebugMode>,
+    mut images: ResMut<Assets<Image>>,
+    hints: Query<(Entity, &crate::svg::OutlinedText), With<MenuHint>>,
+) {
+    if !debug_mode.0 {
+        return;
+    }
+    for (entity, text) in &hints {
+        if text.0 != ENTER_HINT {
+            commands
+                .entity(entity)
+                .insert(outlined_text(&mut images, ENTER_HINT, 32.0));
+        }
+    }
+}
 
 fn fly_menu_hint(time: Res<Time>, mut hints: Query<(&mut MenuHint, &mut Node)>) {
     for (mut hint, mut node) in &mut hints {
