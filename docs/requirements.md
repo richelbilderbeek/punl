@@ -167,8 +167,8 @@ Requirements that are no longer needed are removed.
 - [x] The game has 32 levels: one for each level of a famous platform game.
   For levels that have two parts, only the bigger part is used
 - [x] Level 1 is similar to level 1-1 of a famous platform game
-- [x] Levels 2 to 32 are recreated by the kind and length of their level
-  in a famous platform game, and cannot yet be reached
+- [ ] The game has 32 levels. All levels can be reached:
+  after completing level 1, the game starts level 2, etc.
 - [x] Every level ends with a row of 10 finish blocks at the right,
   that the player can reach
 - [x] The levels are stored in Tiled maps, read with the

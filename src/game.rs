@@ -4,7 +4,7 @@ use crate::MainCamera;
 use crate::app_state::{AppState, escape_to_menu, screen};
 use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of, track_frame};
 use crate::debug::DebugMode;
-use crate::level::{Level, TILE_SIZE, Tile, level_path};
+use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path};
 use crate::music::Music;
 use crate::physics::{
     BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, STAR_JUMP_SPEED, STAR_SPEED,
@@ -163,6 +163,16 @@ pub struct LevelPath(pub PathBuf);
 impl Default for LevelPath {
     fn default() -> Self {
         LevelPath(PathBuf::from(level_path(1)))
+    }
+}
+
+/// The number of the level that is played, from 1 to LEVEL_COUNT
+#[derive(Resource, Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LevelNumber(pub usize);
+
+impl Default for LevelNumber {
+    fn default() -> Self {
+        LevelNumber(1)
     }
 }
 
@@ -1720,8 +1730,38 @@ mod tests {
     }
 
     #[test]
+    fn clearing_a_level_starts_the_next_level() {
+        let mut app = play(&level_with_finish());
+        assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(1));
+        app.world_mut().insert_resource(LevelCleared::new());
+        for _ in 0..((LEVEL_CLEARED_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(state(&app), AppState::Playing);
+        assert!(!cleared(&app));
+        assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(2));
+        assert_eq!(
+            app.world().resource::<LevelPath>().0,
+            PathBuf::from(level_path(2))
+        );
+    }
+
+    #[test]
+    fn going_to_the_menu_starts_again_at_level_1() {
+        let mut app = play(&level_with_finish());
+        app.world_mut().insert_resource(LevelNumber(5));
+        go_to(&mut app, AppState::Menu);
+        assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(1));
+        assert_eq!(
+            app.world().resource::<LevelPath>().0,
+            LevelPath::default().0
+        );
+    }
+
+    #[test]
     fn clearing_the_last_level_wins_the_game() {
         let mut app = play(&level_with_finish());
+        app.world_mut().insert_resource(LevelNumber(LEVEL_COUNT));
         app.world_mut().insert_resource(LevelCleared::new());
         for _ in 0..((LEVEL_CLEARED_SECONDS / 0.02) as usize - 10) {
             app.update();
