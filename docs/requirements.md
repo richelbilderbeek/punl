@@ -229,7 +229,7 @@ Requirements that are no longer needed are removed.
     - [x] R7.4.15: a boss_enemy is on the bridge at the end of every castle. It walks back and forth,
       jumps and breathes fire at the player. It cannot be jumped on or killed.
       When the player gets past it, it falls into the pit below its bridge
-- [ ] R7.5: A kicked shell keeps sliding, also when it is far away from the player, out of the screen.
+- [x] R7.5: A kicked shell keeps sliding, also when it is far away from the player, out of the screen.
   It only disappears when it falls out of the level, into a pit
 
 ## Screens

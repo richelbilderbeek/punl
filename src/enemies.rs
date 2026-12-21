@@ -561,7 +561,10 @@ fn move_enemies(
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     for player in &players {
         for (entity, mut body, mut enemy) in &mut enemies {
-            if (body.position.x - player.position.x).abs() >= ACTIVATION_DISTANCE {
+            // A kicked shell keeps sliding, however far away it is
+            if (body.position.x - player.position.x).abs() >= ACTIVATION_DISTANCE
+                && enemy.state != EnemyState::Sliding
+            {
                 // A bullet that flew far away from the player is gone
                 if enemy.kind == EnemyKind::Bullet {
                     commands.entity(entity).try_despawn();
@@ -1235,10 +1238,18 @@ mod tests {
         jump_on_enemy(&mut app);
         walk_into_enemy(&mut app);
         // The player stays far behind
-        set_player(&mut app, Vec2::new(-100.0 * TILE_SIZE, 2.5 * TILE_SIZE), Vec2::ZERO);
+        set_player(
+            &mut app,
+            Vec2::new(-100.0 * TILE_SIZE, 2.5 * TILE_SIZE),
+            Vec2::ZERO,
+        );
         let start = enemy(&mut app).1.position.x;
         for _ in 0..10 {
-            set_player(&mut app, Vec2::new(-100.0 * TILE_SIZE, 2.5 * TILE_SIZE), Vec2::ZERO);
+            set_player(
+                &mut app,
+                Vec2::new(-100.0 * TILE_SIZE, 2.5 * TILE_SIZE),
+                Vec2::ZERO,
+            );
             app.update();
         }
         let (shell, body) = enemy(&mut app);

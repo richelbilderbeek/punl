@@ -186,7 +186,9 @@ mod tests {
         let config = read("zensical.toml");
         assert!(config.contains("{ \"Play online\" = \"web/index.html\" }"));
         assert!(config.contains("javascripts/play_online.js"));
-        assert!(read("docs/javascripts/play_online.js").contains("window.open(link.href, \"_blank\")"));
+        assert!(
+            read("docs/javascripts/play_online.js").contains("window.open(link.href, \"_blank\")")
+        );
     }
 
     /// Tests R12.1: A CI script that checks if the build works
