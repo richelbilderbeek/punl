@@ -5,11 +5,13 @@ use crate::app_state::{AppState, escape_to_menu, screen};
 use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of, track_frame};
 use crate::debug::DebugMode;
 use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path};
+use crate::level_start::go_to_level_of;
 use crate::music::Music;
 use crate::physics::{
     BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, STAR_JUMP_SPEED, STAR_SPEED,
     apply_controls, contact, stands_on, step, tile_center, walk_step, walk_step_at,
 };
+use crate::players::Players;
 use crate::svg::outlined_text;
 use bevy::prelude::*;
 use std::path::PathBuf;
@@ -198,7 +200,6 @@ impl Plugin for GamePlayPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<LevelPath>()
             .init_resource::<LevelNumber>()
-            .insert_resource(Lives(3))
             .add_systems(OnEnter(AppState::Menu), start_again_at_level_1)
             .add_systems(OnEnter(AppState::Playing), setup_level)
             .add_systems(OnExit(AppState::Playing), remove_level)
@@ -392,10 +393,6 @@ pub struct ExtraLife {
 #[derive(Component)]
 pub struct ExtraLifeSound;
 
-/// The number of lives the player has left
-#[derive(Resource, Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Lives(pub usize);
-
 /// Spawn an extra life, that starts moving to the right
 pub fn spawn_extra_life(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
     commands.spawn((
@@ -433,7 +430,7 @@ fn move_extra_lives(
 fn extra_life_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
-    mut lives: ResMut<Lives>,
+    mut players_lives: ResMut<Players>,
     players: Query<&Body, With<Player>>,
     extra_lives: Query<(Entity, &Body), (With<ExtraLife>, Without<Player>)>,
 ) {
@@ -441,7 +438,8 @@ fn extra_life_contacts(
         for (entity, extra_life) in &extra_lives {
             if player.overlaps(extra_life) {
                 commands.entity(entity).despawn();
-                lives.0 += 1;
+                let current = players_lives.current;
+                players_lives.lives[current] += 1;
                 commands.spawn((
                     DespawnOnExit(AppState::Playing),
                     ExtraLifeSound,
@@ -727,20 +725,25 @@ fn start_level_cleared(
     music.iter().for_each(|sink| sink.pause());
 }
 
-/// After the happy song, play the next level, or win the game after the last level
+/// After the happy song, show the 'Start level' screen for the next level,
+/// or win the game after the last level
 fn wait_after_level_cleared(
     mut commands: Commands,
     time: Res<Time>,
     mut cleared: ResMut<LevelCleared>,
-    mut level_number: ResMut<LevelNumber>,
+    level_number: Res<LevelNumber>,
+    mut players: ResMut<Players>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
     if cleared.0.tick(time.delta()).just_finished() {
         commands.remove_resource::<LevelCleared>();
         if level_number.0 < LEVEL_COUNT {
-            level_number.0 += 1;
-            commands.insert_resource(LevelPath(PathBuf::from(level_path(level_number.0))));
-            next_state.set(AppState::Playing);
+            // This player goes to the next level, and with two players, the other player plays next
+            let current = players.current;
+            players.levels[current] = level_number.0 + 1;
+            players.next();
+            go_to_level_of(&players, &mut commands);
+            next_state.set(AppState::LevelStart);
         } else {
             next_state.set(AppState::GameWon);
         }
@@ -780,18 +783,16 @@ fn start_dying(
 }
 
 /// After the player died, wait, then restart the level and the music
+/// A player without lives left gets the 'Game Over' screen.
+/// Else, the player loses a life, and with two players, the other player plays next
 fn wait_after_death(
     mut commands: Commands,
     time: Res<Time>,
     mut death: ResMut<Death>,
+    mut players: ResMut<Players>,
     mut next_state: ResMut<NextState<AppState>>,
-    music: Query<&AudioSink, With<Music>>,
 ) {
-    if death.0.tick(time.delta()).just_finished() {
-        commands.remove_resource::<Death>();
-        next_state.set(AppState::Playing);
-        music.iter().for_each(|sink| sink.play());
-    }
+    todo!()
 }
 
 /// An invincible player flickers, until it can be hurt again
@@ -1460,12 +1461,12 @@ mod tests {
     #[test]
     fn touching_an_extra_life_gives_one_more_life() {
         let mut app = play(&small_level());
-        assert_eq!(*app.world().resource::<Lives>(), Lives(3));
+        assert_eq!(app.world().resource::<Players>().lives(), 3);
         let player = player_body(&mut app);
         add_extra_life(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         assert_eq!(count::<ExtraLife>(&mut app), 0);
-        assert_eq!(*app.world().resource::<Lives>(), Lives(4));
+        assert_eq!(app.world().resource::<Players>().lives(), 4);
         assert_eq!(count::<ExtraLifeSound>(&mut app), 1);
         // The player does not change
         assert_eq!(player_body(&mut app).size, player.size);
@@ -1708,11 +1709,46 @@ mod tests {
         assert_eq!(count::<StompSound>(&mut app), 1);
     }
 
-    /// Wait until the level restarted after the player died
+    /// Wait until the level restarted after the player died,
+    /// after the 'Start level' screen
     fn wait_for_restart(app: &mut App) {
         for _ in 0..((DEATH_SECONDS / 0.02) as usize + 5) {
             app.update();
         }
+        assert_eq!(state(app), AppState::LevelStart);
+        for _ in 0..((crate::level_start::LEVEL_START_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(state(app), AppState::Playing);
+    }
+
+    #[test]
+    fn dying_costs_a_life_and_without_lives_left_the_game_is_over() {
+        let mut app = play(&small_level());
+        app.world_mut().insert_resource(Death::new());
+        wait_for_restart(&mut app);
+        assert_eq!(app.world().resource::<Players>().lives(), 2);
+        app.world_mut().resource_mut::<Players>().lives[0] = 0;
+        app.world_mut().insert_resource(Death::new());
+        for _ in 0..((DEATH_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(state(&app), AppState::GameOver);
+    }
+
+    #[test]
+    fn with_two_players_the_other_player_plays_after_a_death() {
+        let mut app = play(&small_level());
+        let mut players = Players::new(2);
+        players.levels[1] = 7;
+        app.world_mut().insert_resource(players);
+        app.world_mut().insert_resource(Death::new());
+        for _ in 0..((DEATH_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(state(&app), AppState::LevelStart);
+        assert_eq!(app.world().resource::<Players>().number(), 2);
+        assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(7));
     }
 
     fn died(app: &App) -> bool {
@@ -1770,7 +1806,13 @@ mod tests {
             app.update();
         }
         assert!(died(&app));
-        wait_for_restart(&mut app);
+        for _ in 0..15 {
+            app.update();
+        }
+        assert_eq!(state(&app), AppState::LevelStart);
+        for _ in 0..((crate::level_start::LEVEL_START_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
         assert!(!died(&app));
         assert_eq!(count::<DeathText>(&mut app), 0);
         assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
@@ -2087,13 +2129,28 @@ mod tests {
         for _ in 0..((LEVEL_CLEARED_SECONDS / 0.02) as usize + 5) {
             app.update();
         }
-        assert_eq!(state(&app), AppState::Playing);
+        assert_eq!(state(&app), AppState::LevelStart);
         assert!(!cleared(&app));
         assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(2));
         assert_eq!(
             app.world().resource::<LevelPath>().0,
             PathBuf::from(level_path(2))
         );
+    }
+
+    #[test]
+    fn with_two_players_the_other_player_plays_after_clearing_a_level() {
+        let mut app = play(&level_with_finish());
+        app.world_mut().insert_resource(Players::new(2));
+        app.world_mut().insert_resource(LevelCleared::new());
+        for _ in 0..((LEVEL_CLEARED_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(state(&app), AppState::LevelStart);
+        let players = app.world().resource::<Players>();
+        assert_eq!(players.number(), 2);
+        assert_eq!(players.levels, [2, 1]);
+        assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(1));
     }
 
     #[test]

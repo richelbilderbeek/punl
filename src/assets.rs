@@ -25,6 +25,8 @@ pub struct GameAssets {
     pub star_kill_sound: Handle<AudioSource>,
     /// The music played while the player is invincible by a star
     pub star_power_music: Handle<AudioSource>,
+    /// The sad music on the 'Game Over' screen
+    pub game_over_music: Handle<AudioSource>,
     /// The sound played when the player takes an extra life
     pub extra_life_sound: Handle<AudioSource>,
     /// The animation frames of player 1, filled in, with its moving outline
@@ -149,6 +151,7 @@ pub fn load_assets(
         extra_life: asset_server.load("sprites/extra_life.svg"),
         star_kill_sound: asset_server.load("sounds/star_kill.ogg"),
         star_power_music: asset_server.load("music/star_power.ogg"),
+        game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
         player_solid_frames: track_frames(2, &mut images),
         death_music: asset_server.load("music/death.ogg"),
@@ -482,6 +485,7 @@ mod tests {
             "sounds/extra_life.ogg",
             "sounds/star_kill.ogg",
             "music/star_power.ogg",
+            "music/game_over.ogg",
             "music/level_cleared.ogg",
             "music/game_won.ogg",
         ] {

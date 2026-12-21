@@ -1,0 +1,129 @@
+//! The 'Game Over' screen, shown when a player without lives left dies.
+//! It shows which player died, that for this player the game is over,
+//! and plays 5 seconds of sad music. Then the other player plays, if there is one left,
+//! else the game goes back to the menu.
+
+use crate::app_state::{AppState, screen};
+use crate::assets::GameAssets;
+use crate::level_start::go_to_level_of;
+use crate::music::Music;
+use crate::players::Players;
+use crate::svg::outlined_text;
+use bevy::prelude::*;
+
+/// How long the 'Game Over' screen is shown, in seconds
+pub const GAME_OVER_SECONDS: f32 = 5.0;
+
+/// Marks the text on the 'Game Over' screen
+#[derive(Component)]
+pub struct GameOverText;
+
+/// Marks the sad music on the 'Game Over' screen
+#[derive(Component)]
+pub struct GameOverMusic;
+
+/// The time until the 'Game Over' screen closes
+#[derive(Resource, Debug)]
+pub struct GameOverTimer(pub Timer);
+
+pub struct GameOverPlugin;
+
+impl Plugin for GameOverPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(OnEnter(AppState::GameOver), spawn_game_over)
+            .add_systems(
+                Update,
+                wait_after_game_over.run_if(in_state(AppState::GameOver)),
+            );
+    }
+}
+
+/// The texts on the 'Game Over' screen
+pub fn game_over_texts(players: &Players) -> [String; 2] {
+    [
+        format!("Player {}", players.number()),
+        "Game Over".to_string(),
+    ]
+}
+
+/// Show that the game is over for this player, and play sad music
+fn spawn_game_over(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    assets: Res<GameAssets>,
+    players: Res<Players>,
+    music: Query<Entity, With<Music>>,
+) {
+    todo!()
+}
+
+/// After the sad music, the other player plays, if there is one left. Else, back to the menu
+fn wait_after_game_over(
+    mut commands: Commands,
+    time: Res<Time>,
+    mut timer: ResMut<GameOverTimer>,
+    mut players: ResMut<Players>,
+    mut next_state: ResMut<NextState<AppState>>,
+) {
+    if !timer.0.tick(time.delta()).just_finished() {
+        return;
+    }
+    players.next();
+    if players.anyone_left() {
+        go_to_level_of(&players, &mut commands);
+        next_state.set(AppState::LevelStart);
+    } else {
+        next_state.set(AppState::Menu);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::svg::OutlinedText;
+    use crate::test_utils::*;
+
+    fn texts(app: &mut App) -> Vec<String> {
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&OutlinedText, With<GameOverText>>();
+        query.iter(app.world()).map(|text| text.0.clone()).collect()
+    }
+
+    fn wait(app: &mut App) {
+        for _ in 0..((GAME_OVER_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+    }
+
+    #[test]
+    fn game_over_shows_the_player_and_plays_sad_music_then_goes_to_the_menu() {
+        let mut app = test_app();
+        let mut players = Players::new(1);
+        players.game_over[0] = true;
+        app.insert_resource(players);
+        go_to(&mut app, AppState::GameOver);
+        assert_eq!(texts(&mut app), vec!["Player 1", "Game Over"]);
+        assert_eq!(count::<GameOverMusic>(&mut app), 1);
+        assert_eq!(count::<Music>(&mut app), 0);
+        wait(&mut app);
+        assert_eq!(state(&app), AppState::Menu);
+    }
+
+    #[test]
+    fn after_game_over_the_other_player_plays() {
+        let mut app = test_app();
+        let mut players = Players::new(2);
+        players.game_over[0] = true;
+        players.levels[1] = 3;
+        app.insert_resource(players);
+        go_to(&mut app, AppState::GameOver);
+        wait(&mut app);
+        assert_eq!(state(&app), AppState::LevelStart);
+        assert_eq!(app.world().resource::<Players>().number(), 2);
+        assert_eq!(
+            *app.world().resource::<crate::game::LevelNumber>(),
+            crate::game::LevelNumber(3)
+        );
+    }
+}

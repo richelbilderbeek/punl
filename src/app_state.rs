@@ -7,7 +7,11 @@ use bevy::prelude::*;
 pub enum AppState {
     #[default]
     Menu,
+    /// The 'Start level' screen, shown before every level
+    LevelStart,
     Playing,
+    /// The 'Game Over' screen, shown when a player without lives left dies
+    GameOver,
     GameWon,
     About,
 }

@@ -9,6 +9,7 @@
 - assets/sounds/extra_life.ogg: a 1 second happy sound for taking an extra life
 - assets/sounds/star_kill.ogg: a short sound for when an invincible player kills an enemy
 - assets/music/star_power.ogg: fast, bright music, played over and over while invincible by a star
+- assets/music/game_over.ogg: 5 seconds of sad music, for the 'Game Over' screen
 - assets/sounds/stomp.ogg: a short sound for when the player jumps on an enemy
 - assets/music/level_cleared.ogg: a 5 second happy song for when a level is cleared
 - assets/music/game_won.ogg: a 10 second happy song for when the game is won
@@ -288,6 +289,26 @@ def star_power_song():
     return total / np.max(np.abs(total)) * 0.85
 
 
+# The 'Game Over' song: slow and sad, going down, in exactly 5 seconds
+GAME_OVER_MELODY = [("C5", 3), ("G4", 3), ("E4", 2), ("A4", 2), ("B4", 2), ("A4", 2), ("G#4", 2), ("A#4", 2),
+                    ("G#4", 2), ("G4", 1), ("F4", 1), ("G4", 3), ("R", 2)]
+GAME_OVER_BASS = [("C3", 8), ("F2", 8), ("C3", 6), ("G2", 3), ("C2", 2)]
+
+
+def game_over_song():
+    total = np.zeros(int(5.0 * SAMPLE_RATE))
+    eighth = 5.0 / 27
+    for notes, instrument, volume in [(GAME_OVER_MELODY, pulse, 0.3), (GAME_OVER_BASS, triangle, 0.4)]:
+        start = 0
+        for note, eighths in notes:
+            duration = eighths * eighth
+            if note != "R":
+                sound = volume * instrument(frequency(note), duration * 0.95)
+                total[start:start + len(sound)] += sound
+            start += int(duration * SAMPLE_RATE)
+    return total / np.max(np.abs(total)) * 0.85
+
+
 def write_ogg(samples, target, quality=4):
     """Save samples, between -1 and 1, as an OGG file, of a quality from 0 to 10"""
     samples = (samples * 32767).astype(np.int16)
@@ -315,6 +336,7 @@ def main():
     write_ogg(extra_life_sound(), "assets/sounds/extra_life.ogg")
     write_ogg(star_kill_sound(), "assets/sounds/star_kill.ogg")
     write_ogg(star_power_song(), "assets/music/star_power.ogg")
+    write_ogg(game_over_song(), "assets/music/game_over.ogg")
     write_ogg(happy_song(LEVEL_CLEARED_MELODY, LEVEL_CLEARED_BASS, 5.0), "assets/music/level_cleared.ogg")
     write_ogg(happy_song(GAME_WON_MELODY, GAME_WON_BASS, 10.0), "assets/music/game_won.ogg")
 

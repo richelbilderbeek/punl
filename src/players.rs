@@ -1,0 +1,129 @@
+//! The players of a game: one or two, each with their own lives and level.
+
+use bevy::prelude::*;
+
+/// The number of lives a player starts with
+pub const START_LIVES: usize = 3;
+
+/// The players of a game, of which one plays at a time
+#[derive(Resource, Debug, Clone, PartialEq)]
+pub struct Players {
+    /// The number of players: 1 or 2
+    pub count: usize,
+    /// The index of the player that plays: 0 for player 1, 1 for player 2
+    pub current: usize,
+    /// The lives left of each player
+    pub lives: [usize; 2],
+    /// The level each player is at
+    pub levels: [usize; 2],
+    /// Is the game over for a player?
+    pub game_over: [bool; 2],
+}
+
+impl Default for Players {
+    fn default() -> Self {
+        Players::new(1)
+    }
+}
+
+impl Players {
+    /// A new game for one or two players, who all start at level 1
+    pub fn new(count: usize) -> Self {
+        Players {
+            count,
+            current: 0,
+            lives: [START_LIVES; 2],
+            levels: [1; 2],
+            game_over: [false; 2],
+        }
+    }
+
+    /// The number of the player that plays: 1 or 2
+    pub fn number(&self) -> usize {
+        self.current + 1
+    }
+
+    /// The lives left of the player that plays
+    pub fn lives(&self) -> usize {
+        self.lives[self.current]
+    }
+
+    /// The level of the player that plays
+    pub fn level(&self) -> usize {
+        self.levels[self.current]
+    }
+
+    /// The player that plays died: a player without lives left is out of the game,
+    /// else it loses a life. Returns if the game is over for this player
+    pub fn die(&mut self) -> bool {
+        todo!()
+    }
+
+    /// With two players, the other player plays next, unless the game is over for that player
+    pub fn next(&mut self) {
+        todo!()
+    }
+
+    /// Is there a player for whom the game is not over?
+    pub fn anyone_left(&self) -> bool {
+        todo!()
+    }
+}
+
+/// The name of a level, as in a famous platform game: world and level within that world.
+/// For example, level 5 is '2-1'
+pub fn level_name(number: usize) -> String {
+    todo!()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn levels_are_named_by_world_and_level() {
+        assert_eq!(level_name(1), "1-1");
+        assert_eq!(level_name(4), "1-4");
+        assert_eq!(level_name(5), "2-1");
+        assert_eq!(level_name(32), "8-4");
+    }
+
+    #[test]
+    fn players_start_with_3_lives_at_level_1() {
+        let players = Players::new(2);
+        assert_eq!(players.number(), 1);
+        assert_eq!(players.lives(), 3);
+        assert_eq!(players.level(), 1);
+        assert_eq!(Players::default(), Players::new(1));
+    }
+
+    #[test]
+    fn a_player_without_lives_left_that_dies_is_out() {
+        let mut players = Players::new(1);
+        for lives_left in [2, 1, 0] {
+            assert!(!players.die());
+            assert_eq!(players.lives(), lives_left);
+        }
+        assert!(players.anyone_left());
+        assert!(players.die());
+        assert!(!players.anyone_left());
+    }
+
+    #[test]
+    fn with_two_players_the_other_player_plays_next() {
+        let mut players = Players::new(2);
+        players.next();
+        assert_eq!(players.number(), 2);
+        players.next();
+        assert_eq!(players.number(), 1);
+        // A player that is out does not play anymore
+        players.game_over[1] = true;
+        players.next();
+        assert_eq!(players.number(), 1);
+        assert!(players.anyone_left());
+        // With one player, that player keeps playing
+        let mut players = Players::new(1);
+        players.next();
+        assert_eq!(players.number(), 1);
+    }
+}

@@ -331,7 +331,7 @@ fn activate_item(
     exit: &mut MessageWriter<AppExit>,
 ) {
     match item {
-        MenuItem::Start => next_state.set(AppState::Playing),
+        MenuItem::Start => next_state.set(AppState::LevelStart),
         MenuItem::About => next_state.set(AppState::About),
         MenuItem::Quit => {
             exit.write(AppExit::Success);
@@ -656,10 +656,10 @@ mod tests {
     }
 
     #[test]
-    fn start_plays_the_level() {
+    fn start_shows_the_start_level_screen() {
         let mut app = test_app();
         press(&mut app, KeyCode::Enter);
-        assert_eq!(state(&app), AppState::Playing);
+        assert_eq!(state(&app), AppState::LevelStart);
     }
 
     #[test]
@@ -677,7 +677,7 @@ mod tests {
         assert_eq!(state(&app), AppState::About);
         let mut app = test_app();
         press(&mut app, KeyCode::KeyS);
-        assert_eq!(state(&app), AppState::Playing);
+        assert_eq!(state(&app), AppState::LevelStart);
         let mut app = test_app();
         press(&mut app, KeyCode::KeyQ);
         assert_eq!(app.should_exit(), Some(AppExit::Success));

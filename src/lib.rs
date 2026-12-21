@@ -6,11 +6,14 @@ pub mod ardean_view;
 pub mod assets;
 pub mod debug;
 pub mod game;
+pub mod game_over;
 pub mod game_won;
 pub mod level;
+pub mod level_start;
 pub mod menu;
 pub mod music;
 pub mod physics;
+pub mod players;
 pub mod svg;
 #[cfg(test)]
 pub mod test_utils;
@@ -34,6 +37,8 @@ impl Plugin for GamePlugin {
                 about::AboutPlugin,
                 game::GamePlayPlugin,
                 game_won::GameWonPlugin,
+                level_start::LevelStartPlugin,
+                game_over::GameOverPlugin,
                 debug::DebugPlugin,
                 music::MusicPlugin,
                 ardean_view::ArdeanViewPlugin,
