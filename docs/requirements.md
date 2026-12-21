@@ -193,6 +193,9 @@ Requirements that are no longer needed are removed.
 - [x] Pressing the right arrow or '2' changes 'Start 1 player game' into
   'Start 2 player game'. Pressing the left arrow or '1' changes it back.
   This has no effect yet
+- [x] With 'Start 1 player game', the menu shows the sprite of player 1 above the title.
+  With 'Start 2 player game', it shows the sprites of both players.
+  The sprites are centered horizontally
 - [x] 'About' shows information about the game
 - [x] 'Quit' quits the game
 - [x] In the menu, pressing 'S' starts the game, 'A' shows the About screen and 'Q' quits the game

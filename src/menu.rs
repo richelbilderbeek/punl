@@ -142,6 +142,7 @@ impl Plugin for MenuPlugin {
                     select_hovered,
                     highlight_selected,
                     update_labels.run_if(resource_changed::<Menu>),
+                    show_menu_players.run_if(resource_changed::<Menu>),
                     move_menu_walker,
                 )
                     .chain()
@@ -165,6 +166,25 @@ fn spawn_menu(
     commands
         .spawn(screen(AppState::Menu, Color::BLACK))
         .with_children(|parent| {
+            // The sprites of the players, centered above the title
+            parent
+                .spawn(Node {
+                    flex_direction: FlexDirection::Row,
+                    justify_content: JustifyContent::Center,
+                    column_gap: px(16),
+                    ..default()
+                })
+                .with_children(|row| {
+                    for player in [1, 2] {
+                        row.spawn((
+                            MenuPlayer(player),
+                            ImageNode::new(
+                                asset_server.load(format!("sprites/player_{player}.svg")),
+                            ),
+                            menu_player_node(player, menu.player_count()),
+                        ));
+                    }
+                });
             parent.spawn(title);
             for (item, label) in MenuItem::ALL.into_iter().zip(labels) {
                 parent
@@ -194,6 +214,30 @@ fn spawn_menu(
             ));
         });
 }
+
+/// The sprite of a player is shown only if the game is for that many players
+fn menu_player_node(player: usize, player_count: usize) -> Node {
+    Node {
+        width: px(MENU_PLAYER_SIZE),
+        height: px(MENU_PLAYER_SIZE),
+        display: if player <= player_count {
+            Display::Flex
+        } else {
+            Display::None
+        },
+        ..default()
+    }
+}
+
+/// Show as many player sprites as there are players
+fn show_menu_players(menu: Res<Menu>, mut players: Query<(&MenuPlayer, &mut Node)>) {
+    for (player, mut node) in &mut players {
+        *node = menu_player_node(player.0, menu.player_count());
+    }
+}
+
+/// The width and height of a player sprite in the menu, in pixels
+pub const MENU_PLAYER_SIZE: f32 = 96.0;
 
 /// Where the walker in the menu is shown: at the bottom of the screen,
 /// from touching the left side (at 0.0) to touching the right side (at 1.0)

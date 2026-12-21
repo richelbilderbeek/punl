@@ -5,6 +5,20 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: the players in the menu
+
+Changes:
+
+- The menu shows the sprite of player 1, Yendred, above the title.
+  With 'Start 2 player game', it also shows player 2, Drabk
+- A walk_enemy walks at the bottom of the menu
+
+The menu, for a 1 player game and for a 2 player game:
+
+![The menu for a 1 player game](screenshots/2026-12-21_menu_players/menu.png)
+
+![The menu for a 2 player game](screenshots/2026-12-21_menu_players/menu_2_players.png)
+
 ## 2026-12-21: question blocks, new items and a 2 player option
 
 Changes:
