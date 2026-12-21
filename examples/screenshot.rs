@@ -38,7 +38,7 @@ use super_ardean_brothers::players::Players;
 struct PlayerInvincible;
 
 /// Keep the player invincible
-/// For 'ardean_view', only the Ardean View is shown: the player is hidden
+/// For `ardean_view`, only the Ardean View is shown: the player is hidden
 fn hide_player(target: Res<Target>, mut players: Query<&mut Visibility, With<Player>>) {
     if target.name == "ardean_view" {
         for mut visibility in &mut players {
