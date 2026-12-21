@@ -484,7 +484,11 @@ fn update_ardean_view(
                         .iter()
                         .map(|flower| (flower.position, Thing::FireFlower)),
                 )
-                .chain(fire_balls.iter().map(|ball| (ball.position, Thing::FireBall)))
+                .chain(
+                    fire_balls
+                        .iter()
+                        .map(|ball| (ball.position, Thing::FireBall)),
+                )
                 .chain(
                     extra_lives
                         .iter()

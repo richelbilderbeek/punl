@@ -901,7 +901,9 @@ mod tests {
             let floating = floating_blocks(&level);
             for &(column, row) in &floating {
                 assert!(
-                    !floating.iter().any(|&(other, above)| other == column && above < row),
+                    !floating
+                        .iter()
+                        .any(|&(other, above)| other == column && above < row),
                     "level {number}, column {column}"
                 );
             }
