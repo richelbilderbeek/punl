@@ -725,4 +725,40 @@ mod tests {
         // The pipe without an enemy has no hole
         assert!(horizontal_lines(&tileset, "pipe_top_left")[0].1 >= 16.0);
     }
+
+    /// The ids of the tiles of a tileset, in order
+    fn tile_ids(svg: &str) -> Vec<String> {
+        attribute_values(svg, "id")
+    }
+
+    #[test]
+    fn the_tileset_for_level_design_has_the_same_tiles_with_information_inside() {
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        let design = std::fs::read_to_string("assets/levels/tileset_design.svg").unwrap();
+        assert_eq!(tile_ids(&design), tile_ids(&tileset));
+        // Blocks are filled in
+        for id in ["ground", "hard_block", "brick"] {
+            assert!(tile_group(&design, id).contains("fill-opacity"), "{id}");
+            assert!(!tile_group(&tileset, id).contains("fill-opacity"), "{id}");
+        }
+        // The kinds of question blocks look different
+        let mut letters = std::collections::HashSet::new();
+        for id in [
+            "question",
+            "power_up_block",
+            "star_block",
+            "extra_life_block",
+        ] {
+            let group = tile_group(&design, id);
+            let letter = group
+                .split("<text")
+                .nth(1)
+                .unwrap()
+                .split('>')
+                .nth(1)
+                .unwrap();
+            letters.insert(letter.split('<').next().unwrap().to_string());
+        }
+        assert_eq!(letters.len(), 4);
+    }
 }

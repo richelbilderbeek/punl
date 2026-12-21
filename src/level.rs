@@ -608,12 +608,23 @@ mod tests {
     }
 
     #[test]
-    fn saved_levels_use_the_svg_tileset() {
+    fn saved_levels_use_the_tileset_for_level_design() {
         assert!(
-            Level::new(1, 1)
+            Level::new(2, 2)
                 .to_tmx()
-                .contains(r#"source="tileset.svg""#)
+                .contains(r#"source="tileset_design.svg""#)
         );
+        for number in 1..=LEVEL_COUNT {
+            let text = std::fs::read_to_string(level_path(number)).unwrap();
+            assert!(
+                text.contains(r#"source="tileset_design.svg""#),
+                "level {number}"
+            );
+        }
+        for name in MENU_LEVELS {
+            let text = std::fs::read_to_string(menu_level_path(name)).unwrap();
+            assert!(text.contains(r#"source="tileset_design.svg""#), "{name}");
+        }
     }
 
     #[test]
