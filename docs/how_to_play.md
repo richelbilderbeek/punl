@@ -37,8 +37,8 @@ zoomed out so that the screen is about 20 blocks wide.
 | Right arrow                  | Walk right           |
 | Space                        | Jump                 |
 | Left Shift                   | Run, while walking   |
-| ++q++                        | Zoom in              |
-| ++e++                        | Zoom out             |
+| F2                           | Zoom in              |
+| F3                           | Zoom out             |
 | Escape                       | Back to the main menu |
 | F1                           | Debug mode on or off: shows the regular view too |
 

@@ -211,7 +211,7 @@ Requirements that are no longer needed are removed.
 - [x] The player is always in the center of the screen
 - [x] The player can move to the left too
 - [x] Left of the level there is nothing, so the player falls down when moving there
-- [x] 'Q' zooms in and 'E' zooms out
+- [x] F2 zooms in and F3 zooms out
 - [x] The outline of the player looks like the continuous track of a tank,
   with alternating colors and one thin line. When the player moves to the right,
   the track rotates clockwise; to the left, counter-clockwise,
@@ -255,7 +255,7 @@ Requirements that are no longer needed are removed.
   The sprites are centered horizontally
 - [x] 'About' shows information about the game
 - [x] 'Quit' quits the game
-- [x] In the menu, pressing 'S' starts the game, 'A' shows the About screen and 'Q' quits the game
+- [x] In the menu, pressing 'S' starts the game, 'C' shows the Controls screen, 'A' shows the About screen and 'Q' quits the game
 - [x] In the menu, Escape also quits the game
 
 ## Continuous integration

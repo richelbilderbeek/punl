@@ -1077,17 +1077,17 @@ fn zoom_for_debug_mode(
     }
 }
 
-/// 'Q' zooms in, 'E' zooms out
+/// F2 zooms in, F3 zooms out
 fn zoom(
     keys: Res<ButtonInput<KeyCode>>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
     for mut projection in &mut projections {
         if let Projection::Orthographic(orthographic) = &mut *projection {
-            if keys.just_pressed(KeyCode::KeyQ) {
+            if keys.just_pressed(KeyCode::F2) {
                 orthographic.scale = zoomed(orthographic.scale, true);
             }
-            if keys.just_pressed(KeyCode::KeyE) {
+            if keys.just_pressed(KeyCode::F3) {
                 orthographic.scale = zoomed(orthographic.scale, false);
             }
         }
