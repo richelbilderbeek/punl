@@ -48,6 +48,10 @@ Requirements that are no longer needed are removed.
 - [x] The main menu has an item 'Controls'. In the 'Controls' screen,
   the player can set the keys for left, right, up, down, jump (now Space) and run.
   By default, the arrow keys move, Space jumps and Left Shift runs
+- [ ] All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
+  bigger than the items of the menu. Each has at least one enemy that moves around,
+  so that the Ardean View changes. The 'Controls' screen has a pipe with a plant_enemy
+  in the bottom right corner
 - [x] F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen
