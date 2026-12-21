@@ -83,9 +83,9 @@ Requirements that are no longer needed are removed.
 - [x] The fire flower, `fire_flower.svg`, is a blocky flower
   with yellow horizontal lines and red vertical lines. It stays put
 - [x] A small player cannot take a fire flower
-- [x] When a big player touches a fire flower, the player changes again:
-  the player stays big, and a smaller version of the player is drawn inside its sprite.
-  This inner sprite does not turn when the player moves.
+- [ ] When a big player touches a fire flower, the player changes again:
+  the player stays big, and is drawn solid (filled in).
+  No smaller version of the player is drawn inside its sprite.
   In this state:
     - [ ] the player can shoot fire balls (not yet)
     - [x] when the player gets hit, the player becomes big
@@ -93,6 +93,8 @@ Requirements that are no longer needed are removed.
     - [x] the question blocks that produce crosses or fire flowers, produce fire flowers
     - [x] when the player touches another fire flower, the fire flower disappears,
       and nothing else happens
+- [ ] When a brick is bumped from below, it disappears,
+  with a sound effect to indicate this
 - [ ] When the player touches a (moving) star, the star disappears
   and the player becomes invincible for 30 seconds. In those 30 seconds:
     - [ ] music plays to indicate the invincibility
