@@ -119,6 +119,12 @@ Requirements that are no longer needed are removed.
 - [ ] The level start screen is also shown after a player has died.
   With two players, the other player then plays:
   if player 1 just died, player 2 plays next
+- [ ] When a player without lives left dies, a 'Game Over' screen is shown.
+  It shows which player died, and that for this player the game is over,
+  and plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes
+- [ ] When the 'Game Over' screen closes and no other player has lives left,
+  the game goes back to the main menu.
+  Else, the level start screen is shown for the other player
 - [ ] When the player touches a (moving) star, the star disappears
   and the player becomes invincible for 30 seconds. In those 30 seconds:
     - [ ] music plays to indicate the invincibility
