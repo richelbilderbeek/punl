@@ -86,6 +86,9 @@ Requirements that are no longer needed are removed.
   that the character sees in that direction. The character cannot look behind anything
 - [x] The Ardean View shows the lighter color when it sees a horizontal outline,
   and the darker color when it sees a vertical outline
+- [ ] The Ardean View sees the outlines of enemies as they are drawn, at any angle.
+  A slanted line has a color between the lighter and the darker color:
+  the steeper the line, the darker
 - [x] The Ardean View sees enemies and items too, with the same rules as tiles.
   Enemies and items are not shown as images outside of debug mode
 - [x] The Ardean View updates when the character moves
@@ -157,8 +160,9 @@ Requirements that are no longer needed are removed.
 
 ## Enemies
 
-- [x] Enemies consist of vertical and horizontal lines only, in a distinct color,
-  darker than blocks
+- [ ] Every enemy, and what enemies throw, is an original outline,
+  of lines at any angle and curves, in its own color, darker than blocks.
+  It is not a copy of an enemy of a famous platform game
 - [x] A sound effect is played when the player jumps on an enemy
 - [ ] The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
@@ -254,7 +258,8 @@ Requirements that are no longer needed are removed.
 - [x] The images are SVG files, with placeholder outlines of the characters
 - [x] Every sprite and tile is only an outline, without lines inside it
 - [x] Vertical lines are always darker than horizontal lines, in every sprite and tile,
-  as vertical lines are more dangerous: these indicate cliffs
+  as vertical lines are more dangerous: these indicate cliffs.
+  The steeper a line, the darker
 - [x] Different tiles have different colors, to distinguish them
 - [x] The lower vertical part of a pipe is a bit darker than its upper part
 - [x] All text in the game is only outlines of the letters
