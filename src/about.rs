@@ -13,6 +13,10 @@ pub const ABOUT_TEXT: &str = "Super Ardean Brothers
 
 Super Ardean Brothers is a true 2D platformer,
 that shows the 1D world view of a 2D character.
+The brothers travel over the land of Arde, eastwards,
+from Vanizla to Kollosh, on the continent of Ajam Kollosh.
+The levels scroll from left to right: from west to east.
+
 Inspired by Super Mario Bros. by Nintendo,
 which is not affiliated with this game,
 and by the book 'The Planiverse' by A. K. Dewdney.

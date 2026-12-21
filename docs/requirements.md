@@ -29,7 +29,7 @@ The requirements of these requirements.
   and the book 'The Planiverse' by A.K. Dewdney
 - [x] R2.6: The game and website properly attribute the game and the book as its source of inspiration
 - [x] R2.7: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
-- [ ] R2.8: The game makes clear somewhere what the story is:
+- [x] R2.8: The game makes clear somewhere what the story is:
   the player travels over the land of Arde, eastwards,
   from Vanizla to Kollosh, on the continent of Ajam Kollosh.
   The levels scroll from left to right: from west to east
