@@ -38,6 +38,15 @@ use super_ardean_brothers::players::Players;
 struct PlayerInvincible;
 
 /// Keep the player invincible
+/// For 'ardean_view', only the Ardean View is shown: the player is hidden
+fn hide_player(target: Res<Target>, mut players: Query<&mut Visibility, With<Player>>) {
+    if target.name == "ardean_view" {
+        for mut visibility in &mut players {
+            *visibility = Visibility::Hidden;
+        }
+    }
+}
+
 fn keep_invincible(
     mut commands: Commands,
     invincible: Option<Res<PlayerInvincible>>,
@@ -70,7 +79,7 @@ fn main() {
         // 'level:4:180' is level 4, around column 180, in debug mode, with an invincible player
         other if other.starts_with("level:") => AppState::Playing,
         "about" => AppState::About,
-        "playing" | "walking" | "dying" | "items" | "star_power" | "level_2" => AppState::Playing,
+        "playing" | "ardean_view" | "walking" | "dying" | "items" | "star_power" | "level_2" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
     };
     App::new()
@@ -93,7 +102,7 @@ fn main() {
             name: arguments[1].clone(),
         })
         .add_systems(PreUpdate, take_screenshot.after(bevy::input::InputSystems))
-        .add_systems(Update, keep_invincible)
+        .add_systems(Update, (keep_invincible, hide_player))
         .run();
 }
 

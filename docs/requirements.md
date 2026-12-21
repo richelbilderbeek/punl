@@ -66,51 +66,9 @@ The requirements of these requirements.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
   and on the website
 
-## Menu
-
-- [x] R4.1: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
-  bigger than the items of the menu. The Ardean View works the same as in the game,
-  except that the character is invisible and flies.
-  Each menu screen has its own level, that matches its size,
-  with at least one enemy that moves, so that the Ardean View changes.
-  The level of the 'Controls' screen has a pipe with a plant_enemy in the bottom right corner.
-  As in the game, the 2D view is only shown in debug mode.
-  The menu screens have no enemies outside their level: the Ardean View shows the enemies
-  of the level only
-
-## Main menu
-
-- [x] R5.1: The main menu has 'Start 1 player game', 'Controls', 'About' and 'Quit'
-- [x] R5.2: In the main menu, the first letter of every item is an image of its key,
-  such as the 'S' key for 'Start'. These images of keys are twice as big as elsewhere.
-  To fit on the screen, 'Controls', 'About' and 'Quit' are next to each other, below 'Start'
-- [x] R5.3: Pressing the right arrow or '2' changes 'Start 1 player game' into
-  'Start 2 player game'. Pressing the left arrow or '1' changes it back
-- [x] R5.4: With 'Start 1 player game', the menu shows the sprite of player 1.
-  With 'Start 2 player game', it shows the sprites of both players.
-  The sprites are in the center of the Ardean View, with the title above them
-  and the buttons below them, so that these do not overlap
-- [x] R5.5: 'Start 1 player game' and 'Start 2 player game' start a game at level 1,
-  for one or two players
-- [x] R5.6: 'Quit' quits the game
-- [x] R5.7: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
-  'A' shows the 'About' screen and 'Q' or Escape quits the game
-- [x] R5.8: The first time the menu is shown, the text 'First time? Press' and an image of the F1 key flies over it.
-  After pressing F1, the hint is gone: there is only one hint
-
-## Controls screen
-
-- [x] R6.1: 'Controls' shows the 'Controls' screen, in which the player can set the keys
-  for left, right, up, down, jump and run
-
-## About screen
-
-- [x] R7.1: 'About' shows (1) information about the game, (2) the URL to the Zensical pages of the game,
-  (3) the software license and (4) how to return to the main menu screen.
-  The information about the game is 'Super Ardean Brothers is a true 2D platformer,
-  that shows the 1D world view of a 2D character'
-
 ## Ardean View
+
+![The Ardean View](screenshots/2026-12-21_screens/ardean_view.png){ width="384" }
 
 - [x] R8.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
 - [x] R8.2: Outside of debug mode, the Ardean View is the only view.
@@ -388,7 +346,63 @@ The requirements of these requirements.
 
 ## Screens
 
-Every screen of the game, apart from the menu screens, with an example of each.
+The rules for all screens, then the rules for each screen.
+
+### Menu screens
+
+- [x] R4.1: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
+  bigger than the items of the menu. The Ardean View works the same as in the game,
+  except that the character is invisible and flies.
+  Each menu screen has its own level, that matches its size,
+  with at least one enemy that moves, so that the Ardean View changes.
+  The level of the 'Controls' screen has a pipe with a plant_enemy in the bottom right corner.
+  As in the game, the 2D view is only shown in debug mode.
+  The menu screens have no enemies outside their level: the Ardean View shows the enemies
+  of the level only
+
+### Main menu
+
+![Main menu](screenshots/2026-12-21_screens/main_menu.png){ width="384" }
+
+- [x] R5.1: The main menu has 'Start 1 player game', 'Controls', 'About' and 'Quit'
+- [x] R5.2: In the main menu, the first letter of every item is an image of its key,
+  such as the 'S' key for 'Start'. These images of keys are twice as big as elsewhere.
+  To fit on the screen, 'Controls', 'About' and 'Quit' are next to each other, below 'Start'
+- [x] R5.3: Pressing the right arrow or '2' changes 'Start 1 player game' into
+  'Start 2 player game'. Pressing the left arrow or '1' changes it back
+- [x] R5.4: With 'Start 1 player game', the menu shows the sprite of player 1.
+  With 'Start 2 player game', it shows the sprites of both players.
+  The sprites are in the center of the Ardean View, with the title above them
+  and the buttons below them, so that these do not overlap
+- [x] R5.5: 'Start 1 player game' and 'Start 2 player game' start a game at level 1,
+  for one or two players
+- [x] R5.6: 'Quit' quits the game
+- [x] R5.7: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
+  'A' shows the 'About' screen and 'Q' or Escape quits the game
+- [x] R5.8: The first time the menu is shown, the text 'First time? Press' and an image of the F1 key flies over it.
+  After pressing F1, the hint is gone: there is only one hint
+
+### Controls screen
+
+![Controls screen](screenshots/2026-12-21_screens/controls.png){ width="384" }
+
+- [x] R6.1: 'Controls' shows the 'Controls' screen, in which the player can set the keys
+  for left, right, up, down, jump and run
+
+### About screen
+
+![About screen](screenshots/2026-12-21_screens/about.png){ width="384" }
+
+- [x] R7.1: 'About' shows (1) information about the game, (2) the URL to the Zensical pages of the game,
+  (3) the software license and (4) how to return to the main menu screen.
+  The information about the game is 'Super Ardean Brothers is a true 2D platformer,
+  that shows the 1D world view of a 2D character'
+
+### Game screen
+
+The screen while playing: the player in the Ardean View.
+
+![Game screen](screenshots/2026-12-21_screens/game.png){ width="384" }
 
 ### 'Start level' screen
 
