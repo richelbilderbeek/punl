@@ -146,13 +146,15 @@ mod tests {
         }
     }
 
-    /// Tests R1.7: The game and website properly attribute 'Super Mario Brothers' as inspiration
+    /// Tests R1.7: The game and website properly attribute the game and the book
+    /// as its source of inspiration
     #[test]
-    fn super_mario_bros_is_attributed_as_inspiration() {
-        let attribution = "Super Mario Bros. by Nintendo";
-        assert!(crate::about::ABOUT_TEXT.contains(attribution));
-        assert!(read("docs/index.md").contains(attribution));
-        assert!(read("README.md").contains(attribution));
+    fn the_game_and_the_book_are_attributed_as_inspiration() {
+        for attribution in ["Super Mario Bros. by Nintendo", "The Planiverse", "Dewdney"] {
+            assert!(crate::about::ABOUT_TEXT.contains(attribution), "{attribution}");
+            assert!(read("docs/index.md").contains(attribution), "{attribution}");
+            assert!(read("README.md").contains(attribution), "{attribution}");
+        }
     }
 
     /// Tests R1.11: There are no coins: they are not relevant to this game
