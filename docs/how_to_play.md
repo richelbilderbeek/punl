@@ -15,7 +15,7 @@ would observe it.
 | ++arrow-left++               | Walk left            |
 | ++arrow-right++              | Walk right           |
 | ++space++                    | Jump                 |
-| ++shift++                    | Run, while walking   |
+| ++shift++                    | Run, while walking. After taking a fire flower: shoot a fire ball |
 | ++f2++                       | Zoom in              |
 | ++f3++                       | Zoom out             |
 | ++f4++                       | Skip to the next level |

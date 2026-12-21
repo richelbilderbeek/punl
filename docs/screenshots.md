@@ -5,6 +5,20 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: fire balls, balloons and new enemies in every level
+
+Changes:
+
+- After taking a fire flower, the player shoots fire balls with the Run key
+- Floating blocks hang on balloons, out of reach to jump on top of
+- Each level introduces a new type of enemy, and has 5 more enemies than the level before
+- The 'About' screen tells the story
+
+![Fire balls](screenshots/2026-12-21_release_0_13/fire_balls.png)
+![Balloons in level 2](screenshots/2026-12-21_release_0_13/level_2_14.png)
+![Fish in level 7](screenshots/2026-12-21_release_0_13/level_7_60.png)
+![The 'About' screen](screenshots/2026-12-21_release_0_13/about.png)
+
 ## 2026-12-21: the level and lives while playing, and the world of Arde
 
 Changes:
