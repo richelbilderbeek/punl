@@ -46,6 +46,7 @@ pub enum Thing {
     Star,
     FireFlower,
     ExtraLife,
+    PlantEnemy,
 }
 
 /// The color of the outline of a side of a thing, as in its image
@@ -56,6 +57,7 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
         Thing::Star => STAR_SVG,
         Thing::FireFlower => FIRE_FLOWER_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
+        Thing::PlantEnemy => PLANT_ENEMY_SVG,
     };
     outline_color(svg.split("<g ").nth(1)?, side)
 }
@@ -83,6 +85,9 @@ const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
 
 /// The cross item, from which the color of crosses is read
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
+
+/// The plant_enemy, from which the colors of plants are read
+const PLANT_ENEMY_SVG: &str = include_str!("../assets/sprites/plant_enemy.svg");
 
 /// The extra life item, from which the colors of extra lives are read
 const EXTRA_LIFE_SVG: &str = include_str!("../assets/sprites/extra_life.svg");
@@ -340,6 +345,7 @@ fn update_ardean_view(
     stars: Query<&Body, (With<Star>, Without<Player>)>,
     fire_flowers: Query<&Body, (With<FireFlower>, Without<Player>)>,
     extra_lives: Query<&Body, (With<ExtraLife>, Without<Player>)>,
+    plants: Query<(&Body, &crate::plant_enemy::PlantEnemy), Without<Player>>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -363,6 +369,11 @@ fn update_ardean_view(
                         .iter()
                         .map(|extra_life| (extra_life.position, Thing::ExtraLife)),
                 )
+                .chain(plants.iter().filter_map(|(body, plant)| {
+                    plant
+                        .exposed(body.position.x)
+                        .map(|exposed| (exposed.position, Thing::PlantEnemy))
+                }))
                 .collect();
             let colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
             for (mesh, mut transform) in &mut views {
@@ -755,6 +766,13 @@ mod tests {
             .unwrap()
             .to_srgba();
         assert!(red.red == 1.0 && red.green < 0.3);
+    }
+
+    #[test]
+    fn sees_plants_in_their_colors() {
+        let vertical = thing_color(Thing::PlantEnemy, Side::Vertical).unwrap();
+        let horizontal = thing_color(Thing::PlantEnemy, Side::Horizontal).unwrap();
+        assert_ne!(vertical, horizontal);
     }
 
     #[test]

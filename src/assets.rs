@@ -21,6 +21,8 @@ pub struct GameAssets {
     pub fire_flower: Handle<Image>,
     /// The extra life item
     pub extra_life: Handle<Image>,
+    /// The plant_enemy, that lives in a pipe with an enemy
+    pub plant_enemy: Handle<Image>,
     /// The sound played when a player that is invincible by a star kills an enemy
     pub star_kill_sound: Handle<AudioSource>,
     /// The music played while the player is invincible by a star
@@ -149,6 +151,7 @@ pub fn load_assets(
         star: asset_server.load("sprites/star.svg"),
         fire_flower: asset_server.load("sprites/fire_flower.svg"),
         extra_life: asset_server.load("sprites/extra_life.svg"),
+        plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
         star_kill_sound: asset_server.load("sounds/star_kill.ogg"),
         star_power_music: asset_server.load("music/star_power.ogg"),
         game_over_music: asset_server.load("music/game_over.ogg"),

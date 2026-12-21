@@ -12,6 +12,7 @@ use crate::physics::{
     BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, STAR_JUMP_SPEED, STAR_SPEED,
     apply_controls, contact, stands_on, step, tile_center, walk_step, walk_step_at,
 };
+use crate::plant_enemy::{PLANT_HEIGHT, PLANT_SHY_DISTANCE, PLANT_WIDTH, PlantEnemy, plants_in};
 use crate::players::Players;
 use crate::svg::outlined_text;
 use bevy::prelude::*;
@@ -214,6 +215,7 @@ impl Plugin for GamePlayPlugin {
                         move_crosses,
                         move_stars,
                         move_extra_lives,
+                        move_plants,
                         extra_life_contacts,
                         enemy_contacts,
                         cross_contacts,
@@ -296,6 +298,19 @@ fn setup_level(
             Transform::from_translation(tile_center(&level, column, row).extend(1.0)),
         ));
         level.set_tile(column, row, Tile::Empty);
+    }
+    for (x, pipe_top) in plants_in(&level) {
+        let plant = PlantEnemy::new(pipe_top);
+        let center = plant.center(x);
+        commands.spawn((
+            DespawnOnExit(AppState::Playing),
+            ChildOf(regular_view),
+            Body::new(center, Vec2::new(PLANT_WIDTH, PLANT_HEIGHT)),
+            sprite_of(&assets.plant_enemy),
+            Transform::from_translation(center.extend(0.5)),
+            Visibility::Hidden,
+            plant,
+        ));
     }
     spawn_tiles(&mut commands, &level, &assets, regular_view);
     commands.insert_resource(CurrentLevel(level));
@@ -408,6 +423,18 @@ pub fn spawn_extra_life(commands: &mut Commands, assets: &GameAssets, position: 
         sprite_of(&assets.extra_life),
         Transform::from_translation(position.extend(1.5)),
     ));
+}
+
+/// Plants rise out of their pipes and go back, but not while the player is near
+fn move_plants(
+    time: Res<Time>,
+    players: Query<&Body, With<Player>>,
+    mut plants: Query<
+        (&mut PlantEnemy, &mut Body, &mut Transform, &mut Visibility),
+        Without<Player>,
+    >,
+) {
+    todo!()
 }
 
 /// Extra lives move like crosses: to the right, turning around at walls, falling down
@@ -628,11 +655,27 @@ fn enemy_contacts(
         With<Player>,
     >,
     walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
+    plants: Query<(Entity, &Body, &PlantEnemy), Without<Player>>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
+    // Walk enemies can be jumped on, plants cannot: only the part out of the pipe counts
+    let enemies: Vec<(Entity, Body, bool)> = walk_enemies
+        .iter()
+        .map(|(entity, body)| (entity, *body, true))
+        .chain(plants.iter().filter_map(|(entity, body, plant)| {
+            plant
+                .exposed(body.position.x)
+                .map(|exposed| (entity, exposed, false))
+        }))
+        .collect();
     for (player_entity, mut player, mut sprite, invincible, solid, star_power) in &mut players {
-        for (entity, walk_enemy) in &walk_enemies {
-            match contact(&player, walk_enemy) {
+        for (entity, enemy, can_be_jumped_on) in &enemies {
+            let entity = *entity;
+            let touch = match contact(&player, enemy) {
+                Contact::Stomp if !can_be_jumped_on => Contact::Hurt,
+                touch => touch,
+            };
+            match touch {
                 // A player that is invincible by a star kills every enemy it touches
                 Contact::Stomp | Contact::Hurt if star_power => {
                     commands.entity(entity).despawn();
@@ -968,16 +1011,12 @@ fn put_items_in_regular_view(
     items: Query<
         Entity,
         (
-            Or<(With<Cross>, With<Star>, With<FireFlower>)>,
+            Or<(With<Cross>, With<Star>, With<FireFlower>, With<ExtraLife>)>,
             Without<ChildOf>,
         ),
     >,
 ) {
-    for view in &views {
-        for item in &items {
-            commands.entity(item).insert(ChildOf(view));
-        }
-    }
+    todo!()
 }
 
 /// The regular view is shown in debug mode, and after the player died
@@ -1371,6 +1410,97 @@ mod tests {
         app
     }
 
+    /// A small level with a pipe with an enemy at columns 10 and 11
+    fn level_with_a_plant() -> Level {
+        let mut level = small_level();
+        level.set_tile(10, 11, Tile::EnemyPipeTopLeft);
+        level.set_tile(11, 11, Tile::EnemyPipeTopRight);
+        level.set_tile(10, 12, Tile::EnemyPipeLeft);
+        level.set_tile(11, 12, Tile::EnemyPipeRight);
+        level
+    }
+
+    fn plant(app: &mut App) -> PlantEnemy {
+        app.world_mut()
+            .query::<&PlantEnemy>()
+            .single(app.world())
+            .unwrap()
+            .clone()
+    }
+
+    /// Let the plant be fully out of its pipe
+    fn raise_plant(app: &mut App) {
+        let mut query = app.world_mut().query::<&mut PlantEnemy>();
+        let mut plant = query.single_mut(app.world_mut()).unwrap();
+        plant.out = PLANT_HEIGHT;
+        plant.phase = crate::plant_enemy::PlantPhase::Up;
+        plant.timer = Timer::from_seconds(100.0, TimerMode::Once);
+    }
+
+    #[test]
+    fn a_pipe_with_an_enemy_has_a_plant_that_comes_out() {
+        let mut app = play(&level_with_a_plant());
+        assert_eq!(count::<PlantEnemy>(&mut app), 1);
+        assert_eq!(plant(&mut app).out, 0.0);
+        let hidden = *app
+            .world_mut()
+            .query_filtered::<&Visibility, With<PlantEnemy>>()
+            .single(app.world())
+            .unwrap();
+        assert_eq!(hidden, Visibility::Hidden);
+        for _ in 0..((crate::plant_enemy::PLANT_HIDDEN_SECONDS / 0.02) as usize + 60) {
+            app.update();
+        }
+        assert!(plant(&mut app).out > 0.0);
+    }
+
+    #[test]
+    fn a_plant_does_not_come_out_when_the_player_is_on_its_pipe() {
+        let mut app = play(&level_with_a_plant());
+        let mut body = player_body(&mut app);
+        body.position = Vec2::new(11.0 * TILE_SIZE, 4.5 * TILE_SIZE);
+        set_player_body(&mut app, body);
+        for _ in 0..((crate::plant_enemy::PLANT_HIDDEN_SECONDS / 0.02) as usize + 60) {
+            app.update();
+        }
+        assert_eq!(plant(&mut app).out, 0.0);
+    }
+
+    #[test]
+    fn jumping_on_a_plant_hurts_the_player() {
+        let mut app = play(&level_with_a_plant());
+        raise_plant(&mut app);
+        app.update();
+        let mut body = player_body(&mut app);
+        body.position = Vec2::new(11.0 * TILE_SIZE, 4.0 * TILE_SIZE + PLANT_HEIGHT + 6.0);
+        body.velocity = Vec2::new(0.0, -100.0);
+        set_player_body(&mut app, body);
+        for _ in 0..5 {
+            app.update();
+        }
+        assert!(died(&app));
+        assert_eq!(count::<PlantEnemy>(&mut app), 1);
+    }
+
+    #[test]
+    fn a_player_invincible_by_a_star_kills_a_plant() {
+        let mut app = play(&level_with_a_plant());
+        let player = player_body(&mut app);
+        add_star(&mut app, player.position);
+        app.update();
+        raise_plant(&mut app);
+        app.update();
+        let mut body = player_body(&mut app);
+        body.position = Vec2::new(10.6 * TILE_SIZE, 4.5 * TILE_SIZE);
+        set_player_body(&mut app, body);
+        for _ in 0..5 {
+            app.update();
+        }
+        assert!(!died(&app));
+        assert_eq!(count::<PlantEnemy>(&mut app), 0);
+        assert_eq!(count::<StarKillSound>(&mut app), 1);
+    }
+
     #[test]
     fn bumping_a_brick_makes_it_disappear_with_a_sound() {
         let mut level = small_level();
@@ -1576,20 +1706,24 @@ mod tests {
         );
         app.world_mut().flush();
         add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        add_extra_life(&mut app, Vec2::new(12.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         app.update();
         let root = app
             .world_mut()
             .query_filtered::<Entity, With<RegularView>>()
             .single(app.world())
             .unwrap();
-        let mut query = app
-            .world_mut()
-            .query_filtered::<&ChildOf, Or<(With<Cross>, With<Star>, With<FireFlower>)>>();
+        let mut query = app.world_mut().query_filtered::<&ChildOf, Or<(
+            With<Cross>,
+            With<Star>,
+            With<FireFlower>,
+            With<ExtraLife>,
+        )>>();
         let parents: Vec<Entity> = query
             .iter(app.world())
             .map(|child_of| child_of.parent())
             .collect();
-        assert_eq!(parents, vec![root, root, root]);
+        assert_eq!(parents, vec![root, root, root, root]);
     }
 
     #[test]

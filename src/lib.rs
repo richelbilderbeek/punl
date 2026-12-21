@@ -14,6 +14,7 @@ pub mod level_start;
 pub mod menu;
 pub mod music;
 pub mod physics;
+pub mod plant_enemy;
 pub mod players;
 pub mod svg;
 #[cfg(test)]
