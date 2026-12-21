@@ -10,17 +10,24 @@ use bevy::ui_widgets::{Activate, Button};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum MenuItem {
     Start,
+    Controls,
     About,
     Quit,
 }
 
 impl MenuItem {
-    pub const ALL: [MenuItem; 3] = [MenuItem::Start, MenuItem::About, MenuItem::Quit];
+    pub const ALL: [MenuItem; 4] = [
+        MenuItem::Start,
+        MenuItem::Controls,
+        MenuItem::About,
+        MenuItem::Quit,
+    ];
 
     /// The key that activates the menu item: the first letter of its label
     pub fn key(self) -> KeyCode {
         match self {
             MenuItem::Start => KeyCode::KeyS,
+            MenuItem::Controls => KeyCode::KeyC,
             MenuItem::About => KeyCode::KeyA,
             MenuItem::Quit => KeyCode::KeyQ,
         }
@@ -30,6 +37,7 @@ impl MenuItem {
     pub fn label(self) -> &'static str {
         match self {
             MenuItem::Start => "Start 1 player game",
+            MenuItem::Controls => "Controls",
             MenuItem::About => "About",
             MenuItem::Quit => "Quit",
         }
@@ -332,6 +340,7 @@ fn activate_item(
 ) {
     match item {
         MenuItem::Start => next_state.set(AppState::LevelStart),
+        MenuItem::Controls => next_state.set(AppState::Controls),
         MenuItem::About => next_state.set(AppState::About),
         MenuItem::Quit => {
             exit.write(AppExit::Success);
@@ -482,7 +491,10 @@ mod tests {
     #[test]
     fn menu_has_start_about_quit() {
         let labels: Vec<_> = MenuItem::ALL.iter().map(|item| item.label()).collect();
-        assert_eq!(labels, vec!["Start 1 player game", "About", "Quit"]);
+        assert_eq!(
+            labels,
+            vec!["Start 1 player game", "Controls", "About", "Quit"]
+        );
     }
 
     #[test]
@@ -502,9 +514,9 @@ mod tests {
     }
 
     #[test]
-    fn menu_shows_three_buttons() {
+    fn menu_shows_four_buttons() {
         let mut app = test_app();
-        assert_eq!(count::<MenuButton>(&mut app), 3);
+        assert_eq!(count::<MenuButton>(&mut app), 4);
     }
 
     #[test]
@@ -519,6 +531,7 @@ mod tests {
             vec![
                 "Super Ardean Brothers",
                 "Start 1 player game",
+                "Controls",
                 "About",
                 "Quit"
             ]
@@ -553,7 +566,7 @@ mod tests {
                 format!("Start {player_count} player game")
             );
         }
-        assert_eq!(count::<MenuButton>(&mut app), 3);
+        assert_eq!(count::<MenuButton>(&mut app), 4);
     }
 
     /// The numbers of the players shown above the title
@@ -635,7 +648,7 @@ mod tests {
     fn arrow_keys_change_the_selection() {
         let mut app = test_app();
         press(&mut app, KeyCode::ArrowDown);
-        assert_eq!(selected_item(&app), MenuItem::About);
+        assert_eq!(selected_item(&app), MenuItem::Controls);
         press(&mut app, KeyCode::ArrowUp);
         assert_eq!(selected_item(&app), MenuItem::Start);
     }
@@ -646,7 +659,7 @@ mod tests {
         press(&mut app, KeyCode::ArrowDown);
         let mut query = app.world_mut().query::<(&MenuButton, &BorderColor)>();
         for (button, color) in query.iter(app.world()) {
-            let expected = if button.0 == MenuItem::About {
+            let expected = if button.0 == MenuItem::Controls {
                 SELECTED_COLOR
             } else {
                 NORMAL_COLOR
@@ -663,8 +676,20 @@ mod tests {
     }
 
     #[test]
+    fn controls_shows_the_controls_screen() {
+        let mut app = test_app();
+        press(&mut app, KeyCode::ArrowDown);
+        press(&mut app, KeyCode::Space);
+        assert_eq!(state(&app), AppState::Controls);
+        let mut app = test_app();
+        press(&mut app, KeyCode::KeyC);
+        assert_eq!(state(&app), AppState::Controls);
+    }
+
+    #[test]
     fn about_shows_the_about_screen() {
         let mut app = test_app();
+        press(&mut app, KeyCode::ArrowDown);
         press(&mut app, KeyCode::ArrowDown);
         press(&mut app, KeyCode::Space);
         assert_eq!(state(&app), AppState::About);

@@ -1,0 +1,297 @@
+//! The keys the player uses, and the 'Controls' screen to change these.
+//!
+//! In the 'Controls' screen, the up and down arrows choose an action,
+//! Enter starts changing the key of that action, and the next key pressed becomes its key.
+//! Escape goes back to the menu.
+
+use crate::app_state::{AppState, screen};
+use crate::menu::{NORMAL_COLOR, SELECTED_COLOR};
+use crate::svg::outlined_text;
+use bevy::prelude::*;
+
+/// The actions a player can do with a key, in the order of the 'Controls' screen
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Action {
+    Left,
+    Right,
+    Up,
+    Down,
+    Jump,
+    Run,
+}
+
+impl Action {
+    pub const ALL: [Action; 6] = [
+        Action::Left,
+        Action::Right,
+        Action::Up,
+        Action::Down,
+        Action::Jump,
+        Action::Run,
+    ];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Action::Left => "Left",
+            Action::Right => "Right",
+            Action::Up => "Up",
+            Action::Down => "Down",
+            Action::Jump => "Jump",
+            Action::Run => "Run",
+        }
+    }
+}
+
+/// The key of every action
+#[derive(Resource, Debug, Clone, PartialEq)]
+pub struct KeyBindings {
+    pub keys: [KeyCode; 6],
+}
+
+impl Default for KeyBindings {
+    /// The arrows to move, Space to jump and Left Shift to run
+    fn default() -> Self {
+        KeyBindings {
+            keys: [
+                KeyCode::ArrowLeft,
+                KeyCode::ArrowRight,
+                KeyCode::ArrowUp,
+                KeyCode::ArrowDown,
+                KeyCode::Space,
+                KeyCode::ShiftLeft,
+            ],
+        }
+    }
+}
+
+impl KeyBindings {
+    /// The key of an action
+    pub fn key(&self, action: Action) -> KeyCode {
+        todo!()
+    }
+
+    /// Set the key of an action
+    pub fn set(&mut self, action: Action, key: KeyCode) {
+        todo!()
+    }
+}
+
+/// A readable name of a key, such as 'Arrow Left' or 'Space'
+pub fn key_name(key: KeyCode) -> String {
+    todo!()
+}
+
+/// The 'Controls' screen: which action is selected, and if its key is being changed
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
+pub struct ControlsScreen {
+    pub selected: usize,
+    pub waiting_for_key: bool,
+}
+
+/// The text shown for an action on the 'Controls' screen
+pub fn action_text(bindings: &KeyBindings, action: Action, waiting: bool) -> String {
+    todo!()
+}
+
+/// A line on the 'Controls' screen, for an action
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct ActionLine(pub Action);
+
+pub struct ControlsPlugin;
+
+impl Plugin for ControlsPlugin {
+    fn build(&self, app: &mut App) {
+        app.init_resource::<KeyBindings>()
+            .add_systems(OnEnter(AppState::Controls), spawn_controls)
+            .add_systems(
+                Update,
+                (controls_keyboard, show_controls)
+                    .chain()
+                    .run_if(in_state(AppState::Controls)),
+            );
+    }
+}
+
+/// The text image of the line of an action
+fn action_line(
+    images: &mut Assets<Image>,
+    bindings: &KeyBindings,
+    action: Action,
+    waiting: bool,
+) -> impl Bundle {
+    let text = action_text(bindings, action, waiting);
+    let image = crate::svg::outlined_text_image(&text, 32.0, crate::svg::TEXT_COLOR);
+    (
+        crate::svg::OutlinedText(text),
+        ImageNode::new(images.add(image)),
+    )
+}
+
+fn spawn_controls(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    bindings: Res<KeyBindings>,
+) {
+    commands.insert_resource(ControlsScreen::default());
+    let title = outlined_text(&mut images, "Controls", 48.0);
+    let hint = outlined_text(&mut images, "Enter: change key, Escape: back", 24.0);
+    let mut lines = Vec::new();
+    for action in Action::ALL {
+        lines.push(action_line(&mut images, &bindings, action, false));
+    }
+    commands
+        .spawn(screen(AppState::Controls, Color::BLACK))
+        .with_children(|parent| {
+            parent.spawn(title);
+            for (action, line) in Action::ALL.into_iter().zip(lines) {
+                parent
+                    .spawn((
+                        ActionLine(action),
+                        Node {
+                            width: px(480),
+                            height: px(48),
+                            border: UiRect::all(px(3)),
+                            justify_content: JustifyContent::Center,
+                            align_items: AlignItems::Center,
+                            ..default()
+                        },
+                        BorderColor::all(NORMAL_COLOR),
+                    ))
+                    .with_children(|button| {
+                        button.spawn(line);
+                    });
+            }
+            parent.spawn(hint);
+        });
+}
+
+/// Choose an action, start changing its key, or set its key
+fn controls_keyboard(
+    keys: Res<ButtonInput<KeyCode>>,
+    mut controls: ResMut<ControlsScreen>,
+    mut bindings: ResMut<KeyBindings>,
+    mut next_state: ResMut<NextState<AppState>>,
+) {
+    todo!()
+}
+
+/// Show the keys of the actions, and which action is selected
+fn show_controls(
+    controls: Res<ControlsScreen>,
+    bindings: Res<KeyBindings>,
+    mut images: ResMut<Assets<Image>>,
+    mut commands: Commands,
+    mut lines: Query<(&ActionLine, &mut BorderColor, &Children)>,
+    texts: Query<&crate::svg::OutlinedText>,
+) {
+    for (line, mut border, children) in &mut lines {
+        let index = Action::ALL.iter().position(|&a| a == line.0).unwrap();
+        let selected = index == controls.selected;
+        *border = BorderColor::all(if selected {
+            SELECTED_COLOR
+        } else {
+            NORMAL_COLOR
+        });
+        let waiting = selected && controls.waiting_for_key;
+        let text = action_text(&bindings, line.0, waiting);
+        for &child in children {
+            if texts.get(child).is_ok_and(|shown| shown.0 != text) {
+                commands
+                    .entity(child)
+                    .insert(action_line(&mut images, &bindings, line.0, waiting));
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::svg::OutlinedText;
+    use crate::test_utils::*;
+
+    fn texts(app: &mut App) -> Vec<String> {
+        let mut query = app.world_mut().query::<(&OutlinedText, &ChildOf)>();
+        let lines: Vec<Entity> = app
+            .world_mut()
+            .query_filtered::<Entity, With<ActionLine>>()
+            .iter(app.world())
+            .collect();
+        query
+            .iter(app.world())
+            .filter(|(_, child_of)| lines.contains(&child_of.parent()))
+            .map(|(text, _)| text.0.clone())
+            .collect()
+    }
+
+    #[test]
+    fn the_default_keys_are_the_arrows_space_to_jump_and_left_shift_to_run() {
+        let bindings = KeyBindings::default();
+        assert_eq!(bindings.key(Action::Left), KeyCode::ArrowLeft);
+        assert_eq!(bindings.key(Action::Right), KeyCode::ArrowRight);
+        assert_eq!(bindings.key(Action::Up), KeyCode::ArrowUp);
+        assert_eq!(bindings.key(Action::Down), KeyCode::ArrowDown);
+        assert_eq!(bindings.key(Action::Jump), KeyCode::Space);
+        assert_eq!(bindings.key(Action::Run), KeyCode::ShiftLeft);
+    }
+
+    #[test]
+    fn keys_have_readable_names() {
+        assert_eq!(key_name(KeyCode::ArrowLeft), "Arrow Left");
+        assert_eq!(key_name(KeyCode::ShiftLeft), "Shift Left");
+        assert_eq!(key_name(KeyCode::KeyJ), "J");
+        assert_eq!(key_name(KeyCode::Digit2), "2");
+        assert_eq!(key_name(KeyCode::Space), "Space");
+    }
+
+    #[test]
+    fn the_controls_screen_shows_the_key_of_every_action() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::Controls);
+        app.update();
+        assert_eq!(
+            texts(&mut app),
+            vec![
+                "Left: Arrow Left",
+                "Right: Arrow Right",
+                "Up: Arrow Up",
+                "Down: Arrow Down",
+                "Jump: Space",
+                "Run: Shift Left"
+            ]
+        );
+    }
+
+    #[test]
+    fn the_key_of_an_action_can_be_changed() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::Controls);
+        // Select 'Jump'
+        for _ in 0..4 {
+            press(&mut app, KeyCode::ArrowDown);
+        }
+        press(&mut app, KeyCode::ArrowUp);
+        press(&mut app, KeyCode::ArrowDown);
+        press(&mut app, KeyCode::Enter);
+        app.update();
+        assert!(texts(&mut app).contains(&"Jump: press a key".to_string()));
+        press(&mut app, KeyCode::KeyJ);
+        app.update();
+        assert_eq!(
+            app.world().resource::<KeyBindings>().key(Action::Jump),
+            KeyCode::KeyJ
+        );
+        assert!(texts(&mut app).contains(&"Jump: J".to_string()));
+        // Escape while waiting for a key keeps the key
+        press(&mut app, KeyCode::Enter);
+        press(&mut app, KeyCode::Escape);
+        assert_eq!(
+            app.world().resource::<KeyBindings>().key(Action::Jump),
+            KeyCode::KeyJ
+        );
+        assert_eq!(state(&app), AppState::Controls);
+        // Escape goes back to the menu
+        press(&mut app, KeyCode::Escape);
+        assert_eq!(state(&app), AppState::Menu);
+    }
+}

@@ -3,6 +3,7 @@
 use crate::MainCamera;
 use crate::app_state::{AppState, escape_to_menu, screen};
 use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of, track_frame};
+use crate::controls::{Action, KeyBindings};
 use crate::debug::DebugMode;
 use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path};
 use crate::level_start::go_to_level_of;
@@ -307,16 +308,21 @@ fn remove_level(mut commands: Commands) {
 }
 
 /// The controls from the keys pressed
-pub fn read_controls(keys: &ButtonInput<KeyCode>) -> Controls {
+pub fn read_controls(keys: &ButtonInput<KeyCode>, bindings: &KeyBindings) -> Controls {
     Controls {
-        left: keys.any_pressed([KeyCode::ArrowLeft, KeyCode::KeyA]),
-        right: keys.any_pressed([KeyCode::ArrowRight, KeyCode::KeyD]),
-        jump: keys.any_pressed([KeyCode::Space, KeyCode::ArrowUp, KeyCode::KeyW]),
+        left: keys.pressed(bindings.key(Action::Left)),
+        right: keys.pressed(bindings.key(Action::Right)),
+        jump: keys.pressed(bindings.key(Action::Jump)),
+        run: keys.pressed(bindings.key(Action::Run)),
     }
 }
 
-fn player_controls(keys: Res<ButtonInput<KeyCode>>, mut players: Query<(&mut Body, &Player)>) {
-    let controls = read_controls(&keys);
+fn player_controls(
+    keys: Res<ButtonInput<KeyCode>>,
+    bindings: Res<KeyBindings>,
+    mut players: Query<(&mut Body, &Player)>,
+) {
+    let controls = read_controls(&keys, &bindings);
     for (mut body, player) in &mut players {
         apply_controls(&mut body.velocity, controls, player.on_ground);
     }
@@ -2262,16 +2268,24 @@ mod tests {
     #[test]
     fn controls_follow_the_keys() {
         let mut keys = ButtonInput::<KeyCode>::default();
-        keys.press(KeyCode::KeyD);
-        keys.press(KeyCode::KeyW);
-        let controls = read_controls(&keys);
+        keys.press(KeyCode::ArrowRight);
+        keys.press(KeyCode::Space);
+        keys.press(KeyCode::ShiftLeft);
+        let bindings = KeyBindings::default();
         assert_eq!(
-            controls,
+            read_controls(&keys, &bindings),
             Controls {
                 left: false,
                 right: true,
-                jump: true
+                jump: true,
+                run: true
             }
         );
+        // The keys can be changed
+        let mut bindings = KeyBindings::default();
+        bindings.set(Action::Left, KeyCode::KeyJ);
+        let mut keys = ButtonInput::<KeyCode>::default();
+        keys.press(KeyCode::KeyJ);
+        assert!(read_controls(&keys, &bindings).left);
     }
 }

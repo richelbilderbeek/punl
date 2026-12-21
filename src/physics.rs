@@ -12,6 +12,8 @@ pub const GRAVITY: f32 = -900.0;
 pub const MAX_FALL_SPEED: f32 = -400.0;
 /// Walking speed of the player, in pixels per second
 pub const WALK_SPEED: f32 = 90.0;
+/// Running speed of the player, in pixels per second
+pub const RUN_SPEED: f32 = 1.5 * WALK_SPEED;
 /// Upwards speed at the start of a jump, in pixels per second
 pub const JUMP_SPEED: f32 = 370.0;
 /// Upwards speed after stomping an enemy, in pixels per second
@@ -141,18 +143,12 @@ pub struct Controls {
     pub left: bool,
     pub right: bool,
     pub jump: bool,
+    pub run: bool,
 }
 
 /// Change the velocity of the player according to the controls
 pub fn apply_controls(velocity: &mut Vec2, controls: Controls, on_ground: bool) {
-    velocity.x = match (controls.left, controls.right) {
-        (true, false) => -WALK_SPEED,
-        (false, true) => WALK_SPEED,
-        _ => 0.0,
-    };
-    if controls.jump && on_ground {
-        velocity.y = JUMP_SPEED;
-    }
+    todo!()
 }
 
 /// The result of a player touching an enemy
@@ -343,11 +339,27 @@ mod tests {
             Controls {
                 left: true,
                 right: true,
-                jump: false,
+                ..default_controls()
             },
             true,
         );
         assert_eq!(velocity.x, 0.0);
+    }
+
+    #[test]
+    fn running_is_faster_than_walking() {
+        let mut velocity = Vec2::ZERO;
+        apply_controls(
+            &mut velocity,
+            Controls {
+                right: true,
+                run: true,
+                ..default_controls()
+            },
+            true,
+        );
+        assert_eq!(velocity.x, RUN_SPEED);
+        assert!(RUN_SPEED > WALK_SPEED);
     }
 
     fn default_controls() -> Controls {
