@@ -2696,6 +2696,34 @@ mod tests {
         assert!(count::<FireBall>(&mut app) < 2);
     }
 
+    /// Fire balls kill a `plant_enemy` that is out of its pipe, and other enemies
+    #[test]
+    fn fire_balls_kill_plants_and_other_enemies() {
+        let mut app = play(&level_with_a_plant());
+        raise_plant(&mut app);
+        let assets = app.world().resource::<GameAssets>().clone();
+        let plant_body = *app
+            .world_mut()
+            .query_filtered::<&Body, With<PlantEnemy>>()
+            .single(app.world())
+            .unwrap();
+        let exposed = plant(&mut app).exposed(plant_body.position.x).unwrap();
+        spawn_fire_ball(&mut app.world_mut().commands(), &assets, exposed.position, 1.0);
+        let shell_position = Vec2::new(25.5 * TILE_SIZE, 12.5 * TILE_SIZE);
+        let shell = crate::enemies::spawn_enemy(
+            &mut app.world_mut().commands(),
+            &assets,
+            crate::enemies::EnemyKind::Shell,
+            shell_position,
+        );
+        spawn_fire_ball(&mut app.world_mut().commands(), &assets, shell_position, 1.0);
+        app.world_mut().flush();
+        app.update();
+        assert_eq!(count::<PlantEnemy>(&mut app), 0);
+        assert!(app.world().get_entity(shell).is_err());
+        assert_eq!(count::<FireBall>(&mut app), 0);
+    }
+
     /// A fire ball disappears when it hits a wall, or leaves the level
     #[test]
     fn a_fire_ball_disappears_at_a_wall() {

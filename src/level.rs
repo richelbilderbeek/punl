@@ -852,7 +852,7 @@ mod tests {
     #[test]
     fn floating_blocks_hang_on_a_balloon_4_tiles_above_the_ground() {
         let level = Level::load(level_path(1)).unwrap();
-        assert!(!floating_blocks(&level).is_empty());
+        assert_ne!(floating_blocks(&level), [] as [(i32, i32); 0]);
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             for (column, row) in floating_blocks(&level) {
