@@ -746,6 +746,32 @@ mod tests {
         }
     }
 
+    /// Tests R6.11: There is a sprite of a balloon, two blocks high and one block wide,
+    /// with a rope at the bottom
+    #[test]
+    fn the_balloon_is_two_blocks_high_and_one_wide_with_a_rope_at_the_bottom() {
+        let svg = std::fs::read_to_string("assets/sprites/balloon.svg").unwrap();
+        assert_eq!(attribute_values(&svg, "width")[0], "16");
+        assert_eq!(attribute_values(&svg, "height")[0], "32");
+        let segments = crate::outline::outline_segments(&svg);
+        // One outline, at any angle
+        for (previous, segment) in segments.iter().zip(segments.iter().cycle().skip(1)) {
+            assert!(previous.end.distance(segment.start) < 0.001);
+        }
+        // The bottom quarter is the rope: thin, in the middle
+        for segment in &segments {
+            for point in [segment.start, segment.end] {
+                if point.y < -0.25 {
+                    assert!(point.x.abs() < 0.1, "{point}");
+                }
+            }
+        }
+        // The balloon is as wide as a block
+        let width = segments.iter().map(|segment| segment.start.x).fold(f32::MIN, f32::max)
+            - segments.iter().map(|segment| segment.start.x).fold(f32::MAX, f32::min);
+        assert!(width > 0.8 * 0.5, "{width}");
+    }
+
     #[test]
     fn the_players_and_the_cross_have_a_moving_outline() {
         for name in [
