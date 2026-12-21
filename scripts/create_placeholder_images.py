@@ -11,7 +11,7 @@ Usage, from the root of the repository:
     python3 scripts/create_placeholder_images.py
 """
 
-from enemy_outlines import OUTLINES, enemy_svg, tile_shapes
+from enemy_outlines import OUTLINES, enemy_svg, tile_fill, tile_shapes
 
 SIZE = 16
 STROKE = 'fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"'
@@ -218,6 +218,9 @@ DESIGN_LETTERS = {
 def design_tile(name, color, shapes):
     """A tile for level design: its outline, with information inside"""
     inside = ""
+    # Enemies are fully filled in
+    if name in OUTLINES:
+        inside += tile_fill(name)
     if name in DESIGN_FILLED:
         inside += f'<rect x="1" y="1" width="14" height="14" fill="{color}" fill-opacity="0.4" stroke="none"/>'
     if name in DESIGN_LETTERS:

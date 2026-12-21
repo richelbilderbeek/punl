@@ -198,6 +198,16 @@ def enemy_svg(name):
     )
 
 
+def tile_fill(name):
+    """The shape of an enemy in a tile, fully filled in its own color, for level design"""
+    darker, _, width, height, outline, _ = OUTLINES[name]
+    scale = 14 / max(width, height)
+    offset = (1 + (14 - width * scale) / 2, 1 + (14 - height * scale) / 2)
+    corners = [(x * scale + offset[0], y * scale + offset[1]) for x, y in points(outline)]
+    path = "M" + " L".join(f"{number(x)} {number(y)}" for x, y in corners) + " Z"
+    return f'<path d="{path}" fill="{darker}" stroke="none"/>'
+
+
 def tile_shapes(name):
     """The outline of an enemy, made smaller to fit in a tile, centered"""
     _, _, width, height, _, _ = OUTLINES[name]
