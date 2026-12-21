@@ -46,6 +46,9 @@ Requirements that are no longer needed are removed.
 - [x] F2 zooms in and F3 zooms out
 - [x] F4 skips to the next level: it does the same as standing on a finish tile
 - [x] Escape goes back to the main menu
+- [ ] Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
+  This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
+  and on the website
 
 ## Menu
 

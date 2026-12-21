@@ -10,15 +10,15 @@ would observe it.
 
 | Key                          | Action               |
 |------------------------------|----------------------|
-| Left arrow                   | Walk left            |
-| Right arrow                  | Walk right           |
-| Space                        | Jump                 |
-| Left Shift                   | Run, while walking   |
-| F2                           | Zoom in              |
-| F3                           | Zoom out             |
-| F4                           | Skip to the next level |
-| Escape                       | Back to the main menu |
-| F1                           | Debug mode on or off: shows the regular view too |
+| ++arrow-left++               | Walk left            |
+| ++arrow-right++              | Walk right           |
+| ++space++                    | Jump                 |
+| ++shift++                    | Run, while walking   |
+| ++f2++                       | Zoom in              |
+| ++f3++                       | Zoom out             |
+| ++f4++                       | Skip to the next level |
+| ++escape++                   | Back to the main menu |
+| ++f1++                       | Debug mode on or off: shows the regular view too |
 
 The keys to walk, jump and run, and the up and down keys,
 can be changed in the 'Controls' screen of the main menu.
