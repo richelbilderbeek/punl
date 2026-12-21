@@ -168,14 +168,40 @@ fn spawn_menu(
     commands
         .spawn(screen(AppState::Menu, Color::NONE))
         .with_children(|parent| {
-            // The sprites of the players, centered above the title
+            // The title, above the players
             parent
-                .spawn(Node {
-                    flex_direction: FlexDirection::Row,
-                    justify_content: JustifyContent::Center,
-                    column_gap: px(16),
-                    ..default()
-                })
+                .spawn((
+                    MenuTitle,
+                    Node {
+                        position_type: PositionType::Absolute,
+                        top: percent(20),
+                        left: px(0),
+                        right: px(0),
+                        flex_direction: FlexDirection::Column,
+                        align_items: AlignItems::Center,
+                        ..default()
+                    },
+                ))
+                .with_children(|row| {
+                    row.spawn(title);
+                });
+            // The sprites of the players, in the center of the screen,
+            // which is the center of the Ardean View
+            parent
+                .spawn((
+                    MenuPlayers,
+                    Node {
+                        position_type: PositionType::Absolute,
+                        top: percent(50),
+                        margin: UiRect::top(px(-MENU_PLAYER_SIZE / 2.0)),
+                        left: px(0),
+                        right: px(0),
+                        flex_direction: FlexDirection::Row,
+                        justify_content: JustifyContent::Center,
+                        column_gap: px(16),
+                        ..default()
+                    },
+                ))
                 .with_children(|row| {
                     for player in [1, 2] {
                         row.spawn((
@@ -187,27 +213,44 @@ fn spawn_menu(
                         ));
                     }
                 });
-            parent.spawn(title);
-            for (item, label) in MenuItem::ALL.into_iter().zip(labels) {
-                parent
-                    .spawn((
-                        Button,
-                        Hovered::default(),
-                        MenuButton(item),
-                        Node {
-                            width: px(480),
-                            height: px(56),
-                            border: UiRect::all(px(3)),
-                            justify_content: JustifyContent::Center,
-                            align_items: AlignItems::Center,
-                            ..default()
-                        },
-                        BorderColor::all(NORMAL_COLOR),
-                    ))
-                    .with_children(|button| {
-                        button.spawn(label);
-                    });
-            }
+            // The buttons, below the players
+            parent
+                .spawn((
+                    MenuButtons,
+                    Node {
+                        position_type: PositionType::Absolute,
+                        top: percent(50),
+                        margin: UiRect::top(px(MENU_PLAYER_SIZE / 2.0 + 16.0)),
+                        left: px(0),
+                        right: px(0),
+                        flex_direction: FlexDirection::Column,
+                        align_items: AlignItems::Center,
+                        row_gap: px(8),
+                        ..default()
+                    },
+                ))
+                .with_children(|column| {
+                    for (item, label) in MenuItem::ALL.into_iter().zip(labels) {
+                        column
+                            .spawn((
+                                Button,
+                                Hovered::default(),
+                                MenuButton(item),
+                                Node {
+                                    width: px(480),
+                                    height: px(44),
+                                    border: UiRect::all(px(3)),
+                                    justify_content: JustifyContent::Center,
+                                    align_items: AlignItems::Center,
+                                    ..default()
+                                },
+                                BorderColor::all(NORMAL_COLOR),
+                            ))
+                            .with_children(|button| {
+                                button.spawn(label);
+                            });
+                    }
+                });
         });
 }
 

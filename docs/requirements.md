@@ -50,9 +50,10 @@ Requirements that are no longer needed are removed.
 - [x] The main menu has 'Start 1 player game', 'Controls', 'About' and 'Quit'
 - [x] Pressing the right arrow or '2' changes 'Start 1 player game' into
   'Start 2 player game'. Pressing the left arrow or '1' changes it back
-- [x] With 'Start 1 player game', the menu shows the sprite of player 1 above the title.
+- [x] With 'Start 1 player game', the menu shows the sprite of player 1.
   With 'Start 2 player game', it shows the sprites of both players.
-  The sprites are centered horizontally
+  The sprites are in the center of the Ardean View, with the title above them
+  and the buttons below them, so that these do not overlap
 - [x] 'Start 1 player game' and 'Start 2 player game' start a game at level 1,
   for one or two players
 - [x] 'Controls' shows the 'Controls' screen, in which the player can set the keys
