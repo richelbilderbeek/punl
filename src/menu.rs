@@ -242,7 +242,7 @@ fn spawn_menu(
                                 MenuButton(item),
                                 Node {
                                     width: px(480),
-                                    height: px(44),
+                                    height: px(88),
                                     border: UiRect::all(px(3)),
                                     justify_content: JustifyContent::Center,
                                     align_items: AlignItems::Center,
@@ -406,11 +406,14 @@ fn on_button_activated(
     }
 }
 
+/// The images of keys in the menu are twice as big as elsewhere
+pub const MENU_KEY_SCALE: f32 = 2.0;
+
 /// The label of a menu button: the image of its key, as its first letter, and the rest of its text
 fn button_label(images: &mut Assets<Image>, menu: &Menu, item: MenuItem) -> impl Bundle + use<> {
     let label = menu.label(item);
     let rest: String = label.chars().skip(1).collect();
-    crate::key_text::parts_text(
+    crate::key_text::parts_text_with_big_keys(
         images,
         vec![vec![
             crate::key_text::Part::Key(item.key()),
@@ -418,6 +421,7 @@ fn button_label(images: &mut Assets<Image>, menu: &Menu, item: MenuItem) -> impl
         ]],
         &label,
         32.0,
+        MENU_KEY_SCALE,
     )
 }
 
@@ -487,6 +491,26 @@ mod tests {
             panic!("The top of the title is a percentage");
         };
         assert!(top < 50.0);
+    }
+
+    #[test]
+    fn with_big_keys_the_buttons_fit_on_the_screen_in_two_rows() {
+        let mut app = test_app();
+        let mut query = app.world_mut().query::<(&MenuButton, &ChildOf)>();
+        let parents: Vec<(MenuItem, Entity)> = query
+            .iter(app.world())
+            .map(|(button, child_of)| (button.0, child_of.parent()))
+            .collect();
+        let parent_of = |item: MenuItem| parents.iter().find(|(i, _)| *i == item).unwrap().1;
+        // 'Controls', 'About' and 'Quit' are next to each other, below 'Start'
+        let row = parent_of(MenuItem::Controls);
+        assert_eq!(parent_of(MenuItem::About), row);
+        assert_eq!(parent_of(MenuItem::Quit), row);
+        assert_ne!(parent_of(MenuItem::Start), row);
+        assert_eq!(
+            app.world().get::<Node>(row).unwrap().flex_direction,
+            FlexDirection::Row
+        );
     }
 
     #[test]
@@ -699,9 +723,17 @@ mod tests {
             .1
             .image
             .clone();
-        let height = app.world().resource::<Assets<Image>>().get(&handle).unwrap().height();
+        let height = app
+            .world()
+            .resource::<Assets<Image>>()
+            .get(&handle)
+            .unwrap()
+            .height();
         let normal = crate::key_text::key_image(KeyCode::KeyS, 32.0).height();
-        assert!(height >= 2 * normal - 4 && height <= 2 * normal, "{height} {normal}");
+        assert!(
+            height >= 2 * normal - 4 && height <= 2 * normal,
+            "{height} {normal}"
+        );
     }
 
     #[test]

@@ -161,11 +161,11 @@ pub fn key_image(key: KeyCode, font_size: f32) -> Image {
     svg_to_image(key_svg(key, font_size).as_bytes(), 1.0).expect("The key SVG is valid")
 }
 
-/// The image of a part of a line of text
-fn part_image(part: &Part, font_size: f32) -> Image {
+/// The image of a part of a line of text. Keys are `key_scale` times as big as usual
+fn part_image(part: &Part, font_size: f32, key_scale: f32) -> Image {
     match part {
         Part::Text(text) => outlined_text_image(text.trim(), font_size, TEXT_COLOR),
-        Part::Key(key) => key_image(*key, font_size),
+        Part::Key(key) => key_image(*key, font_size * key_scale),
     }
 }
 
@@ -183,7 +183,7 @@ pub fn key_text_in(
     font_size: f32,
     node: Node,
 ) -> impl Bundle + use<> {
-    parts_text_in(images, parse(text), text, font_size, node)
+    parts_text_in(images, parse(text), text, font_size, 1.0, node)
 }
 
 /// A UI node that shows lines of words and keys, of which the whole text is `text`
@@ -193,7 +193,18 @@ pub fn parts_text(
     text: &str,
     font_size: f32,
 ) -> impl Bundle + use<> {
-    parts_text_in(images, lines, text, font_size, Node::default())
+    parts_text_in(images, lines, text, font_size, 1.0, Node::default())
+}
+
+/// A UI node that shows lines of words and keys, with the keys `key_scale` times as big as usual
+pub fn parts_text_with_big_keys(
+    images: &mut Assets<Image>,
+    lines: Vec<Vec<Part>>,
+    text: &str,
+    font_size: f32,
+    key_scale: f32,
+) -> impl Bundle + use<> {
+    parts_text_in(images, lines, text, font_size, key_scale, Node::default())
 }
 
 /// A UI node that shows lines of words and keys, in a UI node that places it
@@ -202,6 +213,7 @@ fn parts_text_in(
     lines: Vec<Vec<Part>>,
     text: &str,
     font_size: f32,
+    key_scale: f32,
     node: Node,
 ) -> impl Bundle + use<> {
     let rows: Vec<_> = lines
@@ -210,7 +222,7 @@ fn parts_text_in(
             let parts: Vec<_> = parts
                 .into_iter()
                 .map(|part| {
-                    let image = images.add(part_image(&part, font_size));
+                    let image = images.add(part_image(&part, font_size, key_scale));
                     (part, ImageNode::new(image))
                 })
                 .collect();
