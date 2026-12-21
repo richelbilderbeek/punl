@@ -154,7 +154,7 @@ fn spawn_menu(
         let hint = MenuHint::default();
         commands.spawn((
             DespawnOnExit(AppState::Menu),
-            outlined_text(&mut images, "First time? Press F1", 32.0),
+            outlined_text(&mut images, "First time? Press [F1]", 32.0),
             hint_node(&hint),
             hint,
             ZIndex(1),
@@ -571,7 +571,9 @@ mod tests {
         let mut query = app
             .world_mut()
             .query_filtered::<&crate::svg::OutlinedText, With<MenuHint>>();
-        assert_eq!(query.single(app.world()).unwrap().0, "First time? Press F1");
+        assert_eq!(query.single(app.world()).unwrap().0, "First time? Press [F1]");
+        app.update();
+        assert!(keys_shown(&mut app).contains(&KeyCode::F1));
         let left = |app: &mut App| {
             let mut query = app.world_mut().query_filtered::<&Node, With<MenuHint>>();
             format!("{:?}", query.single(app.world()).unwrap().left)
@@ -597,19 +599,22 @@ mod tests {
     #[test]
     fn after_pressing_f1_the_hint_says_to_press_enter() {
         let mut app = test_app();
-        assert_eq!(hint_texts(&mut app), vec!["First time? Press F1"]);
+        assert_eq!(hint_texts(&mut app), vec!["First time? Press [F1]"]);
         press(&mut app, KeyCode::F1);
         app.update();
         assert_eq!(
             hint_texts(&mut app),
-            vec!["Now press Enter to start the game :-)"]
+            vec!["Now press [Enter] to start the game :-)"]
         );
+        app.update();
+        assert!(keys_shown(&mut app).contains(&KeyCode::Enter));
+        assert!(!keys_shown(&mut app).contains(&KeyCode::F1));
         // Pressing F1 again does not change the hint back
         press(&mut app, KeyCode::F1);
         app.update();
         assert_eq!(
             hint_texts(&mut app),
-            vec!["Now press Enter to start the game :-)"]
+            vec!["Now press [Enter] to start the game :-)"]
         );
     }
 

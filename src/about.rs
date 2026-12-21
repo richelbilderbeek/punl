@@ -67,6 +67,28 @@ mod tests {
     }
 
     #[test]
+    fn about_screen_shows_keys_as_images_of_keys() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::About);
+        app.update();
+        let keys = keys_shown(&mut app);
+        for key in [
+            KeyCode::ArrowLeft,
+            KeyCode::ArrowRight,
+            KeyCode::Space,
+            KeyCode::ShiftLeft,
+            KeyCode::F2,
+            KeyCode::F3,
+            KeyCode::F4,
+            KeyCode::Escape,
+            KeyCode::Enter,
+        ] {
+            assert!(keys.contains(&key), "{key:?} is shown");
+        }
+        assert!(!ABOUT_TEXT.contains("Arrow keys"));
+    }
+
+    #[test]
     fn leaving_the_about_screen_removes_it() {
         let mut app = test_app();
         go_to(&mut app, AppState::About);

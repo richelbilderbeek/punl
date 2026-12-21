@@ -294,14 +294,28 @@ mod tests {
         assert_eq!(
             texts(&mut app),
             vec![
-                "Left: Arrow Left",
-                "Right: Arrow Right",
-                "Up: Arrow Up",
-                "Down: Arrow Down",
-                "Jump: Space",
-                "Run: Shift Left"
+                "Left: [ArrowLeft]",
+                "Right: [ArrowRight]",
+                "Up: [ArrowUp]",
+                "Down: [ArrowDown]",
+                "Jump: [Space]",
+                "Run: [ShiftLeft]"
             ]
         );
+        app.update();
+        let keys = keys_shown(&mut app);
+        for key in [
+            KeyCode::ArrowLeft,
+            KeyCode::ArrowRight,
+            KeyCode::ArrowUp,
+            KeyCode::ArrowDown,
+            KeyCode::Space,
+            KeyCode::ShiftLeft,
+            KeyCode::Enter,
+            KeyCode::Escape,
+        ] {
+            assert!(keys.contains(&key), "{key:?} is shown");
+        }
     }
 
     #[test]
@@ -323,7 +337,10 @@ mod tests {
             app.world().resource::<KeyBindings>().key(Action::Jump),
             KeyCode::KeyJ
         );
-        assert!(texts(&mut app).contains(&"Jump: J".to_string()));
+        assert!(texts(&mut app).contains(&"Jump: [KeyJ]".to_string()));
+        app.update();
+        assert!(keys_shown(&mut app).contains(&KeyCode::KeyJ));
+        assert!(!keys_shown(&mut app).contains(&KeyCode::Space));
         // Escape while waiting for a key keeps the key
         press(&mut app, KeyCode::Enter);
         press(&mut app, KeyCode::Escape);

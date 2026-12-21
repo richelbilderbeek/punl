@@ -70,6 +70,18 @@ pub fn release(app: &mut App, key: KeyCode) {
     keys.clear();
 }
 
+/// The keys shown as images of keys, in no particular order
+pub fn keys_shown(app: &mut App) -> Vec<KeyCode> {
+    app.world_mut()
+        .query::<&crate::key_text::Part>()
+        .iter(app.world())
+        .filter_map(|part| match part {
+            crate::key_text::Part::Key(key) => Some(*key),
+            crate::key_text::Part::Text(_) => None,
+        })
+        .collect()
+}
+
 /// The number of entities with a component
 pub fn count<C: Component>(app: &mut App) -> usize {
     app.world_mut().query::<&C>().iter(app.world()).count()

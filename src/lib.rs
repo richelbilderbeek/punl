@@ -10,6 +10,7 @@ pub mod enemies;
 pub mod game;
 pub mod game_over;
 pub mod game_won;
+pub mod key_text;
 pub mod level;
 pub mod level_start;
 pub mod menu;

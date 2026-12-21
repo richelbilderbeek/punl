@@ -73,6 +73,8 @@ mod tests {
         assert!(GAME_WON_TEXT.contains("beaten"));
         assert!(GAME_WON_TEXT.contains("Super Ardean Brothers"));
         assert_eq!(count::<GameWonMusic>(&mut app), 1);
+        app.update();
+        assert_eq!(keys_shown(&mut app), vec![KeyCode::Enter]);
     }
 
     #[test]
