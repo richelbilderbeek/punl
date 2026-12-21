@@ -1,4 +1,7 @@
-//! Super Ardean Brothers: a platformer like a famous platform game made with Bevy.
+//! Super Ardean Brothers is a true 2D platformer,
+//! that shows the 1D world how a 2D character would see it.
+//!
+//! See [the website of the game](https://richelbilderbeek.github.io/super_ardean_brothers/).
 
 pub mod about;
 pub mod app_state;
