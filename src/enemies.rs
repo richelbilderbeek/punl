@@ -411,10 +411,8 @@ fn move_outlines(
                     last_x: Some(body.position.x),
                 });
             }
-            (None, Some(_)) => {
-                commands.entity(entity).try_remove::<MovingOutline>();
-            }
-            (None, None) => {}
+            // An enemy never stops walking: once it has a moving outline, it keeps it
+            (None, _) => {}
         }
     }
     for (body, mut sprite, mut outline) in &mut walk_enemies {

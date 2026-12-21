@@ -551,12 +551,22 @@ mod tests {
         let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
         let mut segments = crate::outline::outline_segments(&svg);
         segments.sort_by(|a, b| a.steepness().total_cmp(&b.steepness()));
-        segments.iter().map(|segment| segment.color.to_srgba()).collect()
+        segments
+            .iter()
+            .map(|segment| segment.color.to_srgba())
+            .collect()
     }
 
     #[test]
     fn players_and_items_are_outlines_at_any_angle_darker_when_steeper() {
-        for name in ["player_1", "player_2", "cross", "fire_flower", "star", "extra_life"] {
+        for name in [
+            "player_1",
+            "player_2",
+            "cross",
+            "fire_flower",
+            "star",
+            "extra_life",
+        ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let segments = crate::outline::outline_segments(&svg);
             assert!(segments.len() > 4, "{name}");
@@ -589,7 +599,10 @@ mod tests {
         }
         for name in ["player_2", "extra_life"] {
             for color in colors_by_steepness(name) {
-                assert!(color.green > color.red && color.green > color.blue, "{name}");
+                assert!(
+                    color.green > color.red && color.green > color.blue,
+                    "{name}"
+                );
             }
         }
         // The fire flower goes from yellow to red, the star from white to light red
@@ -605,10 +618,20 @@ mod tests {
 
     #[test]
     fn the_players_and_the_cross_have_a_moving_outline() {
-        for name in ["player_1", "player_2", "player_1_solid", "player_2_solid", "cross"] {
+        for name in [
+            "player_1",
+            "player_2",
+            "player_1_solid",
+            "player_2_solid",
+            "cross",
+        ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let offsets = attribute_values(&svg, "stroke-dashoffset");
-            assert_eq!(offsets.len(), crate::outline::outline_segments(&svg).len(), "{name}");
+            assert_eq!(
+                offsets.len(),
+                crate::outline::outline_segments(&svg).len(),
+                "{name}"
+            );
             assert!(svg.contains("stroke-width=\"0.75\""), "{name}");
         }
         // Moving clockwise lowers every offset, which stays within one period
@@ -893,7 +916,10 @@ mod tests {
             let group = tile_group(&design, id);
             let color = attribute_values(&group, "stroke")[0].clone();
             assert!(group.contains(&format!("fill=\"{color}\"")), "{id}");
-            assert!(!tile_group(&tileset, id).contains(&format!("fill=\"{color}\"")), "{id}");
+            assert!(
+                !tile_group(&tileset, id).contains(&format!("fill=\"{color}\"")),
+                "{id}"
+            );
         }
     }
 }

@@ -60,18 +60,9 @@ const BEETLE_ENEMY_SHELL_SVG: &str = include_str!("../assets/sprites/beetle_enem
 /// The image of an enemy or item, of which the Ardean View sees the outline, if it is one
 fn outline_svg(thing: Thing) -> Option<&'static str> {
     match thing {
-        Thing::WalkEnemy
-        | Thing::Enemy(_)
-        | Thing::Thrown(_)
-        | Thing::Cross
-        | Thing::Star
-        | Thing::FireFlower
-        | Thing::ExtraLife => thing_svg(thing),
-        Thing::Shell(crate::enemies::EnemyKind::Beetle) => Some(BEETLE_ENEMY_SHELL_SVG),
-        Thing::Shell(_) => Some(SHELL_ENEMY_SHELL_SVG),
-        _ => None,
+        Thing::PlantEnemy | Thing::Enemy(crate::enemies::EnemyKind::FireBar) => None,
+        _ => Some(thing_svg(thing)),
     }
-    .filter(|_| thing != Thing::Enemy(crate::enemies::EnemyKind::FireBar))
 }
 
 /// The outlines of the enemies, read from their images only once
@@ -94,34 +85,23 @@ pub fn thing_outline(thing: Thing) -> Option<&'static [crate::outline::Segment]>
 /// The color of the outline of a side of a thing, as in its image.
 /// For an enemy, its flattest line is its horizontal side, its steepest line its vertical side
 pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
-    let svg = thing_svg(thing)?;
-    let parsed;
-    let segments = match thing_outline(thing) {
-        Some(segments) => Some(segments),
-        None if svg.contains("class=\"segment\"") => {
-            parsed = crate::outline::outline_segments(svg);
-            Some(parsed.as_slice())
-        }
-        None => None,
+    // Plants and fire bars are seen as boxes, but are drawn as outlines too
+    let segments = crate::outline::outline_segments(thing_svg(thing));
+    let steepness = |segment: &&crate::outline::Segment| segment.steepness();
+    let segment = match side {
+        Side::Horizontal => segments
+            .iter()
+            .min_by(|a, b| steepness(a).total_cmp(&steepness(b))),
+        Side::Vertical => segments
+            .iter()
+            .max_by(|a, b| steepness(a).total_cmp(&steepness(b))),
     };
-    if let Some(segments) = segments {
-        let steepness = |segment: &&crate::outline::Segment| segment.steepness();
-        let segment = match side {
-            Side::Horizontal => segments
-                .iter()
-                .min_by(|a, b| steepness(a).total_cmp(&steepness(b))),
-            Side::Vertical => segments
-                .iter()
-                .max_by(|a, b| steepness(a).total_cmp(&steepness(b))),
-        };
-        return segment.map(|segment| segment.color);
-    }
-    outline_color(svg.split("<g ").nth(1)?, side)
+    segment.map(|segment| segment.color)
 }
 
 /// The image of a thing
-fn thing_svg(thing: Thing) -> Option<&'static str> {
-    Some(match thing {
+fn thing_svg(thing: Thing) -> &'static str {
+    match thing {
         Thing::WalkEnemy => WALK_ENEMY_SVG,
         Thing::Cross => CROSS_SVG,
         Thing::Star => STAR_SVG,
@@ -142,8 +122,9 @@ fn thing_svg(thing: Thing) -> Option<&'static str> {
         Thing::Enemy(crate::enemies::EnemyKind::Boss) => BOSS_ENEMY_SVG,
         Thing::Thrown(crate::enemies::Thrown::Hammer) => HAMMER_SVG,
         Thing::Thrown(crate::enemies::Thrown::BossFire) => BOSS_FIRE_SVG,
-        Thing::Shell(_) => return outline_svg(thing),
-    })
+        Thing::Shell(crate::enemies::EnemyKind::Beetle) => BEETLE_ENEMY_SHELL_SVG,
+        Thing::Shell(_) => SHELL_ENEMY_SHELL_SVG,
+    }
 }
 
 /// Marks the Ardean View
@@ -803,6 +784,7 @@ mod tests {
             Thing::Enemy(crate::enemies::EnemyKind::Shell),
             Thing::Enemy(crate::enemies::EnemyKind::Boss),
             Thing::Shell(crate::enemies::EnemyKind::Beetle),
+            Thing::Shell(crate::enemies::EnemyKind::Shell),
             Thing::Thrown(crate::enemies::Thrown::Hammer),
         ] {
             let mut seen = Vec::new();
@@ -910,7 +892,12 @@ mod tests {
 
     #[test]
     fn the_ardean_view_sees_the_outlines_of_items_at_any_angle() {
-        for thing in [Thing::Cross, Thing::Star, Thing::FireFlower, Thing::ExtraLife] {
+        for thing in [
+            Thing::Cross,
+            Thing::Star,
+            Thing::FireFlower,
+            Thing::ExtraLife,
+        ] {
             assert!(thing_outline(thing).is_some(), "{thing:?}");
         }
     }
@@ -965,7 +952,9 @@ mod tests {
 
     #[test]
     fn sees_stars_in_their_colors() {
-        let white = thing_color(Thing::Star, Side::Horizontal).unwrap().to_srgba();
+        let white = thing_color(Thing::Star, Side::Horizontal)
+            .unwrap()
+            .to_srgba();
         assert!(white.green > 0.85 && white.blue > 0.85);
         let light_red = thing_color(Thing::Star, Side::Vertical).unwrap().to_srgba();
         assert_eq!(light_red.red, 1.0);
