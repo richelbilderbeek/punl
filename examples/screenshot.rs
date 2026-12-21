@@ -7,18 +7,23 @@
 //! ```
 //!
 //! The screen is one of `menu`, `menu_2_players`, `about`, `playing`, `walking`,
-//! `dying` or `items`,
+//! `dying`, `items`, `menu_enter`, `star_power` or `level_2`,
 //! where `menu_2_players` is the menu after pressing the right arrow,
 //! `walking` is playing after walking to the right for a while,
 //! `dying` is what is shown just after the player died,
-//! and `items` is the player with an inner player, next to a star and a fire flower,
-//! in debug mode.
+//! `items` is a solid player, next to a star and a fire flower, in debug mode,
+//! `menu_enter` is the first menu after pressing F1,
+//! `star_power` is a player that touched a star, next to an extra life, in debug mode,
+//! and `level_2` is level 2 after walking to the right for a while, in debug mode.
 
 use bevy::prelude::*;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
 use super_ardean_brothers::app_state::AppState;
 use super_ardean_brothers::assets::GameAssets;
-use super_ardean_brothers::game::{Player, spawn_cross, spawn_fire_flower, spawn_star};
+use super_ardean_brothers::game::{
+    LevelNumber, LevelPath, Player, spawn_cross, spawn_extra_life, spawn_fire_flower, spawn_star,
+};
+use super_ardean_brothers::level::level_path;
 use super_ardean_brothers::physics::Body;
 
 #[derive(Resource)]
@@ -29,15 +34,16 @@ struct Target {
     die: bool,
     items: bool,
     two_players: bool,
+    name: String,
 }
 
 fn main() {
     let arguments: Vec<String> = std::env::args().collect();
     assert_eq!(arguments.len(), 3, "Usage: screenshot [screen] [file.png]");
     let state = match arguments[1].as_str() {
-        "menu" | "menu_2_players" => AppState::Menu,
+        "menu" | "menu_2_players" | "menu_enter" => AppState::Menu,
         "about" => AppState::About,
-        "playing" | "walking" | "dying" | "items" => AppState::Playing,
+        "playing" | "walking" | "dying" | "items" | "star_power" | "level_2" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
     };
     App::new()
@@ -61,6 +67,7 @@ fn main() {
             die: arguments[1] == "dying",
             items: arguments[1] == "items",
             two_players: arguments[1] == "menu_2_players",
+            name: arguments[1].clone(),
         })
         .add_systems(PreUpdate, take_screenshot.after(bevy::input::InputSystems))
         .run();
@@ -74,9 +81,41 @@ fn take_screenshot(
     mut keys: ResMut<ButtonInput<KeyCode>>,
     mut exit: MessageWriter<AppExit>,
     assets: Option<Res<GameAssets>>,
-    players: Query<&Body, With<Player>>,
+    mut players: Query<&mut Body, With<Player>>,
 ) {
     *frame += 1;
+    let name = target.name.as_str();
+    if name == "menu_enter" || name == "level_2" || name == "star_power" {
+        if *frame == 30 && name == "menu_enter" || *frame == 60 && name != "menu_enter" {
+            keys.press(KeyCode::F1);
+        } else {
+            keys.release(KeyCode::F1);
+        }
+    }
+    if name == "level_2" && *frame == 5 {
+        commands.insert_resource(LevelNumber(2));
+        commands.insert_resource(LevelPath(level_path(2).into()));
+    }
+    // In level 2, start just left of the first pipe with an enemy
+    if name == "level_2"
+        && *frame == 15
+        && let Ok(mut player) = players.single_mut()
+    {
+        player.position.x = 92.0 * 16.0;
+    }
+    if name == "star_power"
+        && let (Some(assets), Ok(player)) = (assets.as_ref(), players.single())
+    {
+        match *frame {
+            30 => spawn_star(&mut commands, assets, player.position),
+            40 => spawn_extra_life(
+                &mut commands,
+                assets,
+                player.position + Vec2::new(24.0, 8.0),
+            ),
+            _ => {}
+        }
+    }
     if target.two_players && *frame == 30 {
         keys.press(KeyCode::ArrowRight);
     }

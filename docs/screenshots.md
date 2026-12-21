@@ -5,6 +5,29 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-21: star power, extra lives, pipes with an enemy and level songs
+
+Changes:
+
+- Touching a star makes the player invincible for 30 seconds:
+  the player flickers bright, other music plays, and touched enemies die
+- Extra lives: a green heart, that moves like a cross, from extra life blocks
+- Pipes with an enemy: with a hole in the top for a plant_enemy, from level 2 on
+- Every level has its own song
+- After pressing F1 in the first menu, the hint says to press Enter
+
+The first menu, after pressing F1:
+
+![The first menu after pressing F1](screenshots/2026-12-21_star_power_and_level_2/menu_enter.png)
+
+A player that touched a star, flickering bright, next to an extra life, in debug mode:
+
+![A player invincible by a star, next to an extra life](screenshots/2026-12-21_star_power_and_level_2/star_power.png)
+
+Level 2, under the ground, with pipes with an enemy at the right, in debug mode:
+
+![Level 2 with pipes with an enemy](screenshots/2026-12-21_star_power_and_level_2/level_2.png)
+
 ## 2026-12-21: a solid player and the debug zoom
 
 Changes:
