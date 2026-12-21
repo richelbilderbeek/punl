@@ -31,16 +31,23 @@ def main():
         shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
     # The tileset for level design, as shown on the 'Editing levels' page
     shutil.copy("assets/levels/tileset_design.svg", "docs/sprites/tileset_design.svg")
-    with open("assets/levels/tileset.svg") as file:
-        tileset = file.read()
-    for group in re.findall(r'<g id="[^"]+".*?</g>', tileset, re.DOTALL):
-        name = re.search(r'id="([^"]+)"', group).group(1)
-        tile = re.sub(r'transform="translate\([^)]*\)"', 'transform="translate(0 0)"', group)
-        with open(f"docs/sprites/tiles/{name}.svg", "w") as file:
-            file.write(
-                f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" '
-                f'viewBox="0 0 {SIZE} {SIZE}">\n{tile}\n</svg>\n'
-            )
+    # Every tile in a file of its own: the tiles in the game in docs/sprites/tiles,
+    # the tiles for level design in docs/sprites/design_tiles
+    for tileset_path, folder in [
+        ("assets/levels/tileset.svg", "docs/sprites/tiles"),
+        ("assets/levels/tileset_design.svg", "docs/sprites/design_tiles"),
+    ]:
+        os.makedirs(folder, exist_ok=True)
+        with open(tileset_path) as file:
+            tileset = file.read()
+        for group in re.findall(r'<g id="[^"]+".*?</g>', tileset, re.DOTALL):
+            name = re.search(r'id="([^"]+)"', group).group(1)
+            tile = re.sub(r'transform="translate\([^)]*\)"', 'transform="translate(0 0)"', group)
+            with open(f"{folder}/{name}.svg", "w") as file:
+                file.write(
+                    f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" '
+                    f'viewBox="0 0 {SIZE} {SIZE}">\n{tile}\n</svg>\n'
+                )
 
 
 if __name__ == "__main__":

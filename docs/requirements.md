@@ -306,8 +306,10 @@ Requirements that are no longer needed are removed.
 - [x] Screenshots of the game in development, including the menu,
   in `docs/screenshots`, each with the changes that caused it,
   with the most recent at the top
-- [x] A 'Sprites' page with a table with the columns 'Sprite' (showing the sprite),
-  'Filename' (the name of the sprite's file, linking to it) and 'Description'
+- [x] A 'Sprites' page with a table with the columns 'In-game sprite',
+  'Level design sprite' (the tile in Tiled, if any) and 'Description'.
+  A sprite and its level design sprite are in the same row.
+  Clicking a sprite goes to its file in the GitHub repository
 - [x] No image is stored in two places: the CI scripts copy files to the website
 - [x] The website has a logo: the player in the Ardean View
 - [x] The sprites of the game are part of the website's theme
