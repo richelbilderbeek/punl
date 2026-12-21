@@ -21,7 +21,7 @@ Requirements that are no longer needed are removed.
 - [x] R1.5: All requirements are kept in `docs/requirements.md`,
   with a checkbox in front of each requirement
 - [x] R1.6: A game inspired by Super Mario Brothers
-- [ ] R1.7: The game and website properly attribute 'Super Mario Brothers' as inspiration
+- [x] R1.7: The game and website properly attribute 'Super Mario Brothers' as inspiration
 - [x] R1.8: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
 - [ ] R1.9: The game makes clear somewhere what the story is:
   the player travels over the land of Arde, eastwards,
@@ -138,7 +138,7 @@ Requirements that are no longer needed are removed.
       (the state after touching a cross)
     - [x] R5.7.3: when the player touches another fire flower, the fire flower disappears,
       and nothing else happens
-- [ ] R5.8: When a small player takes a fire flower, the player becomes big only
+- [x] R5.8: When a small player takes a fire flower, the player becomes big only
   (i.e. cannot throw fire balls)
 - [x] R5.9: When a big player is hit, the player becomes small again
   and is invincible for 5 seconds, with a 1 second sound effect.

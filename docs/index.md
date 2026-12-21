@@ -5,5 +5,9 @@
 Super Ardean Brothers is a true 2D platformer,
 that shows the 1D world how a 2D character would see it.
 
+It is inspired by Super Mario Bros. by Nintendo.
+Super Mario Bros. is a trademark of Nintendo.
+This game is not made by, or affiliated with, Nintendo.
+
 ![The Ardean View](ardean_view.png)
 

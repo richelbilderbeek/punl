@@ -666,13 +666,13 @@ fn move_stars(
     }
 }
 
-/// When the player touches a cross, the player gets twice as big,
+/// When a small player touches a cross or a fire flower, the player gets twice as big,
 /// and the camera zooms out, so that the player fills as much of the screen as before
 fn cross_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
     mut players: Query<(&mut Body, &mut Sprite), With<Player>>,
-    crosses: Query<(Entity, &Body), (With<Cross>, Without<Player>)>,
+    crosses: Query<(Entity, &Body), (Or<(With<Cross>, With<FireFlower>)>, Without<Player>)>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
     for (mut player, mut sprite) in &mut players {
@@ -701,7 +701,8 @@ fn cross_contacts(
 }
 
 /// When a big player touches a fire flower, it is drawn solid:
-/// filled in, with its moving outline. A small player cannot take a fire flower.
+/// filled in, with its moving outline. A small player that takes a fire flower becomes big only,
+/// as if it took a cross.
 /// A solid player only removes the fire flower.
 fn fire_flower_contacts(
     mut commands: Commands,

@@ -10,6 +10,8 @@ pub const ABOUT_TEXT: &str = "Super Ardean Brothers
 Super Ardean Brothers is a true 2D platformer,
 that shows the 1D world
 how a 2D character would see it.
+Inspired by Super Mario Bros. by Nintendo,
+which is not affiliated with this game.
 Made with Rust and the Bevy game engine.
 
 Source code and license (GPL-3.0):
