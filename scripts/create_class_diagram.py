@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Create the class diagram of the code, on the 'Documentation' page of the website.
 
-The diagram shows all structs and enums of the game, per module, and their relations:
+There is a diagram for every group of related structs and enums of the game, per module,
+showing their relations:
 
 - a type that has another type in it (as a field, or in a variant of an enum)
 - a type that implements a trait, such as a Bevy `Plugin`
@@ -59,8 +60,9 @@ def types(path):
     return found, traits
 
 
-def diagram():
-    """The class diagram, in Mermaid"""
+def diagrams():
+    """A class diagram, in Mermaid, for every group of types that are related,
+    and the names of the types that are not related to any other type"""
     modules = {}
     traits = []
     for path in sorted(glob.glob("src/*.rs")):
@@ -70,17 +72,6 @@ def diagram():
             modules[module] = found
         traits += implemented
     names = {name for found in modules.values() for name, _, _, _ in found}
-    lines = ["classDiagram"]
-    for module, found in modules.items():
-        lines.append(f"    namespace {module} {{")
-        for name, kind, derives, _ in found:
-            lines.append(f"        class {name}")
-        lines.append("    }")
-    for found in modules.values():
-        for name, kind, derives, _ in found:
-            stereotype = derives[0] if derives else ("enum" if kind == "enum" else None)
-            if stereotype:
-                lines.append(f"    <<{stereotype}>> {name}")
     relations = set()
     for found in modules.values():
         for name, kind, _, body in found:
@@ -89,11 +80,39 @@ def diagram():
             if kind == "enum":
                 body = " ".join(re.findall(r"[({]([^)}]*)[)}]", body))
             for other in sorted(set(re.findall(r"\b(\w+)\b", body)) & names - {name}):
-                relations.add(f"    {name} *-- {other}")
+                relations.add((name, "*--", other))
     for trait, name in traits:
         if name in names and trait not in {"Default", "Display", "From", "Debug", "Clone", "PartialEq"}:
-            relations.add(f"    {trait} <|.. {name}")
-    return "\n".join(lines + sorted(relations))
+            relations.add((trait, "<|..", name))
+    # The groups of related types: the types that are connected by relations
+    group_of = {}
+    def find(name):
+        while group_of.setdefault(name, name) != name:
+            name = group_of[name]
+        return name
+    for a, _, b in relations:
+        group_of[find(a)] = find(b)
+    groups = {}
+    for a, _, b in relations:
+        groups.setdefault(find(a), set()).update([a, b])
+    result = []
+    for members in sorted(groups.values(), key=lambda members: (-len(members), sorted(members))):
+        lines = ["classDiagram"]
+        for module, found in modules.items():
+            inside = [entry for entry in found if entry[0] in members]
+            if inside:
+                lines.append(f"    namespace {module} {{")
+                lines += [f"        class {name}" for name, _, _, _ in inside]
+                lines.append("    }")
+        for found in modules.values():
+            for name, kind, derives, _ in found:
+                stereotype = derives[0] if derives else ("enum" if kind == "enum" else None)
+                if stereotype and name in members:
+                    lines.append(f"    <<{stereotype}>> {name}")
+        lines += sorted(f"    {a} {arrow} {b}" for a, arrow, b in relations if a in members)
+        result.append("\n".join(lines))
+    related = set().union(*groups.values()) if groups else set()
+    return result, sorted(names - related)
 
 
 def main():
@@ -101,7 +120,10 @@ def main():
     text = open(path).read()
     before = text.split(START)[0]
     after = text.split(END)[1]
-    text = f"{before}{START}\n\n```mermaid\n{diagram()}\n```\n\n{END}{after}"
+    found, unrelated = diagrams()
+    parts = [f"```mermaid\n{diagram}\n```" for diagram in found]
+    parts.append("Types that are not related to other types: " + ", ".join(f"`{name}`" for name in unrelated) + ".")
+    text = f"{before}{START}\n\n" + "\n\n".join(parts) + f"\n\n{END}{after}"
     with open(path, "w") as file:
         file.write(text)
 

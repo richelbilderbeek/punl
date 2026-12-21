@@ -543,7 +543,7 @@ The maps of all levels, from level 1 at the top:
 - [x] R19.10: The sprites of level design are part of the website's theme
 - [x] R19.11: A button on the website switches between the Ardean font and a readable font
 - [x] R19.12: The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
-- [ ] R19.13: The 'Documentation' page shows class diagrams of the structs and enums, per module,
+- [x] R19.13: The 'Documentation' page shows class diagrams of the structs and enums, per module,
   with how these relate: a type that has another type in it, and a type that implements a trait.
   There is one class diagram for every group of types that are related.
   These are updated by the CI script that builds the website
