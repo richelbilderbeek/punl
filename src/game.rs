@@ -1849,6 +1849,24 @@ mod tests {
     }
 
     #[test]
+    fn holding_the_run_key_moves_the_player_faster() {
+        let walked = {
+            let mut app = play(&small_level());
+            let start = player_body(&mut app).position.x;
+            walk(&mut app, KeyCode::ArrowRight, 30);
+            player_body(&mut app).position.x - start
+        };
+        let ran = {
+            let mut app = play(&small_level());
+            let start = player_body(&mut app).position.x;
+            hold(&mut app, KeyCode::ShiftLeft);
+            walk(&mut app, KeyCode::ArrowRight, 30);
+            player_body(&mut app).position.x - start
+        };
+        assert!(ran > 1.4 * walked, "{ran} {walked}");
+    }
+
+    #[test]
     fn f2_zooms_in_and_f3_zooms_out() {
         let mut app = play(&small_level());
         let start = camera_zoom(&mut app);
