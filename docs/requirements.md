@@ -64,7 +64,8 @@ Requirements that are no longer needed are removed.
 - [x] Enemies have a distinct color, such as blue, purple or magenta
 - [x] Enemies consist of vertical and horizontal lines only:
   the walk_enemy has a sprite made of blocks
-- [x] The horizontal parts of enemies are darker than their vertical parts
+- [x] Vertical lines are always darker than horizontal lines, in every sprite,
+  as vertical lines are more dangerous: these indicate cliffs
   (the opposite of blocks)
 - [x] A question block, when bumped from below, does one of four things,
   at the same places in level 1 as in a famous platform game:
@@ -108,6 +109,7 @@ Requirements that are no longer needed are removed.
   with vertical lines darker than horizontal lines, and darker than blocks
 - [x] When a brick is bumped from below, it disappears,
   with a sound effect to indicate this
+- [ ] A player starts with 3 lives
 - [ ] When the game is started, a level start screen is shown. It is mostly black,
   without music, and shows:
     - [ ] which player is playing

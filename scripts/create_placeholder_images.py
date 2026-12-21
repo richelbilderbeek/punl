@@ -28,9 +28,10 @@ WALK_ENEMY_CORNERS = [
 ]
 
 # Enemies have their own colors: purple.
-# Unlike blocks, their horizontal lines are darker than their vertical lines
-WALK_ENEMY_COLOR = "#c040ff"
-WALK_ENEMY_HORIZONTAL_COLOR = "#8020c0"
+# Like all sprites, their vertical lines are darker than their horizontal lines,
+# as vertical lines are more dangerous: these indicate cliffs
+WALK_ENEMY_COLOR = "#6018a0"
+WALK_ENEMY_HORIZONTAL_COLOR = "#9030d0"
 
 
 def split_outline(corners):
