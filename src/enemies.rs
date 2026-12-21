@@ -107,11 +107,6 @@ impl EnemyKind {
         }
     }
 
-    /// Can this kind of enemy hide in its shell?
-    pub fn has_a_shell(self) -> bool {
-        matches!(self, EnemyKind::Shell | EnemyKind::Beetle)
-    }
-
     /// Can this kind of enemy be jumped on?
     pub fn can_be_jumped_on(self) -> bool {
         !matches!(
@@ -439,23 +434,19 @@ fn move_enemies(
                 EnemyState::InShell | EnemyState::Falling => 0.0,
                 EnemyState::Sliding => SHELL_SPEED,
             };
-            if enemy.kind == EnemyKind::FlyingShell && enemy.state == EnemyState::Walking {
-                body.velocity.x = enemy.direction * speed;
-                let result = step(&mut body, &level.0, delta_seconds);
-                if result.hit_wall {
-                    enemy.direction = -enemy.direction;
-                }
-                if result.on_ground {
-                    body.velocity.y = HOP_SPEED;
-                }
-            } else {
-                walk_step_at(
-                    &mut body,
-                    &mut enemy.direction,
-                    speed,
-                    &level.0,
-                    delta_seconds,
-                );
+            let result = walk_step_at(
+                &mut body,
+                &mut enemy.direction,
+                speed,
+                &level.0,
+                delta_seconds,
+            );
+            // A flying_shell_enemy hops
+            if enemy.kind == EnemyKind::FlyingShell
+                && enemy.state == EnemyState::Walking
+                && result.on_ground
+            {
+                body.velocity.y = HOP_SPEED;
             }
             if body.position.y < DEATH_HEIGHT {
                 commands.entity(entity).despawn();
@@ -742,11 +733,8 @@ fn launch_bullets(
             launcher.seconds = 0.0;
             let mut enemy = Enemy::new(EnemyKind::Bullet);
             enemy.start = position;
-            enemy.direction = if player.position.x >= position.x {
-                1.0
-            } else {
-                -1.0
-            };
+            // Towards the player
+            enemy.direction = (player.position.x - position.x).signum();
             commands.spawn((
                 DespawnOnExit(AppState::Playing),
                 Body::new(position, size(&enemy)),
@@ -1158,6 +1146,11 @@ mod tests {
         }
         let darting = enemy(&mut app).1;
         assert!(darting.velocity.y > 0.0 && darting.velocity.x < 0.0);
+        // After darting, it sinks again
+        for _ in 0..30 {
+            app.update();
+        }
+        assert!(enemy(&mut app).1.velocity.y < 0.0);
         jump_on_enemy(&mut app);
         assert!(died(&app));
     }
@@ -1421,6 +1414,13 @@ mod tests {
             app.update();
         }
         assert_eq!(count::<Enemy>(&mut app), 0);
+    }
+
+    #[test]
+    fn every_enemy_has_the_name_of_its_tile() {
+        for kind in EnemyKind::ALL {
+            assert_eq!(kind.name(), kind.tile().name());
+        }
     }
 
     #[test]

@@ -194,11 +194,13 @@ pub fn walk_step_at(
     speed: f32,
     level: &Level,
     delta_seconds: f32,
-) {
+) -> StepResult {
     body.velocity.x = *direction * speed;
-    if step(body, level, delta_seconds).hit_wall {
+    let result = step(body, level, delta_seconds);
+    if result.hit_wall {
         *direction = -*direction;
     }
+    result
 }
 
 #[cfg(test)]

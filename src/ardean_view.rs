@@ -361,7 +361,7 @@ fn spawn_ardean_view(
 }
 
 /// The camera zoom: the size of what is shown, where 1.0 is the normal size
-fn camera_zoom(projection: &Projection) -> f32 {
+pub fn camera_zoom(projection: &Projection) -> f32 {
     match projection {
         Projection::Orthographic(orthographic) => orthographic.scale,
         _ => 1.0,

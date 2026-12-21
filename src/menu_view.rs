@@ -7,7 +7,7 @@
 
 use crate::MainCamera;
 use crate::app_state::AppState;
-use crate::ardean_view::{SIGHT_DISTANCE, Thing, ring_mesh, view_colors, view_radii};
+use crate::ardean_view::{SIGHT_DISTANCE, Thing, camera_zoom, ring_mesh, view_colors, view_radii};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::tile_center;
 use crate::plant_enemy::PlantEnemy;
@@ -148,11 +148,7 @@ fn update_menu_view(
     scene.update(time.delta_secs());
     let colors = scene.colors();
     for (camera, projection) in &cameras {
-        let zoom = match projection {
-            Projection::Orthographic(orthographic) => orthographic.scale,
-            _ => 1.0,
-        };
-        let (inner, outer) = view_radii(zoom);
+        let (inner, outer) = view_radii(camera_zoom(projection));
         for (mesh, mut transform) in &mut views {
             transform.translation.x = camera.translation.x;
             transform.translation.y = camera.translation.y;
