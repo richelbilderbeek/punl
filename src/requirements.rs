@@ -398,4 +398,17 @@ mod tests {
                 .contains("Check that the version of the game matches the tag")
         );
     }
+
+    /// Tests R1.15: The game builds cleanly: building the game and its tests gives no warnings
+    #[test]
+    fn the_build_fails_on_a_warning() {
+        assert!(read(".github/workflows/build.yml").contains("RUSTFLAGS: -D warnings"));
+    }
+
+    /// Tests R1.17: The code follows the style of the Clippy linter, in the pedantic setting
+    #[test]
+    fn ci_checks_the_style_with_clippy_in_the_pedantic_setting() {
+        assert!(read(".github/workflows/check_style.yml").contains("cargo clippy"));
+        assert!(read("Cargo.toml").contains("pedantic = { level = \"warn\""));
+    }
 }

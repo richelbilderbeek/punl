@@ -37,6 +37,11 @@ Requirements that are no longer needed are removed.
   in the section (and `Ra.b.c` for a part of a requirement).
   Each requirement that is done is tested by one minimal test,
   of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...`
+- [ ] R1.15: The game builds cleanly: building the game and its tests gives no warnings.
+  The CI script that checks the build fails on a warning
+- [ ] R1.16: The game runs without warnings
+- [ ] R1.17: The code follows the style of the Clippy linter, in the pedantic setting.
+  A CI script checks this
 
 ## Controls
 

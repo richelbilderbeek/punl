@@ -120,6 +120,13 @@ pub fn track_svg(source: &str, distance: f32) -> String {
     svg
 }
 
+/// Does a dashed line of a moving outline show a dash?
+/// Its dashes start `offset` into the pattern of a dash and a gap, each `TRACK_DASH` long
+pub fn shows_a_dash(offset: f32, length: f32) -> bool {
+    let offset = offset.rem_euclid(track_period());
+    offset < TRACK_DASH || track_period() - offset < length
+}
+
 /// The animation frame of the player's track, after it moved over a distance
 pub fn track_frame(distance: f32) -> usize {
     let fraction = distance.rem_euclid(track_period()) / track_period();
@@ -431,6 +438,49 @@ mod tests {
                 assert!(content.matches('<').count() <= 2, "{tile}");
             }
             assert!(tile.contains(r#"fill="none""#), "{tile}");
+        }
+    }
+
+    /// Tests R1.16: The game runs without warnings
+    #[test]
+    fn every_dashed_line_of_a_moving_outline_shows_a_dash() {
+        // A dashed line that shows no dash gives a warning when it is drawn
+        let sources: Vec<&str> = crate::enemies::MovingSprite::ALL
+            .iter()
+            .map(|sprite| sprite.svg())
+            .chain([
+                PLAYER_SVG,
+                PLAYER_SOLID_SVG,
+                PLAYER_2_SVG,
+                PLAYER_2_SOLID_SVG,
+                CROSS_SVG,
+            ])
+            .collect();
+        for source in sources {
+            for frame in 0..TRACK_FRAMES {
+                let distance = frame as f32 * track_period() / TRACK_FRAMES as f32;
+                let svg = track_svg(source, distance);
+                for path in svg.split("<path").skip(1) {
+                    let Some(offset) = path.split("stroke-dashoffset=\"").nth(1) else {
+                        continue;
+                    };
+                    let offset: f32 = offset.split('"').next().unwrap().parse().unwrap();
+                    let numbers: Vec<f32> = path
+                        .split(" d=\"")
+                        .nth(1)
+                        .unwrap()
+                        .split('"')
+                        .next()
+                        .unwrap()
+                        .replace(['M', 'L'], " ")
+                        .split_whitespace()
+                        .map(|number| number.parse().unwrap())
+                        .collect();
+                    let length = Vec2::new(numbers[0], numbers[1])
+                        .distance(Vec2::new(numbers[2], numbers[3]));
+                    assert!(shows_a_dash(offset, length), "{offset} {length}");
+                }
+            }
         }
     }
 
