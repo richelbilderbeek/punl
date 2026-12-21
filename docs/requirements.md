@@ -130,7 +130,7 @@ Requirements that are no longer needed are removed.
     - [x] how many lives the player has left
     - [x] which level, as in a famous platform game:
       world and level within the world, e.g. 2-1 is the fifth level
-    - [ ] the player's sprite, left of the text
+    - [x] the player's sprite, left of the text
 - [x] The level start screen is also shown after a player has died.
   With two players, the other player then plays:
   if player 1 just died, player 2 plays next

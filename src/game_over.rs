@@ -57,7 +57,9 @@ fn spawn_game_over(
     assets: Res<GameAssets>,
     players: Res<Players>,
     music: Query<Entity, With<Music>>,
+    asset_server: Res<AssetServer>,
 ) {
+    let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
     music
         .iter()
         .for_each(|entity| commands.entity(entity).despawn());
@@ -71,6 +73,19 @@ fn spawn_game_over(
             for text in texts {
                 parent.spawn((GameOverText, text));
             }
+            // The sprite of the player, at the bottom-right
+            parent.spawn((
+                GameOverSprite,
+                ImageNode::new(sprite),
+                Node {
+                    position_type: PositionType::Absolute,
+                    right: px(0),
+                    bottom: px(0),
+                    width: px(128),
+                    height: px(128),
+                    ..default()
+                },
+            ));
         });
     commands.spawn((
         DespawnOnExit(AppState::GameOver),

@@ -76,6 +76,7 @@ fn spawn_level_start(
     players: Res<Players>,
     level_number: Res<LevelNumber>,
     music: Query<Entity, With<Music>>,
+    asset_server: Res<AssetServer>,
 ) {
     music
         .iter()
@@ -84,12 +85,39 @@ fn spawn_level_start(
     for text in level_start_texts(&players, level_number.0) {
         texts.push(outlined_text(&mut images, &text, 48.0));
     }
+    let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
     commands
         .spawn(screen(AppState::LevelStart, Color::BLACK))
         .with_children(|parent| {
-            for text in texts {
-                parent.spawn((LevelStartText, text));
-            }
+            // The sprite of the player, left of the text
+            parent
+                .spawn(Node {
+                    flex_direction: FlexDirection::Row,
+                    align_items: AlignItems::Center,
+                    column_gap: px(32),
+                    ..default()
+                })
+                .with_children(|row| {
+                    row.spawn((
+                        LevelStartSprite,
+                        ImageNode::new(sprite),
+                        Node {
+                            width: px(128),
+                            height: px(128),
+                            ..default()
+                        },
+                    ));
+                    row.spawn(Node {
+                        flex_direction: FlexDirection::Column,
+                        row_gap: px(16),
+                        ..default()
+                    })
+                    .with_children(|column| {
+                        for text in texts {
+                            column.spawn((LevelStartText, text));
+                        }
+                    });
+                });
         });
     commands.insert_resource(LevelStartTimer(Timer::from_seconds(
         LEVEL_START_SECONDS,
@@ -138,6 +166,11 @@ mod tests {
     }
 
     #[test]
+    fn the_start_level_screen_lasts_3_seconds() {
+        assert_eq!(LEVEL_START_SECONDS, 3.0);
+    }
+
+    #[test]
     fn starting_a_2_player_game_has_two_players() {
         let mut app = test_app();
         press(&mut app, KeyCode::ArrowRight);
@@ -163,6 +196,8 @@ mod tests {
         let mut players = Players::new(2);
         players.next();
         app.insert_resource(players);
+        // Not from the menu, as that starts a new game for player 1
+        go_to(&mut app, AppState::About);
         go_to(&mut app, AppState::LevelStart);
         let mut query = app
             .world_mut()
