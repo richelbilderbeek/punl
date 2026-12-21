@@ -63,6 +63,15 @@ mod tests {
     }
 
     #[test]
+    fn about_text_describes_the_game_and_shows_no_controls() {
+        assert!(ABOUT_TEXT.contains(
+            "Super Ardean Brothers is a true 2D platformer,\nthat shows the 1D world\nhow a 2D character would see it"
+        ));
+        assert!(!ABOUT_TEXT.contains("Controls"));
+        assert!(!ABOUT_TEXT.contains("walk"));
+    }
+
+    #[test]
     fn about_text_mentions_the_game_and_bevy() {
         assert!(ABOUT_TEXT.contains("Super Ardean Brothers"));
         assert!(ABOUT_TEXT.contains("Bevy"));
