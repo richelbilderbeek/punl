@@ -10,6 +10,17 @@ Each requirement that is done is tested by one minimal test,
 of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...`.
 Requirements that are no longer needed are removed.
 
+## Requirement
+
+The requirements of these requirements.
+
+- [x] R1.5: All requirements are kept in `docs/requirements.md`,
+  with a checkbox in front of each requirement
+- [x] R1.14: Each requirement has a number, `Ra.b`, where `a` is the section it was first in and `b` its place
+  in the section (and `Ra.b.c` for a part of a requirement).
+  Each requirement that is done is tested by one minimal test,
+  of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...`
+
 ## General
 
 - [x] R1.1: The game is called 'Super Ardean Brothers'
@@ -18,8 +29,6 @@ Requirements that are no longer needed are removed.
 - [x] R1.4: Developed using test-driven development: write a minimal test first,
   commit, confirm that the code is broken, fix the code,
   confirm that the code works again, then commit and push
-- [x] R1.5: All requirements are kept in `docs/requirements.md`,
-  with a checkbox in front of each requirement
 - [x] R1.6: It is a game inspired by the Nintendo game 'Super Mario Brothers'
   and the book 'The Planiverse' by A.K. Dewdney
 - [x] R1.7: The game and website properly attribute the game and the book as its source of inspiration
@@ -34,10 +43,6 @@ Requirements that are no longer needed are removed.
   A script converts the game to WebAssembly, which Bevy supports.
   Clicking 'Play online' opens the game on a page of its own, in a new tab
 - [x] R1.13: The game finds its levels wherever it is started from, as it finds its images
-- [x] R1.14: Each requirement has a number, `Ra.b`, where `a` is the section it was first in and `b` its place
-  in the section (and `Ra.b.c` for a part of a requirement).
-  Each requirement that is done is tested by one minimal test,
-  of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...`
 - [x] R1.15: The game builds cleanly: building the game and its tests gives no warnings.
   The CI script that checks the build fails on a warning
 - [x] R1.16: The game runs without warnings
