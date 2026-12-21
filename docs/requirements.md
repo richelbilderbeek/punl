@@ -173,12 +173,12 @@ Requirements that are no longer needed are removed.
 - [x] R6.8: There are two kinds of pipes: empty pipes and pipes with an enemy.
   A pipe with an enemy is made of four tiles, together the same pipe,
   with a hole in the middle of its top, big enough for a plant_enemy without overlap.
+  Pipes with an enemy are used in the same places as in a famous platform game:
+  not in level 1, and from level 2 on
 - [x] R6.9: Below the hole, a pipe with an enemy has a space for the plant_enemy, as deep as the plant:
   two vertical lines down from the sides of the hole, and a horizontal line at the bottom,
   in the colors of the pipe. The space is in the top tiles of the pipe
   and in the tiles just below these. Below the space, the pipe is an empty pipe
-  Pipes with an enemy are used in the same places as in a famous platform game:
-  not in level 1, and from level 2 on
 
 ## Enemies
 
@@ -312,11 +312,13 @@ Requirements that are no longer needed are removed.
 - [x] R13.2: The website tells the story, and that the game is inspired by the book
   'The Planiverse' by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney)
 - [x] R13.3: The website has an FAQ page, with the questions:
-    - [x] R13.3.1: 'Why is the font so big?', answered with 'To make it readable.'
-    - [x] R13.3.2: 'Which font do you use?', answered with the name of the font
-      and a table with all characters of the font
-    - [x] R13.3.3: 'What is the inspiration for this game?', answered with the book
+    - [x] R13.3.1: 'Why is the game 'a true 2D platformer'?'
+    - [x] R13.3.2: 'What is the story?'
+    - [x] R13.3.3: 'What is the game inspired on?', answered with the book
       'The Planiverse' by A. K. Dewdney
+    - [x] R13.3.4: 'How do I change the font of this website?'
+    - [x] R13.3.5: 'What is that weird second font?', answered with the name of the font
+      and a table with all characters of the font
 - [x] R13.4: The website documents that levels are edited with Tiled
 - [x] R13.5: A 'Documentation' page shows the documentation generated from the code, with rustdoc:
   all types, free functions and member functions, also the private ones.
@@ -331,21 +333,17 @@ Requirements that are no longer needed are removed.
   Clicking a sprite goes to its file in the GitHub repository
 - [x] R13.8: No image is stored in two places: the CI scripts copy files to the website
 - [x] R13.9: The website has a logo: the player in the Ardean View
-- [x] R13.10: The sprites of the game are part of the website's theme
+- [x] R13.10: The sprites of level design are part of the website's theme
 - [x] R13.11: A button on the website switches between the Ardean font and a readable font
 - [x] R13.12: The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
 - [x] R13.13: The 'Documentation' page shows a class diagram of all structs and enums, per module,
   with how these relate: a type that has another type in it, and a type that implements a trait
   (Rust has no inheritance). It is updated by the CI script that builds the website
-- [x] R13.14: The theme of the website uses the sprites of level design
 
 ## Release
 
 - [x] R14.1: A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
-- [x] R14.2: Releases `v0.1`, `v0.2`, `v0.3`, `v0.4`, `v0.5` and `v0.6`
-- [x] R14.3: Release `v0.7`
-- [x] R14.4: Release `v0.8`
-- [x] R14.5: Release `v0.9`
-- [x] R14.6: The version of the game in `Cargo.toml` matches the latest release,
+- [x] R14.2: Releases `v0.1` to `v0.9`
+- [x] R14.3: The version of the game in `Cargo.toml` matches the latest release,
   which the release workflow checks

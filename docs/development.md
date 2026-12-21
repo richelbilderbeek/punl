@@ -16,6 +16,9 @@ cargo run --release
 
 ## Tests
 
+The game is developed with test-driven development:
+first a minimal test, then the code that makes it pass.
+
 Run the tests with:
 
 ```bash

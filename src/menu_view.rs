@@ -28,6 +28,7 @@ mod tests {
         query.iter(app.world()).map(|body| body.position).collect()
     }
 
+    /// Tests R3.11: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
     #[test]
     fn every_menu_screen_shows_its_level_with_an_invisible_flying_character() {
         let mut app = test_app();

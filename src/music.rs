@@ -89,6 +89,7 @@ mod tests {
         assert_eq!(count::<Music>(&mut app), 1);
     }
 
+    /// Tests R10.1: The menu has a piece of retro game music that fits the game
     #[test]
     fn music_plays_over_and_over() {
         let mut app = test_app();
@@ -114,6 +115,7 @@ mod tests {
         players[0].0.path().unwrap().to_string()
     }
 
+    /// Tests R10.2: Every level has its own song, which plays when the level starts
     #[test]
     fn every_level_has_its_own_song() {
         let mut app = test_app();

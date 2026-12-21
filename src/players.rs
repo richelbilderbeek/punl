@@ -88,6 +88,7 @@ pub fn level_name(number: usize) -> String {
 mod tests {
     use super::*;
 
+    /// Tests R8.1.3: which level, as in a famous platform game
     #[test]
     fn levels_are_named_by_world_and_level() {
         assert_eq!(level_name(1), "1-1");
@@ -96,6 +97,7 @@ mod tests {
         assert_eq!(level_name(32), "8-4");
     }
 
+    /// Tests R5.5: A player starts with 3 lives
     #[test]
     fn players_start_with_3_lives_at_level_1() {
         let players = Players::new(2);

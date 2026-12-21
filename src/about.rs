@@ -56,6 +56,7 @@ mod tests {
         assert_eq!(texts, vec![ABOUT_TEXT.to_string()]);
     }
 
+    /// Tests R3.7: 'About' shows information about the game, without the controls, with the description
     #[test]
     fn about_text_describes_the_game_and_shows_no_controls() {
         assert!(ABOUT_TEXT.contains(

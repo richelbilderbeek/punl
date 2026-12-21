@@ -386,6 +386,7 @@ mod tests {
         ))
     }
 
+    /// Tests R11.8: There are no flag and castle sprites: they are not used in this game
     #[test]
     fn there_are_no_flag_and_castle_tiles() {
         let names: Vec<_> = Tile::ALL.iter().map(|tile| tile.name()).collect();
@@ -464,6 +465,7 @@ mod tests {
         assert_eq!(level.tile(0, 2), Tile::Empty);
     }
 
+    /// Tests R9.2: Level 1 is similar to level 1-1 of a famous platform game
     #[test]
     fn level_1_has_the_size_of_level_1_1_of_a_famous_platform_game_and_10_finish_blocks() {
         let level = Level::load(level_path(1)).unwrap();
@@ -496,6 +498,7 @@ mod tests {
         assert!(Level::load(&path).is_err());
     }
 
+    /// Tests R9.4: The levels are stored in Tiled maps, read with the
     #[test]
     fn saved_level_loads_the_same() {
         let mut level = Level::new(4, 3);
@@ -511,6 +514,7 @@ mod tests {
         let level = Level::new(1, 1);
         assert!(level.save("missing_folder/level.tmx").is_err());
     }
+    /// Tests R1.13: The game finds its levels wherever it is started from, as it finds its images
     #[test]
     fn levels_are_found_relative_to_the_game() {
         let base = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
@@ -528,6 +532,7 @@ mod tests {
         assert_eq!(level_path(32), "assets/levels/level_32.tmx");
     }
 
+    /// Tests R9.1: The game has 32 levels: one for each level of a famous platform game
     #[test]
     fn there_are_32_levels() {
         assert_eq!(LEVEL_COUNT, 32);
@@ -608,6 +613,7 @@ mod tests {
         reached
     }
 
+    /// Tests R9.3: Every level ends with a row of 10 white finish blocks at the right,
     #[test]
     fn every_level_ends_with_10_finish_blocks_the_player_can_reach() {
         for number in 1..=LEVEL_COUNT {
@@ -640,6 +646,7 @@ mod tests {
         assert!(!level_2.find(Tile::EnemyPipeTopLeft).is_empty());
     }
 
+    /// Tests R7.4: There are 14 enemies, based on the enemies of a famous platform game
     #[test]
     fn every_level_has_enemies_and_question_blocks() {
         for number in 1..=LEVEL_COUNT {
@@ -649,6 +656,7 @@ mod tests {
         }
     }
 
+    /// Tests R9.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
     #[test]
     fn saved_levels_use_the_tileset_for_level_design() {
         assert!(
@@ -669,6 +677,7 @@ mod tests {
         }
     }
 
+    /// Tests R6.2: A question block, when bumped from below, does one of four things,
     #[test]
     fn level_1_has_power_up_and_star_blocks_where_the_famous_game_has_them() {
         let level = Level::load(&level_path(1)).unwrap();

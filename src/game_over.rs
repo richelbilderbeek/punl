@@ -138,6 +138,7 @@ mod tests {
         }
     }
 
+    /// Tests R8.3: When a player without lives left dies, a 'Game Over' screen is shown
     #[test]
     fn game_over_shows_the_player_and_plays_sad_music_then_goes_to_the_menu() {
         let mut app = test_app();
@@ -169,6 +170,7 @@ mod tests {
         assert_eq!(node.bottom, px(0));
     }
 
+    /// Tests R8.4: When the 'Game Over' screen closes and no other player has lives left,
     #[test]
     fn after_game_over_the_other_player_plays() {
         let mut app = test_app();

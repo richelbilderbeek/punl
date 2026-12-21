@@ -282,6 +282,7 @@ mod tests {
             .collect()
     }
 
+    /// Tests R2.1: By default, the arrow keys move, Space jumps and Left Shift runs
     #[test]
     fn the_default_keys_are_the_arrows_space_to_jump_and_left_shift_to_run() {
         let bindings = KeyBindings::default();
