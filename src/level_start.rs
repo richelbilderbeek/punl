@@ -89,6 +89,14 @@ fn journey_dot(level: usize, level_number: usize) -> impl Bundle {
     )
 }
 
+/// The simplified view of the world of Arde, under the journey
+#[derive(Component)]
+pub struct WorldOfArde;
+
+/// A name in the world of Arde: of the world, the continent or a city
+#[derive(Component)]
+pub struct WorldName;
+
 /// The name of a place under an end of the journey: at the left or at the right
 fn journey_place(images: &mut Assets<Image>, name: &str, at_right: bool) -> impl Bundle + use<> {
     let width = 300.0;
@@ -439,6 +447,46 @@ mod tests {
                 (percent(0), "Vanizla".to_string())
             ]
         );
+    }
+
+    /// Tests R14.1.6: under the journey, a simplified view of the world of Arde:
+    /// the continent Ajam Kollosh, surrounded by water, with the cities Vanizla and Kollosh
+    #[test]
+    fn under_the_journey_is_the_world_of_arde() {
+        let mut app = start_level(1);
+        let (image, world_bottom) = {
+            let (image, node) = app
+                .world_mut()
+                .query_filtered::<(&ImageNode, &Node), With<WorldOfArde>>()
+                .single(app.world())
+                .unwrap();
+            (image.image.path().unwrap().to_string(), node.bottom)
+        };
+        assert_eq!(image, "sprites/arde.svg");
+        let journey_bottom = app
+            .world_mut()
+            .query_filtered::<&ChildOf, With<JourneyLine>>()
+            .iter(app.world())
+            .map(ChildOf::parent)
+            .next()
+            .map(|journey| app.world().get::<Node>(journey).unwrap().bottom)
+            .unwrap();
+        let (Val::Percent(world), Val::Percent(journey)) = (world_bottom, journey_bottom) else {
+            panic!("expected percentages");
+        };
+        assert!(world < journey);
+        let mut names: Vec<String> = app
+            .world_mut()
+            .query_filtered::<&OutlinedText, With<WorldName>>()
+            .iter(app.world())
+            .map(|text| text.0.clone())
+            .collect();
+        names.sort();
+        assert_eq!(names, ["Ajam Kollosh", "Arde", "Kollosh", "Vanizla"]);
+        let svg = std::fs::read_to_string("assets/sprites/arde.svg").unwrap();
+        assert_eq!(svg.matches("class=\"water\"").count(), 2);
+        assert_eq!(svg.matches("class=\"continent\"").count(), 1);
+        assert_eq!(svg.matches("class=\"city\"").count(), 2);
     }
 
     #[test]

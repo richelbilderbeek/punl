@@ -424,6 +424,10 @@ The screen while playing: the player in the Ardean View.
       equally spaced. The dot of the level that is about to be played is red, bigger,
       and vibrates in color. Under the left-most dot is the start of the journey, 'Vanizla',
       under the right-most dot its destination, 'Kollosh': the brothers travel eastwards
+    - [ ] R14.1.6: under the journey, a simplified view of the world of Arde: the brothers
+      travel from one side of the continent Ajam Kollosh to the other, from the city Vanizla
+      to the city Kollosh. The continent is surrounded by water at its outer edges.
+      The names of the world, the continent and the two cities are shown
 
 ### Dying
 
