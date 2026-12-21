@@ -12,8 +12,8 @@ pub struct GameAssets {
     pub tileset_layout: Handle<TextureAtlasLayout>,
     /// The animation frames of the player, with its track at different positions
     pub player_frames: Vec<Handle<Image>>,
-    /// The animation frames of the cross item, with its track at different positions
-    pub cross_frames: Vec<Handle<Image>>,
+    /// The animation frames of the Magic Mushroom item, with its track at different positions
+    pub magic_mushroom_frames: Vec<Handle<Image>>,
     pub walk_enemy: Handle<Image>,
     /// The star item
     pub star: Handle<Image>,
@@ -59,7 +59,7 @@ pub struct GameAssets {
     pub death_music: Handle<AudioSource>,
     /// The sound played when the player is hit, yet invincible
     pub hit_sound: Handle<AudioSource>,
-    /// The sound played when the player takes a cross and grows
+    /// The sound played when the player takes a Magic Mushroom and grows
     pub grow_sound: Handle<AudioSource>,
     /// The sound played when the player jumps on an enemy
     pub stomp_sound: Handle<AudioSource>,
@@ -83,8 +83,8 @@ pub const TRACK_DASH: f32 = 6.0;
 /// The image of player 1, Yendred, of which the outline looks like the track of a tank
 const PLAYER_SVG: &str = include_str!("../assets/sprites/player_1.svg");
 
-/// The image of the cross item, of which the outline looks like the track of a tank
-const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
+/// The image of the Magic Mushroom item, of which the outline looks like the track of a tank
+const MAGIC_MUSHROOM_SVG: &str = include_str!("../assets/sprites/magic_mushroom.svg");
 
 /// The image of player 1, filled in, with its moving outline
 const PLAYER_SOLID_SVG: &str = include_str!("../assets/sprites/player_1_solid.svg");
@@ -192,11 +192,11 @@ static MOVING_OUTLINE_IMAGES: std::sync::LazyLock<Vec<Vec<Image>>> =
             .collect()
     });
 
-/// The animation frames of the player and the cross, drawn only once
+/// The animation frames of the player and the Magic Mushroom, drawn only once
 static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 5]> = std::sync::LazyLock::new(|| {
     [
         draw_track_frames(PLAYER_SVG),
-        draw_track_frames(CROSS_SVG),
+        draw_track_frames(MAGIC_MUSHROOM_SVG),
         draw_track_frames(PLAYER_SOLID_SVG),
         draw_track_frames(PLAYER_2_SVG),
         draw_track_frames(PLAYER_2_SOLID_SVG),
@@ -204,7 +204,7 @@ static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 5]> = std::sync::Laz
 });
 
 /// All animation frames of an image with a track:
-/// 0 is player 1, 1 is the cross, 2 is the solid player 1, 3 is player 2, 4 is the solid player 2
+/// 0 is player 1, 1 is the Magic Mushroom, 2 is the solid player 1, 3 is player 2, 4 is the solid player 2
 fn track_frames(which: usize, images: &mut Assets<Image>) -> Vec<Handle<Image>> {
     TRACK_FRAME_IMAGES[which]
         .iter()
@@ -227,7 +227,7 @@ pub fn load_assets(
         tileset: asset_server.load("levels/tileset.svg"),
         tileset_layout: layouts.add(layout),
         player_frames: track_frames(0, &mut images),
-        cross_frames: track_frames(1, &mut images),
+        magic_mushroom_frames: track_frames(1, &mut images),
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
         star: asset_server.load("sprites/star.svg"),
         fire_flower: asset_server.load("sprites/fire_flower.svg"),
@@ -491,7 +491,7 @@ mod tests {
                 PLAYER_SOLID_SVG,
                 PLAYER_2_SVG,
                 PLAYER_2_SOLID_SVG,
-                CROSS_SVG,
+                MAGIC_MUSHROOM_SVG,
             ])
             .collect();
         for source in sources {
@@ -568,11 +568,11 @@ mod tests {
     }
 
     #[test]
-    fn all_cross_frames_are_loaded() {
+    fn all_magic_mushroom_frames_are_loaded() {
         let app = test_app();
         let assets = app.world().resource::<GameAssets>();
-        assert_eq!(assets.cross_frames.len(), TRACK_FRAMES);
-        assert_ne!(assets.cross_frames[0], assets.player_frames[0]);
+        assert_eq!(assets.magic_mushroom_frames.len(), TRACK_FRAMES);
+        assert_ne!(assets.magic_mushroom_frames[0], assets.player_frames[0]);
     }
 
     #[test]
@@ -650,13 +650,13 @@ mod tests {
             .collect()
     }
 
-    /// Tests R6.3: The players and the items (the cross, the fire flower, the star and the extra life)
+    /// Tests R6.3: The players and the items (the Magic Mushroom, the fire flower, the star and the extra life)
     #[test]
     fn players_and_items_are_outlines_at_any_angle_darker_when_steeper() {
         for name in [
             "player_1",
             "player_2",
-            "cross",
+            "magic_mushroom",
             "fire_flower",
             "star",
             "extra_life",
@@ -685,8 +685,8 @@ mod tests {
                 }
             }
         }
-        // Yendred is in reds, Drabk in greens, the cross is red, the extra life green
-        for name in ["player_1", "cross"] {
+        // Yendred is in reds, Drabk in greens, the Magic Mushroom is red, the extra life green
+        for name in ["player_1", "magic_mushroom"] {
             for color in colors_by_steepness(name) {
                 assert!(color.red > color.green && color.red > color.blue, "{name}");
             }
@@ -770,14 +770,42 @@ mod tests {
         assert!(width > 0.8 * 0.5, "{width}");
     }
 
+    /// Tests R6.12: The Magic Mushroom is the outline of a mushroom: a round cap on a stem
     #[test]
-    fn the_players_and_the_cross_have_a_moving_outline() {
+    fn the_magic_mushroom_is_a_round_cap_on_a_stem() {
+        let svg = std::fs::read_to_string("assets/sprites/magic_mushroom.svg").unwrap();
+        let points: Vec<Vec2> = crate::outline::outline_segments(&svg)
+            .iter()
+            .map(|segment| segment.start)
+            .collect();
+        let width = |low: f32, high: f32| {
+            let xs: Vec<f32> = points
+                .iter()
+                .filter(|point| (low..=high).contains(&point.y))
+                .map(|point| point.x)
+                .collect();
+            xs.iter().copied().fold(f32::MIN, f32::max)
+                - xs.iter().copied().fold(f32::MAX, f32::min)
+        };
+        // The cap, at the top, is much wider than the stem, at the bottom
+        assert!(width(0.0, 0.5) > 1.5 * width(-0.5, -0.2));
+        // The cap is round: it has lines at many angles
+        let steepness: std::collections::HashSet<i32> = crate::outline::outline_segments(&svg)
+            .iter()
+            .filter(|segment| segment.start.y > 0.0)
+            .map(|segment| (segment.steepness() * 10.0).round() as i32)
+            .collect();
+        assert!(steepness.len() >= 5);
+    }
+
+    #[test]
+    fn the_players_and_the_magic_mushroom_have_a_moving_outline() {
         for name in [
             "player_1",
             "player_2",
             "player_1_solid",
             "player_2_solid",
-            "cross",
+            "magic_mushroom",
         ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let offsets = attribute_values(&svg, "stroke-dashoffset");

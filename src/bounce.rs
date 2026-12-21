@@ -2,7 +2,7 @@
 //! and items that move bounce back when they bump into an enemy.
 
 use crate::enemies::{Enemy, EnemyState};
-use crate::game::{Cross, ExtraLife, Star, WalkEnemy};
+use crate::game::{ExtraLife, MagicMushroom, Star, WalkEnemy};
 use crate::physics::Body;
 use bevy::prelude::*;
 
@@ -81,7 +81,7 @@ fn bounce(
             &mut Body,
             Option<&mut WalkEnemy>,
             Option<&mut Enemy>,
-            Option<&mut Cross>,
+            Option<&mut MagicMushroom>,
             Option<&mut Star>,
             Option<&mut ExtraLife>,
         ),
@@ -119,7 +119,9 @@ fn bounce(
                     .1
                     .map(|walk_enemy| &mut walk_enemy.into_inner().direction),
                 sprite.2.map(|enemy| &mut enemy.into_inner().direction),
-                sprite.3.map(|cross| &mut cross.into_inner().direction),
+                sprite
+                    .3
+                    .map(|magic_mushroom| &mut magic_mushroom.into_inner().direction),
                 sprite.4.map(|star| &mut star.into_inner().direction),
                 sprite
                     .5
@@ -189,16 +191,16 @@ mod tests {
 
     /// Tests R6.10: Items that move never overlap with an enemy
     #[test]
-    fn a_cross_bounces_back_from_an_enemy() {
+    fn a_magic_mushroom_bounces_back_from_an_enemy() {
         let mut level = flat_level();
         level.set_tile(9, 12, Tile::WalkEnemy);
         let mut app = test_app();
-        let path = temp_level_path("cross_and_walk_enemy");
+        let path = temp_level_path("magic_mushroom_and_walk_enemy");
         level.save(&path).unwrap();
         app.insert_resource(LevelPath(path));
         go_to(&mut app, AppState::Playing);
         let assets = app.world().resource::<crate::assets::GameAssets>().clone();
-        crate::game::spawn_cross(
+        crate::game::spawn_magic_mushroom(
             &mut app.world_mut().commands(),
             &assets,
             Vec2::new(6.5 * TILE_SIZE, 2.5 * TILE_SIZE),
@@ -210,7 +212,7 @@ mod tests {
             Vec2::new(5.5 * TILE_SIZE, 2.5 * TILE_SIZE),
         );
         app.world_mut().flush();
-        // The player is far away, so that it does not take the cross
+        // The player is far away, so that it does not take the Magic Mushroom
         crate::game::tests_support::set_player(
             &mut app,
             Vec2::new(30.5 * TILE_SIZE, 2.5 * TILE_SIZE),
@@ -220,14 +222,14 @@ mod tests {
         let mut extra_life_bounced = false;
         for _ in 0..90 {
             app.update();
-            let (cross, direction) = {
-                let mut query = app.world_mut().query::<(&Body, &Cross)>();
-                let (body, cross) = query.single(app.world()).unwrap();
-                (*body, cross.direction)
+            let (magic_mushroom, direction) = {
+                let mut query = app.world_mut().query::<(&Body, &MagicMushroom)>();
+                let (body, magic_mushroom) = query.single(app.world()).unwrap();
+                (*body, magic_mushroom.direction)
             };
             let mut query = app.world_mut().query_filtered::<&Body, With<WalkEnemy>>();
             let enemy = *query.single(app.world()).unwrap();
-            assert!(!cross.overlaps(&enemy));
+            assert!(!magic_mushroom.overlaps(&enemy));
             bounced |= direction < 0.0;
             let mut query = app.world_mut().query::<(&Body, &ExtraLife)>();
             let (extra_life, extra_life_direction) = query

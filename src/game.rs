@@ -10,7 +10,7 @@ use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path, menu_level_p
 use crate::level_start::go_to_level_of;
 use crate::music::Music;
 use crate::physics::{
-    BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, STAR_JUMP_SPEED, STAR_SPEED,
+    BOUNCE_SPEED, Body, Contact, Controls, MAGIC_MUSHROOM_SPEED, STAR_JUMP_SPEED, STAR_SPEED,
     apply_controls, contact, stands_on, step, tile_center, walk_step, walk_step_at,
 };
 use crate::plant_enemy::{PLANT_HEIGHT, PLANT_SHY_DISTANCE, PLANT_WIDTH, PlantEnemy, plants_in};
@@ -133,7 +133,7 @@ pub struct Hurt;
 #[derive(Component)]
 pub struct StompSound;
 
-/// Marks the sound played when the player takes a cross and grows
+/// Marks the sound played when the player takes a Magic Mushroom and grows
 #[derive(Component)]
 pub struct GrowSound;
 
@@ -157,10 +157,10 @@ pub struct StarPowerMusic;
 #[derive(Component)]
 pub struct StarKillSound;
 
-/// A cross: an item that comes out of a question block.
+/// A Magic Mushroom: an item that comes out of a question block.
 /// When the player touches it, the player gets twice as big
 #[derive(Component, Debug)]
-pub struct Cross {
+pub struct MagicMushroom {
     /// -1.0 for moving left, 1.0 for moving right
     pub direction: f32,
 }
@@ -229,13 +229,13 @@ impl Plugin for GamePlayPlugin {
                     (
                         player_controls,
                         move_player,
-                        move_crosses,
+                        move_magic_mushrooms,
                         move_stars,
                         move_extra_lives,
                         extra_life_contacts,
                         enemy_contacts,
                         hurt_players,
-                        cross_contacts,
+                        magic_mushroom_contacts,
                         fire_flower_contacts,
                         star_contacts,
                         check_fall,
@@ -481,29 +481,29 @@ fn move_player(
         match bumped_tile {
             Tile::StarBlock => spawn_star(&mut commands, &assets, above),
             Tile::ExtraLifeBlock => spawn_extra_life(&mut commands, &assets, above),
-            // A big player gets a fire flower, a small player a cross
+            // A big player gets a fire flower, a small player a Magic Mushroom
             Tile::PowerUpBlock if body.size.y > TILE_SIZE => {
                 spawn_fire_flower(&mut commands, &assets, above);
             }
-            Tile::PowerUpBlock => spawn_cross(&mut commands, &assets, above),
+            Tile::PowerUpBlock => spawn_magic_mushroom(&mut commands, &assets, above),
             _ => {}
         }
     }
 }
 
-/// Spawn a cross, that starts moving to the right
-pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
+/// Spawn a Magic Mushroom, that starts moving to the right
+pub fn spawn_magic_mushroom(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
     commands.spawn((
         DespawnOnExit(AppState::Playing),
-        Cross { direction: 1.0 },
+        MagicMushroom { direction: 1.0 },
         Track::default(),
         Body::new(position, Vec2::splat(TILE_SIZE)),
-        sprite_of(&assets.cross_frames[0]),
+        sprite_of(&assets.magic_mushroom_frames[0]),
         Transform::from_translation(position.extend(1.5)),
     ));
 }
 
-/// An extra life: an item that moves like a cross, and gives one more life
+/// An extra life: an item that moves like a Magic Mushroom, and gives one more life
 #[derive(Component)]
 pub struct ExtraLife {
     /// 1.0 when moving to the right, -1.0 when moving to the left
@@ -543,7 +543,7 @@ fn move_plants(
     }
 }
 
-/// Extra lives move like crosses: to the right, turning around at walls, falling down
+/// Extra lives move like Magic Mushrooms: to the right, turning around at walls, falling down
 fn move_extra_lives(
     mut commands: Commands,
     time: Res<Time>,
@@ -555,7 +555,7 @@ fn move_extra_lives(
         walk_step_at(
             &mut body,
             &mut extra_life.direction,
-            CROSS_SPEED,
+            MAGIC_MUSHROOM_SPEED,
             &level.0,
             delta_seconds,
         );
@@ -620,19 +620,19 @@ pub fn spawn_star(commands: &mut Commands, assets: &GameAssets, position: Vec2) 
     ));
 }
 
-/// Crosses move, turn around at walls and fall down
-fn move_crosses(
+/// Magic Mushrooms move, turn around at walls and fall down
+fn move_magic_mushrooms(
     mut commands: Commands,
     time: Res<Time>,
     level: Res<CurrentLevel>,
-    mut crosses: Query<(Entity, &mut Body, &mut Cross), Without<Player>>,
+    mut magic_mushrooms: Query<(Entity, &mut Body, &mut MagicMushroom), Without<Player>>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (entity, mut body, mut cross) in &mut crosses {
+    for (entity, mut body, mut magic_mushroom) in &mut magic_mushrooms {
         walk_step_at(
             &mut body,
-            &mut cross.direction,
-            CROSS_SPEED,
+            &mut magic_mushroom.direction,
+            MAGIC_MUSHROOM_SPEED,
             &level.0,
             delta_seconds,
         );
@@ -666,19 +666,22 @@ fn move_stars(
     }
 }
 
-/// When a small player touches a cross or a fire flower, the player gets twice as big,
+/// When a small player touches a Magic Mushroom or a fire flower, the player gets twice as big,
 /// and the camera zooms out, so that the player fills as much of the screen as before
-fn cross_contacts(
+fn magic_mushroom_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
     mut players: Query<(&mut Body, &mut Sprite), With<Player>>,
-    crosses: Query<(Entity, &Body), (Or<(With<Cross>, With<FireFlower>)>, Without<Player>)>,
+    magic_mushrooms: Query<
+        (Entity, &Body),
+        (Or<(With<MagicMushroom>, With<FireFlower>)>, Without<Player>),
+    >,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
     for (mut player, mut sprite) in &mut players {
-        for (entity, cross) in &crosses {
+        for (entity, magic_mushroom) in &magic_mushrooms {
             // A player can only grow once
-            if player.overlaps(cross) && player.size.y <= TILE_SIZE {
+            if player.overlaps(magic_mushroom) && player.size.y <= TILE_SIZE {
                 commands.entity(entity).try_despawn();
                 commands.spawn((
                     DespawnOnExit(AppState::Playing),
@@ -702,7 +705,7 @@ fn cross_contacts(
 
 /// When a big player touches a fire flower, it is drawn solid:
 /// filled in, with its moving outline. A small player that takes a fire flower becomes big only,
-/// as if it took a cross.
+/// as if it took a Magic Mushroom.
 /// A solid player only removes the fire flower.
 fn fire_flower_contacts(
     mut commands: Commands,
@@ -1106,21 +1109,27 @@ fn sync_transforms(mut bodies: Query<(&Body, &mut Transform), Changed<Body>>) {
     }
 }
 
-/// The track of the player or a cross turns with its speed:
+/// The track of the player or a Magic Mushroom turns with its speed:
 /// clockwise when moving to the right, counter-clockwise when moving to the left
 fn drive_track(
     time: Res<Time>,
     assets: Res<GameAssets>,
     players: Res<Players>,
-    mut tracks: Query<(&Body, &mut Track, &mut Sprite, Has<Cross>, Has<Solid>)>,
+    mut tracks: Query<(
+        &Body,
+        &mut Track,
+        &mut Sprite,
+        Has<MagicMushroom>,
+        Has<Solid>,
+    )>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     // Player 1 is Yendred, player 2 is Drabk
     let drabk = players.number() == 2;
-    for (body, mut track, mut sprite, is_cross, is_solid) in &mut tracks {
+    for (body, mut track, mut sprite, is_magic_mushroom, is_solid) in &mut tracks {
         track.distance += body.velocity.x * delta_seconds;
-        let frames = match (is_cross, is_solid, drabk) {
-            (true, _, _) => &assets.cross_frames,
+        let frames = match (is_magic_mushroom, is_solid, drabk) {
+            (true, _, _) => &assets.magic_mushroom_frames,
             (false, true, false) => &assets.player_solid_frames,
             (false, true, true) => &assets.player_2_solid_frames,
             (false, false, false) => &assets.player_frames,
@@ -1165,7 +1174,7 @@ fn put_items_in_regular_view(
         Entity,
         (
             Or<(
-                With<Cross>,
+                With<MagicMushroom>,
                 With<Star>,
                 With<FireFlower>,
                 With<ExtraLife>,
@@ -1363,7 +1372,7 @@ mod tests {
         assert!((camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
         // A big player fills half of the screen too, after debug mode
         let player = player_body(&mut app);
-        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         press(&mut app, KeyCode::F1);
         app.update();
@@ -1397,7 +1406,7 @@ mod tests {
         press(&mut app, KeyCode::F1);
         app.update();
         let player = player_body(&mut app);
-        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         go_to(&mut app, AppState::Menu);
         go_to(&mut app, AppState::Playing);
@@ -1539,21 +1548,21 @@ mod tests {
             .unwrap()
     }
 
-    fn add_cross(app: &mut App, position: Vec2) {
+    fn add_magic_mushroom(app: &mut App, position: Vec2) {
         let assets = app.world().resource::<GameAssets>().clone();
-        spawn_cross(&mut app.world_mut().commands(), &assets, position);
+        spawn_magic_mushroom(&mut app.world_mut().commands(), &assets, position);
         app.world_mut().flush();
     }
 
-    fn cross_body(app: &mut App) -> Body {
+    fn magic_mushroom_body(app: &mut App) -> Body {
         *app.world_mut()
-            .query_filtered::<&Body, With<Cross>>()
+            .query_filtered::<&Body, With<MagicMushroom>>()
             .single(app.world())
             .unwrap()
     }
 
     #[test]
-    fn bumping_a_power_up_block_makes_a_cross() {
+    fn bumping_a_power_up_block_makes_a_magic_mushroom() {
         let mut level = small_level();
         level.set_tile(2, 9, Tile::PowerUpBlock);
         let mut app = play(&level);
@@ -1562,43 +1571,44 @@ mod tests {
             app.update();
         }
         release(&mut app, KeyCode::Space);
-        assert_eq!(count::<Cross>(&mut app), 1);
+        assert_eq!(count::<MagicMushroom>(&mut app), 1);
         assert_eq!(
             app.world().resource::<CurrentLevel>().0.tile(2, 9),
             Tile::HardBlock
         );
     }
 
-    /// Tests R6.4: The cross is the outline of a cross, of the same size as a block
+    /// Tests R6.4: Like the player, the Magic Mushroom is colored in alternating reds, and moves
     #[test]
-    fn cross_moves_right_and_turns_around_at_a_wall() {
+    fn magic_mushroom_moves_right_and_turns_around_at_a_wall() {
         let mut level = small_level();
         level.set_tile(20, 12, Tile::Empty);
         level.set_tile(14, 12, Tile::PipeLeft);
         let mut app = play(&level);
-        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        add_magic_mushroom(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         app.update();
-        assert!(cross_body(&mut app).velocity.x > 0.0);
+        assert!(magic_mushroom_body(&mut app).velocity.x > 0.0);
         for _ in 0..60 {
             app.update();
         }
-        assert!(cross_body(&mut app).velocity.x < 0.0);
+        assert!(magic_mushroom_body(&mut app).velocity.x < 0.0);
     }
 
     #[test]
-    fn cross_track_turns_when_it_moves() {
+    fn magic_mushroom_track_turns_when_it_moves() {
         let mut app = play(&small_level());
-        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        add_magic_mushroom(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         for _ in 0..5 {
             app.update();
         }
         let mut query = app
             .world_mut()
-            .query_filtered::<(&Track, &Sprite), With<Cross>>();
+            .query_filtered::<(&Track, &Sprite), With<MagicMushroom>>();
         let (track, sprite) = query.single(app.world()).unwrap();
         assert!(track.distance > 0.0);
-        let expected =
-            app.world().resource::<GameAssets>().cross_frames[track_frame(track.distance)].clone();
+        let expected = app.world().resource::<GameAssets>().magic_mushroom_frames
+            [track_frame(track.distance)]
+        .clone();
         assert_eq!(sprite.image, expected);
     }
 
@@ -1606,14 +1616,14 @@ mod tests {
     fn a_player_grows_only_once() {
         let mut app = play(&small_level());
         let player = player_body(&mut app);
-        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         let big = player_body(&mut app);
-        add_cross(&mut app, big.position + Vec2::new(4.0, 0.0));
+        add_magic_mushroom(&mut app, big.position + Vec2::new(4.0, 0.0));
         app.update();
-        // Nothing happens: the player stays as big, the cross stays
+        // Nothing happens: the player stays as big, the Magic Mushroom stays
         assert_eq!(player_body(&mut app).size, big.size);
-        assert_eq!(count::<Cross>(&mut app), 1);
+        assert_eq!(count::<MagicMushroom>(&mut app), 1);
         assert_eq!(count::<GrowSound>(&mut app), 1);
     }
 
@@ -1624,7 +1634,7 @@ mod tests {
         let mut app = play(&level);
         if big {
             let player = player_body(&mut app);
-            add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+            add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
             app.update();
         }
         hold(&mut app, KeyCode::Space);
@@ -1777,16 +1787,16 @@ mod tests {
     #[test]
     fn bumping_a_question_block_only_makes_it_a_hard_block() {
         let mut app = bump(Tile::Question, 9, false);
-        assert_eq!(count::<Cross>(&mut app), 0);
+        assert_eq!(count::<MagicMushroom>(&mut app), 0);
         assert_eq!(count::<Star>(&mut app), 0);
         assert_eq!(count::<FireFlower>(&mut app), 0);
     }
 
-    /// Tests R6.2.2: if the player is small: create a cross. If the player is big: create a fire flower
+    /// Tests R6.2.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
     #[test]
-    fn a_small_player_bumping_a_power_up_block_makes_a_cross() {
+    fn a_small_player_bumping_a_power_up_block_makes_a_magic_mushroom() {
         let mut app = bump(Tile::PowerUpBlock, 9, false);
-        assert_eq!(count::<Cross>(&mut app), 1);
+        assert_eq!(count::<MagicMushroom>(&mut app), 1);
         assert_eq!(count::<FireFlower>(&mut app), 0);
     }
 
@@ -1795,7 +1805,7 @@ mod tests {
     fn a_big_player_bumping_a_power_up_block_makes_a_fire_flower_that_stays_put() {
         let mut app = bump(Tile::PowerUpBlock, 8, true);
         assert_eq!(count::<FireFlower>(&mut app), 1);
-        assert_eq!(count::<Cross>(&mut app), 0);
+        assert_eq!(count::<MagicMushroom>(&mut app), 0);
         let mut query = app.world_mut().query_filtered::<&Body, With<FireFlower>>();
         let start = *query.single(app.world()).unwrap();
         for _ in 0..30 {
@@ -1820,9 +1830,9 @@ mod tests {
         app.world_mut().flush();
     }
 
-    /// Tests R6.7: The extra life, `extra_life.svg`, is a heart in greens, that moves like a cross
+    /// Tests R6.7: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
     #[test]
-    fn an_extra_life_moves_like_a_cross() {
+    fn an_extra_life_moves_like_a_magic_mushroom() {
         let mut level = small_level();
         level.set_tile(20, 12, Tile::Empty);
         level.set_tile(14, 12, Tile::PipeLeft);
@@ -1953,7 +1963,7 @@ mod tests {
             Vec2::new(150.0, 100.0),
         );
         app.world_mut().flush();
-        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        add_magic_mushroom(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         add_extra_life(&mut app, Vec2::new(12.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         app.update();
         let root = app
@@ -1962,7 +1972,7 @@ mod tests {
             .single(app.world())
             .unwrap();
         let mut query = app.world_mut().query_filtered::<&ChildOf, Or<(
-            With<Cross>,
+            With<MagicMushroom>,
             With<Star>,
             With<FireFlower>,
             With<ExtraLife>,
@@ -1972,22 +1982,22 @@ mod tests {
     }
 
     #[test]
-    fn crosses_fall_into_pits() {
+    fn magic_mushrooms_fall_into_pits() {
         let mut app = play(&small_level());
-        add_cross(&mut app, Vec2::new(30.5 * TILE_SIZE, DEATH_HEIGHT - 1.0));
+        add_magic_mushroom(&mut app, Vec2::new(30.5 * TILE_SIZE, DEATH_HEIGHT - 1.0));
         app.update();
-        assert_eq!(count::<Cross>(&mut app), 0);
+        assert_eq!(count::<MagicMushroom>(&mut app), 0);
     }
 
-    /// Tests R5.6: When the player touches a cross, the player grows: twice as tall, and equally wide,
+    /// Tests R5.6: When the player touches a Magic Mushroom, the player grows: twice as tall, and equally wide,
     #[test]
-    fn touching_a_cross_makes_the_player_twice_as_tall_and_equally_wide() {
+    fn touching_a_magic_mushroom_makes_the_player_twice_as_tall_and_equally_wide() {
         let mut app = play(&small_level());
         let zoom = camera_zoom(&mut app);
         let player = player_body(&mut app);
-        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
-        assert_eq!(count::<Cross>(&mut app), 0);
+        assert_eq!(count::<MagicMushroom>(&mut app), 0);
         assert_eq!(count::<GrowSound>(&mut app), 1);
         let tall = Vec2::new(player.size.x, 2.0 * player.size.y);
         assert_eq!(player_body(&mut app).size, tall);
@@ -2282,7 +2292,7 @@ mod tests {
     fn hit_big_player() -> App {
         let mut app = play(&small_level());
         let player = player_body(&mut app);
-        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         let mut body = player_body(&mut app);
         body.position.x = 20.0 * TILE_SIZE;
@@ -2303,7 +2313,7 @@ mod tests {
     fn fire_player() -> App {
         let mut app = play(&small_level());
         let player = player_body(&mut app);
-        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         let big = player_body(&mut app);
         add_fire_flower(&mut app, big.position + Vec2::new(4.0, 0.0));

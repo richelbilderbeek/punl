@@ -26,8 +26,8 @@ use bevy::render::view::screenshot::{Screenshot, save_to_disk};
 use super_ardean_brothers::app_state::AppState;
 use super_ardean_brothers::assets::GameAssets;
 use super_ardean_brothers::game::{
-    Invincible, LevelNumber, LevelPath, Player, spawn_cross, spawn_extra_life, spawn_fire_flower,
-    spawn_star,
+    Invincible, LevelNumber, LevelPath, Player, spawn_extra_life, spawn_fire_flower,
+    spawn_magic_mushroom, spawn_star,
 };
 use super_ardean_brothers::level::level_path;
 use super_ardean_brothers::physics::Body;
@@ -183,7 +183,7 @@ fn take_screenshot(
     {
         let position = player.position;
         match *frame {
-            30 => spawn_cross(&mut commands, &assets, position),
+            30 => spawn_magic_mushroom(&mut commands, &assets, position),
             40 => spawn_fire_flower(&mut commands, &assets, position),
             50 => spawn_fire_flower(&mut commands, &assets, position + Vec2::new(-22.0, -8.0)),
             95 => spawn_star(&mut commands, &assets, position + Vec2::new(22.0, 0.0)),

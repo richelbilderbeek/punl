@@ -80,7 +80,7 @@ classDiagram
         class StarPower
         class StarPowerMusic
         class StarKillSound
-        class Cross
+        class MagicMushroom
         class Star
         class WalkEnemy
         class CurrentLevel
@@ -195,7 +195,7 @@ classDiagram
     <<Component>> StarPower
     <<Component>> StarPowerMusic
     <<Component>> StarKillSound
-    <<Component>> Cross
+    <<Component>> MagicMushroom
     <<Component>> Star
     <<Component>> WalkEnemy
     <<Resource>> CurrentLevel

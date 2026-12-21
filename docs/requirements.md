@@ -133,7 +133,7 @@ Requirements that are no longer needed are removed.
 - [x] R11.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
   as vertical lines are more dangerous: these indicate cliffs.
   The steeper a line, the darker
-- [x] R6.3: The players and the power-ups (the cross, the fire flower, the star and the extra life)
+- [x] R6.3: The players and the power-ups (the Magic Mushroom, the fire flower, the star and the extra life)
   are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
   The Ardean View sees the outlines of power-ups as they are drawn
 - [x] R11.8: There are no flag and castle sprites: they are not used in this game
@@ -151,14 +151,14 @@ Requirements that are no longer needed are removed.
   so that the player seems to drive itself. When the player moves 10 pixels to the right,
   its outline moves 10 pixels clockwise
 - [x] R5.5: A player starts with 3 lives
-- [x] R5.6: When the player touches a cross, the player grows: twice as tall, and equally wide,
+- [x] R5.6: When the player touches a Magic Mushroom, the player grows: twice as tall, and equally wide,
   with a 1 second sound effect. A player can only grow once
 - [x] R5.7: When a big player touches a fire flower, the player is drawn solid (filled in),
   keeping its moving outline. Both players have a solid sprite:
   `player_1_solid.svg` and `player_2_solid.svg`. In this state:
     - [ ] R5.7.1: the player can shoot fire balls
     - [x] R5.7.2: when the player gets hit, the player becomes big
-      (the state after touching a cross)
+      (the state after touching a Magic Mushroom)
     - [x] R5.7.3: when the player touches another fire flower, the fire flower disappears,
       and nothing else happens
 - [x] R5.8: When a small player takes a fire flower, the player becomes big only
@@ -193,7 +193,7 @@ Requirements that are no longer needed are removed.
 - [x] R6.2: A question block, when bumped from below, does one of four things,
   at the same places in level 1 as in a famous platform game:
     - [x] R6.2.1: turn into a regular solid block
-    - [x] R6.2.2: if the player is small: create a cross. If the player is big: create a fire flower
+    - [x] R6.2.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
     - [x] R6.2.3: create a star
     - [x] R6.2.4: create an extra life. In level 1 this is the block where the famous platform game
       hides an extra life
@@ -222,17 +222,18 @@ Requirements that are no longer needed are removed.
 
 ## Power-ups
 
-- [x] R6.10: Power-ups that move (the cross, the star and the extra life) never overlap with an enemy:
+- [x] R6.10: Power-ups that move (the Magic Mushroom, the star and the extra life) never overlap with an enemy:
   when one bumps into an enemy, it bounces back
 
-### Cross
+### Magic Mushroom
 
-![cross](sprites/cross.svg){ width="48" }
+![magic_mushroom](sprites/magic_mushroom.svg){ width="48" }
 
-- [x] R6.4: The cross is the outline of a cross, of the same size as a block.
-  Like the player, it is colored in alternating reds, that move as if it is a tank track.
+- [x] R6.4: Like the player, the Magic Mushroom is colored in alternating reds, that move as if it is a tank track.
   It moves as the first power-up does in a famous platform game:
   to the right, turning around at walls and falling down
+- [ ] R6.12: The Magic Mushroom, `magic_mushroom.svg`, is the outline of a mushroom:
+  a round cap on a stem, of the same size as a block
 
 ### Fire flower
 
@@ -253,7 +254,7 @@ Requirements that are no longer needed are removed.
 
 ![extra_life](sprites/extra_life.svg){ width="48" }
 
-- [x] R6.7: The extra life, `extra_life.svg`, is a heart in greens, that moves like a cross
+- [x] R6.7: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
 
 ## Enemies
 

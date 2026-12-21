@@ -4,7 +4,7 @@
 - assets/music/theme.ogg: the song that plays during the game
 - assets/music/death.ogg: a 5 second song for when the player dies
 - assets/sounds/hit.ogg: a 1 second sound for when the player is hit, yet invincible
-- assets/sounds/grow.ogg: a 1 second sound for when the player takes a cross and grows
+- assets/sounds/grow.ogg: a 1 second sound for when the player takes a Magic Mushroom and grows
 - assets/sounds/brick.ogg: a short crumbling sound for when a brick is bumped away
 - assets/sounds/extra_life.ogg: a 1 second happy sound for taking an extra life
 - assets/sounds/star_kill.ogg: a short sound for when an invincible player kills an enemy

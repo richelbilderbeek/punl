@@ -7,7 +7,7 @@
 use crate::MainCamera;
 use crate::app_state::AppState;
 use crate::game::{
-    Cross, CurrentLevel, ExtraLife, FireFlower, Player, Star, VIEW_HEIGHT, WalkEnemy,
+    CurrentLevel, ExtraLife, FireFlower, MagicMushroom, Player, Star, VIEW_HEIGHT, WalkEnemy,
 };
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
@@ -42,7 +42,7 @@ pub enum Side {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Thing {
     WalkEnemy,
-    Cross,
+    MagicMushroom,
     Star,
     FireFlower,
     ExtraLife,
@@ -108,7 +108,7 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
 fn thing_svg(thing: Thing) -> &'static str {
     match thing {
         Thing::WalkEnemy => WALK_ENEMY_SVG,
-        Thing::Cross => CROSS_SVG,
+        Thing::MagicMushroom => MAGIC_MUSHROOM_SVG,
         Thing::Star => STAR_SVG,
         Thing::FireFlower => FIRE_FLOWER_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
@@ -155,8 +155,8 @@ impl Plugin for ArdeanViewPlugin {
 /// The `walk_enemy`, from which the colors of enemies are read
 const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
 
-/// The cross item, from which the color of crosses is read
-const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
+/// The Magic Mushroom item, from which the color of Magic Mushrooms is read
+const MAGIC_MUSHROOM_SVG: &str = include_str!("../assets/sprites/magic_mushroom.svg");
 
 /// The walking enemies, from which their colors are read
 const SHELL_ENEMY_SVG: &str = include_str!("../assets/sprites/shell_enemy.svg");
@@ -444,7 +444,7 @@ fn update_ardean_view(
     level: Res<CurrentLevel>,
     players: Query<&Body, With<Player>>,
     walk_enemies: Query<&Body, (With<WalkEnemy>, Without<Player>)>,
-    crosses: Query<&Body, (With<Cross>, Without<Player>)>,
+    magic_mushrooms: Query<&Body, (With<MagicMushroom>, Without<Player>)>,
     stars: Query<&Body, (With<Star>, Without<Player>)>,
     fire_flowers: Query<&Body, (With<FireFlower>, Without<Player>)>,
     extra_lives: Query<&Body, (With<ExtraLife>, Without<Player>)>,
@@ -462,7 +462,11 @@ fn update_ardean_view(
             let things: Vec<(Vec2, Thing)> = walk_enemies
                 .iter()
                 .map(|enemy| (enemy.position, Thing::WalkEnemy))
-                .chain(crosses.iter().map(|cross| (cross.position, Thing::Cross)))
+                .chain(
+                    magic_mushrooms
+                        .iter()
+                        .map(|magic_mushroom| (magic_mushroom.position, Thing::MagicMushroom)),
+                )
                 .chain(stars.iter().map(|star| (star.position, Thing::Star)))
                 .chain(
                     fire_flowers
@@ -898,18 +902,18 @@ mod tests {
     }
 
     #[test]
-    fn sees_crosses_in_red() {
+    fn sees_magic_mushrooms_in_red() {
         let level = empty_level();
-        let cross = center_of(6, 5);
+        let magic_mushroom = center_of(6, 5);
         let seen = color_seen(
             &level,
-            &[(cross, Thing::Cross)],
+            &[(magic_mushroom, Thing::MagicMushroom)],
             center_of(4, 5),
             Vec2::X,
             1000.0,
         )
         .unwrap();
-        assert!(outline_colors(Thing::Cross).contains(&seen));
+        assert!(outline_colors(Thing::MagicMushroom).contains(&seen));
         let red = seen.to_srgba();
         assert!(red.red > red.green && red.red > red.blue);
     }
@@ -917,7 +921,7 @@ mod tests {
     #[test]
     fn the_ardean_view_sees_the_outlines_of_items_at_any_angle() {
         for thing in [
-            Thing::Cross,
+            Thing::MagicMushroom,
             Thing::Star,
             Thing::FireFlower,
             Thing::ExtraLife,
@@ -927,7 +931,7 @@ mod tests {
     }
 
     #[test]
-    fn ardean_view_sees_crosses_while_playing() {
+    fn ardean_view_sees_magic_mushrooms_while_playing() {
         let mut app = play_level_1();
         let player = *app
             .world_mut()
@@ -935,7 +939,7 @@ mod tests {
             .single(app.world())
             .unwrap();
         let assets = app.world().resource::<crate::assets::GameAssets>().clone();
-        crate::game::spawn_cross(
+        crate::game::spawn_magic_mushroom(
             &mut app.world_mut().commands(),
             &assets,
             player.position + Vec2::new(0.0, 3.0 * TILE_SIZE),
@@ -955,8 +959,8 @@ mod tests {
         else {
             panic!("The Ardean View has vertex colors");
         };
-        // Looking straight up, the character sees the cross
-        let red = thing_color(Thing::Cross, Side::Horizontal)
+        // Looking straight up, the character sees the Magic Mushroom
+        let red = thing_color(Thing::MagicMushroom, Side::Horizontal)
             .unwrap()
             .to_linear()
             .to_f32_array();
@@ -966,11 +970,11 @@ mod tests {
     #[test]
     fn sees_the_nearest_of_two_things() {
         let level = empty_level();
-        let near = (center_of(6, 5), Thing::Cross);
+        let near = (center_of(6, 5), Thing::MagicMushroom);
         let far = (center_of(8, 5), Thing::WalkEnemy);
         assert_eq!(
             color_seen(&level, &[far, near], center_of(4, 5), Vec2::X, 1000.0),
-            thing_color(Thing::Cross, Side::Vertical)
+            thing_color(Thing::MagicMushroom, Side::Vertical)
         );
     }
 

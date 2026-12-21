@@ -52,7 +52,7 @@ The player start tile is where the invisible, flying character is.
   are where those enemies start. The **bullet_enemy** tile is a launcher of bullets
 - Standing on a **finish** tile (white) clears the level
 - A **question** block turns into a hard block when bumped from below
-- A **power-up block** looks like a question block, and gives a cross
+- A **power-up block** looks like a question block, and gives a Magic Mushroom
   (to a small player) or a fire flower (to a big player)
 - A **star block** looks like a question block, and gives a star
 - A **pipe with an enemy** looks like a pipe with a hole in its top
