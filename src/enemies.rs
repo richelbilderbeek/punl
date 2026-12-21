@@ -184,7 +184,40 @@ fn move_enemies(
     players: Query<&Body, With<Player>>,
     mut enemies: Query<(Entity, &mut Body, &mut Enemy), Without<Player>>,
 ) {
-    todo!()
+    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    for player in &players {
+        for (entity, mut body, mut enemy) in &mut enemies {
+            if (body.position.x - player.position.x).abs() >= ACTIVATION_DISTANCE {
+                continue;
+            }
+            let speed = match enemy.state {
+                EnemyState::Walking => ENEMY_SPEED,
+                EnemyState::InShell => 0.0,
+                EnemyState::Sliding => SHELL_SPEED,
+            };
+            if enemy.kind == EnemyKind::FlyingShell && enemy.state == EnemyState::Walking {
+                body.velocity.x = enemy.direction * speed;
+                let result = step(&mut body, &level.0, delta_seconds);
+                if result.hit_wall {
+                    enemy.direction = -enemy.direction;
+                }
+                if result.on_ground {
+                    body.velocity.y = HOP_SPEED;
+                }
+            } else {
+                walk_step_at(
+                    &mut body,
+                    &mut enemy.direction,
+                    speed,
+                    &level.0,
+                    delta_seconds,
+                );
+            }
+            if body.position.y < DEATH_HEIGHT {
+                commands.entity(entity).despawn();
+            }
+        }
+    }
 }
 
 /// Change what an enemy is doing, and how it looks
@@ -209,7 +242,60 @@ fn enemy_contacts(
     mut players: Query<(Entity, &mut Body, Has<StarPower>), With<Player>>,
     mut enemies: Query<(Entity, &mut Body, &mut Enemy, &mut Sprite), Without<Player>>,
 ) {
-    todo!()
+    for (player_entity, mut player, star_power) in &mut players {
+        for (entity, mut body, mut enemy, mut sprite) in &mut enemies {
+            let touch = contact(&player, &body);
+            if touch == Contact::None {
+                continue;
+            }
+            if star_power {
+                star_kill(&mut commands, &assets, entity);
+                continue;
+            }
+            // Kick a shell away from the player
+            let away = if body.position.x >= player.position.x {
+                1.0
+            } else {
+                -1.0
+            };
+            match (touch, enemy.kind, enemy.state) {
+                (Contact::Stomp, EnemyKind::Spike, _) => {
+                    commands.entity(player_entity).insert(Hurt);
+                }
+                (Contact::Stomp, EnemyKind::FlyingShell, EnemyState::Walking) => {
+                    enemy.kind = EnemyKind::Shell;
+                    bounce(&mut player, &body);
+                    play_sound(&mut commands, StompSound, &assets.stomp_sound);
+                    change(&mut enemy, &mut body, &mut sprite, &assets);
+                }
+                (Contact::Stomp, _, EnemyState::Walking) => {
+                    enemy.state = EnemyState::InShell;
+                    change(&mut enemy, &mut body, &mut sprite, &assets);
+                    bounce(&mut player, &body);
+                    play_sound(&mut commands, StompSound, &assets.stomp_sound);
+                }
+                (Contact::Stomp, _, EnemyState::Sliding) => {
+                    enemy.state = EnemyState::InShell;
+                    bounce(&mut player, &body);
+                    play_sound(&mut commands, StompSound, &assets.stomp_sound);
+                }
+                (_, _, EnemyState::InShell) => {
+                    enemy.state = EnemyState::Sliding;
+                    enemy.direction = away;
+                    // Move the shell away, so that it does not touch the player again at once
+                    body.position.x =
+                        player.position.x + away * (player.size.x + body.size.x) / 2.0 + away;
+                    if touch == Contact::Stomp {
+                        bounce(&mut player, &body);
+                    }
+                    play_sound(&mut commands, StompSound, &assets.stomp_sound);
+                }
+                _ => {
+                    commands.entity(player_entity).insert(Hurt);
+                }
+            }
+        }
+    }
 }
 
 /// A sliding shell kills every other enemy it touches
@@ -220,7 +306,28 @@ fn sliding_shells_kill_enemies(
     walk_enemies: Query<(Entity, &Body), With<WalkEnemy>>,
     plants: Query<(Entity, &Body, &PlantEnemy)>,
 ) {
-    todo!()
+    let shells: Vec<(Entity, Body)> = enemies
+        .iter()
+        .filter(|(_, _, enemy)| enemy.state == EnemyState::Sliding)
+        .map(|(entity, body, _)| (entity, *body))
+        .collect();
+    let others: Vec<(Entity, Body)> = enemies
+        .iter()
+        .map(|(entity, body, _)| (entity, *body))
+        .chain(walk_enemies.iter().map(|(entity, body)| (entity, *body)))
+        .chain(plants.iter().filter_map(|(entity, body, plant)| {
+            plant
+                .exposed(body.position.x)
+                .map(|exposed| (entity, exposed))
+        }))
+        .collect();
+    for (shell, shell_body) in &shells {
+        for (other, other_body) in &others {
+            if other != shell && shell_body.overlaps(other_body) {
+                star_kill(&mut commands, &assets, *other);
+            }
+        }
+    }
 }
 
 #[cfg(test)]

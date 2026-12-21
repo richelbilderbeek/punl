@@ -167,6 +167,20 @@ Requirements that are no longer needed are removed.
   with a hole in the middle of its top, big enough for a plant_enemy without overlap.
   Pipes with an enemy are used in the same places as in a famous platform game:
   not in level 1, and from level 2 on
+- [x] The shell_enemy, beetle_enemy, flying_shell_enemy and spike_enemy are in the levels,
+  each with a tile to mark where it starts, and behave as in a famous platform game:
+    - [x] a shell_enemy walks. Jumped on, it hides in its shell.
+      Touching or jumping on a shell kicks it: it slides away fast,
+      killing the enemies it touches and hurting the player.
+      Jumping on a sliding shell stops it
+    - [x] a beetle_enemy behaves as a shell_enemy
+    - [x] a flying_shell_enemy hops. Jumped on, it becomes a shell_enemy
+    - [x] a spike_enemy walks, and cannot be jumped on
+    - [x] they are in the same kinds of places as in a famous platform game:
+      level 1 has a shell_enemy before the last stairs
+- [ ] The other enemies are in the levels, and behave as in a famous platform game:
+  fish_enemy, squid_enemy, bullet_enemy, lava_ball_enemy, fire_bar_enemy,
+  hammer_enemy, cloud_enemy (that throws spike_enemies) and boss_enemy
 - [x] Every pipe with an enemy has a plant_enemy, that behaves as in a famous platform game:
   it hides in its pipe for 2 seconds, rises out of it in 1 second, stays up for 1 second,
   then goes back. It does not come out while the player is next to or on its pipe.

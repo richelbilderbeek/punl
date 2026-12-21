@@ -49,6 +49,11 @@ can be changed in the 'Controls' screen of the main menu.
 
 - The player is always in the center of the screen
 - Jump on an enemy to remove it
+- Jump on a shell_enemy or beetle_enemy to make it hide in its shell.
+  Touch or jump on the shell to kick it: a sliding shell kills the enemies it hits,
+  but also hurts you. Jump on a sliding shell to stop it
+- Jump on a flying_shell_enemy to make it lose its wings
+- Do not jump on a spike_enemy: that hurts
 - Some pipes hold a plant_enemy, that comes out every few seconds.
   You cannot jump on it. It stays in its pipe while you stand next to or on the pipe
 - Bump a brick from below to make it disappear
