@@ -1837,13 +1837,13 @@ mod tests {
     }
 
     #[test]
-    fn q_zooms_in_and_e_zooms_out() {
+    fn f2_zooms_in_and_f3_zooms_out() {
         let mut app = play(&small_level());
         let start = camera_zoom(&mut app);
-        press(&mut app, KeyCode::KeyQ);
+        press(&mut app, KeyCode::F2);
         assert!(camera_zoom(&mut app) < start);
-        press(&mut app, KeyCode::KeyE);
-        press(&mut app, KeyCode::KeyE);
+        press(&mut app, KeyCode::F3);
+        press(&mut app, KeyCode::F3);
         assert!(camera_zoom(&mut app) > start);
     }
 
