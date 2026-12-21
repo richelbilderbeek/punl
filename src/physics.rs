@@ -367,7 +367,7 @@ mod tests {
         assert_eq!(velocity.x, 0.0);
     }
 
-    /// Tests R2.2: Running is 1.5 times as fast as walking
+    /// Tests R3.2: Running is 1.5 times as fast as walking
     #[test]
     fn running_is_faster_than_walking() {
         let mut velocity = Vec2::ZERO;
@@ -417,7 +417,7 @@ mod tests {
         assert_eq!(contact(&player_at(0.0, 24.0), &enemy), Contact::None);
     }
 
-    /// Tests R7.4.1: a `walk_enemy` walks. It can be jumped on
+    /// Tests R13.10: a `walk_enemy` walks. It can be jumped on
     #[test]
     fn walker_turns_around_at_a_wall() {
         let mut level = floor_level();

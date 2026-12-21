@@ -1131,7 +1131,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.3: The outline of an enemy that walks (not one that flies, floats or swims)
+    /// Tests R13.3: The outline of an enemy that walks (not one that flies, floats or swims)
     #[test]
     fn walking_enemies_have_a_moving_outline() {
         for kind in [
@@ -1188,7 +1188,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.4.3: a `beetle_enemy` behaves as a `shell_enemy`
+    /// Tests R13.13: a `beetle_enemy` behaves as a `shell_enemy`
     #[test]
     fn a_shell_has_the_moving_outline_of_a_shell() {
         let mut app = play_with(EnemyKind::Beetle);
@@ -1201,7 +1201,7 @@ mod tests {
         assert_eq!(moving_outline(&Enemy::new(EnemyKind::FlyingShell)), None);
     }
 
-    /// Tests R7.4.2: a `shell_enemy` walks. Jumped on, it hides in its shell
+    /// Tests R13.11: a `shell_enemy` walks. Jumped on, it hides in its shell
     #[test]
     fn jumping_on_a_shell_enemy_makes_it_hide_in_its_shell_then_kicking_it_makes_it_slide() {
         for kind in [EnemyKind::Shell, EnemyKind::Beetle] {
@@ -1231,7 +1231,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.5: A kicked shell keeps sliding, also when it is far away from the player
+    /// Tests R13.12: A kicked shell keeps sliding, also when it is far away from the player
     #[test]
     fn a_kicked_shell_keeps_sliding_far_away_from_the_player() {
         let mut app = play_with(EnemyKind::Shell);
@@ -1301,7 +1301,7 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 1);
     }
 
-    /// Tests R7.4.4: a `flying_shell_enemy` hops. Jumped on, it becomes a `shell_enemy`
+    /// Tests R13.14: a `flying_shell_enemy` hops. Jumped on, it becomes a `shell_enemy`
     #[test]
     fn jumping_on_a_flying_shell_enemy_makes_it_a_shell_enemy_and_it_hops() {
         let mut app = play_with(EnemyKind::FlyingShell);
@@ -1322,7 +1322,7 @@ mod tests {
         assert_eq!(stomped.state, EnemyState::Walking);
     }
 
-    /// Tests R7.4.5: a `spike_enemy` walks, and cannot be jumped on
+    /// Tests R13.15: a `spike_enemy` walks, and cannot be jumped on
     #[test]
     fn jumping_on_a_spike_enemy_hurts_the_player() {
         let mut app = play_with(EnemyKind::Spike);
@@ -1364,7 +1364,7 @@ mod tests {
         (enemy.clone(), *body)
     }
 
-    /// Tests R7.4.8: a `fish_enemy` leaps out from below in an arc, again and again,
+    /// Tests R13.18: a `fish_enemy` leaps out from below in an arc, again and again,
     #[test]
     fn a_fish_leaps_in_an_arc_and_comes_back() {
         let mut level = flat_level();
@@ -1391,7 +1391,7 @@ mod tests {
         assert!(enemy_of(&mut app, EnemyKind::Fish).1.velocity.x <= 0.0);
     }
 
-    /// Tests R7.4.9: a `squid_enemy` sinks slowly, then darts up towards the player
+    /// Tests R13.19: a `squid_enemy` sinks slowly, then darts up towards the player
     #[test]
     fn a_squid_sinks_and_darts_and_cannot_be_jumped_on() {
         // A squid high in the air
@@ -1421,7 +1421,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R7.4.10: the tile of a `bullet_enemy` is a launcher, that shoots bullets at the player
+    /// Tests R13.20: the tile of a `bullet_enemy` is a launcher, that shoots bullets at the player
     #[test]
     fn a_launcher_shoots_bullets_at_the_player_that_can_be_jumped_on() {
         let mut app = play_with(EnemyKind::Bullet);
@@ -1465,7 +1465,7 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 0);
     }
 
-    /// Tests R7.4.11: a `lava_ball_enemy` jumps out of a pit in a castle, and falls back
+    /// Tests R13.21: a `lava_ball_enemy` jumps out of a pit in a castle, and falls back
     #[test]
     fn a_lava_ball_jumps_and_cannot_be_killed() {
         let mut app = play_with(EnemyKind::LavaBall);
@@ -1498,7 +1498,7 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 1);
     }
 
-    /// Tests R7.4.12: a `fire_bar_enemy` is a bar of fire balls that turns around its middle,
+    /// Tests R13.22: a `fire_bar_enemy` is a bar of fire balls that turns around its middle,
     #[test]
     fn a_fire_bar_turns_and_hurts_the_player() {
         let mut app = play_with(EnemyKind::FireBar);
@@ -1545,7 +1545,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R7.4.13: a `hammer_enemy` moves back and forth, jumps now and then,
+    /// Tests R13.23: a `hammer_enemy` moves back and forth, jumps now and then,
     #[test]
     fn a_hammer_enemy_paces_jumps_and_throws_hammers_that_hurt() {
         let mut app = play_with(EnemyKind::Hammer);
@@ -1589,7 +1589,7 @@ mod tests {
         assert!(!died(&app));
     }
 
-    /// Tests R7.4.14: a `cloud_enemy` follows the player high in the air,
+    /// Tests R13.24: a `cloud_enemy` follows the player high in the air,
     #[test]
     fn a_cloud_enemy_follows_the_player_and_throws_at_most_3_spike_enemies() {
         let mut level = flat_level();
@@ -1637,7 +1637,7 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 0);
     }
 
-    /// Tests R7.4.15: a `boss_enemy` is on the bridge at the end of every castle. It walks back and forth,
+    /// Tests R13.25: a `boss_enemy` is on the bridge at the end of every castle. It walks back and forth,
     #[test]
     fn a_boss_breathes_fire_cannot_be_jumped_on_and_falls_when_the_player_gets_past() {
         let mut app = play_with(EnemyKind::Boss);

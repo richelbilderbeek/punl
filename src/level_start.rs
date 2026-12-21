@@ -277,7 +277,7 @@ mod tests {
         query.iter(app.world()).map(|text| text.0.clone()).collect()
     }
 
-    /// Tests R8.1.1: which player is playing
+    /// Tests R14.1.1: which player is playing
     #[test]
     fn starting_a_game_shows_player_1_with_3_lives_at_level_1_without_music() {
         let mut app = test_app();
@@ -294,7 +294,7 @@ mod tests {
         assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(1));
     }
 
-    /// Tests R8.1: Before every level, the 'Start level' screen is shown for 2 seconds
+    /// Tests R14.1: Before every level, the 'Start level' screen is shown for 2 seconds
     #[test]
     fn the_start_level_screen_lasts_2_seconds() {
         assert_eq!(LEVEL_START_SECONDS, 2.0);
@@ -309,7 +309,7 @@ mod tests {
         assert_eq!(app.world().resource::<Players>().count, 2);
     }
 
-    /// Tests R8.1.2: how many lives the player has left
+    /// Tests R14.1.2: how many lives the player has left
     #[test]
     fn the_level_is_shown_as_in_a_famous_platform_game() {
         let mut players = Players::new(2);
@@ -321,7 +321,7 @@ mod tests {
         );
     }
 
-    /// Tests R8.1.4: the player's sprite, left of the text
+    /// Tests R14.1.4: the player's sprite, left of the text
     #[test]
     fn the_sprite_of_the_player_is_shown_left_of_the_text() {
         let mut app = test_app();
@@ -371,7 +371,7 @@ mod tests {
         dots
     }
 
-    /// Tests R8.1.5: at the bottom, the journey of the brothers: a thick white line from left to right,
+    /// Tests R14.1.5: at the bottom, the journey of the brothers: a thick white line from left to right,
     #[test]
     fn the_journey_shows_a_dot_for_every_level_with_the_current_level_red_and_bigger() {
         for level in [1, 5, crate::level::LEVEL_COUNT] {

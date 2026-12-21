@@ -1360,7 +1360,7 @@ mod tests {
         assert_eq!(image, frames[track_frame(outline.distance)]);
     }
 
-    /// Tests R2.4: In debug mode, the 2D view is shown, at the zoom of
+    /// Tests R3.4: In debug mode, the 2D view is shown, at the zoom of
     #[test]
     fn debug_mode_uses_the_regular_zoom_and_back() {
         let mut app = play(&small_level());
@@ -1437,7 +1437,7 @@ mod tests {
         *query.single(app.world()).unwrap()
     }
 
-    /// Tests R4.2: Outside of debug mode, the Ardean View is the only view
+    /// Tests R8.2: Outside of debug mode, the Ardean View is the only view
     #[test]
     fn regular_view_is_hidden_in_normal_mode() {
         let mut app = play(&small_level());
@@ -1480,7 +1480,7 @@ mod tests {
         assert_eq!(LevelPath::default().0, PathBuf::from(level_path(1)));
     }
 
-    /// Tests R1.6: It is a game inspired by the Nintendo game 'Super Mario Brothers' and the book 'The Planiverse'
+    /// Tests R2.5: It is a game inspired by the Nintendo game 'Super Mario Brothers' and the book 'The Planiverse'
     #[test]
     fn playing_level_1_spawns_player_enemies_and_tiles() {
         let mut app = test_app();
@@ -1490,7 +1490,7 @@ mod tests {
         assert_eq!(count::<TileCell>(&mut app), 222 * 15);
     }
 
-    /// Tests R1.10: There is no score: it is not relevant to this game
+    /// Tests R2.9: There is no score: it is not relevant to this game
     #[test]
     fn there_is_no_score_or_other_text_while_playing() {
         let mut app = play(&small_level());
@@ -1578,7 +1578,7 @@ mod tests {
         );
     }
 
-    /// Tests R6.4: Like the player, the Magic Mushroom is colored in alternating reds, and moves
+    /// Tests R12.2: Like the player, the Magic Mushroom is colored in alternating reds, and moves
     #[test]
     fn magic_mushroom_moves_right_and_turns_around_at_a_wall() {
         let mut level = small_level();
@@ -1676,7 +1676,7 @@ mod tests {
         plant.timer = Timer::from_seconds(100.0, TimerMode::Once);
     }
 
-    /// Tests R7.4.6: a `plant_enemy` is always visible, also when it hides in its pipe
+    /// Tests R13.16: a `plant_enemy` is always visible, also when it hides in its pipe
     #[test]
     fn a_pipe_with_an_enemy_has_a_plant_that_comes_out() {
         let mut app = play(&level_with_a_plant());
@@ -1750,7 +1750,7 @@ mod tests {
         assert_eq!(count::<StarKillSound>(&mut app), 1);
     }
 
-    /// Tests R6.1: When a brick is bumped from below, it disappears, with a sound effect
+    /// Tests R11.2: When a brick is bumped from below, it disappears, with a sound effect
     #[test]
     fn bumping_a_brick_makes_it_disappear_with_a_sound() {
         let mut level = small_level();
@@ -1783,7 +1783,7 @@ mod tests {
         assert_eq!(count::<BrickSound>(&mut app), 0);
     }
 
-    /// Tests R6.2.1: turn into a regular solid block
+    /// Tests R11.3.1: turn into a regular solid block
     #[test]
     fn bumping_a_question_block_only_makes_it_a_hard_block() {
         let mut app = bump(Tile::Question, 9, false);
@@ -1792,7 +1792,7 @@ mod tests {
         assert_eq!(count::<FireFlower>(&mut app), 0);
     }
 
-    /// Tests R6.2.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
+    /// Tests R11.3.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
     #[test]
     fn a_small_player_bumping_a_power_up_block_makes_a_magic_mushroom() {
         let mut app = bump(Tile::PowerUpBlock, 9, false);
@@ -1800,7 +1800,7 @@ mod tests {
         assert_eq!(count::<FireFlower>(&mut app), 0);
     }
 
-    /// Tests R6.5: The fire flower, `fire_flower.svg`, is a flower
+    /// Tests R12.4: The fire flower, `fire_flower.svg`, is a flower
     #[test]
     fn a_big_player_bumping_a_power_up_block_makes_a_fire_flower_that_stays_put() {
         let mut app = bump(Tile::PowerUpBlock, 8, true);
@@ -1815,7 +1815,7 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().position, start.position);
     }
 
-    /// Tests R6.2.4: create an extra life. In level 1 this is the block where the famous platform game
+    /// Tests R11.3.4: create an extra life. In level 1 this is the block where the famous platform game
     #[test]
     fn bumping_an_extra_life_block_makes_an_extra_life() {
         for big in [false, true] {
@@ -1830,7 +1830,7 @@ mod tests {
         app.world_mut().flush();
     }
 
-    /// Tests R6.7: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
+    /// Tests R12.6: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
     #[test]
     fn an_extra_life_moves_like_a_magic_mushroom() {
         let mut level = small_level();
@@ -1862,7 +1862,7 @@ mod tests {
         assert_eq!(count::<ExtraLife>(&mut app), 0);
     }
 
-    /// Tests R5.12: When the player touches an extra life, the player gets one more life, with a sound
+    /// Tests R10.12: When the player touches an extra life, the player gets one more life, with a sound
     #[test]
     fn touching_an_extra_life_gives_one_more_life() {
         let mut app = play(&small_level());
@@ -1877,7 +1877,7 @@ mod tests {
         assert_eq!(player_body(&mut app).size, player.size);
     }
 
-    /// Tests R6.2.3: create a star
+    /// Tests R11.3.3: create a star
     #[test]
     fn bumping_a_star_block_makes_a_star() {
         for big in [false, true] {
@@ -1899,7 +1899,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R6.6: The star is a 4-point X shaped star: its flattest lines are white, its steepest lines light red
+    /// Tests R12.5: The star is a 4-point X shaped star: its flattest lines are white, its steepest lines light red
     #[test]
     fn star_moves_to_the_right_jumping() {
         let mut app = play(&small_level());
@@ -1989,7 +1989,7 @@ mod tests {
         assert_eq!(count::<MagicMushroom>(&mut app), 0);
     }
 
-    /// Tests R5.6: When the player touches a Magic Mushroom, the player grows: twice as tall, and equally wide,
+    /// Tests R10.6: When the player touches a Magic Mushroom, the player grows: twice as tall, and equally wide,
     #[test]
     fn touching_a_magic_mushroom_makes_the_player_twice_as_tall_and_equally_wide() {
         let mut app = play(&small_level());
@@ -2022,7 +2022,7 @@ mod tests {
         assert!(track(&mut app).distance > 0.0);
     }
 
-    /// Tests R5.4: The outline of the player looks like the continuous track of a tank,
+    /// Tests R10.4: The outline of the player looks like the continuous track of a tank,
     #[test]
     fn track_moves_as_far_as_the_player() {
         let mut app = play(&small_level());
@@ -2049,7 +2049,7 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
-    /// Tests R5.3: Left of the level there is nothing, so the player falls down when moving there
+    /// Tests R10.3: Left of the level there is nothing, so the player falls down when moving there
     #[test]
     fn player_falls_down_left_of_the_level() {
         let mut app = play(&small_level());
@@ -2064,7 +2064,7 @@ mod tests {
         assert!(player_body(&mut app).position.x > 0.0);
     }
 
-    /// Tests R5.2: The player is always in the center of the screen, and can move left and right
+    /// Tests R10.2: The player is always in the center of the screen, and can move left and right
     #[test]
     fn player_is_always_in_the_center_of_the_screen() {
         let mut app = play(&small_level());
@@ -2121,7 +2121,7 @@ mod tests {
         assert!(ran > 1.4 * walked, "{ran} {walked}");
     }
 
-    /// Tests R2.5: F2 zooms in and F3 zooms out
+    /// Tests R3.5: F2 zooms in and F3 zooms out
     #[test]
     fn f2_zooms_in_and_f3_zooms_out() {
         let mut app = play(&small_level());
@@ -2133,7 +2133,7 @@ mod tests {
         assert!(camera_zoom(&mut app) > start);
     }
 
-    /// Tests R5.1: The game is zoomed in so that the player fills half of the screen's height
+    /// Tests R10.1: The game is zoomed in so that the player fills half of the screen's height
     #[test]
     fn player_fills_half_of_the_screen_height() {
         let mut app = play(&small_level());
@@ -2149,7 +2149,7 @@ mod tests {
         assert_eq!(zoomed(MAX_ZOOM, false), MAX_ZOOM);
     }
 
-    /// Tests R7.2: A sound effect is played when the player jumps on an enemy
+    /// Tests R13.2: A sound effect is played when the player jumps on an enemy
     #[test]
     fn stomping_a_walk_enemy_removes_it() {
         let mut app = play(&small_level());
@@ -2229,7 +2229,7 @@ mod tests {
         assert!(player_body(&mut app).position.x < 10.0 * TILE_SIZE);
     }
 
-    /// Tests R8.2: When the player dies, the 2D view is shown for 5 seconds,
+    /// Tests R14.2: When the player dies, the 2D view is shown for 5 seconds,
     #[test]
     fn dying_shows_the_regular_view_and_you_died_and_plays_the_death_song() {
         let mut app = play(&small_level());
@@ -2340,7 +2340,7 @@ mod tests {
             == 1
     }
 
-    /// Tests R5.7.3: when the player touches another fire flower, the fire flower disappears,
+    /// Tests R10.7.3: when the player touches another fire flower, the fire flower disappears,
     #[test]
     fn a_big_player_touching_a_fire_flower_stays_big_and_is_drawn_solid() {
         let mut app = fire_player();
@@ -2362,7 +2362,7 @@ mod tests {
         assert_eq!(player_body(&mut app).size, body.size);
     }
 
-    /// Tests R5.7: When a big player touches a fire flower, the player is drawn solid (filled in),
+    /// Tests R10.7: When a big player touches a fire flower, the player is drawn solid (filled in),
     #[test]
     fn a_solid_player_keeps_its_moving_outline() {
         let mut app = fire_player();
@@ -2382,7 +2382,7 @@ mod tests {
         assert!(frames.contains(&after));
     }
 
-    /// Tests R5.8: When a small player takes a fire flower, the player becomes big only
+    /// Tests R10.8: When a small player takes a fire flower, the player becomes big only
     #[test]
     fn a_small_player_taking_a_fire_flower_becomes_big_only() {
         let mut app = play(&small_level());
@@ -2394,7 +2394,7 @@ mod tests {
         assert!(!is_solid(&mut app));
     }
 
-    /// Tests R5.7.2: when the player gets hit, the player becomes big
+    /// Tests R10.7.2: when the player gets hit, the player becomes big
     #[test]
     fn a_hurt_solid_player_only_stops_being_solid() {
         let mut app = fire_player();
@@ -2430,7 +2430,7 @@ mod tests {
         app
     }
 
-    /// Tests R5.10: When the player touches a star, the star disappears
+    /// Tests R10.10: When the player touches a star, the star disappears
     #[test]
     fn touching_a_star_removes_it_and_makes_the_player_invincible_for_10_seconds() {
         let mut app = star_player();
@@ -2444,7 +2444,7 @@ mod tests {
         assert_eq!(star_power_left(&mut app), None);
     }
 
-    /// Tests R5.11: When the player touches a star while invincible, the star disappears,
+    /// Tests R10.11: When the player touches a star while invincible, the star disappears,
     #[test]
     fn touching_a_star_while_invincible_restarts_the_invincibility() {
         let mut app = star_player();
@@ -2459,7 +2459,7 @@ mod tests {
         assert!(star_power_left(&mut app).unwrap() > STAR_POWER_SECONDS - 0.1);
     }
 
-    /// Tests R5.10.2: the player sprite flickers bright to indicate the invincibility
+    /// Tests R10.10.2: the player sprite flickers bright to indicate the invincibility
     #[test]
     fn while_invincible_by_a_star_music_plays_and_the_player_flickers_bright() {
         let mut app = star_player();
@@ -2489,7 +2489,7 @@ mod tests {
         assert_eq!(color, Color::WHITE);
     }
 
-    /// Tests R5.10.1: music plays to indicate the invincibility
+    /// Tests R10.10.1: music plays to indicate the invincibility
     #[test]
     fn star_music_stops_when_the_player_dies_or_clears_the_level() {
         let mut app = star_player();
@@ -2502,7 +2502,7 @@ mod tests {
         assert_eq!(count::<StarPowerMusic>(&mut app), 0);
     }
 
-    /// Tests R5.10.3: whenever the player touches an enemy, the enemy dies,
+    /// Tests R10.10.3: whenever the player touches an enemy, the enemy dies,
     #[test]
     fn while_invincible_by_a_star_touching_an_enemy_kills_it_with_a_sound() {
         let mut app = star_player();
@@ -2533,7 +2533,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R5.9: When a big player is hit, the player becomes small again
+    /// Tests R10.9: When a big player is hit, the player becomes small again
     #[test]
     fn hit_big_player_becomes_small_and_invincible() {
         let mut app = hit_big_player();
@@ -2579,7 +2579,7 @@ mod tests {
         app.world().get_resource::<LevelCleared>().is_some()
     }
 
-    /// Tests R8.5: When the player stands on a finish block, a 5 second happy song plays
+    /// Tests R14.5: When the player stands on a finish block, a 5 second happy song plays
     #[test]
     fn standing_on_a_finish_block_clears_the_level() {
         let mut app = play(&level_with_finish());
@@ -2593,7 +2593,7 @@ mod tests {
         assert_eq!(player_body(&mut app).position, start);
     }
 
-    /// Tests R2.6: F4 skips to the next level directly
+    /// Tests R3.6: F4 skips to the next level directly
     #[test]
     fn pressing_f4_skips_to_the_next_level_directly() {
         let mut app = play(&small_level());
@@ -2650,7 +2650,7 @@ mod tests {
         );
     }
 
-    /// Tests R8.6: Clearing the last level shows the 'Game Won' screen: it shows that the player
+    /// Tests R14.6: Clearing the last level shows the 'Game Won' screen: it shows that the player
     #[test]
     fn clearing_the_last_level_wins_the_game() {
         let mut app = play(&level_with_finish());
@@ -2723,7 +2723,7 @@ mod tests {
         assert_eq!(walk_enemy.position.x, 39.5 * TILE_SIZE);
     }
 
-    /// Tests R2.7: Escape goes back to the main menu
+    /// Tests R3.7: Escape goes back to the main menu
     #[test]
     fn escape_goes_back_to_the_menu() {
         let mut app = play(&small_level());

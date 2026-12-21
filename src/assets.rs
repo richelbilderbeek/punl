@@ -392,7 +392,7 @@ mod tests {
         color.red + color.green + color.blue
     }
 
-    /// Tests R11.4: Different tiles have different colors, to distinguish them
+    /// Tests R11.1: Different tiles have different colors, to distinguish them
     #[test]
     fn every_tile_has_its_own_colors() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -407,7 +407,7 @@ mod tests {
         assert_eq!(groups.len(), Tile::ALL.len() - 1);
     }
 
-    /// Tests R11.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
+    /// Tests R9.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
     #[test]
     fn horizontal_outlines_of_blocks_are_lighter() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -428,7 +428,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.5: The lower vertical part of a pipe is a bit darker than its upper part
+    /// Tests R11.6: The lower vertical part of a pipe is a bit darker than its upper part
     #[test]
     fn lower_part_of_a_pipe_is_darker() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -456,7 +456,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.2: Every sprite and tile is only an outline, without lines inside it
+    /// Tests R9.2: Every sprite and tile is only an outline, without lines inside it
     #[test]
     fn every_tile_is_only_an_outline() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -479,7 +479,7 @@ mod tests {
         }
     }
 
-    /// Tests R1.16: The game runs without warnings
+    /// Tests R2.14: The game runs without warnings
     #[test]
     fn every_dashed_line_of_a_moving_outline_shows_a_dash() {
         // A dashed line that shows no dash gives a warning when it is drawn
@@ -604,7 +604,7 @@ mod tests {
         );
     }
 
-    /// Tests R1.8: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
+    /// Tests R2.7: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
     #[test]
     fn player_2_drabk_is_green_and_player_1_yendred_is_red() {
         let colors = |path: &str| -> Vec<Srgba> {
@@ -650,7 +650,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R6.3: The players and the items (the Magic Mushroom, the fire flower, the star and the extra life)
+    /// Tests R9.4: The players and the items (the Magic Mushroom, the fire flower, the star and the extra life)
     #[test]
     fn players_and_items_are_outlines_at_any_angle_darker_when_steeper() {
         for name in [
@@ -738,7 +738,7 @@ mod tests {
         }
     }
 
-    /// Tests R6.11: There is a sprite of a balloon, two blocks high and one block wide,
+    /// Tests R11.7: There is a sprite of a balloon, two blocks high and one block wide,
     /// with a rope at the bottom
     #[test]
     fn the_balloon_is_two_blocks_high_and_one_wide_with_a_rope_at_the_bottom() {
@@ -770,7 +770,7 @@ mod tests {
         assert!(width > 0.8 * 0.5, "{width}");
     }
 
-    /// Tests R6.12: The Magic Mushroom is the outline of a mushroom: a round cap on a stem
+    /// Tests R12.3: The Magic Mushroom is the outline of a mushroom: a round cap on a stem
     #[test]
     fn the_magic_mushroom_is_a_round_cap_on_a_stem() {
         let svg = std::fs::read_to_string("assets/sprites/magic_mushroom.svg").unwrap();
@@ -821,7 +821,7 @@ mod tests {
         assert_moved_along(&player, 0.5);
     }
 
-    /// Tests R7.1: Every enemy, and what enemies throw, is an original outline,
+    /// Tests R13.1: Every enemy, and what enemies throw, is an original outline,
     #[test]
     fn enemies_are_original_outlines_at_any_angle_darker_when_steeper_and_darker_than_blocks() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -954,7 +954,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R6.8: There are two kinds of pipes: empty pipes and pipes with an enemy
+    /// Tests R11.4: There are two kinds of pipes: empty pipes and pipes with an enemy
     #[test]
     fn a_pipe_with_an_enemy_has_a_hole_in_the_middle_for_the_plant_enemy() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -1001,7 +1001,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R6.9: Below the hole, a pipe with an enemy has a space for the `plant_enemy`, as deep as the plant
+    /// Tests R11.5: Below the hole, a pipe with an enemy has a space for the `plant_enemy`, as deep as the plant
     #[test]
     fn a_pipe_with_an_enemy_has_a_space_for_the_plant_enemy() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -1042,7 +1042,7 @@ mod tests {
         attribute_values(svg, "id")
     }
 
-    /// Tests R9.5: In level design, with Tiled, the tiles show what they will be in the game
+    /// Tests R15.5: In level design, with Tiled, the tiles show what they will be in the game
     #[test]
     fn the_tileset_for_level_design_has_the_same_tiles_with_information_inside() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();

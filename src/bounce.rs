@@ -174,7 +174,7 @@ mod tests {
         walkers
     }
 
-    /// Tests R7.6: Sprites never overlap: walking enemies cannot walk through each other
+    /// Tests R13.5: Sprites never overlap: walking enemies cannot walk through each other
     #[test]
     fn walking_enemies_bounce_back_when_they_bump_into_each_other() {
         let mut app = two_walk_enemies();
@@ -189,7 +189,7 @@ mod tests {
         assert_eq!(walkers[1].1, 1.0);
     }
 
-    /// Tests R6.10: Items that move never overlap with an enemy
+    /// Tests R12.1: Items that move never overlap with an enemy
     #[test]
     fn a_magic_mushroom_bounces_back_from_an_enemy() {
         let mut level = flat_level();

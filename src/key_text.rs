@@ -291,7 +291,7 @@ mod tests {
         );
     }
 
-    /// Tests R2.8: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it
+    /// Tests R3.8: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it
     #[test]
     fn arrow_keys_show_an_arrow_instead_of_words() {
         for key in [

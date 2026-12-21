@@ -87,7 +87,7 @@ mod tests {
         assert_eq!(debug_text_visibility(&mut app), Visibility::Hidden);
     }
 
-    /// Tests R2.3: F1 is the debug key: pressing it enters debug mode, pressing it again
+    /// Tests R3.3: F1 is the debug key: pressing it enters debug mode, pressing it again
     #[test]
     fn debug_key_switches_debug_mode_on_and_off() {
         let mut app = test_app();
