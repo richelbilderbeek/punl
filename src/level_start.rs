@@ -13,7 +13,7 @@ use bevy::prelude::*;
 use std::path::PathBuf;
 
 /// How long the 'Start level' screen is shown, in seconds
-pub const LEVEL_START_SECONDS: f32 = 3.0;
+pub const LEVEL_START_SECONDS: f32 = 2.0;
 
 /// Marks the text on the 'Start level' screen
 #[derive(Component)]

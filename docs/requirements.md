@@ -128,7 +128,7 @@ Requirements that are no longer needed are removed.
   with a sound effect to indicate this
 - [x] A player starts with 3 lives
 - [x] When 'Start 1 player game' or 'Start 2 player game' is chosen,
-  and before every level, the 'Start level' screen is shown for 3 seconds. It is mostly black,
+  and before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black,
   without music, and shows:
     - [x] which player is playing
     - [x] how many lives the player has left
