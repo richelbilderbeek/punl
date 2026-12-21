@@ -160,6 +160,9 @@ Requirements that are no longer needed are removed.
 - [x] Enemies consist of vertical and horizontal lines only, in a distinct color,
   darker than blocks
 - [x] A sound effect is played when the player jumps on an enemy
+- [ ] The outline of an enemy that walks (not one that flies, floats or swims)
+  moves like the player's track: clockwise when it goes right,
+  counter-clockwise when it goes left
 - [x] There are 14 enemies, based on the enemies of a famous platform game.
   All are in the levels, in the same kinds of places as in a famous platform game,
   each with a tile to mark where it starts, and behave as in a famous platform game:
