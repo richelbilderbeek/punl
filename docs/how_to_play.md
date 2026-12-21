@@ -50,7 +50,9 @@ zoomed out so that the screen is about 20 blocks wide.
 - Fire flowers stay put. When you are big and touch a fire flower,
   you are drawn solid (filled in).
   When you are hit, you stop being solid and stay big
-- A star moves to the right, jumping, and turns around at walls
+- A star moves to the right, jumping, and turns around at walls.
+  Touch it to be invincible for 30 seconds: you flicker bright, other music plays,
+  and every enemy you touch dies
 - Walking into an enemy kills you. If you are big, you become small instead,
   and are invincible for 5 seconds, while you flicker
 - Falling down, into a pit or off the left or right side of the level, kills you

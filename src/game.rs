@@ -59,7 +59,9 @@ pub const DEATH_SECONDS: f32 = 5.0;
 /// How long the player is invincible after being hit while big, in seconds
 pub const INVINCIBLE_SECONDS: f32 = 5.0;
 /// How long the player is invincible after touching a star, in seconds
-pub const STAR_POWER_SECONDS: f32 = 0.0;
+pub const STAR_POWER_SECONDS: f32 = 30.0;
+/// The color of a player that is invincible by a star, when it flickers bright
+pub const STAR_POWER_COLOR: Color = Color::srgb(1.0, 1.0, 0.4);
 /// How long the player is shown or hidden while flickering, in seconds
 pub const FLICKER_SECONDS: f32 = 0.1;
 /// The text shown when the player died
@@ -214,6 +216,7 @@ impl Plugin for GamePlayPlugin {
                         enemy_contacts,
                         cross_contacts,
                         fire_flower_contacts,
+                        star_contacts,
                         check_fall,
                         check_finish,
                     )
@@ -224,6 +227,7 @@ impl Plugin for GamePlayPlugin {
                         start_dying.run_if(resource_added::<Death>),
                         wait_after_death.run_if(resource_exists::<Death>),
                         flicker_while_invincible,
+                        wear_off_star_power,
                         start_level_cleared.run_if(resource_added::<LevelCleared>),
                         wait_after_level_cleared.run_if(resource_exists::<LevelCleared>),
                     ),
@@ -608,13 +612,33 @@ fn move_walk_enemies(
 fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
-    mut players: Query<(Entity, &mut Body, &mut Sprite, Has<Invincible>, Has<Solid>), With<Player>>,
+    mut players: Query<
+        (
+            Entity,
+            &mut Body,
+            &mut Sprite,
+            Has<Invincible>,
+            Has<Solid>,
+            Has<StarPower>,
+        ),
+        With<Player>,
+    >,
     walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
-    for (player_entity, mut player, mut sprite, invincible, solid) in &mut players {
+    for (player_entity, mut player, mut sprite, invincible, solid, star_power) in &mut players {
         for (entity, walk_enemy) in &walk_enemies {
             match contact(&player, walk_enemy) {
+                // A player that is invincible by a star kills every enemy it touches
+                Contact::Stomp | Contact::Hurt if star_power => {
+                    commands.entity(entity).despawn();
+                    commands.spawn((
+                        DespawnOnExit(AppState::Playing),
+                        StarKillSound,
+                        AudioPlayer::new(assets.star_kill_sound.clone()),
+                        PlaybackSettings::DESPAWN,
+                    ));
+                }
                 Contact::Stomp => {
                     commands.entity(entity).despawn();
                     player.velocity.y = BOUNCE_SPEED;
@@ -689,7 +713,11 @@ fn start_level_cleared(
     mut commands: Commands,
     assets: Res<GameAssets>,
     music: Query<&AudioSink, With<Music>>,
+    star_music: Query<Entity, With<StarPowerMusic>>,
 ) {
+    star_music
+        .iter()
+        .for_each(|entity| commands.entity(entity).despawn());
     commands.spawn((
         DespawnOnExit(AppState::Playing),
         LevelClearedMusic,
@@ -699,8 +727,6 @@ fn start_level_cleared(
     music.iter().for_each(|sink| sink.pause());
 }
 
-/// After the happy song, go to the next screen.
-/// As there is only one level, clearing it wins the game
 /// After the happy song, play the next level, or win the game after the last level
 fn wait_after_level_cleared(
     mut commands: Commands,
@@ -733,7 +759,11 @@ fn start_dying(
     mut images: ResMut<Assets<Image>>,
     assets: Res<GameAssets>,
     music: Query<&AudioSink, With<Music>>,
+    star_music: Query<Entity, With<StarPowerMusic>>,
 ) {
+    star_music
+        .iter()
+        .for_each(|entity| commands.entity(entity).despawn());
     let text = outlined_text(&mut images, DEATH_TEXT, 48.0);
     commands
         .spawn(screen(AppState::Playing, Color::NONE))
@@ -765,6 +795,71 @@ fn wait_after_death(
 }
 
 /// An invincible player flickers, until it can be hurt again
+/// Touching a star makes the player invincible for a while, with its own music.
+/// Touching a star while invincible starts the invincibility again
+fn star_contacts(
+    mut commands: Commands,
+    assets: Res<GameAssets>,
+    mut players: Query<(Entity, &Body, Option<&mut StarPower>), With<Player>>,
+    stars: Query<(Entity, &Body), (With<Star>, Without<Player>)>,
+    music: Query<&AudioSink, With<Music>>,
+) {
+    for (player_entity, player, mut star_power) in &mut players {
+        for (entity, star) in &stars {
+            if !player.overlaps(star) {
+                continue;
+            }
+            commands.entity(entity).despawn();
+            if let Some(star_power) = star_power.as_mut() {
+                star_power.0.reset();
+                continue;
+            }
+            commands
+                .entity(player_entity)
+                .insert(StarPower(Timer::from_seconds(
+                    STAR_POWER_SECONDS,
+                    TimerMode::Once,
+                )));
+            commands.spawn((
+                DespawnOnExit(AppState::Playing),
+                StarPowerMusic,
+                AudioPlayer::new(assets.star_power_music.clone()),
+                PlaybackSettings::LOOP,
+            ));
+            music.iter().for_each(|sink| sink.pause());
+        }
+    }
+}
+
+/// While invincible by a star, the player flickers bright.
+/// When the invincibility is over, the music of the level plays again
+fn wear_off_star_power(
+    mut commands: Commands,
+    time: Res<Time>,
+    mut players: Query<(Entity, &mut StarPower, &mut Sprite), With<Player>>,
+    star_music: Query<Entity, With<StarPowerMusic>>,
+    music: Query<&AudioSink, With<Music>>,
+) {
+    for (entity, mut star_power, mut sprite) in &mut players {
+        star_power.0.tick(time.delta());
+        if star_power.0.is_finished() {
+            commands.entity(entity).remove::<StarPower>();
+            sprite.color = Color::WHITE;
+            star_music
+                .iter()
+                .for_each(|music| commands.entity(music).despawn());
+            music.iter().for_each(|sink| sink.play());
+            continue;
+        }
+        let flicker = (star_power.0.elapsed_secs() / FLICKER_SECONDS) as u32;
+        sprite.color = if flicker % 2 == 0 {
+            STAR_POWER_COLOR
+        } else {
+            Color::WHITE
+        };
+    }
+}
+
 fn flicker_while_invincible(
     mut commands: Commands,
     time: Res<Time>,
