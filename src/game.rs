@@ -358,7 +358,9 @@ pub fn spawn_level(
             ))
             .id();
         if flying {
-            commands.entity(player).insert((Flying, Visibility::Hidden));
+            commands
+                .entity(player)
+                .try_insert((Flying, Visibility::Hidden));
         }
         level.set_tile(column, row, Tile::Empty);
     }
@@ -377,7 +379,7 @@ pub fn spawn_level(
         let enemy = spawn_enemy(commands, assets, kind, position);
         commands
             .entity(enemy)
-            .insert((ChildOf(regular_view), DespawnOnExit(state)));
+            .try_insert((ChildOf(regular_view), DespawnOnExit(state)));
     }
     for kind in EnemyKind::ALL {
         for (column, row) in level.find(kind.tile()) {
@@ -707,7 +709,7 @@ fn fire_flower_contacts(
             }
             commands.entity(entity).try_despawn();
             if !solid {
-                commands.entity(player_entity).insert(Solid);
+                commands.entity(player_entity).try_insert(Solid);
             }
         }
     }
@@ -773,7 +775,7 @@ fn enemy_contacts(
                     play_sound(&mut commands, StompSound, &assets.stomp_sound);
                 }
                 Contact::Hurt => {
-                    commands.entity(player_entity).insert(Hurt);
+                    commands.entity(player_entity).try_insert(Hurt);
                 }
                 Contact::None => {}
             }
@@ -819,7 +821,7 @@ fn hurt_players(
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
     for (player_entity, mut player, mut sprite, invincible, solid, star_power) in &mut players {
-        commands.entity(player_entity).remove::<Hurt>();
+        commands.entity(player_entity).try_remove::<Hurt>();
         if invincible || star_power {
             continue;
         }
@@ -828,7 +830,7 @@ fn hurt_players(
             continue;
         }
         if solid {
-            commands.entity(player_entity).remove::<Solid>();
+            commands.entity(player_entity).try_remove::<Solid>();
         } else {
             player.size.y /= 2.0;
             player.position.y -= player.size.y / 2.0;
@@ -841,7 +843,7 @@ fn hurt_players(
         }
         commands
             .entity(player_entity)
-            .insert(Invincible(Timer::from_seconds(
+            .try_insert(Invincible(Timer::from_seconds(
                 INVINCIBLE_SECONDS,
                 TimerMode::Once,
             )));
@@ -1000,7 +1002,7 @@ fn star_contacts(
             }
             commands
                 .entity(player_entity)
-                .insert(StarPower(Timer::from_seconds(
+                .try_insert(StarPower(Timer::from_seconds(
                     STAR_POWER_SECONDS,
                     TimerMode::Once,
                 )));
@@ -1027,7 +1029,7 @@ fn wear_off_star_power(
     for (entity, mut star_power, mut sprite) in &mut players {
         star_power.0.tick(time.delta());
         if star_power.0.is_finished() {
-            commands.entity(entity).remove::<StarPower>();
+            commands.entity(entity).try_remove::<StarPower>();
             sprite.color = Color::WHITE;
             star_music
                 .iter()
@@ -1059,7 +1061,7 @@ fn flicker_while_invincible(
         };
         if invincible.0.is_finished() {
             *visibility = Visibility::Inherited;
-            commands.entity(entity).remove::<Invincible>();
+            commands.entity(entity).try_remove::<Invincible>();
         }
     }
 }
@@ -1149,7 +1151,7 @@ fn put_items_in_regular_view(
 ) {
     for view in &views {
         for item in &items {
-            commands.entity(item).insert(ChildOf(view));
+            commands.entity(item).try_insert(ChildOf(view));
         }
     }
 }

@@ -18,5 +18,5 @@ jobs:
         with:
           # The web version of the game and the documentation of the code
           # are built when the website is deployed
-          args: --verbose --no-progress --exclude 'docs/web/index.html' --exclude 'docs/code/' './*.md' './docs/**/*.md'
+          args: --verbose --no-progress --exclude 'docs/web/index.html' --exclude 'code/super_ardean_brothers' './*.md' './docs/**/*.md'
           fail: true

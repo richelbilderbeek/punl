@@ -646,7 +646,7 @@ fn spawn_thrown(
             enemy.start = position;
             enemy.direction = velocity.x.signum();
             let entity = spawn_enemy(commands, assets, EnemyKind::Spike, position);
-            commands.entity(entity).insert((
+            commands.entity(entity).try_insert((
                 Body {
                     position,
                     velocity: Vec2::new(0.0, velocity.y),
@@ -699,7 +699,7 @@ fn move_thrown(
             transform.translation.x = body.position.x;
             transform.translation.y = body.position.y;
             if body.overlaps(player) {
-                commands.entity(player_entity).insert(Hurt);
+                commands.entity(player_entity).try_insert(Hurt);
             }
             if body.position.y < DEATH_HEIGHT
                 || (body.position.x - player.position.x).abs() > ACTIVATION_DISTANCE
@@ -817,7 +817,7 @@ fn enemy_contacts(
                     bounce(&mut player, &body);
                     play_sound(&mut commands, StompSound, &assets.stomp_sound);
                 } else {
-                    commands.entity(player_entity).insert(Hurt);
+                    commands.entity(player_entity).try_insert(Hurt);
                 }
                 continue;
             }
@@ -829,7 +829,7 @@ fn enemy_contacts(
             };
             match (touch, enemy.kind, enemy.state) {
                 (Contact::Stomp, EnemyKind::Spike, _) => {
-                    commands.entity(player_entity).insert(Hurt);
+                    commands.entity(player_entity).try_insert(Hurt);
                 }
                 (Contact::Stomp, EnemyKind::FlyingShell, EnemyState::Walking) => {
                     enemy.kind = EnemyKind::Shell;
@@ -860,7 +860,7 @@ fn enemy_contacts(
                     play_sound(&mut commands, StompSound, &assets.stomp_sound);
                 }
                 _ => {
-                    commands.entity(player_entity).insert(Hurt);
+                    commands.entity(player_entity).try_insert(Hurt);
                 }
             }
         }
