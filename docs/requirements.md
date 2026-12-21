@@ -120,7 +120,10 @@ The requirements of these requirements.
 - [x] R10.7: When a big player touches a fire flower, the player is drawn solid (filled in),
   keeping its moving outline. Both players have a solid sprite:
   `player_1_solid.svg` and `player_2_solid.svg`. In this state:
-    - [ ] R10.7.1: the player can shoot fire balls
+    - [ ] R10.7.1: the player can shoot fire balls, `fire_ball.svg`, by pressing the Run key.
+      A fire ball moves forward, bouncing over the ground, and kills the first enemy it hits.
+      A fire ball disappears when it hits a wall or an enemy, or falls into a pit.
+      There are at most 2 fire balls at the same time
     - [x] R10.7.2: when the player gets hit, the player becomes big
       (the state after touching a Magic Mushroom)
     - [x] R10.7.3: when the player touches another fire flower, the fire flower disappears,

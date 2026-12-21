@@ -697,6 +697,22 @@ fn extra_life_contacts(
     }
 }
 
+/// A fire ball, shot by a solid player
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct FireBall {
+    /// 1.0 when moving to the right, -1.0 when moving to the left
+    pub direction: f32,
+}
+
+/// Spawn a fire ball
+pub fn spawn_fire_ball(
+    _commands: &mut Commands,
+    _assets: &GameAssets,
+    _position: Vec2,
+    _direction: f32,
+) {
+}
+
 /// A fire flower, an item that stays where it is
 #[derive(Component)]
 pub struct FireFlower;
@@ -2512,6 +2528,77 @@ mod tests {
             .iter(app.world())
             .count()
             == 1
+    }
+
+    /// Tests R10.7.1: the player can shoot fire balls, by pressing the Run key.
+    /// A fire ball moves forward, bouncing over the ground, and kills the first enemy it hits.
+    /// There are at most 2 fire balls at the same time
+    #[test]
+    fn a_solid_player_shoots_fire_balls_that_kill_enemies() {
+        // A big player that is not solid shoots no fire balls
+        let mut app = play(&small_level());
+        let player = player_body(&mut app);
+        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
+        app.update();
+        press(&mut app, KeyCode::ShiftLeft);
+        assert_eq!(count::<FireBall>(&mut app), 0);
+
+        let mut app = fire_player();
+        assert_eq!(count::<WalkEnemy>(&mut app), 1);
+        press(&mut app, KeyCode::ShiftLeft);
+        assert_eq!(count::<FireBall>(&mut app), 1);
+        let ball = *app
+            .world_mut()
+            .query_filtered::<&Body, With<FireBall>>()
+            .single(app.world())
+            .unwrap();
+        // It moves forward, to the right, where the player looks at
+        assert!(ball.velocity.x > 0.0);
+        press(&mut app, KeyCode::ShiftLeft);
+        press(&mut app, KeyCode::ShiftLeft);
+        assert_eq!(count::<FireBall>(&mut app), 2);
+        // It bounces over the ground
+        let mut highest = f32::MIN;
+        let mut lowest = f32::MAX;
+        for _ in 0..30 {
+            app.update();
+            if let Some(ball) = app
+                .world_mut()
+                .query_filtered::<&Body, With<FireBall>>()
+                .iter(app.world())
+                .next()
+            {
+                highest = highest.max(ball.velocity.y);
+                lowest = lowest.min(ball.velocity.y);
+            }
+        }
+        assert!(highest > 0.0 && lowest < 0.0);
+        // It kills the walk_enemy, and disappears
+        for _ in 0..200 {
+            app.update();
+        }
+        assert_eq!(count::<WalkEnemy>(&mut app), 0);
+        assert!(count::<FireBall>(&mut app) < 2);
+    }
+
+    /// A fire ball disappears when it hits a wall, or leaves the level
+    #[test]
+    fn a_fire_ball_disappears_at_a_wall() {
+        let mut app = fire_player();
+        let player = player_body(&mut app);
+        let assets = app.world().resource::<GameAssets>().clone();
+        spawn_fire_ball(
+            &mut app.world_mut().commands(),
+            &assets,
+            player.position,
+            -1.0,
+        );
+        app.world_mut().flush();
+        // The player is at column 2: the ball goes left, out of the level
+        for _ in 0..100 {
+            app.update();
+        }
+        assert_eq!(count::<FireBall>(&mut app), 0);
     }
 
     /// Tests R10.7.3: when the player touches another fire flower, the fire flower disappears,
