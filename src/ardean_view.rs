@@ -972,10 +972,8 @@ mod tests {
         let level = empty_level();
         let near = (center_of(6, 5), Thing::MagicMushroom);
         let far = (center_of(8, 5), Thing::WalkEnemy);
-        assert_eq!(
-            color_seen(&level, &[far, near], center_of(4, 5), Vec2::X, 1000.0),
-            thing_color(Thing::MagicMushroom, Side::Vertical)
-        );
+        let seen = color_seen(&level, &[far, near], center_of(4, 5), Vec2::X, 1000.0).unwrap();
+        assert!(outline_colors(Thing::MagicMushroom).contains(&seen));
     }
 
     #[test]

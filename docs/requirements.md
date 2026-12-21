@@ -232,7 +232,7 @@ Requirements that are no longer needed are removed.
 - [x] R6.4: Like the player, the Magic Mushroom is colored in alternating reds, that move as if it is a tank track.
   It moves as the first power-up does in a famous platform game:
   to the right, turning around at walls and falling down
-- [ ] R6.12: The Magic Mushroom, `magic_mushroom.svg`, is the outline of a mushroom:
+- [x] R6.12: The Magic Mushroom, `magic_mushroom.svg`, is the outline of a mushroom:
   a round cap on a stem, of the same size as a block
 
 ### Fire flower

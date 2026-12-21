@@ -105,7 +105,8 @@ OUTLINES.update({
     # The tile that marks where the player starts
     "player_start": ("#c020c0", "#ff40ff", 16, 16, PLAYER_OUTLINE, False),
     "magic_mushroom": ("#d02020", "#ff3030", 16, 16,
-        "M5.5 1 L10.5 1 L9 7 L15 5.5 L15 10.5 L9 9 L10.5 15 L5.5 15 L7 9 L1 10.5 L1 5.5 L7 7 Z",
+        "M1 9.5 C1 4 4 1 8 1 C12 1 15 4 15 9.5 Q15 10.5 13.5 10.5 L11 10.5 L11.5 14 "
+        "Q11.5 15 10.5 15 L5.5 15 Q4.5 15 4.5 14 L5 10.5 L2.5 10.5 Q1 10.5 1 9.5 Z",
         True),
     "fire_flower": ("#ff3030", "#ffd000", 16, 16,
         "M8 1 Q11 0 12 2.5 Q14.5 3 13.5 5.5 Q12 7.5 9 7 L9 9 Q12 7.5 14 9 Q12 11.5 9 11 "
