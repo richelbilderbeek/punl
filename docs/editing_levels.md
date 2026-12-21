@@ -33,8 +33,8 @@ Every level ends with a row of 10 finish blocks, that the player can reach.
 - Each tile is 16 by 16 pixels
 - The **player start** tile (a person) is where the player starts
 - The **walk_enemy** tile is where an enemy starts.
-  The **shell_enemy**, **beetle_enemy**, **flying_shell_enemy** and **spike_enemy** tiles
-  are where those enemies start
+  The tiles of the other enemies, such as **shell_enemy** and **fire_bar_enemy**,
+  are where those enemies start. The **bullet_enemy** tile is a launcher of bullets
 - Standing on a **finish** tile (white) clears the level
 - A **question** block turns into a hard block when bumped from below
 - A **power-up block** looks like a question block, and gives a cross

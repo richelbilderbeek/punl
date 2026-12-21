@@ -178,9 +178,21 @@ Requirements that are no longer needed are removed.
     - [x] a spike_enemy walks, and cannot be jumped on
     - [x] they are in the same kinds of places as in a famous platform game:
       level 1 has a shell_enemy before the last stairs
-- [ ] The other enemies are in the levels, and behave as in a famous platform game:
-  fish_enemy, squid_enemy, bullet_enemy, lava_ball_enemy, fire_bar_enemy,
-  hammer_enemy, cloud_enemy (that throws spike_enemies) and boss_enemy
+- [x] The fish_enemy, squid_enemy, bullet_enemy, lava_ball_enemy and fire_bar_enemy
+  are in the levels, each with a tile to mark where it starts,
+  and behave as in a famous platform game:
+    - [x] a fish_enemy leaps out from below in an arc, again and again,
+      for example from under the bridges. It can be jumped on
+    - [x] a squid_enemy sinks slowly, then darts up towards the player.
+      It cannot be jumped on
+    - [x] the tile of a bullet_enemy is a launcher, that shoots bullets at the player
+      every few seconds. A bullet flies straight, and can be jumped on
+    - [x] a lava_ball_enemy jumps out of a pit in a castle, and falls back.
+      It cannot be jumped on or killed
+    - [x] a fire_bar_enemy is a bar of fire balls that turns around its middle,
+      in castles. It cannot be jumped on or killed
+- [ ] The hammer_enemy, cloud_enemy (that throws spike_enemies) and boss_enemy
+  are in the levels, and behave as in a famous platform game
 - [x] Every pipe with an enemy has a plant_enemy, that behaves as in a famous platform game:
   it hides in its pipe for 2 seconds, rises out of it in 1 second, stays up for 1 second,
   then goes back. It does not come out while the player is next to or on its pipe.

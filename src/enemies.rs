@@ -187,7 +187,11 @@ impl Enemy {
 
     /// The centers of the fire balls of a fire bar, that turns around a center
     pub fn fire_balls(&self, center: Vec2) -> Vec<Vec2> {
-        todo!()
+        (0..FIRE_BALLS)
+            .map(|ball| {
+                center + Vec2::from_angle(self.angle) * (ball as f32 + 0.5) * FIRE_BALL_DISTANCE
+            })
+            .collect()
     }
 
     /// The parts of the enemy that touch the player: one body, or the fire balls of a fire bar
@@ -366,7 +370,70 @@ fn move_enemies(
 /// Move an enemy that does not walk: apart from a squid, it moves through the level,
 /// not touching its tiles
 fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level, seconds: f32) {
-    todo!()
+    let towards_player = if player.position.x >= body.position.x {
+        1.0
+    } else {
+        -1.0
+    };
+    enemy.seconds += seconds;
+    match enemy.kind {
+        EnemyKind::Fish => {
+            if body.position.y < DEATH_HEIGHT {
+                // Wait below the level, then leap again from the start
+                body.velocity = Vec2::ZERO;
+                if enemy.seconds >= FISH_WAIT_SECONDS {
+                    enemy.seconds = 0.0;
+                    body.position = enemy.start;
+                    body.velocity = Vec2::new(towards_player * FISH_LEAP.x, FISH_LEAP.y);
+                }
+                return;
+            }
+            if body.velocity == Vec2::ZERO {
+                // The first leap
+                body.velocity = Vec2::new(towards_player * FISH_LEAP.x, FISH_LEAP.y);
+            }
+            body.velocity.y += crate::physics::GRAVITY * seconds;
+            enemy.seconds = 0.0;
+        }
+        EnemyKind::Squid => {
+            if enemy.seconds >= SQUID_SINK_SECONDS + SQUID_DART_SECONDS {
+                enemy.seconds = 0.0;
+            }
+            body.velocity = if enemy.seconds < SQUID_SINK_SECONDS {
+                SQUID_SINK
+            } else {
+                Vec2::new(towards_player * SQUID_DART.x, SQUID_DART.y)
+            };
+            // A squid does not go through the level
+            step(body, level, seconds);
+            return;
+        }
+        EnemyKind::Bullet => {
+            body.velocity = Vec2::new(enemy.direction * BULLET_SPEED, 0.0);
+        }
+        EnemyKind::LavaBall => {
+            if body.position.y <= enemy.start.y && body.velocity.y <= 0.0 {
+                // Wait in the pit, then jump again
+                body.position = enemy.start;
+                body.velocity = Vec2::ZERO;
+                if enemy.seconds >= LAVA_BALL_SECONDS {
+                    enemy.seconds = 0.0;
+                    body.velocity.y = LAVA_BALL_JUMP;
+                } else {
+                    return;
+                }
+            }
+            body.velocity.y += crate::physics::GRAVITY * seconds;
+        }
+        _ => {
+            // A fire bar turns clockwise
+            enemy.angle -= FIRE_BAR_TURN * seconds;
+            let middle = enemy.fire_balls(enemy.start);
+            body.position = (middle[0] + middle[FIRE_BALLS - 1]) / 2.0;
+            return;
+        }
+    }
+    body.position += body.velocity * seconds;
 }
 
 /// Launchers shoot a bullet at the player every few seconds,
@@ -378,7 +445,39 @@ fn launch_bullets(
     players: Query<&Body, With<Player>>,
     mut launchers: Query<(&mut Launcher, &Transform)>,
 ) {
-    todo!()
+    for player in &players {
+        for (mut launcher, transform) in &mut launchers {
+            let position = transform.translation.truncate();
+            let distance = (player.position.x - position.x).abs();
+            if distance >= ACTIVATION_DISTANCE || distance < 2.0 * TILE_SIZE {
+                continue;
+            }
+            launcher.seconds += time.delta_secs().min(MAX_DELTA_SECONDS);
+            if launcher.seconds < BULLET_SECONDS {
+                continue;
+            }
+            launcher.seconds = 0.0;
+            let mut enemy = Enemy::new(EnemyKind::Bullet);
+            enemy.start = position;
+            enemy.direction = if player.position.x >= position.x {
+                1.0
+            } else {
+                -1.0
+            };
+            commands.spawn((
+                DespawnOnExit(AppState::Playing),
+                Body::new(position, size(&enemy)),
+                Sprite {
+                    image: image(&assets, &enemy),
+                    custom_size: Some(size(&enemy)),
+                    flip_x: enemy.direction > 0.0,
+                    ..default()
+                },
+                Transform::from_translation(position.extend(1.0)),
+                enemy,
+            ));
+        }
+    }
 }
 
 /// A fire bar is drawn turned, a lava ball is only shown when it jumps
