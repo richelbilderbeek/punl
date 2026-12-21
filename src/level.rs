@@ -231,7 +231,7 @@ impl Level {
         Ok(level)
     }
 
-    /// The level as a Tiled map, using the tileset image `tileset.svg`
+    /// The level as a Tiled map, using the tileset image for level design, `tileset_design.svg`
     pub fn to_tmx(&self) -> String {
         let tile_count = Tile::ALL.len() - 1;
         let rows: Vec<String> = (0..self.height)
@@ -246,7 +246,7 @@ impl Level {
             r#"<?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="{width}" height="{height}" tilewidth="16" tileheight="16" infinite="0" nextlayerid="2" nextobjectid="1">
  <tileset firstgid="1" name="tileset" tilewidth="16" tileheight="16" tilecount="{tile_count}" columns="{tile_count}">
-  <image source="tileset.svg" width="{image_width}" height="16"/>
+  <image source="tileset_design.svg" width="{image_width}" height="16"/>
  </tileset>
  <layer id="1" name="level" width="{width}" height="{height}">
   <data encoding="csv">

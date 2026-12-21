@@ -469,6 +469,35 @@ def enemy_tile(name):
 TILES.extend(enemy_tile(name) for name in ENEMY_TILES)
 
 
+# In level design, with Tiled, tiles show what they will be in the game:
+# blocks are filled in, and every kind of question block has its own letter.
+# The game itself only uses the outlines, of tileset.svg
+DESIGN_FILLED = [
+    "ground", "brick", "hard_block", "pipe_top_left", "pipe_top_right", "pipe_left", "pipe_right",
+    "enemy_pipe_top_left", "enemy_pipe_top_right", "enemy_pipe_left", "enemy_pipe_right", "finish",
+]
+DESIGN_LETTERS = {
+    "question": "?",
+    "power_up_block": "P",
+    "star_block": "S",
+    "extra_life_block": "+1",
+}
+
+
+def design_tile(name, color, shapes):
+    """A tile for level design: its outline, with information inside"""
+    inside = ""
+    if name in DESIGN_FILLED:
+        inside += f'<rect x="1" y="1" width="14" height="14" fill="{color}" fill-opacity="0.4" stroke="none"/>'
+    if name in DESIGN_LETTERS:
+        size = 9 if len(DESIGN_LETTERS[name]) == 1 else 7
+        inside += (
+            f'<text x="8" y="12" font-family="sans-serif" font-weight="bold" font-size="{size}" '
+            f'text-anchor="middle" fill="{color}" stroke="none">{DESIGN_LETTERS[name]}</text>'
+        )
+    return inside + shapes
+
+
 def write(path, text):
     with open(path, "w") as file:
         file.write(text)
@@ -482,6 +511,11 @@ def main():
     cross = svg(SIZE, SIZE, with_track(CROSS))
     walk_enemy = svg(SIZE, SIZE, group(WALK_ENEMY_COLOR, WALK_ENEMY))
     write("assets/levels/tileset.svg", svg(SIZE * len(TILES), SIZE, tiles))
+    design_tiles = "\n".join(
+        group(color, design_tile(name, color, shapes), index * SIZE, name)
+        for index, (name, color, shapes) in enumerate(TILES)
+    )
+    write("assets/levels/tileset_design.svg", svg(SIZE * len(TILES), SIZE, design_tiles))
     write("assets/sprites/player_1.svg", player_1)
     write("assets/sprites/player_2.svg", player_2)
     write("assets/sprites/walk_enemy.svg", walk_enemy)

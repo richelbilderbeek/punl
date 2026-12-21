@@ -121,7 +121,7 @@ class Level:
             'nextlayerid="2" nextobjectid="1">\n'
             f' <tileset firstgid="1" name="tileset" tilewidth="16" tileheight="16" '
             f'tilecount="{tile_count}" columns="{tile_count}">\n'
-            f'  <image source="tileset.svg" width="{16 * tile_count}" height="16"/>\n'
+            f'  <image source="tileset_design.svg" width="{16 * tile_count}" height="16"/>\n'
             ' </tileset>\n'
             f' <layer id="1" name="level" width="{self.width}" height="{self.height}">\n'
             '  <data encoding="csv">\n'
