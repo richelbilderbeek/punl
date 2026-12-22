@@ -37,7 +37,8 @@ QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 9, 10, 11
 FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 12, 13, 14, 15
 LAVA, WATER, PIT_EDGE, PLANT_ENEMY, BALAT_SRAR = 16, 17, 18, 19, 20
 FORWARD_FLOATER, DOWNWARD_FLOATER, UPWARDS_FLOATER, AGGRESSIVE_FLOATER = 21, 22, 23, 24
-TILE_COUNT = 24
+CLOSED_DOOR_STAIRS, CLOSED_DOOR = 25, 26
+TILE_COUNT = 26
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -268,6 +269,16 @@ def build(number):
         column = min(candidates, key=lambda column: abs(column - wish))
         level.set(column, tops[column], block)
         take(column - 1, column + 1)
+    # Closed doors, that mark houses, in the ground, between two regular ground blocks:
+    # the first and the last level are in cities, the second and the one-but-last have some houses
+    houses = {1: 10, 2: 5, len(LEVELS) + 1: 10, len(LEVELS): 5}.get(number, 0)
+    for _ in range(houses):
+        candidates = places(2, 1)
+        assert candidates, f"No room for a closed door in level {number}"
+        column = rng.choice(candidates)
+        level.set(column, tops[column], CLOSED_DOOR_STAIRS)
+        level.set(column + 1, tops[column], CLOSED_DOOR)
+        take(column - 1, column + 2)
     # Plants, in their block in the ground, between two regular ground blocks
     for _ in range(wanted[PLANT_ENEMY]):
         candidates = places(1, 1)

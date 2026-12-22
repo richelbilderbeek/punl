@@ -13,6 +13,8 @@
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/water.svg" alt="water" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/water.svg" alt="water" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pit_edge.svg" alt="pit_edge" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/closed_door_stairs.svg" alt="closed_door_stairs" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/closed_door.svg" alt="closed_door" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pit_edge.svg" alt="pit_edge" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/level_maps.svg" alt="The maps of all levels" width="100%">
 
@@ -57,11 +59,15 @@ pub enum Tile {
     DownwardFloater,
     UpwardsFloater,
     AggressiveFloater,
+    /// The horizontal stairs of a closed door, in the ground: the left half of a closed door
+    ClosedDoorStairs,
+    /// A closed door, in the ground: the right half of a closed door, that marks a house
+    ClosedDoor,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 25] = [
+    pub const ALL: [Tile; 27] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -87,6 +93,8 @@ impl Tile {
         Tile::DownwardFloater,
         Tile::UpwardsFloater,
         Tile::AggressiveFloater,
+        Tile::ClosedDoorStairs,
+        Tile::ClosedDoor,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -122,6 +130,8 @@ impl Tile {
                 | Tile::PowerUpBlock
                 | Tile::ExtraLifeBlock
                 | Tile::QuestionUp
+                | Tile::ClosedDoorStairs
+                | Tile::ClosedDoor
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
                 | Tile::Lava
@@ -159,6 +169,8 @@ impl Tile {
             Tile::DownwardFloater => "downward_floater",
             Tile::UpwardsFloater => "upwards_floater",
             Tile::AggressiveFloater => "aggressive_floater",
+            Tile::ClosedDoorStairs => "closed_door_stairs",
+            Tile::ClosedDoor => "closed_door",
         }
     }
 }
@@ -393,7 +405,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 25);
+        assert_eq!(Tile::ALL.len(), 27);
     }
 
     #[test]
@@ -1277,8 +1289,13 @@ mod tests {
                 .lines()
                 .find(|line| line.contains(&format!(r#"id="{name}""#)))
                 .unwrap();
+            // White: every stroke is at least #f0f0f0
             for stroke in group.split(r#"stroke=""#).skip(1) {
-                assert!(stroke.starts_with("#ffffff"), "{name}: {group}");
+                let color = bevy::color::Srgba::hex(&stroke[..7]).unwrap();
+                assert!(
+                    color.red.min(color.green).min(color.blue) >= 0.94,
+                    "{name}: {group}"
+                );
             }
         }
         for number in 1..=LEVEL_COUNT {

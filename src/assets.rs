@@ -293,6 +293,8 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
                 | Tile::PlantEnemy
                 | Tile::Lava
                 | Tile::Finish
+                | Tile::ClosedDoorStairs
+                | Tile::ClosedDoor
         )
     };
     GroundEdges {
