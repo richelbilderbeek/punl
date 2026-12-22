@@ -777,7 +777,7 @@ mod tests {
         let enemy = center_of(6, 5);
         for thing in [
             Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
-            Thing::Walker(crate::walkers::WalkerKind::Aggressive, true),
+            Thing::Walker(crate::walkers::WalkerKind::Upwards, true),
             Thing::Enemy(crate::enemies::EnemyKind::Boss),
             Thing::Thrown(crate::enemies::Thrown::BossFire),
         ] {
