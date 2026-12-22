@@ -9,6 +9,7 @@
 - assets/music/game_over.ogg: 5 seconds of sad music, for the 'Game Over' screen
 - assets/sounds/stomp.ogg: a short sound for when the player jumps on an enemy
 - assets/sounds/pling.ogg: a short pling for when developer mode is turned on
+- assets/sounds/flashbang.ogg: a bang, for when a flashbang is triggered
 - assets/music/level_cleared.ogg: a 5 second happy song for when a level is cleared
 - assets/music/game_won.ogg: a 10 second happy song for when the game is won
 
@@ -250,6 +251,17 @@ def pling_sound():
     return tone * np.exp(-t * 7) * envelope(len(t)) * 0.5
 
 
+
+def flashbang_sound():
+    """A bang: a burst of noise that fades out, with a high ringing tone"""
+    duration = 1.0
+    t = np.arange(int(duration * SAMPLE_RATE)) / SAMPLE_RATE
+    random = np.random.default_rng(3)
+    bang = random.uniform(-1.0, 1.0, len(t)) * np.exp(-t * 12)
+    ringing = 0.3 * np.sin(2 * np.pi * 3000 * t) * np.exp(-t * 3)
+    return (bang + ringing) * envelope(len(t)) * 0.7
+
+
 GAME_OVER_MELODY = [("C5", 3), ("G4", 3), ("E4", 2), ("A4", 2), ("B4", 2), ("A4", 2), ("G#4", 2), ("A#4", 2),
                     ("G#4", 2), ("G4", 1), ("F4", 1), ("G4", 3), ("R", 2)]
 GAME_OVER_BASS = [("C3", 8), ("F2", 8), ("C3", 6), ("G2", 3), ("C2", 2)]
@@ -341,6 +353,7 @@ def main():
     write_ogg(stomp_sound(), "assets/sounds/stomp.ogg")
     write_ogg(extra_life_sound(), "assets/sounds/extra_life.ogg")
     write_ogg(pling_sound(), "assets/sounds/pling.ogg")
+    write_ogg(flashbang_sound(), "assets/sounds/flashbang.ogg")
     for name, (base, wave, notes, duration, wobble, slide) in ENEMY_SOUNDS.items():
         write_ogg(enemy_sound(base, wave, notes, duration, wobble, slide), f"assets/sounds/{name}.ogg")
     write_ogg(game_over_song(), "assets/music/game_over.ogg")

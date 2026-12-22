@@ -243,6 +243,9 @@ Developer mode is for the developers of the game, to test it.
 - [x] R10.9: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
   When a flashbang is triggered, the 2D view is shown for 3 seconds.
   Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
+    - [x] R10.9.1: when a flashbang is triggered, a sound is played and the screen flashes white,
+      after which the 2D view is shown. The 2D view fades away gradually, during the 3 seconds
+    - [x] R10.9.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
 - [x] R10.10: In Beginner mode, the number of flashbangs of the player is shown
   at the bottom right of the game screen, as the lives are: their number, an 'x'
   and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown

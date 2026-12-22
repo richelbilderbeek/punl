@@ -58,9 +58,17 @@ pub struct FlashbangTime(pub f32);
 #[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
 pub struct FlashbangShown(pub bool);
 
-/// Marks the sound played when the player takes a flashbang
+/// Marks the sound played when the player takes or triggers a flashbang
 #[derive(Component)]
 pub struct FlashbangSound;
+
+/// How long the white flash of a flashbang lasts, in seconds
+pub const FLASH_SECONDS: f32 = 0.3;
+
+/// The white flash over the whole screen when a flashbang is triggered,
+/// and how long it still lasts, in seconds
+#[derive(Component, Debug)]
+pub struct FlashbangFlash(pub f32);
 
 pub struct FlashbangPlugin;
 
@@ -75,6 +83,8 @@ impl Plugin for FlashbangPlugin {
                 (
                     hold_space_for_flashbang.run_if(resource_exists::<Players>),
                     show_flashbang,
+                    fade_flash,
+                    fade_two_d_view,
                     pick_up_flashbangs
                         .run_if(in_state(AppState::Playing))
                         .run_if(resource_exists::<Players>),
@@ -89,6 +99,8 @@ impl Plugin for FlashbangPlugin {
 
 /// Holding Space for 3 seconds triggers a flashbang, if the player has one
 fn hold_space_for_flashbang(
+    mut commands: Commands,
+    asset_server: Option<Res<AssetServer>>,
     time: Res<Time>,
     keys: Res<ButtonInput<KeyCode>>,
     mode: Res<GameMode>,
@@ -108,6 +120,27 @@ fn hold_space_for_flashbang(
             let current = players.current;
             players.flashbangs[current] -= 1;
             flashbang_time.0 = FLASHBANG_SECONDS;
+            // A bang and a white flash
+            commands.spawn((
+                FlashbangFlash(FLASH_SECONDS),
+                Node {
+                    position_type: PositionType::Absolute,
+                    left: px(0),
+                    top: px(0),
+                    width: percent(100),
+                    height: percent(100),
+                    ..default()
+                },
+                BackgroundColor(Color::WHITE),
+                GlobalZIndex(i32::MAX - 1),
+            ));
+            if let Some(asset_server) = &asset_server {
+                commands.spawn((
+                    FlashbangSound,
+                    AudioPlayer::<AudioSource>::new(asset_server.load("sounds/flashbang.ogg")),
+                    PlaybackSettings::DESPAWN,
+                ));
+            }
         }
     }
 }
@@ -122,6 +155,49 @@ fn show_flashbang(
     let now = flashbang_time.0 > 0.0;
     if shown.0 != now {
         shown.0 = now;
+    }
+}
+
+/// The white flash fades away quickly
+fn fade_flash(
+    mut commands: Commands,
+    time: Res<Time>,
+    mut flashes: Query<(Entity, &mut FlashbangFlash, &mut BackgroundColor)>,
+) {
+    for (entity, mut flash, mut color) in &mut flashes {
+        flash.0 -= time.delta_secs();
+        if flash.0 <= 0.0 {
+            commands.entity(entity).try_despawn();
+        } else {
+            color.0 = Color::WHITE.with_alpha(flash.0 / FLASH_SECONDS);
+        }
+    }
+}
+
+/// After a flashbang, the 2D view fades away gradually.
+/// When it is gone, its sprites are drawn fully again, for when the 2D view is shown otherwise
+fn fade_two_d_view(
+    flashbang_time: Res<FlashbangTime>,
+    two_d_view: Option<Res<crate::developer::TwoDView>>,
+    views: Query<&Children, With<crate::game::RegularView>>,
+    mut sprites: Query<&mut Sprite>,
+    mut faded: Local<bool>,
+) {
+    let alpha = if flashbang_time.0 > 0.0 && !two_d_view.is_some_and(|view| view.0) {
+        flashbang_time.0 / FLASHBANG_SECONDS
+    } else {
+        1.0
+    };
+    if alpha >= 1.0 && !*faded {
+        return;
+    }
+    *faded = alpha < 1.0;
+    for children in &views {
+        for child in children.iter() {
+            if let Ok(mut sprite) = sprites.get_mut(child) {
+                sprite.color.set_alpha(alpha);
+            }
+        }
     }
 }
 
@@ -356,6 +432,67 @@ mod tests {
         let mut app = test_app();
         hold_space(&mut app, 151);
         assert!(shown(&app));
+    }
+
+    /// Tests R10.9.1: when a flashbang is triggered, a sound is played and the screen flashes white,
+    /// after which the 2D view is shown. The 2D view fades away gradually, during the 3 seconds
+    #[test]
+    fn a_flashbang_flashes_white_and_the_two_d_view_fades_away() {
+        let mut app = play();
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..151 {
+            app.update();
+        }
+        release(&mut app, KeyCode::Space);
+        assert!(shown(&app));
+        assert_eq!(count::<FlashbangSound>(&mut app), 1);
+        assert_eq!(count::<FlashbangFlash>(&mut app), 1);
+        let flash_alpha = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&BackgroundColor, With<FlashbangFlash>>()
+                .single(app.world())
+                .unwrap()
+                .0
+                .alpha()
+        };
+        let first = flash_alpha(&mut app);
+        app.update();
+        assert!(flash_alpha(&mut app) < first);
+        // The flash is gone soon
+        for _ in 0..30 {
+            app.update();
+        }
+        assert_eq!(count::<FlashbangFlash>(&mut app), 0);
+        // The tiles of the 2D view fade away
+        let tile_alpha = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&Sprite, With<crate::assets::TileCell>>()
+                .iter(app.world())
+                .map(|sprite| sprite.color.alpha())
+                .fold(0.0, f32::max)
+        };
+        let early = tile_alpha(&mut app);
+        for _ in 0..50 {
+            app.update();
+        }
+        let later = tile_alpha(&mut app);
+        assert!(later < early, "{later} {early}");
+        assert!(later > 0.0);
+        // After the flashbang, the tiles are drawn fully again, for when the 2D view is shown
+        for _ in 0..100 {
+            app.update();
+        }
+        assert!((tile_alpha(&mut app) - 1.0).abs() < 0.001);
+    }
+
+    /// Tests R10.9.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
+    #[test]
+    fn a_flashbang_can_be_triggered_in_the_about_screen() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::About);
+        hold_space(&mut app, 151);
+        assert!(shown(&app));
+        assert_eq!(state(&app), AppState::About);
     }
 
     /// Tests R5.8: F6 gives the player an extra flashbang
