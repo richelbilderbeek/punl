@@ -665,6 +665,47 @@ mod tests {
         );
     }
 
+    /// Tests R9.11.1: a `walk_enemy` is the outline of half a circle, with the flat side at its bottom
+    #[test]
+    fn a_walk_enemy_is_half_a_circle_with_the_flat_side_at_its_bottom() {
+        let svg = std::fs::read_to_string("assets/sprites/walk_enemy.svg").unwrap();
+        // Half as high as it is wide
+        assert!(svg.contains(r#"width="16" height="8""#));
+        // The points of the outline are on half a circle, or on its flat bottom
+        let center = Vec2::new(8.0, 7.75);
+        let mut on_bottom = 0;
+        for path in svg.split(r#" d=""#).skip(1) {
+            let path = path.split('"').next().unwrap();
+            let numbers: Vec<f32> = path
+                .split(|c: char| c.is_ascii_alphabetic() || c.is_whitespace())
+                .filter(|part| !part.is_empty())
+                .map(|part| part.parse().unwrap())
+                .collect();
+            for point in numbers.chunks(2) {
+                let point = Vec2::new(point[0], point[1]);
+                if (point.y - center.y).abs() < 0.01 {
+                    on_bottom += 1;
+                } else {
+                    assert!((point.distance(center) - 7.25).abs() < 0.3, "{point}");
+                }
+            }
+        }
+        assert!(on_bottom >= 2);
+        // Its body is as big as its sprite
+        let mut level = crate::game::tests_support::flat_level();
+        level.set_tile(6, 12, crate::level::Tile::WalkEnemy);
+        let mut app = test_app();
+        let path = crate::test_utils::temp_level_path("half_circle");
+        level.save(&path).unwrap();
+        app.insert_resource(crate::game::LevelPath(path));
+        crate::test_utils::go_to(&mut app, crate::app_state::AppState::Playing);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&crate::physics::Body, With<crate::game::WalkEnemy>>();
+        let body = query.single(app.world()).unwrap();
+        assert_eq!(body.size, Vec2::new(16.0, 8.0));
+    }
+
     #[test]
     fn walk_enemy_is_purple_darker_vertically_and_darker_than_blocks() {
         let svg = std::fs::read_to_string("assets/sprites/walk_enemy.svg").unwrap();
