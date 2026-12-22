@@ -527,7 +527,7 @@ The maps of all levels, from level 1 at the top:
   This tileset for level design is `tileset_design.svg`; the game itself only uses outlines
 - [x] R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
-- [ ] R11.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
+- [x] R11.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
   on a balloon at a height that (1) is low enough so that the player can pounce into it by jumping,
   (2) is high enough so that the player cannot jump on top of the block.
   This is: a floating block has a balloon directly above it,
@@ -539,7 +539,7 @@ The maps of all levels, from level 1 at the top:
 - [x] R11.9: A level never has more than 30 floating blocks
 - [x] R11.10: Floating blocks may touch each other horizontally
 - [x] R11.11: There is never a floating block above a floating block
-- [ ] R11.12: The left side of a gap is never higher than its right side,
+- [x] R11.12: The left side of a gap is never higher than its right side,
   so that players can see the gaps. A gap is a stretch of columns without any blocks
 
 ## 12. Music and sound

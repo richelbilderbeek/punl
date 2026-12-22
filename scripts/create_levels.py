@@ -515,6 +515,11 @@ def floating_place(level, column):
     # The balloon, the block and the space below it are free
     if any(level.get(column, above) not in (EMPTY,) + tuple(ENEMY_TILES) for above in range(row - 2, ground)):
         return None
+    # No walkable tile in the 4 rows below it, also not up to two columns to its side,
+    # from where the player could jump on top of it
+    if any(is_solid(level, side, below)
+           for side in range(column - 2, column + 3) for below in range(row + 1, row + 1 + FLOATING_GAP)):
+        return None
     # The block does not touch the blocks next to it, apart from other floating blocks
     for side in (column - 1, column + 1):
         if is_solid(level, side, row) and level.get(side, row - 1) != BALLOON_BOTTOM:
@@ -522,9 +527,28 @@ def floating_place(level, column):
     return row
 
 
-def float_blocks_on_balloons(level, rng):
-    """No free-floating ceilings: every floating block hangs on a balloon, 4 tiles above the
-    ground. Floating blocks that the player cannot bump, such as ceilings, are removed"""
+def raise_right_sides_of_gaps(level):
+    """The left side of a gap is never higher than its right side, so that players can see the gaps.
+    Where it is, the right side is raised up to the height of the left side"""
+    column = 1
+    while column < level.width - 1:
+        if ground_below(level, column) is not None or ground_below(level, column - 1) is None:
+            column += 1
+            continue
+        end = column
+        while end < level.width and ground_below(level, end) is None:
+            end += 1
+        left, right = ground_below(level, column - 1), ground_below(level, end)
+        if left < right:
+            tile = level.get(end, right)
+            for row in range(left, right):
+                level.set(end, row, tile)
+        column = end + 1
+
+
+def remove_floating_blocks(level):
+    """Remove the floating blocks, and return the most valuable block of each column.
+    Floating blocks that the player cannot bump, such as ceilings, are not returned"""
     removed = {}
     for column, row in floating_blocks(level):
         tile = level.get(column, row)
@@ -533,6 +557,12 @@ def float_blocks_on_balloons(level, rng):
         if tile in VALUE and (tile != BRICK or row >= 6):
             if VALUE[tile] > VALUE.get(removed.get(column), 0):
                 removed[column] = tile
+    return removed
+
+
+def float_blocks_on_balloons(level, removed, rng):
+    """No free-floating ceilings: every floating block hangs on a balloon, 4 tiles above the
+    ground below it. The blocks that were removed are put back first"""
     # The most valuable blocks first, from left to right
     wanted = sorted(removed.items(), key=lambda item: (-VALUE[item[1]], item[0]))
     placed = 0
@@ -649,7 +679,9 @@ def carve_pit(level, rng):
             for near in (column, column + 1)
             for row in range(0, GROUND_ROW)
         ) and all(level.get(near, row) in (GROUND, HARD_BLOCK)
-                  for near in (column, column + 1) for row in range(GROUND_ROW, level.height)):
+                  for near in (column, column + 1) for row in range(GROUND_ROW, level.height)) \
+                and ground_below(level, column - 1) >= ground_below(level, column + 2):
+            # The left side of the pit is not higher than its right side
             candidates.append(column)
     if not candidates:
         return False
@@ -670,7 +702,11 @@ def build_pipe(level, rng):
             continue
         if all(level.get(near, row) == EMPTY
                for near in range(column - 1, column + 3) for row in range(0, ground)
-               if 0 <= near < level.width):
+               if 0 <= near < level.width) and not any(
+            level.get(near, row) == BALLOON_BOTTOM
+            for near in range(column - 2, column + 4) for row in range(level.height)
+            if 0 <= near < level.width
+        ):
             candidates.append((column, ground))
     if not candidates:
         return False
@@ -721,16 +757,17 @@ def wanted_enemies(number, rng):
     return wanted
 
 
-def put_enemies(level, number, rng):
-    """Keep the enemies that are already in the level where possible,
-    and add or remove enemies until each type has the number it should have"""
-    wanted = wanted_enemies(number, rng)
+def put_enemies(level, number, wanted, kinds, rng):
+    """Keep the enemies of these kinds that are already in the level where possible,
+    and add or remove enemies until each kind has the number it should have"""
     for kind, places in enemies_of(level).items():
+        if kind not in kinds:
+            continue
         rng.shuffle(places)
         for column, row in places[wanted[kind]:]:
             remove_enemy(level, kind, column, row)
     # The enemies that are hardest to place first
-    for kind in sorted(ENEMY_ORDER, key=lambda kind: ["pipe", "pit", "sky", "air", "stand"].index(PLACE[kind])):
+    for kind in sorted(kinds, key=lambda kind: ["pipe", "pit", "sky", "air", "stand"].index(PLACE[kind])):
         while len(enemies_of(level)[kind]) < wanted[kind]:
             if not add_enemy(level, kind, rng):
                 raise RuntimeError(f"No room for enemy {kind} in level {number}")
@@ -739,8 +776,13 @@ def put_enemies(level, number, rng):
 def finish_level(level, number):
     """Make a level follow the rules for blocks and enemies"""
     rng = random.Random(1000 + number)
-    float_blocks_on_balloons(level, rng)
-    put_enemies(level, number, rng)
+    raise_right_sides_of_gaps(level)
+    wanted = wanted_enemies(number, rng)
+    # Plants first, as their pipes change the level, then the floating blocks, then the other enemies
+    removed = remove_floating_blocks(level)
+    put_enemies(level, number, wanted, [PLANT], rng)
+    float_blocks_on_balloons(level, removed, rng)
+    put_enemies(level, number, wanted, [kind for kind in ENEMY_ORDER if kind != PLANT], rng)
 
 
 # The length of level 1, in blocks, before the finish

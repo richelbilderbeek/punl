@@ -881,8 +881,13 @@ mod tests {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             let height = level.height() as i32;
-            // The highest row with a block in a column, if any
-            let top = |column: i32| (0..height).find(|&row| level.tile(column, row).is_solid());
+            let floating = floating_blocks(&level);
+            // The highest row with a block in a column, if any, apart from floating blocks
+            let top = |column: i32| {
+                (0..height).find(|&row| {
+                    level.tile(column, row).is_solid() && !floating.contains(&(column, row))
+                })
+            };
             let mut gaps = 0;
             for column in 1..level.width() as i32 - 1 {
                 if top(column).is_some() || top(column - 1).is_none() {
