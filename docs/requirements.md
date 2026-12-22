@@ -448,6 +448,8 @@ The maps of all levels, from level 1 at the top:
   All levels are 200 blocks wide
 - [x] R11.3: Every level ends with a vertical wall of white finish blocks, at the right,
   one block wide. A finish block is only a white vertical line at its left side, not a square.
+  The wall goes from the top to the bottom of the level, so that the top line of the ground
+  stops where the line of the finish blocks starts
   The player that touches the wall from the side clears the level
 - [x] R11.4: The levels are stored in Tiled maps, read with the
   [`tiled` crate](https://docs.rs/tiled/latest/tiled/)

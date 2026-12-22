@@ -594,7 +594,9 @@ mod tests {
     }
 
     /// Tests R11.3: Every level ends with a vertical wall of white finish blocks, at the right,
-    /// one block wide. A finish block is only a white vertical line at its left side, not a square
+    /// one block wide. A finish block is only a white vertical line at its left side, not a square.
+    /// The wall goes from the top to the bottom of the level, so that the top line of the ground
+    /// stops where the line of the finish blocks starts
     #[test]
     fn every_level_ends_with_a_wall_of_finish_blocks_the_player_can_reach() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -609,10 +611,13 @@ mod tests {
             let level = Level::load(level_path(number)).unwrap();
             assert_eq!(level.find(Tile::PlayerStart).len(), 1, "level {number}");
             let last = level.width() as i32 - 1;
-            // A wall from the top of the level down to the ground
-            for row in 0..ground_top(&level, last) {
+            // A wall from the top to the bottom of the level, so that the ground stops at it
+            for row in 0..level.height() as i32 {
                 assert_eq!(level.tile(last, row), Tile::Finish, "level {number}");
             }
+            // The ground before it has no line at its right side
+            let edges = crate::assets::ground_edges(&level, last - 1, ground_top(&level, last - 1));
+            assert!(!edges.right, "level {number}");
             let finish = level.find(Tile::Finish);
             let first = finish.iter().map(|&(column, _)| column).min().unwrap() as i32;
             // One block wide
