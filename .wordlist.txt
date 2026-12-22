@@ -61,3 +61,5 @@ toc
 westwards
 xd
 xvfb
+walkable
+profiler

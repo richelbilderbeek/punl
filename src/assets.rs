@@ -459,6 +459,9 @@ mod tests {
         // Below the hill, inside the ground, and at the sides and the bottom of the level: no lines
         assert_eq!(ground_edges(&level, 2, 2), GroundEdges::default());
         assert_eq!(ground_edges(&level, 0, 3), GroundEdges::default());
+        // Above the level is no ground
+        level.set_tile(4, 0, Tile::Ground);
+        assert!(ground_edges(&level, 4, 0).top);
         // Each kind of ground block has its own image
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         for index in 0..16 {

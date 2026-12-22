@@ -1523,7 +1523,7 @@ mod tests {
             .skip(1)
             .map(|rest| &rest[..6])
             .collect();
-        assert!(!colors.is_empty());
+        assert_ne!(colors, [] as [&str; 0]);
         for color in colors {
             let brightness: u32 = (0..3)
                 .map(|i| u32::from_str_radix(&color[2 * i..2 * i + 2], 16).unwrap())
@@ -1595,6 +1595,19 @@ mod tests {
             went_right |= fish.velocity.x > 0.0;
         }
         assert!(went_right);
+        // A fish that flies into the shell from its right side goes back to the right
+        let shell = enemy_of(&mut app, EnemyKind::Shell).1;
+        let mut query = app.world_mut().query::<(&Enemy, &mut Body)>();
+        for (enemy, mut body) in query.iter_mut(app.world_mut()) {
+            if enemy.kind == EnemyKind::Fish {
+                body.position = shell.position + Vec2::new(TILE_SIZE * 0.75, 0.0);
+                body.velocity = Vec2::new(-100.0, 0.0);
+            }
+        }
+        app.update();
+        let fish = enemy_of(&mut app, EnemyKind::Fish).1;
+        assert!(!fish.overlaps(&enemy_of(&mut app, EnemyKind::Shell).1));
+        assert!(fish.velocity.x > 0.0);
     }
 
     /// Tests R9.20: a `squid_enemy` sinks slowly, then darts up towards the player
