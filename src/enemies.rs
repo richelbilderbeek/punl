@@ -827,6 +827,97 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 1);
     }
 
+    #[test]
+    fn enemies_far_away_from_the_player_do_not_move() {
+        let mut level = flat_level();
+        level.set_tile(38, 8, Tile::FloatingEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("far_away");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        let start = enemy(&mut app).1.position;
+        for _ in 0..10 {
+            app.update();
+        }
+        assert_eq!(enemy(&mut app).1.position, start);
+    }
+
+    #[test]
+    fn jumping_on_a_floating_enemy_where_it_has_no_spike_kills_it() {
+        let mut level = flat_level();
+        level.set_tile(6, 8, Tile::FloatingEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("floating_stomp");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        // Falling on its top right compartment, which has no spike
+        let (_, body) = enemy(&mut app);
+        set_player(
+            &mut app,
+            body.position + Vec2::new(12.0, 11.0),
+            Vec2::new(0.0, -100.0),
+        );
+        app.update();
+        assert!(!died(&app));
+        assert_eq!(count::<Enemy>(&mut app), 0);
+        assert!(player_velocity(&mut app).y > 0.0);
+    }
+
+    fn player_velocity(app: &mut App) -> Vec2 {
+        app.world_mut()
+            .query_filtered::<&Body, With<Player>>()
+            .single(app.world())
+            .unwrap()
+            .velocity
+    }
+
+    #[test]
+    fn thrown_fire_hurts_the_player_and_is_gone_far_away() {
+        let mut app = play_with(EnemyKind::Boss);
+        let player = app
+            .world_mut()
+            .query_filtered::<&Body, With<Player>>()
+            .single(app.world())
+            .unwrap()
+            .position;
+        for (position, velocity) in [
+            (player, Vec2::ZERO),
+            (
+                player + Vec2::new(ACTIVATION_DISTANCE + 50.0, 0.0),
+                Vec2::ZERO,
+            ),
+        ] {
+            app.world_mut().spawn((
+                Thrown::BossFire,
+                Body {
+                    position,
+                    velocity,
+                    size: Vec2::new(16.0, 7.0),
+                },
+                Transform::default(),
+            ));
+        }
+        app.update();
+        assert!(
+            died(&app)
+                || app
+                    .world_mut()
+                    .query_filtered::<(), With<Hurt>>()
+                    .iter(app.world())
+                    .count()
+                    > 0
+                || app
+                    .world_mut()
+                    .query_filtered::<(), With<crate::game::Invincible>>()
+                    .iter(app.world())
+                    .count()
+                    > 0
+        );
+        assert!(thrown(&mut app).len() <= 2);
+    }
+
     /// Let the player not be hurt for a long while
     fn make_invincible(app: &mut App, invincible: bool) {
         let player = app

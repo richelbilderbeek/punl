@@ -133,6 +133,12 @@ mod tests {
     use super::*;
     use crate::app_state::AppState;
     use crate::game::LevelPath;
+
+    #[test]
+    fn an_item_moves_all_the_way_away_from_an_enemy() {
+        assert!((share(Role::Item, Role::Enemy) - 1.0).abs() < f32::EPSILON);
+        assert!(share(Role::Enemy, Role::Item).abs() < f32::EPSILON);
+    }
     use crate::game::tests_support::flat_level;
     use crate::level::{TILE_SIZE, Tile};
     use crate::test_utils::*;

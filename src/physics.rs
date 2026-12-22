@@ -136,12 +136,6 @@ pub fn step(body: &mut Body, level: &Level, delta_seconds: f32) -> StepResult {
     result
 }
 
-/// Does a body overlap a solid tile?
-#[must_use]
-pub fn touches_solid(level: &Level, body: &Body) -> bool {
-    !solid_tiles_touched(level, body.position, body.size).is_empty()
-}
-
 /// Does a body stand on a tile of a kind?
 /// The tile is the one below the middle of the body
 #[must_use]
