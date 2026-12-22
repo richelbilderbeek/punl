@@ -3,8 +3,6 @@
 //! - `floating_enemy`: sinks slowly, then darts up towards the player. It cannot be jumped on
 //! - `balat_srar`: floats in the water of a lower area, bobbing up and down.
 //!   It cannot be jumped on
-//! - `lava_ball_enemy`: jumps up out of the lava and falls back.
-//!   It cannot be jumped on or killed
 //!
 //! An enemy starts moving when the player comes near.
 //!
@@ -12,7 +10,6 @@
 //!
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg" alt="floating_enemy" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">
 //!
 //! Table 1: which enemies are introduced at which level
@@ -22,12 +19,12 @@
 //! | 1 | [Harmless walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg" alt="harmless_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg) |
 //! | 2 | [Plant enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) |
 //! | 3 | [Forward walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg" alt="forward_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) |
-//! | 4 | [Lava ball enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg) |
-//! | 5 | [Balat srar](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) |
-//! | 6 | [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) |
-//! | 7 | [Floating enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg" alt="floating_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg) |
-//! | 8 | [Upwards walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) |
-//! | 9 | [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) |
+//! | 4 | [Balat srar](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) |
+//! | 5 | [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) |
+//! | 6 | [Floating enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg" alt="floating_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg) |
+//! | 7 | [Upwards walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) |
+//! | 8 | [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) |
+//! | 9 |  |  |
 
 use crate::app_state::AppState;
 use crate::assets::GameAssets;
@@ -43,23 +40,17 @@ use bevy::prelude::*;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum EnemyKind {
     Floating,
-    LavaBall,
     BalatSrar,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 3] = [
-        EnemyKind::Floating,
-        EnemyKind::LavaBall,
-        EnemyKind::BalatSrar,
-    ];
+    pub const ALL: [EnemyKind; 2] = [EnemyKind::Floating, EnemyKind::BalatSrar];
 
     /// The tile that marks where an enemy of this kind starts
     #[must_use]
     pub fn tile(self) -> Tile {
         match self {
             EnemyKind::Floating => Tile::FloatingEnemy,
-            EnemyKind::LavaBall => Tile::LavaBallEnemy,
             EnemyKind::BalatSrar => Tile::BalatSrar,
         }
     }
@@ -69,7 +60,6 @@ impl EnemyKind {
     pub fn name(self) -> &'static str {
         match self {
             EnemyKind::Floating => "floating_enemy",
-            EnemyKind::LavaBall => "lava_ball_enemy",
             EnemyKind::BalatSrar => "balat_srar",
         }
     }
@@ -77,7 +67,7 @@ impl EnemyKind {
     /// Can this kind of enemy be jumped on?
     #[must_use]
     pub fn can_be_jumped_on(self) -> bool {
-        !matches!(self, EnemyKind::LavaBall | EnemyKind::BalatSrar)
+        self != EnemyKind::BalatSrar
     }
 }
 
@@ -95,10 +85,6 @@ pub const FLOATING_DART_SECONDS: f32 = 0.5;
 /// The speed of a sinking floating enemy, and of a darting floating enemy, in pixels per second
 pub const FLOATING_SINK: Vec2 = Vec2::new(0.0, -30.0);
 pub const FLOATING_DART: Vec2 = Vec2::new(60.0, 90.0);
-/// The speed at the start of a jump of a lava ball, in pixels per second
-pub const LAVA_BALL_JUMP: f32 = 500.0;
-/// The time between two jumps of a lava ball, in seconds
-pub const LAVA_BALL_SECONDS: f32 = 3.0;
 /// How far a `balat_srar` bobs up and down, in pixels, and how fast, in radians per second
 pub const BALAT_SRAR_BOB: f32 = 4.0;
 pub const BALAT_SRAR_BOB_SPEED: f32 = 2.0;
@@ -244,7 +230,6 @@ fn move_outlines(
 fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
     match (enemy.kind, enemy.state) {
         (EnemyKind::Floating, _) => assets.floating_enemy.clone(),
-        (EnemyKind::LavaBall, _) => assets.lava_ball_enemy.clone(),
         (EnemyKind::BalatSrar, _) => assets.balat_srar.clone(),
     }
 }
@@ -275,11 +260,10 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
 
 /// The names of the types of enemies, in the order that the levels introduce these:
 /// level 1 introduces the first, level 2 the second, and so on
-pub const INTRODUCED_ENEMIES: [&str; 9] = [
+pub const INTRODUCED_ENEMIES: [&str; 8] = [
     "harmless_walker",
     "plant_enemy",
     "forward_walker",
-    "lava_ball_enemy",
     "balat_srar",
     "horizontal_walker",
     "floating_enemy",
@@ -351,7 +335,7 @@ fn move_enemies(
     }
 }
 
-/// Move a floating enemy, that does not go through the level, or a lava ball, that does
+/// Move a floating enemy, that does not go through the level, or a `balat_srar`, that bobs in the water
 fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level, seconds: f32) {
     let towards_player = if player.position.x >= body.position.x {
         1.0
@@ -370,29 +354,10 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         };
         // A floating enemy does not go through the level
         step(body, level, seconds);
-    } else if enemy.kind == EnemyKind::BalatSrar {
-        // It floats in the water, bobbing up and down
+    } else {
+        // A balat_srar floats in the water, bobbing up and down
         body.position.y =
             enemy.start.y + BALAT_SRAR_BOB * (BALAT_SRAR_BOB_SPEED * enemy.seconds).sin();
-    } else {
-        // A lava ball waits in the lava, where it started
-        let wait_height = enemy.start.y;
-        if body.position.y <= wait_height && body.velocity.y <= 0.0 {
-            // Wait in the lava, then jump again
-            body.velocity = Vec2::ZERO;
-            if enemy.seconds >= LAVA_BALL_SECONDS {
-                enemy.seconds = 0.0;
-                body.velocity.y = LAVA_BALL_JUMP;
-            } else {
-                return;
-            }
-        }
-        body.velocity.y += crate::physics::GRAVITY * seconds;
-        body.position += body.velocity * seconds;
-        // It never falls further than where it waits
-        if body.position.y <= wait_height && body.velocity.y <= 0.0 {
-            body.position = enemy.start;
-        }
     }
 }
 
@@ -494,7 +459,7 @@ mod tests {
     #[test]
     fn walking_enemies_have_a_moving_outline() {
         // Enemies that fly, float or swim do not have a moving outline
-        for kind in [EnemyKind::Floating, EnemyKind::LavaBall] {
+        for kind in EnemyKind::ALL {
             let mut app = play_with(kind);
             app.update();
             assert_eq!(count::<MovingOutline>(&mut app), 0, "{kind:?}");
@@ -536,27 +501,6 @@ mod tests {
         assert!(enemy(&mut app).1.velocity.y < 0.0);
         jump_on_enemy(&mut app);
         assert!(died(&app));
-    }
-
-    /// Tests R9.17.1: a `lava_ball_enemy` is always visible: between jumps, it waits in the lava
-    #[test]
-    fn a_lava_ball_is_always_visible_and_waits_in_the_lava() {
-        let mut app = play_with(EnemyKind::LavaBall);
-        let start = enemy(&mut app).1.position;
-        let mut waited = false;
-        for _ in 0..((2.0 * LAVA_BALL_SECONDS / 0.02) as usize) {
-            app.update();
-            let visibility = *app
-                .world_mut()
-                .query_filtered::<&Visibility, With<Enemy>>()
-                .single(app.world())
-                .unwrap();
-            assert_eq!(visibility, Visibility::Inherited);
-            let (_, body) = enemy(&mut app);
-            assert!(body.position.y >= start.y);
-            waited |= body.position == start && body.velocity == Vec2::ZERO;
-        }
-        assert!(waited);
     }
 
     /// Tests R9.15: a `balat_srar` floats in the water of a lower area, bobbing up and down.
@@ -610,42 +554,6 @@ mod tests {
             let (_, body) = enemy(&mut app);
             assert!((body.position.y - start.position.y).abs() + TILE_SIZE <= 1.5 * TILE_SIZE);
         }
-    }
-
-    /// Tests R9.17: a `lava_ball_enemy` jumps out of the lava of a lower area, and falls back
-    #[test]
-    fn a_lava_ball_jumps_and_cannot_be_killed() {
-        let mut app = play_with(EnemyKind::LavaBall);
-        let start = enemy(&mut app).1.position;
-        let mut highest = start.y;
-        let mut shown = false;
-        for _ in 0..((LAVA_BALL_SECONDS / 0.02) as usize + 60) {
-            app.update();
-            highest = highest.max(enemy(&mut app).1.position.y);
-            shown |= *app
-                .world_mut()
-                .query_filtered::<&Visibility, With<Enemy>>()
-                .single(app.world())
-                .unwrap()
-                == Visibility::Inherited;
-        }
-        assert!(highest > start.y + 4.0 * TILE_SIZE);
-        assert!(shown);
-        let player = app
-            .world_mut()
-            .query_filtered::<Entity, With<Player>>()
-            .single(app.world())
-            .unwrap();
-        app.world_mut()
-            .entity_mut(player)
-            .insert(crate::game::Invincible(Timer::from_seconds(
-                10.0,
-                TimerMode::Once,
-            )));
-        let (_, body) = enemy(&mut app);
-        set_player(&mut app, body.position, Vec2::ZERO);
-        app.update();
-        assert_eq!(count::<Enemy>(&mut app), 1);
     }
 
     #[test]

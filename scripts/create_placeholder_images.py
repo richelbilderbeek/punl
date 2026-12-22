@@ -68,7 +68,7 @@ def group(color, shapes, x=0, name=None):
 
 # The enemies that can be put in a level have a tile in the tileset, that marks where they start
 ENEMY_TILES = [
-    "floating_enemy", "lava_ball_enemy",
+    "floating_enemy",
 ]
 
 TILES.extend((name, OUTLINES[name][0], tile_shapes(name)) for name in ENEMY_TILES)

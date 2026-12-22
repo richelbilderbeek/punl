@@ -25,9 +25,6 @@ TRACK_DASH = 6
 
 # name: (darker color, lighter color, width, height, outline, walks)
 OUTLINES = {
-    "lava_ball_enemy": ("#c04000", "#f07020", 16, 16,
-        "M8 15 C2 15 1 9 3 6 L3.5 2 L5.5 4.5 L8 1 L10.5 4.5 L12.5 2 L13 6 C15 9 14 15 8 15 Z",
-        False),
     # A balat_srar: a long leaf, with a curl at its bottom
     "balat_srar": ("#107070", "#30b0b0", 16, 32,
         "M11 1 C14 7 14 15 11 22 Q10 25 12 27 Q14.5 28 14 30 Q12.5 31.5 10 30.5 "

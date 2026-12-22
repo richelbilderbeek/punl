@@ -33,7 +33,6 @@ pub enum Tile {
     PowerUpBlock,
     ExtraLifeBlock,
     FloatingEnemy,
-    LavaBallEnemy,
     /// A question block that the player triggers by pressing Down on it: its item appears above it
     QuestionUp,
     /// As a power-up block, but triggered by pressing Down on it
@@ -58,7 +57,7 @@ pub enum Tile {
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 22] = [
+    pub const ALL: [Tile; 21] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -68,7 +67,6 @@ impl Tile {
         Tile::PowerUpBlock,
         Tile::ExtraLifeBlock,
         Tile::FloatingEnemy,
-        Tile::LavaBallEnemy,
         Tile::QuestionUp,
         Tile::PowerUpBlockUp,
         Tile::ExtraLifeBlockUp,
@@ -137,7 +135,6 @@ impl Tile {
             Tile::PowerUpBlock => "power-up block",
             Tile::ExtraLifeBlock => "extra life block",
             Tile::FloatingEnemy => "floating_enemy",
-            Tile::LavaBallEnemy => "lava_ball_enemy",
             Tile::QuestionUp => "question_up",
             Tile::PowerUpBlockUp => "power_up_block_up",
             Tile::ExtraLifeBlockUp => "extra_life_block_up",
@@ -384,7 +381,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 22);
+        assert_eq!(Tile::ALL.len(), 21);
     }
 
     #[test]
@@ -694,11 +691,10 @@ mod tests {
 
     /// The types of enemies, in the order that the levels introduce these.
     /// A `plant_enemy` is in its block in the ground
-    const ENEMY_ORDER: [Tile; 9] = [
+    const ENEMY_ORDER: [Tile; 8] = [
         Tile::WalkEnemy,
         Tile::PlantEnemy,
         Tile::ForwardWalker,
-        Tile::LavaBallEnemy,
         Tile::BalatSrar,
         Tile::HorizontalWalker,
         Tile::FloatingEnemy,
@@ -1036,9 +1032,7 @@ mod tests {
                 let (column, row) = (column as i32, row as i32 - 1);
                 // The edges of the lower area, at the height of the ground around it
                 let mut left = column;
-                while level.tile(left, row) == Tile::Empty
-                    || level.tile(left, row) == Tile::LavaBallEnemy
-                {
+                while level.tile(left, row) == Tile::Empty {
                     left -= 1;
                 }
                 assert_eq!(level.tile(left, row), Tile::PitEdge, "level {number}");

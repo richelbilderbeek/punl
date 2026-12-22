@@ -251,7 +251,7 @@ Table 1: which enemies are introduced at which level
 | 6 | [Floating enemy](sprites/floating_enemy.svg) | [<img src="sprites/floating_enemy.svg" alt="floating_enemy" width="48">](sprites/floating_enemy.svg) |
 | 7 | [Upwards walker](sprites/upwards_walker.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) |
 | 8 | [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
-| 9 | | |
+| 9 |  |  |
 
 ### Walker enemies
 

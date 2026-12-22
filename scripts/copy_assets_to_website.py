@@ -28,7 +28,7 @@ def main():
     "horizontal_walker", "upwards_walker", "aggressive_walker", "cross", "extra_life",
     "plant_enemy",
     "floating_enemy",
-    "lava_ball_enemy", "balat_srar"]:
+    "balat_srar"]:
         shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
     # The tileset for level design, as shown on the 'Editing levels' page
     shutil.copy("assets/levels/tileset_design.svg", "docs/sprites/tileset_design.svg")

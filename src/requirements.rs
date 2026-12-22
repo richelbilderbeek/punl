@@ -564,7 +564,6 @@ mod tests {
             "harmless_walker",
             "plant_enemy",
             "forward_walker",
-            "lava_ball_enemy",
             "balat_srar",
             "horizontal_walker",
             "floating_enemy",

@@ -108,7 +108,6 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Floating) => FLOATING_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::LavaBall) => LAVA_BALL_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::BalatSrar) => BALAT_SRAR_SVG,
     }
 }
@@ -143,7 +142,6 @@ const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 
 /// The walking enemies, from which their colors are read
 const FLOATING_ENEMY_SVG: &str = include_str!("../assets/sprites/floating_enemy.svg");
-const LAVA_BALL_ENEMY_SVG: &str = include_str!("../assets/sprites/lava_ball_enemy.svg");
 const BALAT_SRAR_SVG: &str = include_str!("../assets/sprites/balat_srar.svg");
 
 /// The `plant_enemy`, from which the colors of plants are read

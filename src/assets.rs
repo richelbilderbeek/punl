@@ -21,7 +21,6 @@ pub struct GameAssets {
     /// The `plant_enemy`, that lives in its block in the ground
     pub plant_enemy: Handle<Image>,
     pub floating_enemy: Handle<Image>,
-    pub lava_ball_enemy: Handle<Image>,
     pub balat_srar: Handle<Image>,
     /// What enemies throw
     /// The sad music on the 'Game Over' screen
@@ -215,7 +214,6 @@ pub fn load_assets(
         extra_life: asset_server.load("sprites/extra_life.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
         floating_enemy: asset_server.load("sprites/floating_enemy.svg"),
-        lava_ball_enemy: asset_server.load("sprites/lava_ball_enemy.svg"),
         balat_srar: asset_server.load("sprites/balat_srar.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
@@ -710,7 +708,7 @@ mod tests {
     }
 
     /// The enemies
-    const ENEMIES: [&str; 2] = ["plant_enemy", "lava_ball_enemy"];
+    const ENEMIES: [&str; 1] = ["plant_enemy"];
 
     /// The colors of an outline, flattest line first
     fn colors_by_steepness(name: &str) -> Vec<Srgba> {
@@ -902,7 +900,7 @@ mod tests {
             assert_moved_along(&svg, 1.0);
         }
         // Enemies that fly, float or swim do not have a moving outline
-        for name in ["floating_enemy", "lava_ball_enemy", "plant_enemy"] {
+        for name in ["floating_enemy", "plant_enemy"] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             assert!(!svg.contains("stroke-dashoffset"), "{name}");
         }
@@ -949,7 +947,6 @@ mod tests {
             "upwards_walker",
             "aggressive_walker",
             "floating_enemy",
-            "lava_ball_enemy",
         ] {
             let group = tile_group(&design, id);
             let color = attribute_values(&group, "stroke")[0].clone();

@@ -32,11 +32,11 @@ HEIGHT = 15
 EMPTY, GROUND, QUESTION, PLAYER_START = 0, 1, 2, 3
 # A walk_enemy tile is a harmless_walker
 WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 4, 5, 6, 7
-FLOATING_ENEMY, LAVA_BALL_ENEMY = 8, 9
-QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 10, 11, 12
-FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 13, 14, 15, 16
-LAVA, WATER, PIT_EDGE, PLANT_ENEMY, BALAT_SRAR = 17, 18, 19, 20, 21
-TILE_COUNT = 21
+FLOATING_ENEMY = 8
+QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 9, 10, 11
+FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 12, 13, 14, 15
+LAVA, WATER, PIT_EDGE, PLANT_ENEMY, BALAT_SRAR = 16, 17, 18, 19, 20
+TILE_COUNT = 20
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -56,7 +56,7 @@ LEVELS = {
 
 # The types of enemies, in the order that the levels introduce these
 ENEMY_ORDER = [
-    WALK_ENEMY, PLANT_ENEMY, FORWARD_WALKER, LAVA_BALL_ENEMY, BALAT_SRAR,
+    WALK_ENEMY, PLANT_ENEMY, FORWARD_WALKER, BALAT_SRAR,
     HORIZONTAL_WALKER, FLOATING_ENEMY, UPWARDS_WALKER, AGGRESSIVE_WALKER,
 ]
 WALKERS = [WALK_ENEMY, FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER]
@@ -187,17 +187,14 @@ def build(number):
 
     wanted = wanted_enemies(number, rng)
     # Lower areas: with lava, or holding water and a balat_srar. A lower area of 3 blocks wide
-    # can hold two lava balls or two balat_srars
+    # can hold two balat_srars
     areas = []
-    lava_balls, balat_srars = wanted[LAVA_BALL_ENEMY], wanted[BALAT_SRAR]
-    while lava_balls > 0:
-        areas.append((LAVA, min(2, lava_balls)))
-        lava_balls -= 2
+    balat_srars = wanted[BALAT_SRAR]
     while balat_srars > 0:
         areas.append((WATER, min(2, balat_srars)))
         balat_srars -= 2
     # Every level has lower areas with lava
-    areas += [(LAVA, 0)] * max(0, 6 - len(areas))
+    areas += [(LAVA, 0)] * max(3, 6 - len(areas))
     rng.shuffle(areas)
     for kind, count in areas:
         width = 3 if count == 2 else rng.choice([2, 3])
@@ -220,11 +217,8 @@ def build(number):
         level.set(column - 1, top, PIT_EDGE)
         level.set(column + width, top, PIT_EDGE)
         for index in range(count):
-            # A lava ball waits in the lava. A balat_srar is in the middle of the water
-            if kind == LAVA:
-                level.set(column + 2 * index, top, LAVA_BALL_ENEMY)
-            else:
-                level.set(column + 2 * index, top + 1, BALAT_SRAR)
+            # A balat_srar is in the middle of the water
+            level.set(column + 2 * index, top + 1, BALAT_SRAR)
         take(column - 2, column + width + 1)
     # Question blocks in the ground, spread over the level: the only question blocks
     blocks = [POWER_UP_BLOCK_UP] * 6 + [EXTRA_LIFE_BLOCK_UP] + [QUESTION_UP] * 2
