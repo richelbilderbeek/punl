@@ -531,7 +531,8 @@ mod tests {
         color.red + color.green + color.blue
     }
 
-    /// Tests R9.1: Different tiles have different colors, to distinguish them
+    /// Tests R9.1: Different tiles have different colors, to distinguish them,
+    /// apart from the question blocks of the second kind, of which the contents are a surprise
     #[test]
     fn every_tile_has_its_own_colors() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -540,6 +541,8 @@ mod tests {
             .skip(1)
             // The kinds of ground blocks are all ground
             .filter(|group| !group.starts_with(r#"id="ground_edges_"#))
+            // The question blocks of the second kind look the same
+            .filter(|group| !group.contains(r#"_up""#) || group.starts_with(r#"id="question_up""#))
             .map(|group| {
                 let content = group.split_once(' ').unwrap().1;
                 attribute_values(content, "stroke").join(",")

@@ -956,6 +956,33 @@ mod tests {
         assert!(!std::path::Path::new("assets/sprites/balloon.svg").exists());
     }
 
+    /// Tests R9.2.9: all question blocks of the second kind look the same:
+    /// what is inside a question block is a surprise to the player until opening it
+    #[test]
+    fn all_question_blocks_of_the_second_kind_look_the_same() {
+        // In level design, these do have their own letter
+        for file in ["assets/levels/tileset.svg"] {
+            let tileset = std::fs::read_to_string(file).unwrap();
+            let looks: std::collections::HashSet<String> = [
+                "question_up",
+                "power_up_block_up",
+                "extra_life_block_up",
+                "flashbang_block_up",
+            ]
+            .iter()
+            .map(|name| {
+                let line = tileset
+                    .lines()
+                    .find(|line| line.contains(&format!(r#"id="{name}""#)))
+                    .unwrap();
+                // Without its name and place in the tileset
+                line.split_once('>').unwrap().1.to_string()
+            })
+            .collect();
+            assert_eq!(looks.len(), 1, "{file}: {looks:?}");
+        }
+    }
+
     /// Tests R9.2.7: a question block of the second kind only shows a line at its top:
     /// a simple horizontal dark-yellow line, one block wide.
     /// The rest of it is in the ground, hidden from the 2D view.
