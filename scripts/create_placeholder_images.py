@@ -47,7 +47,8 @@ TILES = [
     ("question", "#e0b000", outline("#e0b000", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     ("player_start", OUTLINES["player_start"][0], tile_shapes("player_start")),
     ("harmless_walker", OUTLINES["harmless_walker"][0], tile_shapes("harmless_walker")),
-    ("finish", "#d8d8d8", outline("#d8d8d8", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
+    # A finish block is only a white vertical line at its left side
+    ("finish", "#ffffff", outline("#ffffff", None, "M0.5 0 L0.5 16")),
     # Question blocks with something in them look almost the same as a question block
     ("power_up_block", "#e0b400", outline("#e0b400", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     ("extra_life_block", "#e0bc00", outline("#e0bc00", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),

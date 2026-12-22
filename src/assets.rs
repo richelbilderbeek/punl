@@ -529,7 +529,8 @@ mod tests {
     #[test]
     fn horizontal_outlines_of_blocks_are_lighter() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        for id in ["ground", "question", "finish", "pit_edge"] {
+        // A finish block has only a vertical line
+        for id in ["ground", "question", "pit_edge"] {
             let group = tile_group(&svg, id);
             let strokes = attribute_values(&group, "stroke");
             let (vertical, horizontal) = (&strokes[0], &strokes[1]);

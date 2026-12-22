@@ -12,7 +12,7 @@ Changes:
 - 9 levels of 200 blocks wide, with connected ground: lower areas hold lava or water
 - The balat_srar floats completely submerged in water, three blocks deep
 - The lava ball enemy, the pipes, the boss and its fire are removed
-- The wall of finish blocks at the end of a level is one block wide, and touching it clears the level
+- The wall of finish blocks at the end of a level is one white vertical line, and touching it clears the level
 - Levels go up to Dahl Radam in the first half, and down in the last half, without a staircase at the end
 - The player bounces off enemies, unless stabbed by a spike
 - A question block with a Cross is not opened by a player that already has thick skin
