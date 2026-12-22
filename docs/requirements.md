@@ -527,16 +527,20 @@ The maps of all levels, from level 1 at the top:
   This tileset for level design is `tileset_design.svg`; the game itself only uses outlines
 - [x] R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
-- [x] R11.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
+- [ ] R11.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
   on a balloon at a height that (1) is low enough so that the player can pounce into it by jumping,
   (2) is high enough so that the player cannot jump on top of the block.
   This is: a floating block has a balloon directly above it,
-  and has 4 empty tiles between it and the ground below it.
-  A floating block is a block that is not connected to the bottom of the level by other blocks
+  and has 4 empty tiles between it and any walkable tile below it.
+  A floating block is a block that is not connected to the bottom of the level by other blocks.
+  Any walkable tile below it includes those up to two columns to its side,
+  from where the player could jump on top of it
 - [x] R11.8: Each level has at least 6 Magic Mushroom/fire flower power-ups, 2 star power-ups and 1 extra life
 - [x] R11.9: A level never has more than 30 floating blocks
 - [x] R11.10: Floating blocks may touch each other horizontally
 - [x] R11.11: There is never a floating block above a floating block
+- [ ] R11.12: The left side of a gap is never higher than its right side,
+  so that players can see the gaps. A gap is a stretch of columns without any blocks
 
 ## 12. Music and sound
 

@@ -859,8 +859,11 @@ mod tests {
                 let place = format!("level {number}, column {column}, row {row}");
                 assert_eq!(level.tile(column, row - 1), Tile::BalloonBottom, "{place}");
                 assert_eq!(level.tile(column, row - 2), Tile::BalloonTop, "{place}");
-                for below in row + 1..=row + 4 {
-                    assert!(!level.tile(column, below).is_solid(), "{place}");
+                // No walkable tile in the 4 rows below it, also not up to two columns to its side
+                for side in column - 2..=column + 2 {
+                    for below in row + 1..=row + 4 {
+                        assert!(!level.tile(side, below).is_solid(), "{place}, {side}");
+                    }
                 }
                 assert!(level.tile(column, row + 5).is_solid(), "{place}");
             }
@@ -870,6 +873,35 @@ mod tests {
         let jump_height = crate::physics::JUMP_SPEED.powi(2) / (-2.0 * crate::physics::GRAVITY);
         assert!(jump_height + TILE_SIZE >= 4.0 * TILE_SIZE);
         assert!(jump_height < 5.0 * TILE_SIZE);
+    }
+
+    /// Tests R11.12: The left side of a gap is never higher than its right side
+    #[test]
+    fn the_left_side_of_a_gap_is_never_higher_than_its_right_side() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let height = level.height() as i32;
+            // The highest row with a block in a column, if any
+            let top = |column: i32| (0..height).find(|&row| level.tile(column, row).is_solid());
+            let mut gaps = 0;
+            for column in 1..level.width() as i32 - 1 {
+                if top(column).is_some() || top(column - 1).is_none() {
+                    continue;
+                }
+                // The start of a gap: find its end
+                let mut end = column;
+                while top(end).is_none() {
+                    end += 1;
+                }
+                gaps += 1;
+                // A larger row is lower
+                assert!(
+                    top(column - 1).unwrap() >= top(end).unwrap(),
+                    "level {number}, gap from column {column} to {end}"
+                );
+            }
+            assert!(gaps > 0 || number > 1, "level {number}");
+        }
     }
 
     /// Tests R11.9: A level never has more than 30 floating blocks
