@@ -355,7 +355,10 @@ impl Plugin for GamePlayPlugin {
             .add_systems(
                 Update,
                 (
-                    (move_walk_enemies, move_plants)
+                    (
+                        (move_walk_enemies, crate::walkers::walk_over_each_other).chain(),
+                        move_plants,
+                    )
                         .run_if(not(resource_exists::<Death>))
                         .run_if(not(resource_exists::<LevelCleared>)),
                     update_tile_sprites.run_if(resource_exists_and_changed::<CurrentLevel>),
@@ -798,12 +801,21 @@ fn move_walk_enemies(
     time: Res<Time>,
     level: Res<CurrentLevel>,
     players: Query<&Body, With<Player>>,
-    mut walk_enemies: Query<(Entity, &mut Body, &mut WalkEnemy), Without<Player>>,
+    mut walk_enemies: Query<
+        (
+            Entity,
+            &mut Body,
+            &mut WalkEnemy,
+            Has<crate::walkers::LyingDown>,
+        ),
+        Without<Player>,
+    >,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     for player in &players {
-        for (entity, mut body, mut walk_enemy) in &mut walk_enemies {
-            if (body.position.x - player.position.x).abs() < ACTIVATION_DISTANCE {
+        for (entity, mut body, mut walk_enemy, lying) in &mut walk_enemies {
+            // A walker that lies down does not walk
+            if !lying && (body.position.x - player.position.x).abs() < ACTIVATION_DISTANCE {
                 walk_step(
                     &mut body,
                     &mut walk_enemy.direction,

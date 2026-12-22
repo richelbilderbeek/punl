@@ -92,6 +92,106 @@ impl WalkerKind {
     }
 }
 
+/// A walker enemy that lies down, to let another walker walk over it, as is the custom of Arde
+#[derive(bevy::prelude::Component, Debug)]
+pub struct LyingDown;
+
+/// How high a walker enemy is when it lies down, in pixels
+pub const LYING_HEIGHT: f32 = 4.0;
+
+/// How strong a walker enemy is: its number of spikes
+#[must_use]
+pub fn strength(kind: WalkerKind) -> usize {
+    let spikes = kind.spikes();
+    [spikes.back, spikes.center, spikes.front]
+        .iter()
+        .filter(|spike| **spike)
+        .count()
+}
+
+/// Does a walker that walks in a direction (-1.0 to the left, 1.0 to the right), at a position,
+/// in a level, go down, towards the edges of the continent?
+/// Levels 1 to 4 go up to the middle of the continent, levels 6 to 9 go down from it,
+/// and the middle of level 5 is the middle of the continent
+#[must_use]
+pub fn going_down(direction: f32, x: f32, level_number: usize) -> bool {
+    let to_the_middle = match level_number {
+        number if number < 5 => 1.0,
+        number if number > 5 => -1.0,
+        _ if x < 100.0 * crate::level::TILE_SIZE => 1.0,
+        _ => -1.0,
+    };
+    direction * to_the_middle < 0.0
+}
+
+/// Walker enemies that meet walk over each other, as is the custom of Arde:
+/// the stronger lies down to let the weaker pass. When both are equally strong,
+/// the one going down lies down. A walker stands up again when the other has passed
+#[allow(clippy::type_complexity)]
+pub fn walk_over_each_other(
+    mut commands: bevy::prelude::Commands,
+    level_number: Option<bevy::prelude::Res<crate::game::LevelNumber>>,
+    mut walkers: bevy::prelude::Query<(
+        bevy::prelude::Entity,
+        &mut Body,
+        &crate::game::WalkEnemy,
+        &mut bevy::prelude::Sprite,
+        bevy::prelude::Has<LyingDown>,
+    )>,
+) {
+    let level_number = level_number.map_or(1, |number| number.0);
+    let mut covered = std::collections::HashSet::new();
+    let mut combinations = walkers.iter_combinations_mut();
+    while let Some([mut a, mut b]) = combinations.fetch_next() {
+        let close = (a.1.position.x - b.1.position.x).abs() < f32::midpoint(a.1.size.x, b.1.size.x)
+            && (a.1.position.y - b.1.position.y).abs() < crate::level::TILE_SIZE;
+        if !close {
+            continue;
+        }
+        if !a.4 && !b.4 {
+            // Who lies down?
+            let (strength_a, strength_b) = (strength(a.2.kind), strength(b.2.kind));
+            let a_lies = if strength_a == strength_b {
+                going_down(a.2.direction, a.1.position.x, level_number)
+            } else {
+                strength_a > strength_b
+            };
+            let lying = if a_lies { &mut a } else { &mut b };
+            commands.entity(lying.0).insert(LyingDown);
+            lying.4 = true;
+            lie_down(&mut lying.1, &mut lying.3, true);
+            covered.insert(lying.0);
+        }
+        // The other walks over the one that lies down
+        let (lying, walking) = if a.4 { (&a, &mut b) } else { (&b, &mut a) };
+        if walking.4 {
+            continue;
+        }
+        covered.insert(lying.0);
+        walking.1.position.y = lying.1.position.y + f32::midpoint(lying.1.size.y, walking.1.size.y);
+        walking.1.velocity.y = walking.1.velocity.y.max(0.0);
+    }
+    // A walker stands up again when the other has passed
+    for (entity, mut body, _, mut sprite, lying) in &mut walkers {
+        if lying && !covered.contains(&entity) {
+            commands.entity(entity).remove::<LyingDown>();
+            lie_down(&mut body, &mut sprite, false);
+        }
+    }
+}
+
+/// A walker enemy lies down, or stands up, keeping its bottom where it is
+fn lie_down(body: &mut Body, sprite: &mut bevy::prelude::Sprite, down: bool) {
+    let bottom = body.position.y - body.size.y / 2.0;
+    body.size.y = if down {
+        LYING_HEIGHT
+    } else {
+        crate::level::TILE_SIZE / 2.0
+    };
+    body.position.y = bottom + body.size.y / 2.0;
+    sprite.custom_size = Some(body.size);
+}
+
 /// What happens when a player touches a walker enemy that walks in a direction
 /// (-1.0 to the left, 1.0 to the right): the player jumps on it, is stabbed by a spike, or neither
 #[must_use]
@@ -446,6 +546,89 @@ mod tests {
         let mut app = play_with(WalkerKind::Forward);
         touch(&mut app, true);
         assert!(died(&app));
+    }
+
+    /// Two walkers on a flat level, near the player, walking towards each other:
+    /// the left one walks to the right, towards the middle of the continent, in level 1
+    fn meeting_walkers(left: WalkerKind, right: WalkerKind) -> App {
+        let mut level = flat_level();
+        level.set_tile(6, 12, left.tile());
+        level.set_tile(9, 12, right.tile());
+        let mut app = test_app();
+        let path = temp_level_path(&format!("meeting_{}_{}", left.name(), right.name()));
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        let mut query = app.world_mut().query::<(&Body, &mut WalkEnemy)>();
+        for (body, mut walk_enemy) in query.iter_mut(app.world_mut()) {
+            walk_enemy.direction = if body.position.x < 7.5 * TILE_SIZE {
+                1.0
+            } else {
+                -1.0
+            };
+        }
+        app
+    }
+
+    /// Let two walkers meet: which kinds of walkers lay down, and did they pass each other?
+    fn meet(left: WalkerKind, right: WalkerKind) -> (Vec<WalkerKind>, bool) {
+        let mut app = meeting_walkers(left, right);
+        let mut lay_down = Vec::new();
+        // Not so long that a walker reaches the player
+        for _ in 0..150 {
+            app.update();
+            let mut query = app
+                .world_mut()
+                .query_filtered::<&WalkEnemy, With<LyingDown>>();
+            for walker in query.iter(app.world()) {
+                if !lay_down.contains(&walker.kind) {
+                    lay_down.push(walker.kind);
+                }
+            }
+        }
+        // Nobody lies down anymore
+        assert_eq!(count::<LyingDown>(&mut app), 0);
+        let mut query = app.world_mut().query::<(&Body, &WalkEnemy)>();
+        let mut walkers: Vec<(f32, f32)> = query
+            .iter(app.world())
+            .map(|(body, walker)| (body.position.x, walker.direction))
+            .collect();
+        walkers.sort_by(|a, b| a.0.total_cmp(&b.0));
+        // The one that walked to the right is now at the right
+        let passed = walkers.len() == 2 && walkers[1].1 > 0.0 && walkers[0].1 < 0.0;
+        (lay_down, passed)
+    }
+
+    /// Tests R9.5.2: walker enemies that meet do not bounce back from each other.
+    /// As is the custom of Arde, one walker lies down and the other walks over it:
+    /// the stronger walker, with more spikes, lies down to let the weaker pass.
+    /// When both are equally strong, the walker going down (towards the edges of the continent,
+    /// where it is lower) lies down, as the walker going up already has the tougher walk.
+    /// When the other has passed, the walker that lay down stands up again
+    #[test]
+    fn walkers_that_meet_walk_over_each_other() {
+        // The stronger lies down
+        assert_eq!(
+            meet(WalkerKind::Harmless, WalkerKind::Aggressive),
+            (vec![WalkerKind::Aggressive], true)
+        );
+        assert_eq!(
+            meet(WalkerKind::Horizontal, WalkerKind::Forward),
+            (vec![WalkerKind::Horizontal], true)
+        );
+        // Equally strong: in level 1, going left is going down, to the edge of the continent
+        assert_eq!(
+            meet(WalkerKind::Harmless, WalkerKind::Harmless),
+            (vec![WalkerKind::Harmless], true)
+        );
+        assert!(going_down(-1.0, 0.0, 1));
+        assert!(!going_down(1.0, 0.0, 1));
+        assert!(going_down(1.0, 0.0, 9));
+        // In level 5, the middle of the level is the middle of the continent
+        assert!(going_down(1.0, 150.0 * TILE_SIZE, 5));
+        assert!(going_down(-1.0, 50.0 * TILE_SIZE, 5));
+        assert_eq!(strength(WalkerKind::Harmless), 0);
+        assert_eq!(strength(WalkerKind::Aggressive), 3);
     }
 
     /// Tests R9.11.2: the `forward_walker` only has a spike at its front, that stabs forwards

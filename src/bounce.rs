@@ -46,7 +46,8 @@ fn role(walk_enemy: bool, enemy: Option<&Enemy>, item: bool) -> Option<Role> {
 /// an item moves all of it away from an enemy, another enemy none of it
 fn share(role: Role, other: Role) -> f32 {
     match (role, other) {
-        (Role::Walker, Role::Walker | Role::Item) | (Role::Item, Role::Walker) => 0.5,
+        // Walkers walk over each other, as is the custom of Arde
+        (Role::Walker, Role::Item) | (Role::Item, Role::Walker) => 0.5,
         (Role::Item, Role::Enemy) => 1.0,
         _ => 0.0,
     }
@@ -150,27 +151,6 @@ mod tests {
     use crate::game::tests_support::flat_level;
     use crate::level::{TILE_SIZE, Tile};
     use crate::test_utils::*;
-
-    /// A flat level with two walk enemies, near the player, walking towards each other
-    fn two_walk_enemies() -> App {
-        let mut level = flat_level();
-        level.set_tile(6, 12, Tile::WalkEnemy);
-        level.set_tile(9, 12, Tile::WalkEnemy);
-        let mut app = test_app();
-        let path = temp_level_path("two_walk_enemies");
-        level.save(&path).unwrap();
-        app.insert_resource(LevelPath(path));
-        go_to(&mut app, AppState::Playing);
-        let mut query = app.world_mut().query::<(&Body, &mut WalkEnemy)>();
-        for (body, mut walk_enemy) in query.iter_mut(app.world_mut()) {
-            walk_enemy.direction = if body.position.x < 7.5 * TILE_SIZE {
-                1.0
-            } else {
-                -1.0
-            };
-        }
-        app
-    }
 
     fn walk_enemies(app: &mut App) -> Vec<(Body, f32)> {
         let mut query = app.world_mut().query::<(&Body, &WalkEnemy)>();
