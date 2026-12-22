@@ -230,11 +230,13 @@ The requirements of these requirements.
   horizontal_walker, floating_enemy, upwards_walker and aggressive_walker.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in its block in the ground
-- [x] R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
+- [x] R9.7: In each level, at least 1 in 4 enemies is of the newly introduced type
 - [x] R9.8: In the levels that cannot introduce a new type of enemy anymore
   (level 9, as there are only 8 types of enemies), use random amounts of each enemy
   that may be in that level
-- [x] R9.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
+- [x] R9.9: The number of enemies goes up by 1 per level: level 1 has 6 enemies, level 2 has 7 enemies, etc.
+    - [x] R9.9.1: a level never has more than 2 walker enemies per 40 horizontal blocks
+    - [x] R9.9.2: a level never has more than 1 floating enemy per 60 horizontal blocks
 - [x] R9.10: The requirements and the documentation of the code show which enemies are introduced
   at which level, in 'Table 1: which enemies are introduced at which level',
   with the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite).

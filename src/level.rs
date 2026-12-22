@@ -738,13 +738,13 @@ mod tests {
         }
     }
 
-    /// Tests R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
+    /// Tests R9.7: In each level, at least 1 in 4 enemies is of the newly introduced type
     #[test]
-    fn at_least_1_in_3_enemies_is_of_the_new_type() {
+    fn at_least_1_in_4_enemies_is_of_the_new_type() {
         for number in 1..=ENEMY_ORDER.len() {
             let counts = enemy_counts(number);
             let total: usize = counts.iter().sum();
-            assert!(3 * counts[number - 1] >= total, "level {number}");
+            assert!(4 * counts[number - 1] >= total, "level {number}");
         }
     }
 
@@ -762,12 +762,56 @@ mod tests {
         }
     }
 
-    /// Tests R9.9: The number of enemies goes up by 5 per level
+    /// Tests R9.9: The number of enemies goes up by 1 per level: level 1 has 6 enemies,
+    /// level 2 has 7 enemies, etc.
     #[test]
-    fn the_number_of_enemies_goes_up_by_5_per_level() {
+    fn the_number_of_enemies_goes_up_by_1_per_level() {
         for number in 1..=LEVEL_COUNT {
             let total: usize = enemy_counts(number).iter().sum();
-            assert_eq!(total, 20 + 5 * (number - 1), "level {number}");
+            assert_eq!(total, 6 + (number - 1), "level {number}");
+        }
+    }
+
+    /// The most enemies of some tiles in any window of a number of horizontal blocks, in a level
+    fn most_in_a_window(level: &Level, tiles: &[Tile], window: usize) -> usize {
+        let columns: Vec<usize> = tiles
+            .iter()
+            .flat_map(|tile| level.find(*tile))
+            .map(|(column, _)| column)
+            .collect();
+        (0..level.width())
+            .map(|first| {
+                columns
+                    .iter()
+                    .filter(|&&column| column >= first && column < first + window)
+                    .count()
+            })
+            .max()
+            .unwrap_or(0)
+    }
+
+    /// Tests R9.9.1: a level never has more than 2 walker enemies per 40 horizontal blocks
+    #[test]
+    fn at_most_2_walkers_per_40_blocks() {
+        let walkers: Vec<Tile> = crate::walkers::WalkerKind::ALL
+            .iter()
+            .map(|kind| kind.tile())
+            .collect();
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            assert!(most_in_a_window(&level, &walkers, 40) <= 2, "level {number}");
+        }
+    }
+
+    /// Tests R9.9.2: a level never has more than 1 floating enemy per 60 horizontal blocks
+    #[test]
+    fn at_most_1_floater_per_60_blocks() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            assert!(
+                most_in_a_window(&level, &[Tile::FloatingEnemy], 60) <= 1,
+                "level {number}"
+            );
         }
     }
 
