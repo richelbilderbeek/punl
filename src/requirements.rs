@@ -426,12 +426,12 @@ mod tests {
         }
     }
 
-    /// Tests R16.2: Releases `v0.1` to `v0.13`
+    /// Tests R16.2: Releases `v0.1` to `v0.14`
     #[test]
     fn the_version_is_at_least_that_of_the_latest_release() {
         let version = env!("CARGO_PKG_VERSION");
         let minor: u32 = version.split('.').nth(1).unwrap().parse().unwrap();
-        assert!(version.starts_with("0.") && minor >= 13, "{version}");
+        assert!(version.starts_with("0.") && minor >= 14, "{version}");
     }
 
     /// Tests R16.3: The version of the game in `Cargo.toml` matches the latest release,

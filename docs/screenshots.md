@@ -5,6 +5,27 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-22: ground outlines, cannon blocks, swinging fire bars and more
+
+Changes:
+
+- The ground is shown as its outline only
+- Cannon blocks point to the left or to the right, and shoot bullets from that side
+- Fire bars hang from a block on a balloon and swing like a pendulum, in cities only
+- Lava balls are always visible: they wait under the ground
+- The 'Start level' screen shows the new type of enemy of the level
+- Items of question blocks appear under the block, so the player can reach them
+- Sprites never overlap: fish and enemies bounce back, hammers break
+- Level 1 is an original level, and pits are never higher at their left side
+- In debug mode, F4 goes to the next level at once and F5 gives an extra life
+
+![The 'Start level' screen](screenshots/2026-12-22_release_0_14/level_start.png)
+![The ground as an outline, in level 1](screenshots/2026-12-22_release_0_14/level_1_28.png)
+![Swinging fire bars in level 11](screenshots/2026-12-22_release_0_14/level_11_20.png)
+![Cannon blocks in level 9](screenshots/2026-12-22_release_0_14/level_9_30.png)
+![Lava balls waiting in level 10](screenshots/2026-12-22_release_0_14/level_10_26.png)
+![Fire balls](screenshots/2026-12-22_release_0_14/fire_balls.png)
+
 ## 2026-12-21: fire balls, balloons and new enemies in every level
 
 Changes:
