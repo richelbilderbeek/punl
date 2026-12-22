@@ -2480,6 +2480,18 @@ mod tests {
         assert_eq!(count::<DeathMusic>(&mut app), 1);
     }
 
+    /// Tests R12.15.1: when the player dies, the game zooms out to the zoom of the 2D view,
+    /// so that the player can see what happened to the character
+    #[test]
+    fn dying_zooms_out() {
+        let mut app = play(&small_level());
+        app.update();
+        assert!((main_camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
+        app.world_mut().insert_resource(Death::new());
+        app.update();
+        assert!((main_camera_zoom(&mut app) - REGULAR_ZOOM).abs() < 0.0001);
+    }
+
     #[test]
     fn player_cannot_move_while_dead() {
         let mut app = play(&small_level());
