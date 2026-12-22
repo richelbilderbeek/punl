@@ -1616,7 +1616,32 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R9.21: the tile of a `bullet_enemy` is a launcher, that shoots bullets at the player
+    /// Tests R9.21.3: a `bullet_enemy` appears at the side of the cannon block that it points to,
+    /// and flies in that direction
+    #[test]
+    fn a_bullet_appears_at_the_side_the_cannon_points_to() {
+        for (tile, direction) in [(Tile::BulletEnemy, -1.0), (Tile::BulletEnemyRight, 1.0)] {
+            let mut level = flat_level();
+            level.set_tile(10, 12, tile);
+            let mut app = test_app();
+            let path = temp_level_path(&format!("cannon_{}", tile.name()));
+            level.save(&path).unwrap();
+            app.insert_resource(LevelPath(path));
+            go_to(&mut app, AppState::Playing);
+            // The cannon block stays in the level, as a solid block
+            assert_eq!(app.world().resource::<CurrentLevel>().0.tile(10, 12), tile);
+            for _ in 0..((BULLET_SECONDS / 0.02) as usize + 2) {
+                app.update();
+            }
+            let (bullet, body) = enemy(&mut app);
+            assert_eq!(bullet.kind, EnemyKind::Bullet);
+            assert_eq!(body.velocity.x.signum(), direction);
+            let cannon = 10.5 * TILE_SIZE;
+            assert!((body.position.x - cannon) * direction >= TILE_SIZE - 0.01);
+        }
+    }
+
+    /// Tests R9.21: the tile of a `bullet_enemy` is a launcher, a cannon block, that shoots bullets
     #[test]
     fn a_launcher_shoots_bullets_at_the_player_that_can_be_jumped_on() {
         let mut app = play_with(EnemyKind::Bullet);

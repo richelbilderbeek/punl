@@ -74,11 +74,13 @@ pub enum Tile {
     BalloonTop,
     /// The bottom half of a balloon, with its rope, right above the block it holds
     BalloonBottom,
+    /// A cannon block that points to the right: bullets fly out of its right side
+    BulletEnemyRight,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 33] = [
+    pub const ALL: [Tile; 34] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Brick,
@@ -112,6 +114,7 @@ impl Tile {
         Tile::BossEnemy,
         Tile::BalloonTop,
         Tile::BalloonBottom,
+        Tile::BulletEnemyRight,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -197,6 +200,7 @@ impl Tile {
             Tile::BossEnemy => "boss_enemy",
             Tile::BalloonTop => "balloon top",
             Tile::BalloonBottom => "balloon bottom",
+            Tile::BulletEnemyRight => "bullet_enemy_right",
         }
     }
 }
@@ -438,7 +442,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 33);
+        assert_eq!(Tile::ALL.len(), 34);
     }
 
     #[test]
@@ -873,6 +877,30 @@ mod tests {
         let jump_height = crate::physics::JUMP_SPEED.powi(2) / (-2.0 * crate::physics::GRAVITY);
         assert!(jump_height + TILE_SIZE >= 4.0 * TILE_SIZE);
         assert!(jump_height < 5.0 * TILE_SIZE);
+    }
+
+    /// Tests R9.21.2: there are two kinds of cannon blocks: one that points to the left,
+    /// the tile `bullet_enemy`, and one that points to the right, the tile `bullet_enemy_right`.
+    /// A cannon block is a solid block, that looks like a cannon
+    #[test]
+    fn there_are_cannon_blocks_pointing_left_and_right() {
+        assert!(Tile::BulletEnemy.is_solid());
+        assert!(Tile::BulletEnemyRight.is_solid());
+        assert_eq!(Tile::BulletEnemy.name(), "bullet_enemy");
+        assert_eq!(Tile::BulletEnemyRight.name(), "bullet_enemy_right");
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        assert!(tileset.contains(r#"id="bullet_enemy_right""#));
+        // Both kinds are used in the levels
+        let used = |tile: Tile| {
+            (1..=LEVEL_COUNT).any(|number| {
+                !Level::load(level_path(number))
+                    .unwrap()
+                    .find(tile)
+                    .is_empty()
+            })
+        };
+        assert!(used(Tile::BulletEnemy));
+        assert!(used(Tile::BulletEnemyRight));
     }
 
     /// Tests R11.12: The left side of a gap is never higher than its right side
