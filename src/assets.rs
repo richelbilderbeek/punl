@@ -671,6 +671,18 @@ mod tests {
     }
 
     #[test]
+    fn every_file_that_is_loaded_exists() {
+        let code = std::fs::read_to_string("src/assets.rs").unwrap();
+        for part in code.split("asset_server.load(\"").skip(1) {
+            let path = part.split('"').next().unwrap();
+            assert!(
+                std::path::Path::new(&format!("assets/{path}")).exists(),
+                "{path}"
+            );
+        }
+    }
+
+    #[test]
     fn sound_files_exist() {
         for path in [
             "music/death.ogg",
