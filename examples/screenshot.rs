@@ -180,7 +180,7 @@ fn take_screenshot(
         match *frame {
             30 => spawn_cross(&mut commands, &assets, position),
             50 => {
-                spawn_cross(&mut commands, &assets, position + Vec2::new(-22.0, -8.0));
+                spawn_cross(&mut commands, &assets, position + Vec2::new(-22.0, 0.0));
             }
             95 => spawn_extra_life(&mut commands, &assets, position + Vec2::new(22.0, 0.0)),
             60 => keys.press(KeyCode::F1),

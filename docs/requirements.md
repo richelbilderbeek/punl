@@ -556,6 +556,6 @@ The maps of all levels, from level 1 at the top:
 
 - [x] R16.1: A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
-- [x] R16.2: Releases `v0.1` to `v0.15`
+- [x] R16.2: Releases `v0.1` to `v0.16`
 - [x] R16.3: The version of the game in `Cargo.toml` matches the latest release,
   which the release workflow checks

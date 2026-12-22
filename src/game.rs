@@ -478,7 +478,10 @@ pub fn spawn_level(
                     tile_center(&level, column, row) - Vec2::Y * TILE_SIZE / 4.0,
                     Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
                 ),
-                sprite_of(&assets.walkers[kind as usize]),
+                Sprite {
+                    custom_size: Some(Vec2::new(TILE_SIZE, TILE_SIZE / 2.0)),
+                    ..sprite_of(&assets.walkers[kind as usize])
+                },
                 Transform::from_translation(tile_center(&level, column, row).extend(1.0)),
             ));
             level.set_tile(column, row, Tile::Empty);

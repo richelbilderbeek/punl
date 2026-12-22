@@ -244,6 +244,14 @@ mod tests {
             assert!(on_bottom >= 2);
             let mut app = play_with(kind);
             assert_eq!(walker(&mut app).2.size, Vec2::new(16.0, 8.0));
+            // Its image is as big as its body, not stretched
+            let sprite = app
+                .world_mut()
+                .query_filtered::<&Sprite, With<WalkEnemy>>()
+                .single(app.world())
+                .unwrap()
+                .custom_size;
+            assert_eq!(sprite, Some(Vec2::new(16.0, 8.0)));
         }
     }
 
