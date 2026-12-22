@@ -530,9 +530,10 @@ pub fn spawn_level(
             DespawnOnExit(state),
         ));
     }
-    // The tiles of enemies are gone, apart from cannon blocks, which are solid blocks
+    // The tiles of enemies are gone, apart from cannon blocks, which are solid blocks,
+    // and the blocks that fire bars hang from
     for kind in EnemyKind::ALL {
-        if kind == EnemyKind::Bullet {
+        if matches!(kind, EnemyKind::Bullet | EnemyKind::FireBar) {
             continue;
         }
         for (column, row) in level.find(kind.tile()) {

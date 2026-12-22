@@ -49,8 +49,10 @@ LEVELS = {
     8: ("city", 170),
     9: ("overground", 210),
     10: ("overground", 210),
-    11: ("treetops", 160),
-    12: ("city", 170),
+    # Levels 11 and 12 are swapped, so that level 11, which introduces the fire_bar_enemy,
+    # is a city
+    11: ("city", 170),
+    12: ("treetops", 160),
     13: ("overground", 230),
     14: ("underground", 200),
     15: ("treetops", 150),
@@ -461,7 +463,7 @@ PLACE = {
     FLYING_SHELL_ENEMY: "stand", SPIKE_ENEMY: "stand", BULLET_ENEMY: "stand",
     HAMMER_ENEMY: "stand", BOSS_ENEMY: "stand",
     FISH_ENEMY: "pit", LAVA_BALL_ENEMY: "pit",
-    SQUID_ENEMY: "air", FIRE_BAR_ENEMY: "air",
+    SQUID_ENEMY: "air", FIRE_BAR_ENEMY: "hang",
     CLOUD_ENEMY: "sky",
     PLANT: "pipe",
 }
@@ -623,6 +625,10 @@ def enemies_of(level):
 
 
 def remove_enemy(level, kind, column, row):
+    if kind == FIRE_BAR_ENEMY and row >= 2 and level.get(column, row - 1) == BALLOON_BOTTOM:
+        # Its balloon is gone too
+        level.set(column, row - 1, EMPTY)
+        level.set(column, row - 2, EMPTY)
     if kind == PLANT:
         # The pipe stays, without an enemy
         level.set(column, row, PIPE_TOP_LEFT)
@@ -667,6 +673,15 @@ def places_for(level, kind):
                 row = ground - 4
                 if row >= 2 and nothing_around(level, column, row):
                     places.append((column, row))
+        elif place == "hang":
+            # A fire bar hangs from a block on a balloon, away from other fire bars
+            row = floating_place(level, column)
+            if row is not None and not any(
+                level.get(near, other) == FIRE_BAR_ENEMY
+                for near in range(column - 4, column + 5) for other in range(level.height)
+                if 0 <= near < level.width
+            ):
+                places.append((column, row))
         elif place == "sky":
             if nothing_around(level, column, 3) and column % 3 == 0:
                 places.append((column, 3))
@@ -742,12 +757,15 @@ def add_enemy(level, kind, rng):
         if not made:
             return False
         places = places_for(level, kind)
-    column, row = rng.choice(places)
+    # Fire bars are packed from left to right, so that as many fit as can be
+    column, row = min(places) if PLACE[kind] == "hang" else rng.choice(places)
     if kind == PLANT:
         level.set(column, row, ENEMY_PIPE_TOP_LEFT)
         level.set(column + 1, row, ENEMY_PIPE_TOP_RIGHT)
         level.set(column, row + 1, ENEMY_PIPE_LEFT)
         level.set(column + 1, row + 1, ENEMY_PIPE_RIGHT)
+    elif kind == FIRE_BAR_ENEMY:
+        put_floating_block(level, column, row, FIRE_BAR_ENEMY)
     elif kind == BULLET_ENEMY:
         # A cannon block points to the left or to the right
         level.set(column, row, rng.choice([BULLET_ENEMY, BULLET_ENEMY_RIGHT]))
@@ -760,20 +778,23 @@ def wanted_enemies(number, rng):
     """How many enemies of each type a level has.
     Each level introduces a new type of enemy, of which there are at least 1 in 3 enemies.
     The other enemies are of the types that earlier levels introduced.
-    After all types are introduced, there are random amounts of each type"""
+    After all types are introduced, there are random amounts of each type.
+    Fire bars are only in cities"""
     total = number_of_enemies(number)
     wanted = {kind: 0 for kind in ENEMY_ORDER}
+    city = LEVELS.get(number, ("overground",))[0] == "city"
+    possible = [kind for kind in ENEMY_ORDER if city or kind != FIRE_BAR_ENEMY]
     if number <= len(ENEMY_ORDER):
-        known = ENEMY_ORDER[:number - 1]
+        known = [kind for kind in ENEMY_ORDER[:number - 1] if kind in possible]
         new = ENEMY_ORDER[number - 1]
         wanted[new] = total if not known else -(-total // 3)
         for _ in range(total - wanted[new]):
             wanted[rng.choice(known)] += 1
     else:
-        for kind in ENEMY_ORDER:
+        for kind in possible:
             wanted[kind] = 1
-        for _ in range(total - len(ENEMY_ORDER)):
-            wanted[rng.choice(ENEMY_ORDER)] += 1
+        for _ in range(total - len(possible)):
+            wanted[rng.choice(possible)] += 1
     return wanted
 
 
@@ -783,12 +804,17 @@ def put_enemies(level, number, wanted, kinds, rng):
     for kind, places in enemies_of(level).items():
         if kind not in kinds:
             continue
+        if kind == FIRE_BAR_ENEMY:
+            # A fire bar is put back on a block with a balloon
+            for column, row in places:
+                remove_enemy(level, kind, column, row)
+            continue
         rng.shuffle(places)
         for column, row in places[wanted[kind]:]:
             remove_enemy(level, kind, column, row)
     # The enemies that are hardest to place first
     # Cannon blocks need the most room of what stands
-    order = ["pipe", "pit", "sky", "air", "stand"]
+    order = ["pipe", "pit", "hang", "sky", "air", "stand"]
     for kind in sorted(kinds, key=lambda kind: (order.index(PLACE[kind]), kind != BULLET_ENEMY)):
         while len(enemies_of(level)[kind]) < wanted[kind]:
             if not add_enemy(level, kind, rng):
@@ -800,11 +826,13 @@ def finish_level(level, number):
     rng = random.Random(1000 + number)
     raise_right_sides_of_gaps(level)
     wanted = wanted_enemies(number, rng)
-    # Plants first, as their pipes change the level, then the floating blocks, then the other enemies
+    # Plants first, as their pipes change the level, and fire bars, as these need the most room,
+    # then the floating blocks, then the other enemies
     removed = remove_floating_blocks(level)
-    put_enemies(level, number, wanted, [PLANT], rng)
+    first = [PLANT, FIRE_BAR_ENEMY]
+    put_enemies(level, number, wanted, first, rng)
     float_blocks_on_balloons(level, removed, rng)
-    put_enemies(level, number, wanted, [kind for kind in ENEMY_ORDER if kind != PLANT], rng)
+    put_enemies(level, number, wanted, [kind for kind in ENEMY_ORDER if kind not in first], rng)
 
 
 # The length of level 1, in blocks, before the finish

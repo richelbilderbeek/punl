@@ -373,12 +373,12 @@ Table 1: which enemies are introduced at which level
 
 ![fire_bar_enemy](sprites/fire_bar_enemy.svg){ width="48" }
 
-- [ ] R9.23: a fire_bar_enemy is a bar of fire balls connected to a flying block
-    - [ ] R9.23.1: the flying block has a balloon, as other floating blocks do
-    - [ ] R9.23.2: the fire_bar_enemy swings like a pendulum: from horizontal,
+- [x] R9.23: a fire_bar_enemy is a bar of fire balls connected to a flying block
+    - [x] R9.23.1: the flying block has a balloon, as other floating blocks do
+    - [x] R9.23.2: the fire_bar_enemy swings like a pendulum: from horizontal,
       then vertically down, to horizontal at the other side, and back
-    - [ ] R9.23.3: the fire_bar_enemy is only present in cities
-    - [ ] R9.23.4: the fire_bar_enemy cannot be jumped on or killed
+    - [x] R9.23.3: the fire_bar_enemy is only present in cities
+    - [x] R9.23.4: the fire_bar_enemy cannot be jumped on or killed
 
 ### hammer_enemy
 

@@ -137,8 +137,12 @@ OUTLINES.update({
     "cannon_right": ("#0080b0", "#00b0e0", 16, 16,
         "M15 5 L9 5 L9 2 L1 2 L1 15 L9 15 L9 11 L15 11 Z", False),
 })
+# The block that a fire_bar_enemy hangs from
+OUTLINES.update({
+    "fire_bar_block": ("#c04000", "#f08020", 16, 16, "M1 1 L15 1 L15 15 L9 15 L8 13 L7 15 L1 15 Z", False),
+})
 # What is drawn only as a tile, not as a sprite of its own
-TILE_ONLY = ["player_start", "cannon_left", "cannon_right"]
+TILE_ONLY = ["player_start", "cannon_left", "cannon_right", "fire_bar_block"]
 
 
 def solid_svg(name, fill):

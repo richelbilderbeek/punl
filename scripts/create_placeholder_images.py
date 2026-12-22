@@ -87,6 +87,9 @@ ENEMY_TILES = [
 ]
 
 TILES.extend((name, OUTLINES[name][0], tile_shapes(name)) for name in ENEMY_TILES)
+# The tile of a fire_bar_enemy is the block that it hangs from
+TILES[[name for name, _, _ in TILES].index("fire_bar_enemy")] = (
+    "fire_bar_enemy", OUTLINES["fire_bar_enemy"][0], segments("fire_bar_block"))
 # The tile of a bullet_enemy is a cannon block that points to the left
 TILES[[name for name, _, _ in TILES].index("bullet_enemy")] = (
     "bullet_enemy", OUTLINES["bullet_enemy"][0], segments("cannon_left"))

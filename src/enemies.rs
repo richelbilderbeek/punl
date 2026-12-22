@@ -79,6 +79,7 @@ use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::{BOUNCE_SPEED, Body, Contact, contact, step, tile_center, walk_step_at};
 use crate::plant_enemy::PlantEnemy;
 use bevy::prelude::*;
+use std::f32::consts::FRAC_PI_2;
 
 /// The kinds of walking enemies
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -236,8 +237,8 @@ pub const LAVA_BALL_SECONDS: f32 = 3.0;
 /// Where a `lava_ball_enemy` waits between jumps, in world units:
 /// three blocks under the main ground, which is the bottom two rows of the level
 pub const LAVA_BALL_WAIT_HEIGHT: f32 = 2.0 * TILE_SIZE - 3.0 * TILE_SIZE;
-/// How fast a fire bar turns, in radians per second, clockwise
-pub const FIRE_BAR_TURN: f32 = 1.5;
+/// How fast a fire bar swings, as the angular frequency of the pendulum, in radians per second
+pub const FIRE_BAR_SWING: f32 = 1.5;
 /// The number of fire balls of a fire bar, their distance and size, in pixels
 pub const FIRE_BALLS: usize = 6;
 pub const FIRE_BALL_DISTANCE: f32 = 5.25;
@@ -313,12 +314,14 @@ impl Enemy {
         }
     }
 
-    /// The centers of the fire balls of a fire bar, that turns around a center
+    /// The centers of the fire balls of a fire bar, that hangs from the bottom of the block
+    /// with this center
     #[must_use]
     pub fn fire_balls(&self, center: Vec2) -> Vec<Vec2> {
+        let pivot = center - Vec2::new(0.0, TILE_SIZE / 2.0);
         (0..FIRE_BALLS)
             .map(|ball| {
-                center + Vec2::from_angle(self.angle) * (ball as f32 + 0.5) * FIRE_BALL_DISTANCE
+                pivot + Vec2::from_angle(self.angle) * (ball as f32 + 0.5) * FIRE_BALL_DISTANCE
             })
             .collect()
     }
@@ -773,8 +776,9 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
             return;
         }
         _ => {
-            // A fire bar turns clockwise
-            enemy.angle -= FIRE_BAR_TURN * seconds;
+            // A fire bar swings like a pendulum: from horizontal at the right,
+            // to vertically down, to horizontal at the left, and back
+            enemy.angle = -FRAC_PI_2 + FRAC_PI_2 * (FIRE_BAR_SWING * enemy.seconds).sin();
             let middle = enemy.fire_balls(enemy.start);
             body.position = (middle[0] + middle[FIRE_BALLS - 1]) / 2.0;
             return;
