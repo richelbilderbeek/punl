@@ -208,7 +208,7 @@ mod tests {
         assert!(bounced);
     }
 
-    /// Tests R10.1: Power-ups (the Cross and the extra life) never overlap with an enemy:
+    /// Tests R10.1: Power-ups (the cross and the extra life) never overlap with an enemy:
     /// an enemy that bumps into a power-up bounces back
     #[test]
     fn an_enemy_bounces_back_from_power_ups() {

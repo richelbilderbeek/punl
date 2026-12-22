@@ -134,7 +134,7 @@ pub struct Hurt;
 #[derive(Component)]
 pub struct StompSound;
 
-/// Marks the sound played when the player takes a Cross and gets thick skin
+/// Marks the sound played when the player takes a cross and gets thick skin
 #[derive(Component)]
 pub struct GrowSound;
 
@@ -569,7 +569,7 @@ fn spawn_item(commands: &mut Commands, assets: &GameAssets, block: Tile, positio
 
 /// A question block of the second kind is triggered by standing on it and pressing Down:
 /// it turns into a regular solid block, and its item appears above it.
-/// A block with a Cross is not opened by a player that already has thick skin
+/// A block with a cross is not opened by a player that already has thick skin
 fn trigger_question_blocks_up(
     mut commands: Commands,
     keys: Res<ButtonInput<KeyCode>>,
@@ -641,7 +641,7 @@ fn move_player(
     }
 }
 
-/// Spawn a Cross, that does not move
+/// Spawn a cross, that does not move
 pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
     commands.spawn((
         DespawnOnExit(AppState::Playing),
@@ -720,7 +720,7 @@ fn extra_life_contacts(
 #[derive(Component, Debug)]
 pub struct ThickSkin;
 
-/// When a player without thick skin touches a Cross, the player gets thick skin
+/// When a player without thick skin touches a cross, the player gets thick skin
 fn cross_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
@@ -1078,7 +1078,7 @@ fn sync_transforms(mut bodies: Query<(&Body, &mut Transform), Changed<Body>>) {
     }
 }
 
-/// The track of the player or a Cross turns with its speed:
+/// The track of the player or a cross turns with its speed:
 /// clockwise when moving to the right, counter-clockwise when moving to the left
 fn drive_track(
     time: Res<Time>,
@@ -1578,7 +1578,7 @@ mod tests {
         }
         release(&mut app, KeyCode::Space);
         app.update();
-        // The Cross appears under the block, where the player takes it at once
+        // The cross appears under the block, where the player takes it at once
         assert_eq!(count::<ThickSkin>(&mut app), 1);
         assert_eq!(
             app.world().resource::<CurrentLevel>().0.tile(2, 9),
@@ -1586,7 +1586,7 @@ mod tests {
         );
     }
 
-    /// Tests R10.2: Like the player, the Cross is colored in alternating reds. The cross does not move
+    /// Tests R10.2: Like the player, the cross is colored in alternating reds. The cross does not move
     #[test]
     fn a_cross_does_not_move() {
         let mut app = play(&small_level());
@@ -1616,7 +1616,7 @@ mod tests {
         let big = player_body(&mut app);
         add_cross(&mut app, big.position + Vec2::new(4.0, 0.0));
         app.update();
-        // Nothing happens: the player stays as big, the Cross stays
+        // Nothing happens: the player stays as big, the cross stays
         assert_eq!(player_body(&mut app).size, big.size);
         assert_eq!(count::<Cross>(&mut app), 1);
         assert_eq!(count::<GrowSound>(&mut app), 1);
@@ -1822,7 +1822,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.2.8: a question block that creates a Cross is not opened when the player
+    /// Tests R9.2.8: a question block that creates a cross is not opened when the player
     /// already has thick skin. It can be opened once the player has lost its thick skin
     #[test]
     fn a_cross_block_is_not_opened_by_a_player_with_thick_skin() {
@@ -1848,7 +1848,7 @@ mod tests {
         assert_eq!(tile(&app, 9), Tile::PowerUpBlock);
     }
 
-    /// Tests R9.2.2: create a Cross
+    /// Tests R9.2.2: create a cross
     #[test]
     fn a_small_player_bumping_a_power_up_block_makes_a_cross() {
         // The item appears under the block, where the player takes it at once
@@ -1931,7 +1931,7 @@ mod tests {
         assert_eq!(parents, vec![root, root, root]);
     }
 
-    /// Tests R8.6: When the player touches a Cross, the player gets thick skin:
+    /// Tests R8.6: When the player touches a cross, the player gets thick skin:
     /// its sprite keeps the same size, but its outline is twice as thick
     #[test]
     fn touching_a_cross_gives_the_player_thick_skin() {

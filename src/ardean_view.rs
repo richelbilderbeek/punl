@@ -138,7 +138,7 @@ fn walker_svg(kind: crate::walkers::WalkerKind) -> &'static str {
     crate::enemies::MovingSprite::walker(kind).svg()
 }
 
-/// The Cross item, from which the color of Crosses is read
+/// The cross item, from which the color of Crosses is read
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 
 /// The floating enemies, from which their colors are read
@@ -972,7 +972,7 @@ mod tests {
         else {
             panic!("The Ardean View has vertex colors");
         };
-        // Looking straight up, the character sees the Cross
+        // Looking straight up, the character sees the cross
         let red = thing_color(Thing::Cross, Side::Horizontal)
             .unwrap()
             .to_linear()

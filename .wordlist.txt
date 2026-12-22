@@ -53,6 +53,7 @@ goatcounter
 goomba
 grey
 https
+iloverichel
 libasound
 libudev
 libwayland
@@ -62,6 +63,7 @@ macOS
 mapeditor
 numpy
 platformer
+pling
 profiler
 richelbilderbeek
 rustdoc

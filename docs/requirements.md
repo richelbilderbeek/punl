@@ -111,7 +111,7 @@ Developer mode is for the developers of the game, to test it.
 - [x] R7.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
   as vertical lines are more dangerous: these indicate cliffs.
   The steeper a line, the darker
-- [x] R7.4: The players and the power-ups (the Cross and the extra life)
+- [x] R7.4: The players and the power-ups (the cross and the extra life)
   are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
   The Ardean View sees the outlines of power-ups as they are drawn
 - [x] R7.5: There are no flag and castle sprites: they are not used in this game
@@ -130,7 +130,7 @@ Developer mode is for the developers of the game, to test it.
   so that the player seems to drive itself. When the player moves 10 pixels to the right,
   its outline moves 10 pixels clockwise
 - [x] R8.5: A player starts with 3 lives
-- [x] R8.6: When the player touches a Cross, the player gets thick skin, with a 1 second sound effect:
+- [x] R8.6: When the player touches a cross, the player gets thick skin, with a 1 second sound effect:
   its sprite keeps the same size, but its outline is twice as thick.
   A player can only get thick skin once
 - [x] R8.7: When a player with thick skin is hit, the player loses its thick skin
@@ -153,7 +153,7 @@ Developer mode is for the developers of the game, to test it.
 - [x] R9.2: A question block, when bumped from below, does one of three things.
   Level 1 has blocks that do each of these, all of the second kind, in the ground:
     - [x] R9.2.1: turn into a ground block
-    - [x] R9.2.2: create a Cross
+    - [x] R9.2.2: create a cross
     - [x] R9.2.3: create an extra life
     - [x] R9.2.4: the item that a question block creates appears under the block,
       so that the player can reach it
@@ -167,7 +167,7 @@ Developer mode is for the developers of the game, to test it.
       a simple horizontal dark-yellow line, one block wide.
       The rest of it is in the ground, hidden from the 2D view.
       It always has a regular ground block at its left and at its right
-    - [x] R9.2.8: a question block that creates a Cross is not opened when the player
+    - [x] R9.2.8: a question block that creates a cross is not opened when the player
       already has thick skin. It can be opened once the player has lost its thick skin
 
 ### Lower areas: lava, water and their edges
@@ -207,15 +207,15 @@ Developer mode is for the developers of the game, to test it.
 
 ## 10. Power-ups
 
-- [x] R10.1: Power-ups (the Cross and the extra life) never overlap with an enemy:
+- [x] R10.1: Power-ups (the cross and the extra life) never overlap with an enemy:
   an enemy that bumps into a power-up bounces back
 
 ### Cross
 
 ![cross](sprites/cross.svg){ width="48" }
 
-- [x] R10.2: Like the player, the Cross is colored in alternating reds. The cross does not move
-- [x] R10.3: The Cross, `cross.svg`, is the outline of a cross:
+- [x] R10.2: Like the player, the cross is colored in alternating reds. The cross does not move
+- [x] R10.3: The cross, `cross.svg`, is the outline of a cross:
   a vertical and a horizontal bar that cross in the middle, of the same size as a block
 
 ### Extra life
@@ -223,7 +223,7 @@ Developer mode is for the developers of the game, to test it.
 ![extra_life](sprites/extra_life.svg){ width="48" }
 
 - [x] R10.4: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
-- [x] R10.5: There are only two power-ups: the Cross and the extra life.
+- [x] R10.5: There are only two power-ups: the cross and the extra life.
   There is no fire flower and no star
 
 ## 11. Enemies
@@ -509,7 +509,7 @@ The maps of all levels, from level 1 at the top:
   the game has no level editor
 - [x] R13.7: Levels never have free-floating ceilings, nor blocks that float in the air:
   every block is connected to the bottom of the level by other blocks
-- [x] R13.8: Each level has at least 6 Cross power-ups and 1 extra life,
+- [x] R13.8: Each level has at least 6 cross power-ups and 1 extra life,
   in question blocks of the second kind, in its ground
 - [x] R13.9: There are no gaps: the ground is connected from the start to the end of a level.
   Instead of pits, there are lower areas

@@ -705,7 +705,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.8: Each level has at least 6 Cross power-ups and 1 extra life,
+    /// Tests R13.8: Each level has at least 6 cross power-ups and 1 extra life,
     /// in question blocks of the second kind, in its ground
     #[test]
     fn every_level_has_enough_power_ups() {

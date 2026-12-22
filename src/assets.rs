@@ -12,7 +12,7 @@ pub struct GameAssets {
     pub tileset_layout: Handle<TextureAtlasLayout>,
     /// The animation frames of the player, with its track at different positions
     pub player_frames: Vec<Handle<Image>>,
-    /// The animation frames of the Cross item, with its track at different positions
+    /// The animation frames of the cross item, with its track at different positions
     pub cross_frames: Vec<Handle<Image>>,
     /// The walker enemies, in the order of `WalkerKind::ALL`
     pub walkers: Vec<Handle<Image>>,
@@ -41,7 +41,7 @@ pub struct GameAssets {
     pub death_music: Handle<AudioSource>,
     /// The sound played when the player is hit, yet invincible
     pub hit_sound: Handle<AudioSource>,
-    /// The sound played when the player takes a Cross and gets thick skin
+    /// The sound played when the player takes a cross and gets thick skin
     pub grow_sound: Handle<AudioSource>,
     /// The sound played when the player jumps on an enemy
     pub stomp_sound: Handle<AudioSource>,
@@ -63,7 +63,7 @@ pub const TRACK_DASH: f32 = 6.0;
 /// The image of player 1, Yendred, of which the outline looks like the track of a tank
 pub const PLAYER_SVG: &str = include_str!("../assets/sprites/player_1.svg");
 
-/// The image of the Cross item, of which the outline looks like the track of a tank
+/// The image of the cross item, of which the outline looks like the track of a tank
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 
 /// The image of player 2, Drabk
@@ -168,7 +168,7 @@ static MOVING_OUTLINE_IMAGES: std::sync::LazyLock<Vec<Vec<Image>>> =
             .collect()
     });
 
-/// The animation frames of the player and the Cross, drawn only once
+/// The animation frames of the player and the cross, drawn only once
 static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 5]> = std::sync::LazyLock::new(|| {
     [
         draw_track_frames(PLAYER_SVG),
@@ -186,7 +186,7 @@ pub fn thick_svg(svg: &str) -> String {
 }
 
 /// All animation frames of an image with a track:
-/// 0 is player 1, 1 is the Cross, 2 is player 2, 3 and 4 are players 1 and 2 with thick skin
+/// 0 is player 1, 1 is the cross, 2 is player 2, 3 and 4 are players 1 and 2 with thick skin
 fn track_frames(which: usize, images: &mut Assets<Image>) -> Vec<Handle<Image>> {
     TRACK_FRAME_IMAGES[which]
         .iter()
@@ -460,7 +460,7 @@ mod tests {
         assert!(a >= Tile::ALL.len() - 1);
     }
 
-    /// Tests R10.5: There are only two power-ups: the Cross and the extra life.
+    /// Tests R10.5: There are only two power-ups: the cross and the extra life.
     /// There is no fire flower and no star
     #[test]
     fn there_is_no_fire_flower_and_no_star() {
@@ -736,7 +736,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R7.4: The players and the items (the Cross, the fire flower, the star and the extra life)
+    /// Tests R7.4: The players and the items (the cross, the fire flower, the star and the extra life)
     #[test]
     fn players_and_items_are_outlines_at_any_angle_darker_when_steeper() {
         for name in ["player_1", "player_2", "cross", "extra_life"] {
@@ -764,7 +764,7 @@ mod tests {
                 }
             }
         }
-        // Yendred is in reds, Drabk in greens, the Cross is red, the extra life green
+        // Yendred is in reds, Drabk in greens, the cross is red, the extra life green
         for name in ["player_1", "cross"] {
             for color in colors_by_steepness(name) {
                 assert!(color.red > color.green && color.red > color.blue, "{name}");
@@ -808,7 +808,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.3: The Cross is the outline of a cross:
+    /// Tests R10.3: The cross is the outline of a cross:
     /// a vertical and a horizontal bar that cross in the middle
     #[test]
     fn the_cross_is_two_bars_that_cross_in_the_middle() {
