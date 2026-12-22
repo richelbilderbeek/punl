@@ -91,6 +91,13 @@ mod tests {
         assert!(!text.contains("Controls"));
     }
 
+    /// Tests R10.11.1: 'About' shows the version of the game, as in `Cargo.toml`
+    #[test]
+    fn about_shows_the_version_of_the_game() {
+        let version = env!("CARGO_PKG_VERSION");
+        assert!(ABOUT_TEXT.contains(&format!("Version {version}")));
+    }
+
     #[test]
     fn about_screen_shows_keys_as_images_of_keys() {
         let mut app = test_app();
