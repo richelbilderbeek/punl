@@ -18,8 +18,8 @@ pub const RUN_SPEED: f32 = 1.5 * WALK_SPEED;
 pub const JUMP_SPEED: f32 = 370.0;
 /// Upwards speed after stomping an enemy, in pixels per second
 pub const BOUNCE_SPEED: f32 = 200.0;
-/// Speed of a Magic Mushroom item, in pixels per second
-pub const MAGIC_MUSHROOM_SPEED: f32 = 50.0;
+/// Speed of a Cross item, in pixels per second
+pub const CROSS_SPEED: f32 = 50.0;
 /// The horizontal speed of a star, in pixels per second
 pub const STAR_SPEED: f32 = 80.0;
 /// The vertical speed of a star when it jumps, in pixels per second

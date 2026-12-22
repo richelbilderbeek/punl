@@ -91,7 +91,7 @@ The requirements of these requirements.
 - [x] R4.8: The Ardean View updates when the character moves
 - [x] R4.9: Whatever the zoom, the character sees 10 blocks far in all directions in the Ardean View
 - [x] R4.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
-  the player is small or big: the view of a big player is twice as thick
+  the player has thick skin: the view of a player with thick skin is twice as thick
 - [x] R4.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
 
 ## 5. Sprites
@@ -101,7 +101,7 @@ The requirements of these requirements.
 - [x] R5.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
   as vertical lines are more dangerous: these indicate cliffs.
   The steeper a line, the darker
-- [x] R5.4: The players and the power-ups (the Magic Mushroom and the extra life)
+- [x] R5.4: The players and the power-ups (the Cross and the extra life)
   are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
   The Ardean View sees the outlines of power-ups as they are drawn
 - [x] R5.5: There are no flag and castle sprites: they are not used in this game
@@ -119,9 +119,10 @@ The requirements of these requirements.
   so that the player seems to drive itself. When the player moves 10 pixels to the right,
   its outline moves 10 pixels clockwise
 - [x] R6.5: A player starts with 3 lives
-- [x] R6.6: When the player touches a Magic Mushroom, the player grows: twice as tall, and equally wide,
-  with a 1 second sound effect. A player can only grow once
-- [x] R6.7: When a big player is hit, the player becomes small again
+- [x] R6.6: When the player touches a Cross, the player gets thick skin, with a 1 second sound effect:
+  its sprite keeps the same size, but its outline is twice as thick.
+  A player can only get thick skin once
+- [x] R6.7: When a player with thick skin is hit, the player loses its thick skin
   and is invincible for 5 seconds, with a 1 second sound effect.
   The player sprite flickers while invincible
 - [x] R6.8: When the player touches an extra life, the player gets one more life, with a sound
@@ -137,7 +138,7 @@ The requirements of these requirements.
 - [x] R7.2: A question block, when bumped from below, does one of three things.
   Level 1 has blocks that do each of these:
     - [x] R7.2.1: turn into a ground block
-    - [x] R7.2.2: create a Magic Mushroom
+    - [x] R7.2.2: create a Cross
     - [x] R7.2.3: create an extra life
     - [x] R7.2.4: the item that a question block creates appears under the block,
       so that the player can reach it
@@ -187,25 +188,25 @@ The requirements of these requirements.
 
 ## 8. Power-ups
 
-- [x] R8.1: Power-ups (the Magic Mushroom and the extra life) never overlap with an enemy:
+- [x] R8.1: Power-ups (the Cross and the extra life) never overlap with an enemy:
   when one bumps into an enemy, it bounces back
 
-### Magic Mushroom
+### Cross
 
-![magic_mushroom](sprites/magic_mushroom.svg){ width="48" }
+![cross](sprites/cross.svg){ width="48" }
 
-- [x] R8.2: Like the player, the Magic Mushroom is colored in alternating reds, that move as if it is a tank track.
+- [x] R8.2: Like the player, the Cross is colored in alternating reds, that move as if it is a tank track.
   It moves as the first power-up does in a famous platform game:
   to the right, turning around at walls and falling down
-- [x] R8.3: The Magic Mushroom, `magic_mushroom.svg`, is the outline of a mushroom:
-  a round cap on a stem, of the same size as a block
+- [x] R8.3: The Cross, `cross.svg`, is the outline of a cross:
+  a vertical and a horizontal bar that cross in the middle, of the same size as a block
 
 ### Extra life
 
 ![extra_life](sprites/extra_life.svg){ width="48" }
 
-- [x] R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
-- [x] R8.5: There are only two power-ups: the Magic Mushroom and the extra life.
+- [x] R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Cross
+- [x] R8.5: There are only two power-ups: the Cross and the extra life.
   There is no fire flower and no star
 
 ## 9. Enemies
@@ -477,7 +478,7 @@ The maps of all levels, from level 1 at the top:
   A floating block is a block that is not connected to the bottom of the level by other blocks.
   Any walkable tile below it includes those up to two columns to its side,
   from where the player could jump on top of it
-- [x] R11.8: Each level has at least 6 Magic Mushroom power-ups and 1 extra life
+- [x] R11.8: Each level has at least 6 Cross power-ups and 1 extra life
 - [x] R11.9: A level never has more than 30 floating blocks
 - [x] R11.10: Floating blocks may touch each other horizontally
 - [x] R11.11: There is never a floating block above a floating block

@@ -75,6 +75,6 @@ The player start tile is where the invisible, flying character is.
   are where those enemies start
 - Standing on a **finish** tile (white) clears the level
 - A **question** block turns into a ground block when bumped from below
-- A **power-up block** looks like a question block, and gives a Magic Mushroom
+- A **power-up block** looks like a question block, and gives a Cross
 - A **pipe with an enemy** looks like a pipe with a hole in its top
 - An **extra life block** looks like a question block, and gives an extra life

@@ -13,7 +13,7 @@
 //! where `menu_2_players` is the menu after pressing the right arrow,
 //! `walking` is playing after walking to the right for a while,
 //! `dying` is what is shown just after the player died,
-//! `items` is a big player, next to a Magic Mushroom and an extra life, in debug mode,
+//! `items` is a player with thick skin, next to a Cross and an extra life, in debug mode,
 //! `menu_enter` is the first menu after pressing F1,
 //! `level_2` is level 2 near a pipe with an enemy, with its plant out, in debug mode,
 //! `level_start` is the 'Start level' screen after starting a game,
@@ -25,7 +25,7 @@ use bevy::render::view::screenshot::{Screenshot, save_to_disk};
 use super_ardean_brothers::app_state::AppState;
 use super_ardean_brothers::assets::GameAssets;
 use super_ardean_brothers::game::{
-    Invincible, LevelNumber, LevelPath, Player, spawn_extra_life, spawn_magic_mushroom,
+    Invincible, LevelNumber, LevelPath, Player, spawn_cross, spawn_extra_life,
 };
 use super_ardean_brothers::level::level_path;
 use super_ardean_brothers::physics::Body;
@@ -178,9 +178,9 @@ fn take_screenshot(
     {
         let position = player.position;
         match *frame {
-            30 => spawn_magic_mushroom(&mut commands, &assets, position),
+            30 => spawn_cross(&mut commands, &assets, position),
             50 => {
-                spawn_magic_mushroom(&mut commands, &assets, position + Vec2::new(-22.0, -8.0));
+                spawn_cross(&mut commands, &assets, position + Vec2::new(-22.0, -8.0));
             }
             95 => spawn_extra_life(&mut commands, &assets, position + Vec2::new(22.0, 0.0)),
             60 => keys.press(KeyCode::F1),

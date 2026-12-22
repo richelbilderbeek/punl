@@ -12,7 +12,7 @@
 
 use crate::MainCamera;
 use crate::app_state::AppState;
-use crate::game::{CurrentLevel, ExtraLife, MagicMushroom, Player, VIEW_HEIGHT, WalkEnemy};
+use crate::game::{Cross, CurrentLevel, ExtraLife, Player, VIEW_HEIGHT, WalkEnemy};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
 use bevy::asset::RenderAssetUsages;
@@ -47,7 +47,7 @@ pub enum Side {
 pub enum Thing {
     /// A walker enemy, and whether it faces to the right
     Walker(crate::walkers::WalkerKind, bool),
-    MagicMushroom,
+    Cross,
     ExtraLife,
     PlantEnemy,
     Enemy(crate::enemies::EnemyKind),
@@ -105,7 +105,7 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
 fn thing_svg(thing: Thing) -> &'static str {
     match thing {
         Thing::Walker(kind, _) => walker_svg(kind),
-        Thing::MagicMushroom => MAGIC_MUSHROOM_SVG,
+        Thing::Cross => CROSS_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Floating) => FLOATING_ENEMY_SVG,
@@ -140,8 +140,8 @@ fn walker_svg(kind: crate::walkers::WalkerKind) -> &'static str {
     crate::enemies::MovingSprite::walker(kind).svg()
 }
 
-/// The Magic Mushroom item, from which the color of Magic Mushrooms is read
-const MAGIC_MUSHROOM_SVG: &str = include_str!("../assets/sprites/magic_mushroom.svg");
+/// The Cross item, from which the color of Crosses is read
+const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 
 /// The walking enemies, from which their colors are read
 const FLOATING_ENEMY_SVG: &str = include_str!("../assets/sprites/floating_enemy.svg");
@@ -350,8 +350,8 @@ pub fn view_radii(zoom: f32) -> (f32, f32) {
     (outer - thickness, outer)
 }
 
-/// The inner and outer radius of the Ardean View of a small or big player:
-/// the view of a big player is twice as thick, so one can see the player is big
+/// The inner and outer radius of the Ardean View of a player, with thick skin if `big`:
+/// the view of a player with thick skin is twice as thick, so one can see it has thick skin
 #[must_use]
 pub fn view_radii_of(zoom: f32, big: bool) -> (f32, f32) {
     let (inner, outer) = view_radii(zoom);
@@ -420,9 +420,9 @@ pub fn camera_zoom(projection: &Projection) -> f32 {
 /// Look around from where the character is, and show what it sees
 fn update_ardean_view(
     level: Res<CurrentLevel>,
-    players: Query<&Body, With<Player>>,
+    players: Query<(&Body, Has<crate::game::ThickSkin>), With<Player>>,
     walk_enemies: Query<(&Body, &WalkEnemy), Without<Player>>,
-    magic_mushrooms: Query<&Body, (With<MagicMushroom>, Without<Player>)>,
+    crosses: Query<&Body, (With<Cross>, Without<Player>)>,
     extra_lives: Query<&Body, (With<ExtraLife>, Without<Player>)>,
     plants: Query<(&Body, &crate::plant_enemy::PlantEnemy), Without<Player>>,
     enemies: Query<(&Body, &crate::enemies::Enemy), Without<Player>>,
@@ -432,8 +432,8 @@ fn update_ardean_view(
     mut meshes: ResMut<Assets<Mesh>>,
 ) {
     for projection in &cameras {
-        for player in &players {
-            let big = player.size.y > crate::level::TILE_SIZE;
+        for (player, thick_skin) in &players {
+            let big = thick_skin;
             let (inner, outer) = view_radii_of(camera_zoom(projection), big);
             let things: Vec<(Vec2, Thing)> = walk_enemies
                 .iter()
@@ -443,11 +443,7 @@ fn update_ardean_view(
                         Thing::Walker(walker.kind, walker.direction > 0.0),
                     )
                 })
-                .chain(
-                    magic_mushrooms
-                        .iter()
-                        .map(|magic_mushroom| (magic_mushroom.position, Thing::MagicMushroom)),
-                )
+                .chain(crosses.iter().map(|cross| (cross.position, Thing::Cross)))
                 .chain(
                     extra_lives
                         .iter()
@@ -606,7 +602,7 @@ mod tests {
 
     /// Tests R4.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
     #[test]
-    fn the_view_of_a_big_player_is_twice_as_thick() {
+    fn the_view_of_a_player_with_thick_skin_is_twice_as_thick() {
         let (inner, outer) = view_radii(1.0);
         let (big_inner, big_outer) = view_radii_of(1.0, true);
         assert_eq!(big_outer, outer);
@@ -881,31 +877,31 @@ mod tests {
     }
 
     #[test]
-    fn sees_magic_mushrooms_in_red() {
+    fn sees_crosses_in_red() {
         let level = empty_level();
-        let magic_mushroom = center_of(6, 5);
+        let cross = center_of(6, 5);
         let seen = color_seen(
             &level,
-            &[(magic_mushroom, Thing::MagicMushroom)],
+            &[(cross, Thing::Cross)],
             center_of(4, 5),
             Vec2::X,
             1000.0,
         )
         .unwrap();
-        assert!(outline_colors(Thing::MagicMushroom).contains(&seen));
+        assert!(outline_colors(Thing::Cross).contains(&seen));
         let red = seen.to_srgba();
         assert!(red.red > red.green && red.red > red.blue);
     }
 
     #[test]
     fn the_ardean_view_sees_the_outlines_of_items_at_any_angle() {
-        for thing in [Thing::MagicMushroom, Thing::ExtraLife] {
+        for thing in [Thing::Cross, Thing::ExtraLife] {
             assert!(thing_outline(thing).is_some(), "{thing:?}");
         }
     }
 
     #[test]
-    fn ardean_view_sees_magic_mushrooms_while_playing() {
+    fn ardean_view_sees_crosses_while_playing() {
         let mut app = play_level_1();
         let player = *app
             .world_mut()
@@ -913,7 +909,7 @@ mod tests {
             .single(app.world())
             .unwrap();
         let assets = app.world().resource::<crate::assets::GameAssets>().clone();
-        crate::game::spawn_magic_mushroom(
+        crate::game::spawn_cross(
             &mut app.world_mut().commands(),
             &assets,
             player.position + Vec2::new(0.0, 3.0 * TILE_SIZE),
@@ -933,8 +929,8 @@ mod tests {
         else {
             panic!("The Ardean View has vertex colors");
         };
-        // Looking straight up, the character sees the Magic Mushroom
-        let red = thing_color(Thing::MagicMushroom, Side::Horizontal)
+        // Looking straight up, the character sees the Cross
+        let red = thing_color(Thing::Cross, Side::Horizontal)
             .unwrap()
             .to_linear()
             .to_f32_array();
@@ -944,13 +940,13 @@ mod tests {
     #[test]
     fn sees_the_nearest_of_two_things() {
         let level = empty_level();
-        let near = (center_of(6, 5), Thing::MagicMushroom);
+        let near = (center_of(6, 5), Thing::Cross);
         let far = (
             center_of(8, 5),
             Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
         );
         let seen = color_seen(&level, &[far, near], center_of(4, 5), Vec2::X, 1000.0).unwrap();
-        assert!(outline_colors(Thing::MagicMushroom).contains(&seen));
+        assert!(outline_colors(Thing::Cross).contains(&seen));
     }
 
     #[test]

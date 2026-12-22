@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Make sure every level has enough power-ups: at least 6 power-up blocks
-(that give a Magic Mushroom) and 1 extra life block.
+(that give a Cross) and 1 extra life block.
 
 Question blocks are turned into the blocks that are missing, spread over the level.
 

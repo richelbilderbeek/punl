@@ -733,7 +733,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.8: Each level has at least 6 Magic Mushroom power-ups and 1 extra life
+    /// Tests R11.8: Each level has at least 6 Cross power-ups and 1 extra life
     #[test]
     fn every_level_has_enough_power_ups() {
         for number in 1..=LEVEL_COUNT {

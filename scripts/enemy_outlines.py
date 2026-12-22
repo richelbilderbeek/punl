@@ -55,9 +55,10 @@ OUTLINES.update({
     "player_2": ("#108a10", "#30d030", 16, 16, PLAYER_OUTLINE, True),
     # The tile that marks where the player starts
     "player_start": ("#c020c0", "#ff40ff", 16, 16, PLAYER_OUTLINE, False),
-    "magic_mushroom": ("#d02020", "#ff3030", 16, 16,
-        "M1 9.5 C1 4 4 1 8 1 C12 1 15 4 15 9.5 Q15 10.5 13.5 10.5 L11 10.5 L11.5 14 "
-        "Q11.5 15 10.5 15 L5.5 15 Q4.5 15 4.5 14 L5 10.5 L2.5 10.5 Q1 10.5 1 9.5 Z",
+    # A cross: a vertical and a horizontal bar that cross in the middle
+    "cross": ("#d02020", "#ff3030", 16, 16,
+        "M6.5 1 L9.5 1 L10 1.5 L10 6 L14.5 6 L15 6.5 L15 9.5 L14.5 10 L10 10 L10 14.5 L9.5 15 L6.5 15 "
+        "L6 14.5 L6 10 L1.5 10 L1 9.5 L1 6.5 L1.5 6 L6 6 L6 1.5 Z",
         True),
     "extra_life": ("#20a020", "#60e060", 16, 16,
         "M8 4 Q10 0.5 13 1.5 Q16 3 14.5 7 L8 14.5 L1.5 7 Q0 3 3 1.5 Q6 0.5 8 4 Z",
