@@ -1841,6 +1841,46 @@ mod tests {
         assert_eq!(count::<ThickSkin>(&mut app), 0);
     }
 
+    /// Give the player thick skin, or take it away
+    fn set_thick_skin(app: &mut App, thick: bool) {
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        if thick {
+            app.world_mut().entity_mut(player).insert(ThickSkin);
+        } else {
+            app.world_mut().entity_mut(player).remove::<ThickSkin>();
+        }
+    }
+
+    /// Tests R7.2.8: a question block that creates a Cross is not opened when the player
+    /// already has thick skin. It can be opened once the player has lost its thick skin
+    #[test]
+    fn a_cross_block_is_not_opened_by_a_player_with_thick_skin() {
+        let tile = |app: &App, row| app.world().resource::<CurrentLevel>().0.tile(2, row);
+        // The second kind, in the ground
+        let mut app = stand_on(Tile::PowerUpBlockUp);
+        set_thick_skin(&mut app, true);
+        press(&mut app, KeyCode::ArrowDown);
+        assert_eq!(tile(&app, 13), Tile::PowerUpBlockUp);
+        set_thick_skin(&mut app, false);
+        press(&mut app, KeyCode::ArrowDown);
+        assert_eq!(tile(&app, 13), Tile::Ground);
+        // The first kind, bumped from below
+        let mut level = small_level();
+        level.set_tile(2, 9, Tile::PowerUpBlock);
+        let mut app = play(&level);
+        set_thick_skin(&mut app, true);
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..15 {
+            app.update();
+        }
+        release(&mut app, KeyCode::Space);
+        assert_eq!(tile(&app, 9), Tile::PowerUpBlock);
+    }
+
     /// Tests R7.2.2: create a Cross
     #[test]
     fn a_small_player_bumping_a_power_up_block_makes_a_cross() {
