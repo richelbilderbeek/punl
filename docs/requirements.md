@@ -445,7 +445,7 @@ The maps of all levels, from level 1 at the top:
 - [x] R11.2: All levels are made by the script `scripts/create_levels.py`.
   All levels are 200 blocks wide
 - [x] R11.3: Every level ends with a vertical wall of white finish blocks, at the right,
-  one block wide.
+  one block wide. A finish block is only a white vertical line at its left side, not a square.
   The player that touches the wall from the side clears the level
 - [x] R11.4: The levels are stored in Tiled maps, read with the
   [`tiled` crate](https://docs.rs/tiled/latest/tiled/)

@@ -594,9 +594,17 @@ mod tests {
     }
 
     /// Tests R11.3: Every level ends with a vertical wall of white finish blocks, at the right,
-    /// one block wide
+    /// one block wide. A finish block is only a white vertical line at its left side, not a square
     #[test]
     fn every_level_ends_with_a_wall_of_finish_blocks_the_player_can_reach() {
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        let finish = tileset
+            .lines()
+            .find(|line| line.contains(r#"id="finish""#))
+            .unwrap();
+        assert!(!finish.contains(r#"class="horizontal""#), "{finish}");
+        assert_eq!(finish.matches(" d=\"").count(), 1, "{finish}");
+        assert!(finish.contains(r#"d="M0.5 0 L0.5 16""#), "{finish}");
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             assert_eq!(level.find(Tile::PlayerStart).len(), 1, "level {number}");
