@@ -1595,6 +1595,30 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 0);
     }
 
+    /// Tests R9.22.1: a `lava_ball_enemy` is always visible: between jumps, it waits
+    /// three blocks under the main ground
+    #[test]
+    fn a_lava_ball_is_always_visible_and_waits_under_the_ground() {
+        let mut app = play_with(EnemyKind::LavaBall);
+        let mut waited = false;
+        for _ in 0..((2.0 * LAVA_BALL_SECONDS / 0.02) as usize) {
+            app.update();
+            let visibility = *app
+                .world_mut()
+                .query_filtered::<&Visibility, With<Enemy>>()
+                .single(app.world())
+                .unwrap();
+            assert_eq!(visibility, Visibility::Inherited);
+            let (_, body) = enemy(&mut app);
+            if body.velocity == Vec2::ZERO {
+                waited = true;
+                // The main ground is the bottom two rows of the level
+                assert_eq!(body.position.y, 2.0 * TILE_SIZE - 3.0 * TILE_SIZE);
+            }
+        }
+        assert!(waited);
+    }
+
     /// Tests R9.22: a `lava_ball_enemy` jumps out of a pit in a castle, and falls back
     #[test]
     fn a_lava_ball_jumps_and_cannot_be_killed() {

@@ -360,6 +360,8 @@ Table 1: which enemies are introduced at which level
 
 - [x] R9.22: a lava_ball_enemy jumps out of a pit in a castle, and falls back.
   It cannot be jumped on or killed
+    - [ ] R9.22.1: a lava_ball_enemy is always visible: between jumps, it waits
+      three blocks under the main ground
 
 ### fire_bar_enemy
 
