@@ -141,7 +141,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.14: a `plant_enemy` lives in a `plant_enemy` block in the ground,
+    /// Tests R9.13: a `plant_enemy` lives in a `plant_enemy` block in the ground,
     /// between two regular ground blocks. It hides in the ground for 2 seconds,
     /// rises out of it in 1 second, stays up for 1 second, then goes back
     #[test]

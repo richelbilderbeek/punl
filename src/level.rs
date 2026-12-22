@@ -795,7 +795,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.9: The number of enemies goes up by 1 per level: level 1 has 6 enemies,
+    /// Tests R9.8: The number of enemies goes up by 1 per level: level 1 has 6 enemies,
     /// level 2 has 7 enemies, etc.
     #[test]
     fn the_number_of_enemies_goes_up_by_1_per_level() {
@@ -822,7 +822,7 @@ mod tests {
             .unwrap_or(0)
     }
 
-    /// Tests R9.9.1: a level never has more than 2 walker enemies per 40 horizontal blocks
+    /// Tests R9.8.1: a level never has more than 2 walker enemies per 40 horizontal blocks
     #[test]
     fn at_most_2_walkers_per_40_blocks() {
         let walkers: Vec<Tile> = crate::walkers::WalkerKind::ALL
@@ -838,7 +838,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.9.2: a level never has more than 1 floating enemy per 60 horizontal blocks
+    /// Tests R9.8.2: a level never has more than 1 floating enemy per 60 horizontal blocks
     #[test]
     fn at_most_1_floater_per_60_blocks() {
         for number in 1..=LEVEL_COUNT {

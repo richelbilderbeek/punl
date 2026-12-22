@@ -11,6 +11,8 @@ DejaVu
 Dewdney
 Drabk
 Fiddib
+Floater
+Floaters
 GPL
 GoatCounter
 Goomba
@@ -41,6 +43,8 @@ crate
 dimensionally
 enums
 ffmpeg
+floater
+floaters
 github
 goatcounter
 goomba

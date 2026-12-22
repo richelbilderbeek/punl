@@ -231,10 +231,10 @@ The requirements of these requirements.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in its block in the ground
 - [x] R9.7: In each level, at least 1 in 4 enemies is of a newly introduced type
-- [x] R9.9: The number of enemies goes up by 1 per level: level 1 has 6 enemies, level 2 has 7 enemies, etc.
-    - [x] R9.9.1: a level never has more than 2 walker enemies per 40 horizontal blocks
-    - [x] R9.9.2: a level never has more than 1 floating enemy per 60 horizontal blocks
-- [x] R9.10: The requirements and the documentation of the code show which enemies are introduced
+- [x] R9.8: The number of enemies goes up by 1 per level: level 1 has 6 enemies, level 2 has 7 enemies, etc.
+    - [x] R9.8.1: a level never has more than 2 walker enemies per 40 horizontal blocks
+    - [x] R9.8.2: a level never has more than 1 floating enemy per 60 horizontal blocks
+- [x] R9.9: The requirements and the documentation of the code show which enemies are introduced
   at which level, in 'Table 1: which enemies are introduced at which level',
   with the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite).
   For levels that introduce two new enemies, both are shown
@@ -257,33 +257,33 @@ Table 1: which enemies are introduced at which level
 
 ![harmless_walker](sprites/harmless_walker.svg){ width="48" } ![forward_walker](sprites/forward_walker.svg){ width="48" } ![horizontal_walker](sprites/horizontal_walker.svg){ width="48" } ![upwards_walker](sprites/upwards_walker.svg){ width="48" } ![aggressive_walker](sprites/aggressive_walker.svg){ width="48" }
 
-- [x] R9.11: There are 5 types of walker enemies. A walker enemy walks
-    - [x] R9.11.1: all walker enemies look like half a circle, half a block high
+- [x] R9.10: There are 5 types of walker enemies. A walker enemy walks
+    - [x] R9.10.1: all walker enemies look like half a circle, half a block high
       and one block wide, with the flat side at their bottom
-    - [x] R9.11.2: a walker enemy has three compartments, like 3 pie pieces over the half circle:
+    - [x] R9.10.2: a walker enemy has three compartments, like 3 pie pieces over the half circle:
       one at its back, one in its center and one at its front.
       Each compartment has a spike, or not. The outside of a compartment with a spike is red,
       the outside of a compartment without a spike is green.
       A walker enemy stabs with its spikes: a spike at the back or front stabs horizontally,
       a spike in the center stabs upwards. The player that touches a spike is hurt.
       A walker enemy that does not stab upwards can be jumped on
-    - [x] R9.11.3: all red parts of a walker enemy are of the same red, not lighter or darker
-- [x] R9.12: The types of walker enemies, by their spikes:
-    - [x] R9.12.1: the harmless_walker has no spikes. It does not harm the player
-    - [x] R9.12.2: the forward_walker only has a spike at its front, that stabs forwards
-    - [x] R9.12.3: the horizontal_walker has a spike at its front and back,
+    - [x] R9.10.3: all red parts of a walker enemy are of the same red, not lighter or darker
+- [x] R9.11: The types of walker enemies, by their spikes:
+    - [x] R9.11.1: the harmless_walker has no spikes. It does not harm the player
+    - [x] R9.11.2: the forward_walker only has a spike at its front, that stabs forwards
+    - [x] R9.11.3: the horizontal_walker has a spike at its front and back,
       and stabs in both horizontal directions
-    - [x] R9.12.4: the upwards_walker only has a spike in its center, that stabs upwards
-    - [x] R9.12.5: the aggressive_walker has all three spikes,
+    - [x] R9.11.4: the upwards_walker only has a spike in its center, that stabs upwards
+    - [x] R9.11.5: the aggressive_walker has all three spikes,
       and stabs horizontally and upwards
-    - [x] R9.12.6: the aggressive_walker has a red underside
+    - [x] R9.11.6: the aggressive_walker has a red underside
 
 ### plant_enemy
 
 ![plant_enemy](sprites/plant_enemy.svg){ width="48" }
 
-- [x] R9.13: a plant_enemy is always visible, also when it hides in the ground
-- [x] R9.14: a plant_enemy lives in a `plant_enemy` block in the ground,
+- [x] R9.12: a plant_enemy is always visible, also when it hides in the ground
+- [x] R9.13: a plant_enemy lives in a `plant_enemy` block in the ground,
   between two regular ground blocks. There are no pipes.
   It hides in the ground for 2 seconds, rises out of it in 1 second, stays up for 1 second,
   then goes back. It does not come out while the player is next to or on its block.
@@ -293,31 +293,31 @@ Table 1: which enemies are introduced at which level
 
 ![balat_srar](sprites/balat_srar.svg){ width="48" }
 
-- [x] R9.15: a balat_srar floats in the water of a lower area, bobbing up and down.
+- [x] R9.14: a balat_srar floats in the water of a lower area, bobbing up and down.
   It looks like a long leaf, two blocks high and one block wide, with a curl at its bottom.
   It cannot be jumped on
-    - [x] R9.15.1: a balat_srar is completely submerged in water: it never sticks out of the water.
+    - [x] R9.14.1: a balat_srar is completely submerged in water: it never sticks out of the water.
       A lower area with water is three blocks deep, so that a balat_srar fits in it
 
 ### Floating enemies
 
 ![harmless_floater](sprites/harmless_floater.svg){ width="48" } ![forward_floater](sprites/forward_floater.svg){ width="48" } ![downward_floater](sprites/downward_floater.svg){ width="48" } ![upwards_floater](sprites/upwards_floater.svg){ width="48" } ![aggressive_floater](sprites/aggressive_floater.svg){ width="48" }
 
-- [x] R9.16: There are 5 types of floating enemies. A floating enemy floats through the air,
+- [x] R9.15: There are 5 types of floating enemies. A floating enemy floats through the air,
   as a squid swims: it sinks slowly, then darts up towards the player.
   Its front is at the side of the player
-    - [x] R9.16.1: all floating enemies look like a circle, one block wide
-    - [x] R9.16.2: a floating enemy has 4 compartments, like 4 pie pieces of the circle:
+    - [x] R9.15.1: all floating enemies look like a circle, one block wide
+    - [x] R9.15.2: a floating enemy has 4 compartments, like 4 pie pieces of the circle:
       at its top, front, bottom and back.
       Each compartment has a spike, or not. The outside of a compartment with a spike is magenta,
       the outside of a compartment without a spike is green.
       The player that touches a compartment with a spike is hurt.
       The player that jumps on a compartment without a spike kills the floating enemy
-    - [x] R9.16.3: the harmless_floater has no spikes. It does not harm the player. It is completely green
-    - [x] R9.16.4: the forward_floater only has a spike at its front, that stabs forwards
-    - [x] R9.16.5: the downward_floater only has a spike at its bottom, that stabs downwards
-    - [x] R9.16.6: the upwards_floater only has a spike at its top, that stabs upwards
-    - [x] R9.16.7: the aggressive_floater has all four spikes,
+    - [x] R9.15.3: the harmless_floater has no spikes. It does not harm the player. It is completely green
+    - [x] R9.15.4: the forward_floater only has a spike at its front, that stabs forwards
+    - [x] R9.15.5: the downward_floater only has a spike at its bottom, that stabs downwards
+    - [x] R9.15.6: the upwards_floater only has a spike at its top, that stabs upwards
+    - [x] R9.15.7: the aggressive_floater has all four spikes,
       and stabs in all horizontal and vertical directions
 
 ## 10. Screens

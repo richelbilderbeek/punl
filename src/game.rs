@@ -1710,7 +1710,7 @@ mod tests {
         plant.timer = Timer::from_seconds(100.0, TimerMode::Once);
     }
 
-    /// Tests R9.13: a `plant_enemy` is always visible, also when it hides in the ground
+    /// Tests R9.12: a `plant_enemy` is always visible, also when it hides in the ground
     #[test]
     fn a_plant_block_has_a_plant_that_comes_out() {
         let mut app = play(&level_with_a_plant());

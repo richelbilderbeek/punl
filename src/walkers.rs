@@ -205,7 +205,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R9.11: There are 5 types of walker enemies. A walker enemy walks
+    /// Tests R9.10: There are 5 types of walker enemies. A walker enemy walks
     #[test]
     fn there_are_5_types_of_walker_enemies_that_walk() {
         assert_eq!(WalkerKind::ALL.len(), 5);
@@ -224,7 +224,7 @@ mod tests {
         assert_eq!(WalkerKind::of_tile(Tile::Ground), None);
     }
 
-    /// Tests R9.11.1: all walker enemies look like half a circle, half a block high
+    /// Tests R9.10.1: all walker enemies look like half a circle, half a block high
     /// and one block wide, with the flat side at their bottom
     #[test]
     fn walker_enemies_are_half_circles() {
@@ -255,7 +255,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.11.2: a walker enemy has three compartments, like 3 pie pieces over the half circle.
+    /// Tests R9.10.2: a walker enemy has three compartments, like 3 pie pieces over the half circle.
     /// The outside of a compartment with a spike is red, the outside of one without is green.
     /// A walker enemy stabs with its spikes
     #[test]
@@ -325,7 +325,7 @@ mod tests {
         colors
     }
 
-    /// Tests R9.11.3: all red parts of a walker enemy are of the same red, not lighter or darker
+    /// Tests R9.10.3: all red parts of a walker enemy are of the same red, not lighter or darker
     #[test]
     fn all_red_parts_of_a_walker_are_of_the_same_red() {
         let reds: std::collections::HashSet<String> = WalkerKind::ALL
@@ -338,7 +338,7 @@ mod tests {
         assert_eq!(reds.len(), 1, "{reds:?}");
     }
 
-    /// Tests R9.12.6: the `aggressive_walker` has a red underside
+    /// Tests R9.11.6: the `aggressive_walker` has a red underside
     #[test]
     fn an_aggressive_walker_has_a_red_underside() {
         for kind in WalkerKind::ALL {
@@ -400,7 +400,7 @@ mod tests {
         assert!(xs.iter().any(|&x| x > 9.0 * TILE_SIZE));
     }
 
-    /// Tests R9.12: The types of walker enemies, by their spikes
+    /// Tests R9.11: The types of walker enemies, by their spikes
     #[test]
     fn walker_types_are_named_by_their_spikes() {
         let names: Vec<&str> = WalkerKind::ALL.iter().map(|kind| kind.name()).collect();
@@ -416,7 +416,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.12.1: the `harmless_walker` has no spikes. It does not harm the player
+    /// Tests R9.11.1: the `harmless_walker` has no spikes. It does not harm the player
     #[test]
     fn a_harmless_walker_does_not_harm_the_player() {
         // Jumped on, front, back: (hurt, killed)
@@ -448,7 +448,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R9.12.2: the `forward_walker` only has a spike at its front, that stabs forwards
+    /// Tests R9.11.2: the `forward_walker` only has a spike at its front, that stabs forwards
     #[test]
     fn a_forward_walker_stabs_forwards() {
         assert_eq!(
@@ -457,7 +457,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.12.3: the `horizontal_walker` has a spike at its front and back,
+    /// Tests R9.11.3: the `horizontal_walker` has a spike at its front and back,
     /// and stabs in both horizontal directions
     #[test]
     fn a_horizontal_walker_stabs_in_both_horizontal_directions() {
@@ -467,7 +467,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.12.4: the `upwards_walker` only has a spike in its center, that stabs upwards
+    /// Tests R9.11.4: the `upwards_walker` only has a spike in its center, that stabs upwards
     #[test]
     fn an_upwards_walker_stabs_upwards() {
         assert_eq!(
@@ -476,7 +476,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.12.5: the `aggressive_walker` has all three spikes, and stabs horizontally and upwards
+    /// Tests R9.11.5: the `aggressive_walker` has all three spikes, and stabs horizontally and upwards
     #[test]
     fn an_aggressive_walker_stabs_horizontally_and_upwards() {
         assert_eq!(

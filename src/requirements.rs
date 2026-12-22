@@ -556,7 +556,7 @@ mod tests {
         assert!(css.contains("design_tiles/ground.svg"));
     }
 
-    /// Tests R9.10: The requirements and the documentation of the code show which enemies
+    /// Tests R9.9: The requirements and the documentation of the code show which enemies
     /// are introduced at which level, in 'Table 1: which enemies are introduced at which level'
     #[test]
     fn a_table_shows_which_enemies_are_introduced_at_which_level() {

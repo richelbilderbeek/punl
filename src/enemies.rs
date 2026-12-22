@@ -499,7 +499,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R9.16: There are 5 types of floating enemies. A floating enemy floats through the air,
+    /// Tests R9.15: There are 5 types of floating enemies. A floating enemy floats through the air,
     /// as a squid swims: it sinks slowly, then darts up towards the player.
     /// Its front is at the side of the player
     #[test]
@@ -541,7 +541,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R9.15: a `balat_srar` floats in the water of a lower area, bobbing up and down.
+    /// Tests R9.14: a `balat_srar` floats in the water of a lower area, bobbing up and down.
     /// It looks like a long leaf, two blocks high and one block wide. It cannot be jumped on
     #[test]
     fn a_balat_srar_bobs_up_and_down_and_cannot_be_jumped_on() {
@@ -567,7 +567,7 @@ mod tests {
         assert!(svg.contains(r#"width="16" height="32""#));
     }
 
-    /// Tests R9.15.1: a `balat_srar` is completely submerged in water: it never sticks out of
+    /// Tests R9.14.1: a `balat_srar` is completely submerged in water: it never sticks out of
     /// the water. A lower area with water is three blocks deep, so that a `balat_srar` fits in it
     #[test]
     fn a_balat_srar_is_completely_submerged_in_water() {

@@ -28,15 +28,6 @@ pub enum FloaterKind {
     Aggressive,
 }
 
-/// Which compartments of a floating enemy have a spike
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct FloaterSpikes {
-    pub top: bool,
-    pub front: bool,
-    pub bottom: bool,
-    pub back: bool,
-}
-
 /// A compartment of a floating enemy
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Compartment {
@@ -79,33 +70,15 @@ impl FloaterKind {
         }
     }
 
-    /// Which compartments have a spike
-    #[must_use]
-    pub fn spikes(self) -> FloaterSpikes {
-        let (top, front, bottom, back) = match self {
-            FloaterKind::Harmless => (false, false, false, false),
-            FloaterKind::Forward => (false, true, false, false),
-            FloaterKind::Downward => (false, false, true, false),
-            FloaterKind::Upwards => (true, false, false, false),
-            FloaterKind::Aggressive => (true, true, true, true),
-        };
-        FloaterSpikes {
-            top,
-            front,
-            bottom,
-            back,
-        }
-    }
-
     /// Does a compartment have a spike?
     #[must_use]
     pub fn has_spike(self, compartment: Compartment) -> bool {
-        let spikes = self.spikes();
-        match compartment {
-            Compartment::Top => spikes.top,
-            Compartment::Front => spikes.front,
-            Compartment::Bottom => spikes.bottom,
-            Compartment::Back => spikes.back,
+        match self {
+            FloaterKind::Harmless => false,
+            FloaterKind::Forward => compartment == Compartment::Front,
+            FloaterKind::Downward => compartment == Compartment::Bottom,
+            FloaterKind::Upwards => compartment == Compartment::Top,
+            FloaterKind::Aggressive => true,
         }
     }
 }
@@ -194,7 +167,7 @@ mod tests {
         ]
     }
 
-    /// Tests R9.16.1: all floating enemies look like a circle, one block wide
+    /// Tests R9.15.1: all floating enemies look like a circle, one block wide
     #[test]
     fn a_floating_enemy_is_a_circle() {
         for kind in FloaterKind::ALL {
@@ -210,7 +183,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.16.2: a floating enemy has 4 compartments, like 4 pie pieces of the circle:
+    /// Tests R9.15.2: a floating enemy has 4 compartments, like 4 pie pieces of the circle:
     /// at its top, front, bottom and back. The outside of a compartment with a spike is magenta,
     /// the outside of a compartment without a spike is green. Touching a spike hurts,
     /// jumping on a compartment without a spike kills the floating enemy
@@ -258,7 +231,7 @@ mod tests {
         assert_eq!(outcomes(FloaterKind::Upwards)[0], Contact::Hurt);
     }
 
-    /// Tests R9.16.3: the `harmless_floater` has no spikes. It does not harm the player.
+    /// Tests R9.15.3: the `harmless_floater` has no spikes. It does not harm the player.
     /// It is completely green
     #[test]
     fn a_harmless_floater_does_not_harm_the_player() {
@@ -271,7 +244,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.16.4: the `forward_floater` only has a spike at its front, that stabs forwards
+    /// Tests R9.15.4: the `forward_floater` only has a spike at its front, that stabs forwards
     #[test]
     fn a_forward_floater_stabs_forwards() {
         assert_eq!(
@@ -280,7 +253,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.16.5: the `downward_floater` only has a spike at its bottom, that stabs downwards
+    /// Tests R9.15.5: the `downward_floater` only has a spike at its bottom, that stabs downwards
     #[test]
     fn a_downward_floater_stabs_downwards() {
         assert_eq!(
@@ -289,7 +262,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.16.6: the `upwards_floater` only has a spike at its top, that stabs upwards
+    /// Tests R9.15.6: the `upwards_floater` only has a spike at its top, that stabs upwards
     #[test]
     fn an_upwards_floater_stabs_upwards() {
         assert_eq!(
@@ -298,7 +271,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.16.7: the `aggressive_floater` has all four spikes,
+    /// Tests R9.15.7: the `aggressive_floater` has all four spikes,
     /// and stabs in all horizontal and vertical directions
     #[test]
     fn an_aggressive_floater_stabs_in_all_directions() {
