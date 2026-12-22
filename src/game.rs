@@ -1449,7 +1449,7 @@ mod tests {
         let mut app = test_app();
         go_to(&mut app, AppState::Playing);
         assert_eq!(count::<Player>(&mut app), 1);
-        assert!(count::<WalkEnemy>(&mut app) > 10);
+        assert_eq!(count::<WalkEnemy>(&mut app), 6);
         assert_eq!(count::<TileCell>(&mut app), 200 * 15);
     }
 

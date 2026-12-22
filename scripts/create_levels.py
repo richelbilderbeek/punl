@@ -113,27 +113,64 @@ def without_bricks_and_hard_blocks(level):
 
 
 def number_of_enemies(number):
-    """Level 1 has 20 enemies, and every next level has 5 more"""
-    return 20 + 5 * (number - 1)
+    """Level 1 has 6 enemies, and every next level has 1 more"""
+    return 6 + (number - 1)
+
+
+# At most 2 walkers per 40 horizontal blocks, and at most 1 floating enemy per 60 blocks
+WALKER_WINDOW, MOST_WALKERS = 40, 2
+FLOATER_WINDOW, MOST_FLOATERS = 60, 1
+# The most walkers and floating enemies that fit in a level
+MOST_OF_KIND = {"walkers": 6, "floaters": 3}
+
+
+def group_of(kind):
+    """The group of a type of enemy that has a limit, if any"""
+    if kind in WALKERS:
+        return "walkers"
+    if kind == FLOATING_ENEMY:
+        return "floaters"
+    return None
+
+
+def fits(columns, column, window, most):
+    """Can an enemy be put at a column, with enemies at columns,
+    so that no window of blocks has more than the most enemies?"""
+    together = columns + [column]
+    return all(sum(first <= other < first + window for other in together) <= most
+               for first in range(column - window + 1, column + 1))
 
 
 def wanted_enemies(number, rng):
     """How many enemies of each type a level has.
-    Each level introduces a new type of enemy, of which there are at least 1 in 3 enemies.
-    The other enemies are of the types that earlier levels introduced"""
+    Each level introduces a new type of enemy, of which there are at least 1 in 4 enemies.
+    The other enemies are of the types that earlier levels introduced.
+    There are never more walkers or floating enemies than fit in a level"""
     total = number_of_enemies(number)
     wanted = {kind: 0 for kind in ENEMY_ORDER}
+
+    def room(kind):
+        group = group_of(kind)
+        if group is None:
+            return True
+        return sum(wanted[other] for other in ENEMY_ORDER if group_of(other) == group) < MOST_OF_KIND[group]
+
+    def add(kinds):
+        kind = rng.choice([kind for kind in kinds if room(kind)])
+        wanted[kind] += 1
+
     known = ENEMY_ORDER[:min(number, len(ENEMY_ORDER)) - 1]
     if number <= len(ENEMY_ORDER):
         new = ENEMY_ORDER[number - 1]
-        wanted[new] = total if not known else -(-total // 3)
-        for _ in range(total - wanted[new]):
-            wanted[rng.choice(known)] += 1
+        for _ in range(total if not known else -(-total // 4)):
+            add([new])
+        while sum(wanted.values()) < total:
+            add(known)
     else:
         for kind in ENEMY_ORDER:
             wanted[kind] = 1
-        for _ in range(total - len(ENEMY_ORDER)):
-            wanted[rng.choice(ENEMY_ORDER)] += 1
+        while sum(wanted.values()) < total:
+            add(ENEMY_ORDER)
     return wanted
 
 
@@ -238,15 +275,21 @@ def build(number):
         level.set(column, tops[column], PLANT_ENEMY)
         take(column - 1, column + 1)
     # The other enemies: walkers on the ground, floating enemies in the air
+    placed = {"walkers": [], "floaters": []}
+    limits = {"walkers": (WALKER_WINDOW, MOST_WALKERS), "floaters": (FLOATER_WINDOW, MOST_FLOATERS)}
     for kind in WALKERS + [FLOATING_ENEMY]:
+        group = group_of(kind)
+        window, most = limits[group]
         for _ in range(wanted[kind]):
             candidates = [column for column in range(12, FINISH_COLUMN - 6)
-                          if column not in used and level.get(column, tops[column]) == GROUND]
+                          if column not in used and level.get(column, tops[column]) == GROUND
+                          and fits(placed[group], column, window, most)]
             assert candidates, f"No room for enemy {kind} in level {number}"
             column = rng.choice(candidates)
             row = tops[column] - (4 if kind == FLOATING_ENEMY else 1)
             level.set(column, row, kind)
             used.add(column)
+            placed[group].append(column)
     level.set(START_COLUMN, tops[START_COLUMN] - 1, PLAYER_START)
     # The end of the level: a vertical wall of finish blocks
     for column in range(FINISH_COLUMN, WIDTH):

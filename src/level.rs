@@ -799,7 +799,10 @@ mod tests {
             .collect();
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
-            assert!(most_in_a_window(&level, &walkers, 40) <= 2, "level {number}");
+            assert!(
+                most_in_a_window(&level, &walkers, 40) <= 2,
+                "level {number}"
+            );
         }
     }
 
