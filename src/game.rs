@@ -2084,6 +2084,35 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
+    /// Tests R6.10: The player can push a walker enemy, by walking against a side of it without
+    /// a spike. This way, the player can push a walker enemy into a lower area.
+    /// A walker enemy that falls into lava dies
+    #[test]
+    fn the_player_can_push_a_walker_into_lava() {
+        let mut level = tests_support::flat_level();
+        // A lower area with lava at columns 12 and 13
+        for column in [12, 13] {
+            level.set_tile(column, 13, Tile::Empty);
+            level.set_tile(column, 14, Tile::Lava);
+        }
+        level.set_tile(11, 13, Tile::PitEdge);
+        level.set_tile(14, 13, Tile::PitEdge);
+        level.set_tile(8, 12, Tile::WalkEnemy);
+        let mut app = play(&level);
+        hold(&mut app, KeyCode::ArrowRight);
+        let mut pushed_away = false;
+        for _ in 0..300 {
+            app.update();
+            if count::<WalkEnemy>(&mut app) == 0 {
+                pushed_away = true;
+                break;
+            }
+        }
+        release(&mut app, KeyCode::ArrowRight);
+        assert!(pushed_away);
+        assert!(!died(&app));
+    }
+
     /// Tests R6.3: At the start of a level there is an invisible wall, so that the player cannot
     /// walk off the level at its left side
     #[test]
