@@ -55,7 +55,7 @@ def main():
         file.write(level_maps())
     # The map of every level, for the 'Editing levels' page
     os.makedirs("docs/sprites/levels", exist_ok=True)
-    names = [f"level_{number}" for number in range(1, 17)] + ["menu", "about", "controls"]
+    names = [f"level_{number}" for number in range(1, 10)] + ["menu", "about", "controls"]
     for name in names:
         with open(f"docs/sprites/levels/{name}.svg", "w") as file:
             file.write(level_maps([name], scale=4, labels=False))
@@ -74,7 +74,7 @@ def level_maps(names=None, scale=2, labels=True):
     rows_svg = []
     y = 0
     width = 0
-    names = names or [f"level_{number}" for number in range(1, 17)]
+    names = names or [f"level_{number}" for number in range(1, 10)]
     margin = 12 if labels else 0
     for number, name in enumerate(names, start=1):
         with open(f"assets/levels/{name}.tmx") as file:

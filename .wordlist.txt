@@ -2,12 +2,15 @@ Ajam
 Arde
 Ardean
 Ardeans
+Balat
 Bevy
 CI
 Clippy
+Dahl
 DejaVu
 Dewdney
 Drabk
+Fiddib
 GPL
 GoatCounter
 Goomba
@@ -17,9 +20,11 @@ Nsana
 PNG
 Planiverse
 README
+Radam
 Richel
 Rust
 SVG
+Srar
 TDD
 Tiled
 Vanizla
@@ -28,6 +33,7 @@ Yendred
 Zensical
 apt
 ardean
+balat
 blocky
 cargo
 com
@@ -38,6 +44,7 @@ ffmpeg
 github
 goatcounter
 goomba
+grey
 https
 libasound
 libudev
@@ -48,9 +55,11 @@ macOS
 mapeditor
 numpy
 platformer
+profiler
 richelbilderbeek
 rustdoc
 spellchecker
+srar
 src
 structs
 svg
@@ -58,9 +67,7 @@ tarpaulin
 tileset
 tmx
 toc
+walkable
 westwards
 xd
 xvfb
-walkable
-profiler
-grey
