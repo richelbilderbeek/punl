@@ -620,7 +620,7 @@ The maps of all levels, from level 1 at the top:
   of the screens, the sprites and the maps of the levels
 - [x] R15.18: The documentation of the code has the same theme as the website,
   with the readable font
-- [ ] R15.19: On the 'Documentation' page, every class, in the class diagrams and in the list
+- [x] R15.19: On the 'Documentation' page, every class, in the class diagrams and in the list
   below these, and every module, links to its documentation in the documentation of the code
 
 ## 16. Release

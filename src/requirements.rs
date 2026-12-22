@@ -617,7 +617,7 @@ mod tests {
             "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/";
         // A class in a diagram
         assert!(page.contains(&format!(
-            "click Players href \"{code}players/struct.Players.html\""
+            "click BouncePlugin href \"{code}bounce/struct.BouncePlugin.html\""
         )));
         // A class in the list below the diagrams
         assert!(page.contains(&format!("[`AboutText`]({code}about/struct.AboutText.html)")));

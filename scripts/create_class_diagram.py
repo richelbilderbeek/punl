@@ -60,6 +60,19 @@ def types(path):
     return found, traits
 
 
+# Where the documentation of the code is, on the website
+CODE = "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/"
+
+
+def documentation_of(modules, name):
+    """The address of the documentation of a struct or enum"""
+    for module, found in modules.items():
+        for other, kind, _, _ in found:
+            if other == name:
+                return f"{CODE}{module}/{kind}.{name}.html"
+    return None
+
+
 def diagrams():
     """A class diagram, in Mermaid, for every group of types that are related,
     and the names of the types that are not related to any other type"""
@@ -110,9 +123,15 @@ def diagrams():
                 if stereotype and name in members:
                     lines.append(f"    <<{stereotype}>> {name}")
         lines += sorted(f"    {a} {arrow} {b}" for a, arrow, b in relations if a in members)
+        # Clicking a class shows its documentation
+        lines += [
+            f'    click {name} href "{documentation_of(modules, name)}"'
+            for name in sorted(members) if name in names
+        ]
         result.append("\n".join(lines))
     related = set().union(*groups.values()) if groups else set()
-    return result, sorted(names - related)
+    unrelated = [(name, documentation_of(modules, name)) for name in sorted(names - related)]
+    return result, unrelated, sorted(modules)
 
 
 def main():
@@ -120,9 +139,11 @@ def main():
     text = open(path).read()
     before = text.split(START)[0]
     after = text.split(END)[1]
-    found, unrelated = diagrams()
+    found, unrelated, modules = diagrams()
     parts = [f"```mermaid\n{diagram}\n```" for diagram in found]
-    parts.append("Types that are not related to other types: " + ", ".join(f"`{name}`" for name in unrelated) + ".")
+    parts.append("Types that are not related to other types: "
+                 + ", ".join(f"[`{name}`]({url})" for name, url in unrelated) + ".")
+    parts.append("Modules: " + ", ".join(f"[`{module}`]({CODE}{module}/index.html)" for module in modules) + ".")
     text = f"{before}{START}\n\n" + "\n\n".join(parts) + f"\n\n{END}{after}"
     with open(path, "w") as file:
         file.write(text)
