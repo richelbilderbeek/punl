@@ -522,6 +522,8 @@ mod tests {
         assert!(colors.len() > 2);
     }
 
+    /// Tests R2.8: The game makes clear what the story is, on the screen at the start of a level:
+    /// the player travels over the land of Arde, eastwards, from Vanizla to Kollosh
     #[test]
     fn the_journey_goes_eastwards_from_vanizla_to_kollosh() {
         let mut app = start_level(1);

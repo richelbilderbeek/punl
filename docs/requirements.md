@@ -30,9 +30,9 @@ The requirements of these requirements.
   confirm that the code works again, then commit and push
 - [x] R2.5: It is a game inspired by the Nintendo game 'Super Mario Brothers'
   and the book 'The Planiverse' by A.K. Dewdney
-- [x] R2.6: The game and website properly attribute the game and the book as its source of inspiration
+- [x] R2.6: The website properly attributes the game and the book as its source of inspiration
 - [x] R2.7: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
-- [x] R2.8: The game makes clear somewhere what the story is:
+- [x] R2.8: The game makes clear what the story is, on the screen at the start of a level:
   the player travels over the land of Arde, eastwards,
   from Vanizla to Kollosh, on the continent of Ajam Kollosh.
   The levels scroll from left to right: from west to east
@@ -368,7 +368,7 @@ The rules for all screens, then the rules for each screen.
 
 ![About screen](screenshots/2026-12-21_screens/about.png){ width="384" }
 
-- [x] R10.11: 'About' shows (1) information about the game, (2) the URL to the Zensical pages of the game,
+- [ ] R10.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game,
   (3) the software license and (4) how to return to the main menu screen.
   The information about the game is 'Super Ardean Brothers is a true 2D platformer,
   that shows the 1D world view of a 2D character'

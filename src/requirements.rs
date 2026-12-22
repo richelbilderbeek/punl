@@ -184,15 +184,10 @@ mod tests {
         }
     }
 
-    /// Tests R2.6: The game and website properly attribute the game and the book
-    /// as its source of inspiration
+    /// Tests R2.6: The website properly attributes the game and the book as its source of inspiration
     #[test]
     fn the_game_and_the_book_are_attributed_as_inspiration() {
         for attribution in ["Super Mario Bros. by Nintendo", "The Planiverse", "Dewdney"] {
-            assert!(
-                crate::about::ABOUT_TEXT.contains(attribution),
-                "{attribution}"
-            );
             assert!(read("docs/index.md").contains(attribution), "{attribution}");
             assert!(read("README.md").contains(attribution), "{attribution}");
         }
