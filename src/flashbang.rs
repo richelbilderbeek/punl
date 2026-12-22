@@ -1,4 +1,5 @@
-//! The flashbang: a power-up that, when triggered, shows the 2D view for 3 seconds.
+//! The flashbang: a power-up that, when triggered, shows the 2D view for 5 seconds,
+//! after which it fades out gradually, in 5 seconds.
 //! A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
 //! In Beginner mode, a player starts with 3 flashbangs.
 //! In Expert mode, the player has no flashbangs and cannot pick up flashbangs.
@@ -14,8 +15,14 @@ use bevy::prelude::*;
 /// How long Space must be held to trigger a flashbang, in seconds
 pub const FLASHBANG_HOLD_SECONDS: f32 = 3.0;
 
-/// How long the 2D view is shown after triggering a flashbang, in seconds
-pub const FLASHBANG_SECONDS: f32 = 3.0;
+/// How long the 2D view is fully shown after triggering a flashbang, in seconds
+pub const FLASHBANG_SHOWN_SECONDS: f32 = 5.0;
+
+/// How long the 2D view then takes to fade out, in seconds
+pub const FLASHBANG_FADE_SECONDS: f32 = 5.0;
+
+/// How long the 2D view is shown after triggering a flashbang, in seconds: fully, then fading out
+pub const FLASHBANG_SECONDS: f32 = FLASHBANG_SHOWN_SECONDS + FLASHBANG_FADE_SECONDS;
 
 /// The number of flashbangs a player starts with, in Beginner mode
 pub const START_FLASHBANGS: usize = 3;
@@ -145,7 +152,7 @@ fn hold_space_for_flashbang(
     }
 }
 
-/// After triggering a flashbang, the 2D view is shown for 3 seconds
+/// After triggering a flashbang, the 2D view is shown for 10 seconds: fully, then fading out
 fn show_flashbang(
     time: Res<Time>,
     mut flashbang_time: ResMut<FlashbangTime>,
@@ -174,7 +181,7 @@ fn fade_flash(
     }
 }
 
-/// After a flashbang, the 2D view fades away gradually.
+/// After a flashbang, the 2D view is shown fully for 5 seconds, then fades out gradually in 5 seconds.
 /// When it is gone, its sprites are drawn fully again, for when the 2D view is shown otherwise
 fn fade_two_d_view(
     flashbang_time: Res<FlashbangTime>,
@@ -184,7 +191,7 @@ fn fade_two_d_view(
     mut faded: Local<bool>,
 ) {
     let alpha = if flashbang_time.0 > 0.0 && !two_d_view.is_some_and(|view| view.0) {
-        flashbang_time.0 / FLASHBANG_SECONDS
+        (flashbang_time.0 / FLASHBANG_FADE_SECONDS).min(1.0)
     } else {
         1.0
     };
@@ -386,7 +393,8 @@ mod tests {
     }
 
     /// Tests R10.9: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
-    /// When a flashbang is triggered, the 2D view is shown for 3 seconds.
+    /// When a flashbang is triggered, the 2D view is shown for 5 seconds,
+    /// after which it fades out gradually, in 5 seconds.
     /// Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
     #[test]
     fn holding_space_for_3_seconds_triggers_a_flashbang() {
@@ -408,8 +416,27 @@ mod tests {
         }
         release(&mut app, KeyCode::Space);
         assert_eq!(count_of_flashbangs(&app), 2);
-        // After 3 seconds, the 2D view is hidden again
-        for _ in 0..60 {
+        // The 2D view is shown fully for 5 seconds, then fades out in 5 seconds
+        let tile_alpha = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&Sprite, With<crate::assets::TileCell>>()
+                .iter(app.world())
+                .map(|sprite| sprite.color.alpha())
+                .fold(0.0, f32::max)
+        };
+        // 2 + 2 seconds after it was triggered
+        for _ in 0..100 {
+            app.update();
+        }
+        assert!((tile_alpha(&mut app) - 1.0).abs() < 0.001);
+        // 7.5 seconds after it was triggered: halfway fading out
+        for _ in 0..175 {
+            app.update();
+        }
+        let alpha = tile_alpha(&mut app);
+        assert!(alpha > 0.3 && alpha < 0.7, "{alpha}");
+        // 10 seconds after it was triggered, the 2D view is hidden again
+        for _ in 0..130 {
             app.update();
         }
         assert!(!shown(&app));
@@ -423,7 +450,7 @@ mod tests {
         assert_eq!(visibility, Visibility::Inherited);
         // Without flashbangs, nothing happens
         app.world_mut().resource_mut::<Players>().flashbangs[0] = 0;
-        for _ in 0..200 {
+        for _ in 0..550 {
             app.update();
         }
         hold_space(&mut app, 200);
@@ -435,7 +462,7 @@ mod tests {
     }
 
     /// Tests R10.9.1: when a flashbang is triggered, a sound is played and the screen flashes white,
-    /// after which the 2D view is shown. The 2D view fades away gradually, during the 3 seconds
+    /// after which the 2D view is shown
     #[test]
     fn a_flashbang_flashes_white_and_the_two_d_view_fades_away() {
         let mut app = play();
@@ -463,26 +490,7 @@ mod tests {
             app.update();
         }
         assert_eq!(count::<FlashbangFlash>(&mut app), 0);
-        // The tiles of the 2D view fade away
-        let tile_alpha = |app: &mut App| {
-            app.world_mut()
-                .query_filtered::<&Sprite, With<crate::assets::TileCell>>()
-                .iter(app.world())
-                .map(|sprite| sprite.color.alpha())
-                .fold(0.0, f32::max)
-        };
-        let early = tile_alpha(&mut app);
-        for _ in 0..50 {
-            app.update();
-        }
-        let later = tile_alpha(&mut app);
-        assert!(later < early, "{later} {early}");
-        assert!(later > 0.0);
-        // After the flashbang, the tiles are drawn fully again, for when the 2D view is shown
-        for _ in 0..100 {
-            app.update();
-        }
-        assert!((tile_alpha(&mut app) - 1.0).abs() < 0.001);
+        assert!(shown(&app));
     }
 
     /// Tests R10.9.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
