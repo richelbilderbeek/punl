@@ -240,6 +240,11 @@ def extra_life_sound():
     return np.concatenate(parts)
 
 
+GAME_OVER_MELODY = [("C5", 3), ("G4", 3), ("E4", 2), ("A4", 2), ("B4", 2), ("A4", 2), ("G#4", 2), ("A#4", 2),
+                    ("G#4", 2), ("G4", 1), ("F4", 1), ("G4", 3), ("R", 2)]
+GAME_OVER_BASS = [("C3", 8), ("F2", 8), ("C3", 6), ("G2", 3), ("C2", 2)]
+
+
 def game_over_song():
     total = np.zeros(int(5.0 * SAMPLE_RATE))
     eighth = 5.0 / 27
@@ -252,6 +257,48 @@ def game_over_song():
                 total[start:start + len(sound)] += sound
             start += int(duration * SAMPLE_RATE)
     return total / np.max(np.abs(total)) * 0.85
+
+
+def enemy_sound(base, wave, notes, duration, wobble=0.0, slide=0.0):
+    """A short, soft sound of an enemy: a few notes of a base frequency,
+    of a wave ('square', 'triangle', 'noise' or 'saw'), that can wobble and slide"""
+    total = []
+    note_duration = duration / len(notes)
+    random = np.random.default_rng(int(base))
+    for step in notes:
+        n = int(note_duration * SAMPLE_RATE)
+        t = np.arange(n) / SAMPLE_RATE
+        freq = base * 2 ** (step / 12) * (1 + wobble * np.sin(2 * np.pi * 20 * t)) * (1 + slide * t / note_duration)
+        phase = np.cumsum(freq) / SAMPLE_RATE
+        if wave == "square":
+            sound = np.where(phase % 1.0 < 0.5, 1.0, -1.0)
+        elif wave == "triangle":
+            sound = 2 * np.abs(2 * (phase % 1.0) - 1) - 1
+        elif wave == "saw":
+            sound = 2 * (phase % 1.0) - 1
+        else:
+            sound = random.uniform(-1, 1, n) * (np.sin(2 * np.pi * phase) > 0)
+        total.append(sound * envelope(n, release=note_duration / 2))
+    return np.concatenate(total) * 0.4
+
+
+# The sound of every kind of enemy: base frequency, wave, notes, duration, wobble, slide
+ENEMY_SOUNDS = {
+    "walk_enemy": (220, "square", [0, -5], 0.2, 0.0, 0.0),
+    "plant_enemy": (330, "triangle", [0, 0, 0], 0.3, 0.0, 0.0),
+    "shell_enemy": (180, "square", [0, 3], 0.2, 0.0, 0.0),
+    "beetle_enemy": (140, "saw", [0, 0], 0.25, 0.0, 0.0),
+    "flying_shell_enemy": (600, "triangle", [0, 4, 0, 4], 0.3, 0.1, 0.0),
+    "spike_enemy": (900, "square", [0], 0.12, 0.0, -0.5),
+    "fish_enemy": (500, "triangle", [0, 7], 0.25, 0.0, 0.5),
+    "squid_enemy": (260, "triangle", [0, -3, -6], 0.35, 0.05, 0.0),
+    "bullet_enemy": (120, "noise", [0], 0.3, 0.0, 0.0),
+    "lava_ball_enemy": (200, "noise", [0, 5], 0.3, 0.0, 1.0),
+    "fire_bar_enemy": (800, "noise", [0, 0, 0], 0.3, 0.0, 0.0),
+    "hammer_enemy": (440, "square", [0, 12], 0.15, 0.0, 0.0),
+    "cloud_enemy": (330, "triangle", [0, 2, 4, 2], 0.5, 0.02, 0.0),
+    "boss_enemy": (80, "saw", [0, -1, 0], 0.5, 0.0, 0.0),
+}
 
 
 def write_ogg(samples, target, quality=4):
@@ -278,6 +325,8 @@ def main():
     write_ogg(grow_sound(), "assets/sounds/grow.ogg")
     write_ogg(stomp_sound(), "assets/sounds/stomp.ogg")
     write_ogg(extra_life_sound(), "assets/sounds/extra_life.ogg")
+    for name, (base, wave, notes, duration, wobble, slide) in ENEMY_SOUNDS.items():
+        write_ogg(enemy_sound(base, wave, notes, duration, wobble, slide), f"assets/sounds/{name}.ogg")
     write_ogg(game_over_song(), "assets/music/game_over.ogg")
     write_ogg(happy_song(LEVEL_CLEARED_MELODY, LEVEL_CLEARED_BASS, 5.0), "assets/music/level_cleared.ogg")
     write_ogg(happy_song(GAME_WON_MELODY, GAME_WON_BASS, 10.0), "assets/music/game_won.ogg")

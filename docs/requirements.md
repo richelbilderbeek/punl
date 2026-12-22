@@ -546,9 +546,9 @@ The maps of all levels, from level 1 at the top:
 - [x] R12.2: Every level has its own song, which plays when the level starts.
   The mood of the song fits the kind of level: for example,
   slow and in minor under the ground, fast and in minor in cities
-- [ ] R12.3: Every kind of enemy makes its own sound, every few seconds.
+- [x] R12.3: Every kind of enemy makes its own sound, every few seconds.
   The sound of an enemy is different from the sounds of the other kinds of enemies
-  - [ ] R12.3.1: The closer an enemy is to the player, the louder its sound.
+  - [x] R12.3.1: The closer an enemy is to the player, the louder its sound.
     An enemy that is far away cannot be heard
 
 ## 13. Text

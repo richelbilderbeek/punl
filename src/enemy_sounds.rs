@@ -90,13 +90,10 @@ fn make_enemy_sounds(
             continue;
         }
         timer.0 += SOUND_SECONDS;
-        let Some(distance) = players
+        let distance = players
             .iter()
             .map(|player| player.position.distance(body.position))
-            .reduce(f32::min)
-        else {
-            continue;
-        };
+            .fold(f32::INFINITY, f32::min);
         let volume = enemy_sound_volume(distance);
         if volume <= 0.0 {
             continue;
@@ -167,6 +164,13 @@ mod tests {
         level.set_tile(6, 12, Tile::ShellEnemy);
         let sounds = sounds_made(&level, "shell_enemy_sound", SOUND_SECONDS + 3.5);
         assert!(sounds.iter().any(|(name, _)| name == "shell_enemy"));
+        let mut level = flat_level();
+        level.set_tile(6, 11, Tile::EnemyPipeTopLeft);
+        level.set_tile(7, 11, Tile::EnemyPipeTopRight);
+        level.set_tile(6, 12, Tile::EnemyPipeLeft);
+        level.set_tile(7, 12, Tile::EnemyPipeRight);
+        let sounds = sounds_made(&level, "plant_enemy_sound", SOUND_SECONDS + 3.5);
+        assert!(sounds.iter().any(|(name, _)| name == "plant_enemy"));
     }
 
     /// Tests R12.3.1: the closer an enemy is to the player, the louder its sound
