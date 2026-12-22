@@ -5,6 +5,25 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-22: walker enemies with spikes, the floating enemy and the Cross
+
+Changes:
+
+- Five types of walker enemies: half circles with three compartments, red with a spike, green without
+- The floating enemy, a circle with six compartments, blue with a spike, replaces the squid
+- The Cross replaces the Magic Mushroom, and gives the player thick skin: a twice as thick outline
+- The ground is white at its top and grey at its sides
+- Question blocks in the ground only show their top line
+- No more floating blocks and balloons: the power-ups are in question blocks in the ground
+- Removed: shell, beetle, flying shell, hammer, bullet (and cannons), fire bar, spike, fish and cloud enemies
+- Enemies make their own sound continuously, audible within 10 blocks
+
+![Walker enemies with spikes in level 9](screenshots/2026-12-22_release_0_16/level_9_column_30.png)
+![Walker enemies in level 6](screenshots/2026-12-22_release_0_16/level_6_column_88.png)
+![A floating enemy in level 7](screenshots/2026-12-22_release_0_16/level_7_column_45.png)
+![A player with thick skin, next to a Cross and an extra life](screenshots/2026-12-22_release_0_16/items.png)
+![The menu](screenshots/2026-12-22_release_0_16/menu.png)
+
 ## 2026-12-22: question blocks that open upwards, no bricks, no star, enemy sounds
 
 Changes:
