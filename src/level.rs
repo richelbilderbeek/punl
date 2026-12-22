@@ -967,7 +967,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.11: The levels show that the center of the continent is higher than its edges
+    /// Tests R11.10: The levels show that the center of the continent is higher than its edges
     #[test]
     fn levels_go_up_to_the_center_of_the_continent_and_down_from_it() {
         for number in 1..=LEVEL_COUNT {
@@ -1086,7 +1086,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.10: The levels used as menu backgrounds follow the same principles
+    /// Tests R11.11: The levels used as menu backgrounds follow the same principles
     /// of level design as the other levels
     #[test]
     fn menu_levels_follow_the_principles_of_level_design() {
@@ -1098,7 +1098,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.10.1: like all regular levels, the levels behind the menu screens have no ceiling
+    /// Tests R11.11.1: like all regular levels, the levels behind the menu screens have no ceiling
     #[test]
     fn menu_levels_have_no_ceiling() {
         for name in MENU_LEVELS {

@@ -908,63 +908,7 @@ mod tests {
         }
     }
 
-    /// The x coordinates of the start and end of every horizontal line in a tile
-    fn horizontal_lines(tileset: &str, id: &str) -> Vec<(f32, f32)> {
-        let group = tile_group(tileset, id);
-        let path = group
-            .split("class=\"horizontal\"")
-            .nth(1)
-            .unwrap()
-            .split("d=\"")
-            .nth(1)
-            .unwrap()
-            .split('"')
-            .next()
-            .unwrap()
-            .to_string();
-        path.split('M')
-            .filter(|line| !line.trim().is_empty())
-            .map(|line| {
-                let numbers: Vec<f32> = line
-                    .replace('L', " ")
-                    .split_whitespace()
-                    .map(|number| number.parse().unwrap())
-                    .collect();
-                (numbers[0].min(numbers[2]), numbers[0].max(numbers[2]))
-            })
-            .collect()
-    }
 
-    /// The vertical lines of a tile, as (x, top, bottom)
-    fn vertical_lines(tileset: &str, id: &str) -> Vec<(f32, f32, f32)> {
-        let group = tile_group(tileset, id);
-        let path = group
-            .split("class=\"vertical\"")
-            .nth(1)
-            .unwrap()
-            .split("d=\"")
-            .nth(1)
-            .unwrap()
-            .split('"')
-            .next()
-            .unwrap()
-            .to_string();
-        path.split('M')
-            .filter(|line| !line.trim().is_empty())
-            .map(|line| {
-                let numbers: Vec<f32> = line
-                    .replace('L', " ")
-                    .split_whitespace()
-                    .map(|number| number.parse().unwrap())
-                    .collect();
-                (
-                    numbers[0],
-                    numbers[1].min(numbers[3]),
-                    numbers[1].max(numbers[3]),
-                )
-            })
-            .collect()
-    }
 
     /// The ids of the tiles of a tileset, in order
     fn tile_ids(svg: &str) -> Vec<String> {

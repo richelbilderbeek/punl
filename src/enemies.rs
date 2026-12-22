@@ -503,7 +503,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R9.15: a `floating_enemy` sinks slowly, then darts up towards the player
+    /// Tests R9.16: a `floating_enemy` sinks slowly, then darts up towards the player
     #[test]
     fn a_floating_enemy_sinks_and_darts_and_cannot_be_jumped_on() {
         // A floating enemy high in the air
@@ -533,7 +533,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R9.16.1: a `lava_ball_enemy` is always visible: between jumps, it waits in the lava
+    /// Tests R9.17.1: a `lava_ball_enemy` is always visible: between jumps, it waits in the lava
     #[test]
     fn a_lava_ball_is_always_visible_and_waits_in_the_lava() {
         let mut app = play_with(EnemyKind::LavaBall);
@@ -554,7 +554,7 @@ mod tests {
         assert!(waited);
     }
 
-    /// Tests R9.18: a `balat_srar` floats in the water of a lower area, bobbing up and down.
+    /// Tests R9.15: a `balat_srar` floats in the water of a lower area, bobbing up and down.
     /// It looks like a long leaf, two blocks high and one block wide. It cannot be jumped on
     #[test]
     fn a_balat_srar_bobs_up_and_down_and_cannot_be_jumped_on() {
@@ -580,7 +580,7 @@ mod tests {
         assert!(svg.contains(r#"width="16" height="32""#));
     }
 
-    /// Tests R9.16: a `lava_ball_enemy` jumps out of the lava of a lower area, and falls back
+    /// Tests R9.17: a `lava_ball_enemy` jumps out of the lava of a lower area, and falls back
     #[test]
     fn a_lava_ball_jumps_and_cannot_be_killed() {
         let mut app = play_with(EnemyKind::LavaBall);

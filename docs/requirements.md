@@ -287,7 +287,7 @@ Table 1: which enemies are introduced at which level
 
 ![balat_srar](sprites/balat_srar.svg){ width="48" }
 
-- [x] R9.18: a balat_srar floats in the water of a lower area, bobbing up and down.
+- [x] R9.15: a balat_srar floats in the water of a lower area, bobbing up and down.
   It looks like a long leaf, two blocks high and one block wide, with a curl at its bottom.
   It cannot be jumped on
 
@@ -295,24 +295,24 @@ Table 1: which enemies are introduced at which level
 
 ![floating_enemy](sprites/floating_enemy.svg){ width="48" }
 
-- [x] R9.15: a floating_enemy floats through the air, as a squid swims:
+- [x] R9.16: a floating_enemy floats through the air, as a squid swims:
   it sinks slowly, then darts up towards the player
-    - [x] R9.15.1: a floating_enemy looks like a circle, one block wide
-    - [x] R9.15.2: a floating_enemy has 6 compartments, like 6 pie pieces of the circle.
+    - [x] R9.16.1: a floating_enemy looks like a circle, one block wide
+    - [x] R9.16.2: a floating_enemy has 6 compartments, like 6 pie pieces of the circle.
       Each compartment has a spike, or not. The outside of a compartment with a spike is blue,
       the outside of a compartment without a spike is green.
       The player that touches a compartment with a spike is hurt.
       The player that jumps on a compartment without a spike kills the floating_enemy
-    - [x] R9.15.3: a floating_enemy has a spike in every other compartment:
+    - [x] R9.16.3: a floating_enemy has a spike in every other compartment:
       at its top, at its bottom left and at its bottom right
 
 ### lava_ball_enemy
 
 ![lava_ball_enemy](sprites/lava_ball_enemy.svg){ width="48" }
 
-- [x] R9.16: a lava_ball_enemy jumps out of the lava of a lower area, and falls back.
+- [x] R9.17: a lava_ball_enemy jumps out of the lava of a lower area, and falls back.
   It cannot be jumped on or killed
-    - [x] R9.16.1: a lava_ball_enemy is always visible: between jumps, it waits in the lava
+    - [x] R9.17.1: a lava_ball_enemy is always visible: between jumps, it waits in the lava
 
 ## 10. Screens
 
@@ -458,16 +458,16 @@ The maps of all levels, from level 1 at the top:
   in question blocks of the second kind, in its ground
 - [x] R11.9: There are no gaps: the ground is connected from the start to the end of a level.
   Instead of pits, there are lower areas
-- [x] R11.11: The levels show that the center of the continent is higher than its edges.
+- [x] R11.10: The levels show that the center of the continent is higher than its edges.
   In the first half of the levels (levels 1 to 4), a level goes up:
   the ground where the player starts is at least 5 blocks lower than the ground at the finish.
   In the last half of the levels (levels 6 to 9), a level goes down:
   the ground where the player starts is at least 5 blocks higher than the ground at the finish.
   Level 5 is in the middle, in the highest region, Dahl Radam
-- [x] R11.10: The levels used as menu backgrounds follow the same principles of level design
+- [x] R11.11: The levels used as menu backgrounds follow the same principles of level design
   as the other levels: no brick blocks and no hard blocks, no floating blocks,
   question blocks of the second kind in the ground, and no gaps
-    - [x] R11.10.1: like all regular levels, the levels behind the menu screens have no ceiling
+    - [x] R11.11.1: like all regular levels, the levels behind the menu screens have no ceiling
 
 ## 12. Music and sound
 

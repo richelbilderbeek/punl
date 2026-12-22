@@ -15,7 +15,7 @@
 //! `dying` is what is shown just after the player died,
 //! `items` is a player with thick skin, next to a Cross and an extra life, in debug mode,
 //! `menu_enter` is the first menu after pressing F1,
-//! `level_2` is level 2 near a pipe with an enemy, with its plant out, in debug mode,
+//! `level_2` is level 2 near a plant_enemy, with its plant out, in debug mode,
 //! `level_start` is the 'Start level' screen after starting a game,
 //! `controls` is the 'Controls' screen,
 //! and `game_over` is the 'Game Over' screen.

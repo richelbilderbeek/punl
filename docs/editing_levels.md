@@ -25,7 +25,7 @@ All levels are made by the script `scripts/create_levels.py`.
 Every level ends with a row of 10 finish blocks, that the player can reach.
 
 In Tiled, the levels use the tileset for level design, `tileset_design.svg`.
-Its tiles show what they will be in the game: blocks and pipes are filled in,
+Its tiles show what they will be in the game: blocks are filled in,
 and the kinds of question blocks have a letter: '?' for a question block,
 'P' for a power-up block and '+1' for an extra life block.
 Question blocks with a 'v' are opened by standing on them and pressing Down.
@@ -66,5 +66,7 @@ The player start tile is where the invisible, flying character is.
 - Standing on a **finish** tile (white) clears the level
 - A **question** block turns into a ground block when bumped from below
 - A **power-up block** looks like a question block, and gives a Cross
-- A **pipe with an enemy** looks like a pipe with a hole in its top
+- A **plant_enemy** block is in the ground: a plant comes out of it
+- **Lava** is at the bottom of a lower area, **water** fills one,
+  and a **pit_edge** block, marked '|', is a ground block at its edge
 - An **extra life block** looks like a question block, and gives an extra life

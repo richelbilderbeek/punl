@@ -668,7 +668,7 @@ pub fn spawn_extra_life(commands: &mut Commands, assets: &GameAssets, position: 
     ));
 }
 
-/// Plants rise out of their pipes and go back, but not while the player is near
+/// Plants rise out of the ground and go back, but not while the player is near
 fn move_plants(
     time: Res<Time>,
     players: Query<&Body, With<Player>>,
@@ -817,7 +817,7 @@ fn enemy_contacts(
     plants: Query<(Entity, &Body, &PlantEnemy), Without<Player>>,
 ) {
     // Walker enemies stab with their spikes, plants cannot be jumped on:
-    // only the part out of the pipe counts
+    // only the part out of the ground counts
     let enemies: Vec<(Entity, Body, Option<(crate::walkers::WalkerKind, f32)>)> = walk_enemies
         .iter()
         .map(|(entity, body, walker)| (entity, *body, Some((walker.kind, walker.direction))))
@@ -1669,7 +1669,7 @@ mod tests {
         app
     }
 
-    /// A small level with a pipe with an enemy at columns 10 and 11
+    /// A small level with a plant_enemy block at column 10
     fn level_with_a_plant() -> Level {
         let mut level = small_level();
         level.set_tile(10, 13, Tile::PlantEnemy);
@@ -1684,7 +1684,7 @@ mod tests {
             .clone()
     }
 
-    /// Let the plant be fully out of its pipe
+    /// Let the plant be fully out of the ground
     fn raise_plant(app: &mut App) {
         let mut query = app.world_mut().query::<&mut PlantEnemy>();
         let mut plant = query.single_mut(app.world_mut()).unwrap();
@@ -1693,9 +1693,9 @@ mod tests {
         plant.timer = Timer::from_seconds(100.0, TimerMode::Once);
     }
 
-    /// Tests R9.13: a `plant_enemy` is always visible, also when it hides in its pipe
+    /// Tests R9.13: a `plant_enemy` is always visible, also when it hides in the ground
     #[test]
-    fn a_pipe_with_an_enemy_has_a_plant_that_comes_out() {
+    fn a_plant_block_has_a_plant_that_comes_out() {
         let mut app = play(&level_with_a_plant());
         assert_eq!(count::<PlantEnemy>(&mut app), 1);
         assert_eq!(plant(&mut app).out, 0.0);
@@ -1704,7 +1704,7 @@ mod tests {
             .query_filtered::<&Visibility, With<PlantEnemy>>()
             .single(app.world())
             .unwrap();
-        // A plant that hides in its pipe can still be seen, in the space for it in the pipe
+        // A plant that hides in the ground can still be seen
         assert_eq!(hidden, Visibility::Inherited);
         // The plant is drawn as big as its image
         let size = app
@@ -1721,7 +1721,7 @@ mod tests {
     }
 
     #[test]
-    fn a_plant_does_not_come_out_when_the_player_is_on_its_pipe() {
+    fn a_plant_does_not_come_out_when_the_player_is_on_its_block() {
         let mut app = play(&level_with_a_plant());
         let mut body = player_body(&mut app);
         body.position = Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE);

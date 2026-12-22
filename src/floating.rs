@@ -45,7 +45,7 @@ mod tests {
         std::fs::read_to_string("assets/sprites/floating_enemy.svg").unwrap()
     }
 
-    /// Tests R9.15.1: a `floating_enemy` looks like a circle, one block wide
+    /// Tests R9.16.1: a `floating_enemy` looks like a circle, one block wide
     #[test]
     fn a_floating_enemy_is_a_circle() {
         let svg = svg();
@@ -59,7 +59,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.15.2: a `floating_enemy` has 6 compartments, like 6 pie pieces of the circle.
+    /// Tests R9.16.2: a `floating_enemy` has 6 compartments, like 6 pie pieces of the circle.
     /// The outside of a compartment with a spike is blue, the outside of one without is green.
     /// Touching a spike hurts, jumping on a compartment without a spike kills it
     #[test]
@@ -109,7 +109,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.15.3: a `floating_enemy` has a spike in every other compartment:
+    /// Tests R9.16.3: a `floating_enemy` has a spike in every other compartment:
     /// at its top, at its bottom left and at its bottom right
     #[test]
     fn a_floating_enemy_has_a_spike_in_every_other_compartment() {
