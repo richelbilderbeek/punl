@@ -349,7 +349,7 @@ Table 1: which enemies are introduced at which level
 
 - [x] R9.21: the tile of a bullet_enemy is a launcher, that shoots bullets at the player
   every few seconds. A bullet flies straight, and can be jumped on
-    - [ ] R9.21.1: a bullet_enemy has bright colors, so that it can be seen on the black background
+    - [x] R9.21.1: a bullet_enemy has bright colors, so that it can be seen on the black background
 
 ### lava_ball_enemy
 
