@@ -15,12 +15,6 @@ pub struct GameAssets {
     /// The animation frames of the Magic Mushroom item, with its track at different positions
     pub magic_mushroom_frames: Vec<Handle<Image>>,
     pub walk_enemy: Handle<Image>,
-    /// The star item
-    pub star: Handle<Image>,
-    /// The fire flower item
-    pub fire_flower: Handle<Image>,
-    /// What a solid player shoots
-    pub fire_ball: Handle<Image>,
     /// The extra life item
     pub extra_life: Handle<Image>,
     /// The `plant_enemy`, that lives in a pipe with an enemy
@@ -42,19 +36,12 @@ pub struct GameAssets {
     /// What enemies throw
     pub hammer: Handle<Image>,
     pub boss_fire: Handle<Image>,
-    /// The sound played when a player that is invincible by a star kills an enemy
-    pub star_kill_sound: Handle<AudioSource>,
-    /// The music played while the player is invincible by a star
-    pub star_power_music: Handle<AudioSource>,
     /// The sad music on the 'Game Over' screen
     pub game_over_music: Handle<AudioSource>,
     /// The sound played when the player takes an extra life
     pub extra_life_sound: Handle<AudioSource>,
-    /// The animation frames of player 1, filled in, with its moving outline
-    pub player_solid_frames: Vec<Handle<Image>>,
     /// The animation frames of player 2, Drabk, and of Drabk filled in
     pub player_2_frames: Vec<Handle<Image>>,
-    pub player_2_solid_frames: Vec<Handle<Image>>,
     /// The animation frames of the enemies with a moving outline, per `MovingSprite`
     pub moving_outline_frames: Vec<Vec<Handle<Image>>>,
     /// The song played when the player died
@@ -65,8 +52,6 @@ pub struct GameAssets {
     pub grow_sound: Handle<AudioSource>,
     /// The sound played when the player jumps on an enemy
     pub stomp_sound: Handle<AudioSource>,
-    /// The sound played when the player bumps a brick away
-    pub brick_sound: Handle<AudioSource>,
     /// The song played when a level is cleared
     pub level_cleared_music: Handle<AudioSource>,
     /// The song played when the game is won
@@ -88,12 +73,8 @@ const PLAYER_SVG: &str = include_str!("../assets/sprites/player_1.svg");
 /// The image of the Magic Mushroom item, of which the outline looks like the track of a tank
 const MAGIC_MUSHROOM_SVG: &str = include_str!("../assets/sprites/magic_mushroom.svg");
 
-/// The image of player 1, filled in, with its moving outline
-const PLAYER_SOLID_SVG: &str = include_str!("../assets/sprites/player_1_solid.svg");
-
-/// The images of player 2, Drabk, and of Drabk filled in
+/// The image of player 2, Drabk
 const PLAYER_2_SVG: &str = include_str!("../assets/sprites/player_2.svg");
-const PLAYER_2_SOLID_SVG: &str = include_str!("../assets/sprites/player_2_solid.svg");
 
 /// The distance after which the track looks the same again, in pixels:
 /// a thick dash and a thin dash
@@ -195,18 +176,16 @@ static MOVING_OUTLINE_IMAGES: std::sync::LazyLock<Vec<Vec<Image>>> =
     });
 
 /// The animation frames of the player and the Magic Mushroom, drawn only once
-static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 5]> = std::sync::LazyLock::new(|| {
+static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 3]> = std::sync::LazyLock::new(|| {
     [
         draw_track_frames(PLAYER_SVG),
         draw_track_frames(MAGIC_MUSHROOM_SVG),
-        draw_track_frames(PLAYER_SOLID_SVG),
         draw_track_frames(PLAYER_2_SVG),
-        draw_track_frames(PLAYER_2_SOLID_SVG),
     ]
 });
 
 /// All animation frames of an image with a track:
-/// 0 is player 1, 1 is the Magic Mushroom, 2 is the solid player 1, 3 is player 2, 4 is the solid player 2
+/// 0 is player 1, 1 is the Magic Mushroom, 2 is player 2
 fn track_frames(which: usize, images: &mut Assets<Image>) -> Vec<Handle<Image>> {
     TRACK_FRAME_IMAGES[which]
         .iter()
@@ -231,9 +210,6 @@ pub fn load_assets(
         player_frames: track_frames(0, &mut images),
         magic_mushroom_frames: track_frames(1, &mut images),
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
-        star: asset_server.load("sprites/star.svg"),
-        fire_flower: asset_server.load("sprites/fire_flower.svg"),
-        fire_ball: asset_server.load("sprites/fire_ball.svg"),
         extra_life: asset_server.load("sprites/extra_life.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
         shell_enemy: asset_server.load("sprites/shell_enemy.svg"),
@@ -252,13 +228,9 @@ pub fn load_assets(
         boss_enemy: asset_server.load("sprites/boss_enemy.svg"),
         hammer: asset_server.load("sprites/hammer.svg"),
         boss_fire: asset_server.load("sprites/boss_fire.svg"),
-        star_kill_sound: asset_server.load("sounds/star_kill.ogg"),
-        star_power_music: asset_server.load("music/star_power.ogg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
-        player_solid_frames: track_frames(2, &mut images),
-        player_2_frames: track_frames(3, &mut images),
-        player_2_solid_frames: track_frames(4, &mut images),
+        player_2_frames: track_frames(2, &mut images),
         moving_outline_frames: MOVING_OUTLINE_IMAGES
             .iter()
             .map(|frames| {
@@ -272,7 +244,6 @@ pub fn load_assets(
         hit_sound: asset_server.load("sounds/hit.ogg"),
         grow_sound: asset_server.load("sounds/grow.ogg"),
         stomp_sound: asset_server.load("sounds/stomp.ogg"),
-        brick_sound: asset_server.load("sounds/brick.ogg"),
         level_cleared_music: asset_server.load("music/level_cleared.ogg"),
         game_won_music: asset_server.load("music/game_won.ogg"),
     });
@@ -500,12 +471,12 @@ mod tests {
     #[test]
     fn empty_tiles_are_hidden() {
         assert_eq!(tile_visibility(Tile::Empty), Visibility::Hidden);
-        assert_eq!(tile_visibility(Tile::Brick), Visibility::Inherited);
+        assert_eq!(tile_visibility(Tile::Question), Visibility::Inherited);
     }
 
     #[test]
     fn tile_sprite_uses_the_atlas_index() {
-        let sprite = tile_sprite(&GameAssets::default(), Tile::Brick);
+        let sprite = tile_sprite(&GameAssets::default(), Tile::Question);
         assert_eq!(sprite.custom_size, Some(Vec2::splat(TILE_SIZE)));
         assert_eq!(sprite.texture_atlas.unwrap().index, 1);
     }
@@ -558,9 +529,7 @@ mod tests {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         for id in [
             "ground",
-            "brick",
             "question",
-            "hard_block",
             "pipe_top_left",
             "pipe_top_right",
             "finish",
@@ -632,13 +601,7 @@ mod tests {
         let sources: Vec<&str> = crate::enemies::MovingSprite::ALL
             .iter()
             .map(|sprite| sprite.svg())
-            .chain([
-                PLAYER_SVG,
-                PLAYER_SOLID_SVG,
-                PLAYER_2_SVG,
-                PLAYER_2_SOLID_SVG,
-                MAGIC_MUSHROOM_SVG,
-            ])
+            .chain([PLAYER_SVG, PLAYER_2_SVG, MAGIC_MUSHROOM_SVG])
             .collect();
         for source in sources {
             for frame in 0..TRACK_FRAMES {
@@ -728,10 +691,7 @@ mod tests {
             "sounds/hit.ogg",
             "sounds/grow.ogg",
             "sounds/stomp.ogg",
-            "sounds/brick.ogg",
             "sounds/extra_life.ogg",
-            "sounds/star_kill.ogg",
-            "music/star_power.ogg",
             "music/game_over.ogg",
             "music/level_cleared.ogg",
             "music/game_won.ogg",
@@ -803,8 +763,6 @@ mod tests {
             "player_1",
             "player_2",
             "magic_mushroom",
-            "fire_flower",
-            "star",
             "extra_life",
         ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
@@ -845,15 +803,6 @@ mod tests {
                 );
             }
         }
-        // The fire flower goes from yellow to red, the star from white to light red
-        let flower = colors_by_steepness("fire_flower");
-        let (flattest, steepest) = (flower[0], *flower.last().unwrap());
-        assert!(flattest.red == 1.0 && flattest.green > 0.6 && flattest.blue < 0.2);
-        assert!(steepest.red == 1.0 && steepest.green < 0.4);
-        let star = colors_by_steepness("star");
-        assert!(star[0].red > 0.95 && star[0].green > 0.85 && star[0].blue > 0.85);
-        let steepest = star.last().unwrap();
-        assert!(steepest.red == 1.0 && steepest.green < 0.75 && steepest.green > 0.4);
     }
 
     /// The dash offsets of the dashed lines of an image, by their path data
@@ -949,8 +898,6 @@ mod tests {
         for name in [
             "player_1",
             "player_2",
-            "player_1_solid",
-            "player_2_solid",
             "magic_mushroom",
         ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
@@ -1051,25 +998,6 @@ mod tests {
         ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             assert!(!svg.contains("stroke-dashoffset"), "{name}");
-        }
-    }
-
-    #[test]
-    fn solid_players_are_filled_in_and_keep_their_moving_outlines() {
-        for (number, solid) in [(1, "player_1_solid.svg"), (2, "player_2_solid.svg")] {
-            let svg = std::fs::read_to_string(format!("assets/sprites/{solid}")).unwrap();
-            let outline =
-                std::fs::read_to_string(format!("assets/sprites/player_{number}.svg")).unwrap();
-            assert!(svg.contains("fill=\"#"), "{solid}");
-            assert_eq!(
-                attribute_values(&svg, "stroke-dasharray"),
-                attribute_values(&outline, "stroke-dasharray"),
-                "{solid}"
-            );
-            assert_eq!(
-                attribute_values(&svg, "stroke"),
-                attribute_values(&outline, "stroke")
-            );
         }
     }
 
@@ -1200,16 +1128,13 @@ mod tests {
             .collect();
         assert_eq!(tile_ids(&design), game_tiles);
         // Blocks are filled in
-        for id in ["ground", "hard_block", "brick"] {
-            assert!(tile_group(&design, id).contains("fill-opacity"), "{id}");
-            assert!(!tile_group(&tileset, id).contains("fill-opacity"), "{id}");
-        }
+        assert!(tile_group(&design, "ground").contains("fill-opacity"));
+        assert!(!tile_group(&tileset, "ground").contains("fill-opacity"));
         // The kinds of question blocks look different
         let mut letters = std::collections::HashSet::new();
         for id in [
             "question",
             "power_up_block",
-            "star_block",
             "extra_life_block",
         ] {
             let group = tile_group(&design, id);
@@ -1222,7 +1147,7 @@ mod tests {
                 .unwrap();
             letters.insert(letter.split('<').next().unwrap().to_string());
         }
-        assert_eq!(letters.len(), 4);
+        assert_eq!(letters.len(), 3);
         // Enemies are fully filled in, in their own color
         for id in [
             "walk_enemy",

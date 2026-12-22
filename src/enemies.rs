@@ -72,8 +72,8 @@
 use crate::app_state::AppState;
 use crate::assets::GameAssets;
 use crate::game::{
-    ACTIVATION_DISTANCE, CurrentLevel, DEATH_HEIGHT, Hurt, MAX_DELTA_SECONDS, Player, StarPower,
-    StompSound, WalkEnemy, play_sound, star_kill,
+    ACTIVATION_DISTANCE, CurrentLevel, DEATH_HEIGHT, Hurt, MAX_DELTA_SECONDS, Player, StompSound,
+    WalkEnemy, play_sound,
 };
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::{BOUNCE_SPEED, Body, Contact, contact, step, tile_center, walk_step_at};
@@ -963,10 +963,7 @@ fn break_hammers(
                 With<Player>,
                 With<crate::game::WalkEnemy>,
                 With<crate::game::MagicMushroom>,
-                With<crate::game::FireFlower>,
-                With<crate::game::Star>,
                 With<crate::game::ExtraLife>,
-                With<crate::game::FireBall>,
             )>,
         ),
     >,
@@ -1086,10 +1083,10 @@ fn bounce(player: &mut Body, enemy: &Body) {
 fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
-    mut players: Query<(Entity, &mut Body, Has<StarPower>), With<Player>>,
+    mut players: Query<(Entity, &mut Body), With<Player>>,
     mut enemies: Query<(Entity, &mut Body, &mut Enemy, &mut Sprite), Without<Player>>,
 ) {
-    for (player_entity, mut player, star_power) in &mut players {
+    for (player_entity, mut player) in &mut players {
         for (entity, mut body, mut enemy, mut sprite) in &mut enemies {
             let touch = enemy
                 .parts(&body)
@@ -1098,12 +1095,6 @@ fn enemy_contacts(
                 .find(|&touch| touch != Contact::None)
                 .unwrap_or(Contact::None);
             if touch == Contact::None {
-                continue;
-            }
-            if star_power {
-                if enemy.kind.can_be_killed() {
-                    star_kill(&mut commands, &assets, entity);
-                }
                 continue;
             }
             if !enemy.kind.walks() {
@@ -1189,7 +1180,8 @@ fn sliding_shells_kill_enemies(
     for (shell, shell_body) in &shells {
         for (other, other_body) in &others {
             if other != shell && shell_body.overlaps(other_body) {
-                star_kill(&mut commands, &assets, *other);
+                commands.entity(*other).try_despawn();
+                play_sound(&mut commands, StompSound, &assets.stomp_sound);
             }
         }
     }
@@ -1468,22 +1460,6 @@ mod tests {
         assert!(died(&app));
     }
 
-    #[test]
-    fn a_player_invincible_by_a_star_kills_enemies() {
-        let mut app = play_with(EnemyKind::Spike);
-        let player = app
-            .world_mut()
-            .query_filtered::<Entity, With<Player>>()
-            .single(app.world())
-            .unwrap();
-        app.world_mut()
-            .entity_mut(player)
-            .insert(StarPower(Timer::from_seconds(10.0, TimerMode::Once)));
-        walk_into_enemy(&mut app);
-        assert_eq!(count::<Enemy>(&mut app), 0);
-        assert!(!died(&app));
-    }
-
     fn enemy_of(app: &mut App, kind: EnemyKind) -> (Enemy, Body) {
         let (enemy, body) = app
             .world_mut()
@@ -1559,7 +1535,7 @@ mod tests {
         // A wall at the left of the fish, in the air
         let mut app = fish_in_a_pit(
             "fish_and_wall",
-            &[(7, 9, Tile::HardBlock), (7, 10, Tile::HardBlock)],
+            &[(7, 9, Tile::Ground), (7, 10, Tile::Ground)],
         );
         let mut went_right = false;
         let mut went_below = false;
@@ -1758,7 +1734,10 @@ mod tests {
             .unwrap();
         app.world_mut()
             .entity_mut(player)
-            .insert(StarPower(Timer::from_seconds(10.0, TimerMode::Once)));
+            .insert(crate::game::Invincible(Timer::from_seconds(
+                10.0,
+                TimerMode::Once,
+            )));
         let (_, body) = enemy(&mut app);
         set_player(&mut app, body.position, Vec2::ZERO);
         app.update();
@@ -1824,7 +1803,7 @@ mod tests {
     #[test]
     fn a_fire_bar_hurts_and_cannot_be_killed() {
         let mut app = play_with_fire_bar();
-        // Even with star power, touching the fire bar does not kill it
+        // Touching the fire bar does not kill it
         let player = app
             .world_mut()
             .query_filtered::<Entity, With<Player>>()
@@ -1832,13 +1811,18 @@ mod tests {
             .unwrap();
         app.world_mut()
             .entity_mut(player)
-            .insert(StarPower(Timer::from_seconds(10.0, TimerMode::Once)));
+            .insert(crate::game::Invincible(Timer::from_seconds(
+                10.0,
+                TimerMode::Once,
+            )));
         let (bar, _) = enemy(&mut app);
         let ball = bar.fire_balls(bar.start)[FIRE_BALLS - 1];
         set_player(&mut app, ball, Vec2::ZERO);
         app.update();
         assert_eq!(count::<Enemy>(&mut app), 1);
-        app.world_mut().entity_mut(player).remove::<StarPower>();
+        app.world_mut()
+            .entity_mut(player)
+            .remove::<crate::game::Invincible>();
         // Touching it hurts
         let (bar, _) = enemy(&mut app);
         let ball = bar.fire_balls(bar.start)[FIRE_BALLS - 1];
@@ -1972,8 +1956,8 @@ mod tests {
         level.set_tile(12, 3, Tile::CloudEnemy);
         // Walls, so that the spike_enemies stay in the level
         for row in 10..13 {
-            level.set_tile(0, row, Tile::HardBlock);
-            level.set_tile(39, row, Tile::HardBlock);
+            level.set_tile(0, row, Tile::Ground);
+            level.set_tile(39, row, Tile::Ground);
         }
         let mut app = test_app();
         let path = temp_level_path("cloud");
@@ -2038,7 +2022,7 @@ mod tests {
         make_invincible(&mut app, false);
         jump_on_enemy(&mut app);
         assert!(died(&app));
-        // A player that is invincible by a star does not kill the boss
+        // An invincible player does not kill the boss
         let mut app = play_with(EnemyKind::Boss);
         let player = app
             .world_mut()
@@ -2047,7 +2031,10 @@ mod tests {
             .unwrap();
         app.world_mut()
             .entity_mut(player)
-            .insert(StarPower(Timer::from_seconds(10.0, TimerMode::Once)));
+            .insert(crate::game::Invincible(Timer::from_seconds(
+                10.0,
+                TimerMode::Once,
+            )));
         jump_on_enemy(&mut app);
         assert_eq!(count::<Enemy>(&mut app), 1);
         // When the player got past the boss, it falls into the pit

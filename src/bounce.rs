@@ -3,7 +3,7 @@
 //! and a `fish_enemy` bounces back when it bumps into an enemy.
 
 use crate::enemies::{Enemy, EnemyState};
-use crate::game::{ExtraLife, MagicMushroom, Star, WalkEnemy};
+use crate::game::{ExtraLife, MagicMushroom, WalkEnemy};
 use crate::physics::Body;
 use bevy::prelude::*;
 
@@ -90,7 +90,6 @@ fn bounce(
             Option<&mut WalkEnemy>,
             Option<&mut Enemy>,
             Option<&mut MagicMushroom>,
-            Option<&mut Star>,
             Option<&mut ExtraLife>,
         ),
         Without<crate::game::Player>,
@@ -102,12 +101,12 @@ fn bounce(
             role(
                 a.1.is_some(),
                 a.2.as_deref(),
-                a.3.is_some() || a.4.is_some() || a.5.is_some(),
+                a.3.is_some() || a.4.is_some(),
             ),
             role(
                 b.1.is_some(),
                 b.2.as_deref(),
-                b.3.is_some() || b.4.is_some() || b.5.is_some(),
+                b.3.is_some() || b.4.is_some(),
             ),
         );
         let (Some(role_a), Some(role_b)) = roles else {
@@ -138,9 +137,8 @@ fn bounce(
                 sprite
                     .3
                     .map(|magic_mushroom| &mut magic_mushroom.into_inner().direction),
-                sprite.4.map(|star| &mut star.into_inner().direction),
                 sprite
-                    .5
+                    .4
                     .map(|extra_life| &mut extra_life.into_inner().direction),
             ];
             for direction in direction.into_iter().flatten() {

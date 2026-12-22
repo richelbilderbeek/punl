@@ -8,9 +8,6 @@
 //! The sprites:
 //!
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/magic_mushroom.svg" alt="magic_mushroom" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fire_flower.svg" alt="fire_flower" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fire_ball.svg" alt="fire_ball" width="24">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/star.svg" alt="star" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/extra_life.svg" alt="extra_life" width="48">
 
 use crate::MainCamera;
@@ -23,8 +20,8 @@ use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path, menu_level_p
 use crate::level_start::go_to_level_of;
 use crate::music::Music;
 use crate::physics::{
-    BOUNCE_SPEED, Body, Contact, Controls, MAGIC_MUSHROOM_SPEED, STAR_JUMP_SPEED, STAR_SPEED,
-    apply_controls, contact, stands_on, step, tile_center, walk_step, walk_step_at,
+    BOUNCE_SPEED, Body, Contact, Controls, MAGIC_MUSHROOM_SPEED, apply_controls, contact,
+    stands_on, step, tile_center, walk_step, walk_step_at,
 };
 use crate::plant_enemy::{PLANT_HEIGHT, PLANT_SHY_DISTANCE, PLANT_WIDTH, PlantEnemy, plants_in};
 use crate::players::Players;
@@ -76,10 +73,6 @@ pub struct Track {
 pub const DEATH_SECONDS: f32 = 5.0;
 /// How long the player is invincible after being hit while big, in seconds
 pub const INVINCIBLE_SECONDS: f32 = 5.0;
-/// How long the player is invincible after touching a star, in seconds
-pub const STAR_POWER_SECONDS: f32 = 10.0;
-/// The color of a player that is invincible by a star, when it flickers bright
-pub const STAR_POWER_COLOR: Color = Color::srgb(1.0, 1.0, 0.4);
 /// How long the player is shown or hidden while flickering, in seconds
 pub const FLICKER_SECONDS: f32 = 0.1;
 /// The text shown when the player died
@@ -134,10 +127,6 @@ pub struct DeathText;
 #[derive(Component)]
 pub struct DeathMusic;
 
-/// Marks the sound played when the player bumps a brick away
-#[derive(Component)]
-pub struct BrickSound;
-
 /// The player touched something that hurts, see `hurt_players`
 #[derive(Component)]
 pub struct Hurt;
@@ -158,30 +147,11 @@ pub struct HitSound;
 #[derive(Component, Debug)]
 pub struct Invincible(pub Timer);
 
-/// The player touched a star: the time the player is invincible
-#[derive(Component, Debug)]
-pub struct StarPower(pub Timer);
-
-/// Marks the music played while the player is invincible by a star
-#[derive(Component)]
-pub struct StarPowerMusic;
-
-/// Marks the sound played when an invincible player kills an enemy
-#[derive(Component)]
-pub struct StarKillSound;
-
 /// A Magic Mushroom: an item that comes out of a question block.
 /// When the player touches it, the player gets twice as big
 #[derive(Component, Debug)]
 pub struct MagicMushroom {
     /// -1.0 for moving left, 1.0 for moving right
-    pub direction: f32,
-}
-
-/// A star: an item that comes out of a star block, and moves jumping
-#[derive(Component, Debug)]
-pub struct Star {
-    /// 1.0 when moving to the right, -1.0 when moving to the left
     pub direction: f32,
 }
 
@@ -355,17 +325,11 @@ impl Plugin for GamePlayPlugin {
                         trigger_question_blocks_up,
                         move_player,
                         move_magic_mushrooms,
-                        move_stars,
                         move_extra_lives,
                         extra_life_contacts,
                         enemy_contacts,
                         hurt_players,
                         magic_mushroom_contacts,
-                        fire_flower_contacts,
-                        shoot_fire_balls,
-                        move_fire_balls,
-                        fire_ball_contacts,
-                        star_contacts,
                         check_fall,
                         check_finish,
                     )
@@ -376,7 +340,6 @@ impl Plugin for GamePlayPlugin {
                         start_dying.run_if(resource_added::<Death>),
                         wait_after_death.run_if(resource_exists::<Death>),
                         flicker_while_invincible,
-                        wear_off_star_power,
                         start_level_cleared.run_if(resource_added::<LevelCleared>),
                         wait_after_level_cleared.run_if(resource_exists::<LevelCleared>),
                     ),
@@ -593,22 +556,11 @@ fn player_controls(
     }
 }
 
-/// The item of a question block, at a position.
-/// A big player gets a fire flower from a power-up block, a small player a Magic Mushroom
-fn spawn_item(
-    commands: &mut Commands,
-    assets: &GameAssets,
-    block: Tile,
-    position: Vec2,
-    big: bool,
-) {
+/// The item of a question block, at a position
+fn spawn_item(commands: &mut Commands, assets: &GameAssets, block: Tile, position: Vec2) {
     match block {
-        Tile::StarBlock | Tile::StarBlockUp => spawn_star(commands, assets, position),
         Tile::ExtraLifeBlock | Tile::ExtraLifeBlockUp => {
             spawn_extra_life(commands, assets, position);
-        }
-        Tile::PowerUpBlock | Tile::PowerUpBlockUp if big => {
-            spawn_fire_flower(commands, assets, position);
         }
         Tile::PowerUpBlock | Tile::PowerUpBlockUp => {
             spawn_magic_mushroom(commands, assets, position);
@@ -640,21 +592,15 @@ fn trigger_question_blocks_up(
         let block = level.0.tile(column, row);
         if !matches!(
             block,
-            Tile::QuestionUp | Tile::PowerUpBlockUp | Tile::StarBlockUp | Tile::ExtraLifeBlockUp
+            Tile::QuestionUp | Tile::PowerUpBlockUp | Tile::ExtraLifeBlockUp
         ) {
             continue;
         }
         level
             .0
-            .set_tile(column as usize, row as usize, Tile::HardBlock);
+            .set_tile(column as usize, row as usize, Tile::Ground);
         let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;
-        spawn_item(
-            &mut commands,
-            &assets,
-            block,
-            above,
-            body.size.y > TILE_SIZE,
-        );
+        spawn_item(&mut commands, &assets, block, above);
     }
 }
 
@@ -673,34 +619,18 @@ fn move_player(
             continue;
         };
         let bumped_tile = level.0.tile(column, row);
-        if bumped_tile == Tile::Brick {
-            level.0.set_tile(column as usize, row as usize, Tile::Empty);
-            commands.spawn((
-                DespawnOnExit(AppState::Playing),
-                BrickSound,
-                AudioPlayer::new(assets.brick_sound.clone()),
-                PlaybackSettings::DESPAWN,
-            ));
-            continue;
-        }
         if !matches!(
             bumped_tile,
-            Tile::Question | Tile::PowerUpBlock | Tile::StarBlock | Tile::ExtraLifeBlock
+            Tile::Question | Tile::PowerUpBlock | Tile::ExtraLifeBlock
         ) {
             continue;
         }
         level
             .0
-            .set_tile(column as usize, row as usize, Tile::HardBlock);
+            .set_tile(column as usize, row as usize, Tile::Ground);
         // The item appears under the block, so that the player can reach it
         let under = tile_center(&level.0, column as usize, row as usize) - Vec2::Y * TILE_SIZE;
-        spawn_item(
-            &mut commands,
-            &assets,
-            bumped_tile,
-            under,
-            body.size.y > TILE_SIZE,
-        );
+        spawn_item(&mut commands, &assets, bumped_tile, under);
     }
 }
 
@@ -803,163 +733,6 @@ fn extra_life_contacts(
     }
 }
 
-/// A fire ball, shot by a solid player
-#[derive(Component, Debug, Clone, Copy, PartialEq)]
-pub struct FireBall {
-    /// 1.0 when moving to the right, -1.0 when moving to the left
-    pub direction: f32,
-}
-
-/// The horizontal speed of a fire ball, in pixels per second
-pub const FIRE_BALL_SPEED: f32 = 12.0 * TILE_SIZE;
-
-/// The upwards speed of a fire ball when it bounces on the ground, in pixels per second
-pub const FIRE_BALL_BOUNCE_SPEED: f32 = 10.0 * TILE_SIZE;
-
-/// The most fire balls there are at the same time
-pub const MAX_FIRE_BALLS: usize = 2;
-
-/// Spawn a fire ball, that moves in a direction: 1.0 to the right, -1.0 to the left
-pub fn spawn_fire_ball(
-    commands: &mut Commands,
-    assets: &GameAssets,
-    position: Vec2,
-    direction: f32,
-) {
-    let mut body = Body::new(position, Vec2::splat(TILE_SIZE / 2.0));
-    body.velocity.x = direction * FIRE_BALL_SPEED;
-    commands.spawn((
-        DespawnOnExit(AppState::Playing),
-        FireBall { direction },
-        body,
-        sprite_of(&assets.fire_ball),
-        Transform::from_translation(position.extend(1.5)),
-    ));
-}
-
-/// A solid player shoots a fire ball when the Run key is pressed,
-/// in the direction it last moved
-fn shoot_fire_balls(
-    mut commands: Commands,
-    keys: Res<ButtonInput<KeyCode>>,
-    bindings: Res<KeyBindings>,
-    assets: Res<GameAssets>,
-    mut facing: Local<f32>,
-    players: Query<&Body, (With<Player>, With<Solid>)>,
-    fire_balls: Query<(), With<FireBall>>,
-) {
-    for player in &players {
-        if player.velocity.x != 0.0 {
-            *facing = player.velocity.x.signum();
-        }
-        let direction = if *facing == 0.0 { 1.0 } else { *facing };
-        if keys.just_pressed(bindings.key(Action::Run))
-            && fire_balls.iter().count() < MAX_FIRE_BALLS
-        {
-            let position = player.position + Vec2::new(direction * player.size.x / 2.0, 0.0);
-            spawn_fire_ball(&mut commands, &assets, position, direction);
-        }
-    }
-}
-
-/// Fire balls move forward, bouncing over the ground.
-/// A fire ball disappears when it hits a wall, leaves the level or falls into a pit
-fn move_fire_balls(
-    mut commands: Commands,
-    time: Res<Time>,
-    level: Res<CurrentLevel>,
-    mut fire_balls: Query<(Entity, &mut Body, &FireBall), Without<Player>>,
-) {
-    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    let width = level.0.width() as f32 * TILE_SIZE;
-    for (entity, mut body, fire_ball) in &mut fire_balls {
-        body.velocity.x = fire_ball.direction * FIRE_BALL_SPEED;
-        let result = step(&mut body, &level.0, delta_seconds);
-        if result.on_ground {
-            body.velocity.y = FIRE_BALL_BOUNCE_SPEED;
-        }
-        if result.hit_wall
-            || body.position.y < DEATH_HEIGHT
-            || body.position.x < 0.0
-            || body.position.x > width
-        {
-            commands.entity(entity).try_despawn();
-        }
-    }
-}
-
-/// A fire ball kills the first enemy it hits, and disappears
-fn fire_ball_contacts(
-    mut commands: Commands,
-    assets: Res<GameAssets>,
-    fire_balls: Query<(Entity, &Body), With<FireBall>>,
-    walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<FireBall>)>,
-    plants: Query<(Entity, &Body, &crate::plant_enemy::PlantEnemy), Without<FireBall>>,
-    enemies: Query<(Entity, &Body, &crate::enemies::Enemy), Without<FireBall>>,
-) {
-    let mut killed = std::collections::HashSet::new();
-    for (ball_entity, ball) in &fire_balls {
-        let hit = walk_enemies
-            .iter()
-            .find(|(_, enemy)| ball.overlaps(enemy))
-            .map(|(entity, _)| entity)
-            .or_else(|| {
-                plants
-                    .iter()
-                    .find(|(_, body, plant)| {
-                        plant
-                            .exposed(body.position.x)
-                            .is_some_and(|exposed| ball.overlaps(&exposed))
-                    })
-                    .map(|(entity, _, _)| entity)
-            })
-            .or_else(|| {
-                enemies
-                    .iter()
-                    .find(|(_, body, enemy)| {
-                        enemy.kind.can_be_killed()
-                            && enemy.parts(body).iter().any(|part| ball.overlaps(part))
-                    })
-                    .map(|(entity, _, _)| entity)
-            });
-        if let Some(enemy) = hit.filter(|enemy| killed.insert(*enemy)) {
-            commands.entity(ball_entity).try_despawn();
-            commands.entity(enemy).try_despawn();
-            play_sound(&mut commands, StompSound, &assets.stomp_sound);
-        }
-    }
-}
-
-/// A fire flower, an item that stays where it is
-#[derive(Component)]
-pub struct FireFlower;
-
-/// A player that has touched a fire flower is drawn solid, with its moving outline
-#[derive(Component)]
-pub struct Solid;
-
-/// Spawn a fire flower, that stays where it is
-pub fn spawn_fire_flower(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
-    commands.spawn((
-        DespawnOnExit(AppState::Playing),
-        FireFlower,
-        Body::new(position, Vec2::splat(TILE_SIZE)),
-        sprite_of(&assets.fire_flower),
-        Transform::from_translation(position.extend(1.5)),
-    ));
-}
-
-/// Spawn a star, that starts moving to the right, jumping
-pub fn spawn_star(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
-    commands.spawn((
-        DespawnOnExit(AppState::Playing),
-        Star { direction: 1.0 },
-        Body::new(position, Vec2::splat(TILE_SIZE)),
-        sprite_of(&assets.star),
-        Transform::from_translation(position.extend(1.5)),
-    ));
-}
-
 /// Magic Mushrooms move, turn around at walls and fall down
 fn move_magic_mushrooms(
     mut commands: Commands,
@@ -982,40 +755,13 @@ fn move_magic_mushrooms(
     }
 }
 
-/// Stars move as in a famous platform game: to the right, jumping,
-/// turning around at walls
-fn move_stars(
-    mut commands: Commands,
-    time: Res<Time>,
-    level: Res<CurrentLevel>,
-    mut stars: Query<(Entity, &mut Body, &mut Star), Without<Player>>,
-) {
-    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (entity, mut body, mut star) in &mut stars {
-        body.velocity.x = star.direction * STAR_SPEED;
-        let result = step(&mut body, &level.0, delta_seconds);
-        if result.hit_wall {
-            star.direction = -star.direction;
-        }
-        if result.on_ground {
-            body.velocity.y = STAR_JUMP_SPEED;
-        }
-        if body.position.y < DEATH_HEIGHT {
-            commands.entity(entity).try_despawn();
-        }
-    }
-}
-
-/// When a small player touches a Magic Mushroom or a fire flower, the player gets twice as big,
+/// When a small player touches a Magic Mushroom, the player gets twice as big,
 /// and the camera zooms out, so that the player fills as much of the screen as before
 fn magic_mushroom_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
     mut players: Query<(&mut Body, &mut Sprite), With<Player>>,
-    magic_mushrooms: Query<
-        (Entity, &Body),
-        (Or<(With<MagicMushroom>, With<FireFlower>)>, Without<Player>),
-    >,
+    magic_mushrooms: Query<(Entity, &Body), (With<MagicMushroom>, Without<Player>)>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
     for (mut player, mut sprite) in &mut players {
@@ -1038,28 +784,6 @@ fn magic_mushroom_contacts(
                         orthographic.scale *= 2.0;
                     }
                 }
-            }
-        }
-    }
-}
-
-/// When a big player touches a fire flower, it is drawn solid:
-/// filled in, with its moving outline. A small player that takes a fire flower becomes big only,
-/// as if it took a Magic Mushroom.
-/// A solid player only removes the fire flower.
-fn fire_flower_contacts(
-    mut commands: Commands,
-    players: Query<(Entity, &Body, Has<Solid>), With<Player>>,
-    fire_flowers: Query<(Entity, &Body), (With<FireFlower>, Without<Player>)>,
-) {
-    for (player_entity, player, solid) in &players {
-        for (entity, fire_flower) in &fire_flowers {
-            if !player.overlaps(fire_flower) || player.size.y <= TILE_SIZE {
-                continue;
-            }
-            commands.entity(entity).try_despawn();
-            if !solid {
-                commands.entity(player_entity).try_insert(Solid);
             }
         }
     }
@@ -1093,7 +817,7 @@ fn move_walk_enemies(
 fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
-    mut players: Query<(Entity, &mut Body, Has<StarPower>), With<Player>>,
+    mut players: Query<(Entity, &mut Body), With<Player>>,
     walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
     plants: Query<(Entity, &Body, &PlantEnemy), Without<Player>>,
 ) {
@@ -1107,7 +831,7 @@ fn enemy_contacts(
                 .map(|exposed| (entity, exposed, false))
         }))
         .collect();
-    for (player_entity, mut player, star_power) in &mut players {
+    for (player_entity, mut player) in &mut players {
         for (entity, enemy, can_be_jumped_on) in &enemies {
             let entity = *entity;
             let touch = match contact(&player, enemy) {
@@ -1115,10 +839,6 @@ fn enemy_contacts(
                 touch => touch,
             };
             match touch {
-                // A player that is invincible by a star kills every enemy it touches
-                Contact::Stomp | Contact::Hurt if star_power => {
-                    star_kill(&mut commands, &assets, entity);
-                }
                 Contact::Stomp => {
                     commands.entity(entity).try_despawn();
                     player.velocity.y = BOUNCE_SPEED;
@@ -1143,52 +863,33 @@ pub fn play_sound(commands: &mut Commands, marker: impl Component, sound: &Handl
     ));
 }
 
-/// A player that is invincible by a star kills an enemy.
-/// Enemies are removed with `try_despawn` everywhere, as an enemy can be removed
-/// twice in the same frame, such as when it falls down a pit while being killed
-pub fn star_kill(commands: &mut Commands, assets: &GameAssets, enemy: Entity) {
-    commands.entity(enemy).try_despawn();
-    play_sound(commands, StarKillSound, &assets.star_kill_sound);
-}
-
 /// The player touched something that hurts: an invincible player is not hurt,
-/// a solid player stops being solid, a big player becomes small again,
+/// a big player becomes small again,
 /// and a small player dies. A player that was hurt is invincible for a while
 fn hurt_players(
     mut commands: Commands,
     assets: Res<GameAssets>,
     mut players: Query<
-        (
-            Entity,
-            &mut Body,
-            &mut Sprite,
-            Has<Invincible>,
-            Has<Solid>,
-            Has<StarPower>,
-        ),
+        (Entity, &mut Body, &mut Sprite, Has<Invincible>),
         (With<Player>, With<Hurt>),
     >,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
-    for (player_entity, mut player, mut sprite, invincible, solid, star_power) in &mut players {
+    for (player_entity, mut player, mut sprite, invincible) in &mut players {
         commands.entity(player_entity).try_remove::<Hurt>();
-        if invincible || star_power {
+        if invincible {
             continue;
         }
         if player.size.y <= TILE_SIZE {
             commands.insert_resource(Death::new());
             continue;
         }
-        if solid {
-            commands.entity(player_entity).try_remove::<Solid>();
-        } else {
-            player.size.y /= 2.0;
-            player.position.y -= player.size.y / 2.0;
-            sprite.custom_size = Some(player.size);
-            for mut projection in &mut projections {
-                if let Projection::Orthographic(orthographic) = &mut *projection {
-                    orthographic.scale /= 2.0;
-                }
+        player.size.y /= 2.0;
+        player.position.y -= player.size.y / 2.0;
+        sprite.custom_size = Some(player.size);
+        for mut projection in &mut projections {
+            if let Projection::Orthographic(orthographic) = &mut *projection {
+                orthographic.scale /= 2.0;
             }
         }
         commands
@@ -1243,11 +944,7 @@ fn start_level_cleared(
     mut commands: Commands,
     assets: Res<GameAssets>,
     music: Query<&AudioSink, With<Music>>,
-    star_music: Query<Entity, With<StarPowerMusic>>,
 ) {
-    star_music
-        .iter()
-        .for_each(|entity| commands.entity(entity).try_despawn());
     commands.spawn((
         DespawnOnExit(AppState::Playing),
         LevelClearedMusic,
@@ -1312,11 +1009,7 @@ fn start_dying(
     mut images: ResMut<Assets<Image>>,
     assets: Res<GameAssets>,
     music: Query<&AudioSink, With<Music>>,
-    star_music: Query<Entity, With<StarPowerMusic>>,
 ) {
-    star_music
-        .iter()
-        .for_each(|entity| commands.entity(entity).try_despawn());
     let text = outlined_text(&mut images, DEATH_TEXT, 48.0);
     commands
         .spawn(screen(AppState::Playing, Color::NONE))
@@ -1356,72 +1049,6 @@ fn wait_after_death(
         go_to_level_of(&players, &mut commands);
     }
     next_state.set(AppState::LevelStart);
-}
-
-/// An invincible player flickers, until it can be hurt again
-/// Touching a star makes the player invincible for a while, with its own music.
-/// Touching a star while invincible starts the invincibility again
-fn star_contacts(
-    mut commands: Commands,
-    assets: Res<GameAssets>,
-    mut players: Query<(Entity, &Body, Option<&mut StarPower>), With<Player>>,
-    stars: Query<(Entity, &Body), (With<Star>, Without<Player>)>,
-    music: Query<&AudioSink, With<Music>>,
-) {
-    for (player_entity, player, mut star_power) in &mut players {
-        for (entity, star) in &stars {
-            if !player.overlaps(star) {
-                continue;
-            }
-            commands.entity(entity).try_despawn();
-            if let Some(star_power) = star_power.as_mut() {
-                star_power.0.reset();
-                continue;
-            }
-            commands
-                .entity(player_entity)
-                .try_insert(StarPower(Timer::from_seconds(
-                    STAR_POWER_SECONDS,
-                    TimerMode::Once,
-                )));
-            commands.spawn((
-                DespawnOnExit(AppState::Playing),
-                StarPowerMusic,
-                AudioPlayer::new(assets.star_power_music.clone()),
-                PlaybackSettings::LOOP,
-            ));
-            music.iter().for_each(bevy::audio::AudioSinkPlayback::pause);
-        }
-    }
-}
-
-/// While invincible by a star, the player flickers bright.
-/// When the invincibility is over, the music of the level plays again
-fn wear_off_star_power(
-    mut commands: Commands,
-    time: Res<Time>,
-    mut players: Query<(Entity, &mut StarPower, &mut Sprite), With<Player>>,
-    star_music: Query<Entity, With<StarPowerMusic>>,
-    music: Query<&AudioSink, With<Music>>,
-) {
-    for (entity, mut star_power, mut sprite) in &mut players {
-        star_power.0.tick(time.delta());
-        if star_power.0.is_finished() {
-            commands.entity(entity).try_remove::<StarPower>();
-            sprite.color = Color::WHITE;
-            star_music
-                .iter()
-                .for_each(|music| commands.entity(music).try_despawn());
-            music.iter().for_each(bevy::audio::AudioSinkPlayback::play);
-            continue;
-        }
-        let flicker = (star_power.0.elapsed_secs() / FLICKER_SECONDS) as u32;
-        sprite.color = if flicker.is_multiple_of(2) {
-            STAR_POWER_COLOR
-        } else {
-            Color::WHITE
-        };
-    }
 }
 
 fn flicker_while_invincible(
@@ -1464,25 +1091,17 @@ fn drive_track(
     time: Res<Time>,
     assets: Res<GameAssets>,
     players: Res<Players>,
-    mut tracks: Query<(
-        &Body,
-        &mut Track,
-        &mut Sprite,
-        Has<MagicMushroom>,
-        Has<Solid>,
-    )>,
+    mut tracks: Query<(&Body, &mut Track, &mut Sprite, Has<MagicMushroom>)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     // Player 1 is Yendred, player 2 is Drabk
     let drabk = players.number() == 2;
-    for (body, mut track, mut sprite, is_magic_mushroom, is_solid) in &mut tracks {
+    for (body, mut track, mut sprite, is_magic_mushroom) in &mut tracks {
         track.distance += body.velocity.x * delta_seconds;
-        let frames = match (is_magic_mushroom, is_solid, drabk) {
-            (true, _, _) => &assets.magic_mushroom_frames,
-            (false, true, false) => &assets.player_solid_frames,
-            (false, true, true) => &assets.player_2_solid_frames,
-            (false, false, false) => &assets.player_frames,
-            (false, false, true) => &assets.player_2_frames,
+        let frames = match (is_magic_mushroom, drabk) {
+            (true, _) => &assets.magic_mushroom_frames,
+            (false, false) => &assets.player_frames,
+            (false, true) => &assets.player_2_frames,
         };
         sprite.image = frames[track_frame(track.distance)].clone();
     }
@@ -1524,8 +1143,6 @@ fn put_items_in_regular_view(
         (
             Or<(
                 With<MagicMushroom>,
-                With<Star>,
-                With<FireFlower>,
                 With<ExtraLife>,
                 With<crate::enemies::Enemy>,
                 With<crate::enemies::Thrown>,
@@ -1992,7 +1609,7 @@ mod tests {
         assert!(player_body(&mut app).size.y > TILE_SIZE);
         assert_eq!(
             app.world().resource::<CurrentLevel>().0.tile(2, 9),
-            Tile::HardBlock
+            Tile::Ground
         );
     }
 
@@ -2062,7 +1679,7 @@ mod tests {
         release(&mut app, KeyCode::Space);
         assert_eq!(
             app.world().resource::<CurrentLevel>().0.tile(2, row as i32),
-            Tile::HardBlock
+            Tile::Ground
         );
         app
     }
@@ -2149,32 +1766,11 @@ mod tests {
         assert_eq!(count::<PlantEnemy>(&mut app), 1);
     }
 
-    #[test]
-    fn a_player_invincible_by_a_star_kills_a_plant() {
-        let mut app = play(&level_with_a_plant());
-        let player = player_body(&mut app);
-        add_star(&mut app, player.position);
-        app.update();
-        raise_plant(&mut app);
-        app.update();
-        let mut body = player_body(&mut app);
-        body.position = Vec2::new(10.6 * TILE_SIZE, 4.5 * TILE_SIZE);
-        set_player_body(&mut app, body);
-        for _ in 0..5 {
-            app.update();
-        }
-        assert!(!died(&app));
-        assert_eq!(count::<PlantEnemy>(&mut app), 0);
-        assert_eq!(count::<StarKillSound>(&mut app), 1);
-    }
-
     /// Tests R7.2.1: turn into a ground block
     #[test]
-    fn bumping_a_question_block_only_makes_it_a_hard_block() {
+    fn bumping_a_question_block_only_makes_it_a_ground_block() {
         let mut app = bump(Tile::Question, 9, false);
         assert_eq!(count::<MagicMushroom>(&mut app), 0);
-        assert_eq!(count::<Star>(&mut app), 0);
-        assert_eq!(count::<FireFlower>(&mut app), 0);
     }
 
     /// Tests R7.2.4: the item that a question block creates appears under the block,
@@ -2220,17 +1816,13 @@ mod tests {
         press(&mut app, KeyCode::ArrowDown);
         assert_eq!(
             app.world().resource::<CurrentLevel>().0.tile(2, 13),
-            Tile::HardBlock
+            Tile::Ground
         );
         // The items appear above it, where the player takes them at once
         let mut app = stand_on(Tile::PowerUpBlockUp);
         press(&mut app, KeyCode::ArrowDown);
         app.update();
         assert!(player_body(&mut app).size.y > TILE_SIZE);
-        let mut app = stand_on(Tile::StarBlockUp);
-        press(&mut app, KeyCode::ArrowDown);
-        app.update();
-        assert_eq!(count::<StarPower>(&mut app), 1);
         let mut app = stand_on(Tile::ExtraLifeBlockUp);
         press(&mut app, KeyCode::ArrowDown);
         app.update();
@@ -2238,41 +1830,16 @@ mod tests {
         // Pressing Down elsewhere does nothing
         let mut app = play(&small_level());
         press(&mut app, KeyCode::ArrowDown);
-        assert_eq!(count::<StarPower>(&mut app), 0);
+        assert!(player_body(&mut app).size.y <= TILE_SIZE);
     }
 
-    /// Tests R7.2.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
+    /// Tests R7.2.2: create a Magic Mushroom
     #[test]
     fn a_small_player_bumping_a_power_up_block_makes_a_magic_mushroom() {
         // The item appears under the block, where the player takes it at once
         let mut app = bump(Tile::PowerUpBlock, 9, false);
         app.update();
         assert!(player_body(&mut app).size.y > TILE_SIZE);
-        assert_eq!(count::<Solid>(&mut app), 0);
-        let mut app = bump(Tile::PowerUpBlock, 8, true);
-        app.update();
-        assert_eq!(count::<Solid>(&mut app), 1);
-    }
-
-    /// Tests R8.4: The fire flower, `fire_flower.svg`, is a flower
-    #[test]
-    fn a_big_player_bumping_a_power_up_block_makes_a_fire_flower_that_stays_put() {
-        let mut app = play(&small_level());
-        let assets = app.world().resource::<GameAssets>().clone();
-        spawn_fire_flower(
-            &mut app.world_mut().commands(),
-            &assets,
-            Vec2::new(10.5 * TILE_SIZE, 4.5 * TILE_SIZE),
-        );
-        app.world_mut().flush();
-        assert_eq!(count::<FireFlower>(&mut app), 1);
-        let mut query = app.world_mut().query_filtered::<&Body, With<FireFlower>>();
-        let start = *query.single(app.world()).unwrap();
-        for _ in 0..30 {
-            app.update();
-        }
-        let mut query = app.world_mut().query_filtered::<&Body, With<FireFlower>>();
-        assert_eq!(query.single(app.world()).unwrap().position, start.position);
     }
 
     /// Tests R7.2.3: create an extra life
@@ -2339,92 +1906,14 @@ mod tests {
         assert_eq!(player_body(&mut app).size, player.size);
     }
 
-    /// Tests R7.2.3: create a star
-    #[test]
-    fn bumping_a_star_block_makes_a_star() {
-        for big in [false, true] {
-            let mut app = bump(Tile::StarBlock, if big { 8 } else { 9 }, big);
-            app.update();
-            // It appears under the block, where the player takes it at once
-            assert_eq!(count::<StarPower>(&mut app), 1);
-        }
-    }
-
-    fn add_star(app: &mut App, position: Vec2) {
-        let assets = app.world().resource::<GameAssets>().clone();
-        spawn_star(&mut app.world_mut().commands(), &assets, position);
-        app.world_mut().flush();
-    }
-
-    fn star_body(app: &mut App) -> Body {
-        *app.world_mut()
-            .query_filtered::<&Body, With<Star>>()
-            .single(app.world())
-            .unwrap()
-    }
-
-    /// Tests R8.5: The star is a 4-point X shaped star: its flattest lines are white, its steepest lines light red
-    #[test]
-    fn star_moves_to_the_right_jumping() {
-        let mut app = play(&small_level());
-        let start = Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE);
-        add_star(&mut app, start);
-        let mut jumps = 0;
-        let mut highest = start.y;
-        let mut was_rising = false;
-        for _ in 0..150 {
-            app.update();
-            let star = star_body(&mut app);
-            highest = highest.max(star.position.y);
-            let rising = star.velocity.y > 0.0;
-            if rising && !was_rising {
-                jumps += 1;
-            }
-            was_rising = rising;
-        }
-        assert!(star_body(&mut app).position.x > start.x + TILE_SIZE);
-        assert!(highest > start.y + 2.0 * TILE_SIZE);
-        assert!(jumps >= 2, "{jumps}");
-    }
-
-    #[test]
-    fn star_turns_around_at_a_wall() {
-        let mut level = small_level();
-        level.set_tile(20, 12, Tile::Empty);
-        for row in 6..13 {
-            level.set_tile(13, row, Tile::HardBlock);
-        }
-        let mut app = play(&level);
-        add_star(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
-        for _ in 0..60 {
-            app.update();
-        }
-        assert!(star_body(&mut app).velocity.x < 0.0);
-    }
-
-    #[test]
-    fn star_that_falls_down_a_pit_disappears() {
-        let mut app = play(&small_level());
-        add_star(&mut app, Vec2::new(30.5 * TILE_SIZE, 2.5 * TILE_SIZE));
-        for _ in 0..100 {
-            app.update();
-        }
-        assert_eq!(count::<Star>(&mut app), 0);
-    }
-
     #[test]
     fn items_are_part_of_the_regular_view() {
         let mut app = play(&small_level());
         let assets = app.world().resource::<GameAssets>().clone();
-        spawn_star(
+        spawn_extra_life(
             &mut app.world_mut().commands(),
             &assets,
             Vec2::new(100.0, 100.0),
-        );
-        spawn_fire_flower(
-            &mut app.world_mut().commands(),
-            &assets,
-            Vec2::new(150.0, 100.0),
         );
         app.world_mut().flush();
         add_magic_mushroom(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
@@ -2435,14 +1924,11 @@ mod tests {
             .query_filtered::<Entity, With<RegularView>>()
             .single(app.world())
             .unwrap();
-        let mut query = app.world_mut().query_filtered::<&ChildOf, Or<(
-            With<MagicMushroom>,
-            With<Star>,
-            With<FireFlower>,
-            With<ExtraLife>,
-        )>>();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&ChildOf, Or<(With<MagicMushroom>, With<ExtraLife>)>>();
         let parents: Vec<Entity> = query.iter(app.world()).map(ChildOf::parent).collect();
-        assert_eq!(parents, vec![root, root, root, root]);
+        assert_eq!(parents, vec![root, root, root]);
     }
 
     #[test]
@@ -2550,20 +2036,6 @@ mod tests {
         app.update();
         let frames = app.world().resource::<GameAssets>().player_2_frames.clone();
         assert_eq!(frames.len(), crate::assets::TRACK_FRAMES);
-        assert!(frames.contains(&player_image(&mut app)));
-        // A solid player 2 is drawn as a solid Drabk
-        let player = app
-            .world_mut()
-            .query_filtered::<Entity, With<Player>>()
-            .single(app.world())
-            .unwrap();
-        app.world_mut().entity_mut(player).insert(Solid);
-        app.update();
-        let frames = app
-            .world()
-            .resource::<GameAssets>()
-            .player_2_solid_frames
-            .clone();
         assert!(frames.contains(&player_image(&mut app)));
     }
 
@@ -2767,25 +2239,6 @@ mod tests {
         app
     }
 
-    fn add_fire_flower(app: &mut App, position: Vec2) {
-        let assets = app.world().resource::<GameAssets>().clone();
-        spawn_fire_flower(&mut app.world_mut().commands(), &assets, position);
-        app.world_mut().flush();
-    }
-
-    /// A big player that has touched a fire flower
-    fn fire_player() -> App {
-        let mut app = play(&small_level());
-        let player = player_body(&mut app);
-        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
-        app.update();
-        let big = player_body(&mut app);
-        add_fire_flower(&mut app, big.position + Vec2::new(4.0, 0.0));
-        app.update();
-        assert_eq!(player_body(&mut app).size, big.size);
-        app
-    }
-
     /// The image of the player
     fn player_image(app: &mut App) -> Handle<Image> {
         app.world_mut()
@@ -2794,301 +2247,6 @@ mod tests {
             .unwrap()
             .image
             .clone()
-    }
-
-    fn is_solid(app: &mut App) -> bool {
-        app.world_mut()
-            .query_filtered::<(), (With<Player>, With<Solid>)>()
-            .iter(app.world())
-            .count()
-            == 1
-    }
-
-    /// Tests R6.7.1: the player can shoot fire balls, by pressing the Run key.
-    /// A fire ball moves forward, bouncing over the ground, and kills the first enemy it hits.
-    /// There are at most 2 fire balls at the same time
-    #[test]
-    fn a_solid_player_shoots_fire_balls_that_kill_enemies() {
-        // A big player that is not solid shoots no fire balls
-        let mut app = play(&small_level());
-        let player = player_body(&mut app);
-        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
-        app.update();
-        press(&mut app, KeyCode::ShiftLeft);
-        assert_eq!(count::<FireBall>(&mut app), 0);
-
-        let mut app = fire_player();
-        assert_eq!(count::<WalkEnemy>(&mut app), 1);
-        press(&mut app, KeyCode::ShiftLeft);
-        assert_eq!(count::<FireBall>(&mut app), 1);
-        let ball = *app
-            .world_mut()
-            .query_filtered::<&Body, With<FireBall>>()
-            .single(app.world())
-            .unwrap();
-        // It moves forward, to the right, where the player looks at
-        assert!(ball.velocity.x > 0.0);
-        press(&mut app, KeyCode::ShiftLeft);
-        press(&mut app, KeyCode::ShiftLeft);
-        assert_eq!(count::<FireBall>(&mut app), 2);
-        // It bounces over the ground
-        let mut highest = f32::MIN;
-        let mut lowest = f32::MAX;
-        for _ in 0..30 {
-            app.update();
-            if let Some(ball) = app
-                .world_mut()
-                .query_filtered::<&Body, With<FireBall>>()
-                .iter(app.world())
-                .next()
-            {
-                highest = highest.max(ball.velocity.y);
-                lowest = lowest.min(ball.velocity.y);
-            }
-        }
-        assert!(highest > 0.0 && lowest < 0.0);
-        // It kills the walk_enemy, and disappears
-        for _ in 0..200 {
-            app.update();
-        }
-        assert_eq!(count::<WalkEnemy>(&mut app), 0);
-        assert!(count::<FireBall>(&mut app) < 2);
-    }
-
-    /// Fire balls kill a `plant_enemy` that is out of its pipe, and other enemies
-    #[test]
-    fn fire_balls_kill_plants_and_other_enemies() {
-        let mut app = play(&level_with_a_plant());
-        raise_plant(&mut app);
-        let assets = app.world().resource::<GameAssets>().clone();
-        let plant_body = *app
-            .world_mut()
-            .query_filtered::<&Body, With<PlantEnemy>>()
-            .single(app.world())
-            .unwrap();
-        let exposed = plant(&mut app).exposed(plant_body.position.x).unwrap();
-        spawn_fire_ball(
-            &mut app.world_mut().commands(),
-            &assets,
-            exposed.position,
-            1.0,
-        );
-        let shell_position = Vec2::new(25.5 * TILE_SIZE, 12.5 * TILE_SIZE);
-        let shell = crate::enemies::spawn_enemy(
-            &mut app.world_mut().commands(),
-            &assets,
-            crate::enemies::EnemyKind::Shell,
-            shell_position,
-        );
-        spawn_fire_ball(
-            &mut app.world_mut().commands(),
-            &assets,
-            shell_position,
-            1.0,
-        );
-        app.world_mut().flush();
-        app.update();
-        assert_eq!(count::<PlantEnemy>(&mut app), 0);
-        assert!(app.world().get_entity(shell).is_err());
-        assert_eq!(count::<FireBall>(&mut app), 0);
-    }
-
-    /// A fire ball disappears when it hits a wall, or leaves the level
-    #[test]
-    fn a_fire_ball_disappears_at_a_wall() {
-        let mut app = fire_player();
-        let player = player_body(&mut app);
-        let assets = app.world().resource::<GameAssets>().clone();
-        spawn_fire_ball(
-            &mut app.world_mut().commands(),
-            &assets,
-            player.position,
-            -1.0,
-        );
-        app.world_mut().flush();
-        // The player is at column 2: the ball goes left, out of the level
-        for _ in 0..100 {
-            app.update();
-        }
-        assert_eq!(count::<FireBall>(&mut app), 0);
-    }
-
-    /// Tests R6.7.3: when the player touches another fire flower, the fire flower disappears,
-    #[test]
-    fn a_big_player_touching_a_fire_flower_stays_big_and_is_drawn_solid() {
-        let mut app = fire_player();
-        assert_eq!(count::<FireFlower>(&mut app), 0);
-        assert!(is_solid(&mut app));
-        app.update();
-        let frames = app
-            .world()
-            .resource::<GameAssets>()
-            .player_solid_frames
-            .clone();
-        assert!(frames.contains(&player_image(&mut app)));
-        // Touching another fire flower removes it, and does nothing else
-        let body = player_body(&mut app);
-        add_fire_flower(&mut app, body.position);
-        app.update();
-        assert_eq!(count::<FireFlower>(&mut app), 0);
-        assert!(is_solid(&mut app));
-        assert_eq!(player_body(&mut app).size, body.size);
-    }
-
-    /// Tests R6.7: When a big player touches a fire flower, the player is drawn solid (filled in),
-    #[test]
-    fn a_solid_player_keeps_its_moving_outline() {
-        let mut app = fire_player();
-        app.update();
-        let frames = app
-            .world()
-            .resource::<GameAssets>()
-            .player_solid_frames
-            .clone();
-        let before = player_image(&mut app);
-        hold(&mut app, KeyCode::ArrowRight);
-        for _ in 0..20 {
-            app.update();
-        }
-        let after = player_image(&mut app);
-        assert_ne!(after, before);
-        assert!(frames.contains(&after));
-    }
-
-    /// Tests R6.8: When a small player takes a fire flower, the player becomes big only
-    #[test]
-    fn a_small_player_taking_a_fire_flower_becomes_big_only() {
-        let mut app = play(&small_level());
-        let player = player_body(&mut app);
-        add_fire_flower(&mut app, player.position + Vec2::new(4.0, 0.0));
-        app.update();
-        assert_eq!(count::<FireFlower>(&mut app), 0);
-        assert_eq!(player_body(&mut app).size.y, 2.0 * player.size.y);
-        assert!(!is_solid(&mut app));
-    }
-
-    /// Tests R6.7.2: when the player gets hit, the player becomes big
-    #[test]
-    fn a_hurt_solid_player_only_stops_being_solid() {
-        let mut app = fire_player();
-        let mut body = player_body(&mut app);
-        let big_size = body.size;
-        body.position.x = 20.0 * TILE_SIZE;
-        set_player_body(&mut app, body);
-        for _ in 0..3 {
-            app.update();
-        }
-        assert!(!died(&app));
-        assert_eq!(player_body(&mut app).size, big_size);
-        assert!(!is_solid(&mut app));
-        assert!(invincible(&mut app));
-        assert_eq!(count::<HitSound>(&mut app), 1);
-    }
-
-    /// The time left of the invincibility a star gave, in seconds
-    fn star_power_left(app: &mut App) -> Option<f32> {
-        app.world_mut()
-            .query_filtered::<&StarPower, With<Player>>()
-            .iter(app.world())
-            .next()
-            .map(|star_power| star_power.0.remaining_secs())
-    }
-
-    /// A player that has touched a star
-    fn star_player() -> App {
-        let mut app = play(&small_level());
-        let player = player_body(&mut app);
-        add_star(&mut app, player.position + Vec2::new(4.0, 0.0));
-        app.update();
-        app
-    }
-
-    /// Tests R6.10: When the player touches a star, the star disappears
-    #[test]
-    fn touching_a_star_removes_it_and_makes_the_player_invincible_for_10_seconds() {
-        let mut app = star_player();
-        assert_eq!(count::<Star>(&mut app), 0);
-        let left = star_power_left(&mut app).unwrap();
-        assert!(left > STAR_POWER_SECONDS - 0.1 && left <= STAR_POWER_SECONDS);
-        assert_eq!(STAR_POWER_SECONDS, 10.0);
-        for _ in 0..((STAR_POWER_SECONDS / 0.02) as usize + 5) {
-            app.update();
-        }
-        assert_eq!(star_power_left(&mut app), None);
-    }
-
-    /// Tests R6.11: When the player touches a star while invincible, the star disappears,
-    #[test]
-    fn touching_a_star_while_invincible_restarts_the_invincibility() {
-        let mut app = star_player();
-        for _ in 0..100 {
-            app.update();
-        }
-        assert!(star_power_left(&mut app).unwrap() < STAR_POWER_SECONDS - 1.0);
-        let player = player_body(&mut app);
-        add_star(&mut app, player.position);
-        app.update();
-        assert_eq!(count::<Star>(&mut app), 0);
-        assert!(star_power_left(&mut app).unwrap() > STAR_POWER_SECONDS - 0.1);
-    }
-
-    /// Tests R6.10.2: the player sprite flickers bright to indicate the invincibility
-    #[test]
-    fn while_invincible_by_a_star_music_plays_and_the_player_flickers_bright() {
-        let mut app = star_player();
-        assert_eq!(count::<StarPowerMusic>(&mut app), 1);
-        let mut colors = std::collections::HashSet::new();
-        for _ in 0..20 {
-            app.update();
-            let color = app
-                .world_mut()
-                .query_filtered::<&Sprite, With<Player>>()
-                .single(app.world())
-                .unwrap()
-                .color;
-            colors.insert(format!("{color:?}"));
-        }
-        assert_eq!(colors.len(), 2);
-        for _ in 0..((STAR_POWER_SECONDS / 0.02) as usize + 5) {
-            app.update();
-        }
-        assert_eq!(count::<StarPowerMusic>(&mut app), 0);
-        let color = app
-            .world_mut()
-            .query_filtered::<&Sprite, With<Player>>()
-            .single(app.world())
-            .unwrap()
-            .color;
-        assert_eq!(color, Color::WHITE);
-    }
-
-    /// Tests R6.10.1: music plays to indicate the invincibility
-    #[test]
-    fn star_music_stops_when_the_player_dies_or_clears_the_level() {
-        let mut app = star_player();
-        app.world_mut().insert_resource(Death::new());
-        app.update();
-        assert_eq!(count::<StarPowerMusic>(&mut app), 0);
-        let mut app = star_player();
-        app.world_mut().insert_resource(LevelCleared::new());
-        app.update();
-        assert_eq!(count::<StarPowerMusic>(&mut app), 0);
-    }
-
-    /// Tests R6.10.3: whenever the player touches an enemy, the enemy dies,
-    #[test]
-    fn while_invincible_by_a_star_touching_an_enemy_kills_it_with_a_sound() {
-        let mut app = star_player();
-        let mut body = player_body(&mut app);
-        body.position.x = 20.0 * TILE_SIZE;
-        set_player_body(&mut app, body);
-        for _ in 0..3 {
-            app.update();
-        }
-        assert!(!died(&app));
-        assert_eq!(count::<WalkEnemy>(&mut app), 0);
-        assert_eq!(count::<StarKillSound>(&mut app), 1);
-        assert_eq!(player_body(&mut app).size, body.size);
     }
 
     fn invincible(app: &mut App) -> bool {

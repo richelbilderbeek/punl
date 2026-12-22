@@ -90,10 +90,6 @@ OUTLINES = {
     "boss_fire": ("#c04010", "#e07030", 16, 7,
         "M1 3.5 Q4 0.5 9 1.5 L15 0.5 L12.5 2.5 L15.5 3.5 L12.5 4.5 L15 6.5 L9 5.5 Q4 6.5 1 3.5 Z",
         False),
-    # What the player shoots, after taking a fire flower: a ball of fire, as wide as half a block
-    "fire_ball": ("#ff3000", "#ffd000", 8, 8,
-        "M4 0.5 L5.2 2.2 L7.5 2 L6.3 4 L7.5 6 L5.2 5.8 L4 7.5 L2.8 5.8 L0.5 6 L1.7 4 L0.5 2 L2.8 2.2 Z",
-        False),
 }
 
 # The players, items and the tile where the player starts, which are not enemies
@@ -112,13 +108,6 @@ OUTLINES.update({
         "M1 9.5 C1 4 4 1 8 1 C12 1 15 4 15 9.5 Q15 10.5 13.5 10.5 L11 10.5 L11.5 14 "
         "Q11.5 15 10.5 15 L5.5 15 Q4.5 15 4.5 14 L5 10.5 L2.5 10.5 Q1 10.5 1 9.5 Z",
         True),
-    "fire_flower": ("#ff3030", "#ffd000", 16, 16,
-        "M8 1 Q11 0 12 2.5 Q14.5 3 13.5 5.5 Q12 7.5 9 7 L9 9 Q12 7.5 14 9 Q12 11.5 9 11 "
-        "L9 15 L7 15 L7 11 Q4 11.5 2 9 Q4 7.5 7 9 L7 7 Q4 7.5 2.5 5.5 Q1.5 3 4 2.5 Q5 0 8 1 Z",
-        False),
-    "star": ("#ff9090", "#ffffff", 16, 16,
-        "M1 1 L8 5 L15 1 L11 8 L15 15 L8 11 L1 15 L5 8 Z",
-        False),
     "extra_life": ("#20a020", "#60e060", 16, 16,
         "M8 4 Q10 0.5 13 1.5 Q16 3 14.5 7 L8 14.5 L1.5 7 Q0 3 3 1.5 Q6 0.5 8 4 Z",
         False),
@@ -143,15 +132,6 @@ OUTLINES.update({
 })
 # What is drawn only as a tile, not as a sprite of its own
 TILE_ONLY = ["player_start", "cannon_left", "cannon_right", "fire_bar_block"]
-
-
-def solid_svg(name, fill):
-    """A player, filled in, with the same moving outline: as drawn after taking a fire flower"""
-    svg = enemy_svg(name)
-    _, _, _, _, outline, _ = OUTLINES[name]
-    path = "M" + " L".join(f"{number(x)} {number(y)}" for x, y in points(outline)) + " Z"
-    filled = f'<path d="{path}" fill="{fill}"/>'
-    return svg.replace("\n<g ", f"\n{filled}\n<g ", 1)
 
 
 # The enemies of which the shell is drawn after being jumped on

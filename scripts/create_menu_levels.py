@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from create_levels import (  # noqa: E402
     BEETLE_ENEMY, BRICK, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT, ENEMY_PIPE_TOP_LEFT,
     ENEMY_PIPE_TOP_RIGHT, FLYING_SHELL_ENEMY, GROUND, HARD_BLOCK, PLAYER_START, QUESTION,
-    SHELL_ENEMY, WALK_ENEMY, Level,
+    SHELL_ENEMY, WALK_ENEMY, Level, without_bricks_and_hard_blocks,
 )
 
 WIDTH = 20
@@ -78,8 +78,10 @@ def controls():
 
 def main():
     for name, create in [("menu", menu), ("about", about), ("controls", controls)]:
+        level = create()
+        without_bricks_and_hard_blocks(level)
         with open(f"assets/levels/{name}.tmx", "w") as file:
-            file.write(create().to_tmx())
+            file.write(level.to_tmx())
 
 
 if __name__ == "__main__":

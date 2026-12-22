@@ -12,9 +12,7 @@
 
 use crate::MainCamera;
 use crate::app_state::AppState;
-use crate::game::{
-    CurrentLevel, ExtraLife, FireFlower, MagicMushroom, Player, Star, VIEW_HEIGHT, WalkEnemy,
-};
+use crate::game::{CurrentLevel, ExtraLife, MagicMushroom, Player, VIEW_HEIGHT, WalkEnemy};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
 use bevy::asset::RenderAssetUsages;
@@ -49,10 +47,6 @@ pub enum Side {
 pub enum Thing {
     WalkEnemy,
     MagicMushroom,
-    Star,
-    FireFlower,
-    /// What a solid player shoots
-    FireBall,
     ExtraLife,
     PlantEnemy,
     Enemy(crate::enemies::EnemyKind),
@@ -117,9 +111,6 @@ fn thing_svg(thing: Thing) -> &'static str {
     match thing {
         Thing::WalkEnemy => WALK_ENEMY_SVG,
         Thing::MagicMushroom => MAGIC_MUSHROOM_SVG,
-        Thing::Star => STAR_SVG,
-        Thing::FireFlower => FIRE_FLOWER_SVG,
-        Thing::FireBall => FIRE_BALL_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Shell) => SHELL_ENEMY_SVG,
@@ -188,13 +179,6 @@ const PLANT_ENEMY_SVG: &str = include_str!("../assets/sprites/plant_enemy.svg");
 
 /// The extra life item, from which the colors of extra lives are read
 const EXTRA_LIFE_SVG: &str = include_str!("../assets/sprites/extra_life.svg");
-
-/// The fire flower item, from which the colors of fire flowers are read
-const FIRE_FLOWER_SVG: &str = include_str!("../assets/sprites/fire_flower.svg");
-const FIRE_BALL_SVG: &str = include_str!("../assets/sprites/fire_ball.svg");
-
-/// The star item, from which the colors of stars are read
-const STAR_SVG: &str = include_str!("../assets/sprites/star.svg");
 
 /// The color of a side of an outline, from the SVG group that draws it.
 /// The vertical outline has the color of the group, the horizontal outline its own color.
@@ -455,9 +439,6 @@ fn update_ardean_view(
     players: Query<&Body, With<Player>>,
     walk_enemies: Query<&Body, (With<WalkEnemy>, Without<Player>)>,
     magic_mushrooms: Query<&Body, (With<MagicMushroom>, Without<Player>)>,
-    stars: Query<&Body, (With<Star>, Without<Player>)>,
-    fire_flowers: Query<&Body, (With<FireFlower>, Without<Player>)>,
-    fire_balls: Query<&Body, (With<crate::game::FireBall>, Without<Player>)>,
     extra_lives: Query<&Body, (With<ExtraLife>, Without<Player>)>,
     plants: Query<(&Body, &crate::plant_enemy::PlantEnemy), Without<Player>>,
     enemies: Query<(&Body, &crate::enemies::Enemy), Without<Player>>,
@@ -477,17 +458,6 @@ fn update_ardean_view(
                     magic_mushrooms
                         .iter()
                         .map(|magic_mushroom| (magic_mushroom.position, Thing::MagicMushroom)),
-                )
-                .chain(stars.iter().map(|star| (star.position, Thing::Star)))
-                .chain(
-                    fire_flowers
-                        .iter()
-                        .map(|flower| (flower.position, Thing::FireFlower)),
-                )
-                .chain(
-                    fire_balls
-                        .iter()
-                        .map(|ball| (ball.position, Thing::FireBall)),
                 )
                 .chain(
                     extra_lives
@@ -568,14 +538,14 @@ mod tests {
     #[test]
     fn sees_the_first_tile_in_each_direction() {
         let mut level = empty_level();
-        level.set_tile(8, 5, Tile::Brick);
+        level.set_tile(8, 5, Tile::Finish);
         level.set_tile(1, 5, Tile::Ground);
         level.set_tile(4, 1, Tile::Question);
-        level.set_tile(4, 8, Tile::HardBlock);
+        level.set_tile(4, 8, Tile::PowerUpBlock);
         let origin = center_of(4, 5);
         assert_eq!(
             first_tile_seen(&level, origin, Vec2::X, 1000.0),
-            Some((Tile::Brick, Side::Vertical))
+            Some((Tile::Finish, Side::Vertical))
         );
         assert_eq!(
             first_tile_seen(&level, origin, Vec2::NEG_X, 1000.0),
@@ -587,7 +557,7 @@ mod tests {
         );
         assert_eq!(
             first_tile_seen(&level, origin, Vec2::NEG_Y, 1000.0),
-            Some((Tile::HardBlock, Side::Horizontal))
+            Some((Tile::PowerUpBlock, Side::Horizontal))
         );
     }
 
@@ -595,11 +565,11 @@ mod tests {
     #[test]
     fn cannot_look_behind_anything() {
         let mut level = empty_level();
-        level.set_tile(6, 5, Tile::Brick);
+        level.set_tile(6, 5, Tile::Finish);
         level.set_tile(8, 5, Tile::Question);
         assert_eq!(
             first_tile_seen(&level, center_of(4, 5), Vec2::X, 1000.0),
-            Some((Tile::Brick, Side::Vertical))
+            Some((Tile::Finish, Side::Vertical))
         );
     }
 
@@ -617,7 +587,7 @@ mod tests {
     #[test]
     fn sees_nothing_far_away_or_in_empty_space() {
         let mut level = empty_level();
-        level.set_tile(9, 5, Tile::Brick);
+        level.set_tile(9, 5, Tile::Finish);
         assert_eq!(
             first_tile_seen(&level, center_of(4, 5), Vec2::X, 50.0),
             None
@@ -776,7 +746,7 @@ mod tests {
     #[test]
     fn sees_enemies_before_tiles_behind_them() {
         let mut level = empty_level();
-        level.set_tile(8, 5, Tile::Brick);
+        level.set_tile(8, 5, Tile::Finish);
         let origin = center_of(4, 5);
         let enemy = center_of(6, 5);
         let seen = color_seen(
@@ -791,7 +761,7 @@ mod tests {
         // Without the enemy, the brick is seen
         assert_eq!(
             color_seen(&level, &[], origin, Vec2::X, 1000.0),
-            tile_color(Tile::Brick, Side::Vertical)
+            tile_color(Tile::Finish, Side::Vertical)
         );
         // An enemy behind a tile cannot be seen
         let behind = center_of(9, 5);
@@ -803,7 +773,7 @@ mod tests {
                 Vec2::X,
                 1000.0
             ),
-            tile_color(Tile::Brick, Side::Vertical)
+            tile_color(Tile::Finish, Side::Vertical)
         );
     }
 
@@ -908,11 +878,11 @@ mod tests {
         let mut level = Level::new(30, 3);
         let origin = crate::physics::tile_center(&level, 0, 1);
         // A block whose near side is 10 blocks away can be seen, one further cannot
-        level.set_tile(10, 1, Tile::Brick);
+        level.set_tile(10, 1, Tile::Finish);
         let colors = view_colors(&level, &[], origin, SIGHT_DISTANCE);
         assert_ne!(colors[0], NOTHING_COLOR);
         level.set_tile(10, 1, Tile::Empty);
-        level.set_tile(12, 1, Tile::Brick);
+        level.set_tile(12, 1, Tile::Finish);
         let colors = view_colors(&level, &[], origin, SIGHT_DISTANCE);
         assert_eq!(colors[0], NOTHING_COLOR);
     }
@@ -936,12 +906,7 @@ mod tests {
 
     #[test]
     fn the_ardean_view_sees_the_outlines_of_items_at_any_angle() {
-        for thing in [
-            Thing::MagicMushroom,
-            Thing::Star,
-            Thing::FireFlower,
-            Thing::ExtraLife,
-        ] {
+        for thing in [Thing::MagicMushroom, Thing::ExtraLife] {
             assert!(thing_outline(thing).is_some(), "{thing:?}");
         }
     }
@@ -993,33 +958,6 @@ mod tests {
     }
 
     #[test]
-    fn sees_stars_in_their_colors() {
-        let white = thing_color(Thing::Star, Side::Horizontal)
-            .unwrap()
-            .to_srgba();
-        assert!(white.green > 0.85 && white.blue > 0.85);
-        let light_red = thing_color(Thing::Star, Side::Vertical).unwrap().to_srgba();
-        assert_eq!(light_red.red, 1.0);
-    }
-
-    #[test]
-    fn sees_fire_flowers_in_their_colors() {
-        let yellow = thing_color(Thing::FireFlower, Side::Horizontal)
-            .unwrap()
-            .to_srgba();
-        assert!(yellow.red == 1.0 && yellow.green > 0.6 && yellow.blue < 0.2);
-        let red = thing_color(Thing::FireFlower, Side::Vertical)
-            .unwrap()
-            .to_srgba();
-        assert!(red.red == 1.0 && red.green < 0.4);
-        // Fire balls are in fire colors too: from yellow to orange
-        let orange = thing_color(Thing::FireBall, Side::Vertical)
-            .unwrap()
-            .to_srgba();
-        assert!(orange.red == 1.0 && orange.green < 0.8 && orange.blue < 0.2);
-    }
-
-    #[test]
     fn sees_walking_enemies_in_their_colors() {
         let mut colors = std::collections::HashSet::new();
         for kind in crate::enemies::EnemyKind::ALL {
@@ -1054,7 +992,7 @@ mod tests {
 
     #[test]
     fn power_up_and_star_blocks_look_like_question_blocks() {
-        for tile in [Tile::PowerUpBlock, Tile::StarBlock, Tile::ExtraLifeBlock] {
+        for tile in [Tile::PowerUpBlock, Tile::ExtraLifeBlock] {
             for side in [Side::Horizontal, Side::Vertical] {
                 let color = tile_color(tile, side).unwrap().to_srgba();
                 let question = tile_color(Tile::Question, side).unwrap().to_srgba();

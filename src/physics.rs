@@ -298,7 +298,7 @@ mod tests {
     #[test]
     fn body_stops_at_a_wall_on_the_right() {
         let mut level = floor_level();
-        level.set_tile(3, 3, Tile::Brick);
+        level.set_tile(3, 3, Tile::Question);
         let mut body = player_at(39.5, 24.0);
         body.velocity.x = 100.0;
         let result = step(&mut body, &level, DT);
@@ -310,7 +310,7 @@ mod tests {
     #[test]
     fn body_stops_at_a_wall_on_the_left() {
         let mut level = floor_level();
-        level.set_tile(1, 3, Tile::Brick);
+        level.set_tile(1, 3, Tile::Question);
         let mut body = player_at(40.5, 24.0);
         body.velocity.x = -100.0;
         let result = step(&mut body, &level, DT);

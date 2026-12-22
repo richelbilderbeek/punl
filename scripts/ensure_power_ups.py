@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Make sure every level has enough power-ups: at least 6 power-up blocks
-(that give a Magic Mushroom or a fire flower), 2 star blocks and 1 extra life block.
+(that give a Magic Mushroom) and 1 extra life block.
 
 Question blocks are turned into the blocks that are missing, spread over the level.
-When there are too few question blocks, floating bricks, that the player can bump, are used too.
 
 Usage, from the root of the repository:
 
@@ -12,23 +11,19 @@ Usage, from the root of the repository:
 
 import re
 
-from create_levels import BALLOON_BOTTOM, BRICK, EXTRA_LIFE_BLOCK, POWER_UP_BLOCK, QUESTION, STAR_BLOCK
+from create_levels import EXTRA_LIFE_BLOCK, POWER_UP_BLOCK, QUESTION
 
 # The number of blocks of each kind that every level has at least
-MINIMUM = {POWER_UP_BLOCK: 6, STAR_BLOCK: 2, EXTRA_LIFE_BLOCK: 1}
+MINIMUM = {POWER_UP_BLOCK: 6, EXTRA_LIFE_BLOCK: 1}
 
 # The number of levels of the game
 LEVEL_COUNT = 16
 
 
 def ensure_power_ups(rows):
-    """Turn question blocks, and else bricks, into the power-up blocks that are missing"""
+    """Turn question blocks into the power-up blocks that are missing"""
     # One question block stays a question block
     cells = [(x, y) for y, row in enumerate(rows) for x, tile in enumerate(row) if tile == QUESTION][1:]
-    cells += [
-        (x, y) for y, row in enumerate(rows) for x, tile in enumerate(row)
-        if tile == BRICK and y > 0 and rows[y - 1][x] == BALLOON_BOTTOM
-    ]
     missing = []
     for kind, minimum in MINIMUM.items():
         count = sum(row.count(kind) for row in rows)

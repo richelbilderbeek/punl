@@ -7,16 +7,14 @@
 //! ```
 //!
 //! The screen is one of `menu`, `menu_2_players`, `about`, `playing`, `walking`,
-//! `dying`, `items`, `fire_balls`, `menu_enter`, `star_power`, `level_2`, `level_start`, `controls`,
+//! `dying`, `items`, `menu_enter`, `level_2`, `level_start`, `controls`,
 //! `level:<number>:<column>`
 //! or `game_over`,
 //! where `menu_2_players` is the menu after pressing the right arrow,
 //! `walking` is playing after walking to the right for a while,
 //! `dying` is what is shown just after the player died,
-//! `items` is a solid player, next to a star and a fire flower, in debug mode,
-//! `fire_balls` is a solid player that shot two fire balls, in debug mode,
+//! `items` is a big player, next to a Magic Mushroom and an extra life, in debug mode,
 //! `menu_enter` is the first menu after pressing F1,
-//! `star_power` is a player that touched a star, next to an extra life, in debug mode,
 //! `level_2` is level 2 near a pipe with an enemy, with its plant out, in debug mode,
 //! `level_start` is the 'Start level' screen after starting a game,
 //! `controls` is the 'Controls' screen,
@@ -27,8 +25,7 @@ use bevy::render::view::screenshot::{Screenshot, save_to_disk};
 use super_ardean_brothers::app_state::AppState;
 use super_ardean_brothers::assets::GameAssets;
 use super_ardean_brothers::game::{
-    Invincible, LevelNumber, LevelPath, Player, spawn_extra_life, spawn_fire_flower,
-    spawn_magic_mushroom, spawn_star,
+    Invincible, LevelNumber, LevelPath, Player, spawn_extra_life, spawn_magic_mushroom,
 };
 use super_ardean_brothers::level::level_path;
 use super_ardean_brothers::physics::Body;
@@ -80,8 +77,7 @@ fn main() {
         // 'level:4:180' is level 4, around column 180, in debug mode, with an invincible player
         other if other.starts_with("level:") => AppState::Playing,
         "about" => AppState::About,
-        "playing" | "ardean_view" | "walking" | "dying" | "items" | "fire_balls" | "star_power"
-        | "level_2" => AppState::Playing,
+        "playing" | "ardean_view" | "walking" | "dying" | "items" | "level_2" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
     };
     App::new()
@@ -110,7 +106,7 @@ fn main() {
 
 /// Press the keys of a screen: F1 for debug mode, Enter to start a game
 fn press_keys(name: &str, frame: u32, keys: &mut ButtonInput<KeyCode>) {
-    if name == "menu_enter" || name == "level_2" || name == "star_power" {
+    if name == "menu_enter" || name == "level_2" {
         if frame == 30 && name == "menu_enter" || frame == 60 && name != "menu_enter" {
             keys.press(KeyCode::F1);
         } else {
@@ -119,12 +115,6 @@ fn press_keys(name: &str, frame: u32, keys: &mut ButtonInput<KeyCode>) {
     }
     if name == "level_start" && frame == 30 {
         keys.press(KeyCode::Enter);
-    }
-    // A solid player shoots fire balls
-    if name == "fire_balls" && (frame == 75 || frame == 88) {
-        keys.press(KeyCode::ShiftLeft);
-    } else {
-        keys.release(KeyCode::ShiftLeft);
     }
 }
 
@@ -180,35 +170,19 @@ fn take_screenshot(
     {
         player.position.x = 92.0 * 16.0;
     }
-    if name == "star_power"
-        && let (Some(assets), Ok(player)) = (assets.as_ref(), players.single())
-    {
-        match *frame {
-            30 => spawn_star(&mut commands, assets, player.position),
-            40 => spawn_extra_life(
-                &mut commands,
-                assets,
-                player.position + Vec2::new(24.0, 8.0),
-            ),
-            _ => {}
-        }
-    }
     if name == "menu_2_players" && *frame == 30 {
         keys.press(KeyCode::ArrowRight);
     }
-    if (name == "items" || name == "fire_balls")
+    if name == "items"
         && let (Some(assets), Ok(player)) = (assets, players.single())
     {
         let position = player.position;
         match *frame {
             30 => spawn_magic_mushroom(&mut commands, &assets, position),
-            40 => spawn_fire_flower(&mut commands, &assets, position),
-            50 if name == "items" => {
-                spawn_fire_flower(&mut commands, &assets, position + Vec2::new(-22.0, -8.0));
+            50 => {
+                spawn_magic_mushroom(&mut commands, &assets, position + Vec2::new(-22.0, -8.0));
             }
-            95 if name == "items" => {
-                spawn_star(&mut commands, &assets, position + Vec2::new(22.0, 0.0));
-            }
+            95 => spawn_extra_life(&mut commands, &assets, position + Vec2::new(22.0, 0.0)),
             60 => keys.press(KeyCode::F1),
             _ => keys.release(KeyCode::F1),
         }

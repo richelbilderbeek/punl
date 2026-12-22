@@ -11,7 +11,7 @@ Usage, from the root of the repository:
     python3 scripts/create_placeholder_images.py
 """
 
-from enemy_outlines import OUTLINES, TILE_ONLY, enemy_svg, segments, solid_svg, tile_fill, tile_shapes
+from enemy_outlines import OUTLINES, TILE_ONLY, enemy_svg, segments, tile_fill, tile_shapes
 
 SIZE = 16
 STROKE = 'fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"'
@@ -44,9 +44,7 @@ BLOCK_VERTICAL = "M1 1 L1 15 M15 1 L15 15"
 # The lower part of a pipe is a bit darker than its top
 TILES = [
     ("ground", "#c06020", outline("#c06020", BLOCK_HORIZONTAL, BLOCK_VERTICAL)),
-    ("brick", "#ff5030", outline("#ff5030", BLOCK_HORIZONTAL, BLOCK_VERTICAL)),
     ("question", "#e0b000", outline("#e0b000", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
-    ("hard_block", "#a08060", outline("#a08060", BLOCK_HORIZONTAL, BLOCK_VERTICAL)),
     ("pipe_top_left", "#00e000", outline("#00e000", "M16 1 L1 1 M1 7 L3 7", "M1 1 L1 7 M3 7 L3 16")),
     ("pipe_top_right", "#00b070", outline("#00b070", "M0 1 L15 1 M15 7 L13 7", "M15 1 L15 7 M13 7 L13 16")),
     ("pipe_left", "#00a800", outline("#00a800", None, "M3 0 L3 16")),
@@ -56,7 +54,6 @@ TILES = [
     ("finish", "#d8d8d8", outline("#d8d8d8", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
     # Question blocks with something in them look almost the same as a question block
     ("power_up_block", "#e0b400", outline("#e0b400", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
-    ("star_block", "#e0b800", outline("#e0b800", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     ("extra_life_block", "#e0bc00", outline("#e0bc00", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     # A pipe with an enemy looks like a pipe, with a hole in the middle of its top,
     # wide enough for a plant_enemy (16 pixels wide) to come out of it.
@@ -110,7 +107,6 @@ TILES.extend(
     for name, color in (
         ("question_up", "#d09c00"),
         ("power_up_block_up", "#d0a000"),
-        ("star_block_up", "#d0a400"),
         ("extra_life_block_up", "#d0a800"),
     )
 )
@@ -120,17 +116,15 @@ TILES.extend(
 # blocks are filled in, and every kind of question block has its own letter.
 # The game itself only uses the outlines, of tileset.svg
 DESIGN_FILLED = [
-    "ground", "brick", "hard_block", "pipe_top_left", "pipe_top_right", "pipe_left", "pipe_right",
+    "ground", "pipe_top_left", "pipe_top_right", "pipe_left", "pipe_right",
     "enemy_pipe_top_left", "enemy_pipe_top_right", "enemy_pipe_left", "enemy_pipe_right", "finish",
 ]
 DESIGN_LETTERS = {
     "question": "?",
     "power_up_block": "P",
-    "star_block": "S",
     "extra_life_block": "+1",
     "question_up": "v?",
     "power_up_block_up": "vP",
-    "star_block_up": "vS",
     "extra_life_block_up": "v+",
 }
 
@@ -197,9 +191,6 @@ def main():
         for index, (name, color, shapes) in enumerate(TILES)
     )
     write("assets/levels/tileset_design.svg", svg(SIZE * len(TILES), SIZE, design_tiles))
-    # The players, filled in, with their moving outline: as drawn after taking a fire flower
-    write("assets/sprites/player_1_solid.svg", solid_svg("player_1", "#a01818"))
-    write("assets/sprites/player_2_solid.svg", solid_svg("player_2", "#187018"))
     # The enemies, their shells, and what they throw
     for name in OUTLINES:
         if name not in TILE_ONLY:

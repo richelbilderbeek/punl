@@ -27,13 +27,17 @@ WIDTH_OF_FINISH = 10
 HEIGHT = 15
 
 # The Tiled global tile IDs, as in Tile::ALL in src/level.rs
-EMPTY, GROUND, BRICK, QUESTION, HARD_BLOCK = 0, 1, 2, 3, 4
-PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 5, 6, 7, 8
-PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, STAR_BLOCK, EXTRA_LIFE_BLOCK = 9, 10, 11, 12, 13, 14
-ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 15, 16, 17, 18
-SHELL_ENEMY, BEETLE_ENEMY, FLYING_SHELL_ENEMY, SPIKE_ENEMY = 19, 20, 21, 22
-FISH_ENEMY, SQUID_ENEMY, BULLET_ENEMY, LAVA_BALL_ENEMY, FIRE_BAR_ENEMY = 23, 24, 25, 26, 27
-HAMMER_ENEMY, CLOUD_ENEMY, BOSS_ENEMY = 28, 29, 30
+EMPTY, GROUND, QUESTION = 0, 1, 2
+PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 3, 4, 5, 6
+PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 7, 8, 9, 10, 11
+ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 12, 13, 14, 15
+SHELL_ENEMY, BEETLE_ENEMY, FLYING_SHELL_ENEMY, SPIKE_ENEMY = 16, 17, 18, 19
+FISH_ENEMY, SQUID_ENEMY, BULLET_ENEMY, LAVA_BALL_ENEMY, FIRE_BAR_ENEMY = 20, 21, 22, 23, 24
+HAMMER_ENEMY, CLOUD_ENEMY, BOSS_ENEMY = 25, 26, 27
+
+# Bricks and hard blocks are only used while a level is made: in the end, these become
+# ground blocks, or question blocks where these float on a balloon. Stars are not used
+BRICK, HARD_BLOCK = 100, 101
 
 # The rows of the ground: the player walks on row 13, standing in row 12
 GROUND_ROW = 13
@@ -105,8 +109,9 @@ class Level:
                 self.set(column + step, row, HARD_BLOCK)
 
     def to_tmx(self):
+        assert not any(tile in (BRICK, HARD_BLOCK) for row in self.tiles for tile in row)
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 37
+        tile_count = 33
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -422,23 +427,23 @@ def create_level(number):
 
 
 # The tiles of a balloon, that holds a floating block in the air
-BALLOON_TOP, BALLOON_BOTTOM = 31, 32
+BALLOON_TOP, BALLOON_BOTTOM = 28, 29
 
 # A cannon block that points to the right. A bullet_enemy tile is one that points to the left
-BULLET_ENEMY_RIGHT = 33
+BULLET_ENEMY_RIGHT = 30
 
 # The question blocks that the player triggers by pressing Down on them, in the ground
-QUESTION_UP, POWER_UP_BLOCK_UP, STAR_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 34, 35, 36, 37
+QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 31, 32, 33
 
 # The tiles that a player and enemies can stand on, as `Tile::is_solid` in src/level.rs
 SOLID = {
     GROUND, BRICK, QUESTION, HARD_BLOCK, PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT,
-    FINISH, POWER_UP_BLOCK, STAR_BLOCK, EXTRA_LIFE_BLOCK,
+    FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK, BRICK, HARD_BLOCK,
     ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT,
     # Cannon blocks
     BULLET_ENEMY, BULLET_ENEMY_RIGHT,
     # Question blocks that the player triggers by pressing Down on them
-    QUESTION_UP, POWER_UP_BLOCK_UP, STAR_BLOCK_UP, EXTRA_LIFE_BLOCK_UP,
+    QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP,
 }
 
 # The most floating blocks a level has, and the fewest
@@ -450,7 +455,7 @@ MIN_FLOATING = 14
 FLOATING_GAP = 4
 
 # How much a floating block is worth keeping: the most valuable are kept first
-VALUE = {EXTRA_LIFE_BLOCK: 5, STAR_BLOCK: 4, POWER_UP_BLOCK: 3, QUESTION: 2, BRICK: 1}
+VALUE = {EXTRA_LIFE_BLOCK: 5, POWER_UP_BLOCK: 3, QUESTION: 2, BRICK: 1}
 
 # A plant_enemy is not a tile: it is in a pipe with an enemy
 PLANT = "plant"
@@ -839,9 +844,21 @@ def put_question_blocks_up(level, rng):
         and level.get(column + 1, row) in (GROUND, HARD_BLOCK)
     ]
     rng.shuffle(places)
-    kinds = [POWER_UP_BLOCK_UP, rng.choice([QUESTION_UP, STAR_BLOCK_UP, EXTRA_LIFE_BLOCK_UP])]
+    kinds = [POWER_UP_BLOCK_UP, rng.choice([QUESTION_UP, EXTRA_LIFE_BLOCK_UP])]
     for (column, row), kind in zip(places, kinds):
         level.set(column, row, kind)
+
+
+def without_bricks_and_hard_blocks(level):
+    """There are no brick blocks and no hard blocks: these become ground blocks,
+    apart from a brick that floats on a balloon, which becomes a question block"""
+    for row in range(level.height):
+        for column in range(level.width):
+            tile = level.get(column, row)
+            if tile == BRICK and row > 0 and level.get(column, row - 1) == BALLOON_BOTTOM:
+                level.set(column, row, QUESTION)
+            elif tile in (BRICK, HARD_BLOCK):
+                level.set(column, row, GROUND)
 
 
 def finish_level(level, number):
@@ -857,6 +874,7 @@ def finish_level(level, number):
     float_blocks_on_balloons(level, removed, rng)
     put_enemies(level, number, wanted, [kind for kind in ENEMY_ORDER if kind not in first], rng)
     put_question_blocks_up(level, rng)
+    without_bricks_and_hard_blocks(level)
 
 
 # The length of level 1, in blocks, before the finish
@@ -887,7 +905,7 @@ def level_1():
     level.ground(63, 64, top=12)
     level.row_of(53, 55, 5, BRICK)
     level.set(54, 5, QUESTION)
-    level.set(58, 5, STAR_BLOCK)
+    level.set(58, 5, POWER_UP_BLOCK)
     # Two empty pipes, a low one and a higher one
     for column, height in ((70, 2), (80, 3)):
         level.pipe(column, height)
@@ -913,7 +931,7 @@ def level_1():
     # A row of floating blocks, with treasure in them
     level.row_of(130, 136, 8, BRICK)
     level.set(131, 8, POWER_UP_BLOCK)
-    level.set(133, 8, STAR_BLOCK)
+    level.set(133, 8, EXTRA_LIFE_BLOCK)
     level.set(135, 8, QUESTION)
     # A last small pit
     level.ground(142, 143, EMPTY, 0)

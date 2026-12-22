@@ -5,10 +5,7 @@
 - assets/music/death.ogg: a 5 second song for when the player dies
 - assets/sounds/hit.ogg: a 1 second sound for when the player is hit, yet invincible
 - assets/sounds/grow.ogg: a 1 second sound for when the player takes a Magic Mushroom and grows
-- assets/sounds/brick.ogg: a short crumbling sound for when a brick is bumped away
 - assets/sounds/extra_life.ogg: a 1 second happy sound for taking an extra life
-- assets/sounds/star_kill.ogg: a short sound for when an invincible player kills an enemy
-- assets/music/star_power.ogg: fast, bright music, played over and over while invincible by a star
 - assets/music/game_over.ogg: 5 seconds of sad music, for the 'Game Over' screen
 - assets/sounds/stomp.ogg: a short sound for when the player jumps on an enemy
 - assets/music/level_cleared.ogg: a 5 second happy song for when a level is cleared
@@ -232,19 +229,6 @@ def stomp_sound():
     return np.where(phase % 1.0 < 0.5, 1.0, -1.0) * np.exp(-t * 8) * envelope(len(t)) * 0.8
 
 
-def brick_sound():
-    """A short crumbling sound: noise that falls in pitch and fades out"""
-    duration = 0.4
-    n = int(duration * SAMPLE_RATE)
-    t = np.arange(n) / SAMPLE_RATE
-    rng = np.random.default_rng(42)
-    # Noise that is held for a while, so it sounds lower as time goes on
-    hold = (1 + t * 60).astype(int)
-    noise = rng.uniform(-1, 1, n)
-    crumble = noise[(np.arange(n) // hold) * hold]
-    return crumble * np.exp(-t * 7) * envelope(n) * 0.7
-
-
 def extra_life_sound():
     """A 1 second happy sound: six quick notes going up"""
     notes = [659.26, 783.99, 1318.51, 1046.50, 1174.66, 1567.98]
@@ -254,45 +238,6 @@ def extra_life_sound():
         t = np.arange(n) / SAMPLE_RATE
         parts.append(np.where((t * frequency) % 1.0 < 0.5, 1.0, -1.0) * envelope(n) * 0.5)
     return np.concatenate(parts)
-
-
-def star_kill_sound():
-    """A short sound: a high tone that jumps up twice"""
-    parts = []
-    for frequency in [880, 1320, 1760]:
-        n = int(SAMPLE_RATE * 0.05)
-        t = np.arange(n) / SAMPLE_RATE
-        parts.append(np.where((t * frequency) % 1.0 < 0.5, 1.0, -1.0) * envelope(n) * 0.6)
-    return np.concatenate(parts)
-
-
-def star_power_song():
-    """Fast and bright: a 2 bar melody, played 4 times, over a quick bass and drums"""
-    eighth = 60.0 / 200 / 2
-    melody = ["C5", "R", "C5", "R", "C5", "D5", "C5", "R", "C5", "R", "C5", "D5", "C5", "R", "C5", "R",
-              "B4", "R", "B4", "R", "B4", "C5", "B4", "R", "B4", "R", "B4", "C5", "B4", "R", "B4", "R"]
-    bass = ["F3", "C3", "F3", "C3", "F3", "C3", "F3", "C3", "F3", "C3", "F3", "C3", "F3", "C3", "F3", "C3",
-            "G3", "D3", "G3", "D3", "G3", "D3", "G3", "D3", "G3", "D3", "G3", "D3", "G3", "D3", "G3", "D3"]
-    length = int(eighth * SAMPLE_RATE)
-    random = np.random.default_rng(seed=7)
-    total = np.zeros(length * len(melody) * 4)
-    for repeat in range(4):
-        for step, (note, bass_note) in enumerate(zip(melody, bass)):
-            start = (repeat * len(melody) + step) * length
-            if note != "R":
-                sound = 0.25 * pulse(frequency(note) * (2 if repeat % 2 else 1), eighth * 0.8, 0.5)
-                total[start:start + len(sound)] += sound
-            sound = 0.3 * triangle(frequency(bass_note), eighth * 0.9)
-            total[start:start + len(sound)] += sound
-            drum = 0.4 * kick(eighth) if step % 4 == 0 else 0.15 * noise(eighth / 2, 0.02, random)
-            total[start:start + len(drum)] += drum
-    return total / np.max(np.abs(total)) * 0.85
-
-
-# The 'Game Over' song: slow and sad, going down, in exactly 5 seconds
-GAME_OVER_MELODY = [("C5", 3), ("G4", 3), ("E4", 2), ("A4", 2), ("B4", 2), ("A4", 2), ("G#4", 2), ("A#4", 2),
-                    ("G#4", 2), ("G4", 1), ("F4", 1), ("G4", 3), ("R", 2)]
-GAME_OVER_BASS = [("C3", 8), ("F2", 8), ("C3", 6), ("G2", 3), ("C2", 2)]
 
 
 def game_over_song():
@@ -332,10 +277,7 @@ def main():
     write_ogg(hit_sound(), "assets/sounds/hit.ogg")
     write_ogg(grow_sound(), "assets/sounds/grow.ogg")
     write_ogg(stomp_sound(), "assets/sounds/stomp.ogg")
-    write_ogg(brick_sound(), "assets/sounds/brick.ogg")
     write_ogg(extra_life_sound(), "assets/sounds/extra_life.ogg")
-    write_ogg(star_kill_sound(), "assets/sounds/star_kill.ogg")
-    write_ogg(star_power_song(), "assets/music/star_power.ogg")
     write_ogg(game_over_song(), "assets/music/game_over.ogg")
     write_ogg(happy_song(LEVEL_CLEARED_MELODY, LEVEL_CLEARED_BASS, 5.0), "assets/music/level_cleared.ogg")
     write_ogg(happy_song(GAME_WON_MELODY, GAME_WON_BASS, 10.0), "assets/music/game_won.ogg")

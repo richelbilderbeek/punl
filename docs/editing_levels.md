@@ -37,7 +37,8 @@ Every level ends with a row of 10 finish blocks, that the player can reach.
 In Tiled, the levels use the tileset for level design, `tileset_design.svg`.
 Its tiles show what they will be in the game: blocks and pipes are filled in,
 and the kinds of question blocks have a letter: '?' for a question block,
-'P' for a power-up block, 'S' for a star block and '+1' for an extra life block.
+'P' for a power-up block and '+1' for an extra life block.
+Question blocks with a 'v' are opened by standing on them and pressing Down.
 The game itself only shows the outlines of the tiles, from `tileset.svg`.
 
 The tileset for level design:
@@ -73,9 +74,7 @@ The player start tile is where the invisible, flying character is.
   The tiles of the other enemies, such as **shell_enemy** and **fire_bar_enemy**,
   are where those enemies start. The **bullet_enemy** tile is a launcher of bullets
 - Standing on a **finish** tile (white) clears the level
-- A **question** block turns into a hard block when bumped from below
+- A **question** block turns into a ground block when bumped from below
 - A **power-up block** looks like a question block, and gives a Magic Mushroom
-  (to a small player) or a fire flower (to a big player)
-- A **star block** looks like a question block, and gives a star
 - A **pipe with an enemy** looks like a pipe with a hole in its top
 - An **extra life block** looks like a question block, and gives an extra life

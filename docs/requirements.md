@@ -177,7 +177,7 @@ The requirements of these requirements.
   a ground block shows a line only at its sides where there is no ground next to it.
   For example, a ground block with ground at its left, right and below shows only a line at its top.
   The sides of the level and what is below the level count as ground
-- [ ] R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead.
+- [x] R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead.
   A block that floats on a balloon and holds nothing is a question block
 
 
@@ -201,7 +201,7 @@ The requirements of these requirements.
 ![extra_life](sprites/extra_life.svg){ width="48" }
 
 - [x] R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
-- [ ] R8.5: There are only two power-ups: the Magic Mushroom and the extra life.
+- [x] R8.5: There are only two power-ups: the Magic Mushroom and the extra life.
   There is no fire flower and no star
 
 ## 9. Enemies

@@ -2,14 +2,10 @@
 //!
 //! The map of all levels, and the sprites:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/brick.svg" alt="brick" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/brick.svg" alt="brick" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/question.svg" alt="question" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/question.svg" alt="question" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/power_up_block.svg" alt="power_up_block" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/power_up_block.svg" alt="power_up_block" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/star_block.svg" alt="star_block" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/star_block.svg" alt="star_block" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/extra_life_block.svg" alt="extra_life_block" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/extra_life_block.svg" alt="extra_life_block" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pipe_top_left.svg" alt="pipe_top_left" width="48">
@@ -41,9 +37,7 @@ pub const TILE_SIZE: f32 = 16.0;
 pub enum Tile {
     Empty,
     Ground,
-    Brick,
     Question,
-    HardBlock,
     PipeTopLeft,
     PipeTopRight,
     PipeLeft,
@@ -52,7 +46,6 @@ pub enum Tile {
     WalkEnemy,
     Finish,
     PowerUpBlock,
-    StarBlock,
     ExtraLifeBlock,
     EnemyPipeTopLeft,
     EnemyPipeTopRight,
@@ -80,20 +73,16 @@ pub enum Tile {
     QuestionUp,
     /// As a power-up block, but triggered by pressing Down on it
     PowerUpBlockUp,
-    /// As a star block, but triggered by pressing Down on it
-    StarBlockUp,
     /// As an extra life block, but triggered by pressing Down on it
     ExtraLifeBlockUp,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 38] = [
+    pub const ALL: [Tile; 34] = [
         Tile::Empty,
         Tile::Ground,
-        Tile::Brick,
         Tile::Question,
-        Tile::HardBlock,
         Tile::PipeTopLeft,
         Tile::PipeTopRight,
         Tile::PipeLeft,
@@ -102,7 +91,6 @@ impl Tile {
         Tile::WalkEnemy,
         Tile::Finish,
         Tile::PowerUpBlock,
-        Tile::StarBlock,
         Tile::ExtraLifeBlock,
         Tile::EnemyPipeTopLeft,
         Tile::EnemyPipeTopRight,
@@ -125,7 +113,6 @@ impl Tile {
         Tile::BulletEnemyRight,
         Tile::QuestionUp,
         Tile::PowerUpBlockUp,
-        Tile::StarBlockUp,
         Tile::ExtraLifeBlockUp,
     ];
 
@@ -157,16 +144,13 @@ impl Tile {
         matches!(
             self,
             Tile::Ground
-                | Tile::Brick
                 | Tile::Question
-                | Tile::HardBlock
                 | Tile::PipeTopLeft
                 | Tile::PipeTopRight
                 | Tile::PipeLeft
                 | Tile::PipeRight
                 | Tile::Finish
                 | Tile::PowerUpBlock
-                | Tile::StarBlock
                 | Tile::ExtraLifeBlock
                 | Tile::EnemyPipeTopLeft
                 | Tile::EnemyPipeTopRight
@@ -176,7 +160,6 @@ impl Tile {
                 | Tile::BulletEnemyRight
                 | Tile::QuestionUp
                 | Tile::PowerUpBlockUp
-                | Tile::StarBlockUp
                 | Tile::ExtraLifeBlockUp
         )
     }
@@ -187,9 +170,7 @@ impl Tile {
         match self {
             Tile::Empty => "empty",
             Tile::Ground => "ground",
-            Tile::Brick => "brick",
             Tile::Question => "question block",
-            Tile::HardBlock => "hard block",
             Tile::PipeTopLeft => "pipe top left",
             Tile::PipeTopRight => "pipe top right",
             Tile::PipeLeft => "pipe left",
@@ -198,7 +179,6 @@ impl Tile {
             Tile::WalkEnemy => "walk_enemy",
             Tile::Finish => "finish",
             Tile::PowerUpBlock => "power-up block",
-            Tile::StarBlock => "star block",
             Tile::ExtraLifeBlock => "extra life block",
             Tile::EnemyPipeTopLeft => "pipe with an enemy top left",
             Tile::EnemyPipeTopRight => "pipe with an enemy top right",
@@ -221,7 +201,6 @@ impl Tile {
             Tile::BulletEnemyRight => "bullet_enemy_right",
             Tile::QuestionUp => "question_up",
             Tile::PowerUpBlockUp => "power_up_block_up",
-            Tile::StarBlockUp => "star_block_up",
             Tile::ExtraLifeBlockUp => "extra_life_block_up",
         }
     }
@@ -464,7 +443,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 38);
+        assert_eq!(Tile::ALL.len(), 34);
     }
 
     #[test]
@@ -488,7 +467,7 @@ mod tests {
     fn empty_tile_has_no_image() {
         assert_eq!(Tile::Empty.atlas_index(), None);
         assert_eq!(Tile::Ground.atlas_index(), Some(0));
-        assert_eq!(Tile::WalkEnemy.atlas_index(), Some(9));
+        assert_eq!(Tile::WalkEnemy.atlas_index(), Some(7));
     }
 
     #[test]
@@ -517,17 +496,17 @@ mod tests {
     #[test]
     fn set_tile_changes_tile() {
         let mut level = Level::new(3, 2);
-        level.set_tile(2, 1, Tile::Brick);
-        assert_eq!(level.tile(2, 1), Tile::Brick);
-        assert_eq!(level.find(Tile::Brick), vec![(2, 1)]);
+        level.set_tile(2, 1, Tile::Question);
+        assert_eq!(level.tile(2, 1), Tile::Question);
+        assert_eq!(level.find(Tile::Question), vec![(2, 1)]);
     }
 
     #[test]
     fn outside_the_level_is_empty_and_cannot_be_set() {
         let mut level = Level::new(3, 2);
-        level.set_tile(3, 0, Tile::Brick);
-        level.set_tile(0, 2, Tile::Brick);
-        assert_eq!(level.find(Tile::Brick), [] as [(usize, usize); 0]);
+        level.set_tile(3, 0, Tile::Question);
+        level.set_tile(0, 2, Tile::Question);
+        assert_eq!(level.find(Tile::Question), [] as [(usize, usize); 0]);
         assert_eq!(level.tile(-1, 0), Tile::Empty);
         assert_eq!(level.tile(0, -1), Tile::Empty);
         assert_eq!(level.tile(3, 0), Tile::Empty);
@@ -635,7 +614,6 @@ mod tests {
         assert_ne!(level.tile(169, 13), Tile::Finish);
         assert!(Tile::Finish.is_solid());
         assert!(Tile::PowerUpBlock.is_solid());
-        assert!(Tile::StarBlock.is_solid());
         assert!(Tile::ExtraLifeBlock.is_solid());
         for tile in [
             Tile::EnemyPipeTopLeft,
@@ -744,14 +722,12 @@ mod tests {
         }
     }
 
-    /// Tests R11.8: Each level has at least 6 Magic Mushroom/fire flower power-ups,
-    /// 2 star power-ups and 1 extra life
+    /// Tests R11.8: Each level has at least 6 Magic Mushroom power-ups and 1 extra life
     #[test]
     fn every_level_has_enough_power_ups() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             assert!(level.find(Tile::PowerUpBlock).len() >= 6, "level {number}");
-            assert!(level.find(Tile::StarBlock).len() >= 2, "level {number}");
             assert!(
                 !level.find(Tile::ExtraLifeBlock).is_empty(),
                 "level {number}"
@@ -992,7 +968,6 @@ mod tests {
             let blocks: Vec<(usize, usize)> = [
                 Tile::QuestionUp,
                 Tile::PowerUpBlockUp,
-                Tile::StarBlockUp,
                 Tile::ExtraLifeBlockUp,
             ]
             .iter()
@@ -1119,12 +1094,7 @@ mod tests {
     #[test]
     fn level_1_has_blocks_that_do_each_of_the_four_things() {
         let level = Level::load(level_path(1)).unwrap();
-        for tile in [
-            Tile::Question,
-            Tile::PowerUpBlock,
-            Tile::StarBlock,
-            Tile::ExtraLifeBlock,
-        ] {
+        for tile in [Tile::Question, Tile::PowerUpBlock, Tile::ExtraLifeBlock] {
             assert_ne!(level.find(tile), [] as [(usize, usize); 0], "{tile:?}");
         }
     }
