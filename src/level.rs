@@ -509,9 +509,9 @@ mod tests {
     }
 
     #[test]
-    fn level_1_has_the_size_of_level_1_1_of_a_famous_platform_game_and_10_finish_blocks() {
+    fn level_1_is_170_blocks_long_and_has_10_finish_blocks() {
         let level = Level::load(level_path(1)).unwrap();
-        assert_eq!(level.width(), 212 + 10);
+        assert_eq!(level.width(), 170 + 10);
         assert_eq!(level.height(), 15);
     }
 
@@ -602,11 +602,11 @@ mod tests {
     #[test]
     fn level_1_ends_with_10_white_finish_blocks() {
         let level = Level::load(level_path(1)).unwrap();
-        assert_eq!(level.width(), 222);
-        for column in 212..222 {
+        assert_eq!(level.width(), 180);
+        for column in 170..180 {
             assert_eq!(level.tile(column, 13), Tile::Finish);
         }
-        assert_ne!(level.tile(211, 13), Tile::Finish);
+        assert_ne!(level.tile(169, 13), Tile::Finish);
         assert!(Tile::Finish.is_solid());
         assert!(Tile::PowerUpBlock.is_solid());
         assert!(Tile::StarBlock.is_solid());
@@ -931,17 +931,18 @@ mod tests {
         }
     }
 
-    /// Tests R11.3: A question block, when bumped from below, does one of four things,
+    /// Tests R11.3: A question block, when bumped from below, does one of four things.
+    /// Level 1 has blocks that do each of these
     #[test]
-    fn level_1_has_power_up_and_star_blocks_where_the_famous_game_has_them() {
+    fn level_1_has_blocks_that_do_each_of_the_four_things() {
         let level = Level::load(level_path(1)).unwrap();
-        // These hang on balloons, a row lower than in the famous game,
-        // so that the player cannot jump on top of these
-        for (column, row) in [(21, 8), (78, 8), (109, 8)] {
-            assert_eq!(level.tile(column, row), Tile::PowerUpBlock);
+        for tile in [
+            Tile::Question,
+            Tile::PowerUpBlock,
+            Tile::StarBlock,
+            Tile::ExtraLifeBlock,
+        ] {
+            assert_ne!(level.find(tile), [] as [(usize, usize); 0], "{tile:?}");
         }
-        assert_eq!(level.tile(101, 8), Tile::StarBlock);
-        // The hidden extra life of the famous platform game is not hidden here
-        assert_eq!(level.tile(64, 8), Tile::ExtraLifeBlock);
     }
 }

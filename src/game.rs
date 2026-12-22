@@ -1725,7 +1725,7 @@ mod tests {
         go_to(&mut app, AppState::Playing);
         assert_eq!(count::<Player>(&mut app), 1);
         assert!(count::<WalkEnemy>(&mut app) > 10);
-        assert_eq!(count::<TileCell>(&mut app), 222 * 15);
+        assert_eq!(count::<TileCell>(&mut app), 180 * 15);
     }
 
     /// Tests R2.9: There is no score: it is not relevant to this game
@@ -2120,7 +2120,7 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().position, start.position);
     }
 
-    /// Tests R11.3.4: create an extra life. In level 1 this is the block where the famous platform game
+    /// Tests R11.3.4: create an extra life
     #[test]
     fn bumping_an_extra_life_block_makes_an_extra_life() {
         for big in [false, true] {

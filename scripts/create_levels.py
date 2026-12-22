@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create all 16 levels, based on the levels of a famous platform game.
 
-Level 1 is similar to level 1-1 of a famous platform game.
+Level 1 is an original, easy level: a walk out of the city of Vanizla.
 The levels go world by world: level 2 is world 1 level 2, level 5 is world 2 level 1,
 and so on, up to level 16, which is world 4 level 4.
 For levels that have two parts, only the bigger part is used.
@@ -743,51 +743,74 @@ def finish_level(level, number):
     put_enemies(level, number, rng)
 
 
-# Level 1, similar to level 1-1 of a famous platform game, row by row, from the top.
-# Every character is a tile:
-LEVEL_1_TILES = {
-    ".": EMPTY,
-    "#": GROUND,
-    "b": BRICK,
-    "?": QUESTION,
-    "H": HARD_BLOCK,
-    "[": PIPE_TOP_LEFT,
-    "]": PIPE_TOP_RIGHT,
-    "{": PIPE_LEFT,
-    "}": PIPE_RIGHT,
-    "P": PLAYER_START,
-    "w": WALK_ENEMY,
-    "F": FINISH,
-    "p": POWER_UP_BLOCK,
-    "s": STAR_BLOCK,
-    "l": EXTRA_LIFE_BLOCK,
-    "S": SHELL_ENEMY,
-}
-LEVEL_1 = [
-    "..............................................................................................................................................................................................................................",
-    "..............................................................................................................................................................................................................................",
-    "..............................................................................................................................................................................................................................",
-    "..............................................................................................................................................................................................................................",
-    "................................................................................w.w...........................................................................................................................................",
-    "......................?.........................................................bbbbbbbb...bbb?..............p...........bbb....b??b........................................................HH................................",
-    "...........................................................................................................................................................................................HHH................................",
-    "..........................................................................................................................................................................................HHHH................................",
-    "................................................................l........................................................................................................................HHHHH................................",
-    "................p...bpb?b.....................[].........[]..................ppb..............b.....bs....p..?..?.....b..........sb......H..H..........HH..H............bb?b............HHHHHH................................",
-    "......................................[]......{}.........{}.............................................................................HH..HH........HHH..HH..........................HHHHHHH................................",
-    "............................[]........{}......{}.........{}............................................................................HHH..HHH......HHHH..HHH.....[]..............[].HHHHHHHH................................",
-    "...P..................w.....{}........{}w.....{}...w.w...{}......................................w.w.......S.w....w.w.......w.w.w.w...HHHH..HHHH....HHHHH..HHHH....{}.........w.w..{}HHHHHHHHH........H.......................",
-    "#####################################################################..###############...################################################################..#########################################################FFFFFFFFFF",
-    "#####################################################################..###############...################################################################..#########################################################FFFFFFFFFF",
-]
+# The length of level 1, in blocks, before the finish
+LEVEL_1_LENGTH = 170
 
 
 def level_1():
-    """Level 1, similar to level 1-1 of a famous platform game"""
-    level = Level(len(LEVEL_1[0]))
-    for row, line in enumerate(LEVEL_1):
-        for column, character in enumerate(line):
-            level.set(column, row, LEVEL_1_TILES[character])
+    """Level 1: a short, easy walk out of the city of Vanizla, over hills, small pits and pipes.
+    It is the first level, so it has only walk_enemies and no pipes with an enemy"""
+    length = LEVEL_1_LENGTH
+    level = Level(length + WIDTH_OF_FINISH)
+    level.ground(0, length - 1)
+    level.set(3, GROUND_ROW - 1, PLAYER_START)
+    # A first question block, to try out jumping
+    level.set(12, 8, QUESTION)
+    # Rolling hills: up one, up two, and down again
+    level.ground(18, 23, top=12)
+    level.ground(24, 29, top=11)
+    level.ground(30, 33, top=12)
+    level.set(26, 6, POWER_UP_BLOCK)
+    # A first small pit, two blocks wide
+    level.ground(40, 41, EMPTY, 0)
+    # Up to a plateau, with blocks above it, and down again
+    level.ground(47, 48, top=12)
+    level.ground(49, 50, top=11)
+    level.ground(51, 60, top=10)
+    level.ground(61, 62, top=11)
+    level.ground(63, 64, top=12)
+    level.row_of(53, 55, 5, BRICK)
+    level.set(54, 5, QUESTION)
+    level.set(58, 5, STAR_BLOCK)
+    # Two empty pipes, a low one and a higher one
+    for column, height in ((70, 2), (80, 3)):
+        level.pipe(column, height)
+        remove_enemy(level, PLANT, column, GROUND_ROW - height)
+    level.row_of(74, 77, 8, BRICK)
+    level.set(75, 8, POWER_UP_BLOCK)
+    level.set(76, 8, QUESTION)
+    # A valley, one block lower than the ground around it
+    level.ground(88, 97, EMPTY, 0)
+    level.ground(88, 97, top=HEIGHT - 1)
+    level.set(92, 9, QUESTION)
+    level.set(93, 9, POWER_UP_BLOCK)
+    # A wider pit, three blocks wide, between two hills
+    level.ground(102, 104, top=12)
+    level.ground(105, 107, EMPTY, 0)
+    level.ground(108, 110, top=12)
+    # A mound of hard blocks to climb over
+    level.stairs(116, 3)
+    level.row_of(119, 120, GROUND_ROW - 3, HARD_BLOCK)
+    level.row_of(119, 120, GROUND_ROW - 2, HARD_BLOCK)
+    level.row_of(119, 120, GROUND_ROW - 1, HARD_BLOCK)
+    level.stairs(121, 3, up=False)
+    # A row of floating blocks, with treasure in them
+    level.row_of(130, 136, 8, BRICK)
+    level.set(131, 8, POWER_UP_BLOCK)
+    level.set(133, 8, STAR_BLOCK)
+    level.set(135, 8, QUESTION)
+    # A last small pit
+    level.ground(142, 143, EMPTY, 0)
+    # A ramp up, and a jump down to the finish
+    level.ground(150, 151, top=12)
+    level.ground(152, 153, top=11)
+    level.ground(154, 155, top=10)
+    level.ground(156, 157, top=9)
+    level.ground(length, length + WIDTH_OF_FINISH - 1, FINISH)
+    # Walk enemies, in groups that get bigger
+    for column in (22, 36, 44, 56, 66, 67, 84, 94, 95, 112, 113, 125, 126, 138, 146, 147):
+        row = next(row for row in range(HEIGHT) if level.get(column, row) != EMPTY) - 1
+        level.set(column, row, WALK_ENEMY)
     return level
 
 

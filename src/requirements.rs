@@ -471,6 +471,9 @@ mod tests {
     fn all_levels_are_made_by_a_script() {
         let script = read("scripts/create_levels.py");
         assert!(script.contains("def level_1()"));
+        // Level 1 is original
+        assert!(!script.contains("1-1"));
+        assert!(!read("docs/requirements.md").contains("Level 1 is similar to level 1-1"));
         assert!(script.contains("for number in range(1, len(LEVELS) + 2)"));
         assert!(!read("docs/editing_levels.md").contains("made by hand"));
     }

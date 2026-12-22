@@ -157,13 +157,12 @@ The requirements of these requirements.
 
 ![question](sprites/tiles/question.svg){ width="48" } ![question](sprites/design_tiles/question.svg){ width="48" } ![power_up_block](sprites/tiles/power_up_block.svg){ width="48" } ![power_up_block](sprites/design_tiles/power_up_block.svg){ width="48" } ![star_block](sprites/tiles/star_block.svg){ width="48" } ![star_block](sprites/design_tiles/star_block.svg){ width="48" } ![extra_life_block](sprites/tiles/extra_life_block.svg){ width="48" } ![extra_life_block](sprites/design_tiles/extra_life_block.svg){ width="48" }
 
-- [x] R11.3: A question block, when bumped from below, does one of four things,
-  at the same places in level 1 as in a famous platform game:
+- [x] R11.3: A question block, when bumped from below, does one of four things.
+  Level 1 has blocks that do each of these:
     - [x] R11.3.1: turn into a regular solid block
     - [x] R11.3.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
     - [x] R11.3.3: create a star
-    - [x] R11.3.4: create an extra life. In level 1 this is the block where the famous platform game
-      hides an extra life
+    - [x] R11.3.4: create an extra life
 
 ### Pipes
 
@@ -482,7 +481,8 @@ The maps of all levels, from level 1 at the top:
 
 - [x] R15.1: The game has 16 levels. After completing level 1, the game starts level 2, etc.
 - [x] R15.2: All levels are made by the script `scripts/create_levels.py`, level 1 too.
-  Level 1 is similar to level 1-1 of a famous platform game.
+  Level 1 is an original level, not inspired by level 1-1 of a famous platform game:
+  an easy walk out of the city of Vanizla, with only walk_enemies.
   Levels 2 to 16 are recreated by the kind and length of their level
   in a famous platform game. For levels that have two parts, only the bigger part is used
 - [x] R15.3: Every level ends with a row of 10 white finish blocks at the right,
