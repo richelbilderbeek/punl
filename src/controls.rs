@@ -286,7 +286,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R3.1: By default, the arrow keys move and Space jumps
+    /// Tests R4.1: By default, the arrow keys move and Space jumps
     #[test]
     fn the_default_keys_are_the_arrows_and_space_to_jump() {
         let bindings = KeyBindings::default();
@@ -297,7 +297,7 @@ mod tests {
         assert_eq!(bindings.key(Action::Jump), KeyCode::Space);
     }
 
-    /// Tests R3.2: The player cannot run: the game has no key for running
+    /// Tests R4.2: The player cannot run: the game has no key for running
     #[test]
     fn there_is_no_key_for_running() {
         assert!(!Action::ALL.iter().any(|action| action.name() == "Run"));

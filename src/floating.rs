@@ -167,7 +167,7 @@ mod tests {
         ]
     }
 
-    /// Tests R9.15.1: all floating enemies look like a circle, one block wide
+    /// Tests R10.15.1: all floating enemies look like a circle, one block wide
     #[test]
     fn a_floating_enemy_is_a_circle() {
         for kind in FloaterKind::ALL {
@@ -183,7 +183,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.15.2: a floating enemy has 4 compartments, like 4 pie pieces of the circle:
+    /// Tests R10.15.2: a floating enemy has 4 compartments, like 4 pie pieces of the circle:
     /// at its top, front, bottom and back. The outside of a compartment with a spike is magenta,
     /// the outside of a compartment without a spike is green. Touching a spike hurts,
     /// jumping on a compartment without a spike kills the floating enemy
@@ -231,7 +231,7 @@ mod tests {
         assert_eq!(outcomes(FloaterKind::Upwards)[0], Contact::Hurt);
     }
 
-    /// Tests R9.15.3: the `harmless_floater` has no spikes. It does not harm the player.
+    /// Tests R10.15.3: the `harmless_floater` has no spikes. It does not harm the player.
     /// It is completely green
     #[test]
     fn a_harmless_floater_does_not_harm_the_player() {
@@ -244,7 +244,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.15.4: the `forward_floater` only has a spike at its front, that stabs forwards
+    /// Tests R10.15.4: the `forward_floater` only has a spike at its front, that stabs forwards
     #[test]
     fn a_forward_floater_stabs_forwards() {
         assert_eq!(
@@ -253,7 +253,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.15.5: the `downward_floater` only has a spike at its bottom, that stabs downwards
+    /// Tests R10.15.5: the `downward_floater` only has a spike at its bottom, that stabs downwards
     #[test]
     fn a_downward_floater_stabs_downwards() {
         assert_eq!(
@@ -262,7 +262,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.15.6: the `upwards_floater` only has a spike at its top, that stabs upwards
+    /// Tests R10.15.6: the `upwards_floater` only has a spike at its top, that stabs upwards
     #[test]
     fn an_upwards_floater_stabs_upwards() {
         assert_eq!(
@@ -271,7 +271,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.15.7: the `aggressive_floater` has all four spikes,
+    /// Tests R10.15.7: the `aggressive_floater` has all four spikes,
     /// and stabs in all horizontal and vertical directions
     #[test]
     fn an_aggressive_floater_stabs_in_all_directions() {

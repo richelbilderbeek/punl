@@ -61,8 +61,8 @@ mod tests {
             vec![("R1.1".to_string(), true), ("R1.1.1".to_string(), false)]
         );
         assert_eq!(
-            tested("    /// Tests R2.3: Something\n    /// Other\n"),
-            vec!["R2.3".to_string()]
+            tested("    /// Tests R3.2: Something\n    /// Other\n"),
+            vec!["R3.2".to_string()]
         );
     }
 
@@ -147,7 +147,7 @@ mod tests {
         assert!(read("Cargo.toml").contains("name = \"super_ardean_brothers\""));
     }
 
-    /// Tests R2.2: The code is at <https://github.com/richelbilderbeek/super_ardean_brothers>
+    /// Tests R3.1: The code is at <https://github.com/richelbilderbeek/super_ardean_brothers>
     #[test]
     fn the_code_is_on_github() {
         assert!(read("Cargo.toml").contains(
@@ -155,13 +155,13 @@ mod tests {
         ));
     }
 
-    /// Tests R2.3: Written in Rust, using the Bevy game engine
+    /// Tests R3.2: Written in Rust, using the Bevy game engine
     #[test]
     fn the_game_uses_bevy() {
         assert!(read("Cargo.toml").contains("\nbevy = "));
     }
 
-    /// Tests R2.4: Developed using test-driven development
+    /// Tests R3.3: Developed using test-driven development
     #[test]
     fn the_game_is_developed_with_test_driven_development() {
         assert!(read("docs/development.md").contains("test-driven development"));
@@ -184,7 +184,7 @@ mod tests {
         }
     }
 
-    /// Tests R2.6: The website properly attributes the book as its source of inspiration
+    /// Tests R2.3: The website properly attributes the book as its source of inspiration
     #[test]
     fn the_book_is_attributed_as_inspiration() {
         for attribution in ["The Planiverse", "Dewdney"] {
@@ -193,7 +193,7 @@ mod tests {
         }
     }
 
-    /// Tests R2.11: The game can be played online, on the website
+    /// Tests R2.6: The game can be played online, on the website
     #[test]
     fn the_game_is_built_for_the_website() {
         assert!(read("scripts/build_web.sh").contains("wasm32"));
@@ -210,44 +210,44 @@ mod tests {
         );
     }
 
-    /// Tests R14.1: A CI script that checks if the build works
+    /// Tests R15.1: A CI script that checks if the build works
     #[test]
     fn ci_checks_the_build() {
         assert!(read(".github/workflows/build.yml").contains("cargo test"));
     }
 
-    /// Tests R14.2: A CI script that checks for 100% code coverage
+    /// Tests R15.2: A CI script that checks for 100% code coverage
     #[test]
     fn ci_checks_the_code_coverage() {
         assert!(read(".github/workflows/check_code_coverage.yml").contains("--fail-under 100"));
     }
 
-    /// Tests R14.3: A CI script that spellchecks all Markdown files
+    /// Tests R15.3: A CI script that spellchecks all Markdown files
     #[test]
     fn ci_checks_the_spelling() {
         assert!(read(".github/workflows/check_spelling.yml").contains("spellcheck"));
         assert!(read(".spellcheck.yml").contains("**/*.md"));
     }
 
-    /// Tests R14.4: A CI script that checks for broken links
+    /// Tests R15.4: A CI script that checks for broken links
     #[test]
     fn ci_checks_the_links() {
         assert!(read(".github/workflows/check_links.yml").contains("lychee"));
     }
 
-    /// Tests R14.5: The README on GitHub shows the code coverage with a badge
+    /// Tests R15.5: The README on GitHub shows the code coverage with a badge
     #[test]
     fn the_readme_has_a_code_coverage_badge() {
         assert!(read("README.md").contains("codecov.io/gh/richelbilderbeek/super_ardean_brothers"));
     }
 
-    /// Tests R15.1: A Zensical website that tells about the game, and shows these requirements
+    /// Tests R16.1: A Zensical website that tells about the game, and shows these requirements
     #[test]
     fn the_website_shows_the_requirements() {
         assert!(read("zensical.toml").contains("\"Requirements\" = \"requirements.md\""));
     }
 
-    /// Tests R15.2: The website tells the story, and that the game is inspired by the book
+    /// Tests R16.2: The website tells the story, and that the game is inspired by the book
     /// 'The Planiverse' by A. K. Dewdney
     #[test]
     fn the_website_tells_the_story_and_the_inspiration() {
@@ -265,39 +265,39 @@ mod tests {
             .collect()
     }
 
-    /// Tests R15.3: The website has an FAQ page, with the questions:
+    /// Tests R16.3: The website has an FAQ page, with the questions:
     #[test]
     fn the_website_has_an_faq() {
         assert!(read("zensical.toml").contains("\"FAQ\" = \"faq.md\""));
         assert_eq!(questions().len(), 5);
     }
 
-    /// Tests R15.3.1: 'Why is the game 'a true 2D platformer'?'
+    /// Tests R16.3.1: 'Why is the game 'a true 2D platformer'?'
     #[test]
     fn the_faq_tells_why_the_game_is_a_true_2d_platformer() {
         assert!(questions().contains(&"Why is the game 'a true 2D platformer'?".to_string()));
     }
 
-    /// Tests R15.3.2: 'What is the story?'
+    /// Tests R16.3.2: 'What is the story?'
     #[test]
     fn the_faq_tells_the_story() {
         assert!(questions().contains(&"What is the story?".to_string()));
     }
 
-    /// Tests R15.3.3: 'What is the game inspired on?', answered with the book
+    /// Tests R16.3.3: 'What is the game inspired on?', answered with the book
     #[test]
     fn the_faq_tells_the_inspiration() {
         assert!(questions().contains(&"What is the game inspired on?".to_string()));
         assert!(read("docs/faq.md").contains("The Planiverse"));
     }
 
-    /// Tests R15.3.4: 'How do I change the font of this website?'
+    /// Tests R16.3.4: 'How do I change the font of this website?'
     #[test]
     fn the_faq_tells_how_to_change_the_font() {
         assert!(questions().contains(&"How do I change the font of this website?".to_string()));
     }
 
-    /// Tests R15.3.5: 'What is that weird second font?', answered with the name of the font
+    /// Tests R16.3.5: 'What is that weird second font?', answered with the name of the font
     #[test]
     fn the_faq_tells_about_the_ardean_font() {
         assert!(questions().contains(&"What is that weird second font?".to_string()));
@@ -305,7 +305,7 @@ mod tests {
         assert!(faq.contains("Ardean font") && faq.contains("font-table"));
     }
 
-    /// Tests R15.4: The website documents that levels are edited with Tiled
+    /// Tests R16.4: The website documents that levels are edited with Tiled
     #[test]
     fn the_website_tells_how_to_edit_levels_with_tiled() {
         assert!(
@@ -314,7 +314,7 @@ mod tests {
         );
     }
 
-    /// Tests R15.5: A 'Documentation' page shows the documentation generated from the code
+    /// Tests R16.5: A 'Documentation' page shows the documentation generated from the code
     #[test]
     fn the_website_shows_the_documentation_of_the_code() {
         assert!(read("docs/documentation.md").contains("code/super_ardean_brothers/index.html"));
@@ -324,7 +324,7 @@ mod tests {
         assert!(read("scripts/build_code_documentation.sh").contains("--document-private-items"));
     }
 
-    /// Tests R15.6: Screenshots of the game in development, with the most recent at the top
+    /// Tests R16.6: Screenshots of the game in development, with the most recent at the top
     #[test]
     fn the_screenshots_exist_with_the_most_recent_at_the_top() {
         let text = read("docs/screenshots.md");
@@ -340,7 +340,7 @@ mod tests {
         }
     }
 
-    /// Tests R15.7: A 'Sprites' page with a table with the columns 'In-game sprite',
+    /// Tests R16.7: A 'Sprites' page with a table with the columns 'In-game sprite',
     /// 'Level design sprite' and 'Description'
     #[test]
     fn the_sprites_page_shows_both_kinds_of_sprites_linking_to_github() {
@@ -352,21 +352,21 @@ mod tests {
         ));
     }
 
-    /// Tests R15.8: No image is stored in two places: the CI scripts copy files to the website
+    /// Tests R16.8: No image is stored in two places: the CI scripts copy files to the website
     #[test]
     fn the_sprites_of_the_website_are_copied_by_ci() {
         assert!(read(".gitignore").contains("/docs/sprites/"));
         assert!(read(".github/workflows/deploy_website.yml").contains("copy_assets_to_website.py"));
     }
 
-    /// Tests R15.9: The website has a logo: the player in the Ardean View
+    /// Tests R16.9: The website has a logo: the player in the Ardean View
     #[test]
     fn the_website_has_a_logo() {
         assert!(read("zensical.toml").contains("logo = \"images/logo.png\""));
         assert!(std::path::Path::new("docs/images/logo.png").exists());
     }
 
-    /// Tests R15.10: The sprites of level design are part of the website's theme
+    /// Tests R16.10: The sprites of level design are part of the website's theme
     #[test]
     fn the_theme_uses_the_sprites_of_level_design() {
         let theme = read("docs/stylesheets/theme.css");
@@ -374,7 +374,7 @@ mod tests {
         assert!(!theme.contains("../sprites/tiles/"));
     }
 
-    /// Tests R15.11: A button on the website switches between the Ardean font and a readable font
+    /// Tests R16.11: A button on the website switches between the Ardean font and a readable font
     #[test]
     fn a_button_switches_the_font() {
         let config = read("zensical.toml");
@@ -382,7 +382,7 @@ mod tests {
         assert!(config.contains("toggle.name = \"Use the Ardean font\""));
     }
 
-    /// Tests R15.12: The website counts its visitors with `GoatCounter`
+    /// Tests R16.12: The website counts its visitors with `GoatCounter`
     #[test]
     fn the_website_counts_its_visitors() {
         assert!(
@@ -391,7 +391,7 @@ mod tests {
         assert!(read("zensical.toml").contains("javascripts/goatcounter.js"));
     }
 
-    /// Tests R15.13: The 'Documentation' page shows class diagrams of the structs and enums,
+    /// Tests R16.13: The 'Documentation' page shows class diagrams of the structs and enums,
     /// one for every group of types that are related
     #[test]
     fn the_documentation_page_shows_a_class_diagram_per_group_of_related_types() {
@@ -400,7 +400,7 @@ mod tests {
         assert!(read(".github/workflows/deploy_website.yml").contains("create_class_diagram.py"));
     }
 
-    /// Tests R16.1: A CI script that builds the game for Linux, Windows and macOS
+    /// Tests R17.1: A CI script that builds the game for Linux, Windows and macOS
     /// when a version tag is pushed
     #[test]
     fn a_release_is_built_for_three_platforms() {
@@ -410,7 +410,7 @@ mod tests {
         }
     }
 
-    /// Tests R16.2: Releases `v0.1` to `v0.14`
+    /// Tests R17.2: Releases `v0.1` to `v0.14`
     #[test]
     fn the_version_is_at_least_that_of_the_latest_release() {
         let version = env!("CARGO_PKG_VERSION");
@@ -418,7 +418,7 @@ mod tests {
         assert!(version.starts_with("0.") && minor >= 17, "{version}");
     }
 
-    /// Tests R16.3: The version of the game in `Cargo.toml` matches the latest release,
+    /// Tests R17.3: The version of the game in `Cargo.toml` matches the latest release,
     /// which the release workflow checks
     #[test]
     fn the_release_workflow_checks_the_version() {
@@ -428,27 +428,27 @@ mod tests {
         );
     }
 
-    /// Tests R2.13: The game builds cleanly: building the game and its tests gives no warnings
+    /// Tests R3.5: The game builds cleanly: building the game and its tests gives no warnings
     #[test]
     fn the_build_fails_on_a_warning() {
         assert!(read(".github/workflows/build.yml").contains("RUSTFLAGS: -D warnings"));
     }
 
-    /// Tests R2.15: The code follows the style of the Clippy linter, in the pedantic setting
+    /// Tests R3.7: The code follows the style of the Clippy linter, in the pedantic setting
     #[test]
     fn ci_checks_the_style_with_clippy_in_the_pedantic_setting() {
         assert!(read(".github/workflows/check_style.yml").contains("cargo clippy"));
         assert!(read("Cargo.toml").contains("pedantic = { level = \"warn\""));
     }
 
-    /// Tests R15.14: The requirements show the maps of all levels, drawn by a CI script
+    /// Tests R16.14: The requirements show the maps of all levels, drawn by a CI script
     #[test]
     fn the_requirements_show_the_maps_of_all_levels() {
         assert!(read("docs/requirements.md").contains("](sprites/level_maps.svg)"));
         assert!(read("scripts/copy_assets_to_website.py").contains("def level_maps"));
     }
 
-    /// Tests R15.15: The 'Editing levels' page has a table of the levels, and one of the levels
+    /// Tests R16.15: The 'Editing levels' page has a table of the levels, and one of the levels
     /// of the menu screens
     #[test]
     fn the_editing_levels_page_shows_every_level() {
@@ -470,7 +470,7 @@ mod tests {
         assert!(read("scripts/copy_assets_to_website.py").contains("docs/sprites/levels"));
     }
 
-    /// Tests R15.16: The order of the pages of the website is: 'Home', 'How to play',
+    /// Tests R16.16: The order of the pages of the website is: 'Home', 'How to play',
     /// 'Screenshots', 'FAQ', then the other pages
     #[test]
     fn the_pages_of_the_website_are_in_order() {
@@ -499,13 +499,13 @@ mod tests {
         assert!(!read("docs/editing_levels.md").contains("made by hand"));
     }
 
-    /// Tests R4.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
+    /// Tests R5.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
     #[test]
     fn the_ardean_view_is_inspired_by_the_planiverse() {
         assert!(read("src/ardean_view.rs").contains("inspired by the book 'The Planiverse'"));
     }
 
-    /// Tests R15.17: Like the requirements, the documentation of the code shows the images
+    /// Tests R16.17: Like the requirements, the documentation of the code shows the images
     /// of the screens, the sprites and the maps of the levels
     #[test]
     fn the_code_documentation_shows_the_images_of_the_requirements() {
@@ -534,7 +534,7 @@ mod tests {
         }
     }
 
-    /// Tests R15.18: The documentation of the code has the same theme as the website,
+    /// Tests R16.18: The documentation of the code has the same theme as the website,
     /// with the readable font
     #[test]
     fn the_code_documentation_has_the_theme_of_the_website() {
@@ -545,7 +545,7 @@ mod tests {
         assert!(css.contains("design_tiles/ground.svg"));
     }
 
-    /// Tests R9.9: The requirements and the documentation of the code show which enemies
+    /// Tests R10.9: The requirements and the documentation of the code show which enemies
     /// are introduced at which level, in 'Table 1: which enemies are introduced at which level'
     #[test]
     fn a_table_shows_which_enemies_are_introduced_at_which_level() {
@@ -585,7 +585,7 @@ mod tests {
         }
     }
 
-    /// Tests R15.19: On the 'Documentation' page, every class, in the class diagrams and in the list
+    /// Tests R16.19: On the 'Documentation' page, every class, in the class diagrams and in the list
     /// below these, and every module, links to its documentation in the documentation of the code
     #[test]
     fn classes_and_modules_on_the_documentation_page_link_to_their_documentation() {
@@ -602,7 +602,7 @@ mod tests {
         assert!(page.contains(&format!("[`about`]({code}about/index.html)")));
     }
 
-    /// Tests R15.20: A page called 'Run-time speed profile' shows where the game spends its time
+    /// Tests R16.20: A page called 'Run-time speed profile' shows where the game spends its time
     /// while it is played: a flame graph, and how long a frame takes
     #[test]
     fn the_website_shows_a_run_time_speed_profile() {

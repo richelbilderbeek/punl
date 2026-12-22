@@ -65,7 +65,7 @@ mod tests {
         assert_eq!(texts, vec![ABOUT_TEXT.to_string()]);
     }
 
-    /// Tests R10.11: 'About' only shows information about the game, the URL to the website,
+    /// Tests R11.11: 'About' only shows information about the game, the URL to the website,
     /// the software license and how to return to the main menu screen
     #[test]
     fn about_shows_the_game_its_website_its_license_and_how_to_go_back() {
@@ -83,7 +83,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.11.1: 'About' shows the version of the game, as in `Cargo.toml`
+    /// Tests R11.11.1: 'About' shows the version of the game, as in `Cargo.toml`
     #[test]
     fn about_shows_the_version_of_the_game() {
         let version = env!("CARGO_PKG_VERSION");

@@ -412,7 +412,7 @@ mod tests {
     use super::*;
     use crate::test_utils::*;
 
-    /// Tests R7.6: The ground is shown as its outline only, not its insides:
+    /// Tests R8.6: The ground is shown as its outline only, not its insides:
     /// a ground block shows a line only at its sides where there is no ground next to it
     #[test]
     fn the_ground_is_shown_as_its_outline_only() {
@@ -460,7 +460,7 @@ mod tests {
         assert!(a >= Tile::ALL.len() - 1);
     }
 
-    /// Tests R8.5: There are only two power-ups: the Cross and the extra life.
+    /// Tests R9.5: There are only two power-ups: the Cross and the extra life.
     /// There is no fire flower and no star
     #[test]
     fn there_is_no_fire_flower_and_no_star() {
@@ -522,7 +522,7 @@ mod tests {
         color.red + color.green + color.blue
     }
 
-    /// Tests R7.1: Different tiles have different colors, to distinguish them
+    /// Tests R8.1: Different tiles have different colors, to distinguish them
     #[test]
     fn every_tile_has_its_own_colors() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -539,7 +539,7 @@ mod tests {
         assert_eq!(groups.len(), Tile::ALL.len() - 1);
     }
 
-    /// Tests R5.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
+    /// Tests R6.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
     #[test]
     fn horizontal_outlines_of_blocks_are_lighter() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -567,7 +567,7 @@ mod tests {
         }
     }
 
-    /// Tests R5.2: Every sprite and tile is only an outline, without lines inside it
+    /// Tests R6.2: Every sprite and tile is only an outline, without lines inside it
     #[test]
     fn every_tile_is_only_an_outline() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -591,7 +591,7 @@ mod tests {
         }
     }
 
-    /// Tests R2.14: The game runs without warnings
+    /// Tests R3.6: The game runs without warnings
     #[test]
     fn every_dashed_line_of_a_moving_outline_shows_a_dash() {
         // A dashed line that shows no dash gives a warning when it is drawn
@@ -704,7 +704,7 @@ mod tests {
         );
     }
 
-    /// Tests R2.7: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
+    /// Tests R2.4: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
     #[test]
     fn player_2_drabk_is_green_and_player_1_yendred_is_red() {
         let colors = |path: &str| -> Vec<Srgba> {
@@ -736,7 +736,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R5.4: The players and the items (the Cross, the fire flower, the star and the extra life)
+    /// Tests R6.4: The players and the items (the Cross, the fire flower, the star and the extra life)
     #[test]
     fn players_and_items_are_outlines_at_any_angle_darker_when_steeper() {
         for name in ["player_1", "player_2", "cross", "extra_life"] {
@@ -808,7 +808,7 @@ mod tests {
         }
     }
 
-    /// Tests R8.3: The Cross is the outline of a cross:
+    /// Tests R9.3: The Cross is the outline of a cross:
     /// a vertical and a horizontal bar that cross in the middle
     #[test]
     fn the_cross_is_two_bars_that_cross_in_the_middle() {
@@ -851,7 +851,7 @@ mod tests {
         assert_moved_along(&player, 0.5);
     }
 
-    /// Tests R9.1: Every enemy is an outline of lines at any angle and curves.
+    /// Tests R10.1: Every enemy is an outline of lines at any angle and curves.
     #[test]
     fn enemies_are_outlines_of_lines_at_any_angle() {
         for name in ENEMIES {
@@ -915,7 +915,7 @@ mod tests {
         attribute_values(svg, "id")
     }
 
-    /// Tests R11.5: In level design, with Tiled, the tiles show what they will be in the game
+    /// Tests R12.5: In level design, with Tiled, the tiles show what they will be in the game
     #[test]
     fn the_tileset_for_level_design_has_the_same_tiles_with_information_inside() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();

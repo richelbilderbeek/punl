@@ -141,7 +141,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.13: a `plant_enemy` lives in a `plant_enemy` block in the ground,
+    /// Tests R10.13: a `plant_enemy` lives in a `plant_enemy` block in the ground,
     /// between two regular ground blocks. It hides in the ground for 2 seconds,
     /// rises out of it in 1 second, stays up for 1 second, then goes back
     #[test]
@@ -186,7 +186,7 @@ mod tests {
         assert_eq!(plants_in(&level), vec![(3.5 * TILE_SIZE, 4.0 * TILE_SIZE)]);
     }
 
-    /// Tests R9.13.1: the outline of a `plant_enemy` never overlaps with its surroundings:
+    /// Tests R10.13.1: the outline of a `plant_enemy` never overlaps with its surroundings:
     /// the vertical lines of its block in the ground are at the sides of that block
     #[test]
     fn a_plant_does_not_overlap_with_the_lines_of_its_block() {

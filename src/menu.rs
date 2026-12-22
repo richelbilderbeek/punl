@@ -486,7 +486,7 @@ mod tests {
             .clone()
     }
 
-    /// Tests R10.5: With 'Start 1 player game', the menu shows the sprite of player 1
+    /// Tests R11.5: With 'Start 1 player game', the menu shows the sprite of player 1
     #[test]
     fn the_players_are_in_the_center_of_the_ardean_view_and_the_buttons_below_them() {
         let mut app = test_app();
@@ -530,7 +530,7 @@ mod tests {
         );
     }
 
-    /// Tests R10.2: The main menu has 'Start 1 player game', 'Controls', 'About' and 'Quit'
+    /// Tests R11.2: The main menu has 'Start 1 player game', 'Controls', 'About' and 'Quit'
     #[test]
     fn menu_has_start_about_quit() {
         let labels: Vec<_> = MenuItem::ALL.iter().map(|item| item.label()).collect();
@@ -562,7 +562,7 @@ mod tests {
         assert_eq!(count::<MenuButton>(&mut app), 4);
     }
 
-    /// Tests R13.1: All text in the game is only outlines of the letters
+    /// Tests R14.1: All text in the game is only outlines of the letters
     #[test]
     fn menu_text_is_outlined() {
         let mut app = test_app();
@@ -593,7 +593,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R10.4: Pressing the right arrow or '2' changes 'Start 1 player game' into
+    /// Tests R11.4: Pressing the right arrow or '2' changes 'Start 1 player game' into
     #[test]
     fn right_arrow_and_2_choose_a_2_player_game_left_arrow_and_1_a_1_player_game() {
         let mut app = test_app();
@@ -636,7 +636,7 @@ mod tests {
         assert_eq!(shown_players(&mut app), vec![1]);
     }
 
-    /// Tests R10.9: The first time the menu is shown, the text 'First time? Press' and an image of the F1 key flies over it
+    /// Tests R11.9: The first time the menu is shown, the text 'First time? Press' and an image of the F1 key flies over it
     #[test]
     fn the_first_menu_shows_a_flying_hint_to_press_f1() {
         let mut app = test_app();
@@ -689,7 +689,7 @@ mod tests {
         app.world().resource::<Menu>().selected()
     }
 
-    /// Tests R10.3: In the main menu, the first letter of every item is an image of its key,
+    /// Tests R11.3: In the main menu, the first letter of every item is an image of its key,
     #[test]
     fn the_first_letter_of_every_menu_item_is_an_image_of_its_key() {
         let mut app = test_app();
@@ -773,7 +773,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.6: 'Start 1 player game' and 'Start 2 player game' start a game at level 1,
+    /// Tests R11.6: 'Start 1 player game' and 'Start 2 player game' start a game at level 1,
     #[test]
     fn start_shows_the_start_level_screen() {
         let mut app = test_app();
@@ -781,7 +781,7 @@ mod tests {
         assert_eq!(state(&app), AppState::LevelStart);
     }
 
-    /// Tests R10.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
+    /// Tests R11.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
     #[test]
     fn controls_shows_the_controls_screen() {
         let mut app = test_app();
@@ -802,7 +802,7 @@ mod tests {
         assert_eq!(state(&app), AppState::About);
     }
 
-    /// Tests R10.8: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
+    /// Tests R11.8: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
     #[test]
     fn letter_keys_activate_menu_items() {
         let mut app = test_app();
@@ -823,7 +823,7 @@ mod tests {
         assert_eq!(app.should_exit(), Some(AppExit::Success));
     }
 
-    /// Tests R10.7: 'Quit' quits the game
+    /// Tests R11.7: 'Quit' quits the game
     #[test]
     fn quit_quits_the_game() {
         let mut app = test_app();
