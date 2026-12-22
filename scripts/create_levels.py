@@ -845,8 +845,14 @@ def put_question_blocks_up(level, rng):
     ]
     rng.shuffle(places)
     kinds = [POWER_UP_BLOCK_UP, rng.choice([QUESTION_UP, EXTRA_LIFE_BLOCK_UP])]
-    for (column, row), kind in zip(places, kinds):
-        level.set(column, row, kind)
+    # Always between two regular ground blocks, also after another one has been put
+    for kind in kinds:
+        for column, row in places:
+            if level.get(column - 1, row) in (GROUND, HARD_BLOCK) and \
+                    level.get(column + 1, row) in (GROUND, HARD_BLOCK) and \
+                    level.get(column, row) in (GROUND, HARD_BLOCK):
+                level.set(column, row, kind)
+                break
 
 
 def without_bricks_and_hard_blocks(level):

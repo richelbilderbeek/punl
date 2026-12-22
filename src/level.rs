@@ -1020,6 +1020,17 @@ mod tests {
                 }
             }
         }
+        // The ground around it shows no lines at its sides
+        let mut level = Level::new(5, 3);
+        for column in 0..5 {
+            level.set_tile(column, 1, Tile::Ground);
+            level.set_tile(column, 2, Tile::Ground);
+        }
+        level.set_tile(2, 1, Tile::QuestionUp);
+        let edges = |column: i32, row: i32| crate::assets::ground_edges(&level, column, row);
+        assert!(!edges(1, 1).right);
+        assert!(!edges(3, 1).left);
+        assert!(!edges(2, 2).top);
     }
 
     /// Tests R7.2.6: every level has question blocks of the second kind, in its ground

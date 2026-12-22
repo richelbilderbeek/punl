@@ -36,7 +36,7 @@ BLOCK_HORIZONTAL = "M1 1 L15 1 M1 15 L15 15"
 QUESTION_HORIZONTAL = "M1 4 Q1 1 4 1 L12 1 Q15 1 15 4 M1 12 Q1 15 4 15 L12 15 Q15 15 15 12"
 QUESTION_VERTICAL = "M1 4 L1 12 M15 4 L15 12"
 # A question block that the player triggers by pressing Down on it has a peak at its top
-QUESTION_UP_HORIZONTAL = "M1 4 Q1 1 4 1 L6 1 L8 -0.5 L10 1 L12 1 Q15 1 15 4 M1 12 Q1 15 4 15 L12 15 Q15 15 15 12"
+QUESTION_UP_HORIZONTAL = "M0 1 L6 1 L8 -0.5 L10 1 L16 1"
 BLOCK_VERTICAL = "M1 1 L1 15 M15 1 L15 15"
 
 # Must be in the same order as `Tile::ALL` in `src/level.rs`, without `Tile::Empty`.
@@ -102,8 +102,10 @@ TILES.extend([
 # A cannon block that points to the right, in the lighter color of a bullet_enemy
 TILES.append(("bullet_enemy_right", OUTLINES["bullet_enemy"][1], segments("cannon_right")))
 # The question blocks that the player triggers by pressing Down on them
+# These are in the ground: only their top line shows, the rest is hidden from the 2D view
 TILES.extend(
-    (name, color, outline(color, QUESTION_UP_HORIZONTAL, QUESTION_VERTICAL))
+    (name, color, f'<path class="horizontal" stroke="{lighter(color)}" stroke-linecap="butt" '
+                  f'd="{QUESTION_UP_HORIZONTAL}"/>')
     for name, color in (
         ("question_up", "#d09c00"),
         ("power_up_block_up", "#d0a000"),

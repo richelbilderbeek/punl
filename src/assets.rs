@@ -288,7 +288,11 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
         if column < 0 || column >= width || row >= height {
             return true;
         }
-        level.tile(column, row) == Tile::Ground
+        // A question block in the ground is part of the ground
+        matches!(
+            level.tile(column, row),
+            Tile::Ground | Tile::QuestionUp | Tile::PowerUpBlockUp | Tile::ExtraLifeBlockUp
+        )
     };
     GroundEdges {
         top: !ground(column, row - 1),
