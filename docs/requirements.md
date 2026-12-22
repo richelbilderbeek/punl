@@ -269,7 +269,7 @@ Table 1: which enemies are introduced at which level
       A walker enemy stabs with its spikes: a spike at the back or front stabs horizontally,
       a spike in the center stabs upwards. The player that touches a spike is hurt.
       A walker enemy that does not stab upwards can be jumped on
-    - [ ] R9.11.3: all red parts of a walker enemy are of the same red, not lighter or darker
+    - [x] R9.11.3: all red parts of a walker enemy are of the same red, not lighter or darker
 - [x] R9.12: The types of walker enemies, by their spikes:
     - [x] R9.12.1: the harmless_walker has no spikes. It does not harm the player
     - [x] R9.12.2: the forward_walker only has a spike at its front, that stabs forwards
@@ -278,7 +278,7 @@ Table 1: which enemies are introduced at which level
     - [x] R9.12.4: the upwards_walker only has a spike in its center, that stabs upwards
     - [x] R9.12.5: the aggressive_walker has all three spikes,
       and stabs horizontally and upwards
-    - [ ] R9.12.6: the aggressive_walker has a red underside
+    - [x] R9.12.6: the aggressive_walker has a red underside
 
 ### plant_enemy
 

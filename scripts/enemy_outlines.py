@@ -78,7 +78,8 @@ WALKER_SPIKES = {
 }
 # The colors of a compartment without a spike (green) and with one (red): darker and lighter
 WALKER_GREEN = ("#108a10", "#30c030")
-WALKER_RED = ("#b01818", "#e04040")
+# All red parts are of the same red
+WALKER_RED = ("#d01818", "#d01818")
 # The middle of the flat side, and the radius of the half circle
 WALKER_CENTER = (8.0, 7.75)
 WALKER_RADIUS = 7.25
@@ -115,8 +116,8 @@ def walker_colors(name, start, end):
     back, center, front = WALKER_SPIKES[name]
     middle = ((start[0] + end[0]) / 2 - WALKER_CENTER[0], WALKER_CENTER[1] - (start[1] + end[1]) / 2)
     if middle[1] < 0.01:
-        # The flat side at its bottom
-        return WALKER_GREEN
+        # The flat side at its bottom: red for a walker with all spikes
+        return WALKER_RED if back and center and front else WALKER_GREEN
     angle = math.degrees(math.atan2(middle[1], middle[0]))
     spike = front if angle > 120 else center if angle > 60 else back
     return WALKER_RED if spike else WALKER_GREEN
@@ -251,7 +252,8 @@ def track(name):
     distance = 0.0
     for start, end in zip(corners, corners[1:] + corners[:1]):
         color = line_color(name, start, end)
-        dash_color = mix(color, "#ffffff", 0.45)
+        # The red of a walker enemy stays the same red
+        dash_color = color if color == WALKER_RED[0] else mix(color, "#ffffff", 0.45)
         paths.append(
             f'<path class="track" stroke="{dash_color}" stroke-dasharray="{TRACK_DASH} {TRACK_DASH}" '
             f'stroke-dashoffset="{number(distance % (2 * TRACK_DASH))}" '
