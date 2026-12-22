@@ -2007,6 +2007,34 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
+    /// Tests R8.11: When a player finishes a level with thick skin, the player starts the next level
+    /// with thick skin too
+    #[test]
+    fn thick_skin_stays_into_the_next_level() {
+        let mut app = play(&level_with_finish());
+        let player = player_body(&mut app);
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
+        app.update();
+        assert_eq!(count::<ThickSkin>(&mut app), 1);
+        app.world_mut().insert_resource(LevelCleared::new());
+        for _ in 0..((LEVEL_CLEARED_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(state(&app), AppState::LevelStart);
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        assert_eq!(count::<ThickSkin>(&mut app), 1);
+        // Also when skipping a level, in developer mode
+        press(&mut app, KeyCode::F4);
+        app.update();
+        app.update();
+        assert_eq!(count::<ThickSkin>(&mut app), 1);
+        // After dying, the player has no thick skin anymore
+        let mut players = app.world().resource::<Players>().clone();
+        players.die();
+        assert!(!players.thick_skin[players.current]);
+    }
+
     /// Tests R8.10: The player can push a walker enemy, by walking against a side of it without
     /// a spike. This way, the player can push a walker enemy into a lower area.
     /// A walker enemy that falls into lava dies

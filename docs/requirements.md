@@ -141,6 +141,8 @@ Developer mode is for the developers of the game, to test it.
   The only exception is when an enemy stabs the player with a spike
 - [x] R8.10: The player can push a walker enemy, by walking against a side of it without a spike.
   This way, the player can push a walker enemy into a lower area. A walker enemy that falls into lava dies
+- [ ] R8.11: When a player finishes a level with thick skin, the player starts the next level
+  with thick skin too
 
 ## 9. Blocks
 
