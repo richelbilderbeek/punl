@@ -800,7 +800,6 @@ mod tests {
         }
     }
 
-
     /// Tests R8.3: The Cross is the outline of a cross:
     /// a vertical and a horizontal bar that cross in the middle
     #[test]

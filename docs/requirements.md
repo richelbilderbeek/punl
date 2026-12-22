@@ -135,7 +135,7 @@ The requirements of these requirements.
 
 ![question](sprites/tiles/question.svg){ width="48" } ![question](sprites/design_tiles/question.svg){ width="48" } ![power_up_block](sprites/tiles/power_up_block.svg){ width="48" } ![power_up_block](sprites/design_tiles/power_up_block.svg){ width="48" } ![extra_life_block](sprites/tiles/extra_life_block.svg){ width="48" } ![extra_life_block](sprites/design_tiles/extra_life_block.svg){ width="48" }
 
-- [ ] R7.2: A question block, when bumped from below, does one of three things.
+- [x] R7.2: A question block, when bumped from below, does one of three things.
   Level 1 has blocks that do each of these, all of the second kind, in the ground:
     - [x] R7.2.1: turn into a ground block
     - [x] R7.2.2: create a Cross
@@ -175,7 +175,7 @@ The requirements of these requirements.
   The sides of the level and what is below the level count as ground
     - [x] R7.8.1: The horizontal lines of the ground are white, its vertical lines are grey
 - [x] R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead
-- [ ] R7.10: There are no blocks that float in the air, and there are no balloons
+- [x] R7.10: There are no blocks that float in the air, and there are no balloons
 
 
 ## 8. Power-ups
@@ -462,9 +462,9 @@ The maps of all levels, from level 1 at the top:
   This tileset for level design is `tileset_design.svg`; the game itself only uses outlines
 - [x] R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
-- [ ] R11.7: Levels never have free-floating ceilings, nor blocks that float in the air:
+- [x] R11.7: Levels never have free-floating ceilings, nor blocks that float in the air:
   every block is connected to the bottom of the level by other blocks
-- [ ] R11.8: Each level has at least 6 Cross power-ups and 1 extra life,
+- [x] R11.8: Each level has at least 6 Cross power-ups and 1 extra life,
   in question blocks of the second kind, in its ground
 - [x] R11.12: The left side of a gap is never higher than its right side,
   so that players can see the gaps. A gap is a stretch of columns without any blocks

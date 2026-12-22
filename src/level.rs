@@ -24,7 +24,6 @@
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_left.svg" alt="enemy_pipe_left" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/enemy_pipe_right.svg" alt="enemy_pipe_right" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_right.svg" alt="enemy_pipe_right" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balloon.svg" alt="balloon" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/level_maps.svg" alt="The maps of all levels" width="100%">
 
 use std::path::Path;
@@ -54,10 +53,6 @@ pub enum Tile {
     FloatingEnemy,
     LavaBallEnemy,
     BossEnemy,
-    /// The top half of a balloon, that holds a block in the air
-    BalloonTop,
-    /// The bottom half of a balloon, with its rope, right above the block it holds
-    BalloonBottom,
     /// A question block that the player triggers by pressing Down on it: its item appears above it
     QuestionUp,
     /// As a power-up block, but triggered by pressing Down on it
@@ -72,7 +67,7 @@ pub enum Tile {
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 28] = [
+    pub const ALL: [Tile; 26] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -92,8 +87,6 @@ impl Tile {
         Tile::FloatingEnemy,
         Tile::LavaBallEnemy,
         Tile::BossEnemy,
-        Tile::BalloonTop,
-        Tile::BalloonBottom,
         Tile::QuestionUp,
         Tile::PowerUpBlockUp,
         Tile::ExtraLifeBlockUp,
@@ -172,8 +165,6 @@ impl Tile {
             Tile::FloatingEnemy => "floating_enemy",
             Tile::LavaBallEnemy => "lava_ball_enemy",
             Tile::BossEnemy => "boss_enemy",
-            Tile::BalloonTop => "balloon top",
-            Tile::BalloonBottom => "balloon bottom",
             Tile::QuestionUp => "question_up",
             Tile::PowerUpBlockUp => "power_up_block_up",
             Tile::ExtraLifeBlockUp => "extra_life_block_up",
@@ -422,7 +413,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 28);
+        assert_eq!(Tile::ALL.len(), 26);
     }
 
     #[test]
@@ -711,7 +702,7 @@ mod tests {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             assert!(!level.find(Tile::WalkEnemy).is_empty(), "level {number}");
-            assert!(!level.find(Tile::Question).is_empty(), "level {number}");
+            assert!(!level.find(Tile::QuestionUp).is_empty(), "level {number}");
         }
         // All enemies are in the levels
         let tiles = crate::enemies::EnemyKind::ALL
@@ -739,7 +730,10 @@ mod tests {
     fn every_level_has_enough_power_ups() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
-            assert!(level.find(Tile::PowerUpBlockUp).len() >= 6, "level {number}");
+            assert!(
+                level.find(Tile::PowerUpBlockUp).len() >= 6,
+                "level {number}"
+            );
             assert!(
                 !level.find(Tile::ExtraLifeBlockUp).is_empty(),
                 "level {number}"
@@ -818,7 +812,6 @@ mod tests {
             assert_eq!(total, 20 + 5 * (number - 1), "level {number}");
         }
     }
-
 
     /// The blocks of a level that are not connected to the bottom of the level by other blocks
     fn floating_blocks(level: &Level) -> Vec<(i32, i32)> {
@@ -1054,9 +1047,6 @@ mod tests {
         }
     }
 
-
-
-
     /// Tests R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
     #[test]
     fn saved_levels_use_the_tileset_for_level_design() {
@@ -1083,7 +1073,11 @@ mod tests {
     #[test]
     fn level_1_has_blocks_that_do_each_of_the_three_things() {
         let level = Level::load(level_path(1)).unwrap();
-        for tile in [Tile::QuestionUp, Tile::PowerUpBlockUp, Tile::ExtraLifeBlockUp] {
+        for tile in [
+            Tile::QuestionUp,
+            Tile::PowerUpBlockUp,
+            Tile::ExtraLifeBlockUp,
+        ] {
             assert_ne!(level.find(tile), [] as [(usize, usize); 0], "{tile:?}");
         }
     }

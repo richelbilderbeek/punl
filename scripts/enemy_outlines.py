@@ -65,11 +65,6 @@ OUTLINES.update({
         False),
     # A balloon, two blocks high and one block wide, with a rope at the bottom.
     # It will hold blocks in the air
-    "balloon": ("#c03060", "#ff6090", 16, 32,
-        "M8 1 C12.5 1 15 4.5 15 9.5 C15 15 11.5 19.5 9 21 L9.8 22.5 L8.6 22.5 Q9.6 25 8.6 27 "
-        "Q7.8 29 8.6 31 L7.6 31 Q6.8 29 7.6 27 Q8.6 25 7.6 22.5 L6.2 22.5 L7 21 "
-        "C4.5 19.5 1 15 1 9.5 C1 4.5 3.5 1 8 1 Z",
-        False),
 })
 # The walker enemies: half a circle, with the flat side at its bottom, facing to the left.
 # Three compartments, like pie pieces: at the front (left), in the center and at the back (right).

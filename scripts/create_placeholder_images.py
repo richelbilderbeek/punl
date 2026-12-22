@@ -85,12 +85,6 @@ ENEMY_TILES = [
 
 TILES.extend((name, OUTLINES[name][0], tile_shapes(name)) for name in ENEMY_TILES)
 
-# A balloon, that holds a block in the air, is two tiles: its top half and its bottom half,
-# with the rope. Each tile shows its half of the balloon sprite. The bottom half has the lighter color
-TILES.extend([
-    ("balloon_top", OUTLINES["balloon"][0], segments("balloon")),
-    ("balloon_bottom", OUTLINES["balloon"][1], segments("balloon", 1.0, (0.0, -16.0))),
-])
 # The question blocks that the player triggers by pressing Down on them
 # These are in the ground: only their top line shows, the rest is hidden from the 2D view
 TILES.extend(
