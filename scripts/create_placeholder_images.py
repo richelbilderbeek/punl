@@ -113,8 +113,9 @@ TILES.extend(
 )
 # A closed door, in the ground, that marks a house: two blocks wide, white.
 # Only its top shows: a horizontal stairs, folded flat, and the closed door itself
-CLOSED_DOOR_STAIRS = "M0 1 L16 1 M1 1 L3 3 M5 1 L7 3 M9 1 L11 3 M13 1 L15 3"
-CLOSED_DOOR = "M0 1 L16 1 M0 3 L16 3 M1 1 L1 3 M15 1 L15 3"
+# No line at its top, so that it does not look as if there is ground on top of it
+CLOSED_DOOR_STAIRS = "M1 1 L3 3 M5 1 L7 3 M9 1 L11 3 M13 1 L15 3"
+CLOSED_DOOR = "M1 1 L1 3 L15 3 L15 1"
 TILES.extend([
     ("closed_door_stairs", "#f4f4f4",
      f'<path class="horizontal" stroke="#ffffff" stroke-linecap="butt" d="{CLOSED_DOOR_STAIRS}"/>'),

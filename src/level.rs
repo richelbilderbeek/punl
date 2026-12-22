@@ -1345,7 +1345,13 @@ mod tests {
                 .find(|line| line.contains(&format!(r#"id="{name}""#)))
                 .unwrap();
             // No line at its top
-            let path = group.split(r#" d=""#).nth(1).unwrap().split('"').next().unwrap();
+            let path = group
+                .split(r#" d=""#)
+                .nth(1)
+                .unwrap()
+                .split('"')
+                .next()
+                .unwrap();
             for part in path.split('M').skip(1) {
                 let numbers: Vec<f32> = part
                     .split(|c: char| c.is_ascii_alphabetic() || c.is_whitespace())
