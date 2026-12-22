@@ -148,6 +148,7 @@ pub fn stands_on(level: &Level, body: &Body, kind: crate::level::Tile) -> bool {
 }
 
 /// The buttons the player presses: each is pressed or not
+#[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Controls {
     pub left: bool,
