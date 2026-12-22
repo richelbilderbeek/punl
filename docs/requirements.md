@@ -269,7 +269,7 @@ Table 1: which enemies are introduced at which level
 ![walk_enemy](sprites/walk_enemy.svg){ width="48" }
 
 - [x] R9.11: a walk_enemy walks. It can be jumped on
-    - [ ] R9.11.1: a walk_enemy is the outline of half a circle,
+    - [x] R9.11.1: a walk_enemy is the outline of half a circle,
       with the flat side at its bottom
 
 ### shell_enemy

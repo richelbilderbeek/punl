@@ -25,8 +25,9 @@ TRACK_DASH = 6
 
 # name: (darker color, lighter color, width, height, outline, walks)
 OUTLINES = {
-    "walk_enemy": ("#6018a0", "#9030d0", 16, 16,
-        "M4 12 Q1 9 2 5 Q3 1 8 1 Q12 1 13 4 L15 2.5 L14.5 7 Q14 11 12 12 L12.5 15 L10 15 L10 12.5 L7 12.5 L7 15 L4.5 15 Z",
+    # Half a circle, with the flat side at its bottom
+    "walk_enemy": ("#6018a0", "#9030d0", 16, 8,
+        "M0.75 7.75 C0.75 3.75 4 0.5 8 0.5 C12 0.5 15.25 3.75 15.25 7.75 Z",
         True),
     "shell_enemy": ("#2a8a2a", "#40b040", 16, 16,
         "M1 6 Q1 2 4 2 Q6.5 2 6.5 5 L6.5 7 Q8 3 12 4 Q15.5 5 15 11 L14 12 L13 15 L10 15 L10 13 "

@@ -465,7 +465,11 @@ pub fn spawn_level(
             ChildOf(regular_view),
             WalkEnemy { direction: -1.0 },
             crate::enemies::MovingOutline::default(),
-            Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
+            // Half a circle: as wide as a tile, half as high, on the bottom of its tile
+            Body::new(
+                tile_center(&level, column, row) - Vec2::Y * TILE_SIZE / 4.0,
+                Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
+            ),
             sprite_of(&assets.walk_enemy),
             Transform::from_translation(tile_center(&level, column, row).extend(1.0)),
         ));
