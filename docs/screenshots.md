@@ -5,6 +5,28 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-22: version 0.17: water for the balat_srar, a one-block finish wall, bouncing off enemies
+
+Changes:
+
+- 9 levels of 200 blocks wide, with connected ground: lower areas hold lava or water
+- The balat_srar floats completely submerged in water, three blocks deep
+- The lava ball enemy, the pipes, the boss and its fire are removed
+- The wall of finish blocks at the end of a level is one block wide, and touching it clears the level
+- Levels go up to Dahl Radam in the first half, and down in the last half, without a staircase at the end
+- The player bounces off enemies, unless stabbed by a spike
+- A question block with a Cross is not opened by a player that already has thick skin
+- Question blocks in the ground are a simple dark-yellow line
+- The menu levels have their ground at the bottom of the screen; the character sees 13 blocks far
+- The About screen shows the version of the game, without the story
+
+![Two balat_srars submerged in water in level 4](screenshots/2026-12-22_release_0_17/level_4_column_131.png)
+![The wall of finish blocks at the end of level 1](screenshots/2026-12-22_release_0_17/level_1_column_192.png)
+![A plant_enemy in the ground and a lava area in level 2](screenshots/2026-12-22_release_0_17/level_2_column_60.png)
+![A player with thick skin, next to a Cross and an extra life](screenshots/2026-12-22_release_0_17/items.png)
+![The menu in debug mode](screenshots/2026-12-22_release_0_17/menu_enter.png)
+![The About screen](screenshots/2026-12-22_release_0_17/about.png)
+
 ## 2026-12-22: walker enemies with spikes, the floating enemy and the Cross
 
 Changes:

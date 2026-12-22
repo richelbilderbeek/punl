@@ -5297,7 +5297,7 @@ dependencies = [
 
 [[package]]
 name = "super_ardean_brothers"
-version = "0.16.0"
+version = "0.17.0"
 dependencies = [
  "bevy",
  "getrandom",
