@@ -5,6 +5,20 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-22: question blocks that open upwards, no bricks, no star, enemy sounds
+
+Changes:
+
+- A second kind of question block lies in the ground: stand on it and press Down to open it
+- Brick blocks and hard blocks are replaced by ground blocks
+- The fire flower, its fire balls and the star are removed
+- Bullets break on blocks and on other sprites, and clouds bounce into each other
+- Every kind of enemy makes its own sound: the closer, the louder
+
+![Question blocks that open upwards, in level 1](screenshots/2026-12-22_release_0_15/level_1_column_66.png)
+![A cannon block that points to the left, in level 11](screenshots/2026-12-22_release_0_15/level_11_column_32.png)
+![A big player next to a Magic Mushroom and an extra life](screenshots/2026-12-22_release_0_15/items.png)
+
 ## 2026-12-22: ground outlines, cannon blocks, swinging fire bars and more
 
 Changes:
