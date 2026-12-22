@@ -63,7 +63,7 @@ WALKERS = [WALK_ENEMY, FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRES
 
 # The columns where the player starts, and where the wall of finish blocks starts
 START_COLUMN = 3
-FINISH_COLUMN = WIDTH - 3
+FINISH_COLUMN = WIDTH - 1
 # The lowest and the highest row of the top of the ground
 LOW, HIGH = 12, 6
 # How much higher or lower the finish is than the start, in the first and last half of the levels
