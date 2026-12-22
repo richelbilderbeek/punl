@@ -523,4 +523,50 @@ mod tests {
         assert!(css.contains("Helvetica Neue"));
         assert!(css.contains("design_tiles/ground.svg"));
     }
+
+    /// Tests R13.26: The requirements and the documentation of the code show which enemies
+    /// are introduced at which level, in 'Table 1: which enemies are introduced at which level'
+    #[test]
+    fn a_table_shows_which_enemies_are_introduced_at_which_level() {
+        let enemies = [
+            "walk",
+            "plant",
+            "shell",
+            "beetle",
+            "flying_shell",
+            "spike",
+            "fish",
+            "squid",
+            "bullet",
+            "lava_ball",
+            "fire_bar",
+            "hammer",
+            "cloud",
+            "boss",
+        ];
+        let caption = "Table 1: which enemies are introduced at which level";
+        let header = "| Level | Enemy name | Enemy sprite |";
+        let url = "https://richelbilderbeek.github.io/super_ardean_brothers/";
+        for (text, prefix, site) in [
+            (read("docs/requirements.md"), "", ""),
+            (read("src/enemies.rs"), "//! ", url),
+        ] {
+            assert!(text.contains(caption));
+            assert!(text.contains(&format!("{prefix}{header}")));
+            for level in 1..=16 {
+                let row = match enemies.get(level - 1) {
+                    Some(enemy) => {
+                        let name = format!("{} enemy", enemy.replace('_', " "));
+                        let name = name[..1].to_uppercase() + &name[1..];
+                        let sprite = format!("{site}sprites/{enemy}_enemy.svg");
+                        format!(
+                            "{prefix}| {level} | [{name}]({sprite}) | [<img src=\"{sprite}\" alt=\"{enemy}_enemy\" width=\"48\">]({sprite}) |"
+                        )
+                    }
+                    None => format!("{prefix}| {level} |  |  |"),
+                };
+                assert!(text.contains(&row), "{row}");
+            }
+        }
+    }
 }

@@ -2708,7 +2708,12 @@ mod tests {
             .single(app.world())
             .unwrap();
         let exposed = plant(&mut app).exposed(plant_body.position.x).unwrap();
-        spawn_fire_ball(&mut app.world_mut().commands(), &assets, exposed.position, 1.0);
+        spawn_fire_ball(
+            &mut app.world_mut().commands(),
+            &assets,
+            exposed.position,
+            1.0,
+        );
         let shell_position = Vec2::new(25.5 * TILE_SIZE, 12.5 * TILE_SIZE);
         let shell = crate::enemies::spawn_enemy(
             &mut app.world_mut().commands(),
@@ -2716,7 +2721,12 @@ mod tests {
             crate::enemies::EnemyKind::Shell,
             shell_position,
         );
-        spawn_fire_ball(&mut app.world_mut().commands(), &assets, shell_position, 1.0);
+        spawn_fire_ball(
+            &mut app.world_mut().commands(),
+            &assets,
+            shell_position,
+            1.0,
+        );
         app.world_mut().flush();
         app.update();
         assert_eq!(count::<PlantEnemy>(&mut app), 0);

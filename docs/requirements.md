@@ -250,6 +250,10 @@ The requirements of these requirements.
 - [x] R13.8: In the levels that cannot introduce a new type of enemy anymore
   (level 15 and higher, as there are only 14 types of enemies), use random amounts of each enemy
 - [x] R13.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
+- [ ] R13.26: The requirements and the documentation of the code show which enemies are introduced
+  at which level, in 'Table 1: which enemies are introduced at which level',
+  with the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite).
+  For levels that introduce no new enemy, 'Enemy name' and 'Enemy sprite' are empty
 
 ### walk_enemy
 
