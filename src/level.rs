@@ -1047,6 +1047,17 @@ mod tests {
         }
     }
 
+    /// Tests R11.10.1: like all regular levels, the levels behind the menu screens have no ceiling
+    #[test]
+    fn menu_levels_have_no_ceiling() {
+        for name in MENU_LEVELS {
+            let level = Level::load(menu_level_path(name)).unwrap();
+            for column in 1..level.width() as i32 - 1 {
+                assert!(!level.tile(column, 0).is_solid(), "{name}, column {column}");
+            }
+        }
+    }
+
     /// Tests R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
     #[test]
     fn saved_levels_use_the_tileset_for_level_design() {

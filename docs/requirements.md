@@ -472,6 +472,7 @@ The maps of all levels, from level 1 at the top:
   as the other levels: no brick blocks and no hard blocks, no floating blocks,
   question blocks of the second kind in the ground,
   and gaps that are never higher at their left side
+    - [x] R11.10.1: like all regular levels, the levels behind the menu screens have no ceiling
 
 ## 12. Music and sound
 
