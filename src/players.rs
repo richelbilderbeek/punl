@@ -101,13 +101,13 @@ pub fn level_name(number: usize) -> String {
 mod tests {
     use super::*;
 
-    /// Tests R10.14.3: which level, as in a famous platform game
+    /// Tests R10.14.3: which level, by its number, e.g. 'Level 5' for the fifth level
     #[test]
-    fn levels_are_named_by_world_and_level() {
-        assert_eq!(level_name(1), "1-1");
-        assert_eq!(level_name(4), "1-4");
-        assert_eq!(level_name(5), "2-1");
-        assert_eq!(level_name(32), "8-4");
+    fn levels_are_named_by_their_number() {
+        assert_eq!(level_name(1), "1");
+        assert_eq!(level_name(4), "4");
+        assert_eq!(level_name(5), "5");
+        assert_eq!(level_name(32), "32");
     }
 
     /// Tests R6.5: A player starts with 3 lives

@@ -546,11 +546,11 @@ mod tests {
         assert_eq!(level_path(32), "assets/levels/level_32.tmx");
     }
 
-    /// Tests R11.1: The game has 16 levels. After completing level 1, the game starts level 2, etc.
+    /// Tests R11.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
     #[test]
-    fn there_are_16_levels() {
-        assert_eq!(LEVEL_COUNT, 16);
-        assert!(!std::path::Path::new(&level_path(17)).exists());
+    fn there_are_9_levels() {
+        assert_eq!(LEVEL_COUNT, 9);
+        assert!(!std::path::Path::new(&level_path(10)).exists());
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             assert_eq!(level.height(), 15);

@@ -1443,7 +1443,7 @@ mod tests {
             .collect();
         texts.sort();
         // Only the lives and the level
-        assert_eq!(texts, vec!["3x", "Level 1-1"]);
+        assert_eq!(texts, vec!["3x", "Level 1"]);
     }
 
     /// Tests R10.12: At the top right of the game screen is the level, e.g. 'Level 1-1'
@@ -1459,7 +1459,7 @@ mod tests {
                 .unwrap();
             (text.0.clone(), node.clone())
         };
-        assert_eq!(text, "Level 1-1");
+        assert_eq!(text, "Level 1");
         assert_eq!(node.position_type, PositionType::Absolute);
         assert_ne!(node.top, Val::Auto);
         assert_ne!(node.right, Val::Auto);

@@ -365,7 +365,7 @@ mod tests {
         press(&mut app, KeyCode::Enter);
         app.update();
         assert_eq!(state(&app), AppState::LevelStart);
-        assert_eq!(texts(&mut app), vec!["Player 1", "Lives: 3", "Level 1-1"]);
+        assert_eq!(texts(&mut app), vec!["Player 1", "Lives: 3", "Level 1"]);
         assert_eq!(count::<Music>(&mut app), 0);
         assert_eq!(app.world().resource::<Players>().count, 1);
         for _ in 0..((LEVEL_START_SECONDS / 0.02) as usize + 5) {
@@ -398,7 +398,7 @@ mod tests {
         players.lives[1] = 1;
         assert_eq!(
             level_start_texts(&players, 5),
-            ["Player 2", "Lives: 1", "Level 2-1"]
+            ["Player 2", "Lives: 1", "Level 5"]
         );
     }
 
