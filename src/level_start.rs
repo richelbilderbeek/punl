@@ -444,10 +444,10 @@ mod tests {
     #[test]
     fn the_new_type_of_enemy_is_shown_at_the_top_right() {
         for (level, sprite) in [
-            (1, Some("sprites/walk_enemy.svg")),
+            (1, Some("sprites/harmless_walker.svg")),
             (2, Some("sprites/plant_enemy.svg")),
             (8, Some("sprites/boss_enemy.svg")),
-            (9, None),
+            (10, None),
         ] {
             let mut app = start_level(level);
             let shown: Vec<(String, Node)> = app

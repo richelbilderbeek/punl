@@ -50,7 +50,7 @@ TILES = [
     ("pipe_left", "#00a800", outline("#00a800", None, "M3 0 L3 16")),
     ("pipe_right", "#007850", outline("#007850", None, "M13 0 L13 16")),
     ("player_start", OUTLINES["player_start"][0], tile_shapes("player_start")),
-    ("walk_enemy", OUTLINES["walk_enemy"][0], tile_shapes("walk_enemy")),
+    ("harmless_walker", OUTLINES["harmless_walker"][0], tile_shapes("harmless_walker")),
     ("finish", "#d8d8d8", outline("#d8d8d8", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
     # Question blocks with something in them look almost the same as a question block
     ("power_up_block", "#e0b400", outline("#e0b400", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
@@ -80,9 +80,7 @@ def group(color, shapes, x=0, name=None):
 
 # The enemies that can be put in a level have a tile in the tileset, that marks where they start
 ENEMY_TILES = [
-    "spike_enemy",
-    "fish_enemy", "squid_enemy", "lava_ball_enemy",
-    "cloud_enemy", "boss_enemy",
+    "squid_enemy", "lava_ball_enemy", "boss_enemy",
 ]
 
 TILES.extend((name, OUTLINES[name][0], tile_shapes(name)) for name in ENEMY_TILES)
@@ -103,6 +101,11 @@ TILES.extend(
         ("power_up_block_up", "#d0a000"),
         ("extra_life_block_up", "#d0a800"),
     )
+)
+# The walker enemies with spikes
+TILES.extend(
+    (name, OUTLINES[name][0], tile_shapes(name))
+    for name in ["forward_walker", "horizontal_walker", "upwards_walker", "aggressive_walker"]
 )
 
 

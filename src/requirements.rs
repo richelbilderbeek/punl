@@ -567,14 +567,15 @@ mod tests {
     #[test]
     fn a_table_shows_which_enemies_are_introduced_at_which_level() {
         let enemies = [
-            "walk",
-            "plant",
-            "spike",
-            "fish",
-            "squid",
-            "lava_ball",
-            "cloud",
-            "boss",
+            "harmless_walker",
+            "plant_enemy",
+            "forward_walker",
+            "lava_ball_enemy",
+            "horizontal_walker",
+            "squid_enemy",
+            "upwards_walker",
+            "boss_enemy",
+            "aggressive_walker",
         ];
         let caption = "Table 1: which enemies are introduced at which level";
         let header = "| Level | Enemy name | Enemy sprite |";
@@ -588,11 +589,11 @@ mod tests {
             for level in 1..=16 {
                 let row = match enemies.get(level - 1) {
                     Some(enemy) => {
-                        let name = format!("{} enemy", enemy.replace('_', " "));
+                        let name = enemy.replace('_', " ");
                         let name = name[..1].to_uppercase() + &name[1..];
-                        let sprite = format!("{site}sprites/{enemy}_enemy.svg");
+                        let sprite = format!("{site}sprites/{enemy}.svg");
                         format!(
-                            "{prefix}| {level} | [{name}]({sprite}) | [<img src=\"{sprite}\" alt=\"{enemy}_enemy\" width=\"48\">]({sprite}) |"
+                            "{prefix}| {level} | [{name}]({sprite}) | [<img src=\"{sprite}\" alt=\"{enemy}\" width=\"48\">]({sprite}) |"
                         )
                     }
                     None => format!("{prefix}| {level} |  |  |"),

@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from create_levels import (  # noqa: E402
     BRICK, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT, ENEMY_PIPE_TOP_LEFT,
     ENEMY_PIPE_TOP_RIGHT, GROUND, HARD_BLOCK, PLAYER_START, QUESTION,
-    SPIKE_ENEMY, WALK_ENEMY, Level, without_bricks_and_hard_blocks,
+    FORWARD_WALKER, UPWARDS_WALKER, WALK_ENEMY, Level, without_bricks_and_hard_blocks,
     POWER_UP_BLOCK, QUESTION_UP, EXTRA_LIFE_BLOCK_UP, put_floating_block,
 )
 
@@ -60,7 +60,7 @@ def menu():
     floating_blocks(level, range(13, 17), [BRICK, BRICK, POWER_UP_BLOCK, BRICK])
     level.set(8, HEIGHT - 2, QUESTION_UP)
     level.set(3, HEIGHT - 3, WALK_ENEMY)
-    level.set(15, HEIGHT - 3, SPIKE_ENEMY)
+    level.set(15, HEIGHT - 3, FORWARD_WALKER)
     return level
 
 
@@ -71,7 +71,7 @@ def about():
             level.set(WIDTH - 2 - step, row, HARD_BLOCK)
     floating_blocks(level, range(4, 7), [BRICK, QUESTION, BRICK])
     level.set(11, HEIGHT - 2, EXTRA_LIFE_BLOCK_UP)
-    level.set(3, HEIGHT - 3, SPIKE_ENEMY)
+    level.set(3, HEIGHT - 3, UPWARDS_WALKER)
     level.set(9, HEIGHT - 3, WALK_ENEMY)
     return level
 

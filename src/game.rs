@@ -261,6 +261,8 @@ fn update_lives_text(
 pub struct WalkEnemy {
     /// -1.0 for walking left, 1.0 for walking right
     pub direction: f32,
+    /// The type of walker enemy, by its spikes
+    pub kind: crate::walkers::WalkerKind,
 }
 
 /// The level being played
@@ -461,21 +463,26 @@ pub fn spawn_level(
         }
         level.set_tile(column, row, Tile::Empty);
     }
-    for (column, row) in level.find(Tile::WalkEnemy) {
-        commands.spawn((
-            DespawnOnExit(state),
-            ChildOf(regular_view),
-            WalkEnemy { direction: -1.0 },
-            crate::enemies::MovingOutline::default(),
-            // Half a circle: as wide as a tile, half as high, on the bottom of its tile
-            Body::new(
-                tile_center(&level, column, row) - Vec2::Y * TILE_SIZE / 4.0,
-                Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
-            ),
-            sprite_of(&assets.walk_enemy),
-            Transform::from_translation(tile_center(&level, column, row).extend(1.0)),
-        ));
-        level.set_tile(column, row, Tile::Empty);
+    for kind in crate::walkers::WalkerKind::ALL {
+        for (column, row) in level.find(kind.tile()) {
+            commands.spawn((
+                DespawnOnExit(state),
+                ChildOf(regular_view),
+                WalkEnemy {
+                    direction: -1.0,
+                    kind,
+                },
+                crate::enemies::MovingOutline::default(),
+                // Half a circle: as wide as a tile, half as high, on the bottom of its tile
+                Body::new(
+                    tile_center(&level, column, row) - Vec2::Y * TILE_SIZE / 4.0,
+                    Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
+                ),
+                sprite_of(&assets.walkers[kind as usize]),
+                Transform::from_translation(tile_center(&level, column, row).extend(1.0)),
+            ));
+            level.set_tile(column, row, Tile::Empty);
+        }
     }
     for (kind, position) in enemies_in(&level) {
         let enemy = spawn_enemy(commands, assets, kind, position);
@@ -803,25 +810,31 @@ fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
     mut players: Query<(Entity, &mut Body), With<Player>>,
-    walk_enemies: Query<(Entity, &Body), (With<WalkEnemy>, Without<Player>)>,
+    walk_enemies: Query<(Entity, &Body, &WalkEnemy), Without<Player>>,
     plants: Query<(Entity, &Body, &PlantEnemy), Without<Player>>,
 ) {
-    // Walk enemies can be jumped on, plants cannot: only the part out of the pipe counts
-    let enemies: Vec<(Entity, Body, bool)> = walk_enemies
+    // Walker enemies stab with their spikes, plants cannot be jumped on:
+    // only the part out of the pipe counts
+    let enemies: Vec<(Entity, Body, Option<(crate::walkers::WalkerKind, f32)>)> = walk_enemies
         .iter()
-        .map(|(entity, body)| (entity, *body, true))
+        .map(|(entity, body, walker)| (entity, *body, Some((walker.kind, walker.direction))))
         .chain(plants.iter().filter_map(|(entity, body, plant)| {
             plant
                 .exposed(body.position.x)
-                .map(|exposed| (entity, exposed, false))
+                .map(|exposed| (entity, exposed, None))
         }))
         .collect();
     for (player_entity, mut player) in &mut players {
-        for (entity, enemy, can_be_jumped_on) in &enemies {
+        for (entity, enemy, walker) in &enemies {
             let entity = *entity;
-            let touch = match contact(&player, enemy) {
-                Contact::Stomp if !can_be_jumped_on => Contact::Hurt,
-                touch => touch,
+            let touch = match walker {
+                Some((kind, direction)) => {
+                    crate::walkers::walker_contact(*kind, &player, enemy, *direction)
+                }
+                None => match contact(&player, enemy) {
+                    Contact::Stomp => Contact::Hurt,
+                    touch => touch,
+                },
             };
             match touch {
                 Contact::Stomp => {
@@ -1252,7 +1265,8 @@ mod tests {
             }
         }
         level.set_tile(2, 12, Tile::PlayerStart);
-        level.set_tile(20, 12, Tile::WalkEnemy);
+        // A walker enemy that hurts from both sides, and can be jumped on
+        level.set_tile(20, 12, Tile::HorizontalWalker);
         level
     }
 
@@ -1307,7 +1321,7 @@ mod tests {
         // It walks to the left, so its outline moves counter-clockwise
         assert!(outline.distance < 0.0);
         let frames = &app.world().resource::<GameAssets>().moving_outline_frames
-            [crate::enemies::MovingSprite::WalkEnemy as usize];
+            [crate::enemies::MovingSprite::HorizontalWalker as usize];
         assert_eq!(image, frames[track_frame(outline.distance)]);
     }
 

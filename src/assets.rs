@@ -14,18 +14,16 @@ pub struct GameAssets {
     pub player_frames: Vec<Handle<Image>>,
     /// The animation frames of the Magic Mushroom item, with its track at different positions
     pub magic_mushroom_frames: Vec<Handle<Image>>,
-    pub walk_enemy: Handle<Image>,
+    /// The walker enemies, in the order of `WalkerKind::ALL`
+    pub walkers: Vec<Handle<Image>>,
     /// The extra life item
     pub extra_life: Handle<Image>,
     /// The `plant_enemy`, that lives in a pipe with an enemy
     pub plant_enemy: Handle<Image>,
-    pub spike_enemy: Handle<Image>,
-    pub fish_enemy: Handle<Image>,
     pub squid_enemy: Handle<Image>,
     pub bullet_enemy: Handle<Image>,
     pub lava_ball_enemy: Handle<Image>,
     pub fire_bar_enemy: Handle<Image>,
-    pub cloud_enemy: Handle<Image>,
     pub boss_enemy: Handle<Image>,
     /// What enemies throw
     pub boss_fire: Handle<Image>,
@@ -202,16 +200,16 @@ pub fn load_assets(
         tileset_layout: layouts.add(layout),
         player_frames: track_frames(0, &mut images),
         magic_mushroom_frames: track_frames(1, &mut images),
-        walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
+        walkers: crate::walkers::WalkerKind::ALL
+            .iter()
+            .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))
+            .collect(),
         extra_life: asset_server.load("sprites/extra_life.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
-        spike_enemy: asset_server.load("sprites/spike_enemy.svg"),
-        fish_enemy: asset_server.load("sprites/fish_enemy.svg"),
         squid_enemy: asset_server.load("sprites/squid_enemy.svg"),
         bullet_enemy: asset_server.load("sprites/bullet_enemy.svg"),
         lava_ball_enemy: asset_server.load("sprites/lava_ball_enemy.svg"),
         fire_bar_enemy: asset_server.load("sprites/fire_bar_enemy.svg"),
-        cloud_enemy: asset_server.load("sprites/cloud_enemy.svg"),
         boss_enemy: asset_server.load("sprites/boss_enemy.svg"),
         boss_fire: asset_server.load("sprites/boss_fire.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
@@ -651,62 +649,6 @@ mod tests {
         );
     }
 
-    /// Tests R9.11.1: a `walk_enemy` is the outline of half a circle, with the flat side at its bottom
-    #[test]
-    fn a_walk_enemy_is_half_a_circle_with_the_flat_side_at_its_bottom() {
-        let svg = std::fs::read_to_string("assets/sprites/walk_enemy.svg").unwrap();
-        // Half as high as it is wide
-        assert!(svg.contains(r#"width="16" height="8""#));
-        // The points of the outline are on half a circle, or on its flat bottom
-        let center = Vec2::new(8.0, 7.75);
-        let mut on_bottom = 0;
-        for path in svg.split(r#" d=""#).skip(1) {
-            let path = path.split('"').next().unwrap();
-            let numbers: Vec<f32> = path
-                .split(|c: char| c.is_ascii_alphabetic() || c.is_whitespace())
-                .filter(|part| !part.is_empty())
-                .map(|part| part.parse().unwrap())
-                .collect();
-            for point in numbers.chunks(2) {
-                let point = Vec2::new(point[0], point[1]);
-                if (point.y - center.y).abs() < 0.01 {
-                    on_bottom += 1;
-                } else {
-                    assert!((point.distance(center) - 7.25).abs() < 0.3, "{point}");
-                }
-            }
-        }
-        assert!(on_bottom >= 2);
-        // Its body is as big as its sprite
-        let mut level = crate::game::tests_support::flat_level();
-        level.set_tile(6, 12, crate::level::Tile::WalkEnemy);
-        let mut app = test_app();
-        let path = crate::test_utils::temp_level_path("half_circle");
-        level.save(&path).unwrap();
-        app.insert_resource(crate::game::LevelPath(path));
-        crate::test_utils::go_to(&mut app, crate::app_state::AppState::Playing);
-        let mut query = app
-            .world_mut()
-            .query_filtered::<&crate::physics::Body, With<crate::game::WalkEnemy>>();
-        let body = query.single(app.world()).unwrap();
-        assert_eq!(body.size, Vec2::new(16.0, 8.0));
-    }
-
-    #[test]
-    fn walk_enemy_is_purple_darker_vertically_and_darker_than_blocks() {
-        let svg = std::fs::read_to_string("assets/sprites/walk_enemy.svg").unwrap();
-        let strokes = attribute_values(&svg, "stroke");
-        let (vertical, horizontal) = (&strokes[0], &strokes[1]);
-        let color = Srgba::hex(vertical).unwrap();
-        assert!(
-            color.blue > color.green && color.red > color.green,
-            "{vertical}"
-        );
-        assert!(brightness(vertical) < brightness(horizontal));
-        // Darker than the lighter color of every block
-        assert!(brightness(horizontal) < brightness("#59eb59"));
-    }
-
     #[test]
     fn all_magic_mushroom_frames_are_loaded() {
         let app = test_app();
@@ -760,11 +702,8 @@ mod tests {
     }
 
     /// The enemies
-    const ENEMIES: [&str; 7] = [
+    const ENEMIES: [&str; 4] = [
         "plant_enemy",
-        "cloud_enemy",
-        "spike_enemy",
-        "fish_enemy",
         "squid_enemy",
         "lava_ball_enemy",
         "boss_enemy",
@@ -941,7 +880,8 @@ mod tests {
             .filter(|group| group.contains("class=\"horizontal\""))
             .map(|group| brightness(&attribute_values(group, "stroke")[1]))
             .fold(f32::MAX, f32::min);
-        let names = ENEMIES.into_iter().chain(["walk_enemy", "boss_fire"]);
+        // Walker enemies have the colors of their compartments instead
+        let names = ENEMIES.into_iter().chain(["boss_fire"]);
         for name in names {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let segments = crate::outline::outline_segments(&svg);
@@ -975,7 +915,14 @@ mod tests {
 
     #[test]
     fn walking_enemies_have_a_moving_outline_that_moves_like_the_track_of_the_player() {
-        for name in ["walk_enemy", "spike_enemy", "boss_enemy"] {
+        for name in [
+            "harmless_walker",
+            "forward_walker",
+            "horizontal_walker",
+            "upwards_walker",
+            "aggressive_walker",
+            "boss_enemy",
+        ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let offsets = attribute_values(&svg, "stroke-dashoffset");
             assert_eq!(
@@ -987,13 +934,7 @@ mod tests {
             assert_moved_along(&svg, 1.0);
         }
         // Enemies that fly, float or swim do not have a moving outline
-        for name in [
-            "fish_enemy",
-            "squid_enemy",
-            "cloud_enemy",
-            "lava_ball_enemy",
-            "plant_enemy",
-        ] {
+        for name in ["squid_enemy", "lava_ball_enemy", "plant_enemy"] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             assert!(!svg.contains("stroke-dashoffset"), "{name}");
         }
@@ -1144,12 +1085,13 @@ mod tests {
         assert_eq!(letters.len(), 3);
         // Enemies are fully filled in, in their own color
         for id in [
-            "walk_enemy",
-            "spike_enemy",
-            "fish_enemy",
+            "harmless_walker",
+            "forward_walker",
+            "horizontal_walker",
+            "upwards_walker",
+            "aggressive_walker",
             "squid_enemy",
             "lava_ball_enemy",
-            "cloud_enemy",
             "boss_enemy",
         ] {
             let group = tile_group(&design, id);

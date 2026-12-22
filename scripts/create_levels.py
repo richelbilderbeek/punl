@@ -31,9 +31,9 @@ EMPTY, GROUND, QUESTION = 0, 1, 2
 PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 3, 4, 5, 6
 PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 7, 8, 9, 10, 11
 ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 12, 13, 14, 15
-SPIKE_ENEMY = 16
-FISH_ENEMY, SQUID_ENEMY, LAVA_BALL_ENEMY = 17, 18, 19
-CLOUD_ENEMY, BOSS_ENEMY = 20, 21
+SQUID_ENEMY, LAVA_BALL_ENEMY, BOSS_ENEMY = 16, 17, 18
+# The walker enemies with spikes. A walk_enemy tile is a harmless_walker
+FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 24, 25, 26, 27
 
 # Bricks and hard blocks are only used while a level is made: in the end, these become
 # ground blocks, or question blocks where these float on a balloon. Stars are not used
@@ -109,7 +109,7 @@ class Level:
     def to_tmx(self):
         assert not any(tile in (BRICK, HARD_BLOCK) for row in self.tiles for tile in row)
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 26
+        tile_count = 27
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -152,10 +152,7 @@ def enemy_kinds(number, kind):
     if kind == "underground":
         return [WALK_ENEMY]
     if kind in ("overground", "treetops", "bridge", "water"):
-        kinds = [WALK_ENEMY, WALK_ENEMY]
-        if world >= 3:
-            kinds.append(SPIKE_ENEMY)
-        return kinds
+        return [WALK_ENEMY, WALK_ENEMY]
     return [WALK_ENEMY]
 
 
@@ -167,23 +164,14 @@ def hazards(level, number, kind, length):
         column for column in range(20, length - 20)
         if level.get(column, HEIGHT - 1) == EMPTY and level.get(column - 1, HEIGHT - 1) != EMPTY
     ]
-    if kind == "bridge":
-        # Fish leap up from under the bridge
-        for column in range(24, length - 20, 12):
-            level.set(column, HEIGHT - 1, FISH_ENEMY)
     if kind == "water":
         for column in range(30, length - 30, 20):
             if level.get(column, 9) == EMPTY:
                 level.set(column, 9, SQUID_ENEMY)
-        for column in pits:
-            level.set(column, HEIGHT - 1, FISH_ENEMY)
     if kind == "city":
         # Lava balls jump out of the pits
         for column in pits:
             level.set(column, HEIGHT - 1, LAVA_BALL_ENEMY)
-    if number in (13, 21, 30):
-        # A cloud_enemy, that throws spike_enemies, as in 4-1, 6-1 and 8-2
-        level.set(30, 3, CLOUD_ENEMY)
     if kind == "city" and number % 4 == 0:
         # The boss, on the bridge at the end of the city
         level.set(length - 25, GROUND_ROW - 1, BOSS_ENEMY)
@@ -412,10 +400,10 @@ def create_level(number):
 
 
 # The tiles of a balloon, that holds a floating block in the air
-BALLOON_TOP, BALLOON_BOTTOM = 22, 23
+BALLOON_TOP, BALLOON_BOTTOM = 19, 20
 
 # The question blocks that the player triggers by pressing Down on them, in the ground
-QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 24, 25, 26
+QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 21, 22, 23
 
 # The tiles that a player and enemies can stand on, as `Tile::is_solid` in src/level.rs
 SOLID = {
@@ -442,18 +430,17 @@ PLANT = "plant"
 
 # The types of enemies, in the order that the levels introduce these
 ENEMY_ORDER = [
-    WALK_ENEMY, PLANT, SPIKE_ENEMY,
-    FISH_ENEMY, SQUID_ENEMY, LAVA_BALL_ENEMY,
-    CLOUD_ENEMY, BOSS_ENEMY,
+    WALK_ENEMY, PLANT, FORWARD_WALKER, LAVA_BALL_ENEMY, HORIZONTAL_WALKER,
+    SQUID_ENEMY, UPWARDS_WALKER, BOSS_ENEMY, AGGRESSIVE_WALKER,
 ]
 
 # Where each type of enemy starts: standing on something, in a pit, in the air or in the sky
 PLACE = {
-    WALK_ENEMY: "stand", SPIKE_ENEMY: "stand",
+    WALK_ENEMY: "stand", FORWARD_WALKER: "stand", HORIZONTAL_WALKER: "stand",
+    UPWARDS_WALKER: "stand", AGGRESSIVE_WALKER: "stand",
     BOSS_ENEMY: "stand",
-    FISH_ENEMY: "pit", LAVA_BALL_ENEMY: "pit",
+    LAVA_BALL_ENEMY: "pit",
     SQUID_ENEMY: "air",
-    CLOUD_ENEMY: "sky",
     PLANT: "pipe",
 }
 
@@ -588,8 +575,8 @@ def put_floating_block(level, column, row, tile):
 
 
 ENEMY_TILES = [
-    WALK_ENEMY, SPIKE_ENEMY, FISH_ENEMY,
-    SQUID_ENEMY, LAVA_BALL_ENEMY, CLOUD_ENEMY,
+    WALK_ENEMY, FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER,
+    SQUID_ENEMY, LAVA_BALL_ENEMY,
     BOSS_ENEMY,
 ]
 

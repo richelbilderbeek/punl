@@ -45,7 +45,8 @@ pub enum Side {
 /// Something the Ardean View sees, besides tiles
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Thing {
-    WalkEnemy,
+    /// A walker enemy, and whether it faces to the right
+    Walker(crate::walkers::WalkerKind, bool),
     MagicMushroom,
     ExtraLife,
     PlantEnemy,
@@ -103,15 +104,12 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
 /// The image of a thing
 fn thing_svg(thing: Thing) -> &'static str {
     match thing {
-        Thing::WalkEnemy => WALK_ENEMY_SVG,
+        Thing::Walker(kind, _) => walker_svg(kind),
         Thing::MagicMushroom => MAGIC_MUSHROOM_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::Spike) => SPIKE_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::Fish) => FISH_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Squid) => SQUID_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::LavaBall) => LAVA_BALL_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::Cloud) => CLOUD_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Boss) => BOSS_ENEMY_SVG,
         Thing::Thrown(crate::enemies::Thrown::BossFire) => BOSS_FIRE_SVG,
     }
@@ -137,18 +135,17 @@ impl Plugin for ArdeanViewPlugin {
     }
 }
 
-/// The `walk_enemy`, from which the colors of enemies are read
-const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
+/// The image of a walker enemy, from which its colors are read
+fn walker_svg(kind: crate::walkers::WalkerKind) -> &'static str {
+    crate::enemies::MovingSprite::walker(kind).svg()
+}
 
 /// The Magic Mushroom item, from which the color of Magic Mushrooms is read
 const MAGIC_MUSHROOM_SVG: &str = include_str!("../assets/sprites/magic_mushroom.svg");
 
 /// The walking enemies, from which their colors are read
-const SPIKE_ENEMY_SVG: &str = include_str!("../assets/sprites/spike_enemy.svg");
-const FISH_ENEMY_SVG: &str = include_str!("../assets/sprites/fish_enemy.svg");
 const SQUID_ENEMY_SVG: &str = include_str!("../assets/sprites/squid_enemy.svg");
 const LAVA_BALL_ENEMY_SVG: &str = include_str!("../assets/sprites/lava_ball_enemy.svg");
-const CLOUD_ENEMY_SVG: &str = include_str!("../assets/sprites/cloud_enemy.svg");
 const BOSS_ENEMY_SVG: &str = include_str!("../assets/sprites/boss_enemy.svg");
 const BOSS_FIRE_SVG: &str = include_str!("../assets/sprites/boss_fire.svg");
 
@@ -302,6 +299,15 @@ pub fn color_seen(
         .iter()
         .filter_map(|&(center, thing)| match thing_outline(thing) {
             Some(segments) => {
+                // A walker that faces to the right is its image, mirrored
+                let (origin, direction) = if matches!(thing, Thing::Walker(_, true)) {
+                    (
+                        Vec2::new(2.0 * center.x - origin.x, origin.y),
+                        Vec2::new(-direction.x, direction.y),
+                    )
+                } else {
+                    (origin, direction)
+                };
                 crate::outline::outline_hit(segments, origin, direction, center, TILE_SIZE)
                     .map(|(distance, color)| (distance, Some(color)))
             }
@@ -415,7 +421,7 @@ pub fn camera_zoom(projection: &Projection) -> f32 {
 fn update_ardean_view(
     level: Res<CurrentLevel>,
     players: Query<&Body, With<Player>>,
-    walk_enemies: Query<&Body, (With<WalkEnemy>, Without<Player>)>,
+    walk_enemies: Query<(&Body, &WalkEnemy), Without<Player>>,
     magic_mushrooms: Query<&Body, (With<MagicMushroom>, Without<Player>)>,
     extra_lives: Query<&Body, (With<ExtraLife>, Without<Player>)>,
     plants: Query<(&Body, &crate::plant_enemy::PlantEnemy), Without<Player>>,
@@ -431,7 +437,12 @@ fn update_ardean_view(
             let (inner, outer) = view_radii_of(camera_zoom(projection), big);
             let things: Vec<(Vec2, Thing)> = walk_enemies
                 .iter()
-                .map(|enemy| (enemy.position, Thing::WalkEnemy))
+                .map(|(enemy, walker)| {
+                    (
+                        enemy.position,
+                        Thing::Walker(walker.kind, walker.direction > 0.0),
+                    )
+                })
                 .chain(
                     magic_mushrooms
                         .iter()
@@ -718,13 +729,19 @@ mod tests {
         let enemy = center_of(6, 5);
         let seen = color_seen(
             &level,
-            &[(enemy, Thing::WalkEnemy)],
+            &[(
+                enemy,
+                Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
+            )],
             origin,
             Vec2::X,
             1000.0,
         )
         .unwrap();
-        assert!(outline_colors(Thing::WalkEnemy).contains(&seen));
+        assert!(
+            outline_colors(Thing::Walker(crate::walkers::WalkerKind::Harmless, false))
+                .contains(&seen)
+        );
         // Without the enemy, the brick is seen
         assert_eq!(
             color_seen(&level, &[], origin, Vec2::X, 1000.0),
@@ -735,7 +752,10 @@ mod tests {
         assert_eq!(
             color_seen(
                 &level,
-                &[(behind, Thing::WalkEnemy)],
+                &[(
+                    behind,
+                    Thing::Walker(crate::walkers::WalkerKind::Harmless, false)
+                )],
                 origin,
                 Vec2::X,
                 1000.0
@@ -760,8 +780,8 @@ mod tests {
         let origin = center_of(2, 5);
         let enemy = center_of(6, 5);
         for thing in [
-            Thing::WalkEnemy,
-            Thing::Enemy(crate::enemies::EnemyKind::Spike),
+            Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
+            Thing::Walker(crate::walkers::WalkerKind::Aggressive, true),
             Thing::Enemy(crate::enemies::EnemyKind::Boss),
             Thing::Thrown(crate::enemies::Thrown::BossFire),
         ] {
@@ -791,7 +811,10 @@ mod tests {
         assert_eq!(
             color_seen(
                 &level,
-                &[(enemy, Thing::WalkEnemy)],
+                &[(
+                    enemy,
+                    Thing::Walker(crate::walkers::WalkerKind::Harmless, false)
+                )],
                 origin,
                 Vec2::X,
                 1000.0
@@ -803,8 +826,8 @@ mod tests {
     #[test]
     fn a_line_of_an_enemy_outline_is_darker_when_steeper() {
         for thing in [
-            Thing::WalkEnemy,
-            Thing::Enemy(crate::enemies::EnemyKind::Fish),
+            Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
+            Thing::Enemy(crate::enemies::EnemyKind::Squid),
         ] {
             let vertical = thing_color(thing, Side::Vertical).unwrap();
             let horizontal = thing_color(thing, Side::Horizontal).unwrap();
@@ -823,12 +846,18 @@ mod tests {
 
     #[test]
     fn enemies_are_darker_vertically() {
-        let vertical = thing_color(Thing::WalkEnemy, Side::Vertical)
-            .unwrap()
-            .to_srgba();
-        let horizontal = thing_color(Thing::WalkEnemy, Side::Horizontal)
-            .unwrap()
-            .to_srgba();
+        let vertical = thing_color(
+            Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
+            Side::Vertical,
+        )
+        .unwrap()
+        .to_srgba();
+        let horizontal = thing_color(
+            Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
+            Side::Horizontal,
+        )
+        .unwrap()
+        .to_srgba();
         assert!(
             vertical.red + vertical.green + vertical.blue
                 < horizontal.red + horizontal.green + horizontal.blue
@@ -916,7 +945,10 @@ mod tests {
     fn sees_the_nearest_of_two_things() {
         let level = empty_level();
         let near = (center_of(6, 5), Thing::MagicMushroom);
-        let far = (center_of(8, 5), Thing::WalkEnemy);
+        let far = (
+            center_of(8, 5),
+            Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
+        );
         let seen = color_seen(&level, &[far, near], center_of(4, 5), Vec2::X, 1000.0).unwrap();
         assert!(outline_colors(Thing::MagicMushroom).contains(&seen));
     }

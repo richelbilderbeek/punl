@@ -423,7 +423,7 @@ mod tests {
         assert_eq!(contact(&player_at(0.0, 24.0), &enemy), Contact::None);
     }
 
-    /// Tests R9.11: a `walk_enemy` walks. It can be jumped on
+    /// A walker turns around at a wall
     #[test]
     fn walker_turns_around_at_a_wall() {
         let mut level = floor_level();

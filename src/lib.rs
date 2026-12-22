@@ -32,6 +32,7 @@ pub mod requirements;
 pub mod svg;
 #[cfg(test)]
 pub mod test_utils;
+pub mod walkers;
 
 use bevy::camera::ScalingMode;
 use bevy::prelude::*;

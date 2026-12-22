@@ -14,7 +14,11 @@ use bevy::prelude::*;
 /// The names of the enemies that make a sound, each its own sound
 #[must_use]
 pub fn enemy_sound_names() -> Vec<&'static str> {
-    let mut names = vec!["walk_enemy", "plant_enemy"];
+    let mut names: Vec<&'static str> = crate::walkers::WalkerKind::ALL
+        .iter()
+        .map(|kind| kind.name())
+        .collect();
+    names.push("plant_enemy");
     names.extend(EnemyKind::ALL.iter().map(|kind| kind.name()));
     names
 }
@@ -68,18 +72,18 @@ fn start_enemy_sounds(
     mut commands: Commands,
     asset_server: Res<AssetServer>,
     enemies: Query<
-        (Entity, Option<&Enemy>, Has<PlantEnemy>),
+        (Entity, Option<&Enemy>, Option<&WalkEnemy>),
         (
             Or<(With<Enemy>, With<WalkEnemy>, With<PlantEnemy>)>,
             Without<MakesSound>,
         ),
     >,
 ) {
-    for (entity, enemy, is_plant) in &enemies {
-        let name = match (enemy, is_plant) {
+    for (entity, enemy, walker) in &enemies {
+        let name = match (enemy, walker) {
             (Some(enemy), _) => enemy.kind.name(),
-            (None, true) => "plant_enemy",
-            (None, false) => "walk_enemy",
+            (None, Some(walker)) => walker.kind.name(),
+            (None, None) => "plant_enemy",
         };
         commands.entity(entity).insert(MakesSound);
         commands.spawn((
@@ -150,7 +154,7 @@ mod tests {
     #[test]
     fn every_kind_of_enemy_makes_its_own_sound() {
         let names = enemy_sound_names();
-        assert_eq!(names.len(), EnemyKind::ALL.len() + 2);
+        assert_eq!(names.len(), EnemyKind::ALL.len() + 6);
         let files: Vec<Vec<u8>> = names
             .iter()
             .map(|name| std::fs::read(format!("assets/{}", enemy_sound_path(name))).unwrap())
@@ -163,7 +167,7 @@ mod tests {
         // Every enemy plays its own sound, over and over again
         let mut level = flat_level();
         level.set_tile(6, 12, Tile::WalkEnemy);
-        level.set_tile(9, 12, Tile::SpikeEnemy);
+        level.set_tile(9, 12, Tile::AggressiveWalker);
         level.set_tile(12, 11, Tile::EnemyPipeTopLeft);
         level.set_tile(13, 11, Tile::EnemyPipeTopRight);
         level.set_tile(12, 12, Tile::EnemyPipeLeft);
@@ -171,7 +175,10 @@ mod tests {
         let mut app = play(&level, "enemy_sounds");
         let mut names: Vec<&str> = sounds(&mut app).iter().map(|(name, _)| *name).collect();
         names.sort_unstable();
-        assert_eq!(names, ["plant_enemy", "spike_enemy", "walk_enemy"]);
+        assert_eq!(
+            names,
+            ["aggressive_walker", "harmless_walker", "plant_enemy"]
+        );
         let mut query = app
             .world_mut()
             .query_filtered::<&PlaybackSettings, With<EnemySound>>();

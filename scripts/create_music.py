@@ -286,13 +286,14 @@ def enemy_sound(base, wave, notes, duration, wobble=0.0, slide=0.0):
 
 # The sound of every kind of enemy: base frequency, wave, notes, duration, wobble, slide
 ENEMY_SOUNDS = {
-    "walk_enemy": (220, "square", [0, -5], 0.2, 0.0, 0.0),
+    "harmless_walker": (220, "square", [0, -5], 0.2, 0.0, 0.0),
+    "forward_walker": (260, "square", [0, 7], 0.2, 0.0, 0.0),
+    "horizontal_walker": (300, "saw", [0, -7, 0], 0.3, 0.0, 0.0),
+    "upwards_walker": (350, "triangle", [0, 12], 0.2, 0.0, 0.3),
     "plant_enemy": (330, "triangle", [0, 0, 0], 0.3, 0.0, 0.0),
-    "spike_enemy": (900, "square", [0], 0.12, 0.0, -0.5),
-    "fish_enemy": (500, "triangle", [0, 7], 0.25, 0.0, 0.5),
+    "aggressive_walker": (900, "square", [0], 0.12, 0.0, -0.5),
     "squid_enemy": (260, "triangle", [0, -3, -6], 0.35, 0.05, 0.0),
     "lava_ball_enemy": (200, "noise", [0, 5], 0.3, 0.0, 1.0),
-    "cloud_enemy": (330, "triangle", [0, 2, 4, 2], 0.5, 0.02, 0.0),
     "boss_enemy": (80, "saw", [0, -1, 0], 0.5, 0.0, 0.0),
 }
 

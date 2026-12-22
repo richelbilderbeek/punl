@@ -25,26 +25,11 @@ TRACK_DASH = 6
 
 # name: (darker color, lighter color, width, height, outline, walks)
 OUTLINES = {
-    # Half a circle, with the flat side at its bottom
-    "walk_enemy": ("#6018a0", "#9030d0", 16, 8,
-        "M0.75 7.75 C0.75 3.75 4 0.5 8 0.5 C12 0.5 15.25 3.75 15.25 7.75 Z",
-        True),
-    "spike_enemy": ("#b03010", "#e05030", 16, 12,
-        "M1 10 L2 6 L1 4 L4 4.5 L4.5 1.5 L7 3.5 L9 1 L10.5 3.8 L13 2 L13 5 L15 5 L14.5 8 "
-        "L15 10 L13 10 L13 11 L10 11 L10 10.5 L6 10.5 L6 11 L3 11 L3 10.5 Z",
-        True),
-    "fish_enemy": ("#c03030", "#f05050", 16, 10,
-        "M1 5 Q5 0 10 2 L15 1 Q13 5 15 9 L10 8 Q5 10 1 5 Z",
-        False),
     "squid_enemy": ("#505070", "#7878a0", 16, 16,
         "M8 1 Q13 4 12.5 9 L14 15 L11.5 12 L10 15 L8 12.5 L6 15 L4.5 12 L2 15 L3.5 9 Q3 4 8 1 Z",
         False),
     "lava_ball_enemy": ("#c04000", "#f07020", 16, 16,
         "M8 15 C2 15 1 9 3 6 L3.5 2 L5.5 4.5 L8 1 L10.5 4.5 L12.5 2 L13 6 C15 9 14 15 8 15 Z",
-        False),
-    "cloud_enemy": ("#707020", "#a0a040", 16, 16,
-        "M2 13 Q0.5 13 0.5 10.5 Q0.5 8 3 8 Q3 5 6 5.5 L6 3 Q6 1 8 1 Q10 1 10 3 L10 5.5 "
-        "Q13 5 13 8 Q15.5 8 15.5 10.5 Q15.5 13 13.5 13 Q12 15.5 9.5 14 Q8 15.5 6.5 14 Q4 15.5 2 13 Z",
         False),
     "boss_enemy": ("#406010", "#709030", 16, 16,
         "M1 6 L2.5 1 L3.8 3.5 L5.5 1.5 L6 4 Q8 4 9 6 L10.5 3.5 L11.5 6.5 L13.5 5 L13.5 8.5 "
@@ -88,6 +73,62 @@ OUTLINES.update({
         "C4.5 19.5 1 15 1 9.5 C1 4.5 3.5 1 8 1 Z",
         False),
 })
+# The walker enemies: half a circle, with the flat side at its bottom, facing to the left.
+# Three compartments, like pie pieces: at the front (left), in the center and at the back (right).
+# Which compartments have a spike: (back, center, front)
+WALKER_SPIKES = {
+    "harmless_walker": (False, False, False),
+    "forward_walker": (False, False, True),
+    "horizontal_walker": (True, False, True),
+    "upwards_walker": (False, True, False),
+    "aggressive_walker": (True, True, True),
+}
+# The colors of a compartment without a spike (green) and with one (red): darker and lighter
+WALKER_GREEN = ("#108a10", "#30c030")
+WALKER_RED = ("#b01818", "#e04040")
+# The middle of the flat side, and the radius of the half circle
+WALKER_CENTER = (8.0, 7.75)
+WALKER_RADIUS = 7.25
+# The number of lines of the outline of each compartment
+WALKER_LINES = 4
+
+
+def walker_outline():
+    """Half a circle of straight lines, with the flat side at its bottom"""
+    corners = []
+    for step in range(3 * WALKER_LINES + 1):
+        angle = math.pi - step * math.pi / (3 * WALKER_LINES)
+        corners.append((WALKER_CENTER[0] + WALKER_RADIUS * math.cos(angle),
+                        WALKER_CENTER[1] - WALKER_RADIUS * math.sin(angle)))
+    return "M" + " L".join(f"{round(x, 3):g} {round(y, 3):g}" for x, y in corners) + " Z"
+
+
+# The color of each walker enemy, as a tile, is its own
+OUTLINES.update({
+    name: (color, color, 16, 8, walker_outline(), True)
+    for name, color in [
+        ("harmless_walker", "#108a10"),
+        ("forward_walker", "#9a2a10"),
+        ("horizontal_walker", "#a01830"),
+        ("upwards_walker", "#902048"),
+        ("aggressive_walker", "#b01010"),
+    ]
+})
+
+
+def walker_colors(name, start, end):
+    """The darker and lighter color of a line of the outline of a walker enemy:
+    red at a compartment with a spike, green elsewhere"""
+    back, center, front = WALKER_SPIKES[name]
+    middle = ((start[0] + end[0]) / 2 - WALKER_CENTER[0], WALKER_CENTER[1] - (start[1] + end[1]) / 2)
+    if middle[1] < 0.01:
+        # The flat side at its bottom
+        return WALKER_GREEN
+    angle = math.degrees(math.atan2(middle[1], middle[0]))
+    spike = front if angle > 120 else center if angle > 60 else back
+    return WALKER_RED if spike else WALKER_GREEN
+
+
 # What is drawn only as a tile, not as a sprite of its own
 TILE_ONLY = ["player_start"]
 
@@ -151,13 +192,23 @@ def number(value):
     return f"{round(value, 3):g}"
 
 
+def line_color(name, start, end):
+    """The color of a line of an outline: steeper lines are darker"""
+    darker, lighter = OUTLINES[name][:2]
+    if name in WALKER_SPIKES:
+        darker, lighter = walker_colors(name, start, end)
+    return mix(lighter, darker, steepness(start, end))
+
+
 def segments(name, scale=1.0, offset=(0.0, 0.0)):
     """The lines of the outline of an enemy, as SVG paths, each in its own color"""
-    darker, lighter, _, _, outline, _ = OUTLINES[name]
-    corners = [(x * scale + offset[0], y * scale + offset[1]) for x, y in points(outline)]
+    _, _, _, _, outline, _ = OUTLINES[name]
+    points_of = points(outline)
+    corners = [(x * scale + offset[0], y * scale + offset[1]) for x, y in points_of]
     paths = []
-    for start, end in zip(corners, corners[1:] + corners[:1]):
-        color = mix(lighter, darker, steepness(start, end))
+    for index, (start, end) in enumerate(zip(corners, corners[1:] + corners[:1])):
+        original = (points_of[index], points_of[(index + 1) % len(points_of)])
+        color = line_color(name, *original)
         paths.append(
             f'<path class="segment" stroke="{color}" '
             f'd="M{number(start[0])} {number(start[1])} L{number(end[0])} {number(end[1])}"/>'
@@ -169,12 +220,12 @@ def track(name):
     """The moving outline of an enemy that walks: dashes of a lighter color along its outline.
     Every line has its dash offset, so that the dashes go on from one line to the next.
     The game changes the dash offsets to move the dashes"""
-    darker, lighter, _, _, outline, _ = OUTLINES[name]
+    _, _, _, _, outline, _ = OUTLINES[name]
     corners = points(outline)
     paths = []
     distance = 0.0
     for start, end in zip(corners, corners[1:] + corners[:1]):
-        color = mix(lighter, darker, steepness(start, end))
+        color = line_color(name, start, end)
         dash_color = mix(color, "#ffffff", 0.45)
         paths.append(
             f'<path class="track" stroke="{dash_color}" stroke-dasharray="{TRACK_DASH} {TRACK_DASH}" '

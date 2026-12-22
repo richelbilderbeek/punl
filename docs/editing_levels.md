@@ -70,8 +70,8 @@ The player start tile is where the invisible, flying character is.
 - A level uses the tileset `tileset_design.svg`, in the same folder as the level
 - Each tile is 16 by 16 pixels
 - The **player start** tile (a person) is where the player starts
-- The **walk_enemy** tile is where an enemy starts.
-  The tiles of the other enemies, such as **spike_enemy** and **cloud_enemy**,
+- The **harmless_walker** tile is where a walker enemy without spikes starts.
+  The tiles of the other enemies, such as **forward_walker** and **squid_enemy**,
   are where those enemies start
 - Standing on a **finish** tile (white) clears the level
 - A **question** block turns into a ground block when bumped from below

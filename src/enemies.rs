@@ -1,14 +1,8 @@
-//! The enemies that walk, as in a famous platform game:
+//! The enemies that are not walker enemies or plants:
 //!
-//! - `spike_enemy`: walks. It cannot be jumped on: that hurts the player
-//!
-//! - `fish_enemy`: leaps out from below in an arc towards the player, again and again.
-//!   It can be jumped on
 //! - `squid_enemy`: sinks slowly, then darts up towards the player. It cannot be jumped on
 //! - `lava_ball_enemy`: jumps up out of its pit and falls back.
 //!   It cannot be jumped on or killed
-//! - `cloud_enemy`: flies high, follows the player, and throws `spike_enemies`.
-//!   It can be jumped on
 //! - `boss_enemy`: at the end of a city, walks back and forth, jumps,
 //!   and breathes fire at the player. It cannot be jumped on or killed.
 //!   When the player gets past it, it falls into the pit below its bridge
@@ -17,13 +11,9 @@
 //!
 //! The sprites:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/walk_enemy.svg" alt="walk_enemy" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/spike_enemy.svg" alt="spike_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fish_enemy.svg" alt="fish_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg" alt="squid_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/cloud_enemy.svg" alt="cloud_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg" alt="boss_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_fire.svg" alt="boss_fire" width="48">
 //!
@@ -31,15 +21,15 @@
 //!
 //! | Level | Enemy name | Enemy sprite |
 //! |-------|------------|--------------|
-//! | 1 | [Walk enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/walk_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/walk_enemy.svg" alt="walk_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/walk_enemy.svg) |
+//! | 1 | [Harmless walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg" alt="harmless_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg) |
 //! | 2 | [Plant enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) |
-//! | 3 | [Spike enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/spike_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/spike_enemy.svg" alt="spike_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/spike_enemy.svg) |
-//! | 4 | [Fish enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fish_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fish_enemy.svg" alt="fish_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fish_enemy.svg) |
-//! | 5 | [Squid enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg" alt="squid_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg) |
-//! | 6 | [Lava ball enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg) |
-//! | 7 | [Cloud enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/cloud_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/cloud_enemy.svg" alt="cloud_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/cloud_enemy.svg) |
+//! | 3 | [Forward walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg" alt="forward_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) |
+//! | 4 | [Lava ball enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg) |
+//! | 5 | [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) |
+//! | 6 | [Squid enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg" alt="squid_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg) |
+//! | 7 | [Upwards walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) |
 //! | 8 | [Boss enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg" alt="boss_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg) |
-//! | 9 |  |  |
+//! | 9 | [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) |
 //! | 10 |  |  |
 //! | 11 |  |  |
 //! | 12 |  |  |
@@ -55,39 +45,27 @@ use crate::game::{
     play_sound,
 };
 use crate::level::{Level, TILE_SIZE, Tile};
-use crate::physics::{BOUNCE_SPEED, Body, Contact, contact, step, tile_center, walk_step_at};
+use crate::physics::{BOUNCE_SPEED, Body, Contact, contact, step, tile_center};
+use crate::walkers::WalkerKind;
 use bevy::prelude::*;
 
 /// The kinds of walking enemies
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum EnemyKind {
-    Spike,
-    Fish,
     Squid,
     LavaBall,
-    Cloud,
     Boss,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 6] = [
-        EnemyKind::Spike,
-        EnemyKind::Fish,
-        EnemyKind::Squid,
-        EnemyKind::LavaBall,
-        EnemyKind::Cloud,
-        EnemyKind::Boss,
-    ];
+    pub const ALL: [EnemyKind; 3] = [EnemyKind::Squid, EnemyKind::LavaBall, EnemyKind::Boss];
 
     /// The tile that marks where an enemy of this kind starts
     #[must_use]
     pub fn tile(self) -> Tile {
         match self {
-            EnemyKind::Spike => Tile::SpikeEnemy,
-            EnemyKind::Fish => Tile::FishEnemy,
             EnemyKind::Squid => Tile::SquidEnemy,
             EnemyKind::LavaBall => Tile::LavaBallEnemy,
-            EnemyKind::Cloud => Tile::CloudEnemy,
             EnemyKind::Boss => Tile::BossEnemy,
         }
     }
@@ -96,11 +74,8 @@ impl EnemyKind {
     #[must_use]
     pub fn name(self) -> &'static str {
         match self {
-            EnemyKind::Spike => "spike_enemy",
-            EnemyKind::Fish => "fish_enemy",
             EnemyKind::Squid => "squid_enemy",
             EnemyKind::LavaBall => "lava_ball_enemy",
-            EnemyKind::Cloud => "cloud_enemy",
             EnemyKind::Boss => "boss_enemy",
         }
     }
@@ -110,7 +85,7 @@ impl EnemyKind {
     pub fn can_be_jumped_on(self) -> bool {
         !matches!(
             self,
-            EnemyKind::Spike | EnemyKind::Squid | EnemyKind::LavaBall | EnemyKind::Boss
+            EnemyKind::Squid | EnemyKind::LavaBall | EnemyKind::Boss
         )
     }
 
@@ -119,12 +94,7 @@ impl EnemyKind {
     /// Enemies that walk do, those that fly, float or swim do not
     #[must_use]
     pub fn has_moving_outline(self) -> bool {
-        matches!(self, EnemyKind::Spike | EnemyKind::Boss)
-    }
-
-    #[must_use]
-    pub fn walks(self) -> bool {
-        self == EnemyKind::Spike
+        self == EnemyKind::Boss
     }
 }
 
@@ -138,10 +108,6 @@ pub enum EnemyState {
 
 /// The walking speed of these enemies, in pixels per second
 pub const ENEMY_SPEED: f32 = 30.0;
-/// The speed at the start of a leap of a fish, in pixels per second
-pub const FISH_LEAP: Vec2 = Vec2::new(50.0, 400.0);
-/// How long a fish waits below the level before leaping again, in seconds
-pub const FISH_WAIT_SECONDS: f32 = 1.5;
 /// How long a squid sinks, then darts, in seconds
 pub const SQUID_SINK_SECONDS: f32 = 1.0;
 pub const SQUID_DART_SECONDS: f32 = 0.5;
@@ -159,14 +125,6 @@ pub const LAVA_BALL_WAIT_HEIGHT: f32 = 2.0 * TILE_SIZE - 3.0 * TILE_SIZE;
 pub const PACING_SPEED: f32 = 20.0;
 /// How far a `boss_enemy` walks away from its start, in pixels
 pub const BOSS_PACING: f32 = 2.0 * TILE_SIZE;
-/// The speed of a `cloud_enemy` following the player, in pixels per second
-pub const CLOUD_SPEED: f32 = 60.0;
-/// The time between two `spike_enemies` thrown by a `cloud_enemy`, in seconds
-pub const CLOUD_THROW_SECONDS: f32 = 4.0;
-/// The most `spike_enemies` there can be at the same time
-pub const MAX_SPIKES: usize = 3;
-/// The upwards speed of a thrown `spike_enemy`, in pixels per second
-pub const SPIKE_THROW_SPEED: f32 = 150.0;
 /// The time between two jumps, and the upwards speed of a jump, of a `boss_enemy`
 pub const BOSS_JUMP_SECONDS: f32 = 4.0;
 pub const BOSS_JUMP_SPEED: f32 = 250.0;
@@ -222,24 +180,49 @@ impl Enemy {
 /// The images with a moving outline, of enemies that walk
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MovingSprite {
-    WalkEnemy,
-    SpikeEnemy,
+    HarmlessWalker,
+    ForwardWalker,
+    HorizontalWalker,
+    UpwardsWalker,
+    AggressiveWalker,
     BossEnemy,
 }
 
 impl MovingSprite {
-    pub const ALL: [MovingSprite; 3] = [
-        MovingSprite::WalkEnemy,
-        MovingSprite::SpikeEnemy,
+    pub const ALL: [MovingSprite; 6] = [
+        MovingSprite::HarmlessWalker,
+        MovingSprite::ForwardWalker,
+        MovingSprite::HorizontalWalker,
+        MovingSprite::UpwardsWalker,
+        MovingSprite::AggressiveWalker,
         MovingSprite::BossEnemy,
     ];
+
+    /// The image with a moving outline of a walker enemy
+    #[must_use]
+    pub fn walker(kind: WalkerKind) -> MovingSprite {
+        match kind {
+            WalkerKind::Harmless => MovingSprite::HarmlessWalker,
+            WalkerKind::Forward => MovingSprite::ForwardWalker,
+            WalkerKind::Horizontal => MovingSprite::HorizontalWalker,
+            WalkerKind::Upwards => MovingSprite::UpwardsWalker,
+            WalkerKind::Aggressive => MovingSprite::AggressiveWalker,
+        }
+    }
 
     /// The SVG image, with the dashes of its moving outline
     #[must_use]
     pub fn svg(self) -> &'static str {
         match self {
-            MovingSprite::WalkEnemy => include_str!("../assets/sprites/walk_enemy.svg"),
-            MovingSprite::SpikeEnemy => include_str!("../assets/sprites/spike_enemy.svg"),
+            MovingSprite::HarmlessWalker => include_str!("../assets/sprites/harmless_walker.svg"),
+            MovingSprite::ForwardWalker => include_str!("../assets/sprites/forward_walker.svg"),
+            MovingSprite::HorizontalWalker => {
+                include_str!("../assets/sprites/horizontal_walker.svg")
+            }
+            MovingSprite::UpwardsWalker => include_str!("../assets/sprites/upwards_walker.svg"),
+            MovingSprite::AggressiveWalker => {
+                include_str!("../assets/sprites/aggressive_walker.svg")
+            }
             MovingSprite::BossEnemy => include_str!("../assets/sprites/boss_enemy.svg"),
         }
     }
@@ -267,7 +250,6 @@ impl MovingOutline {
 #[must_use]
 pub fn moving_outline(enemy: &Enemy) -> Option<MovingSprite> {
     match (enemy.kind, enemy.state) {
-        (EnemyKind::Spike, _) => Some(MovingSprite::SpikeEnemy),
         (EnemyKind::Boss, _) => Some(MovingSprite::BossEnemy),
         _ => None,
     }
@@ -298,8 +280,13 @@ fn move_outlines(
         Option<&mut MovingOutline>,
     )>,
     mut walk_enemies: Query<
-        (&Body, &mut Sprite, &mut MovingOutline),
-        (With<crate::game::WalkEnemy>, Without<Enemy>),
+        (
+            &Body,
+            &crate::game::WalkEnemy,
+            &mut Sprite,
+            &mut MovingOutline,
+        ),
+        Without<Enemy>,
     >,
 ) {
     for (entity, enemy, body, mut sprite, outline) in &mut enemies {
@@ -320,24 +307,22 @@ fn move_outlines(
             (None, _) => {}
         }
     }
-    for (body, mut sprite, mut outline) in &mut walk_enemies {
+    for (body, walker, mut sprite, mut outline) in &mut walk_enemies {
         outline.move_to(body.position.x);
-        if let Some(frame) =
-            moving_outline_frame(&assets, MovingSprite::WalkEnemy, outline.distance)
-        {
+        let moving = MovingSprite::walker(walker.kind);
+        if let Some(frame) = moving_outline_frame(&assets, moving, outline.distance) {
             sprite.image = frame;
         }
+        // A walker enemy faces where it walks to, so that its front is in front
+        sprite.flip_x = walker.direction > 0.0;
     }
 }
 
 /// The image of an enemy in a state
 fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
     match (enemy.kind, enemy.state) {
-        (EnemyKind::Spike, _) => assets.spike_enemy.clone(),
-        (EnemyKind::Fish, _) => assets.fish_enemy.clone(),
         (EnemyKind::Squid, _) => assets.squid_enemy.clone(),
         (EnemyKind::LavaBall, _) => assets.lava_ball_enemy.clone(),
-        (EnemyKind::Cloud, _) => assets.cloud_enemy.clone(),
         (EnemyKind::Boss, _) => assets.boss_enemy.clone(),
     }
 }
@@ -346,7 +331,6 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
 #[must_use]
 pub fn size(enemy: &Enemy) -> Vec2 {
     match enemy.kind {
-        EnemyKind::Fish => Vec2::new(TILE_SIZE, TILE_SIZE * 0.625),
         EnemyKind::Boss => BOSS_SIZE,
         _ => Vec2::splat(TILE_SIZE),
     }
@@ -368,15 +352,16 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
 
 /// The names of the types of enemies, in the order that the levels introduce these:
 /// level 1 introduces the first, level 2 the second, and so on
-pub const INTRODUCED_ENEMIES: [&str; 8] = [
-    "walk_enemy",
+pub const INTRODUCED_ENEMIES: [&str; 9] = [
+    "harmless_walker",
     "plant_enemy",
-    "spike_enemy",
-    "fish_enemy",
-    "squid_enemy",
+    "forward_walker",
     "lava_ball_enemy",
-    "cloud_enemy",
+    "horizontal_walker",
+    "squid_enemy",
+    "upwards_walker",
     "boss_enemy",
+    "aggressive_walker",
 ];
 
 /// The name of the new type of enemy that a level introduces, if any
@@ -434,25 +419,16 @@ fn move_enemies(
     players: Query<&Body, With<Player>>,
     mut enemies: Query<(Entity, &mut Body, &mut Enemy), Without<Player>>,
 ) {
-    let spikes = enemies
-        .iter()
-        .filter(|(_, _, enemy)| enemy.kind == EnemyKind::Spike)
-        .count();
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     for player in &players {
         for (entity, mut body, mut enemy) in &mut enemies {
             if (body.position.x - player.position.x).abs() >= ACTIVATION_DISTANCE {
                 continue;
             }
-            if matches!(enemy.kind, EnemyKind::Cloud | EnemyKind::Boss) {
-                for (thrown, position, velocity) in move_thrower(
-                    &mut enemy,
-                    &mut body,
-                    player,
-                    &level.0,
-                    delta_seconds,
-                    spikes,
-                ) {
+            if enemy.kind == EnemyKind::Boss {
+                for (thrown, position, velocity) in
+                    move_thrower(&mut enemy, &mut body, player, &level.0, delta_seconds)
+                {
                     spawn_thrown(&mut commands, &assets, thrown, position, velocity);
                 }
                 if body.position.y < DEATH_HEIGHT {
@@ -460,26 +436,12 @@ fn move_enemies(
                 }
                 continue;
             }
-            if !enemy.kind.walks() {
-                move_flying(&mut enemy, &mut body, player, &level.0, delta_seconds);
-                continue;
-            }
-            walk_step_at(
-                &mut body,
-                &mut enemy.direction,
-                ENEMY_SPEED,
-                &level.0,
-                delta_seconds,
-            );
-            if body.position.y < DEATH_HEIGHT {
-                commands.entity(entity).try_despawn();
-            }
+            move_flying(&mut enemy, &mut body, player, &level.0, delta_seconds);
         }
     }
 }
 
-/// Move an enemy that does not walk: apart from a squid, it moves through the level,
-/// not touching its tiles
+/// Move a squid, that does not go through the level, or a lava ball, that does
 fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level, seconds: f32) {
     let towards_player = if player.position.x >= body.position.x {
         1.0
@@ -488,35 +450,6 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
     };
     enemy.seconds += seconds;
     match enemy.kind {
-        EnemyKind::Fish => {
-            if body.position.y < DEATH_HEIGHT {
-                // Wait below the level, then leap again from the start
-                body.velocity = Vec2::ZERO;
-                if enemy.seconds >= FISH_WAIT_SECONDS {
-                    enemy.seconds = 0.0;
-                    body.position = enemy.start;
-                    body.velocity = Vec2::new(towards_player * FISH_LEAP.x, FISH_LEAP.y);
-                }
-                return;
-            }
-            if body.velocity == Vec2::ZERO {
-                // The first leap
-                body.velocity = Vec2::new(towards_player * FISH_LEAP.x, FISH_LEAP.y);
-            }
-            enemy.seconds = 0.0;
-            // A fish does not go through blocks: it bounces back.
-            // From a wall it goes back the other way,
-            // and from the ground it leaps back the way it came
-            let before = body.velocity;
-            let result = step(body, level, seconds);
-            if result.hit_wall {
-                body.velocity.x = -before.x;
-            }
-            if result.on_ground {
-                body.velocity = Vec2::new(-before.x, -before.y);
-            }
-            enemy.direction = body.velocity.x.signum();
-        }
         EnemyKind::Squid => {
             if enemy.seconds >= SQUID_SINK_SECONDS + SQUID_DART_SECONDS {
                 enemy.seconds = 0.0;
@@ -550,10 +483,9 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
     }
 }
 
-/// What an enemy throws: a `spike_enemy`, or something that hurts
+/// What an enemy throws: something that hurts
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Throw {
-    Spike,
     Thing(Thrown),
 }
 
@@ -565,7 +497,6 @@ fn move_thrower(
     player: &Body,
     level: &Level,
     seconds: f32,
-    spikes: usize,
 ) -> Vec<(Throw, Vec2, Vec2)> {
     let towards_player = if player.position.x >= body.position.x {
         1.0
@@ -576,24 +507,6 @@ fn move_thrower(
     enemy.jump_seconds += seconds;
     let mut throws = Vec::new();
     match enemy.kind {
-        EnemyKind::Cloud => {
-            // Follow the player, high in the air
-            let distance = player.position.x - body.position.x;
-            if distance.abs() > TILE_SIZE / 2.0 {
-                body.position.x += distance.signum() * CLOUD_SPEED * seconds;
-            }
-            body.position.y = enemy.start.y;
-            if enemy.seconds >= CLOUD_THROW_SECONDS {
-                enemy.seconds = 0.0;
-                if spikes < MAX_SPIKES {
-                    throws.push((
-                        Throw::Spike,
-                        body.position,
-                        Vec2::new(towards_player, SPIKE_THROW_SPEED),
-                    ));
-                }
-            }
-        }
         _ if enemy.state == EnemyState::Falling => {
             // A boss that the player got past falls, through its bridge
             body.velocity.y += crate::physics::GRAVITY * seconds;
@@ -646,21 +559,6 @@ fn spawn_thrown(
     velocity: Vec2,
 ) {
     match throw {
-        Throw::Spike => {
-            // A thrown spike_enemy walks towards the player
-            let mut enemy = Enemy::new(EnemyKind::Spike);
-            enemy.start = position;
-            enemy.direction = velocity.x.signum();
-            let entity = spawn_enemy(commands, assets, EnemyKind::Spike, position);
-            commands.entity(entity).try_insert((
-                Body {
-                    position,
-                    velocity: Vec2::new(0.0, velocity.y),
-                    size: Vec2::splat(TILE_SIZE),
-                },
-                enemy,
-            ));
-        }
         Throw::Thing(thrown) => {
             let (image, size) = match thrown {
                 Thrown::BossFire => (assets.boss_fire.clone(), Vec2::new(16.0, 7.0)),
@@ -736,18 +634,13 @@ fn enemy_contacts(
             if touch == Contact::None {
                 continue;
             }
-            if !enemy.kind.walks() {
-                if touch == Contact::Stomp && enemy.kind.can_be_jumped_on() {
-                    commands.entity(entity).try_despawn();
-                    bounce(&mut player, body);
-                    play_sound(&mut commands, StompSound, &assets.stomp_sound);
-                } else {
-                    commands.entity(player_entity).try_insert(Hurt);
-                }
-                continue;
+            if touch == Contact::Stomp && enemy.kind.can_be_jumped_on() {
+                commands.entity(entity).try_despawn();
+                bounce(&mut player, body);
+                play_sound(&mut commands, StompSound, &assets.stomp_sound);
+            } else {
+                commands.entity(player_entity).try_insert(Hurt);
             }
-            // An enemy that walks cannot be jumped on
-            commands.entity(player_entity).try_insert(Hurt);
         }
     }
 }
@@ -803,25 +696,10 @@ mod tests {
         app.update();
     }
 
-    #[test]
-    fn enemies_are_spawned_from_their_tiles_and_walk() {
-        for kind in EnemyKind::ALL.into_iter().filter(|kind| kind.walks()) {
-            let mut app = play_with(kind);
-            let (walking, start) = enemy(&mut app);
-            assert_eq!(walking.kind, kind);
-            assert_eq!(walking.state, EnemyState::Walking);
-            assert_eq!(walking.kind.name(), kind.name());
-            for _ in 0..30 {
-                app.update();
-            }
-            assert!(enemy(&mut app).1.position.x < start.position.x);
-        }
-    }
-
     /// Tests R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
     #[test]
     fn walking_enemies_have_a_moving_outline() {
-        for kind in [EnemyKind::Spike, EnemyKind::Boss] {
+        for kind in [EnemyKind::Boss] {
             assert!(kind.has_moving_outline());
             let mut app = play_with(kind);
             for _ in 0..30 {
@@ -846,20 +724,8 @@ mod tests {
             );
             let _ = body;
         }
-        // Walking to the left moves the outline counter-clockwise
-        let mut app = play_with(EnemyKind::Spike);
-        for _ in 0..10 {
-            app.update();
-        }
-        let mut query = app.world_mut().query::<&MovingOutline>();
-        assert!(query.single(app.world()).unwrap().distance < 0.0);
         // Enemies that fly, float or swim do not have a moving outline
-        for kind in [
-            EnemyKind::Fish,
-            EnemyKind::Squid,
-            EnemyKind::Cloud,
-            EnemyKind::LavaBall,
-        ] {
+        for kind in [EnemyKind::Squid, EnemyKind::LavaBall] {
             assert!(!kind.has_moving_outline());
             let mut app = play_with(kind);
             app.update();
@@ -867,18 +733,9 @@ mod tests {
         }
     }
 
-    /// Tests R9.12: a `spike_enemy` walks, and cannot be jumped on
-    #[test]
-    fn jumping_on_a_spike_enemy_hurts_the_player() {
-        let mut app = play_with(EnemyKind::Spike);
-        jump_on_enemy(&mut app);
-        assert!(died(&app));
-        assert_eq!(count::<Enemy>(&mut app), 1);
-    }
-
     #[test]
     fn walking_into_an_enemy_hurts_the_player() {
-        let mut app = play_with(EnemyKind::Spike);
+        let mut app = play_with(EnemyKind::Squid);
         walk_into_enemy(&mut app);
         assert!(died(&app));
     }
@@ -891,103 +748,6 @@ mod tests {
             .find(|(enemy, _)| enemy.kind == kind)
             .unwrap();
         (enemy.clone(), *body)
-    }
-
-    /// Tests R9.15: a `fish_enemy` leaps out from below in an arc, again and again,
-    #[test]
-    fn a_fish_leaps_in_an_arc_and_comes_back() {
-        let mut app = fish_in_a_pit("fish", &[]);
-        let start = enemy_of(&mut app, EnemyKind::Fish).1.position;
-        app.update();
-        // It leaps towards the player, at the left
-        assert!(enemy_of(&mut app, EnemyKind::Fish).1.velocity.x < 0.0);
-        let mut highest = start.y;
-        let mut went_below = false;
-        for _ in 0..200 {
-            app.update();
-            let (_, body) = enemy_of(&mut app, EnemyKind::Fish);
-            highest = highest.max(body.position.y);
-            went_below |= body.position.y < DEATH_HEIGHT;
-        }
-        assert!(highest > start.y + 4.0 * TILE_SIZE);
-        assert!(went_below);
-    }
-
-    /// A level with a fish in a pit at column 10, three blocks wide
-    fn fish_in_a_pit(name: &str, extra: &[(usize, usize, Tile)]) -> App {
-        let mut level = flat_level();
-        for column in 9..=11 {
-            level.set_tile(column, 13, Tile::Empty);
-            level.set_tile(column, 14, Tile::Empty);
-        }
-        level.set_tile(10, 14, Tile::FishEnemy);
-        for &(column, row, tile) in extra {
-            level.set_tile(column, row, tile);
-        }
-        let mut app = test_app();
-        let path = temp_level_path(name);
-        level.save(&path).unwrap();
-        app.insert_resource(LevelPath(path));
-        go_to(&mut app, AppState::Playing);
-        app
-    }
-
-    /// Tests R9.5.2: a `fish_enemy` that bumps into a block bounces back:
-    /// from a wall it goes back the other way, and from the ground it leaps back the way it came
-    #[test]
-    fn a_fish_bounces_back_from_blocks() {
-        // A wall at the left of the fish, in the air
-        let mut app = fish_in_a_pit(
-            "fish_and_wall",
-            &[(7, 9, Tile::Ground), (7, 10, Tile::Ground)],
-        );
-        let mut went_right = false;
-        let mut went_below = false;
-        for _ in 0..300 {
-            app.update();
-            let (_, body) = enemy_of(&mut app, EnemyKind::Fish);
-            let level = app
-                .world()
-                .resource::<crate::game::CurrentLevel>()
-                .0
-                .clone();
-            // It never overlaps a block
-            assert!(!crate::physics::touches_solid(&level, &body));
-            went_right |= body.velocity.x > 0.0;
-            went_right |= body.velocity.x > 0.0;
-            went_below |= body.position.y < DEATH_HEIGHT;
-        }
-        assert!(went_right);
-        // It leaps back into its pit
-        assert!(went_below);
-    }
-
-    /// Tests R9.5.3: a `fish_enemy` that bumps into another enemy bounces back
-    #[test]
-    fn a_fish_bounces_back_from_an_enemy() {
-        let mut app = fish_in_a_pit("fish_and_shell", &[(8, 9, Tile::SpikeEnemy)]);
-        let mut went_right = false;
-        for _ in 0..120 {
-            app.update();
-            let fish = enemy_of(&mut app, EnemyKind::Fish).1;
-            let shell = enemy_of(&mut app, EnemyKind::Spike).1;
-            assert!(!fish.overlaps(&shell));
-            went_right |= fish.velocity.x > 0.0;
-        }
-        assert!(went_right);
-        // A fish that flies into the shell from its right side goes back to the right
-        let shell = enemy_of(&mut app, EnemyKind::Spike).1;
-        let mut query = app.world_mut().query::<(&Enemy, &mut Body)>();
-        for (enemy, mut body) in query.iter_mut(app.world_mut()) {
-            if enemy.kind == EnemyKind::Fish {
-                body.position = shell.position + Vec2::new(TILE_SIZE * 0.75, 0.0);
-                body.velocity = Vec2::new(-100.0, 0.0);
-            }
-        }
-        app.update();
-        let fish = enemy_of(&mut app, EnemyKind::Fish).1;
-        assert!(!fish.overlaps(&enemy_of(&mut app, EnemyKind::Spike).1));
-        assert!(fish.velocity.x > 0.0);
     }
 
     /// Tests R9.16: a `squid_enemy` sinks slowly, then darts up towards the player
@@ -1028,27 +788,6 @@ mod tests {
             .filter(|(enemy, _)| enemy.kind == kind)
             .map(|(enemy, body)| (enemy.clone(), *body))
             .collect()
-    }
-
-    /// Tests R9.18.1: `cloud_enemies` cannot pass through each other: they bounce into each other
-    #[test]
-    fn clouds_bounce_into_each_other() {
-        let mut level = flat_level();
-        level.set_tile(8, 3, Tile::CloudEnemy);
-        level.set_tile(14, 3, Tile::CloudEnemy);
-        let mut app = test_app();
-        let path = temp_level_path("two_clouds");
-        level.save(&path).unwrap();
-        app.insert_resource(LevelPath(path));
-        go_to(&mut app, AppState::Playing);
-        make_invincible(&mut app, true);
-        // Both clouds follow the player, at the left
-        for _ in 0..400 {
-            app.update();
-            let clouds = enemies_of_kind(&mut app, EnemyKind::Cloud);
-            assert_eq!(clouds.len(), 2);
-            assert!(!clouds[0].1.overlaps(&clouds[1].1));
-        }
     }
 
     /// Tests R9.17.1: a `lava_ball_enemy` is always visible: between jumps, it waits
@@ -1139,54 +878,6 @@ mod tests {
             .collect()
     }
 
-    /// Tests R9.18: a `cloud_enemy` follows the player high in the air,
-    #[test]
-    fn a_cloud_enemy_follows_the_player_and_throws_at_most_3_spike_enemies() {
-        let mut level = flat_level();
-        level.set_tile(12, 3, Tile::CloudEnemy);
-        // Walls, so that the spike_enemies stay in the level
-        for row in 10..13 {
-            level.set_tile(0, row, Tile::Ground);
-            level.set_tile(39, row, Tile::Ground);
-        }
-        let mut app = test_app();
-        let path = temp_level_path("cloud");
-        level.save(&path).unwrap();
-        app.insert_resource(LevelPath(path));
-        go_to(&mut app, AppState::Playing);
-        make_invincible(&mut app, true);
-        let start = enemy_of(&mut app, EnemyKind::Cloud).1.position;
-        for _ in 0..((4.0 * CLOUD_THROW_SECONDS / 0.02) as usize + 10) {
-            app.update();
-            // Keep the player away from the spike_enemies
-            set_player(
-                &mut app,
-                Vec2::new(2.5 * TILE_SIZE, 6.5 * TILE_SIZE),
-                Vec2::ZERO,
-            );
-        }
-        let (_, cloud) = enemy_of(&mut app, EnemyKind::Cloud);
-        assert!(cloud.position.x < start.x);
-        assert_eq!(cloud.position.y, start.y);
-        let spikes = app
-            .world_mut()
-            .query::<&Enemy>()
-            .iter(app.world())
-            .filter(|enemy| enemy.kind == EnemyKind::Spike)
-            .count();
-        assert_eq!(spikes, MAX_SPIKES);
-        // Jumping on a cloud_enemy kills it
-        let mut level = flat_level();
-        level.set_tile(6, 12, Tile::CloudEnemy);
-        let mut app = test_app();
-        let path = temp_level_path("cloud_on_ground");
-        level.save(&path).unwrap();
-        app.insert_resource(LevelPath(path));
-        go_to(&mut app, AppState::Playing);
-        jump_on_enemy(&mut app);
-        assert_eq!(count::<Enemy>(&mut app), 0);
-    }
-
     /// Tests R9.19: a `boss_enemy` is on the bridge at the end of every city. It walks back and forth,
     #[test]
     fn a_boss_breathes_fire_cannot_be_jumped_on_and_falls_when_the_player_gets_past() {
@@ -1246,19 +937,5 @@ mod tests {
         for kind in EnemyKind::ALL {
             assert_eq!(kind.name(), kind.tile().name());
         }
-    }
-
-    #[test]
-    fn enemies_that_fall_down_a_pit_disappear() {
-        let mut app = play_with(EnemyKind::Spike);
-        let (_, body) = enemy(&mut app);
-        let mut query = app.world_mut().query::<&mut Body>();
-        for mut enemy_body in query.iter_mut(app.world_mut()) {
-            if enemy_body.position == body.position {
-                enemy_body.position.y = DEATH_HEIGHT - 10.0;
-            }
-        }
-        app.update();
-        assert_eq!(count::<Enemy>(&mut app), 0);
     }
 }

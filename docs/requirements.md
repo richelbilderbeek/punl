@@ -217,26 +217,23 @@ The requirements of these requirements.
 - [x] R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
   counter-clockwise when it goes left
-- [x] R9.4: There are 8 enemies, based on the enemies of a famous platform game.
+- [x] R9.4: There are 9 enemies, of which some are based on the enemies of a famous platform game.
   There is no shell_enemy, beetle_enemy, flying_shell_enemy, hammer_enemy,
-  bullet_enemy (nor its cannon blocks) or fire_bar_enemy.
+  bullet_enemy (nor its cannon blocks), fire_bar_enemy, spike_enemy, fish_enemy or cloud_enemy.
   All are in the levels, in the same kinds of places as in a famous platform game,
   each with a tile to mark where it starts, and behave as in a famous platform game, as below
 - [x] R9.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
-  When an enemy does, it bounces back. This is especially important for the fish_enemy:
+  When an enemy does, it bounces back:
     - [x] R9.5.1: an enemy that bumps into a power-up bounces back
-    - [x] R9.5.2: a fish_enemy that bumps into a block bounces back:
-      from a wall it goes back the other way, and from the ground it leaps back the way it came
-    - [x] R9.5.3: a fish_enemy that bumps into another enemy bounces back
 - [x] R9.6: Each level introduces one new type of enemy.
-  For example, level 1 introduces the walk_enemy, level 2 introduces the plant_enemy, etc.
-  The order is: walk_enemy, plant_enemy, spike_enemy, fish_enemy, squid_enemy,
-  lava_ball_enemy, cloud_enemy and boss_enemy.
+  For example, level 1 introduces the harmless_walker, level 2 introduces the plant_enemy, etc.
+  The order is: harmless_walker, plant_enemy, forward_walker, lava_ball_enemy, horizontal_walker,
+  squid_enemy, upwards_walker, boss_enemy and aggressive_walker.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in a pipe with an enemy
 - [x] R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
 - [x] R9.8: In the levels that cannot introduce a new type of enemy anymore
-  (level 9 and higher, as there are only 8 types of enemies), use random amounts of each enemy
+  (level 10 and higher, as there are only 9 types of enemies), use random amounts of each enemy
   that may be in that level
 - [x] R9.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
 - [x] R9.10: The requirements and the documentation of the code show which enemies are introduced
@@ -248,15 +245,15 @@ Table 1: which enemies are introduced at which level
 
 | Level | Enemy name | Enemy sprite |
 |-------|------------|--------------|
-| 1 | [Walk enemy](sprites/walk_enemy.svg) | [<img src="sprites/walk_enemy.svg" alt="walk_enemy" width="48">](sprites/walk_enemy.svg) |
+| 1 | [Harmless walker](sprites/harmless_walker.svg) | [<img src="sprites/harmless_walker.svg" alt="harmless_walker" width="48">](sprites/harmless_walker.svg) |
 | 2 | [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
-| 3 | [Spike enemy](sprites/spike_enemy.svg) | [<img src="sprites/spike_enemy.svg" alt="spike_enemy" width="48">](sprites/spike_enemy.svg) |
-| 4 | [Fish enemy](sprites/fish_enemy.svg) | [<img src="sprites/fish_enemy.svg" alt="fish_enemy" width="48">](sprites/fish_enemy.svg) |
-| 5 | [Squid enemy](sprites/squid_enemy.svg) | [<img src="sprites/squid_enemy.svg" alt="squid_enemy" width="48">](sprites/squid_enemy.svg) |
-| 6 | [Lava ball enemy](sprites/lava_ball_enemy.svg) | [<img src="sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](sprites/lava_ball_enemy.svg) |
-| 7 | [Cloud enemy](sprites/cloud_enemy.svg) | [<img src="sprites/cloud_enemy.svg" alt="cloud_enemy" width="48">](sprites/cloud_enemy.svg) |
+| 3 | [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
+| 4 | [Lava ball enemy](sprites/lava_ball_enemy.svg) | [<img src="sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](sprites/lava_ball_enemy.svg) |
+| 5 | [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
+| 6 | [Squid enemy](sprites/squid_enemy.svg) | [<img src="sprites/squid_enemy.svg" alt="squid_enemy" width="48">](sprites/squid_enemy.svg) |
+| 7 | [Upwards walker](sprites/upwards_walker.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) |
 | 8 | [Boss enemy](sprites/boss_enemy.svg) | [<img src="sprites/boss_enemy.svg" alt="boss_enemy" width="48">](sprites/boss_enemy.svg) |
-| 9 |  |  |
+| 9 | [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
 | 10 |  |  |
 | 11 |  |  |
 | 12 |  |  |
@@ -265,19 +262,28 @@ Table 1: which enemies are introduced at which level
 | 15 |  |  |
 | 16 |  |  |
 
-### walk_enemy
+### Walker enemies
 
-![walk_enemy](sprites/walk_enemy.svg){ width="48" }
+![harmless_walker](sprites/harmless_walker.svg){ width="48" } ![forward_walker](sprites/forward_walker.svg){ width="48" } ![horizontal_walker](sprites/horizontal_walker.svg){ width="48" } ![upwards_walker](sprites/upwards_walker.svg){ width="48" } ![aggressive_walker](sprites/aggressive_walker.svg){ width="48" }
 
-- [x] R9.11: a walk_enemy walks. It can be jumped on
-    - [x] R9.11.1: a walk_enemy is the outline of half a circle,
-      with the flat side at its bottom
-
-### spike_enemy
-
-![spike_enemy](sprites/spike_enemy.svg){ width="48" }
-
-- [x] R9.12: a spike_enemy walks, and cannot be jumped on
+- [x] R9.11: There are 5 types of walker enemies. A walker enemy walks
+    - [x] R9.11.1: all walker enemies look like half a circle, half a block high
+      and one block wide, with the flat side at their bottom
+    - [x] R9.11.2: a walker enemy has three compartments, like 3 pie pieces over the half circle:
+      one at its back, one in its center and one at its front.
+      Each compartment has a spike, or not. The outside of a compartment with a spike is red,
+      the outside of a compartment without a spike is green.
+      A walker enemy stabs with its spikes: a spike at the back or front stabs horizontally,
+      a spike in the center stabs upwards. The player that touches a spike is hurt.
+      A walker enemy that does not stab upwards can be jumped on
+- [x] R9.12: The types of walker enemies, by their spikes:
+    - [x] R9.12.1: the harmless_walker has no spikes. It does not harm the player
+    - [x] R9.12.2: the forward_walker only has a spike at its front, that stabs forwards
+    - [x] R9.12.3: the horizontal_walker has a spike at its front and back,
+      and stabs in both horizontal directions
+    - [x] R9.12.4: the upwards_walker only has a spike in its center, that stabs upwards
+    - [x] R9.12.5: the aggressive_walker has all three spikes,
+      and stabs horizontally and upwards
 
 ### plant_enemy
 
@@ -288,13 +294,6 @@ Table 1: which enemies are introduced at which level
   rises out of it in 1 second, stays up for 1 second, then goes back.
   It does not come out while the player is next to or on its pipe.
   It cannot be jumped on
-
-### fish_enemy
-
-![fish_enemy](sprites/fish_enemy.svg){ width="48" }
-
-- [x] R9.15: a fish_enemy leaps out from below in an arc, again and again,
-  for example from under the bridges. It can be jumped on
 
 ### squid_enemy
 
@@ -311,15 +310,6 @@ Table 1: which enemies are introduced at which level
   It cannot be jumped on or killed
     - [x] R9.17.1: a lava_ball_enemy is always visible: between jumps, it waits
       three blocks under the main ground
-
-### cloud_enemy
-
-![cloud_enemy](sprites/cloud_enemy.svg){ width="48" }
-
-- [x] R9.18: a cloud_enemy follows the player high in the air,
-  and throws spike_enemies, at most 3 at a time. It can be jumped on
-    - [x] R9.18.1: cloud_enemies cannot pass through each other: they bounce into each other,
-      as all sprites do
 
 ### boss_enemy
 

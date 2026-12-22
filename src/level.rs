@@ -51,11 +51,8 @@ pub enum Tile {
     EnemyPipeTopRight,
     EnemyPipeLeft,
     EnemyPipeRight,
-    SpikeEnemy,
-    FishEnemy,
     SquidEnemy,
     LavaBallEnemy,
-    CloudEnemy,
     BossEnemy,
     /// The top half of a balloon, that holds a block in the air
     BalloonTop,
@@ -67,11 +64,15 @@ pub enum Tile {
     PowerUpBlockUp,
     /// As an extra life block, but triggered by pressing Down on it
     ExtraLifeBlockUp,
+    ForwardWalker,
+    HorizontalWalker,
+    UpwardsWalker,
+    AggressiveWalker,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 27] = [
+    pub const ALL: [Tile; 28] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -88,17 +89,18 @@ impl Tile {
         Tile::EnemyPipeTopRight,
         Tile::EnemyPipeLeft,
         Tile::EnemyPipeRight,
-        Tile::SpikeEnemy,
-        Tile::FishEnemy,
         Tile::SquidEnemy,
         Tile::LavaBallEnemy,
-        Tile::CloudEnemy,
         Tile::BossEnemy,
         Tile::BalloonTop,
         Tile::BalloonBottom,
         Tile::QuestionUp,
         Tile::PowerUpBlockUp,
         Tile::ExtraLifeBlockUp,
+        Tile::ForwardWalker,
+        Tile::HorizontalWalker,
+        Tile::UpwardsWalker,
+        Tile::AggressiveWalker,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -159,7 +161,7 @@ impl Tile {
             Tile::PipeLeft => "pipe left",
             Tile::PipeRight => "pipe right",
             Tile::PlayerStart => "player start",
-            Tile::WalkEnemy => "walk_enemy",
+            Tile::WalkEnemy => "harmless_walker",
             Tile::Finish => "finish",
             Tile::PowerUpBlock => "power-up block",
             Tile::ExtraLifeBlock => "extra life block",
@@ -167,17 +169,18 @@ impl Tile {
             Tile::EnemyPipeTopRight => "pipe with an enemy top right",
             Tile::EnemyPipeLeft => "pipe with an enemy left",
             Tile::EnemyPipeRight => "pipe with an enemy right",
-            Tile::SpikeEnemy => "spike_enemy",
-            Tile::FishEnemy => "fish_enemy",
             Tile::SquidEnemy => "squid_enemy",
             Tile::LavaBallEnemy => "lava_ball_enemy",
-            Tile::CloudEnemy => "cloud_enemy",
             Tile::BossEnemy => "boss_enemy",
             Tile::BalloonTop => "balloon top",
             Tile::BalloonBottom => "balloon bottom",
             Tile::QuestionUp => "question_up",
             Tile::PowerUpBlockUp => "power_up_block_up",
             Tile::ExtraLifeBlockUp => "extra_life_block_up",
+            Tile::ForwardWalker => "forward_walker",
+            Tile::HorizontalWalker => "horizontal_walker",
+            Tile::UpwardsWalker => "upwards_walker",
+            Tile::AggressiveWalker => "aggressive_walker",
         }
     }
 }
@@ -419,7 +422,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 27);
+        assert_eq!(Tile::ALL.len(), 28);
     }
 
     #[test]
@@ -675,13 +678,18 @@ mod tests {
         );
     }
 
-    /// Tests R9.4: There are 8 enemies, based on the enemies of a famous platform game.
+    /// Tests R9.4: There are 9 enemies, of which some are based on the enemies of a famous platform game.
     /// There is no `shell_enemy`, `beetle_enemy`, `flying_shell_enemy`, `hammer_enemy`,
-    /// `bullet_enemy` (nor its cannon blocks) or `fire_bar_enemy`
+    /// `bullet_enemy` (nor its cannon blocks), `fire_bar_enemy`, `spike_enemy`, `fish_enemy`
+    /// or `cloud_enemy`
     #[test]
     fn every_level_has_enemies_and_question_blocks() {
         // The walk_enemy and the plant_enemy are no EnemyKind
-        assert_eq!(crate::enemies::EnemyKind::ALL.len() + 2, 8);
+        // The plant_enemy is no EnemyKind
+        assert_eq!(
+            crate::enemies::EnemyKind::ALL.len() + crate::walkers::WalkerKind::ALL.len() + 1,
+            9
+        );
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         for name in [
             "shell_enemy",
@@ -690,6 +698,9 @@ mod tests {
             "hammer_enemy",
             "bullet_enemy",
             "fire_bar_enemy",
+            "spike_enemy",
+            "fish_enemy",
+            "cloud_enemy",
         ] {
             assert!(!tileset.contains(&format!(r#"id="{name}""#)), "{name}");
             assert!(
@@ -702,17 +713,22 @@ mod tests {
             assert!(!level.find(Tile::WalkEnemy).is_empty(), "level {number}");
             assert!(!level.find(Tile::Question).is_empty(), "level {number}");
         }
-        // All enemies are in the levels: a spike_enemy is thrown by a cloud_enemy
-        for kind in crate::enemies::EnemyKind::ALL {
-            if kind == crate::enemies::EnemyKind::Spike {
-                continue;
-            }
+        // All enemies are in the levels
+        let tiles = crate::enemies::EnemyKind::ALL
+            .iter()
+            .map(|kind| kind.tile())
+            .chain(
+                crate::walkers::WalkerKind::ALL
+                    .iter()
+                    .map(|kind| kind.tile()),
+            );
+        for tile in tiles {
             assert!(
                 (1..=LEVEL_COUNT).any(|number| !Level::load(level_path(number))
                     .unwrap()
-                    .find(kind.tile())
+                    .find(tile)
                     .is_empty()),
-                "{kind:?}"
+                "{tile:?}"
             );
         }
     }
@@ -732,15 +748,16 @@ mod tests {
 
     /// The types of enemies, in the order that the levels introduce these.
     /// A `plant_enemy` is in a pipe with an enemy
-    const ENEMY_ORDER: [Tile; 8] = [
+    const ENEMY_ORDER: [Tile; 9] = [
         Tile::WalkEnemy,
         Tile::EnemyPipeTopLeft,
-        Tile::SpikeEnemy,
-        Tile::FishEnemy,
-        Tile::SquidEnemy,
+        Tile::ForwardWalker,
         Tile::LavaBallEnemy,
-        Tile::CloudEnemy,
+        Tile::HorizontalWalker,
+        Tile::SquidEnemy,
+        Tile::UpwardsWalker,
         Tile::BossEnemy,
+        Tile::AggressiveWalker,
     ];
 
     /// The number of enemies of each type in a level, in the order of `ENEMY_ORDER`
