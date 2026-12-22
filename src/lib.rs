@@ -16,6 +16,7 @@ pub mod controls;
 pub mod developer;
 pub mod enemies;
 pub mod enemy_sounds;
+pub mod flashbang;
 pub mod floating;
 pub mod game;
 pub mod game_over;
@@ -64,6 +65,7 @@ impl Plugin for GamePlugin {
                 ardean_view::ArdeanViewPlugin,
                 bounce::BouncePlugin,
                 enemy_sounds::EnemySoundsPlugin,
+                flashbang::FlashbangPlugin,
             ))
             .init_asset_loader::<svg::SvgLoader>()
             .add_systems(Startup, (spawn_camera, assets::load_assets));

@@ -53,6 +53,11 @@ OUTLINES.update({
         "M6.5 1 L9.5 1 L10 1.5 L10 6 L14.5 6 L15 6.5 L15 9.5 L14.5 10 L10 10 L10 14.5 L9.5 15 L6.5 15 "
         "L6 14.5 L6 10 L1.5 10 L1 9.5 L1 6.5 L1.5 6 L6 6 L6 1.5 Z",
         True),
+    # A flashbang: a can, with a lever on its right and a pin at its top
+    "flashbang": ("#2060c0", "#80c0ff", 16, 16,
+        "M5 4 L5 2.5 L7 1 L9 1 L10 2.5 L13 3.5 L12.5 5 L11 4.5 L11 14 Q11 15 10 15 L6 15 "
+        "Q5 15 5 14 Z",
+        False),
     "extra_life": ("#20a020", "#60e060", 16, 16,
         "M8 4 Q10 0.5 13 1.5 Q16 3 14.5 7 L8 14.5 L1.5 7 Q0 3 3 1.5 Q6 0.5 8 4 Z",
         False),

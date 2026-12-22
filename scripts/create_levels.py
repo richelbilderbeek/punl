@@ -40,7 +40,8 @@ FORWARD_FLOATER, DOWNWARD_FLOATER, UPWARDS_FLOATER, AGGRESSIVE_FLOATER = 21, 22,
 CLOSED_DOOR_STAIRS, CLOSED_DOOR = 25, 26
 HARMLESS_BOUNCER, FORWARD_BOUNCER, DOWNWARD_BOUNCER, UPWARDS_BOUNCER, AGGRESSIVE_BOUNCER = (
     27, 28, 29, 30, 31)
-TILE_COUNT = 31
+FLASHBANG_BLOCK_UP = 32
+TILE_COUNT = 32
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -270,7 +271,8 @@ def build(number):
             level.set(column + 2 * index, top + 1, BALAT_SRAR)
         take(column - 2, column + width + 1)
     # Question blocks in the ground, spread over the level: the only question blocks
-    blocks = [POWER_UP_BLOCK_UP] * 6 + [EXTRA_LIFE_BLOCK_UP] + [QUESTION_UP] * 2
+    # Each level provides 2 flashbangs
+    blocks = [POWER_UP_BLOCK_UP] * 6 + [EXTRA_LIFE_BLOCK_UP] + [FLASHBANG_BLOCK_UP] * 2 + [QUESTION_UP] * 2
     rng.shuffle(blocks)
     for index, block in enumerate(blocks):
         candidates = places(1, 1)

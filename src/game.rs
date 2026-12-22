@@ -167,6 +167,22 @@ pub struct LivesText;
 #[derive(Component)]
 pub struct LivesImage;
 
+/// The flashbangs of the player, at the bottom right of the game screen, in Beginner mode
+#[derive(Component)]
+pub struct FlashbangDisplay;
+
+/// The number of flashbangs, followed by an 'x'
+#[derive(Component)]
+pub struct FlashbangText;
+
+/// The text of the flashbangs: their number and an 'x'
+fn flashbang_text(players: &Players) -> String {
+    format!(
+        "{}x",
+        crate::flashbang::flashbangs(players, crate::flashbang::GameMode::Beginner)
+    )
+}
+
 /// In developer mode, F5 gives the player an extra life
 fn developer_extra_life(keys: Res<ButtonInput<KeyCode>>, mut players: ResMut<Players>) {
     if keys.just_pressed(KeyCode::F5) {
@@ -188,7 +204,37 @@ fn spawn_hud(
     asset_server: Res<AssetServer>,
     players: Res<Players>,
     level_number: Res<LevelNumber>,
+    mode: Option<Res<crate::flashbang::GameMode>>,
 ) {
+    // In Beginner mode, the flashbangs at the bottom right. In Expert mode, these are never shown
+    if mode.is_none_or(|mode| *mode == crate::flashbang::GameMode::Beginner) {
+        let text = outlined_text(&mut images, &flashbang_text(&players), 32.0);
+        commands
+            .spawn((
+                DespawnOnExit(AppState::Playing),
+                FlashbangDisplay,
+                Node {
+                    position_type: PositionType::Absolute,
+                    bottom: px(12),
+                    right: px(12),
+                    flex_direction: FlexDirection::Row,
+                    align_items: AlignItems::Center,
+                    column_gap: px(8),
+                    ..default()
+                },
+            ))
+            .with_children(|row| {
+                row.spawn((FlashbangText, text));
+                row.spawn((
+                    ImageNode::new(asset_server.load("sprites/flashbang.svg")),
+                    Node {
+                        width: px(32),
+                        height: px(32),
+                        ..default()
+                    },
+                ));
+            });
+    }
     let level = format!("Level {}", crate::players::level_name(level_number.0));
     commands.spawn((
         DespawnOnExit(AppState::Playing),
@@ -231,15 +277,23 @@ fn spawn_hud(
         });
 }
 
-/// The number of lives left changes, for example after taking an extra life
+/// The number of lives left changes, for example after taking an extra life,
+/// and so does the number of flashbangs
 fn update_lives_text(
     mut commands: Commands,
     mut images: ResMut<Assets<Image>>,
     players: Res<Players>,
-    texts: Query<(Entity, &crate::svg::OutlinedText), With<LivesText>>,
+    texts: Query<
+        (Entity, &crate::svg::OutlinedText, Has<FlashbangText>),
+        Or<(With<LivesText>, With<FlashbangText>)>,
+    >,
 ) {
-    let text = lives_text(&players);
-    for (entity, shown) in &texts {
+    for (entity, shown, is_flashbang) in &texts {
+        let text = if is_flashbang {
+            flashbang_text(&players)
+        } else {
+            lives_text(&players)
+        };
         if shown.0 != text {
             commands
                 .entity(entity)
@@ -577,6 +631,9 @@ fn spawn_item(commands: &mut Commands, assets: &GameAssets, block: Tile, positio
         Tile::PowerUpBlock | Tile::PowerUpBlockUp => {
             spawn_cross(commands, assets, position);
         }
+        Tile::FlashbangBlockUp => {
+            crate::flashbang::spawn_flashbang(commands, assets, position);
+        }
         _ => {}
     }
 }
@@ -605,7 +662,10 @@ fn trigger_question_blocks_up(
         let block = level.0.tile(column, row);
         if !matches!(
             block,
-            Tile::QuestionUp | Tile::PowerUpBlockUp | Tile::ExtraLifeBlockUp
+            Tile::QuestionUp
+                | Tile::PowerUpBlockUp
+                | Tile::ExtraLifeBlockUp
+                | Tile::FlashbangBlockUp
         ) || (thick_skin && block == Tile::PowerUpBlockUp)
         {
             continue;
@@ -1168,14 +1228,17 @@ fn put_items_in_regular_view(
     }
 }
 
-/// The regular view is shown in debug mode, and after the player died
+/// The regular view is shown in developer mode, after triggering a flashbang,
+/// and after the player died
 fn show_regular_view(
     two_d_view: Res<TwoDView>,
+    flashbang: Option<Res<crate::flashbang::FlashbangShown>>,
     death: Option<Res<Death>>,
     mut views: Query<&mut Visibility, With<RegularView>>,
 ) {
+    let flashbang = flashbang.is_some_and(|shown| shown.0);
     for mut visibility in &mut views {
-        *visibility = if two_d_view.0 || death.is_some() {
+        *visibility = if two_d_view.0 || flashbang || death.is_some() {
             Visibility::Inherited
         } else {
             Visibility::Hidden
@@ -1189,16 +1252,17 @@ fn show_regular_view(
 /// and when a level starts
 fn zoom_for_two_d_view(
     two_d_view: Res<TwoDView>,
+    flashbang: Res<crate::flashbang::FlashbangShown>,
     players: Query<(&Body, Ref<Player>)>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
     for (player, added) in &players {
-        if !two_d_view.is_changed() && !added.is_added() {
+        if !two_d_view.is_changed() && !flashbang.is_changed() && !added.is_added() {
             continue;
         }
         for mut projection in &mut projections {
             if let Projection::Orthographic(orthographic) = &mut *projection {
-                orthographic.scale = if two_d_view.0 {
+                orthographic.scale = if two_d_view.0 || flashbang.0 {
                     REGULAR_ZOOM
                 } else {
                     DEFAULT_ZOOM * player.size.y / TILE_SIZE
@@ -1397,12 +1461,23 @@ mod tests {
         *query.single(app.world()).unwrap()
     }
 
-    /// Tests R6.2: Outside of debug mode, the Ardean View is the only view
+    /// Tests R6.2: The Ardean View is the only view, unless (1) the player uses a flashbang,
+    /// or (2) the 2D view is shown in developer mode
     #[test]
     fn regular_view_is_hidden_in_normal_mode() {
         let mut app = play(&small_level());
         app.update();
         assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
+        // After using a flashbang, it is shown
+        app.world_mut()
+            .resource_mut::<crate::flashbang::FlashbangTime>()
+            .0 = 1.0;
+        app.update();
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
+        // In developer mode, with F1
+        let mut app = play(&small_level());
+        press(&mut app, KeyCode::F1);
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
     }
 
     #[test]
@@ -1451,7 +1526,7 @@ mod tests {
     }
 
     #[test]
-    fn only_the_lives_and_the_level_are_shown_while_playing() {
+    fn only_the_lives_the_flashbangs_and_the_level_are_shown_while_playing() {
         let mut app = play(&small_level());
         app.update();
         let mut texts: Vec<String> = app
@@ -1461,8 +1536,8 @@ mod tests {
             .map(|text| text.0.clone())
             .collect();
         texts.sort();
-        // Only the lives and the level
-        assert_eq!(texts, vec!["3x", "Level 1"]);
+        // Only the lives, the flashbangs and the level
+        assert_eq!(texts, vec!["3x", "3x", "Level 1"]);
     }
 
     /// Tests R12.12: At the top right of the game screen is the level, e.g. 'Level 1'
@@ -2025,6 +2100,44 @@ mod tests {
         let expected = app.world().resource::<GameAssets>().player_frames[frame].clone();
         let mut query = app.world_mut().query_filtered::<&Sprite, With<Player>>();
         assert_eq!(query.single(app.world()).unwrap().image, expected);
+    }
+
+    /// Tests R10.10: In Beginner mode, the number of flashbangs of the player is shown
+    /// at the bottom right of the game screen, as the lives are: their number, an 'x'
+    /// and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown
+    #[test]
+    fn the_flashbangs_are_shown_at_the_bottom_right_in_beginner_mode() {
+        let mut app = play(&small_level());
+        app.update();
+        let flashbang_text = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&crate::svg::OutlinedText, With<FlashbangText>>()
+                .iter(app.world())
+                .map(|text| text.0.clone())
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(flashbang_text(&mut app), vec!["3x"]);
+        let node = app
+            .world_mut()
+            .query_filtered::<&Node, With<FlashbangDisplay>>()
+            .single(app.world())
+            .unwrap()
+            .clone();
+        assert_ne!(node.bottom, Val::Auto);
+        assert_ne!(node.right, Val::Auto);
+        // It is updated
+        press(&mut app, KeyCode::F6);
+        app.update();
+        assert_eq!(flashbang_text(&mut app), vec!["4x"]);
+        // In Expert mode, it is never shown
+        let mut app = test_app();
+        app.insert_resource(crate::flashbang::GameMode::Expert);
+        let path = temp_level_path("expert");
+        small_level().save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        assert_eq!(count::<FlashbangDisplay>(&mut app), 0);
     }
 
     /// Tests R8.11: When a player finishes a level with thick skin, the player starts the next level

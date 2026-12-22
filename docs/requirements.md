@@ -78,13 +78,14 @@ Developer mode is for the developers of the game, to test it.
 - [x] R5.5: F2 zooms in and F3 zooms out
 - [x] R5.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
 - [x] R5.7: F5 gives the player an extra life
+- [x] R5.8: F6 gives the player an extra flashbang
 
 ## 6. Ardean View
 
 ![The Ardean View](screenshots/2026-12-21_screens/ardean_view.png){ width="384" }
 
 - [x] R6.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
-- [ ] R6.2: The Ardean View is the only view, unless (1) the player uses a flashbang,
+- [x] R6.2: The Ardean View is the only view, unless (1) the player uses a flashbang,
   or (2) the 2D view is shown in developer mode
 - [x] R6.3: The Ardean View is a circle around the character, as big as fits on the screen,
   drawn over the 2D view
@@ -225,8 +226,24 @@ Developer mode is for the developers of the game, to test it.
 ![extra_life](sprites/extra_life.svg){ width="48" }
 
 - [x] R10.4: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
-- [x] R10.5: There are only two power-ups: the cross and the extra life.
-  There is no fire flower and no star
+- [x] R10.5: There are three power-ups: the cross, the flashbang and the extra life
+
+### Flashbang
+
+![flashbang](sprites/flashbang.svg){ width="48" }
+
+- [x] R10.6: The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode
+- [x] R10.7: In Beginner mode, a player starts with 3 flashbangs.
+  In Expert mode, the player has no flashbangs and cannot pick up flashbangs
+- [x] R10.8: A question block with a flashbang creates a flashbang.
+  A player in Beginner mode that touches a flashbang gets one more flashbang.
+  Each level has 2 question blocks with a flashbang, of the second kind, in its ground
+- [x] R10.9: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
+  When a flashbang is triggered, the 2D view is shown for 3 seconds.
+  Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
+- [x] R10.10: In Beginner mode, the number of flashbangs of the player is shown
+  at the bottom right of the game screen, as the lives are: their number, an 'x'
+  and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown
 
 ## 11. Enemies
 
@@ -402,8 +419,8 @@ The rules for all screens, then the rules for each screen.
 - [x] R12.7: 'Quit' quits the game
 - [x] R12.8: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
   'A' shows the 'About' screen and 'Q' or Escape quits the game
-- [x] R12.9: The first time the menu is shown, the text 'First time? Press' and an image of the F1 key flies over it.
-  After pressing F1, the hint is gone: there is only one hint
+- [x] R12.9: The first time the menu is shown, the tip 'Tip: hold Space 3 seconds' flies over it,
+  with an image of the Space key. After triggering a flashbang, the tip is gone: there is only one tip
 
 ### Controls screen
 

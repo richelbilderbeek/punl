@@ -16,6 +16,7 @@ would observe it.
 | ++arrow-right++              | Walk right           |
 | ++arrow-down++               | On a question block with a peak: open it |
 | ++space++                    | Jump                 |
+| Hold ++space++ for 3 seconds | Use a flashbang: see the 2D view for 3 seconds (Beginner mode only) |
 | ++escape++                   | Back to the main menu |
 
 Developer mode is for the developers of the game, to test it.
@@ -28,3 +29,4 @@ Type `iloverichel` anywhere to turn it on, after which these keys work:
 | ++f3++                       | Zoom out             |
 | ++f4++                       | Skip to the next level |
 | ++f5++                       | An extra life        |
+| ++f6++                       | An extra flashbang   |

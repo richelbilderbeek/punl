@@ -18,6 +18,7 @@ pub struct GameAssets {
     pub walkers: Vec<Handle<Image>>,
     /// The extra life item
     pub extra_life: Handle<Image>,
+    pub flashbang: Handle<Image>,
     /// The `plant_enemy`, that lives in its block in the ground
     pub plant_enemy: Handle<Image>,
     /// The floating enemies, in the order of `FloaterKind::ALL`
@@ -215,6 +216,7 @@ pub fn load_assets(
             .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))
             .collect(),
         extra_life: asset_server.load("sprites/extra_life.svg"),
+        flashbang: asset_server.load("sprites/flashbang.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
         floaters: crate::floating::FloaterKind::ALL
             .iter()
@@ -295,6 +297,7 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
                 | Tile::QuestionUp
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
+                | Tile::FlashbangBlockUp
                 | Tile::PitEdge
                 | Tile::PlantEnemy
                 | Tile::Lava
@@ -460,10 +463,16 @@ mod tests {
         assert!(a >= Tile::ALL.len() - 1);
     }
 
-    /// Tests R10.5: There are only two power-ups: the cross and the extra life.
-    /// There is no fire flower and no star
+    /// Tests R10.5: There are three power-ups: the cross, the flashbang and the extra life
     #[test]
-    fn there_is_no_fire_flower_and_no_star() {
+    fn there_are_three_power_ups() {
+        for path in [
+            "assets/sprites/cross.svg",
+            "assets/sprites/flashbang.svg",
+            "assets/sprites/extra_life.svg",
+        ] {
+            assert!(std::path::Path::new(path).exists(), "{path}");
+        }
         for path in [
             "assets/sprites/fire_flower.svg",
             "assets/sprites/fire_ball.svg",

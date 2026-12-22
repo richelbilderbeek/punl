@@ -98,7 +98,7 @@ impl Menu {
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct MenuPlayer(pub usize);
 
-/// The hint 'First time? Press F1', that flies over the first menu
+/// The tip 'Tip: hold Space 3 seconds', that flies over the first menu
 #[derive(Component, Debug, Default)]
 pub struct MenuHint {
     /// How far the hint has flown, from 0.0 (at the right) to 1.0 (at the left)
@@ -141,8 +141,8 @@ impl Plugin for MenuPlugin {
                     update_labels.run_if(resource_changed::<Menu>),
                     show_menu_players.run_if(resource_changed::<Menu>),
                     fly_menu_hint,
-                    remove_hint_after_two_d_view
-                        .run_if(resource_changed::<crate::developer::TwoDView>),
+                    remove_hint_after_flashbang
+                        .run_if(resource_changed::<crate::flashbang::FlashbangShown>),
                 )
                     .chain()
                     .run_if(in_state(AppState::Menu)),
@@ -151,12 +151,15 @@ impl Plugin for MenuPlugin {
     }
 }
 
+/// The tip that flies over the menu the first time it is shown: how to trigger a flashbang
+pub const MENU_TIP: &str = "Tip: hold [Space] 3 seconds";
+
 /// The hint that flies over the menu the first time it is shown
 fn spawn_hint(commands: &mut Commands, images: &mut Assets<Image>) {
     let hint = MenuHint::default();
     commands.spawn((
         DespawnOnExit(AppState::Menu),
-        crate::key_text::key_text_in(images, "First time? Press [F1]", 32.0, hint_node(&hint)),
+        crate::key_text::key_text_in(images, MENU_TIP, 32.0, hint_node(&hint)),
         hint,
         ZIndex(1),
     ));
@@ -304,13 +307,13 @@ fn hint_node(hint: &MenuHint) -> Node {
 /// The speed of the hint in the menu, in fractions of its flight per second
 pub const MENU_HINT_SPEED: f32 = 0.125;
 
-/// After pressing F1 for debug mode, the hint is gone: there is only one hint
-fn remove_hint_after_two_d_view(
+/// After triggering a flashbang, the tip is gone: there is only one tip
+fn remove_hint_after_flashbang(
     mut commands: Commands,
-    two_d_view: Res<crate::developer::TwoDView>,
+    flashbang: Res<crate::flashbang::FlashbangShown>,
     hints: Query<Entity, With<MenuHint>>,
 ) {
-    if two_d_view.0 {
+    if flashbang.0 {
         hints
             .iter()
             .for_each(|entity| commands.entity(entity).try_despawn());
@@ -382,7 +385,8 @@ fn menu_keyboard(
     if keys.any_just_pressed([KeyCode::ArrowLeft, KeyCode::Digit1]) {
         menu.two_players = false;
     }
-    if keys.any_just_pressed([KeyCode::Enter, KeyCode::Space]) {
+    // Only Enter activates the selected item: holding Space triggers a flashbang
+    if keys.just_pressed(KeyCode::Enter) {
         activate_item(menu.selected(), &mut next_state, &mut exit);
     }
     if keys.just_pressed(KeyCode::Escape) {
@@ -638,9 +642,10 @@ mod tests {
         assert_eq!(shown_players(&mut app), vec![1]);
     }
 
-    /// Tests R12.9: The first time the menu is shown, the text 'First time? Press' and an image of the F1 key flies over it
+    /// Tests R12.9: The first time the menu is shown, the tip 'Tip: hold Space 3 seconds' flies over it,
+    /// with an image of the Space key. After triggering a flashbang, the tip is gone: there is only one tip
     #[test]
-    fn the_first_menu_shows_a_flying_hint_to_press_f1() {
+    fn the_first_menu_shows_a_flying_tip_to_hold_space() {
         let mut app = test_app();
         assert_eq!(count::<MenuHint>(&mut app), 1);
         let mut query = app
@@ -648,10 +653,10 @@ mod tests {
             .query_filtered::<&crate::svg::OutlinedText, With<MenuHint>>();
         assert_eq!(
             query.single(app.world()).unwrap().0,
-            "First time? Press [F1]"
+            "Tip: hold [Space] 3 seconds"
         );
         app.update();
-        assert!(keys_shown(&mut app).contains(&KeyCode::F1));
+        assert!(keys_shown(&mut app).contains(&KeyCode::Space));
         let left = |app: &mut App| {
             let mut query = app.world_mut().query_filtered::<&Node, With<MenuHint>>();
             format!("{:?}", query.single(app.world()).unwrap().left)
@@ -675,15 +680,20 @@ mod tests {
     }
 
     #[test]
-    fn after_pressing_f1_the_hint_is_gone() {
+    fn after_triggering_a_flashbang_the_tip_is_gone() {
         let mut app = test_app();
-        assert_eq!(hint_texts(&mut app), vec!["First time? Press [F1]"]);
-        press(&mut app, KeyCode::F1);
+        assert_eq!(hint_texts(&mut app), vec!["Tip: hold [Space] 3 seconds"]);
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..155 {
+            app.update();
+        }
+        release(&mut app, KeyCode::Space);
         app.update();
         assert_eq!(count::<MenuHint>(&mut app), 0);
-        // Pressing F1 again does not bring it back
-        press(&mut app, KeyCode::F1);
-        app.update();
+        // After the flashbang, it does not come back
+        for _ in 0..200 {
+            app.update();
+        }
         assert_eq!(count::<MenuHint>(&mut app), 0);
     }
 
@@ -788,7 +798,7 @@ mod tests {
     fn controls_shows_the_controls_screen() {
         let mut app = test_app();
         press(&mut app, KeyCode::ArrowDown);
-        press(&mut app, KeyCode::Space);
+        press(&mut app, KeyCode::Enter);
         assert_eq!(state(&app), AppState::Controls);
         let mut app = test_app();
         press(&mut app, KeyCode::KeyC);
@@ -800,7 +810,7 @@ mod tests {
         let mut app = test_app();
         press(&mut app, KeyCode::ArrowDown);
         press(&mut app, KeyCode::ArrowDown);
-        press(&mut app, KeyCode::Space);
+        press(&mut app, KeyCode::Enter);
         assert_eq!(state(&app), AppState::About);
     }
 

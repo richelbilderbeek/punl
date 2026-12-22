@@ -18,12 +18,13 @@ pub enum AppState {
     Controls,
 }
 
-/// Go back to the main menu when Escape, Enter or Space is pressed
+/// Go back to the main menu when Escape or Enter is pressed.
+/// Holding Space triggers a flashbang instead
 pub fn return_to_menu(
     keys: Res<ButtonInput<KeyCode>>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
-    if keys.any_just_pressed([KeyCode::Escape, KeyCode::Enter, KeyCode::Space]) {
+    if keys.any_just_pressed([KeyCode::Escape, KeyCode::Enter]) {
         next_state.set(AppState::Menu);
     }
 }

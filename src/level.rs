@@ -68,11 +68,13 @@ pub enum Tile {
     DownwardBouncer,
     UpwardsBouncer,
     AggressiveBouncer,
+    /// A question block in the ground with a flashbang, triggered by pressing Down on it
+    FlashbangBlockUp,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 32] = [
+    pub const ALL: [Tile; 33] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -105,6 +107,7 @@ impl Tile {
         Tile::DownwardBouncer,
         Tile::UpwardsBouncer,
         Tile::AggressiveBouncer,
+        Tile::FlashbangBlockUp,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -144,6 +147,7 @@ impl Tile {
                 | Tile::ClosedDoor
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
+                | Tile::FlashbangBlockUp
                 | Tile::Lava
                 | Tile::PitEdge
                 | Tile::PlantEnemy
@@ -186,6 +190,7 @@ impl Tile {
             Tile::DownwardBouncer => "downward_bouncer",
             Tile::UpwardsBouncer => "upwards_bouncer",
             Tile::AggressiveBouncer => "aggressive_bouncer",
+            Tile::FlashbangBlockUp => "flashbang_block_up",
         }
     }
 }
@@ -420,7 +425,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 32);
+        assert_eq!(Tile::ALL.len(), 33);
     }
 
     #[test]
@@ -617,6 +622,7 @@ mod tests {
                         | Tile::QuestionUp
                         | Tile::PowerUpBlockUp
                         | Tile::ExtraLifeBlockUp
+                        | Tile::FlashbangBlockUp
                 )
             })
             .unwrap()
@@ -1005,6 +1011,7 @@ mod tests {
                 Tile::QuestionUp,
                 Tile::PowerUpBlockUp,
                 Tile::ExtraLifeBlockUp,
+                Tile::FlashbangBlockUp,
             ] {
                 for (column, row) in level.find(tile) {
                     let (column, row) = (column as i32, row as i32);
@@ -1042,6 +1049,7 @@ mod tests {
                 Tile::QuestionUp,
                 Tile::PowerUpBlockUp,
                 Tile::ExtraLifeBlockUp,
+                Tile::FlashbangBlockUp,
             ]
             .iter()
             .flat_map(|tile| level.find(*tile))

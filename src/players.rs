@@ -27,6 +27,8 @@ pub struct Players {
     pub game_over: [bool; 2],
     /// Does a player start its next level with thick skin?
     pub thick_skin: [bool; 2],
+    /// The flashbangs of each player, in Beginner mode
+    pub flashbangs: [usize; 2],
 }
 
 impl Default for Players {
@@ -46,6 +48,7 @@ impl Players {
             levels: [1; 2],
             game_over: [false; 2],
             thick_skin: [false; 2],
+            flashbangs: [crate::flashbang::START_FLASHBANGS; 2],
         }
     }
 

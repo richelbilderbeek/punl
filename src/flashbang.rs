@@ -1,0 +1,368 @@
+//! The flashbang: a power-up that, when triggered, shows the 2D view for 3 seconds.
+//! A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
+//! In Beginner mode, a player starts with 3 flashbangs.
+//! In Expert mode, the player has no flashbangs and cannot pick up flashbangs.
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/flashbang.svg" alt="flashbang" width="48">
+
+use crate::app_state::AppState;
+use crate::assets::GameAssets;
+use crate::physics::Body;
+use crate::players::Players;
+use bevy::prelude::*;
+
+/// How long Space must be held to trigger a flashbang, in seconds
+pub const FLASHBANG_HOLD_SECONDS: f32 = 3.0;
+
+/// How long the 2D view is shown after triggering a flashbang, in seconds
+pub const FLASHBANG_SECONDS: f32 = 3.0;
+
+/// The number of flashbangs a player starts with, in Beginner mode
+pub const START_FLASHBANGS: usize = 3;
+
+/// The mode of the game
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub enum GameMode {
+    /// With flashbangs
+    #[default]
+    Beginner,
+    /// Without flashbangs
+    Expert,
+}
+
+/// The number of flashbangs of the player that plays: none in Expert mode
+#[must_use]
+pub fn flashbangs(players: &Players, mode: GameMode) -> usize {
+    match mode {
+        GameMode::Beginner => players.flashbangs[players.current],
+        GameMode::Expert => 0,
+    }
+}
+
+/// A flashbang, as an item that a question block creates. It is stationary
+#[derive(Component, Debug)]
+pub struct Flashbang;
+
+/// How long Space is held, and whether this holding already triggered a flashbang
+#[derive(Resource, Debug, Default)]
+pub struct FlashbangHold {
+    pub seconds: f32,
+    pub triggered: bool,
+}
+
+/// How long the 2D view is still shown, after triggering a flashbang, in seconds
+#[derive(Resource, Debug, Default)]
+pub struct FlashbangTime(pub f32);
+
+/// Is the 2D view shown because of a flashbang?
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
+pub struct FlashbangShown(pub bool);
+
+/// Marks the sound played when the player takes a flashbang
+#[derive(Component)]
+pub struct FlashbangSound;
+
+pub struct FlashbangPlugin;
+
+impl Plugin for FlashbangPlugin {
+    fn build(&self, app: &mut App) {
+        app.init_resource::<GameMode>()
+            .init_resource::<FlashbangHold>()
+            .init_resource::<FlashbangTime>()
+            .init_resource::<FlashbangShown>()
+            .add_systems(
+                Update,
+                (
+                    hold_space_for_flashbang.run_if(resource_exists::<Players>),
+                    show_flashbang,
+                    pick_up_flashbangs
+                        .run_if(in_state(AppState::Playing))
+                        .run_if(resource_exists::<Players>),
+                    developer_flashbang
+                        .run_if(crate::developer::in_developer_mode)
+                        .run_if(resource_exists::<Players>),
+                )
+                    .chain(),
+            );
+    }
+}
+
+/// Holding Space for 3 seconds triggers a flashbang, if the player has one
+fn hold_space_for_flashbang(
+    time: Res<Time>,
+    keys: Res<ButtonInput<KeyCode>>,
+    mode: Res<GameMode>,
+    mut players: ResMut<Players>,
+    mut hold: ResMut<FlashbangHold>,
+    mut flashbang_time: ResMut<FlashbangTime>,
+) {
+    if !keys.pressed(KeyCode::Space) {
+        hold.seconds = 0.0;
+        hold.triggered = false;
+        return;
+    }
+    hold.seconds += time.delta_secs();
+    if hold.seconds >= FLASHBANG_HOLD_SECONDS && !hold.triggered {
+        hold.triggered = true;
+        if flashbangs(&players, *mode) > 0 {
+            let current = players.current;
+            players.flashbangs[current] -= 1;
+            flashbang_time.0 = FLASHBANG_SECONDS;
+        }
+    }
+}
+
+/// After triggering a flashbang, the 2D view is shown for 3 seconds
+fn show_flashbang(
+    time: Res<Time>,
+    mut flashbang_time: ResMut<FlashbangTime>,
+    mut shown: ResMut<FlashbangShown>,
+) {
+    flashbang_time.0 = (flashbang_time.0 - time.delta_secs()).max(0.0);
+    let now = flashbang_time.0 > 0.0;
+    if shown.0 != now {
+        shown.0 = now;
+    }
+}
+
+/// Spawn a flashbang, that is stationary
+pub fn spawn_flashbang(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
+    let size = Vec2::splat(crate::level::TILE_SIZE);
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        Flashbang,
+        Body::new(position, size),
+        Sprite {
+            image: assets.flashbang.clone(),
+            custom_size: Some(size),
+            ..default()
+        },
+        Transform::from_translation(position.extend(1.5)),
+    ));
+}
+
+/// A player in Beginner mode that touches a flashbang gets one more flashbang.
+/// In Expert mode, a player cannot pick up flashbangs
+fn pick_up_flashbangs(
+    mut commands: Commands,
+    assets: Res<GameAssets>,
+    mode: Res<GameMode>,
+    mut all_players: ResMut<Players>,
+    players: Query<&Body, With<crate::game::Player>>,
+    items: Query<(Entity, &Body), (With<Flashbang>, Without<crate::game::Player>)>,
+) {
+    if *mode == GameMode::Expert {
+        return;
+    }
+    for player in &players {
+        for (entity, item) in &items {
+            if player.overlaps(item) {
+                commands.entity(entity).try_despawn();
+                let current = all_players.current;
+                all_players.flashbangs[current] += 1;
+                commands.spawn((
+                    DespawnOnExit(AppState::Playing),
+                    FlashbangSound,
+                    AudioPlayer::new(assets.extra_life_sound.clone()),
+                    PlaybackSettings::DESPAWN,
+                ));
+            }
+        }
+    }
+}
+
+/// In developer mode, F6 gives the player an extra flashbang
+fn developer_flashbang(keys: Res<ButtonInput<KeyCode>>, mut players: ResMut<Players>) {
+    if keys.just_pressed(KeyCode::F6) {
+        let current = players.current;
+        players.flashbangs[current] += 1;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::game::LevelPath;
+    use crate::game::tests_support::{flat_level, set_player};
+    use crate::level::{TILE_SIZE, Tile};
+    use crate::test_utils::*;
+
+    fn play() -> App {
+        let mut app = test_app();
+        let path = temp_level_path("flashbang");
+        flat_level().save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        app
+    }
+
+    fn count_of_flashbangs(app: &App) -> usize {
+        flashbangs(
+            app.world().resource::<Players>(),
+            *app.world().resource::<GameMode>(),
+        )
+    }
+
+    fn shown(app: &App) -> bool {
+        app.world().resource::<FlashbangShown>().0
+    }
+
+    /// Hold Space for a number of updates of 0.02 seconds
+    fn hold_space(app: &mut App, updates: usize) {
+        hold(app, KeyCode::Space);
+        for _ in 0..updates {
+            app.update();
+        }
+        release(app, KeyCode::Space);
+        app.update();
+    }
+
+    /// Tests R10.6: The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode
+    #[test]
+    fn the_game_starts_in_beginner_mode() {
+        let app = test_app();
+        assert_eq!(*app.world().resource::<GameMode>(), GameMode::Beginner);
+        assert_ne!(GameMode::Beginner, GameMode::Expert);
+    }
+
+    /// Tests R10.7: In Beginner mode, a player starts with 3 flashbangs.
+    /// In Expert mode, the player has no flashbangs and cannot pick up flashbangs
+    #[test]
+    fn a_player_starts_with_3_flashbangs_in_beginner_mode_and_none_in_expert_mode() {
+        let mut app = play();
+        assert_eq!(count_of_flashbangs(&app), START_FLASHBANGS);
+        assert_eq!(START_FLASHBANGS, 3);
+        app.insert_resource(GameMode::Expert);
+        assert_eq!(count_of_flashbangs(&app), 0);
+        // A flashbang cannot be picked up
+        let player = player_position(&mut app);
+        let assets = app.world().resource::<GameAssets>().clone();
+        spawn_flashbang(&mut app.world_mut().commands(), &assets, player);
+        app.world_mut().flush();
+        app.update();
+        assert_eq!(count::<Flashbang>(&mut app), 1);
+        assert_eq!(
+            app.world().resource::<Players>().flashbangs[0],
+            START_FLASHBANGS
+        );
+        // Nor triggered
+        hold_space(&mut app, 200);
+        assert!(!shown(&app));
+    }
+
+    fn player_position(app: &mut App) -> Vec2 {
+        app.world_mut()
+            .query_filtered::<&Body, With<crate::game::Player>>()
+            .single(app.world())
+            .unwrap()
+            .position
+    }
+
+    /// Tests R10.8: A question block with a flashbang creates a flashbang.
+    /// A player in Beginner mode that touches a flashbang gets one more flashbang.
+    /// Each level has 2 question blocks with a flashbang, of the second kind, in its ground
+    #[test]
+    fn a_flashbang_gives_one_more_flashbang() {
+        // Standing on a question block with a flashbang and pressing Down
+        let mut level = flat_level();
+        level.set_tile(2, 13, Tile::FlashbangBlockUp);
+        let mut app = test_app();
+        let path = temp_level_path("flashbang_block");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        for _ in 0..30 {
+            app.update();
+        }
+        press(&mut app, KeyCode::ArrowDown);
+        app.update();
+        // The flashbang appears above it, where the player takes it at once
+        assert_eq!(count::<Flashbang>(&mut app), 0);
+        assert_eq!(count_of_flashbangs(&app), START_FLASHBANGS + 1);
+        assert_eq!(count::<FlashbangSound>(&mut app), 1);
+        // A flashbang somewhere else stays where it is
+        let assets = app.world().resource::<GameAssets>().clone();
+        let start = Vec2::new(20.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        spawn_flashbang(&mut app.world_mut().commands(), &assets, start);
+        app.world_mut().flush();
+        for _ in 0..30 {
+            app.update();
+        }
+        let item = *app
+            .world_mut()
+            .query_filtered::<&Body, With<Flashbang>>()
+            .single(app.world())
+            .unwrap();
+        assert_eq!(item.position, start);
+        set_player(&mut app, start, Vec2::ZERO);
+        app.update();
+        assert_eq!(count_of_flashbangs(&app), START_FLASHBANGS + 2);
+        // Each level has 2 question blocks with a flashbang
+        for number in 1..=crate::level::LEVEL_COUNT {
+            let level = crate::level::Level::load(crate::level::level_path(number)).unwrap();
+            assert_eq!(
+                level.find(Tile::FlashbangBlockUp).len(),
+                2,
+                "level {number}"
+            );
+        }
+    }
+
+    /// Tests R10.9: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
+    /// When a flashbang is triggered, the 2D view is shown for 3 seconds.
+    /// Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
+    #[test]
+    fn holding_space_for_3_seconds_triggers_a_flashbang() {
+        let mut app = play();
+        // Holding it shorter does nothing
+        hold_space(&mut app, 100);
+        assert!(!shown(&app));
+        assert_eq!(count_of_flashbangs(&app), 3);
+        // Holding it for 3 seconds shows the 2D view
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..151 {
+            app.update();
+        }
+        assert!(shown(&app));
+        assert_eq!(count_of_flashbangs(&app), 2);
+        // Holding it longer does not use up another
+        for _ in 0..100 {
+            app.update();
+        }
+        release(&mut app, KeyCode::Space);
+        assert_eq!(count_of_flashbangs(&app), 2);
+        // After 3 seconds, the 2D view is hidden again
+        for _ in 0..60 {
+            app.update();
+        }
+        assert!(!shown(&app));
+        // The 2D view is shown in the game
+        hold_space(&mut app, 151);
+        let visibility = *app
+            .world_mut()
+            .query_filtered::<&Visibility, With<crate::game::RegularView>>()
+            .single(app.world())
+            .unwrap();
+        assert_eq!(visibility, Visibility::Inherited);
+        // Without flashbangs, nothing happens
+        app.world_mut().resource_mut::<Players>().flashbangs[0] = 0;
+        for _ in 0..200 {
+            app.update();
+        }
+        hold_space(&mut app, 200);
+        assert!(!shown(&app));
+        // In a menu too
+        let mut app = test_app();
+        hold_space(&mut app, 151);
+        assert!(shown(&app));
+    }
+
+    /// Tests R5.8: F6 gives the player an extra flashbang
+    #[test]
+    fn f6_gives_an_extra_flashbang() {
+        let mut app = play();
+        press(&mut app, KeyCode::F6);
+        assert_eq!(count_of_flashbangs(&app), START_FLASHBANGS + 1);
+    }
+}
