@@ -607,4 +607,21 @@ mod tests {
             }
         }
     }
+
+    /// Tests R15.19: On the 'Documentation' page, every class, in the class diagrams and in the list
+    /// below these, and every module, links to its documentation in the documentation of the code
+    #[test]
+    fn classes_and_modules_on_the_documentation_page_link_to_their_documentation() {
+        let page = read("docs/documentation.md");
+        let code =
+            "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/";
+        // A class in a diagram
+        assert!(page.contains(&format!(
+            "click Players href \"{code}players/struct.Players.html\""
+        )));
+        // A class in the list below the diagrams
+        assert!(page.contains(&format!("[`AboutText`]({code}about/struct.AboutText.html)")));
+        // A module
+        assert!(page.contains(&format!("[`about`]({code}about/index.html)")));
+    }
 }
