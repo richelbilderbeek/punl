@@ -1434,7 +1434,7 @@ mod tests {
     }
 
     /// A level with a fish in a pit at column 10, three blocks wide
-    fn fish_in_a_pit(name: &str, extra: &[(i32, i32, Tile)]) -> App {
+    fn fish_in_a_pit(name: &str, extra: &[(usize, usize, Tile)]) -> App {
         let mut level = flat_level();
         for column in 9..=11 {
             level.set_tile(column, 13, Tile::Empty);
