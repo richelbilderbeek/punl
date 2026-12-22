@@ -2046,6 +2046,20 @@ mod tests {
         let frames = app.world().resource::<GameAssets>().player_2_frames.clone();
         assert_eq!(frames.len(), crate::assets::TRACK_FRAMES);
         assert!(frames.contains(&player_image(&mut app)));
+        // Drabk with thick skin
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        app.world_mut().entity_mut(player).insert(ThickSkin);
+        app.update();
+        let frames = app
+            .world()
+            .resource::<GameAssets>()
+            .player_2_thick_frames
+            .clone();
+        assert!(frames.contains(&player_image(&mut app)));
     }
 
     #[test]
