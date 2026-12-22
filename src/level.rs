@@ -52,7 +52,6 @@ pub enum Tile {
     EnemyPipeRight,
     FloatingEnemy,
     LavaBallEnemy,
-    BossEnemy,
     /// A question block that the player triggers by pressing Down on it: its item appears above it
     QuestionUp,
     /// As a power-up block, but triggered by pressing Down on it
@@ -67,7 +66,7 @@ pub enum Tile {
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 26] = [
+    pub const ALL: [Tile; 25] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -86,7 +85,6 @@ impl Tile {
         Tile::EnemyPipeRight,
         Tile::FloatingEnemy,
         Tile::LavaBallEnemy,
-        Tile::BossEnemy,
         Tile::QuestionUp,
         Tile::PowerUpBlockUp,
         Tile::ExtraLifeBlockUp,
@@ -164,7 +162,6 @@ impl Tile {
             Tile::EnemyPipeRight => "pipe with an enemy right",
             Tile::FloatingEnemy => "floating_enemy",
             Tile::LavaBallEnemy => "lava_ball_enemy",
-            Tile::BossEnemy => "boss_enemy",
             Tile::QuestionUp => "question_up",
             Tile::PowerUpBlockUp => "power_up_block_up",
             Tile::ExtraLifeBlockUp => "extra_life_block_up",
@@ -413,7 +410,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 26);
+        assert_eq!(Tile::ALL.len(), 25);
     }
 
     #[test]
@@ -669,17 +666,17 @@ mod tests {
         );
     }
 
-    /// Tests R9.4: There are 9 enemies, of which some are based on the enemies of a famous platform game.
+    /// Tests R9.4: There are 8 enemies, of which some are based on the enemies of a famous platform game.
     /// There is no `shell_enemy`, `beetle_enemy`, `flying_shell_enemy`, `hammer_enemy`,
     /// `bullet_enemy` (nor its cannon blocks), `fire_bar_enemy`, `spike_enemy`, `fish_enemy`
-    /// or `cloud_enemy`
+    /// `cloud_enemy` or `boss_enemy`
     #[test]
     fn every_level_has_enemies_and_question_blocks() {
         // The walk_enemy and the plant_enemy are no EnemyKind
         // The plant_enemy is no EnemyKind
         assert_eq!(
             crate::enemies::EnemyKind::ALL.len() + crate::walkers::WalkerKind::ALL.len() + 1,
-            9
+            8
         );
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         for name in [
@@ -692,6 +689,7 @@ mod tests {
             "spike_enemy",
             "fish_enemy",
             "cloud_enemy",
+            "boss_enemy",
         ] {
             assert!(!tileset.contains(&format!(r#"id="{name}""#)), "{name}");
             assert!(
@@ -743,7 +741,7 @@ mod tests {
 
     /// The types of enemies, in the order that the levels introduce these.
     /// A `plant_enemy` is in a pipe with an enemy
-    const ENEMY_ORDER: [Tile; 9] = [
+    const ENEMY_ORDER: [Tile; 8] = [
         Tile::WalkEnemy,
         Tile::EnemyPipeTopLeft,
         Tile::ForwardWalker,
@@ -751,7 +749,6 @@ mod tests {
         Tile::HorizontalWalker,
         Tile::FloatingEnemy,
         Tile::UpwardsWalker,
-        Tile::BossEnemy,
         Tile::AggressiveWalker,
     ];
 

@@ -22,9 +22,7 @@ pub struct GameAssets {
     pub plant_enemy: Handle<Image>,
     pub floating_enemy: Handle<Image>,
     pub lava_ball_enemy: Handle<Image>,
-    pub boss_enemy: Handle<Image>,
     /// What enemies throw
-    pub boss_fire: Handle<Image>,
     /// The sad music on the 'Game Over' screen
     pub game_over_music: Handle<AudioSource>,
     /// The sound played when the player takes an extra life
@@ -217,8 +215,6 @@ pub fn load_assets(
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
         floating_enemy: asset_server.load("sprites/floating_enemy.svg"),
         lava_ball_enemy: asset_server.load("sprites/lava_ball_enemy.svg"),
-        boss_enemy: asset_server.load("sprites/boss_enemy.svg"),
-        boss_fire: asset_server.load("sprites/boss_fire.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
         player_2_frames: track_frames(2, &mut images),
@@ -723,7 +719,7 @@ mod tests {
     }
 
     /// The enemies
-    const ENEMIES: [&str; 3] = ["plant_enemy", "lava_ball_enemy", "boss_enemy"];
+    const ENEMIES: [&str; 2] = ["plant_enemy", "lava_ball_enemy"];
 
     /// The colors of an outline, flattest line first
     fn colors_by_steepness(name: &str) -> Vec<Srgba> {
@@ -863,7 +859,7 @@ mod tests {
             .map(|group| brightness(&attribute_values(group, "stroke")[1]))
             .fold(f32::MAX, f32::min);
         // Walker enemies have the colors of their compartments instead
-        let names = ENEMIES.into_iter().chain(["boss_fire"]);
+        let names = ENEMIES.into_iter();
         for name in names {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let segments = crate::outline::outline_segments(&svg);
@@ -903,7 +899,6 @@ mod tests {
             "horizontal_walker",
             "upwards_walker",
             "aggressive_walker",
-            "boss_enemy",
         ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let offsets = attribute_values(&svg, "stroke-dashoffset");
@@ -1074,7 +1069,6 @@ mod tests {
             "aggressive_walker",
             "floating_enemy",
             "lava_ball_enemy",
-            "boss_enemy",
         ] {
             let group = tile_group(&design, id);
             let color = attribute_values(&group, "stroke")[0].clone();

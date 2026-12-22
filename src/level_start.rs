@@ -446,8 +446,8 @@ mod tests {
         for (level, sprite) in [
             (1, Some("sprites/harmless_walker.svg")),
             (2, Some("sprites/plant_enemy.svg")),
-            (8, Some("sprites/boss_enemy.svg")),
-            (10, None),
+            (8, Some("sprites/aggressive_walker.svg")),
+            (9, None),
         ] {
             let mut app = start_level(level);
             let shown: Vec<(String, Node)> = app

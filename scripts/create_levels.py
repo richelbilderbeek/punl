@@ -31,9 +31,9 @@ EMPTY, GROUND, QUESTION = 0, 1, 2
 PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 3, 4, 5, 6
 PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 7, 8, 9, 10, 11
 ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 12, 13, 14, 15
-FLOATING_ENEMY, LAVA_BALL_ENEMY, BOSS_ENEMY = 16, 17, 18
+FLOATING_ENEMY, LAVA_BALL_ENEMY = 16, 17
 # The walker enemies with spikes. A walk_enemy tile is a harmless_walker
-FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 22, 23, 24, 25
+FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 21, 22, 23, 24
 
 # Bricks and hard blocks are only used while a level is made: in the end, these become
 # ground blocks, or are removed where these float. Stars are not used
@@ -109,7 +109,7 @@ class Level:
     def to_tmx(self):
         assert not any(tile in (BRICK, HARD_BLOCK) for row in self.tiles for tile in row)
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 25
+        tile_count = 24
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -172,9 +172,6 @@ def hazards(level, number, kind, length):
         # Lava balls jump out of the pits
         for column in pits:
             level.set(column, HEIGHT - 1, LAVA_BALL_ENEMY)
-    if kind == "city" and number % 4 == 0:
-        # The boss, on the bridge at the end of the city
-        level.set(length - 25, GROUND_ROW - 1, BOSS_ENEMY)
 
 
 def overground(level, rng, length):
@@ -401,7 +398,7 @@ def create_level(number):
 
 
 # The question blocks that the player triggers by pressing Down on them, in the ground
-QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 19, 20, 21
+QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 18, 19, 20
 
 # The tiles that a player and enemies can stand on, as `Tile::is_solid` in src/level.rs
 SOLID = {
@@ -421,14 +418,13 @@ PLANT = "plant"
 # The types of enemies, in the order that the levels introduce these
 ENEMY_ORDER = [
     WALK_ENEMY, PLANT, FORWARD_WALKER, LAVA_BALL_ENEMY, HORIZONTAL_WALKER,
-    FLOATING_ENEMY, UPWARDS_WALKER, BOSS_ENEMY, AGGRESSIVE_WALKER,
+    FLOATING_ENEMY, UPWARDS_WALKER, AGGRESSIVE_WALKER,
 ]
 
 # Where each type of enemy starts: standing on something, in a pit, in the air or in the sky
 PLACE = {
     WALK_ENEMY: "stand", FORWARD_WALKER: "stand", HORIZONTAL_WALKER: "stand",
     UPWARDS_WALKER: "stand", AGGRESSIVE_WALKER: "stand",
-    BOSS_ENEMY: "stand",
     LAVA_BALL_ENEMY: "pit",
     FLOATING_ENEMY: "air",
     PLANT: "pipe",
@@ -511,7 +507,6 @@ def remove_floating_blocks(level):
 ENEMY_TILES = [
     WALK_ENEMY, FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER,
     FLOATING_ENEMY, LAVA_BALL_ENEMY,
-    BOSS_ENEMY,
 ]
 
 

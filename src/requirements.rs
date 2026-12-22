@@ -574,7 +574,6 @@ mod tests {
             "horizontal_walker",
             "floating_enemy",
             "upwards_walker",
-            "boss_enemy",
             "aggressive_walker",
         ];
         let caption = "Table 1: which enemies are introduced at which level";

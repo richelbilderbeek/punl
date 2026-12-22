@@ -28,18 +28,9 @@ OUTLINES = {
     "lava_ball_enemy": ("#c04000", "#f07020", 16, 16,
         "M8 15 C2 15 1 9 3 6 L3.5 2 L5.5 4.5 L8 1 L10.5 4.5 L12.5 2 L13 6 C15 9 14 15 8 15 Z",
         False),
-    "boss_enemy": ("#406010", "#709030", 16, 16,
-        "M1 6 L2.5 1 L3.8 3.5 L5.5 1.5 L6 4 Q8 4 9 6 L10.5 3.5 L11.5 6.5 L13.5 5 L13.5 8.5 "
-        "L15.5 8 L14.5 11 L15 15 L11 15 L10.5 12.5 L7.5 12.5 L7 15 L3.5 15 L4.5 10 Q1 10 1 6 Z",
-        True),
     "plant_enemy": ("#a02040", "#d04060", 16, 21.25,
         "M2 1.5 L6 5 L3 7 Q5 10 7 10 L7 13 Q4 12 1.5 13.5 Q4 15.5 7 15 L7 20.25 L9 20.25 L9 15 "
         "Q12 15.5 14.5 13.5 Q12 12 9 13 L9 10 Q11 10 13 7 L10 5 L14 1.5 Q8 0 2 1.5 Z",
-        False),
-    # The shells of the enemies that hide in their shell after being jumped on
-    # What enemies throw: a hammer of the hammer_enemy, and the fire of the boss_enemy
-    "boss_fire": ("#c04010", "#e07030", 16, 7,
-        "M1 3.5 Q4 0.5 9 1.5 L15 0.5 L12.5 2.5 L15.5 3.5 L12.5 4.5 L15 6.5 L9 5.5 Q4 6.5 1 3.5 Z",
         False),
 }
 
@@ -156,11 +147,6 @@ def floating_colors(start, end):
 # What is drawn only as a tile, not as a sprite of its own
 TILE_ONLY = ["player_start"]
 
-
-# The enemies of which the shell is drawn after being jumped on
-SHELLS = []
-# What enemies throw
-THROWN = ["boss_fire"]
 
 
 def bezier(points, t):

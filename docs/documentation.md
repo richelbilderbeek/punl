@@ -97,9 +97,7 @@ classDiagram
     namespace enemies {
         class EnemyKind
         class EnemyState
-        class Thrown
         class Enemy
-        class Throw
     }
     namespace game {
         class WalkEnemy
@@ -110,24 +108,18 @@ classDiagram
     <<enum>> Thing
     <<enum>> EnemyKind
     <<enum>> EnemyState
-    <<Component>> Thrown
     <<Component>> Enemy
-    <<enum>> Throw
     <<Component>> WalkEnemy
     <<enum>> WalkerKind
     Enemy *-- EnemyKind
     Enemy *-- EnemyState
     Thing *-- EnemyKind
-    Thing *-- Thrown
     Thing *-- WalkerKind
-    Throw *-- Thrown
     WalkEnemy *-- WalkerKind
     click Enemy href "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/enemies/struct.Enemy.html"
     click EnemyKind href "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/enemies/enum.EnemyKind.html"
     click EnemyState href "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/enemies/enum.EnemyState.html"
     click Thing href "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/ardean_view/enum.Thing.html"
-    click Throw href "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/enemies/enum.Throw.html"
-    click Thrown href "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/enemies/enum.Thrown.html"
     click WalkEnemy href "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/game/struct.WalkEnemy.html"
     click WalkerKind href "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/walkers/enum.WalkerKind.html"
 ```

@@ -3,9 +3,6 @@
 //! - `floating_enemy`: sinks slowly, then darts up towards the player. It cannot be jumped on
 //! - `lava_ball_enemy`: jumps up out of its pit and falls back.
 //!   It cannot be jumped on or killed
-//! - `boss_enemy`: at the end of a city, walks back and forth, jumps,
-//!   and breathes fire at the player. It cannot be jumped on or killed.
-//!   When the player gets past it, it falls into the pit below its bridge
 //!
 //! An enemy starts moving when the player comes near.
 //!
@@ -14,8 +11,6 @@
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg" alt="floating_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg" alt="boss_enemy" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_fire.svg" alt="boss_fire" width="48">
 //!
 //! Table 1: which enemies are introduced at which level
 //!
@@ -28,8 +23,8 @@
 //! | 5 | [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) |
 //! | 6 | [Floating enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg" alt="floating_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg) |
 //! | 7 | [Upwards walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) |
-//! | 8 | [Boss enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg" alt="boss_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg) |
-//! | 9 | [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) |
+//! | 8 | [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) |
+//! | 9 |  |  |
 //! | 10 |  |  |
 //! | 11 |  |  |
 //! | 12 |  |  |
@@ -41,8 +36,7 @@
 use crate::app_state::AppState;
 use crate::assets::GameAssets;
 use crate::game::{
-    ACTIVATION_DISTANCE, CurrentLevel, DEATH_HEIGHT, Hurt, MAX_DELTA_SECONDS, Player, StompSound,
-    play_sound,
+    ACTIVATION_DISTANCE, CurrentLevel, Hurt, MAX_DELTA_SECONDS, Player, StompSound, play_sound,
 };
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::{BOUNCE_SPEED, Body, Contact, contact, step, tile_center};
@@ -54,11 +48,10 @@ use bevy::prelude::*;
 pub enum EnemyKind {
     Floating,
     LavaBall,
-    Boss,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 3] = [EnemyKind::Floating, EnemyKind::LavaBall, EnemyKind::Boss];
+    pub const ALL: [EnemyKind; 2] = [EnemyKind::Floating, EnemyKind::LavaBall];
 
     /// The tile that marks where an enemy of this kind starts
     #[must_use]
@@ -66,7 +59,6 @@ impl EnemyKind {
         match self {
             EnemyKind::Floating => Tile::FloatingEnemy,
             EnemyKind::LavaBall => Tile::LavaBallEnemy,
-            EnemyKind::Boss => Tile::BossEnemy,
         }
     }
 
@@ -76,22 +68,13 @@ impl EnemyKind {
         match self {
             EnemyKind::Floating => "floating_enemy",
             EnemyKind::LavaBall => "lava_ball_enemy",
-            EnemyKind::Boss => "boss_enemy",
         }
     }
 
     /// Can this kind of enemy be jumped on?
     #[must_use]
     pub fn can_be_jumped_on(self) -> bool {
-        !matches!(self, EnemyKind::LavaBall | EnemyKind::Boss)
-    }
-
-    /// Does this kind of enemy walk on the ground?
-    /// Does the enemy have a moving outline, like the track of the player?
-    /// Enemies that walk do, those that fly, float or swim do not
-    #[must_use]
-    pub fn has_moving_outline(self) -> bool {
-        self == EnemyKind::Boss
+        self != EnemyKind::LavaBall
     }
 }
 
@@ -99,8 +82,6 @@ impl EnemyKind {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum EnemyState {
     Walking,
-    /// A boss that the player got past, falling into the pit below its bridge
-    Falling,
 }
 
 /// The walking speed of these enemies, in pixels per second
@@ -118,27 +99,6 @@ pub const LAVA_BALL_SECONDS: f32 = 3.0;
 /// Where a `lava_ball_enemy` waits between jumps, in world units:
 /// three blocks under the main ground, which is the bottom two rows of the level
 pub const LAVA_BALL_WAIT_HEIGHT: f32 = 2.0 * TILE_SIZE - 3.0 * TILE_SIZE;
-/// The speed of a `boss_enemy`, in pixels per second
-pub const PACING_SPEED: f32 = 20.0;
-/// How far a `boss_enemy` walks away from its start, in pixels
-pub const BOSS_PACING: f32 = 2.0 * TILE_SIZE;
-/// The time between two jumps, and the upwards speed of a jump, of a `boss_enemy`
-pub const BOSS_JUMP_SECONDS: f32 = 4.0;
-pub const BOSS_JUMP_SPEED: f32 = 250.0;
-/// The time between two breaths of fire of a `boss_enemy`, and the speed of its fire
-pub const BOSS_FIRE_SECONDS: f32 = 3.0;
-pub const BOSS_FIRE_SPEED: f32 = 70.0;
-/// When the player is this far past the start of a `boss_enemy`, the boss falls, in pixels
-pub const BOSS_PASSED_DISTANCE: f32 = 8.0 * TILE_SIZE;
-/// The size of a `boss_enemy`, in pixels
-pub const BOSS_SIZE: Vec2 = Vec2::new(30.0, 30.0);
-
-/// What an enemy throws: the fire of a boss. It hurts the player
-#[derive(Component, Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Thrown {
-    BossFire,
-}
-
 /// A walking enemy
 #[derive(Component, Debug, Clone, PartialEq)]
 pub struct Enemy {
@@ -182,17 +142,15 @@ pub enum MovingSprite {
     HorizontalWalker,
     UpwardsWalker,
     AggressiveWalker,
-    BossEnemy,
 }
 
 impl MovingSprite {
-    pub const ALL: [MovingSprite; 6] = [
+    pub const ALL: [MovingSprite; 5] = [
         MovingSprite::HarmlessWalker,
         MovingSprite::ForwardWalker,
         MovingSprite::HorizontalWalker,
         MovingSprite::UpwardsWalker,
         MovingSprite::AggressiveWalker,
-        MovingSprite::BossEnemy,
     ];
 
     /// The image with a moving outline of a walker enemy
@@ -220,7 +178,6 @@ impl MovingSprite {
             MovingSprite::AggressiveWalker => {
                 include_str!("../assets/sprites/aggressive_walker.svg")
             }
-            MovingSprite::BossEnemy => include_str!("../assets/sprites/boss_enemy.svg"),
         }
     }
 }
@@ -243,15 +200,6 @@ impl MovingOutline {
     }
 }
 
-/// The image with a moving outline of an enemy in a state, if it has one
-#[must_use]
-pub fn moving_outline(enemy: &Enemy) -> Option<MovingSprite> {
-    match (enemy.kind, enemy.state) {
-        (EnemyKind::Boss, _) => Some(MovingSprite::BossEnemy),
-        _ => None,
-    }
-}
-
 /// The frame of a moving outline, after it moved over a distance, if the frames are loaded
 fn moving_outline_frame(
     assets: &GameAssets,
@@ -267,15 +215,7 @@ fn moving_outline_frame(
 
 /// The outlines of the enemies that walk move along as they walk
 fn move_outlines(
-    mut commands: Commands,
     assets: Res<GameAssets>,
-    mut enemies: Query<(
-        Entity,
-        &Enemy,
-        &Body,
-        &mut Sprite,
-        Option<&mut MovingOutline>,
-    )>,
     mut walk_enemies: Query<
         (
             &Body,
@@ -286,24 +226,6 @@ fn move_outlines(
         Without<Enemy>,
     >,
 ) {
-    for (entity, enemy, body, mut sprite, outline) in &mut enemies {
-        match (moving_outline(enemy), outline) {
-            (Some(moving), Some(mut outline)) => {
-                outline.move_to(body.position.x);
-                if let Some(frame) = moving_outline_frame(&assets, moving, outline.distance) {
-                    sprite.image = frame;
-                }
-            }
-            (Some(_), None) => {
-                commands.entity(entity).try_insert(MovingOutline {
-                    distance: 0.0,
-                    last_x: Some(body.position.x),
-                });
-            }
-            // An enemy never stops walking: once it has a moving outline, it keeps it
-            (None, _) => {}
-        }
-    }
     for (body, walker, mut sprite, mut outline) in &mut walk_enemies {
         outline.move_to(body.position.x);
         let moving = MovingSprite::walker(walker.kind);
@@ -320,7 +242,6 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
     match (enemy.kind, enemy.state) {
         (EnemyKind::Floating, _) => assets.floating_enemy.clone(),
         (EnemyKind::LavaBall, _) => assets.lava_ball_enemy.clone(),
-        (EnemyKind::Boss, _) => assets.boss_enemy.clone(),
     }
 }
 
@@ -328,7 +249,6 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
 #[must_use]
 pub fn size(enemy: &Enemy) -> Vec2 {
     match enemy.kind {
-        EnemyKind::Boss => BOSS_SIZE,
         _ => Vec2::splat(TILE_SIZE),
     }
 }
@@ -349,7 +269,7 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
 
 /// The names of the types of enemies, in the order that the levels introduce these:
 /// level 1 introduces the first, level 2 the second, and so on
-pub const INTRODUCED_ENEMIES: [&str; 9] = [
+pub const INTRODUCED_ENEMIES: [&str; 8] = [
     "harmless_walker",
     "plant_enemy",
     "forward_walker",
@@ -357,7 +277,6 @@ pub const INTRODUCED_ENEMIES: [&str; 9] = [
     "horizontal_walker",
     "floating_enemy",
     "upwards_walker",
-    "boss_enemy",
     "aggressive_walker",
 ];
 
@@ -397,7 +316,7 @@ impl Plugin for EnemiesPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(
             Update,
-            (move_enemies, move_thrown, enemy_contacts, move_outlines)
+            (move_enemies, enemy_contacts, move_outlines)
                 .chain()
                 .run_if(crate::game::in_a_scene)
                 .run_if(resource_exists::<CurrentLevel>)
@@ -409,28 +328,15 @@ impl Plugin for EnemiesPlugin {
 
 /// Enemies near the player move
 fn move_enemies(
-    mut commands: Commands,
     time: Res<Time>,
-    assets: Res<GameAssets>,
     level: Res<CurrentLevel>,
     players: Query<&Body, With<Player>>,
-    mut enemies: Query<(Entity, &mut Body, &mut Enemy), Without<Player>>,
+    mut enemies: Query<(&mut Body, &mut Enemy), Without<Player>>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     for player in &players {
-        for (entity, mut body, mut enemy) in &mut enemies {
+        for (mut body, mut enemy) in &mut enemies {
             if (body.position.x - player.position.x).abs() >= ACTIVATION_DISTANCE {
-                continue;
-            }
-            if enemy.kind == EnemyKind::Boss {
-                for (thrown, position, velocity) in
-                    move_thrower(&mut enemy, &mut body, player, &level.0, delta_seconds)
-                {
-                    spawn_thrown(&mut commands, &assets, thrown, position, velocity);
-                }
-                if body.position.y < DEATH_HEIGHT {
-                    commands.entity(entity).try_despawn();
-                }
                 continue;
             }
             move_flying(&mut enemy, &mut body, player, &level.0, delta_seconds);
@@ -473,133 +379,6 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         // It never falls further than where it waits
         if body.position.y <= LAVA_BALL_WAIT_HEIGHT && body.velocity.y <= 0.0 {
             body.position = Vec2::new(enemy.start.x, LAVA_BALL_WAIT_HEIGHT);
-        }
-    }
-}
-
-/// What an enemy throws: something that hurts
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub enum Throw {
-    Thing(Thrown),
-}
-
-/// Move an enemy that throws things, and return what it throws:
-/// what, from where, and at what speed
-fn move_thrower(
-    enemy: &mut Enemy,
-    body: &mut Body,
-    player: &Body,
-    level: &Level,
-    seconds: f32,
-) -> Vec<(Throw, Vec2, Vec2)> {
-    let towards_player = if player.position.x >= body.position.x {
-        1.0
-    } else {
-        -1.0
-    };
-    enemy.seconds += seconds;
-    enemy.jump_seconds += seconds;
-    let mut throws = Vec::new();
-    match enemy.kind {
-        _ if enemy.state == EnemyState::Falling => {
-            // A boss that the player got past falls, through its bridge
-            body.velocity.y += crate::physics::GRAVITY * seconds;
-            body.position += body.velocity * seconds;
-        }
-        _ => {
-            let (pacing, jump_seconds, jump_speed, throw_seconds) = (
-                BOSS_PACING,
-                BOSS_JUMP_SECONDS,
-                BOSS_JUMP_SPEED,
-                BOSS_FIRE_SECONDS,
-            );
-            // Walk back and forth around the start
-            if (body.position.x - enemy.start.x).abs() > pacing {
-                enemy.direction = (enemy.start.x - body.position.x).signum();
-            }
-            body.velocity.x = enemy.direction * PACING_SPEED;
-            let result = step(body, level, seconds);
-            if result.hit_wall {
-                enemy.direction = -enemy.direction;
-            }
-            if result.on_ground && enemy.jump_seconds >= jump_seconds {
-                enemy.jump_seconds = 0.0;
-                body.velocity.y = jump_speed;
-            }
-            if enemy.seconds >= throw_seconds {
-                enemy.seconds = 0.0;
-                throws.push((
-                    Throw::Thing(Thrown::BossFire),
-                    body.position + Vec2::new(towards_player * body.size.x / 2.0, 4.0),
-                    Vec2::new(towards_player * BOSS_FIRE_SPEED, 0.0),
-                ));
-            }
-            // The player got past the boss: the boss falls
-            if player.position.x > enemy.start.x + BOSS_PASSED_DISTANCE {
-                enemy.state = EnemyState::Falling;
-                body.velocity = Vec2::ZERO;
-            }
-        }
-    }
-    throws
-}
-
-/// Spawn what an enemy throws
-fn spawn_thrown(
-    commands: &mut Commands,
-    assets: &GameAssets,
-    throw: Throw,
-    position: Vec2,
-    velocity: Vec2,
-) {
-    match throw {
-        Throw::Thing(thrown) => {
-            let (image, size) = match thrown {
-                Thrown::BossFire => (assets.boss_fire.clone(), Vec2::new(16.0, 7.0)),
-            };
-            commands.spawn((
-                DespawnOnExit(AppState::Playing),
-                thrown,
-                Body {
-                    position,
-                    velocity,
-                    size,
-                },
-                Sprite {
-                    image,
-                    custom_size: Some(size),
-                    flip_x: velocity.x > 0.0,
-                    ..default()
-                },
-                Transform::from_translation(position.extend(1.5)),
-            ));
-        }
-    }
-}
-
-/// What enemies throw flies through the level: fire flies straight.
-/// It hurts the player, and is gone when it is below the level or far away
-fn move_thrown(
-    mut commands: Commands,
-    time: Res<Time>,
-    players: Query<(Entity, &Body), With<Player>>,
-    mut thrown: Query<(Entity, &mut Body, &mut Transform), (With<Thrown>, Without<Player>)>,
-) {
-    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (player_entity, player) in &players {
-        for (entity, mut body, mut transform) in &mut thrown {
-            let velocity = body.velocity;
-            body.position += velocity * delta_seconds;
-            transform.translation.x = body.position.x;
-            transform.translation.y = body.position.y;
-            if body.overlaps(player) {
-                commands.entity(player_entity).try_insert(Hurt);
-            }
-            if body.position.y < DEATH_HEIGHT
-                || (body.position.x - player.position.x).abs() > ACTIVATION_DISTANCE
-            {
-                commands.entity(entity).try_despawn();
-            }
         }
     }
 }
@@ -697,34 +476,8 @@ mod tests {
     /// Tests R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
     #[test]
     fn walking_enemies_have_a_moving_outline() {
-        for kind in [EnemyKind::Boss] {
-            assert!(kind.has_moving_outline());
-            let mut app = play_with(kind);
-            for _ in 0..30 {
-                app.update();
-            }
-            let (outline, body, sprite) = {
-                let (outline, body, sprite) = app
-                    .world_mut()
-                    .query::<(&MovingOutline, &Body, &Sprite)>()
-                    .single(app.world())
-                    .unwrap();
-                (*outline, *body, sprite.image.clone())
-            };
-            assert_ne!(outline.distance, 0.0, "{kind:?}");
-            let (enemy, _) = enemy(&mut app);
-            let frames = &app.world().resource::<GameAssets>().moving_outline_frames
-                [moving_outline(&enemy).unwrap() as usize];
-            assert_eq!(
-                sprite,
-                frames[crate::assets::track_frame(outline.distance)],
-                "{kind:?}"
-            );
-            let _ = body;
-        }
         // Enemies that fly, float or swim do not have a moving outline
         for kind in [EnemyKind::Floating, EnemyKind::LavaBall] {
-            assert!(!kind.has_moving_outline());
             let mut app = play_with(kind);
             app.update();
             assert_eq!(count::<MovingOutline>(&mut app), 0, "{kind:?}");
@@ -733,7 +486,7 @@ mod tests {
 
     #[test]
     fn walking_into_an_enemy_hurts_the_player() {
-        let mut app = play_with(EnemyKind::Boss);
+        let mut app = play_with(EnemyKind::Floating);
         walk_into_enemy(&mut app);
         assert!(died(&app));
     }
@@ -871,134 +624,6 @@ mod tests {
             .single(app.world())
             .unwrap()
             .velocity
-    }
-
-    #[test]
-    fn thrown_fire_hurts_the_player_and_is_gone_far_away() {
-        let mut app = play_with(EnemyKind::Boss);
-        let player = app
-            .world_mut()
-            .query_filtered::<&Body, With<Player>>()
-            .single(app.world())
-            .unwrap()
-            .position;
-        for (position, velocity) in [
-            (player, Vec2::ZERO),
-            (
-                player + Vec2::new(ACTIVATION_DISTANCE + 50.0, 0.0),
-                Vec2::ZERO,
-            ),
-        ] {
-            app.world_mut().spawn((
-                Thrown::BossFire,
-                Body {
-                    position,
-                    velocity,
-                    size: Vec2::new(16.0, 7.0),
-                },
-                Transform::default(),
-            ));
-        }
-        app.update();
-        assert!(
-            died(&app)
-                || app
-                    .world_mut()
-                    .query_filtered::<(), With<Hurt>>()
-                    .iter(app.world())
-                    .count()
-                    > 0
-                || app
-                    .world_mut()
-                    .query_filtered::<(), With<crate::game::Invincible>>()
-                    .iter(app.world())
-                    .count()
-                    > 0
-        );
-        assert!(thrown(&mut app).len() <= 2);
-    }
-
-    /// Let the player not be hurt for a long while
-    fn make_invincible(app: &mut App, invincible: bool) {
-        let player = app
-            .world_mut()
-            .query_filtered::<Entity, With<Player>>()
-            .single(app.world())
-            .unwrap();
-        if invincible {
-            app.world_mut()
-                .entity_mut(player)
-                .insert(crate::game::Invincible(Timer::from_seconds(
-                    1000.0,
-                    TimerMode::Once,
-                )));
-        } else {
-            app.world_mut()
-                .entity_mut(player)
-                .remove::<crate::game::Invincible>();
-        }
-    }
-
-    fn thrown(app: &mut App) -> Vec<(Thrown, Body)> {
-        app.world_mut()
-            .query::<(&Thrown, &Body)>()
-            .iter(app.world())
-            .map(|(thrown, body)| (*thrown, *body))
-            .collect()
-    }
-
-    /// Tests R9.17: a `boss_enemy` is on the bridge at the end of every city. It walks back and forth,
-    #[test]
-    fn a_boss_breathes_fire_cannot_be_jumped_on_and_falls_when_the_player_gets_past() {
-        let mut app = play_with(EnemyKind::Boss);
-        make_invincible(&mut app, true);
-        assert_eq!(enemy(&mut app).1.size, BOSS_SIZE);
-        let start = enemy(&mut app).1.position;
-        let mut highest = start.y;
-        let mut fires = 0;
-        for _ in 0..((BOSS_JUMP_SECONDS / 0.02) as usize + 30) {
-            app.update();
-            highest = highest.max(enemy(&mut app).1.position.y);
-            fires = fires.max(thrown(&mut app).len());
-            set_player(
-                &mut app,
-                Vec2::new(2.5 * TILE_SIZE, 8.5 * TILE_SIZE),
-                Vec2::ZERO,
-            );
-        }
-        assert!(highest > start.y + TILE_SIZE);
-        assert!(fires > 0);
-        assert_eq!(thrown(&mut app)[0].0, Thrown::BossFire);
-        make_invincible(&mut app, false);
-        jump_on_enemy(&mut app);
-        assert!(died(&app));
-        // An invincible player does not kill the boss
-        let mut app = play_with(EnemyKind::Boss);
-        let player = app
-            .world_mut()
-            .query_filtered::<Entity, With<Player>>()
-            .single(app.world())
-            .unwrap();
-        app.world_mut()
-            .entity_mut(player)
-            .insert(crate::game::Invincible(Timer::from_seconds(
-                10.0,
-                TimerMode::Once,
-            )));
-        jump_on_enemy(&mut app);
-        assert_eq!(count::<Enemy>(&mut app), 1);
-        // When the player got past the boss, it falls into the pit
-        set_player(
-            &mut app,
-            Vec2::new(start.x + BOSS_PASSED_DISTANCE + TILE_SIZE, 2.5 * TILE_SIZE),
-            Vec2::ZERO,
-        );
-        app.update();
-        assert_eq!(enemy(&mut app).0.state, EnemyState::Falling);
-        for _ in 0..60 {
-            app.update();
-        }
-        assert_eq!(count::<Enemy>(&mut app), 0);
     }
 
     #[test]
