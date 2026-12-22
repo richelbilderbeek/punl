@@ -108,7 +108,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::MagicMushroom => MAGIC_MUSHROOM_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::Squid) => SQUID_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Floating) => FLOATING_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::LavaBall) => LAVA_BALL_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Boss) => BOSS_ENEMY_SVG,
         Thing::Thrown(crate::enemies::Thrown::BossFire) => BOSS_FIRE_SVG,
@@ -144,7 +144,7 @@ fn walker_svg(kind: crate::walkers::WalkerKind) -> &'static str {
 const MAGIC_MUSHROOM_SVG: &str = include_str!("../assets/sprites/magic_mushroom.svg");
 
 /// The walking enemies, from which their colors are read
-const SQUID_ENEMY_SVG: &str = include_str!("../assets/sprites/squid_enemy.svg");
+const FLOATING_ENEMY_SVG: &str = include_str!("../assets/sprites/floating_enemy.svg");
 const LAVA_BALL_ENEMY_SVG: &str = include_str!("../assets/sprites/lava_ball_enemy.svg");
 const BOSS_ENEMY_SVG: &str = include_str!("../assets/sprites/boss_enemy.svg");
 const BOSS_FIRE_SVG: &str = include_str!("../assets/sprites/boss_fire.svg");
@@ -827,7 +827,7 @@ mod tests {
     fn a_line_of_an_enemy_outline_is_darker_when_steeper() {
         for thing in [
             Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
-            Thing::Enemy(crate::enemies::EnemyKind::Squid),
+            Thing::Enemy(crate::enemies::EnemyKind::Floating),
         ] {
             let vertical = thing_color(thing, Side::Vertical).unwrap();
             let horizontal = thing_color(thing, Side::Horizontal).unwrap();

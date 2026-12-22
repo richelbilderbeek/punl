@@ -572,7 +572,7 @@ mod tests {
             "forward_walker",
             "lava_ball_enemy",
             "horizontal_walker",
-            "squid_enemy",
+            "floating_enemy",
             "upwards_walker",
             "boss_enemy",
             "aggressive_walker",

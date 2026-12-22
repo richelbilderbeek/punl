@@ -292,7 +292,7 @@ ENEMY_SOUNDS = {
     "upwards_walker": (350, "triangle", [0, 12], 0.2, 0.0, 0.3),
     "plant_enemy": (330, "triangle", [0, 0, 0], 0.3, 0.0, 0.0),
     "aggressive_walker": (900, "square", [0], 0.12, 0.0, -0.5),
-    "squid_enemy": (260, "triangle", [0, -3, -6], 0.35, 0.05, 0.0),
+    "floating_enemy": (260, "triangle", [0, -3, -6], 0.35, 0.05, 0.0),
     "lava_ball_enemy": (200, "noise", [0, 5], 0.3, 0.0, 1.0),
     "boss_enemy": (80, "saw", [0, -1, 0], 0.5, 0.0, 0.0),
 }

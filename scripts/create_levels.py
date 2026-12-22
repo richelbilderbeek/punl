@@ -31,7 +31,7 @@ EMPTY, GROUND, QUESTION = 0, 1, 2
 PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 3, 4, 5, 6
 PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 7, 8, 9, 10, 11
 ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 12, 13, 14, 15
-SQUID_ENEMY, LAVA_BALL_ENEMY, BOSS_ENEMY = 16, 17, 18
+FLOATING_ENEMY, LAVA_BALL_ENEMY, BOSS_ENEMY = 16, 17, 18
 # The walker enemies with spikes. A walk_enemy tile is a harmless_walker
 FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 24, 25, 26, 27
 
@@ -167,7 +167,7 @@ def hazards(level, number, kind, length):
     if kind == "water":
         for column in range(30, length - 30, 20):
             if level.get(column, 9) == EMPTY:
-                level.set(column, 9, SQUID_ENEMY)
+                level.set(column, 9, FLOATING_ENEMY)
     if kind == "city":
         # Lava balls jump out of the pits
         for column in pits:
@@ -431,7 +431,7 @@ PLANT = "plant"
 # The types of enemies, in the order that the levels introduce these
 ENEMY_ORDER = [
     WALK_ENEMY, PLANT, FORWARD_WALKER, LAVA_BALL_ENEMY, HORIZONTAL_WALKER,
-    SQUID_ENEMY, UPWARDS_WALKER, BOSS_ENEMY, AGGRESSIVE_WALKER,
+    FLOATING_ENEMY, UPWARDS_WALKER, BOSS_ENEMY, AGGRESSIVE_WALKER,
 ]
 
 # Where each type of enemy starts: standing on something, in a pit, in the air or in the sky
@@ -440,7 +440,7 @@ PLACE = {
     UPWARDS_WALKER: "stand", AGGRESSIVE_WALKER: "stand",
     BOSS_ENEMY: "stand",
     LAVA_BALL_ENEMY: "pit",
-    SQUID_ENEMY: "air",
+    FLOATING_ENEMY: "air",
     PLANT: "pipe",
 }
 
@@ -576,7 +576,7 @@ def put_floating_block(level, column, row, tile):
 
 ENEMY_TILES = [
     WALK_ENEMY, FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER,
-    SQUID_ENEMY, LAVA_BALL_ENEMY,
+    FLOATING_ENEMY, LAVA_BALL_ENEMY,
     BOSS_ENEMY,
 ]
 

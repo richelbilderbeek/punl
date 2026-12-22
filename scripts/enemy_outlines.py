@@ -25,7 +25,7 @@ TRACK_DASH = 6
 
 # name: (darker color, lighter color, width, height, outline, walks)
 OUTLINES = {
-    "squid_enemy": ("#505070", "#7878a0", 16, 16,
+    "floating_enemy": ("#505070", "#7878a0", 16, 16,
         "M8 1 Q13 4 12.5 9 L14 15 L11.5 12 L10 15 L8 12.5 L6 15 L4.5 12 L2 15 L3.5 9 Q3 4 8 1 Z",
         False),
     "lava_ball_enemy": ("#c04000", "#f07020", 16, 16,

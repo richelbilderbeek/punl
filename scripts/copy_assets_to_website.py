@@ -27,7 +27,7 @@ def main():
     for name in ["player_1", "player_2", "harmless_walker", "forward_walker",
     "horizontal_walker", "upwards_walker", "aggressive_walker", "magic_mushroom", "extra_life",
     "plant_enemy",
-    "squid_enemy",
+    "floating_enemy",
     "lava_ball_enemy", "boss_enemy", "boss_fire", "balloon"]:
         shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
     # The tileset for level design, as shown on the 'Editing levels' page

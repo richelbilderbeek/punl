@@ -20,7 +20,7 @@ pub struct GameAssets {
     pub extra_life: Handle<Image>,
     /// The `plant_enemy`, that lives in a pipe with an enemy
     pub plant_enemy: Handle<Image>,
-    pub squid_enemy: Handle<Image>,
+    pub floating_enemy: Handle<Image>,
     pub bullet_enemy: Handle<Image>,
     pub lava_ball_enemy: Handle<Image>,
     pub fire_bar_enemy: Handle<Image>,
@@ -206,7 +206,7 @@ pub fn load_assets(
             .collect(),
         extra_life: asset_server.load("sprites/extra_life.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
-        squid_enemy: asset_server.load("sprites/squid_enemy.svg"),
+        floating_enemy: asset_server.load("sprites/floating_enemy.svg"),
         bullet_enemy: asset_server.load("sprites/bullet_enemy.svg"),
         lava_ball_enemy: asset_server.load("sprites/lava_ball_enemy.svg"),
         fire_bar_enemy: asset_server.load("sprites/fire_bar_enemy.svg"),
@@ -704,7 +704,7 @@ mod tests {
     /// The enemies
     const ENEMIES: [&str; 4] = [
         "plant_enemy",
-        "squid_enemy",
+        "floating_enemy",
         "lava_ball_enemy",
         "boss_enemy",
     ];
@@ -934,7 +934,7 @@ mod tests {
             assert_moved_along(&svg, 1.0);
         }
         // Enemies that fly, float or swim do not have a moving outline
-        for name in ["squid_enemy", "lava_ball_enemy", "plant_enemy"] {
+        for name in ["floating_enemy", "lava_ball_enemy", "plant_enemy"] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             assert!(!svg.contains("stroke-dashoffset"), "{name}");
         }
@@ -1090,7 +1090,7 @@ mod tests {
             "horizontal_walker",
             "upwards_walker",
             "aggressive_walker",
-            "squid_enemy",
+            "floating_enemy",
             "lava_ball_enemy",
             "boss_enemy",
         ] {

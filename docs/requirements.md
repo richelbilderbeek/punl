@@ -228,7 +228,7 @@ The requirements of these requirements.
 - [x] R9.6: Each level introduces one new type of enemy.
   For example, level 1 introduces the harmless_walker, level 2 introduces the plant_enemy, etc.
   The order is: harmless_walker, plant_enemy, forward_walker, lava_ball_enemy, horizontal_walker,
-  squid_enemy, upwards_walker, boss_enemy and aggressive_walker.
+  floating_enemy, upwards_walker, boss_enemy and aggressive_walker.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in a pipe with an enemy
 - [x] R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
@@ -250,7 +250,7 @@ Table 1: which enemies are introduced at which level
 | 3 | [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
 | 4 | [Lava ball enemy](sprites/lava_ball_enemy.svg) | [<img src="sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](sprites/lava_ball_enemy.svg) |
 | 5 | [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
-| 6 | [Squid enemy](sprites/squid_enemy.svg) | [<img src="sprites/squid_enemy.svg" alt="squid_enemy" width="48">](sprites/squid_enemy.svg) |
+| 6 | [Floating enemy](sprites/floating_enemy.svg) | [<img src="sprites/floating_enemy.svg" alt="floating_enemy" width="48">](sprites/floating_enemy.svg) |
 | 7 | [Upwards walker](sprites/upwards_walker.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) |
 | 8 | [Boss enemy](sprites/boss_enemy.svg) | [<img src="sprites/boss_enemy.svg" alt="boss_enemy" width="48">](sprites/boss_enemy.svg) |
 | 9 | [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
@@ -295,12 +295,20 @@ Table 1: which enemies are introduced at which level
   It does not come out while the player is next to or on its pipe.
   It cannot be jumped on
 
-### squid_enemy
+### floating_enemy
 
-![squid_enemy](sprites/squid_enemy.svg){ width="48" }
+![floating_enemy](sprites/floating_enemy.svg){ width="48" }
 
-- [x] R9.15: a squid_enemy sinks slowly, then darts up towards the player.
-  It cannot be jumped on
+- [x] R9.15: a floating_enemy floats through the air, as a squid swims:
+  it sinks slowly, then darts up towards the player
+    - [ ] R9.15.1: a floating_enemy looks like a circle, one block wide
+    - [ ] R9.15.2: a floating_enemy has 6 compartments, like 6 pie pieces of the circle.
+      Each compartment has a spike, or not. The outside of a compartment with a spike is blue,
+      the outside of a compartment without a spike is green.
+      The player that touches a compartment with a spike is hurt.
+      The player that jumps on a compartment without a spike kills the floating_enemy
+    - [ ] R9.15.3: a floating_enemy has a spike in every other compartment:
+      at its top, at its bottom left and at its bottom right
 
 ### lava_ball_enemy
 
