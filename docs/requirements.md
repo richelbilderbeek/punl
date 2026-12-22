@@ -101,14 +101,14 @@ The requirements of these requirements.
 - [x] R5.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
   as vertical lines are more dangerous: these indicate cliffs.
   The steeper a line, the darker
-- [x] R5.4: The players and the power-ups (the Magic Mushroom, the fire flower, the star and the extra life)
+- [x] R5.4: The players and the power-ups (the Magic Mushroom and the extra life)
   are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
   The Ardean View sees the outlines of power-ups as they are drawn
 - [x] R5.5: There are no flag and castle sprites: they are not used in this game
 
 ## 6. The player
 
-![player_1](sprites/player_1.svg){ width="48" } ![player_1_solid](sprites/player_1_solid.svg){ width="48" } ![player_2](sprites/player_2.svg){ width="48" } ![player_2_solid](sprites/player_2_solid.svg){ width="48" }
+![player_1](sprites/player_1.svg){ width="48" } ![player_2](sprites/player_2.svg){ width="48" }
 
 - [x] R6.1: The game is zoomed in so that the player fills half of the screen's height
 - [x] R6.2: The player is always in the center of the screen, and can move left and right
@@ -121,31 +121,10 @@ The requirements of these requirements.
 - [x] R6.5: A player starts with 3 lives
 - [x] R6.6: When the player touches a Magic Mushroom, the player grows: twice as tall, and equally wide,
   with a 1 second sound effect. A player can only grow once
-- [x] R6.7: When a big player touches a fire flower, the player is drawn solid (filled in),
-  keeping its moving outline. Both players have a solid sprite:
-  `player_1_solid.svg` and `player_2_solid.svg`. In this state:
-    - [x] R6.7.1: the player can shoot fire balls, `fire_ball.svg`, by pressing the Run key.
-      A fire ball moves forward, bouncing over the ground, and kills the first enemy it hits.
-      A fire ball disappears when it hits a wall or an enemy, or falls into a pit.
-      There are at most 2 fire balls at the same time
-    - [x] R6.7.2: when the player gets hit, the player becomes big
-      (the state after touching a Magic Mushroom)
-    - [x] R6.7.3: when the player touches another fire flower, the fire flower disappears,
-      and nothing else happens
-- [x] R6.8: When a small player takes a fire flower, the player becomes big only
-  (i.e. cannot throw fire balls)
-- [x] R6.9: When a big player is hit, the player becomes small again
+- [x] R6.7: When a big player is hit, the player becomes small again
   and is invincible for 5 seconds, with a 1 second sound effect.
   The player sprite flickers while invincible
-- [x] R6.10: When the player touches a star, the star disappears
-  and the player becomes invincible for 10 seconds. In those 10 seconds:
-    - [x] R6.10.1: music plays to indicate the invincibility
-    - [x] R6.10.2: the player sprite flickers bright to indicate the invincibility
-    - [x] R6.10.3: whenever the player touches an enemy, the enemy dies,
-      with a sound effect to indicate that the invincibility killed it
-- [x] R6.11: When the player touches a star while invincible, the star disappears,
-  and the invincibility restarts to last 10 seconds again
-- [x] R6.12: When the player touches an extra life, the player gets one more life, with a sound
+- [x] R6.8: When the player touches an extra life, the player gets one more life, with a sound
 
 ## 7. Blocks
 
@@ -153,21 +132,20 @@ The requirements of these requirements.
 
 ### Question blocks
 
-![question](sprites/tiles/question.svg){ width="48" } ![question](sprites/design_tiles/question.svg){ width="48" } ![power_up_block](sprites/tiles/power_up_block.svg){ width="48" } ![power_up_block](sprites/design_tiles/power_up_block.svg){ width="48" } ![star_block](sprites/tiles/star_block.svg){ width="48" } ![star_block](sprites/design_tiles/star_block.svg){ width="48" } ![extra_life_block](sprites/tiles/extra_life_block.svg){ width="48" } ![extra_life_block](sprites/design_tiles/extra_life_block.svg){ width="48" }
+![question](sprites/tiles/question.svg){ width="48" } ![question](sprites/design_tiles/question.svg){ width="48" } ![power_up_block](sprites/tiles/power_up_block.svg){ width="48" } ![power_up_block](sprites/design_tiles/power_up_block.svg){ width="48" } ![extra_life_block](sprites/tiles/extra_life_block.svg){ width="48" } ![extra_life_block](sprites/design_tiles/extra_life_block.svg){ width="48" }
 
-- [x] R7.2: A question block, when bumped from below, does one of four things.
+- [x] R7.2: A question block, when bumped from below, does one of three things.
   Level 1 has blocks that do each of these:
     - [x] R7.2.1: turn into a ground block
-    - [x] R7.2.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
-    - [x] R7.2.3: create a star
-    - [x] R7.2.4: create an extra life
-    - [x] R7.2.5: the item that a question block creates appears under the block,
+    - [x] R7.2.2: create a Magic Mushroom
+    - [x] R7.2.3: create an extra life
+    - [x] R7.2.4: the item that a question block creates appears under the block,
       so that the player can reach it
-    - [x] R7.2.6: there is a second kind of each question block: the player triggers it
+    - [x] R7.2.5: there is a second kind of each question block: the player triggers it
       by standing on it and pressing Down, and its item appears above it.
-      Except for that, it behaves the same. Its tiles are `question_up`, `power_up_block_up`,
-      `star_block_up` and `extra_life_block_up`
-    - [x] R7.2.7: every level has question blocks of this second kind, in its ground
+      Except for that, it behaves the same. Its tiles are `question_up`, `power_up_block_up`
+      and `extra_life_block_up`
+    - [x] R7.2.6: every level has question blocks of this second kind, in its ground
 
 ### Pipes
 
@@ -205,7 +183,7 @@ The requirements of these requirements.
 
 ## 8. Power-ups
 
-- [x] R8.1: Power-ups that move (the Magic Mushroom, the star and the extra life) never overlap with an enemy:
+- [x] R8.1: Power-ups (the Magic Mushroom and the extra life) never overlap with an enemy:
   when one bumps into an enemy, it bounces back
 
 ### Magic Mushroom
@@ -218,27 +196,13 @@ The requirements of these requirements.
 - [x] R8.3: The Magic Mushroom, `magic_mushroom.svg`, is the outline of a mushroom:
   a round cap on a stem, of the same size as a block
 
-### Fire flower
-
-![fire_flower](sprites/fire_flower.svg){ width="48" }
-![fire_ball](sprites/fire_ball.svg){ width="24" }
-
-- [x] R8.4: The fire flower, `fire_flower.svg`, is a flower
-  with yellow horizontal lines and red vertical lines. It stays put
-
-### Star
-
-![star](sprites/star.svg){ width="48" }
-
-- [x] R8.5: The star is a 4-point X shaped star: its flattest lines are white, its steepest lines light red.
-  It moves as in a famous platform game: to the right, jumping,
-  and turning around at walls
-
 ### Extra life
 
 ![extra_life](sprites/extra_life.svg){ width="48" }
 
-- [x] R8.6: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
+- [x] R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
+- [ ] R8.5: There are only two power-ups: the Magic Mushroom and the extra life.
+  There is no fire flower and no star
 
 ## 9. Enemies
 
@@ -564,7 +528,7 @@ The maps of all levels, from level 1 at the top:
   A floating block is a block that is not connected to the bottom of the level by other blocks.
   Any walkable tile below it includes those up to two columns to its side,
   from where the player could jump on top of it
-- [x] R11.8: Each level has at least 6 Magic Mushroom/fire flower power-ups, 2 star power-ups and 1 extra life
+- [x] R11.8: Each level has at least 6 Magic Mushroom power-ups and 1 extra life
 - [x] R11.9: A level never has more than 30 floating blocks
 - [x] R11.10: Floating blocks may touch each other horizontally
 - [x] R11.11: There is never a floating block above a floating block

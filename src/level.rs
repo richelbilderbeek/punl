@@ -984,7 +984,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.2.7: every level has question blocks of the second kind, in its ground
+    /// Tests R7.2.6: every level has question blocks of the second kind, in its ground
     #[test]
     fn every_level_has_question_blocks_up_in_its_ground() {
         for number in 1..=LEVEL_COUNT {

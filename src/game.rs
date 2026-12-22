@@ -2177,7 +2177,7 @@ mod tests {
         assert_eq!(count::<FireFlower>(&mut app), 0);
     }
 
-    /// Tests R7.2.5: the item that a question block creates appears under the block,
+    /// Tests R7.2.4: the item that a question block creates appears under the block,
     /// so that the player can reach it
     #[test]
     fn the_item_of_a_question_block_appears_under_it() {
@@ -2198,7 +2198,7 @@ mod tests {
         play(&level)
     }
 
-    /// Tests R7.2.6: there is a second kind of each question block: the player triggers it
+    /// Tests R7.2.5: there is a second kind of each question block: the player triggers it
     /// by standing on it and pressing Down, and its item appears above it
     #[test]
     fn a_question_block_up_is_triggered_by_pressing_down_on_it() {
@@ -2275,7 +2275,7 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().position, start.position);
     }
 
-    /// Tests R7.2.4: create an extra life
+    /// Tests R7.2.3: create an extra life
     #[test]
     fn bumping_an_extra_life_block_makes_an_extra_life() {
         for big in [false, true] {
@@ -2292,7 +2292,7 @@ mod tests {
         app.world_mut().flush();
     }
 
-    /// Tests R8.6: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
+    /// Tests R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
     #[test]
     fn an_extra_life_moves_like_a_magic_mushroom() {
         let mut level = small_level();
@@ -2324,7 +2324,7 @@ mod tests {
         assert_eq!(count::<ExtraLife>(&mut app), 0);
     }
 
-    /// Tests R6.12: When the player touches an extra life, the player gets one more life, with a sound
+    /// Tests R6.8: When the player touches an extra life, the player gets one more life, with a sound
     #[test]
     fn touching_an_extra_life_gives_one_more_life() {
         let mut app = play(&small_level());
@@ -3106,7 +3106,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R6.9: When a big player is hit, the player becomes small again
+    /// Tests R6.7: When a big player is hit, the player becomes small again
     #[test]
     fn hit_big_player_becomes_small_and_invincible() {
         let mut app = hit_big_player();

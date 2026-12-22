@@ -473,6 +473,24 @@ mod tests {
         assert!(a >= Tile::ALL.len() - 1);
     }
 
+    /// Tests R8.5: There are only two power-ups: the Magic Mushroom and the extra life.
+    /// There is no fire flower and no star
+    #[test]
+    fn there_is_no_fire_flower_and_no_star() {
+        for path in [
+            "assets/sprites/fire_flower.svg",
+            "assets/sprites/fire_ball.svg",
+            "assets/sprites/star.svg",
+            "assets/sprites/player_1_solid.svg",
+            "assets/sprites/player_2_solid.svg",
+            "assets/music/star_power.ogg",
+        ] {
+            assert!(!std::path::Path::new(path).exists(), "{path}");
+        }
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        assert!(!tileset.contains("star_block"));
+    }
+
     #[test]
     fn assets_are_loaded_at_startup() {
         let app = test_app();
