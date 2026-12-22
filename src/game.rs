@@ -608,6 +608,7 @@ pub fn read_controls(keys: &ButtonInput<KeyCode>, bindings: &KeyBindings) -> Con
         left: keys.pressed(bindings.key(Action::Left)),
         right: keys.pressed(bindings.key(Action::Right)),
         jump: keys.pressed(bindings.key(Action::Jump)),
+        down: keys.pressed(bindings.key(Action::Down)),
     }
 }
 
@@ -2777,7 +2778,8 @@ mod tests {
             Controls {
                 left: false,
                 right: true,
-                jump: true
+                jump: true,
+                down: false
             }
         );
         // The keys can be changed

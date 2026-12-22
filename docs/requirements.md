@@ -56,6 +56,8 @@ Requirements about the code of the game.
 ## 4. Controls
 
 - [x] R4.1: By default, the arrow keys move and Space jumps
+    - [x] R4.1.1: the player does not jump while Down is pressed,
+      so that a flashbang can be triggered without jumping
 - [x] R4.2: Escape goes back to the main menu
 - [x] R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
