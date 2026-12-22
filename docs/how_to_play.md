@@ -16,7 +16,7 @@ would observe it.
 | ++arrow-right++              | Walk right           |
 | ++arrow-down++               | On a crate with a peak: open it |
 | ++space++                    | Jump                 |
-| Hold ++space++ for 3 seconds | Use a flashbang: see the 2D view for 3 seconds (Beginner mode only) |
+| Hold ++space++ for 3 seconds | Use a flashbang: see the 2D view for 5 seconds, after which it fades out in 5 seconds (Beginner mode only) |
 | ++escape++                   | Back to the main menu |
 
 Developer mode is for the developers of the game, to test it.
