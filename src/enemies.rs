@@ -1748,19 +1748,84 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 1);
     }
 
-    /// Tests R9.23: a `fire_bar_enemy` is a bar of fire balls that turns around its middle,
+    /// A flat level with a fire bar, hanging from a block on a balloon at column 6
+    fn play_with_fire_bar() -> App {
+        let mut level = flat_level();
+        level.set_tile(6, 8, Tile::FireBarEnemy);
+        level.set_tile(6, 7, Tile::BalloonBottom);
+        level.set_tile(6, 6, Tile::BalloonTop);
+        let mut app = test_app();
+        let path = temp_level_path("fire_bar");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app
+    }
+
+    /// Tests R9.23: a `fire_bar_enemy` is a bar of fire balls connected to a flying block
     #[test]
-    fn a_fire_bar_turns_and_hurts_the_player() {
-        let mut app = play_with(EnemyKind::FireBar);
+    fn a_fire_bar_is_connected_to_a_flying_block() {
+        let mut app = play_with_fire_bar();
+        // The block stays in the level
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(6, 8),
+            Tile::FireBarEnemy
+        );
         let (bar, _) = enemy(&mut app);
-        for _ in 0..10 {
-            app.update();
-        }
-        let (turned, _) = enemy(&mut app);
-        assert!(turned.angle < bar.angle);
-        let balls = turned.fire_balls(turned.start);
+        let balls = bar.fire_balls(bar.start);
         assert_eq!(balls.len(), FIRE_BALLS);
-        set_player(&mut app, Vec2::new(balls[0].x, 2.5 * TILE_SIZE), Vec2::ZERO);
+        // The first fire ball is at the bottom of the block
+        let block = Vec2::new(6.5 * TILE_SIZE, 6.5 * TILE_SIZE);
+        assert!(balls[0].distance(block - Vec2::new(0.0, TILE_SIZE / 2.0)) <= FIRE_BALL_DISTANCE);
+    }
+
+    /// Tests R9.23.2: the `fire_bar_enemy` swings like a pendulum: from horizontal,
+    /// then vertically down, to horizontal at the other side, and back
+    #[test]
+    fn a_fire_bar_swings_like_a_pendulum() {
+        let mut app = play_with_fire_bar();
+        let mut lowest_angle = 0.0_f32;
+        let mut highest_angle = -std::f32::consts::PI;
+        let mut hung_down = false;
+        for _ in 0..500 {
+            app.update();
+            let (bar, _) = enemy(&mut app);
+            lowest_angle = lowest_angle.min(bar.angle);
+            highest_angle = highest_angle.max(bar.angle);
+            let balls = bar.fire_balls(bar.start);
+            let pivot = bar.start.y - TILE_SIZE / 2.0;
+            // Never above the block
+            assert!(balls.iter().all(|ball| ball.y <= pivot + 0.01));
+            hung_down |= (balls[FIRE_BALLS - 1].x - balls[0].x).abs() < 1.0;
+        }
+        assert!(lowest_angle < -std::f32::consts::PI + 0.1);
+        assert!(highest_angle > -0.1);
+        assert!(hung_down);
+    }
+
+    /// Tests R9.23.4: the `fire_bar_enemy` cannot be jumped on or killed
+    #[test]
+    fn a_fire_bar_hurts_and_cannot_be_killed() {
+        let mut app = play_with_fire_bar();
+        // Even with star power, touching the fire bar does not kill it
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        app.world_mut()
+            .entity_mut(player)
+            .insert(StarPower(Timer::from_seconds(10.0, TimerMode::Once)));
+        let (bar, _) = enemy(&mut app);
+        let ball = bar.fire_balls(bar.start)[FIRE_BALLS - 1];
+        set_player(&mut app, ball, Vec2::ZERO);
+        app.update();
+        assert_eq!(count::<Enemy>(&mut app), 1);
+        app.world_mut().entity_mut(player).remove::<StarPower>();
+        // Touching it hurts
+        let (bar, _) = enemy(&mut app);
+        let ball = bar.fire_balls(bar.start)[FIRE_BALLS - 1];
+        set_player(&mut app, ball, Vec2::new(0.0, -100.0));
         app.update();
         app.update();
         assert!(died(&app));

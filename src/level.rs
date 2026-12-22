@@ -801,13 +801,28 @@ mod tests {
         }
     }
 
+    /// The numbers of the city levels, as in `scripts/create_levels.py`
+    fn city_levels() -> Vec<usize> {
+        std::fs::read_to_string("scripts/create_levels.py")
+            .unwrap()
+            .lines()
+            .filter(|line| line.contains(": (\"city\","))
+            .map(|line| line.trim().split(':').next().unwrap().parse().unwrap())
+            .collect()
+    }
+
     /// Tests R9.8: In the levels that cannot introduce a new type of enemy anymore,
-    /// use random amounts of each enemy
+    /// use random amounts of each enemy that may be in that level
     #[test]
     fn the_last_levels_have_enemies_of_every_type() {
         for number in ENEMY_ORDER.len() + 1..=LEVEL_COUNT {
             let counts = enemy_counts(number);
-            assert!(counts.iter().all(|count| *count > 0), "level {number}");
+            for (tile, count) in ENEMY_ORDER.iter().zip(&counts) {
+                // Fire bars are only in cities
+                if *tile != Tile::FireBarEnemy || city_levels().contains(&number) {
+                    assert!(*count > 0, "level {number}, {tile:?}");
+                }
+            }
             let different: std::collections::HashSet<_> = counts.iter().collect();
             assert!(different.len() > 2, "level {number}");
         }
@@ -911,6 +926,42 @@ mod tests {
         };
         assert!(used(Tile::BulletEnemy));
         assert!(used(Tile::BulletEnemyRight));
+    }
+
+    /// Tests R9.23.1: the flying block of a `fire_bar_enemy` has a balloon, as other floating blocks do
+    #[test]
+    fn the_block_of_a_fire_bar_has_a_balloon() {
+        let mut found = 0;
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            for (column, row) in level.find(Tile::FireBarEnemy) {
+                let (column, row) = (column as i32, row as i32);
+                assert_eq!(
+                    level.tile(column, row - 1),
+                    Tile::BalloonBottom,
+                    "level {number}"
+                );
+                assert_eq!(
+                    level.tile(column, row - 2),
+                    Tile::BalloonTop,
+                    "level {number}"
+                );
+                found += 1;
+            }
+        }
+        assert!(found > 0);
+    }
+
+    /// Tests R9.23.3: the `fire_bar_enemy` is only present in cities
+    #[test]
+    fn fire_bars_are_only_in_cities() {
+        assert!(city_levels().contains(&11));
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            if !city_levels().contains(&number) {
+                assert!(level.find(Tile::FireBarEnemy).is_empty(), "level {number}");
+            }
+        }
     }
 
     /// Tests R11.12: The left side of a gap is never higher than its right side

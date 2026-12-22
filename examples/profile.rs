@@ -92,7 +92,9 @@ fn main() {
     let report = guard.report().build().expect("the profile can be reported");
     std::fs::create_dir_all("docs/profile").expect("the folder can be made");
     let file = std::fs::File::create("docs/profile/flame_graph.svg").expect("the file can be made");
-    report.flamegraph(file).expect("the flame graph can be drawn");
+    report
+        .flamegraph(file)
+        .expect("the flame graph can be drawn");
 
     let milliseconds: Vec<f64> = durations
         .iter()
@@ -115,7 +117,10 @@ fn main() {
          {END}"
     );
     let page = std::fs::read_to_string(PAGE).expect("the page exists");
-    let before = page.split(START).next().expect("the page has a start marker");
+    let before = page
+        .split(START)
+        .next()
+        .expect("the page has a start marker");
     let after = page.split(END).nth(1).expect("the page has an end marker");
     std::fs::write(PAGE, format!("{before}{results}{after}")).expect("the page can be written");
     println!("Average time per frame: {average:.3} milliseconds");
