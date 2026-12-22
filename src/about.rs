@@ -8,8 +8,13 @@ use crate::app_state::{AppState, return_to_menu, screen};
 use crate::key_text::key_text;
 use bevy::prelude::*;
 
-/// The text on the About screen
-pub const ABOUT_TEXT: &str = "Super Ardean Brothers
+/// The text on the About screen, with the version of the game
+pub const ABOUT_TEXT: &str = concat!(
+    "Super Ardean Brothers
+
+Version ",
+    env!("CARGO_PKG_VERSION"),
+    "
 
 Super Ardean Brothers is a true 2D platformer,
 that shows the 1D world view of a 2D character.
@@ -25,7 +30,8 @@ https://richelbilderbeek.github.io/super_ardean_brothers
 
 License: GPL-3.0
 
-Press [Escape] to go back to the main menu";
+Press [Escape] to go back to the main menu"
+);
 
 /// Marks the text on the About screen
 #[derive(Component)]
