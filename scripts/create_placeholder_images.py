@@ -35,7 +35,7 @@ def outline(color, horizontal, vertical, horizontal_color=None):
 BLOCK_HORIZONTAL = "M1 1 L15 1 M1 15 L15 15"
 QUESTION_HORIZONTAL = "M1 4 Q1 1 4 1 L12 1 Q15 1 15 4 M1 12 Q1 15 4 15 L12 15 Q15 15 15 12"
 QUESTION_VERTICAL = "M1 4 L1 12 M15 4 L15 12"
-# A question block that the player triggers by pressing Down on it has a peak at its top
+# A crate that the player triggers by pressing Down on it has a peak at its top
 QUESTION_UP_HORIZONTAL = "M0 1 L16 1"
 BLOCK_VERTICAL = "M1 1 L1 15 M15 1 L15 15"
 
@@ -49,7 +49,7 @@ TILES = [
     ("harmless_walker", OUTLINES["harmless_walker"][0], tile_shapes("harmless_walker")),
     # A finish block is only a white vertical line at its left side
     ("finish", "#ffffff", outline("#ffffff", None, "M0.5 0 L0.5 16")),
-    # Question blocks with something in them look almost the same as a question block
+    # Crates with something in them look almost the same as a crate
     ("power_up_block", "#e0b400", outline("#e0b400", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     ("extra_life_block", "#e0bc00", outline("#e0bc00", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
 ]
@@ -74,7 +74,7 @@ ENEMY_TILES = [
 
 TILES.extend((name, OUTLINES[name][0], tile_shapes(name)) for name in ENEMY_TILES)
 
-# The question blocks that the player triggers by pressing Down on them
+# The crates that the player triggers by pressing Down on them
 # These are in the ground: only their top shows, as a simple dark-yellow line,
 # the rest is hidden from the 2D view
 TILES.extend(
@@ -123,7 +123,7 @@ TILES.extend([
     ("closed_door", "#ffffff",
      f'<path class="horizontal" stroke="#ffffff" stroke-linecap="butt" d="{CLOSED_DOOR}"/>'),
 ])
-# A question block in the ground with a flashbang, triggered by pressing Down on it
+# A crate in the ground with a flashbang, triggered by pressing Down on it
 TILES.append(
     ("flashbang_block_up", "#b08800",
      f'<path class="horizontal" stroke="#b08800" stroke-linecap="butt" d="{QUESTION_UP_HORIZONTAL}"/>'))
@@ -136,7 +136,7 @@ TILES.extend(
 
 
 # In level design, with Tiled, tiles show what they will be in the game:
-# blocks are filled in, and every kind of question block has its own letter.
+# blocks are filled in, and every kind of crate has its own letter.
 # The game itself only uses the outlines, of tileset.svg
 DESIGN_FILLED = ["ground", "finish", "lava", "water", "pit_edge", "plant_enemy"]
 DESIGN_LETTERS = {

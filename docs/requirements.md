@@ -150,32 +150,34 @@ Developer mode is for the developers of the game, to test it.
 ## 9. Blocks
 
 - [x] R9.1: Different tiles have different colors, to distinguish them,
-  apart from the question blocks of the second kind, of which the contents are a surprise
+  apart from the crates of the second kind, of which the contents are a surprise
 
-### Question blocks
+### Crates
+
+A crate is left there by the inhabitants of Arde. What is inside is a surprise until it is opened.
 
 ![question](sprites/tiles/question.svg){ width="48" } ![question](sprites/design_tiles/question.svg){ width="48" } ![power_up_block](sprites/tiles/power_up_block.svg){ width="48" } ![power_up_block](sprites/design_tiles/power_up_block.svg){ width="48" } ![extra_life_block](sprites/tiles/extra_life_block.svg){ width="48" } ![extra_life_block](sprites/design_tiles/extra_life_block.svg){ width="48" }
 
-- [x] R9.2: A question block, when bumped from below, does one of three things.
+- [x] R9.2: A crate, when bumped from below, does one of three things.
   Level 1 has blocks that do each of these, all of the second kind, in the ground:
     - [x] R9.2.1: turn into a ground block
     - [x] R9.2.2: create a cross
     - [x] R9.2.3: create an extra life
-    - [x] R9.2.4: the item that a question block creates appears under the block,
+    - [x] R9.2.4: the item that a crate creates appears under the block,
       so that the player can reach it
-    - [x] R9.2.5: there is a second kind of each question block: the player triggers it
+    - [x] R9.2.5: there is a second kind of each crate: the player triggers it
       by standing on it and pressing Down, and its item appears above it.
       Except for that, it behaves the same. Its tiles are `question_up`, `power_up_block_up`
       and `extra_life_block_up`
-    - [x] R9.2.6: every level has question blocks of this second kind, in its ground.
-      These are the only question blocks in the levels
-    - [x] R9.2.7: a question block of the second kind only shows a line at its top:
+    - [x] R9.2.6: every level has crates of this second kind, in its ground.
+      These are the only crates in the levels
+    - [x] R9.2.7: a crate of the second kind only shows a line at its top:
       a simple horizontal dark-yellow line, one block wide.
       The rest of it is in the ground, hidden from the 2D view.
       It always has a regular ground block at its left and at its right
-    - [x] R9.2.8: all question blocks of the second kind look the same:
-      what is inside a question block is a surprise to the player until opening it
-    - [x] R9.2.9: a question block that creates a cross is not opened when the player
+    - [x] R9.2.8: all crates of the second kind look the same:
+      what is inside a crate is a surprise to the player until opening it
+    - [x] R9.2.9: a crate that creates a cross is not opened when the player
       already has thick skin. It can be opened once the player has lost its thick skin
 
 ### Lower areas: lava, water and their edges
@@ -240,9 +242,9 @@ Developer mode is for the developers of the game, to test it.
 - [x] R10.6: The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode
 - [x] R10.7: In Beginner mode, a player starts with 3 flashbangs.
   In Expert mode, the player has no flashbangs and cannot pick up flashbangs
-- [x] R10.8: A question block with a flashbang creates a flashbang.
+- [x] R10.8: A crate with a flashbang creates a flashbang.
   A player in Beginner mode that touches a flashbang gets one more flashbang.
-  Each level has 2 question blocks with a flashbang, of the second kind, in its ground
+  Each level has 2 crates with a flashbang, of the second kind, in its ground
 - [x] R10.9: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
   When a flashbang is triggered, the 2D view is shown for 3 seconds.
   Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
@@ -534,7 +536,7 @@ The maps of all levels, from level 1 at the top:
 - [x] R13.4: The levels are stored in Tiled maps, read with the
   [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
 - [x] R13.5: In level design, with Tiled, the tiles show what they will be in the game:
-  blocks and pipes are filled in, and the kinds of question blocks look different.
+  blocks and pipes are filled in, and the kinds of crates look different.
   Enemies are fully filled in, in their own color.
   This tileset for level design is `tileset_design.svg`; the game itself only uses outlines
 - [x] R13.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
@@ -542,7 +544,7 @@ The maps of all levels, from level 1 at the top:
 - [x] R13.7: Levels never have free-floating ceilings, nor blocks that float in the air:
   every block is connected to the bottom of the level by other blocks
 - [x] R13.8: Each level has at least 6 cross power-ups and 1 extra life,
-  in question blocks of the second kind, in its ground
+  in crates of the second kind, in its ground
 - [x] R13.9: There are no gaps: the ground is connected from the start to the end of a level.
   Instead of pits, there are lower areas
 - [x] R13.10: The levels show that the center of the continent is higher than its edges.
@@ -553,7 +555,7 @@ The maps of all levels, from level 1 at the top:
   Level 5 is in the middle, in the highest region, Dahl Radam
 - [x] R13.11: The levels used as menu backgrounds follow the same principles of level design
   as the other levels: no brick blocks and no hard blocks, no floating blocks,
-  question blocks of the second kind in the ground, and no gaps
+  crates of the second kind in the ground, and no gaps
     - [x] R13.11.1: like all regular levels, the levels behind the menu screens have no ceiling
     - [x] R13.11.2: the ground of the levels behind the menu screens is as low as possible
       while still being visible, so that the enemies, when shown in the 2D view,

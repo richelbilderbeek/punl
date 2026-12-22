@@ -39,7 +39,7 @@ pub fn flashbangs(players: &Players, mode: GameMode) -> usize {
     }
 }
 
-/// A flashbang, as an item that a question block creates. It is stationary
+/// A flashbang, as an item that a crate creates. It is stationary
 #[derive(Component, Debug)]
 pub struct Flashbang;
 
@@ -335,12 +335,12 @@ mod tests {
             .position
     }
 
-    /// Tests R10.8: A question block with a flashbang creates a flashbang.
+    /// Tests R10.8: A crate with a flashbang creates a flashbang.
     /// A player in Beginner mode that touches a flashbang gets one more flashbang.
-    /// Each level has 2 question blocks with a flashbang, of the second kind, in its ground
+    /// Each level has 2 crates with a flashbang, of the second kind, in its ground
     #[test]
     fn a_flashbang_gives_one_more_flashbang() {
-        // Standing on a question block with a flashbang and pressing Down
+        // Standing on a crate with a flashbang and pressing Down
         let mut level = flat_level();
         level.set_tile(2, 13, Tile::FlashbangBlockUp);
         let mut app = test_app();
@@ -374,7 +374,7 @@ mod tests {
         set_player(&mut app, start, Vec2::ZERO);
         app.update();
         assert_eq!(count_of_flashbangs(&app), START_FLASHBANGS + 2);
-        // Each level has 2 question blocks with a flashbang
+        // Each level has 2 crates with a flashbang
         for number in 1..=crate::level::LEVEL_COUNT {
             let level = crate::level::Level::load(crate::level::level_path(number)).unwrap();
             assert_eq!(

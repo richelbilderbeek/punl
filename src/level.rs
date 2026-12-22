@@ -35,7 +35,7 @@ pub enum Tile {
     PowerUpBlock,
     ExtraLifeBlock,
     HarmlessFloater,
-    /// A question block that the player triggers by pressing Down on it: its item appears above it
+    /// A crate that the player triggers by pressing Down on it: its item appears above it
     QuestionUp,
     /// As a power-up block, but triggered by pressing Down on it
     PowerUpBlockUp,
@@ -68,7 +68,7 @@ pub enum Tile {
     DownwardBouncer,
     UpwardsBouncer,
     AggressiveBouncer,
-    /// A question block in the ground with a flashbang, triggered by pressing Down on it
+    /// A crate in the ground with a flashbang, triggered by pressing Down on it
     FlashbangBlockUp,
 }
 
@@ -160,7 +160,7 @@ impl Tile {
         match self {
             Tile::Empty => "empty",
             Tile::Ground => "ground",
-            Tile::Question => "question block",
+            Tile::Question => "crate",
             Tile::PlayerStart => "player start",
             Tile::WalkEnemy => "harmless_walker",
             Tile::Finish => "finish",
@@ -712,7 +712,7 @@ mod tests {
     }
 
     /// Tests R13.8: Each level has at least 6 cross power-ups and 1 extra life,
-    /// in question blocks of the second kind, in its ground
+    /// in crates of the second kind, in its ground
     #[test]
     fn every_level_has_enough_power_ups() {
         for number in 1..=LEVEL_COUNT {
@@ -956,8 +956,8 @@ mod tests {
         assert!(!std::path::Path::new("assets/sprites/balloon.svg").exists());
     }
 
-    /// Tests R9.2.8: all question blocks of the second kind look the same:
-    /// what is inside a question block is a surprise to the player until opening it
+    /// Tests R9.2.8: all crates of the second kind look the same:
+    /// what is inside a crate is a surprise to the player until opening it
     #[test]
     fn all_question_blocks_of_the_second_kind_look_the_same() {
         // Only in the game: in level design, these do have their own letter
@@ -981,7 +981,7 @@ mod tests {
         assert_eq!(looks.len(), 1, "{looks:?}");
     }
 
-    /// Tests R9.2.7: a question block of the second kind only shows a line at its top:
+    /// Tests R9.2.7: a crate of the second kind only shows a line at its top:
     /// a simple horizontal dark-yellow line, one block wide.
     /// The rest of it is in the ground, hidden from the 2D view.
     /// It always has a regular ground block at its left and at its right
@@ -1058,7 +1058,7 @@ mod tests {
         assert!(!edges(2, 2).top);
     }
 
-    /// Tests R9.2.6: every level has question blocks of the second kind, in its ground
+    /// Tests R9.2.6: every level has crates of the second kind, in its ground
     #[test]
     fn every_level_has_question_blocks_up_in_its_ground() {
         for number in 1..=LEVEL_COUNT {
@@ -1067,7 +1067,7 @@ mod tests {
         }
     }
 
-    /// The level has question blocks of the second kind, in its ground
+    /// The level has crates of the second kind, in its ground
     fn check_question_blocks_up(level: &Level, name: &str) {
         {
             let blocks: Vec<(usize, usize)> = [
@@ -1426,7 +1426,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.2: A question block, when bumped from below, does one of three things.
+    /// Tests R9.2: A crate, when bumped from below, does one of three things.
     /// Level 1 has blocks that do each of these, all of the second kind, in the ground
     #[test]
     fn level_1_has_blocks_that_do_each_of_the_three_things() {

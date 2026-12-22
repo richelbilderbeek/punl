@@ -10,7 +10,7 @@ In the middle is where the character starts: in the menu screens,
 it is invisible and flies, and the Ardean View looks from there.
 Each level has enemies that move, so that the Ardean View changes.
 The levels follow the same principles of level design as the other levels:
-no blocks float, and the question blocks are of the second kind, in the ground.
+no blocks float, and the crates are of the second kind, in the ground.
 The level of the 'Controls' screen has a plant_enemy in the ground.
 
 Usage, from the root of the repository:

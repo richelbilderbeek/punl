@@ -289,7 +289,7 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
         if column < 0 || column >= width || row >= height {
             return true;
         }
-        // A question block in the ground is part of the ground.
+        // A crate in the ground is part of the ground.
         // The ground stops at the wall of finish blocks, without a line at its side
         matches!(
             level.tile(column, row),
@@ -532,7 +532,7 @@ mod tests {
     }
 
     /// Tests R9.1: Different tiles have different colors, to distinguish them,
-    /// apart from the question blocks of the second kind, of which the contents are a surprise
+    /// apart from the crates of the second kind, of which the contents are a surprise
     #[test]
     fn every_tile_has_its_own_colors() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -541,14 +541,14 @@ mod tests {
             .skip(1)
             // The kinds of ground blocks are all ground
             .filter(|group| !group.starts_with(r#"id="ground_edges_"#))
-            // The question blocks of the second kind look the same
+            // The crates of the second kind look the same
             .filter(|group| !group.contains(r#"_up""#) || group.starts_with(r#"id="question_up""#))
             .map(|group| {
                 let content = group.split_once(' ').unwrap().1;
                 attribute_values(content, "stroke").join(",")
             })
             .collect();
-        // Not empty, and three question blocks of the second kind look as the first one
+        // Not empty, and three crates of the second kind look as the first one
         assert_eq!(groups.len(), Tile::ALL.len() - 1 - 3);
     }
 
@@ -942,7 +942,7 @@ mod tests {
         // Blocks are filled in
         assert!(tile_group(&design, "ground").contains("fill-opacity"));
         assert!(!tile_group(&tileset, "ground").contains("fill-opacity"));
-        // The kinds of question blocks look different
+        // The kinds of crates look different
         let mut letters = std::collections::HashSet::new();
         for id in ["question", "power_up_block", "extra_life_block"] {
             let group = tile_group(&design, id);

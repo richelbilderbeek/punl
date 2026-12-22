@@ -11,7 +11,7 @@ The rules for every level:
   at which walker enemies turn around
 - the center of the continent is higher than its edges: levels 1 to 4 go up,
   levels 6 to 9 go down, by at least 5 blocks, and level 5 is in the highest region, Dahl Radam
-- there are no floating blocks: the question blocks are in the ground
+- there are no floating blocks: the crates are in the ground
 - a plant_enemy comes out of its block in the ground, between two regular ground blocks
 - every level ends with a vertical wall of finish blocks
 - each level introduces a new type of enemy, of which there are at least 1 in 3 enemies,
@@ -270,13 +270,13 @@ def build(number):
             # A balat_srar is in the middle of the water
             level.set(column + 2 * index, top + 1, BALAT_SRAR)
         take(column - 2, column + width + 1)
-    # Question blocks in the ground, spread over the level: the only question blocks
+    # Crates in the ground, spread over the level: the only crates
     # Each level provides 2 flashbangs
     blocks = [POWER_UP_BLOCK_UP] * 6 + [EXTRA_LIFE_BLOCK_UP] + [FLASHBANG_BLOCK_UP] * 2 + [QUESTION_UP] * 2
     rng.shuffle(blocks)
     for index, block in enumerate(blocks):
         candidates = places(1, 1)
-        assert candidates, f"No room for a question block in level {number}"
+        assert candidates, f"No room for a crate in level {number}"
         wish = 15 + index * (FINISH_COLUMN - 30) // len(blocks)
         column = min(candidates, key=lambda column: abs(column - wish))
         level.set(column, tops[column], block)

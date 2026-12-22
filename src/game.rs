@@ -146,7 +146,7 @@ pub struct HitSound;
 #[derive(Component, Debug)]
 pub struct Invincible(pub Timer);
 
-/// A Cross: an item that comes out of a question block. It does not move.
+/// A Cross: an item that comes out of a crate. It does not move.
 /// When the player touches it, the player gets thick skin
 #[derive(Component, Debug)]
 pub struct Cross;
@@ -623,7 +623,7 @@ fn player_controls(
     }
 }
 
-/// The item of a question block, at a position
+/// The item of a crate, at a position
 fn spawn_item(commands: &mut Commands, assets: &GameAssets, block: Tile, position: Vec2) {
     match block {
         Tile::ExtraLifeBlock | Tile::ExtraLifeBlockUp => {
@@ -639,7 +639,7 @@ fn spawn_item(commands: &mut Commands, assets: &GameAssets, block: Tile, positio
     }
 }
 
-/// A question block of the second kind is triggered by standing on it and pressing Down:
+/// A crate of the second kind is triggered by standing on it and pressing Down:
 /// it turns into a regular solid block, and its item appears above it.
 /// A block with a cross is not opened by a player that already has thick skin
 fn trigger_question_blocks_up(
@@ -1849,7 +1849,7 @@ mod tests {
         assert_eq!(count::<ExtraLife>(&mut app), 0);
     }
 
-    /// Tests R9.2.4: the item that a question block creates appears under the block,
+    /// Tests R9.2.4: the item that a crate creates appears under the block,
     /// so that the player can reach it
     #[test]
     fn the_item_of_a_question_block_appears_under_it() {
@@ -1870,7 +1870,7 @@ mod tests {
         play(&level)
     }
 
-    /// Tests R9.2.5: there is a second kind of each question block: the player triggers it
+    /// Tests R9.2.5: there is a second kind of each crate: the player triggers it
     /// by standing on it and pressing Down, and its item appears above it
     #[test]
     fn a_question_block_up_is_triggered_by_pressing_down_on_it() {
@@ -1937,7 +1937,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.2.9: a question block that creates a cross is not opened when the player
+    /// Tests R9.2.9: a crate that creates a cross is not opened when the player
     /// already has thick skin. It can be opened once the player has lost its thick skin
     #[test]
     fn a_cross_block_is_not_opened_by_a_player_with_thick_skin() {

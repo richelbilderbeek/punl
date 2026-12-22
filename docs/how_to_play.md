@@ -14,7 +14,7 @@ would observe it.
 |------------------------------|----------------------|
 | ++arrow-left++               | Walk left            |
 | ++arrow-right++              | Walk right           |
-| ++arrow-down++               | On a question block with a peak: open it |
+| ++arrow-down++               | On a crate with a peak: open it |
 | ++space++                    | Jump                 |
 | Hold ++space++ for 3 seconds | Use a flashbang: see the 2D view for 3 seconds (Beginner mode only) |
 | ++escape++                   | Back to the main menu |
