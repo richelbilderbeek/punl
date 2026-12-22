@@ -1109,6 +1109,41 @@ mod tests {
         }
     }
 
+    /// Tests R11.11.2: the ground of the levels behind the menu screens is as low as possible
+    /// while still being visible, so that the enemies, when shown in debug mode,
+    /// do not go through the text of the menu screens
+    #[test]
+    fn menu_levels_have_their_ground_at_the_bottom_of_the_screen() {
+        use crate::game::{REGULAR_ZOOM, VIEW_HEIGHT};
+        for name in MENU_LEVELS {
+            let level = Level::load(menu_level_path(name)).unwrap();
+            let (_, start_row) = level.find(Tile::PlayerStart)[0];
+            // The screen is centered on the center of the character
+            let center = start_row as f32 + 0.5;
+            let half_height = REGULAR_ZOOM * VIEW_HEIGHT / 2.0 / TILE_SIZE;
+            // The lowest row of which the top is still visible
+            let lowest = (center + half_height).floor() as i32;
+            for column in 1..level.width() as i32 - 1 {
+                assert_eq!(ground_top(&level, column), lowest, "{name}, column {column}");
+            }
+        }
+    }
+
+    /// Tests R11.12: Levels have no staircase at the end: the ground before the wall of
+    /// finish blocks is flat
+    #[test]
+    fn levels_have_no_staircase_at_the_end() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let finish = level.find(Tile::Finish);
+            let first = finish.iter().map(|&(column, _)| column).min().unwrap() as i32;
+            let top = ground_top(&level, first - 1);
+            for column in first - 10..first {
+                assert_eq!(ground_top(&level, column), top, "level {number}, column {column}");
+            }
+        }
+    }
+
     /// Tests R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
     #[test]
     fn saved_levels_use_the_tileset_for_level_design() {
