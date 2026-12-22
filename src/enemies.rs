@@ -1438,6 +1438,25 @@ mod tests {
         assert!(went_below);
     }
 
+    /// Tests R9.21.1: a `bullet_enemy` has bright colors, so that it can be seen on the black background
+    #[test]
+    fn a_bullet_has_bright_colors() {
+        let svg = std::fs::read_to_string("assets/sprites/bullet_enemy.svg").unwrap();
+        let colors: Vec<&str> = svg
+            .split("stroke=\"#")
+            .skip(1)
+            .map(|rest| &rest[..6])
+            .collect();
+        assert!(!colors.is_empty());
+        for color in colors {
+            let brightness: u32 = (0..3)
+                .map(|i| u32::from_str_radix(&color[2 * i..2 * i + 2], 16).unwrap())
+                .max()
+                .unwrap();
+            assert!(brightness >= 0xa0, "#{color}");
+        }
+    }
+
     /// A level with a fish in a pit at column 10, three blocks wide
     fn fish_in_a_pit(name: &str, extra: &[(usize, usize, Tile)]) -> App {
         let mut level = flat_level();
