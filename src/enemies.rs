@@ -110,13 +110,9 @@ impl EnemyKind {
     pub fn can_be_jumped_on(self) -> bool {
         !matches!(
             self,
-            EnemyKind::Spike
-                | EnemyKind::Squid
-                | EnemyKind::LavaBall
-                | EnemyKind::Boss
+            EnemyKind::Spike | EnemyKind::Squid | EnemyKind::LavaBall | EnemyKind::Boss
         )
     }
-
 
     /// Does this kind of enemy walk on the ground?
     /// Does the enemy have a moving outline, like the track of the player?
@@ -419,12 +415,7 @@ impl Plugin for EnemiesPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(
             Update,
-            (
-                move_enemies,
-                move_thrown,
-                enemy_contacts,
-                move_outlines,
-            )
+            (move_enemies, move_thrown, enemy_contacts, move_outlines)
                 .chain()
                 .run_if(crate::game::in_a_scene)
                 .run_if(resource_exists::<CurrentLevel>)
@@ -525,7 +516,6 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
                 body.velocity = Vec2::new(-before.x, -before.y);
             }
             enemy.direction = body.velocity.x.signum();
-            return;
         }
         EnemyKind::Squid => {
             if enemy.seconds >= SQUID_SINK_SECONDS + SQUID_DART_SECONDS {
@@ -538,7 +528,6 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
             };
             // A squid does not go through the level
             step(body, level, seconds);
-            return;
         }
         _ => {
             if body.position.y <= LAVA_BALL_WAIT_HEIGHT && body.velocity.y <= 0.0 {
@@ -739,7 +728,7 @@ fn enemy_contacts(
     for (player_entity, mut player) in &mut players {
         for (entity, body, enemy) in &enemies {
             let touch = enemy
-                .parts(&body)
+                .parts(body)
                 .iter()
                 .map(|part| contact(&player, part))
                 .find(|&touch| touch != Contact::None)
@@ -750,7 +739,7 @@ fn enemy_contacts(
             if !enemy.kind.walks() {
                 if touch == Contact::Stomp && enemy.kind.can_be_jumped_on() {
                     commands.entity(entity).try_despawn();
-                    bounce(&mut player, &body);
+                    bounce(&mut player, body);
                     play_sound(&mut commands, StompSound, &assets.stomp_sound);
                 } else {
                     commands.entity(player_entity).try_insert(Hurt);
@@ -832,10 +821,7 @@ mod tests {
     /// Tests R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
     #[test]
     fn walking_enemies_have_a_moving_outline() {
-        for kind in [
-            EnemyKind::Spike,
-            EnemyKind::Boss,
-        ] {
+        for kind in [EnemyKind::Spike, EnemyKind::Boss] {
             assert!(kind.has_moving_outline());
             let mut app = play_with(kind);
             for _ in 0..30 {

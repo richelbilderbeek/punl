@@ -941,10 +941,7 @@ mod tests {
             .filter(|group| group.contains("class=\"horizontal\""))
             .map(|group| brightness(&attribute_values(group, "stroke")[1]))
             .fold(f32::MAX, f32::min);
-        let names = ENEMIES.into_iter().chain([
-            "walk_enemy",
-            "boss_fire",
-        ]);
+        let names = ENEMIES.into_iter().chain(["walk_enemy", "boss_fire"]);
         for name in names {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let segments = crate::outline::outline_segments(&svg);
@@ -978,11 +975,7 @@ mod tests {
 
     #[test]
     fn walking_enemies_have_a_moving_outline_that_moves_like_the_track_of_the_player() {
-        for name in [
-            "walk_enemy",
-            "spike_enemy",
-            "boss_enemy",
-        ] {
+        for name in ["walk_enemy", "spike_enemy", "boss_enemy"] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let offsets = attribute_values(&svg, "stroke-dashoffset");
             assert_eq!(

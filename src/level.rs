@@ -778,7 +778,6 @@ mod tests {
         }
     }
 
-
     /// Tests R9.8: In the levels that cannot introduce a new type of enemy anymore,
     /// use random amounts of each enemy that may be in that level
     #[test]
@@ -882,9 +881,6 @@ mod tests {
         assert!(jump_height + TILE_SIZE >= 4.0 * TILE_SIZE);
         assert!(jump_height < 5.0 * TILE_SIZE);
     }
-
-
-
 
     /// Tests R7.2.7: a question block of the second kind only shows a line at its top:
     /// the rest of it is in the ground, hidden from the 2D view.

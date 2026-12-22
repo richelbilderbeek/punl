@@ -53,7 +53,6 @@ pub enum Thing {
     Thrown(crate::enemies::Thrown),
 }
 
-
 /// The image of an enemy or item, of which the Ardean View sees the outline, if it is one
 fn outline_svg(thing: Thing) -> Option<&'static str> {
     match thing {
@@ -452,9 +451,7 @@ fn update_ardean_view(
                     enemy
                         .parts(body)
                         .into_iter()
-                        .map(|part| {
-                            (part.position, Thing::Enemy(enemy.kind))
-                        })
+                        .map(|part| (part.position, Thing::Enemy(enemy.kind)))
                         .collect::<Vec<_>>()
                 }))
                 .chain(
@@ -934,7 +931,8 @@ mod tests {
             colors.insert(format!("{vertical:?}"));
         }
         assert_eq!(colors.len(), crate::enemies::EnemyKind::ALL.len());
-        for thrown in [crate::enemies::Thrown::BossFire] {
+        {
+            let thrown = crate::enemies::Thrown::BossFire;
             assert!(thing_color(Thing::Thrown(thrown), Side::Vertical).is_some());
         }
     }
