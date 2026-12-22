@@ -858,18 +858,19 @@ mod tests {
         );
     }
 
-    /// Tests R4.9: Whatever the zoom, the character sees 10 blocks far in all directions in the Ardean View
+    /// Tests R4.9: Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View,
+    /// so that, in the menu screens, it also sees the enemies in the corners of the room
     #[test]
-    fn character_sees_10_blocks_far() {
-        assert_eq!(SIGHT_DISTANCE, 10.0 * TILE_SIZE);
+    fn character_sees_13_blocks_far() {
+        assert_eq!(SIGHT_DISTANCE, 13.0 * TILE_SIZE);
         let mut level = Level::new(30, 3);
         let origin = crate::physics::tile_center(&level, 0, 1);
-        // A block whose near side is 10 blocks away can be seen, one further cannot
-        level.set_tile(10, 1, Tile::Finish);
+        // A block whose near side is 12.5 blocks away can be seen, one 14.5 blocks away cannot
+        level.set_tile(13, 1, Tile::Finish);
         let colors = view_colors(&level, &[], origin, SIGHT_DISTANCE);
         assert_ne!(colors[0], NOTHING_COLOR);
-        level.set_tile(10, 1, Tile::Empty);
-        level.set_tile(12, 1, Tile::Finish);
+        level.set_tile(13, 1, Tile::Empty);
+        level.set_tile(15, 1, Tile::Finish);
         let colors = view_colors(&level, &[], origin, SIGHT_DISTANCE);
         assert_eq!(colors[0], NOTHING_COLOR);
     }

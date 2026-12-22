@@ -91,7 +91,8 @@ The requirements of these requirements.
 - [x] R4.7: The Ardean View sees enemies and power-ups too, with the same rules as tiles.
   Enemies and power-ups are not shown as images outside of debug mode
 - [x] R4.8: The Ardean View updates when the character moves
-- [x] R4.9: Whatever the zoom, the character sees 10 blocks far in all directions in the Ardean View
+- [ ] R4.9: Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View,
+  so that, in the menu screens, it also sees the enemies in the corners of the room
 - [x] R4.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
   the player has thick skin: the view of a player with thick skin is twice as thick
 - [x] R4.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
