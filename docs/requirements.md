@@ -169,6 +169,11 @@ The requirements of these requirements.
     - [x] R7.3.4: create an extra life
     - [x] R7.3.5: the item that a question block creates appears under the block,
       so that the player can reach it
+    - [ ] R7.3.6: there is a second kind of each question block: the player triggers it
+      by standing on it and pressing Down, and its item appears above it.
+      Except for that, it behaves the same. Its tiles are `question_up`, `power_up_block_up`,
+      `star_block_up` and `extra_life_block_up`
+    - [ ] R7.3.7: every level has question blocks of this second kind, in its ground
 
 ### Pipes
 

@@ -76,11 +76,19 @@ pub enum Tile {
     BalloonBottom,
     /// A cannon block that points to the right: bullets fly out of its right side
     BulletEnemyRight,
+    /// A question block that the player triggers by pressing Down on it: its item appears above it
+    QuestionUp,
+    /// As a power-up block, but triggered by pressing Down on it
+    PowerUpBlockUp,
+    /// As a star block, but triggered by pressing Down on it
+    StarBlockUp,
+    /// As an extra life block, but triggered by pressing Down on it
+    ExtraLifeBlockUp,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 34] = [
+    pub const ALL: [Tile; 38] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Brick,
@@ -115,6 +123,10 @@ impl Tile {
         Tile::BalloonTop,
         Tile::BalloonBottom,
         Tile::BulletEnemyRight,
+        Tile::QuestionUp,
+        Tile::PowerUpBlockUp,
+        Tile::StarBlockUp,
+        Tile::ExtraLifeBlockUp,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -162,6 +174,10 @@ impl Tile {
                 | Tile::EnemyPipeRight
                 | Tile::BulletEnemy
                 | Tile::BulletEnemyRight
+                | Tile::QuestionUp
+                | Tile::PowerUpBlockUp
+                | Tile::StarBlockUp
+                | Tile::ExtraLifeBlockUp
         )
     }
 
@@ -203,6 +219,10 @@ impl Tile {
             Tile::BalloonTop => "balloon top",
             Tile::BalloonBottom => "balloon bottom",
             Tile::BulletEnemyRight => "bullet_enemy_right",
+            Tile::QuestionUp => "question_up",
+            Tile::PowerUpBlockUp => "power_up_block_up",
+            Tile::StarBlockUp => "star_block_up",
+            Tile::ExtraLifeBlockUp => "extra_life_block_up",
         }
     }
 }
@@ -444,7 +464,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 34);
+        assert_eq!(Tile::ALL.len(), 38);
     }
 
     #[test]
@@ -960,6 +980,30 @@ mod tests {
             let level = Level::load(level_path(number)).unwrap();
             if !city_levels().contains(&number) {
                 assert!(level.find(Tile::FireBarEnemy).is_empty(), "level {number}");
+            }
+        }
+    }
+
+    /// Tests R7.3.7: every level has question blocks of the second kind, in its ground
+    #[test]
+    fn every_level_has_question_blocks_up_in_its_ground() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let blocks: Vec<(usize, usize)> = [
+                Tile::QuestionUp,
+                Tile::PowerUpBlockUp,
+                Tile::StarBlockUp,
+                Tile::ExtraLifeBlockUp,
+            ]
+            .iter()
+            .flat_map(|tile| level.find(*tile))
+            .collect();
+            assert_ne!(blocks, [] as [(usize, usize); 0], "level {number}");
+            for (column, row) in blocks {
+                let (column, row) = (column as i32, row as i32);
+                // In the ground: ground below it, and nothing above it to stand in the way
+                assert!(level.tile(column, row + 1).is_solid(), "level {number}");
+                assert!(!level.tile(column, row - 1).is_solid(), "level {number}");
             }
         }
     }

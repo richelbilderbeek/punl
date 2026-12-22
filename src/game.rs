@@ -2161,6 +2161,56 @@ mod tests {
         assert_eq!(count::<ExtraLife>(&mut app), 0);
     }
 
+    /// A small level where the player stands on a tile, at the top of the ground
+    fn stand_on(tile: Tile) -> App {
+        let mut level = small_level();
+        level.set_tile(2, 13, tile);
+        play(&level)
+    }
+
+    /// Tests R7.3.6: there is a second kind of each question block: the player triggers it
+    /// by standing on it and pressing Down, and its item appears above it
+    #[test]
+    fn a_question_block_up_is_triggered_by_pressing_down_on_it() {
+        // Jumping does not trigger it
+        let mut app = stand_on(Tile::QuestionUp);
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..40 {
+            app.update();
+        }
+        release(&mut app, KeyCode::Space);
+        for _ in 0..40 {
+            app.update();
+        }
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(2, 13),
+            Tile::QuestionUp
+        );
+        // Pressing Down on it does: it turns into a regular solid block
+        press(&mut app, KeyCode::ArrowDown);
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(2, 13),
+            Tile::HardBlock
+        );
+        // The items appear above it, where the player takes them at once
+        let mut app = stand_on(Tile::PowerUpBlockUp);
+        press(&mut app, KeyCode::ArrowDown);
+        app.update();
+        assert!(player_body(&mut app).size.y > TILE_SIZE);
+        let mut app = stand_on(Tile::StarBlockUp);
+        press(&mut app, KeyCode::ArrowDown);
+        app.update();
+        assert_eq!(count::<StarPower>(&mut app), 1);
+        let mut app = stand_on(Tile::ExtraLifeBlockUp);
+        press(&mut app, KeyCode::ArrowDown);
+        app.update();
+        assert_eq!(app.world().resource::<Players>().lives(), 4);
+        // Pressing Down elsewhere does nothing
+        let mut app = play(&small_level());
+        press(&mut app, KeyCode::ArrowDown);
+        assert_eq!(count::<StarPower>(&mut app), 0);
+    }
+
     /// Tests R7.3.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
     #[test]
     fn a_small_player_bumping_a_power_up_block_makes_a_magic_mushroom() {
