@@ -699,9 +699,25 @@ mod tests {
         );
     }
 
-    /// Tests R9.4: There are 14 enemies, based on the enemies of a famous platform game
+    /// Tests R9.4: There are 10 enemies, based on the enemies of a famous platform game.
+    /// There is no `shell_enemy`, `beetle_enemy`, `flying_shell_enemy` or `hammer_enemy`
     #[test]
     fn every_level_has_enemies_and_question_blocks() {
+        // The walk_enemy and the plant_enemy are no EnemyKind
+        assert_eq!(crate::enemies::EnemyKind::ALL.len() + 2, 10);
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        for name in [
+            "shell_enemy",
+            "beetle_enemy",
+            "flying_shell_enemy",
+            "hammer_enemy",
+        ] {
+            assert!(!tileset.contains(&format!(r#"id="{name}""#)), "{name}");
+            assert!(
+                !std::path::Path::new(&format!("assets/sprites/{name}.svg")).exists(),
+                "{name}"
+            );
+        }
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             assert!(!level.find(Tile::WalkEnemy).is_empty(), "level {number}");

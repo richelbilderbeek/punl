@@ -217,7 +217,8 @@ The requirements of these requirements.
 - [x] R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
   counter-clockwise when it goes left
-- [x] R9.4: There are 14 enemies, based on the enemies of a famous platform game.
+- [ ] R9.4: There are 10 enemies, based on the enemies of a famous platform game.
+  There is no shell_enemy, beetle_enemy, flying_shell_enemy or hammer_enemy.
   All are in the levels, in the same kinds of places as in a famous platform game,
   each with a tile to mark where it starts, and behave as in a famous platform game, as below
 - [x] R9.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
