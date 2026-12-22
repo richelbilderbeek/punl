@@ -146,6 +146,9 @@ The requirements of these requirements.
       Except for that, it behaves the same. Its tiles are `question_up`, `power_up_block_up`
       and `extra_life_block_up`
     - [x] R7.2.6: every level has question blocks of this second kind, in its ground
+    - [ ] R7.2.7: a question block of the second kind only shows a line at its top:
+      the rest of it is in the ground, hidden from the 2D view.
+      It always has a regular ground block at its left and at its right
 
 ### Pipes
 

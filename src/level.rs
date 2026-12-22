@@ -974,6 +974,54 @@ mod tests {
         }
     }
 
+    /// Tests R7.2.7: a question block of the second kind only shows a line at its top:
+    /// the rest of it is in the ground, hidden from the 2D view.
+    /// It always has a regular ground block at its left and at its right
+    #[test]
+    fn a_question_block_up_shows_its_top_only_between_ground_blocks() {
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        for name in ["question_up", "power_up_block_up", "extra_life_block_up"] {
+            let group = tileset
+                .lines()
+                .find(|line| line.contains(&format!(r#"id="{name}""#)))
+                .unwrap();
+            assert!(!group.contains(r#"class="vertical""#), "{group}");
+            // Every point of the line is at the top of the block
+            let path = group
+                .split(r#" d=""#)
+                .nth(1)
+                .unwrap()
+                .split('"')
+                .next()
+                .unwrap();
+            let numbers: Vec<f32> = path
+                .split(|c: char| c.is_ascii_alphabetic() || c.is_whitespace())
+                .filter(|part| !part.is_empty())
+                .map(|part| part.parse().unwrap())
+                .collect();
+            for y in numbers.iter().skip(1).step_by(2) {
+                assert!(*y <= 2.0, "{name}: {path}");
+            }
+        }
+        let levels = (1..=LEVEL_COUNT)
+            .map(level_path)
+            .chain(MENU_LEVELS.iter().map(|name| menu_level_path(name)));
+        for path in levels {
+            let level = Level::load(&path).unwrap();
+            for tile in [
+                Tile::QuestionUp,
+                Tile::PowerUpBlockUp,
+                Tile::ExtraLifeBlockUp,
+            ] {
+                for (column, row) in level.find(tile) {
+                    let (column, row) = (column as i32, row as i32);
+                    assert_eq!(level.tile(column - 1, row), Tile::Ground, "{path}");
+                    assert_eq!(level.tile(column + 1, row), Tile::Ground, "{path}");
+                }
+            }
+        }
+    }
+
     /// Tests R7.2.6: every level has question blocks of the second kind, in its ground
     #[test]
     fn every_level_has_question_blocks_up_in_its_ground() {
