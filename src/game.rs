@@ -823,7 +823,10 @@ fn move_walk_enemies(
                     delta_seconds,
                 );
             }
-            if body.position.y < DEATH_HEIGHT {
+            // A walker that falls off the level, or into lava, dies
+            if body.position.y < DEATH_HEIGHT
+                || crate::physics::touches_tile(&level.0, &body, Tile::Lava)
+            {
                 commands.entity(entity).try_despawn();
             }
         }
@@ -834,8 +837,9 @@ fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
     mut players: Query<(Entity, &mut Body), With<Player>>,
-    mut walk_enemies: Query<(Entity, &Body, &mut WalkEnemy), Without<Player>>,
-    plants: Query<(Entity, &Body, &PlantEnemy), Without<Player>>,
+    level: Res<CurrentLevel>,
+    mut walk_enemies: Query<(Entity, &mut Body, &mut WalkEnemy), Without<Player>>,
+    plants: Query<(Entity, &Body, &PlantEnemy), (Without<Player>, Without<WalkEnemy>)>,
 ) {
     // Walker enemies stab with their spikes, plants cannot be jumped on:
     // only the part out of the ground counts
@@ -870,8 +874,21 @@ fn enemy_contacts(
                     commands.entity(player_entity).try_insert(Hurt);
                 }
                 Contact::None => {
-                    // The player bounces off the enemy, and a walker walks away from the player
-                    let away = crate::physics::bounce_off(&mut player, enemy);
+                    let mut bounced = *player;
+                    let away = crate::physics::bounce_off(&mut bounced, enemy);
+                    // The player pushes a walker away, at its side, if there is room for it
+                    if away != 0.0
+                        && let Ok((_, mut body, _)) = walk_enemies.get_mut(entity)
+                    {
+                        let mut pushed = *body;
+                        pushed.position.x -= bounced.position.x - player.position.x;
+                        if !crate::physics::touches_solid(&level.0, &pushed) {
+                            *body = pushed;
+                            continue;
+                        }
+                    }
+                    // Else the player bounces off the enemy, and a walker walks away from the player
+                    *player = bounced;
                     if away != 0.0
                         && let Ok((_, _, mut walk_enemy)) = walk_enemies.get_mut(entity)
                     {

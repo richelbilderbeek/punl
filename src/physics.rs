@@ -95,6 +95,12 @@ fn solid_tiles_touched(level: &Level, position: Vec2, size: Vec2) -> Vec<(i32, i
         .collect()
 }
 
+/// Does a body overlap with a solid tile?
+#[must_use]
+pub fn touches_solid(level: &Level, body: &Body) -> bool {
+    !solid_tiles_touched(level, body.position, body.size).is_empty()
+}
+
 /// Let gravity work on a body and move it, stopping at solid tiles
 ///
 /// # Panics

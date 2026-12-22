@@ -483,8 +483,11 @@ mod tests {
         let xs = walk(&level, "pit_edge", 300);
         assert!(xs.iter().all(|&x| x > 5.0 * TILE_SIZE));
         assert!(xs.last().unwrap() > &xs[100]);
-        // Without the pit_edge block, the walker walks into the lower area
+        // Without the pit_edge block, the walker walks into the lower area,
+        // here without lava, as lava would kill it
         level.set_tile(5, 13, Tile::Ground);
+        level.set_tile(3, 14, Tile::Ground);
+        level.set_tile(4, 14, Tile::Ground);
         let xs = walk(&level, "no_pit_edge", 300);
         assert!(xs.iter().any(|&x| x < 5.0 * TILE_SIZE));
         // Down a stair of one block, a walker walks on

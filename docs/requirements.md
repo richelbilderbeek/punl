@@ -132,7 +132,7 @@ The requirements of these requirements.
 - [x] R6.8: When the player touches an extra life, the player gets one more life, with a sound
 - [x] R6.9: The player sprite never overlaps with an enemy sprite: the player bounces off an enemy.
   The only exception is when an enemy stabs the player with a spike
-- [ ] R6.10: The player can push a walker enemy, by walking against a side of it without a spike.
+- [x] R6.10: The player can push a walker enemy, by walking against a side of it without a spike.
   This way, the player can push a walker enemy into a lower area. A walker enemy that falls into lava dies
 
 ## 7. Blocks
