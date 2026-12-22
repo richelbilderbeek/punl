@@ -295,6 +295,8 @@ Table 1: which enemies are introduced at which level
 - [x] R9.15: a balat_srar floats in the water of a lower area, bobbing up and down.
   It looks like a long leaf, two blocks high and one block wide, with a curl at its bottom.
   It cannot be jumped on
+    - [ ] R9.15.1: a balat_srar is completely submerged in water: it never sticks out of the water.
+      A lower area with water is three blocks deep, so that a balat_srar fits in it
 
 ### floating_enemy
 

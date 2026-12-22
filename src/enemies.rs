@@ -584,6 +584,27 @@ mod tests {
         assert!(svg.contains(r#"width="16" height="32""#));
     }
 
+    /// Tests R9.15.1: a `balat_srar` is completely submerged in water: it never sticks out of
+    /// the water. A lower area with water is three blocks deep, so that a `balat_srar` fits in it
+    #[test]
+    fn a_balat_srar_is_completely_submerged_in_water() {
+        let mut count = 0;
+        for number in 1..=crate::level::LEVEL_COUNT {
+            let level = Level::load(crate::level::level_path(number)).unwrap();
+            for (column, row) in level.find(Tile::BalatSrar) {
+                let (column, row) = (column as i32, row as i32);
+                // Its center is in the middle of three blocks of water
+                assert_eq!(level.tile(column, row - 1), Tile::Water, "level {number}");
+                assert_eq!(level.tile(column, row + 1), Tile::Water, "level {number}");
+                assert!(level.tile(column, row + 2).is_solid(), "level {number}");
+                count += 1;
+            }
+        }
+        assert!(count > 0);
+        // Bobbing, it stays within the three blocks of water around its center
+        assert!(TILE_SIZE + BALAT_SRAR_BOB <= 1.5 * TILE_SIZE);
+    }
+
     /// Tests R9.17: a `lava_ball_enemy` jumps out of the lava of a lower area, and falls back
     #[test]
     fn a_lava_ball_jumps_and_cannot_be_killed() {
