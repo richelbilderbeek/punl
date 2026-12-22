@@ -347,7 +347,7 @@ mod tests {
                 .filter(|(bottom, _)| *bottom)
                 .map(|(_, color)| color)
                 .collect();
-            assert!(!bottom.is_empty());
+            assert_ne!(bottom.len(), 0);
             for color in bottom {
                 let red = color.red > 2.0 * color.green;
                 assert_eq!(red, kind == WalkerKind::Aggressive, "{kind:?}");
