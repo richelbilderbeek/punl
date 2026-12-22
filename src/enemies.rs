@@ -230,9 +230,12 @@ pub const BULLET_SPEED: f32 = 80.0;
 /// The time between two bullets of a launcher, in seconds
 pub const BULLET_SECONDS: f32 = 3.0;
 /// The speed at the start of a jump of a lava ball, in pixels per second
-pub const LAVA_BALL_JUMP: f32 = 450.0;
+pub const LAVA_BALL_JUMP: f32 = 500.0;
 /// The time between two jumps of a lava ball, in seconds
 pub const LAVA_BALL_SECONDS: f32 = 3.0;
+/// Where a `lava_ball_enemy` waits between jumps, in world units:
+/// three blocks under the main ground, which is the bottom two rows of the level
+pub const LAVA_BALL_WAIT_HEIGHT: f32 = 2.0 * TILE_SIZE - 3.0 * TILE_SIZE;
 /// How fast a fire bar turns, in radians per second, clockwise
 pub const FIRE_BAR_TURN: f32 = 1.5;
 /// The number of fire balls of a fire bar, their distance and size, in pixels
@@ -719,9 +722,8 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
             body.velocity = Vec2::new(enemy.direction * BULLET_SPEED, 0.0);
         }
         EnemyKind::LavaBall => {
-            if body.position.y <= enemy.start.y && body.velocity.y <= 0.0 {
-                // Wait in the pit, then jump again
-                body.position = enemy.start;
+            if body.position.y <= LAVA_BALL_WAIT_HEIGHT && body.velocity.y <= 0.0 {
+                // Wait under the ground, then jump again
                 body.velocity = Vec2::ZERO;
                 if enemy.seconds >= LAVA_BALL_SECONDS {
                     enemy.seconds = 0.0;
@@ -731,6 +733,12 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
                 }
             }
             body.velocity.y += crate::physics::GRAVITY * seconds;
+            body.position += body.velocity * seconds;
+            // It never falls further than where it waits
+            if body.position.y <= LAVA_BALL_WAIT_HEIGHT && body.velocity.y <= 0.0 {
+                body.position = Vec2::new(enemy.start.x, LAVA_BALL_WAIT_HEIGHT);
+            }
+            return;
         }
         _ => {
             // A fire bar turns clockwise
@@ -970,23 +978,13 @@ fn launch_bullets(
     }
 }
 
-/// A fire bar is drawn turned, a lava ball is only shown when it jumps
-fn show_enemies(mut enemies: Query<(&Enemy, &Body, &mut Transform, &mut Visibility)>) {
-    for (enemy, body, mut transform, mut visibility) in &mut enemies {
-        match enemy.kind {
-            EnemyKind::FireBar => {
-                transform.translation.x = body.position.x;
-                transform.translation.y = body.position.y;
-                transform.rotation = Quat::from_rotation_z(enemy.angle);
-            }
-            EnemyKind::LavaBall => {
-                *visibility = if body.velocity.y == 0.0 {
-                    Visibility::Hidden
-                } else {
-                    Visibility::Inherited
-                };
-            }
-            _ => {}
+/// A fire bar is drawn turned
+fn show_enemies(mut enemies: Query<(&Enemy, &Body, &mut Transform)>) {
+    for (enemy, body, mut transform) in &mut enemies {
+        if enemy.kind == EnemyKind::FireBar {
+            transform.translation.x = body.position.x;
+            transform.translation.y = body.position.y;
+            transform.rotation = Quat::from_rotation_z(enemy.angle);
         }
     }
 }
@@ -1610,11 +1608,10 @@ mod tests {
                 .unwrap();
             assert_eq!(visibility, Visibility::Inherited);
             let (_, body) = enemy(&mut app);
-            if body.velocity == Vec2::ZERO {
-                waited = true;
-                // The main ground is the bottom two rows of the level
-                assert_eq!(body.position.y, 2.0 * TILE_SIZE - 3.0 * TILE_SIZE);
-            }
+            // The main ground is the bottom two rows of the level
+            let wait_height = 2.0 * TILE_SIZE - 3.0 * TILE_SIZE;
+            assert!(body.position.y >= wait_height);
+            waited |= body.position.y == wait_height && body.velocity == Vec2::ZERO;
         }
         assert!(waited);
     }
