@@ -1723,7 +1723,7 @@ mod tests {
         app.update();
         assert_eq!(thrown(&mut app).len(), 1);
         // A hammer that hits another enemy breaks, and the enemy stays
-        let shell_position = Vec2::new(20.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        let shell_position = Vec2::new(9.5 * TILE_SIZE, 2.5 * TILE_SIZE);
         let shell = spawn_enemy(
             &mut app.world_mut().commands(),
             &assets,
