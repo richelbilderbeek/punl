@@ -368,7 +368,7 @@ The rules for all screens, then the rules for each screen.
 
 ![About screen](screenshots/2026-12-21_screens/about.png){ width="384" }
 
-- [ ] R10.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game,
+- [x] R10.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game,
   (3) the software license and (4) how to return to the main menu screen.
   The information about the game is 'Super Ardean Brothers is a true 2D platformer,
   that shows the 1D world view of a 2D character'
