@@ -1332,6 +1332,7 @@ mod tests {
     /// Tests R7.9: A closed door marks a house, under the ground. It lies in the ground and is
     /// two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself
     /// (`closed_door`), both white, with a regular ground block at its left and at its right.
+    /// It has no line at its top, so that it does not look as if there is ground on top of it.
     /// The player can walk over it
     #[test]
     fn a_closed_door_lies_in_the_ground_between_ground_blocks() {
@@ -1343,6 +1344,17 @@ mod tests {
                 .lines()
                 .find(|line| line.contains(&format!(r#"id="{name}""#)))
                 .unwrap();
+            // No line at its top
+            let path = group.split(r#" d=""#).nth(1).unwrap().split('"').next().unwrap();
+            for part in path.split('M').skip(1) {
+                let numbers: Vec<f32> = part
+                    .split(|c: char| c.is_ascii_alphabetic() || c.is_whitespace())
+                    .filter(|part| !part.is_empty())
+                    .map(|part| part.parse().unwrap())
+                    .collect();
+                let along_the_top = numbers.iter().skip(1).step_by(2).all(|y| *y <= 1.0);
+                assert!(!along_the_top, "{name}: {path}");
+            }
             // White: every stroke is at least #f0f0f0
             for stroke in group.split(r#"stroke=""#).skip(1) {
                 let color = bevy::color::Srgba::hex(&stroke[..7]).unwrap();

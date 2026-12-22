@@ -190,6 +190,7 @@ The requirements of these requirements.
 - [x] R7.9: A closed door marks a house, under the ground. It lies in the ground and is two blocks wide:
   a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`),
   both white, with a regular ground block at its left and at its right.
+  It has no line at its top, so that it does not look as if there is ground on top of it.
   The player can walk over it
     - [x] R7.9.1: the first and the last level are in cities, and have at least 10 closed doors.
       The second and the one-but-last level have 5 closed doors
