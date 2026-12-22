@@ -196,7 +196,7 @@ The requirements of these requirements.
 
 ### Ground
 
-- [ ] R7.9: The ground is shown as its outline only, not its insides:
+- [x] R7.9: The ground is shown as its outline only, not its insides:
   a ground block shows a line only at its sides where there is no ground next to it.
   For example, a ground block with ground at its left, right and below shows only a line at its top.
   The sides of the level and what is below the level count as ground

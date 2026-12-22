@@ -141,10 +141,41 @@ def write(path, text):
         file.write(text)
 
 
+def ground_edges(index):
+    """A ground block in the game, that shows the outline of the ground only:
+    a line at each side where there is no ground next to it.
+    The bits of the index are the sides with a line: 1 top, 2 right, 4 bottom, 8 left"""
+    top, right, bottom, left = (bool(index & bit) for bit in (1, 2, 4, 8))
+    # A line goes on to the side of the block where the ground goes on,
+    # and to the outer side of the line at a corner
+    x0, x1 = (0.25 if left else 0), (15.75 if right else 16)
+    y0, y1 = (0.25 if top else 0), (15.75 if bottom else 16)
+    horizontal = "".join(
+        f"M{x0} {y} L{x1} {y} " for y, shown in ((1, top), (15, bottom)) if shown
+    ).strip()
+    vertical = "".join(
+        f"M{x} {y0} L{x} {y1} " for x, shown in ((1, left), (15, right)) if shown
+    ).strip()
+    # Lines end flat, so that these do not show up in the image next to it in the tileset
+    parts = []
+    if horizontal:
+        parts.append(
+            f'<path class="horizontal" stroke="{lighter("#c06020")}" stroke-linecap="butt" d="{horizontal}"/>'
+        )
+    if vertical:
+        parts.append(f'<path class="vertical" stroke-linecap="butt" d="{vertical}"/>')
+    return "".join(parts)
+
+
+# The ground blocks of the game, after the tiles in the tileset of the game
+GROUND_EDGES = [(f"ground_edges_{index}", "#c06020", ground_edges(index)) for index in range(16)]
+
+
 def main():
-    tiles = "\n".join(group(color, shapes, index * SIZE, name) for index, (name, color, shapes) in enumerate(TILES))
+    game_tiles = TILES + GROUND_EDGES
+    tiles = "\n".join(group(color, shapes, index * SIZE, name) for index, (name, color, shapes) in enumerate(game_tiles))
     # Player 1 is Yendred, in reds. Player 2 is Drabk, in greens
-    write("assets/levels/tileset.svg", svg(SIZE * len(TILES), SIZE, tiles))
+    write("assets/levels/tileset.svg", svg(SIZE * len(game_tiles), SIZE, tiles))
     design_tiles = "\n".join(
         group(color, design_tile(name, color, shapes), index * SIZE, name)
         for index, (name, color, shapes) in enumerate(TILES)

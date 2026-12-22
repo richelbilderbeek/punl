@@ -221,7 +221,7 @@ pub fn load_assets(
     mut layouts: ResMut<Assets<TextureAtlasLayout>>,
     mut images: ResMut<Assets<Image>>,
 ) {
-    let tile_count = Tile::ALL.len() as u32 - 1;
+    let tile_count = (Tile::ALL.len() - 1 + GROUND_EDGES_COUNT) as u32;
     let tile_pixels = (TILE_SIZE * SVG_SCALE) as u32;
     let layout =
         TextureAtlasLayout::from_grid(UVec2::splat(tile_pixels), tile_count, 1, None, None);
@@ -280,6 +280,7 @@ pub fn load_assets(
 
 /// The sides of a ground block that show a line: those without ground next to it
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[allow(clippy::struct_excessive_bools)] // One for every side
 pub struct GroundEdges {
     pub top: bool,
     pub right: bool,
@@ -287,18 +288,65 @@ pub struct GroundEdges {
     pub left: bool,
 }
 
+/// The number of kinds of ground blocks in the game: one for every combination of sides
+pub const GROUND_EDGES_COUNT: usize = 16;
+
 impl GroundEdges {
-    /// The index of the image of this kind of ground block, in the tileset
+    /// The index of the image of this kind of ground block, in the tileset of the game:
+    /// after the tiles, where the bits of the index are 1 top, 2 right, 4 bottom, 8 left
     #[must_use]
     pub fn atlas_index(self) -> usize {
-        0
+        Tile::ALL.len() - 1
+            + usize::from(self.top)
+            + 2 * usize::from(self.right)
+            + 4 * usize::from(self.bottom)
+            + 8 * usize::from(self.left)
     }
 }
 
-/// The sides of a ground block that show a line
+/// The sides of a ground block that show a line: those without ground next to it.
+/// The sides of the level and what is below the level count as ground
 #[must_use]
-pub fn ground_edges(_level: &Level, _column: i32, _row: i32) -> GroundEdges {
-    GroundEdges::default()
+pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
+    let width = level.width() as i32;
+    let height = level.height() as i32;
+    let ground = |column: i32, row: i32| {
+        if row < 0 {
+            return false;
+        }
+        if column < 0 || column >= width || row >= height {
+            return true;
+        }
+        level.tile(column, row) == Tile::Ground
+    };
+    GroundEdges {
+        top: !ground(column, row - 1),
+        right: !ground(column + 1, row),
+        bottom: !ground(column, row + 1),
+        left: !ground(column - 1, row),
+    }
+}
+
+/// Empty tiles are hidden, and so is the inside of the ground, which shows no lines
+#[must_use]
+pub fn visibility_at(level: &Level, column: i32, row: i32) -> Visibility {
+    let tile = level.tile(column, row);
+    if tile == Tile::Ground && ground_edges(level, column, row) == GroundEdges::default() {
+        Visibility::Hidden
+    } else {
+        tile_visibility(tile)
+    }
+}
+
+/// The index in the tileset of the game of the image of a tile at a place in a level
+#[must_use]
+pub fn atlas_index_at(level: &Level, column: i32, row: i32) -> usize {
+    let tile = level.tile(column, row);
+    if tile == Tile::Ground {
+        ground_edges(level, column, row).atlas_index()
+    } else {
+        tile.atlas_index().unwrap_or(0)
+    }
 }
 
 /// The position of a tile in a level
@@ -347,11 +395,15 @@ pub fn spawn_tiles(commands: &mut Commands, level: &Level, assets: &GameAssets, 
     for row in 0..level.height() {
         for column in 0..level.width() {
             let tile = level.tile(column as i32, row as i32);
+            let mut sprite = tile_sprite(assets, tile);
+            if let Some(atlas) = sprite.texture_atlas.as_mut() {
+                atlas.index = atlas_index_at(level, column as i32, row as i32);
+            }
             commands.spawn((
                 ChildOf(parent),
                 TileCell { column, row },
-                tile_sprite(assets, tile),
-                tile_visibility(tile),
+                sprite,
+                visibility_at(level, column as i32, row as i32),
                 Transform::from_translation(tile_center(level, column, row).extend(0.0)),
             ));
         }
@@ -361,11 +413,10 @@ pub fn spawn_tiles(commands: &mut Commands, level: &Level, assets: &GameAssets, 
 /// Make the tile sprites show the tiles of the level
 pub fn refresh_tiles(level: &Level, tiles: &mut Query<(&TileCell, &mut Sprite, &mut Visibility)>) {
     for (cell, mut sprite, mut visibility) in tiles.iter_mut() {
-        let tile = level.tile(cell.column as i32, cell.row as i32);
         if let Some(atlas) = sprite.texture_atlas.as_mut() {
-            atlas.index = tile.atlas_index().unwrap_or(0);
+            atlas.index = atlas_index_at(level, cell.column as i32, cell.row as i32);
         }
-        *visibility = tile_visibility(tile);
+        *visibility = visibility_at(level, cell.column as i32, cell.row as i32);
     }
 }
 
@@ -470,6 +521,8 @@ mod tests {
         let groups: std::collections::HashSet<_> = svg
             .split("<g ")
             .skip(1)
+            // The kinds of ground blocks are all ground
+            .filter(|group| !group.starts_with(r#"id="ground_edges_"#))
             .map(|group| {
                 let content = group.split_once(' ').unwrap().1;
                 attribute_values(content, "stroke").join(",")
@@ -532,7 +585,8 @@ mod tests {
     fn every_tile_is_only_an_outline() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         let tiles: Vec<&str> = svg.split("<g ").skip(1).collect();
-        assert_eq!(tiles.len(), Tile::ALL.len() - 1);
+        // The tiles, and the kinds of ground blocks of the game
+        assert_eq!(tiles.len(), Tile::ALL.len() - 1 + GROUND_EDGES_COUNT);
         for tile in tiles {
             let content = tile
                 .split_once('>')
@@ -1118,7 +1172,12 @@ mod tests {
     fn the_tileset_for_level_design_has_the_same_tiles_with_information_inside() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         let design = std::fs::read_to_string("assets/levels/tileset_design.svg").unwrap();
-        assert_eq!(tile_ids(&design), tile_ids(&tileset));
+        // The game has kinds of ground blocks too, after the tiles
+        let game_tiles: Vec<String> = tile_ids(&tileset)
+            .into_iter()
+            .filter(|id| !id.starts_with("ground_edges_"))
+            .collect();
+        assert_eq!(tile_ids(&design), game_tiles);
         // Blocks are filled in
         for id in ["ground", "hard_block", "brick"] {
             assert!(tile_group(&design, id).contains("fill-opacity"), "{id}");
