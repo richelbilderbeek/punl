@@ -591,7 +591,7 @@ mod tests {
         );
     }
 
-    /// Tests R8.4: At each angle, the circle shows the color of the outline of the first block
+    /// Tests R4.4: At each angle, the circle shows the color of the outline of the first block
     #[test]
     fn cannot_look_behind_anything() {
         let mut level = empty_level();
@@ -644,7 +644,7 @@ mod tests {
         assert_eq!(colors[90], NOTHING_COLOR);
     }
 
-    /// Tests R8.3: The Ardean View is a circle around the character, as big as fits on the screen,
+    /// Tests R4.3: The Ardean View is a circle around the character, as big as fits on the screen,
     #[test]
     fn view_fits_on_the_screen_and_is_20_pixels_thick() {
         assert_eq!(THICKNESS_PIXELS, 20.0);
@@ -656,7 +656,7 @@ mod tests {
         assert!((zoomed_outer - zoomed_inner - 2.0 * (outer - inner)).abs() < 0.001);
     }
 
-    /// Tests R8.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
+    /// Tests R4.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
     #[test]
     fn the_view_of_a_big_player_is_twice_as_thick() {
         let (inner, outer) = view_radii(1.0);
@@ -696,7 +696,7 @@ mod tests {
         app
     }
 
-    /// Tests R8.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
+    /// Tests R4.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
     #[test]
     fn ardean_view_is_around_the_player_and_over_everything() {
         let mut app = play_level_1();
@@ -714,7 +714,7 @@ mod tests {
         assert_eq!(transform.translation.z, ARDEAN_VIEW_Z);
     }
 
-    /// Tests R8.8: The Ardean View updates when the character moves
+    /// Tests R4.8: The Ardean View updates when the character moves
     #[test]
     fn ardean_view_updates_when_the_player_moves() {
         let mut app = play_level_1();
@@ -753,7 +753,7 @@ mod tests {
         );
     }
 
-    /// Tests R8.5: The Ardean View shows the lighter color when it sees a horizontal outline,
+    /// Tests R4.5: The Ardean View shows the lighter color when it sees a horizontal outline,
     #[test]
     fn sees_a_box_and_its_side() {
         let half = Vec2::splat(8.0);
@@ -772,7 +772,7 @@ mod tests {
         assert_eq!(box_hit(Vec2::ZERO, Vec2::Y, center, half), None);
     }
 
-    /// Tests R8.7: The Ardean View sees enemies and items too, with the same rules as tiles
+    /// Tests R4.7: The Ardean View sees enemies and items too, with the same rules as tiles
     #[test]
     fn sees_enemies_before_tiles_behind_them() {
         let mut level = empty_level();
@@ -816,7 +816,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R8.6: The Ardean View sees the outlines of enemies as they are drawn, at any angle
+    /// Tests R4.6: The Ardean View sees the outlines of enemies as they are drawn, at any angle
     #[test]
     fn the_ardean_view_sees_the_outlines_of_enemies_at_any_angle() {
         let level = empty_level();
@@ -901,7 +901,7 @@ mod tests {
         );
     }
 
-    /// Tests R8.9: Whatever the zoom, the character sees 10 blocks far in all directions in the Ardean View
+    /// Tests R4.9: Whatever the zoom, the character sees 10 blocks far in all directions in the Ardean View
     #[test]
     fn character_sees_10_blocks_far() {
         assert_eq!(SIGHT_DISTANCE, 10.0 * TILE_SIZE);

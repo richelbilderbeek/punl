@@ -190,7 +190,7 @@ mod tests {
         walkers
     }
 
-    /// Tests R13.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
+    /// Tests R9.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
     /// When an enemy does, it bounces back
     #[test]
     fn walking_enemies_bounce_back_when_they_bump_into_each_other() {
@@ -206,7 +206,7 @@ mod tests {
         assert_eq!(walkers[1].1, 1.0);
     }
 
-    /// Tests R13.5.1: an enemy that bumps into a power-up bounces back
+    /// Tests R9.5.1: an enemy that bumps into a power-up bounces back
     #[test]
     fn an_enemy_bounces_back_from_a_power_up() {
         let mut level = flat_level();
@@ -238,7 +238,7 @@ mod tests {
         assert!(bounced);
     }
 
-    /// Tests R12.1: Items that move never overlap with an enemy
+    /// Tests R8.1: Items that move never overlap with an enemy
     #[test]
     fn a_magic_mushroom_bounces_back_from_an_enemy() {
         let mut level = flat_level();

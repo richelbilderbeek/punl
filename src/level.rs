@@ -429,7 +429,7 @@ mod tests {
         ))
     }
 
-    /// Tests R9.5: There are no flag and castle sprites: they are not used in this game
+    /// Tests R5.5: There are no flag and castle sprites: they are not used in this game
     #[test]
     fn there_are_no_flag_and_castle_tiles() {
         let names: Vec<_> = Tile::ALL.iter().map(|tile| tile.name()).collect();
@@ -540,7 +540,7 @@ mod tests {
         assert!(Level::load(&path).is_err());
     }
 
-    /// Tests R15.4: The levels are stored in Tiled maps, read with the
+    /// Tests R11.4: The levels are stored in Tiled maps, read with the
     #[test]
     fn saved_level_loads_the_same() {
         let mut level = Level::new(4, 3);
@@ -574,7 +574,7 @@ mod tests {
         assert_eq!(level_path(32), "assets/levels/level_32.tmx");
     }
 
-    /// Tests R15.1: The game has 16 levels. After completing level 1, the game starts level 2, etc.
+    /// Tests R11.1: The game has 16 levels. After completing level 1, the game starts level 2, etc.
     #[test]
     fn there_are_16_levels() {
         assert_eq!(LEVEL_COUNT, 16);
@@ -656,7 +656,7 @@ mod tests {
         reached
     }
 
-    /// Tests R15.3: Every level ends with a row of 10 white finish blocks at the right,
+    /// Tests R11.3: Every level ends with a row of 10 white finish blocks at the right,
     #[test]
     fn every_level_ends_with_10_finish_blocks_the_player_can_reach() {
         for number in 1..=LEVEL_COUNT {
@@ -695,7 +695,7 @@ mod tests {
         );
     }
 
-    /// Tests R13.4: There are 14 enemies, based on the enemies of a famous platform game
+    /// Tests R9.4: There are 14 enemies, based on the enemies of a famous platform game
     #[test]
     fn every_level_has_enemies_and_question_blocks() {
         for number in 1..=LEVEL_COUNT {
@@ -718,7 +718,7 @@ mod tests {
         }
     }
 
-    /// Tests R15.8: Each level has at least 6 Magic Mushroom/fire flower power-ups,
+    /// Tests R11.8: Each level has at least 6 Magic Mushroom/fire flower power-ups,
     /// 2 star power-ups and 1 extra life
     #[test]
     fn every_level_has_enough_power_ups() {
@@ -761,7 +761,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R13.6: Each level introduces one new type of enemy
+    /// Tests R9.6: Each level introduces one new type of enemy
     #[test]
     fn each_level_introduces_one_new_type_of_enemy() {
         for number in 1..=LEVEL_COUNT {
@@ -777,7 +777,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.7: In each level, at least 1 in 3 enemies is of the newly introduced type
+    /// Tests R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
     #[test]
     fn at_least_1_in_3_enemies_is_of_the_new_type() {
         for number in 1..=ENEMY_ORDER.len() {
@@ -787,7 +787,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.8: In the levels that cannot introduce a new type of enemy anymore,
+    /// Tests R9.8: In the levels that cannot introduce a new type of enemy anymore,
     /// use random amounts of each enemy
     #[test]
     fn the_last_levels_have_enemies_of_every_type() {
@@ -799,7 +799,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.9: The number of enemies goes up by 5 per level
+    /// Tests R9.9: The number of enemies goes up by 5 per level
     #[test]
     fn the_number_of_enemies_goes_up_by_5_per_level() {
         for number in 1..=LEVEL_COUNT {
@@ -808,7 +808,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.8: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
+    /// Tests R7.8: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
     /// that show the top and bottom half of the balloon. Players and enemies go through balloons
     #[test]
     fn a_balloon_is_two_tiles_that_are_not_solid() {
@@ -846,7 +846,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R15.7: Levels never have free-floating ceilings. Instead, there will only be blocks
+    /// Tests R11.7: Levels never have free-floating ceilings. Instead, there will only be blocks
     /// floating on a balloon at a height that the player can pounce into it by jumping,
     /// but cannot jump on top of
     #[test]
@@ -872,7 +872,7 @@ mod tests {
         assert!(jump_height < 5.0 * TILE_SIZE);
     }
 
-    /// Tests R15.9: A level never has more than 30 floating blocks
+    /// Tests R11.9: A level never has more than 30 floating blocks
     #[test]
     fn a_level_has_at_most_30_floating_blocks() {
         for number in 1..=LEVEL_COUNT {
@@ -881,7 +881,7 @@ mod tests {
         }
     }
 
-    /// Tests R15.10: Floating blocks may touch each other horizontally
+    /// Tests R11.10: Floating blocks may touch each other horizontally
     #[test]
     fn floating_blocks_may_touch_each_other_horizontally() {
         let level = Level::load(level_path(1)).unwrap();
@@ -893,7 +893,7 @@ mod tests {
         );
     }
 
-    /// Tests R15.11: There is never a floating block above a floating block
+    /// Tests R11.11: There is never a floating block above a floating block
     #[test]
     fn there_is_never_a_floating_block_above_a_floating_block() {
         for number in 1..=LEVEL_COUNT {
@@ -910,7 +910,7 @@ mod tests {
         }
     }
 
-    /// Tests R15.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
+    /// Tests R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
     #[test]
     fn saved_levels_use_the_tileset_for_level_design() {
         assert!(
@@ -931,7 +931,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.3: A question block, when bumped from below, does one of four things.
+    /// Tests R7.3: A question block, when bumped from below, does one of four things.
     /// Level 1 has blocks that do each of these
     #[test]
     fn level_1_has_blocks_that_do_each_of_the_four_things() {

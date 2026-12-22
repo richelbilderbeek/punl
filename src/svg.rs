@@ -249,7 +249,7 @@ mod tests {
         drawn.windows(2).filter(|pair| !pair[0] && pair[1]).count() + usize::from(drawn[0])
     }
 
-    /// Tests R17.2: The game and the website use the Ardean font: a font that only shows
+    /// Tests R13.2: The game and the website use the Ardean font: a font that only shows
     #[test]
     fn letters_are_hollow() {
         // A line through the middle of an 'I' Magic Mushrooms its two sides,
@@ -280,7 +280,7 @@ mod tests {
         assert_eq!((image.width(), image.height()), (1, 1));
     }
 
-    /// Tests R9.1: The images are SVG files, with placeholder outlines of the characters
+    /// Tests R5.1: The images are SVG files, with placeholder outlines of the characters
     #[test]
     fn svg_files_are_loaded_as_images() {
         let mut app = test_app();

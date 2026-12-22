@@ -77,7 +77,7 @@ mod tests {
         ));
     }
 
-    /// Tests R7.1: 'About' shows information about the game, the URL to the website,
+    /// Tests R10.11: 'About' shows information about the game, the URL to the website,
     /// the software license and how to return to the main menu screen
     #[test]
     fn about_shows_the_game_its_website_its_license_and_how_to_go_back() {
