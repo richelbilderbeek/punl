@@ -156,7 +156,7 @@ mod tests {
         walkers
     }
 
-    /// Tests R10.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
+    /// Tests R11.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
     /// When an enemy walks into a block, it turns around
     #[test]
     fn a_walking_enemy_turns_around_at_a_block() {
@@ -176,7 +176,7 @@ mod tests {
         assert_eq!(walk_enemies(&mut app)[0].1, 1.0);
     }
 
-    /// Tests R10.5.1: an enemy that bumps into a power-up bounces back
+    /// Tests R11.5.1: an enemy that bumps into a power-up bounces back
     #[test]
     fn an_enemy_bounces_back_from_a_power_up() {
         let mut level = flat_level();
@@ -208,7 +208,7 @@ mod tests {
         assert!(bounced);
     }
 
-    /// Tests R9.1: Power-ups (the Cross and the extra life) never overlap with an enemy:
+    /// Tests R10.1: Power-ups (the Cross and the extra life) never overlap with an enemy:
     /// an enemy that bumps into a power-up bounces back
     #[test]
     fn an_enemy_bounces_back_from_power_ups() {

@@ -522,7 +522,7 @@ mod tests {
         app.update();
     }
 
-    /// Tests R10.3: The outline of an enemy that walks (not one that flies, floats or swims)
+    /// Tests R11.3: The outline of an enemy that walks (not one that flies, floats or swims)
     #[test]
     fn walking_enemies_have_a_moving_outline() {
         // Enemies that fly, float or swim do not have a moving outline
@@ -540,7 +540,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R10.15: There are 5 types of floating enemies. A floating enemy floats through the air,
+    /// Tests R11.15: There are 5 types of floating enemies. A floating enemy floats through the air,
     /// as a squid swims: it sinks slowly, then darts up towards the player.
     /// Its front is at the side of the player
     #[test]
@@ -582,7 +582,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R10.14: a `balat_srar` floats in the water of a lower area, bobbing up and down.
+    /// Tests R11.14: a `balat_srar` floats in the water of a lower area, bobbing up and down.
     /// It looks like a long leaf, two blocks high and one block wide. It cannot be jumped on
     #[test]
     fn a_balat_srar_bobs_up_and_down_and_cannot_be_jumped_on() {
@@ -608,7 +608,7 @@ mod tests {
         assert!(svg.contains(r#"width="16" height="32""#));
     }
 
-    /// Tests R10.14.1: a `balat_srar` is completely submerged in water: it never sticks out of
+    /// Tests R11.14.1: a `balat_srar` is completely submerged in water: it never sticks out of
     /// the water. A lower area with water is three blocks deep, so that a `balat_srar` fits in it
     #[test]
     fn a_balat_srar_is_completely_submerged_in_water() {
@@ -651,7 +651,7 @@ mod tests {
         assert_eq!(enemy(&mut app).1.position, start);
     }
 
-    /// Tests R10.15.8: a floating enemy always has at least 1 empty block under it:
+    /// Tests R11.15.8: a floating enemy always has at least 1 empty block under it:
     /// it does not sink lower than that
     #[test]
     fn a_floating_enemy_always_has_an_empty_block_under_it() {
@@ -672,7 +672,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.16: There are 5 types of bouncing enemies. A bouncing enemy does not walk:
+    /// Tests R11.16: There are 5 types of bouncing enemies. A bouncing enemy does not walk:
     /// it stays where it is, and jumps up 3 blocks high, again and again.
     /// Its front is at the side of the player
     #[test]

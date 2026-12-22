@@ -412,7 +412,7 @@ mod tests {
     use super::*;
     use crate::test_utils::*;
 
-    /// Tests R8.6: The ground is shown as its outline only, not its insides:
+    /// Tests R9.6: The ground is shown as its outline only, not its insides:
     /// a ground block shows a line only at its sides where there is no ground next to it
     #[test]
     fn the_ground_is_shown_as_its_outline_only() {
@@ -460,7 +460,7 @@ mod tests {
         assert!(a >= Tile::ALL.len() - 1);
     }
 
-    /// Tests R9.5: There are only two power-ups: the Cross and the extra life.
+    /// Tests R10.5: There are only two power-ups: the Cross and the extra life.
     /// There is no fire flower and no star
     #[test]
     fn there_is_no_fire_flower_and_no_star() {
@@ -522,7 +522,7 @@ mod tests {
         color.red + color.green + color.blue
     }
 
-    /// Tests R8.1: Different tiles have different colors, to distinguish them
+    /// Tests R9.1: Different tiles have different colors, to distinguish them
     #[test]
     fn every_tile_has_its_own_colors() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -539,7 +539,7 @@ mod tests {
         assert_eq!(groups.len(), Tile::ALL.len() - 1);
     }
 
-    /// Tests R6.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
+    /// Tests R7.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
     #[test]
     fn horizontal_outlines_of_blocks_are_lighter() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -567,7 +567,7 @@ mod tests {
         }
     }
 
-    /// Tests R6.2: Every sprite and tile is only an outline, without lines inside it
+    /// Tests R7.2: Every sprite and tile is only an outline, without lines inside it
     #[test]
     fn every_tile_is_only_an_outline() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -736,7 +736,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R6.4: The players and the items (the Cross, the fire flower, the star and the extra life)
+    /// Tests R7.4: The players and the items (the Cross, the fire flower, the star and the extra life)
     #[test]
     fn players_and_items_are_outlines_at_any_angle_darker_when_steeper() {
         for name in ["player_1", "player_2", "cross", "extra_life"] {
@@ -808,7 +808,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.3: The Cross is the outline of a cross:
+    /// Tests R10.3: The Cross is the outline of a cross:
     /// a vertical and a horizontal bar that cross in the middle
     #[test]
     fn the_cross_is_two_bars_that_cross_in_the_middle() {
@@ -851,7 +851,7 @@ mod tests {
         assert_moved_along(&player, 0.5);
     }
 
-    /// Tests R10.1: Every enemy is an outline of lines at any angle and curves.
+    /// Tests R11.1: Every enemy is an outline of lines at any angle and curves.
     #[test]
     fn enemies_are_outlines_of_lines_at_any_angle() {
         for name in ENEMIES {
@@ -915,7 +915,7 @@ mod tests {
         attribute_values(svg, "id")
     }
 
-    /// Tests R12.5: In level design, with Tiled, the tiles show what they will be in the game
+    /// Tests R13.5: In level design, with Tiled, the tiles show what they will be in the game
     #[test]
     fn the_tileset_for_level_design_has_the_same_tiles_with_information_inside() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();

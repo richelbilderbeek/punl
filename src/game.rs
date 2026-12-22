@@ -1317,7 +1317,7 @@ mod tests {
         assert_eq!(image, frames[track_frame(outline.distance)]);
     }
 
-    /// Tests R4.4: In debug mode, the 2D view is shown at the zoom in which the screen is around
+    /// Tests R5.4: In debug mode, the 2D view is shown at the zoom in which the screen is around
     /// 20 blocks wide. When debug mode is turned off, the zoom is set back,
     /// so that the player is half the screen tall
     #[test]
@@ -1377,7 +1377,7 @@ mod tests {
         *query.single(app.world()).unwrap()
     }
 
-    /// Tests R5.2: Outside of debug mode, the Ardean View is the only view
+    /// Tests R6.2: Outside of debug mode, the Ardean View is the only view
     #[test]
     fn regular_view_is_hidden_in_normal_mode() {
         let mut app = play(&small_level());
@@ -1445,7 +1445,7 @@ mod tests {
         assert_eq!(texts, vec!["3x", "Level 1"]);
     }
 
-    /// Tests R11.12: At the top right of the game screen is the level, e.g. 'Level 1'
+    /// Tests R12.12: At the top right of the game screen is the level, e.g. 'Level 1'
     #[test]
     fn the_level_is_shown_at_the_top_right() {
         let mut app = play(&small_level());
@@ -1464,7 +1464,7 @@ mod tests {
         assert_ne!(node.right, Val::Auto);
     }
 
-    /// Tests R11.13: At the bottom left of the game screen are the lives left:
+    /// Tests R12.13: At the bottom left of the game screen are the lives left:
     /// their number, an 'x' and a smaller image of the player
     #[test]
     fn the_lives_are_shown_at_the_bottom_left() {
@@ -1586,7 +1586,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.2: Like the player, the Cross is colored in alternating reds. The cross does not move
+    /// Tests R10.2: Like the player, the Cross is colored in alternating reds. The cross does not move
     #[test]
     fn a_cross_does_not_move() {
         let mut app = play(&small_level());
@@ -1668,7 +1668,7 @@ mod tests {
         plant.timer = Timer::from_seconds(100.0, TimerMode::Once);
     }
 
-    /// Tests R10.12: a `plant_enemy` is always visible, also when it hides in the ground
+    /// Tests R11.12: a `plant_enemy` is always visible, also when it hides in the ground
     #[test]
     fn a_plant_block_has_a_plant_that_comes_out() {
         let mut app = play(&level_with_a_plant());
@@ -1723,7 +1723,7 @@ mod tests {
         assert_eq!(count::<PlantEnemy>(&mut app), 1);
     }
 
-    /// Tests R8.2.1: turn into a ground block
+    /// Tests R9.2.1: turn into a ground block
     #[test]
     fn bumping_a_question_block_only_makes_it_a_ground_block() {
         let mut app = bump(Tile::Question, 9, false);
@@ -1734,7 +1734,7 @@ mod tests {
         assert_eq!(count::<ExtraLife>(&mut app), 0);
     }
 
-    /// Tests R8.2.4: the item that a question block creates appears under the block,
+    /// Tests R9.2.4: the item that a question block creates appears under the block,
     /// so that the player can reach it
     #[test]
     fn the_item_of_a_question_block_appears_under_it() {
@@ -1755,7 +1755,7 @@ mod tests {
         play(&level)
     }
 
-    /// Tests R8.2.5: there is a second kind of each question block: the player triggers it
+    /// Tests R9.2.5: there is a second kind of each question block: the player triggers it
     /// by standing on it and pressing Down, and its item appears above it
     #[test]
     fn a_question_block_up_is_triggered_by_pressing_down_on_it() {
@@ -1822,7 +1822,7 @@ mod tests {
         }
     }
 
-    /// Tests R8.2.8: a question block that creates a Cross is not opened when the player
+    /// Tests R9.2.8: a question block that creates a Cross is not opened when the player
     /// already has thick skin. It can be opened once the player has lost its thick skin
     #[test]
     fn a_cross_block_is_not_opened_by_a_player_with_thick_skin() {
@@ -1848,7 +1848,7 @@ mod tests {
         assert_eq!(tile(&app, 9), Tile::PowerUpBlock);
     }
 
-    /// Tests R8.2.2: create a Cross
+    /// Tests R9.2.2: create a Cross
     #[test]
     fn a_small_player_bumping_a_power_up_block_makes_a_cross() {
         // The item appears under the block, where the player takes it at once
@@ -1857,7 +1857,7 @@ mod tests {
         assert_eq!(count::<ThickSkin>(&mut app), 1);
     }
 
-    /// Tests R8.2.3: create an extra life
+    /// Tests R9.2.3: create an extra life
     #[test]
     fn bumping_an_extra_life_block_makes_an_extra_life() {
         for big in [false, true] {
@@ -1874,7 +1874,7 @@ mod tests {
         app.world_mut().flush();
     }
 
-    /// Tests R9.4: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
+    /// Tests R10.4: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
     #[test]
     fn an_extra_life_is_stationary() {
         let mut app = play(&small_level());
@@ -1891,7 +1891,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.8: When the player touches an extra life, the player gets one more life, with a sound
+    /// Tests R8.8: When the player touches an extra life, the player gets one more life, with a sound
     #[test]
     fn touching_an_extra_life_gives_one_more_life() {
         let mut app = play(&small_level());
@@ -1931,7 +1931,7 @@ mod tests {
         assert_eq!(parents, vec![root, root, root]);
     }
 
-    /// Tests R7.6: When the player touches a Cross, the player gets thick skin:
+    /// Tests R8.6: When the player touches a Cross, the player gets thick skin:
     /// its sprite keeps the same size, but its outline is twice as thick
     #[test]
     fn touching_a_cross_gives_the_player_thick_skin() {
@@ -1980,7 +1980,7 @@ mod tests {
         assert!(track(&mut app).distance > 0.0);
     }
 
-    /// Tests R7.4: The outline of the player looks like the continuous track of a tank,
+    /// Tests R8.4: The outline of the player looks like the continuous track of a tank,
     #[test]
     fn track_moves_as_far_as_the_player() {
         let mut app = play(&small_level());
@@ -2007,7 +2007,7 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
-    /// Tests R7.10: The player can push a walker enemy, by walking against a side of it without
+    /// Tests R8.10: The player can push a walker enemy, by walking against a side of it without
     /// a spike. This way, the player can push a walker enemy into a lower area.
     /// A walker enemy that falls into lava dies
     #[test]
@@ -2053,7 +2053,7 @@ mod tests {
         assert!(!player_body(&mut app).overlaps(&walker));
     }
 
-    /// Tests R7.3: At the start of a level there is an invisible wall, so that the player cannot
+    /// Tests R8.3: At the start of a level there is an invisible wall, so that the player cannot
     /// walk off the level at its left side
     #[test]
     fn the_player_cannot_walk_off_the_left_side_of_the_level() {
@@ -2068,7 +2068,7 @@ mod tests {
         assert!(body.position.x - body.size.x / 2.0 >= 0.0);
     }
 
-    /// Tests R7.2: The player is always in the center of the screen, and can move left and right
+    /// Tests R8.2: The player is always in the center of the screen, and can move left and right
     #[test]
     fn player_is_always_in_the_center_of_the_screen() {
         let mut app = play(&small_level());
@@ -2151,7 +2151,7 @@ mod tests {
         assert!((with_shift - walked).abs() < 0.001, "{with_shift} {walked}");
     }
 
-    /// Tests R4.5: F2 zooms in and F3 zooms out
+    /// Tests R5.5: F2 zooms in and F3 zooms out
     #[test]
     fn f2_zooms_in_and_f3_zooms_out() {
         let mut app = play(&small_level());
@@ -2163,7 +2163,7 @@ mod tests {
         assert!(main_camera_zoom(&mut app) > start);
     }
 
-    /// Tests R7.1: The game is zoomed in so that the player fills half of the screen's height
+    /// Tests R8.1: The game is zoomed in so that the player fills half of the screen's height
     #[test]
     fn player_fills_half_of_the_screen_height() {
         let mut app = play(&small_level());
@@ -2179,7 +2179,7 @@ mod tests {
         assert_eq!(zoomed(MAX_ZOOM, false), MAX_ZOOM);
     }
 
-    /// Tests R10.2: A sound effect is played when the player jumps on an enemy
+    /// Tests R11.2: A sound effect is played when the player jumps on an enemy
     #[test]
     fn stomping_a_walk_enemy_removes_it() {
         let mut app = play(&small_level());
@@ -2259,7 +2259,7 @@ mod tests {
         assert!(player_body(&mut app).position.x < 10.0 * TILE_SIZE);
     }
 
-    /// Tests R11.15: When the player dies, the 2D view is shown for 5 seconds,
+    /// Tests R12.15: When the player dies, the 2D view is shown for 5 seconds,
     #[test]
     fn dying_shows_the_regular_view_and_you_died_and_plays_the_death_song() {
         let mut app = play(&small_level());
@@ -2358,7 +2358,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R7.7: When a player with thick skin is hit, the player loses its thick skin
+    /// Tests R8.7: When a player with thick skin is hit, the player loses its thick skin
     #[test]
     fn hit_player_with_thick_skin_loses_it_and_is_invincible() {
         let mut app = hit_big_player();
@@ -2405,7 +2405,7 @@ mod tests {
         app.world().get_resource::<LevelCleared>().is_some()
     }
 
-    /// Tests R11.18: When the player stands on a finish block, a 5 second happy song plays
+    /// Tests R12.18: When the player stands on a finish block, a 5 second happy song plays
     #[test]
     fn standing_on_a_finish_block_clears_the_level() {
         let mut app = play(&level_with_finish());
@@ -2419,7 +2419,7 @@ mod tests {
         assert_eq!(player_body(&mut app).position, start);
     }
 
-    /// Tests R4.9: F5 gives the player an extra life
+    /// Tests R5.7: F5 gives the player an extra life
     #[test]
     fn f5_gives_an_extra_life() {
         let mut app = play(&small_level());
@@ -2440,7 +2440,7 @@ mod tests {
         assert_eq!(shown, "4x");
     }
 
-    /// Tests R4.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
+    /// Tests R5.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
     #[test]
     fn pressing_f4_skips_to_the_next_level_directly() {
         let mut app = play(&small_level());
@@ -2501,7 +2501,7 @@ mod tests {
         );
     }
 
-    /// Tests R11.19: Clearing the last level shows the 'Game Won' screen: it shows that the player
+    /// Tests R12.19: Clearing the last level shows the 'Game Won' screen: it shows that the player
     #[test]
     fn clearing_the_last_level_wins_the_game() {
         let mut app = play(&level_with_finish());
@@ -2574,7 +2574,7 @@ mod tests {
         assert_eq!(walk_enemy.position.x, 39.5 * TILE_SIZE);
     }
 
-    /// Tests R4.7: Escape goes back to the main menu
+    /// Tests R4.3: Escape goes back to the main menu
     #[test]
     fn escape_goes_back_to_the_menu() {
         let mut app = play(&small_level());

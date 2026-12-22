@@ -13,9 +13,9 @@
 //! where `menu_2_players` is the menu after pressing the right arrow,
 //! `walking` is playing after walking to the right for a while,
 //! `dying` is what is shown just after the player died,
-//! `items` is a player with thick skin, next to a Cross and an extra life, in debug mode,
+//! `items` is a player with thick skin, next to a Cross and an extra life, in the 2D view,
 //! `menu_enter` is the first menu after pressing F1,
-//! `level_2` is level 2 near a `plant_enemy`, with its plant out, in debug mode,
+//! `level_2` is level 2 near a `plant_enemy`, with its plant out, in the 2D view,
 //! `level_start` is the 'Start level' screen after starting a game,
 //! `controls` is the 'Controls' screen,
 //! and `game_over` is the 'Game Over' screen.
@@ -74,7 +74,7 @@ fn main() {
         "game_over" => AppState::GameOver,
         "game_won" => AppState::GameWon,
         "controls" => AppState::Controls,
-        // 'level:4:180' is level 4, around column 180, in debug mode, with an invincible player
+        // 'level:4:180' is level 4, around column 180, in the 2D view, with an invincible player
         other if other.starts_with("level:") => AppState::Playing,
         "about" => AppState::About,
         "playing" | "ardean_view" | "walking" | "dying" | "items" | "level_2" => AppState::Playing,
@@ -94,6 +94,8 @@ fn main() {
                 }),
         )
         .add_plugins(super_ardean_brothers::GamePlugin)
+        // In developer mode, so that the F keys work
+        .insert_resource(super_ardean_brothers::developer::DeveloperMode(true))
         .insert_resource(Target {
             state,
             path: arguments[2].clone(),
@@ -104,7 +106,7 @@ fn main() {
         .run();
 }
 
-/// Press the keys of a screen: F1 for debug mode, Enter to start a game
+/// Press the keys of a screen: F1 for the 2D view, Enter to start a game
 fn press_keys(name: &str, frame: u32, keys: &mut ButtonInput<KeyCode>) {
     if name == "menu_enter" || name == "level_2" {
         if frame == 30 && name == "menu_enter" || frame == 60 && name != "menu_enter" {

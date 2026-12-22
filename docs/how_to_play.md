@@ -16,9 +16,15 @@ would observe it.
 | ++arrow-right++              | Walk right           |
 | ++arrow-down++               | On a question block with a peak: open it |
 | ++space++                    | Jump                 |
+| ++escape++                   | Back to the main menu |
+
+Developer mode is for the developers of the game, to test it.
+Type `iloverichel` anywhere to turn it on, after which these keys work:
+
+| Key                          | What it does         |
+|------------------------------|----------------------|
+| ++f1++                       | Show or hide the 2D view |
 | ++f2++                       | Zoom in              |
 | ++f3++                       | Zoom out             |
 | ++f4++                       | Skip to the next level |
-| ++escape++                   | Back to the main menu |
-| ++f1++                       | Debug mode on or off: shows the regular view too |
-| ++f5++                       | In debug mode: an extra life |
+| ++f5++                       | An extra life        |

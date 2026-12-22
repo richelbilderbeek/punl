@@ -186,7 +186,7 @@ mod tests {
         app.world().resource::<DeveloperMode>().0
     }
 
-    /// Tests R4.10: Developer mode is turned on by typing `iloverichel` anywhere:
+    /// Tests R5.1: Developer mode is turned on by typing `iloverichel` anywhere:
     /// all letters in lowercase, without spaces. A pling is heard when developer mode is turned on.
     /// Developer mode cannot be turned off. In developer mode, 'Developer mode' is shown at the
     /// top-left of the screen
@@ -222,7 +222,7 @@ mod tests {
         assert!(developer_mode(&app));
     }
 
-    /// Tests R4.11: All F keys (F1, F2, etc.) are part of developer mode:
+    /// Tests R5.2: All F keys (F1, F2, etc.) are part of developer mode:
     /// when the game is not in developer mode, the F keys have no effect
     #[test]
     fn f_keys_have_no_effect_outside_of_developer_mode() {
@@ -256,7 +256,7 @@ mod tests {
         assert_eq!(typed_character(KeyCode::Digit1, false), '#');
     }
 
-    /// Tests R4.3: F1 shows the 2D view: pressing it shows the 2D view, pressing it again hides it
+    /// Tests R5.3: F1 shows the 2D view: pressing it shows the 2D view, pressing it again hides it
     #[test]
     fn f1_shows_and_hides_the_two_d_view() {
         let mut app = test_app();

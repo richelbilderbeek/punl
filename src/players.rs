@@ -100,7 +100,7 @@ pub fn level_name(number: usize) -> String {
 mod tests {
     use super::*;
 
-    /// Tests R11.14.3: which level, by its number, e.g. 'Level 5' for the fifth level
+    /// Tests R12.14.3: which level, by its number, e.g. 'Level 5' for the fifth level
     #[test]
     fn levels_are_named_by_their_number() {
         assert_eq!(level_name(1), "1");
@@ -109,7 +109,7 @@ mod tests {
         assert_eq!(level_name(32), "32");
     }
 
-    /// Tests R7.5: A player starts with 3 lives
+    /// Tests R8.5: A player starts with 3 lives
     #[test]
     fn players_start_with_3_lives_at_level_1() {
         let players = Players::new(2);

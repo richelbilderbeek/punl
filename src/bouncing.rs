@@ -196,7 +196,7 @@ mod tests {
         ]
     }
 
-    /// Tests R10.16.1: all bouncing enemies look like half an ellipse, with the flat side at the bottom,
+    /// Tests R11.16.1: all bouncing enemies look like half an ellipse, with the flat side at the bottom,
     /// one block wide and one block high
     #[test]
     fn a_bouncing_enemy_is_half_an_ellipse() {
@@ -225,7 +225,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.16.2: a bouncing enemy has 4 compartments, as a floating enemy: at its top, front,
+    /// Tests R11.16.2: a bouncing enemy has 4 compartments, as a floating enemy: at its top, front,
     /// bottom (its flat side) and back. The outside of a compartment with a spike is magenta,
     /// the outside of a compartment without a spike is green.
     /// The player that touches a compartment with a spike is hurt.
@@ -279,7 +279,7 @@ mod tests {
         assert!((speed * speed / (2.0 * -GRAVITY) - 3.0 * TILE_SIZE).abs() < 0.01);
     }
 
-    /// Tests R10.16.3: the `harmless_bouncer` has no spikes. It does not harm the player.
+    /// Tests R11.16.3: the `harmless_bouncer` has no spikes. It does not harm the player.
     /// It is completely green
     #[test]
     fn a_harmless_bouncer_does_not_harm_the_player() {
@@ -292,7 +292,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.16.4: the `forward_bouncer` only has a spike at its front, that stabs forwards
+    /// Tests R11.16.4: the `forward_bouncer` only has a spike at its front, that stabs forwards
     #[test]
     fn a_forward_bouncer_stabs_forwards() {
         assert_eq!(
@@ -301,7 +301,7 @@ mod tests {
         );
     }
 
-    /// Tests R10.16.5: the `downward_bouncer` only has a spike at its bottom, that stabs downwards
+    /// Tests R11.16.5: the `downward_bouncer` only has a spike at its bottom, that stabs downwards
     #[test]
     fn a_downward_bouncer_stabs_downwards() {
         assert_eq!(
@@ -310,7 +310,7 @@ mod tests {
         );
     }
 
-    /// Tests R10.16.6: the `upwards_bouncer` only has a spike at its top, that stabs upwards
+    /// Tests R11.16.6: the `upwards_bouncer` only has a spike at its top, that stabs upwards
     #[test]
     fn an_upwards_bouncer_stabs_upwards() {
         assert_eq!(
@@ -319,7 +319,7 @@ mod tests {
         );
     }
 
-    /// Tests R10.16.7: the `aggressive_bouncer` has all four spikes,
+    /// Tests R11.16.7: the `aggressive_bouncer` has all four spikes,
     /// and stabs in all horizontal and vertical directions
     #[test]
     fn an_aggressive_bouncer_stabs_in_all_directions() {
