@@ -13,7 +13,7 @@ Every level ends with a row of 10 finish blocks, that the player can reach:
 steps are at most 4 blocks high and gaps at most 3 blocks wide.
 
 Then every level is made to follow the rules for blocks and enemies:
-floating blocks hang on a balloon, 4 tiles above the ground, and there are at most 30 of these.
+there are no floating blocks, and the question blocks are in the ground.
 Each level introduces a new type of enemy, and has 5 enemies more than the level before.
 
 Usage, from the root of the repository:
@@ -31,12 +31,12 @@ EMPTY, GROUND, QUESTION = 0, 1, 2
 PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 3, 4, 5, 6
 PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 7, 8, 9, 10, 11
 ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 12, 13, 14, 15
-SQUID_ENEMY, LAVA_BALL_ENEMY, BOSS_ENEMY = 16, 17, 18
+FLOATING_ENEMY, LAVA_BALL_ENEMY, BOSS_ENEMY = 16, 17, 18
 # The walker enemies with spikes. A walk_enemy tile is a harmless_walker
-FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 24, 25, 26, 27
+FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 22, 23, 24, 25
 
 # Bricks and hard blocks are only used while a level is made: in the end, these become
-# ground blocks, or question blocks where these float on a balloon. Stars are not used
+# ground blocks, or are removed where these float. Stars are not used
 BRICK, HARD_BLOCK = 100, 101
 
 # The rows of the ground: the player walks on row 13, standing in row 12
@@ -109,7 +109,7 @@ class Level:
     def to_tmx(self):
         assert not any(tile in (BRICK, HARD_BLOCK) for row in self.tiles for tile in row)
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 27
+        tile_count = 25
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -167,7 +167,7 @@ def hazards(level, number, kind, length):
     if kind == "water":
         for column in range(30, length - 30, 20):
             if level.get(column, 9) == EMPTY:
-                level.set(column, 9, SQUID_ENEMY)
+                level.set(column, 9, FLOATING_ENEMY)
     if kind == "city":
         # Lava balls jump out of the pits
         for column in pits:
@@ -399,11 +399,9 @@ def create_level(number):
     return level
 
 
-# The tiles of a balloon, that holds a floating block in the air
-BALLOON_TOP, BALLOON_BOTTOM = 19, 20
 
 # The question blocks that the player triggers by pressing Down on them, in the ground
-QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 21, 22, 23
+QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 19, 20, 21
 
 # The tiles that a player and enemies can stand on, as `Tile::is_solid` in src/level.rs
 SOLID = {
@@ -414,14 +412,6 @@ SOLID = {
     QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP,
 }
 
-# The most floating blocks a level has, and the fewest
-MAX_FLOATING = 30
-MIN_FLOATING = 14
-
-# The number of empty tiles between the ground and a floating block:
-# a player can bump a floating block from below, but cannot jump on top of it
-FLOATING_GAP = 4
-
 # How much a floating block is worth keeping: the most valuable are kept first
 VALUE = {EXTRA_LIFE_BLOCK: 5, POWER_UP_BLOCK: 3, QUESTION: 2, BRICK: 1}
 
@@ -431,7 +421,7 @@ PLANT = "plant"
 # The types of enemies, in the order that the levels introduce these
 ENEMY_ORDER = [
     WALK_ENEMY, PLANT, FORWARD_WALKER, LAVA_BALL_ENEMY, HORIZONTAL_WALKER,
-    SQUID_ENEMY, UPWARDS_WALKER, BOSS_ENEMY, AGGRESSIVE_WALKER,
+    FLOATING_ENEMY, UPWARDS_WALKER, BOSS_ENEMY, AGGRESSIVE_WALKER,
 ]
 
 # Where each type of enemy starts: standing on something, in a pit, in the air or in the sky
@@ -440,7 +430,7 @@ PLACE = {
     UPWARDS_WALKER: "stand", AGGRESSIVE_WALKER: "stand",
     BOSS_ENEMY: "stand",
     LAVA_BALL_ENEMY: "pit",
-    SQUID_ENEMY: "air",
+    FLOATING_ENEMY: "air",
     PLANT: "pipe",
 }
 
@@ -485,31 +475,6 @@ def ground_below(level, column):
     return None
 
 
-def floating_place(level, column):
-    """The row where a block in this column would float on a balloon, if it can"""
-    if column < 8 or column >= level.width - WIDTH_OF_FINISH - MARGIN:
-        return None
-    ground = ground_below(level, column)
-    if ground is None:
-        return None
-    row = ground - FLOATING_GAP - 1
-    if row - 2 < 0:
-        return None
-    # The balloon, the block and the space below it are free
-    if any(level.get(column, above) not in (EMPTY,) + tuple(ENEMY_TILES) for above in range(row - 2, ground)):
-        return None
-    # No walkable tile in the 4 rows below it, also not up to two columns to its side,
-    # from where the player could jump on top of it
-    if any(is_solid(level, side, below)
-           for side in range(column - 2, column + 3) for below in range(row + 1, row + 1 + FLOATING_GAP)):
-        return None
-    # The block does not touch the blocks next to it, apart from other floating blocks
-    for side in (column - 1, column + 1):
-        if is_solid(level, side, row) and level.get(side, row - 1) != BALLOON_BOTTOM:
-            return None
-    return row
-
-
 def raise_right_sides_of_gaps(level):
     """The left side of a gap is never higher than its right side, so that players can see the gaps.
     Where it is, the right side is raised up to the height of the left side"""
@@ -543,40 +508,9 @@ def remove_floating_blocks(level):
     return removed
 
 
-def float_blocks_on_balloons(level, removed, rng):
-    """No free-floating ceilings: every floating block hangs on a balloon, 4 tiles above the
-    ground below it. The blocks that were removed are put back first"""
-    # The most valuable blocks first, from left to right
-    wanted = sorted(removed.items(), key=lambda item: (-VALUE[item[1]], item[0]))
-    placed = 0
-    for column, tile in wanted:
-        if placed == MAX_FLOATING:
-            break
-        row = floating_place(level, column)
-        if row is not None:
-            put_floating_block(level, column, row, tile)
-            placed += 1
-    # Every level has some floating blocks, for the power-ups
-    columns = list(range(level.width))
-    rng.shuffle(columns)
-    for column in columns:
-        if placed >= MIN_FLOATING:
-            break
-        row = floating_place(level, column)
-        if row is not None:
-            put_floating_block(level, column, row, rng.choice([BRICK, QUESTION]))
-            placed += 1
-
-
-def put_floating_block(level, column, row, tile):
-    level.set(column, row, tile)
-    level.set(column, row - 1, BALLOON_BOTTOM)
-    level.set(column, row - 2, BALLOON_TOP)
-
-
 ENEMY_TILES = [
     WALK_ENEMY, FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER,
-    SQUID_ENEMY, LAVA_BALL_ENEMY,
+    FLOATING_ENEMY, LAVA_BALL_ENEMY,
     BOSS_ENEMY,
 ]
 
@@ -686,11 +620,7 @@ def build_pipe(level, rng):
             continue
         if all(level.get(near, row) == EMPTY
                for near in range(column - 1, column + 3) for row in range(0, ground)
-               if 0 <= near < level.width) and not any(
-            level.get(near, row) == BALLOON_BOTTOM
-            for near in range(column - 2, column + 4) for row in range(level.height)
-            if 0 <= near < level.width
-        ):
+               if 0 <= near < level.width):
             candidates.append((column, ground))
     if not candidates:
         return False
@@ -761,8 +691,9 @@ def put_enemies(level, number, wanted, kinds, rng):
 
 
 def put_question_blocks_up(level, rng):
-    """Question blocks that the player triggers by pressing Down on them, in the ground:
-    a power-up block and one other kind"""
+    """Question blocks that the player triggers by pressing Down on them, in the ground,
+    spread over the level: 6 power-up blocks, an extra life block and 2 question blocks.
+    These are the only question blocks of the level"""
     places = [
         (column, row)
         for column in range(level.width) if in_middle(level, column)
@@ -772,11 +703,14 @@ def put_question_blocks_up(level, rng):
         and level.get(column - 1, row) in (GROUND, HARD_BLOCK)
         and level.get(column + 1, row) in (GROUND, HARD_BLOCK)
     ]
-    rng.shuffle(places)
-    kinds = [POWER_UP_BLOCK_UP, rng.choice([QUESTION_UP, EXTRA_LIFE_BLOCK_UP])]
+    kinds = [POWER_UP_BLOCK_UP] * 6 + [EXTRA_LIFE_BLOCK_UP] + [QUESTION_UP] * 2
+    rng.shuffle(kinds)
+    # Spread over the level, from left to right
+    places.sort()
+    step = len(places) / len(kinds)
     # Always between two regular ground blocks, also after another one has been put
-    for kind in kinds:
-        for column, row in places:
+    for index, kind in enumerate(kinds):
+        for column, row in places[int(index * step):] + places:
             if level.get(column - 1, row) in (GROUND, HARD_BLOCK) and \
                     level.get(column + 1, row) in (GROUND, HARD_BLOCK) and \
                     level.get(column, row) in (GROUND, HARD_BLOCK):
@@ -785,14 +719,11 @@ def put_question_blocks_up(level, rng):
 
 
 def without_bricks_and_hard_blocks(level):
-    """There are no brick blocks and no hard blocks: these become ground blocks,
-    apart from a brick that floats on a balloon, which becomes a question block"""
+    """There are no brick blocks and no hard blocks: these become ground blocks"""
     for row in range(level.height):
         for column in range(level.width):
             tile = level.get(column, row)
-            if tile == BRICK and row > 0 and level.get(column, row - 1) == BALLOON_BOTTOM:
-                level.set(column, row, QUESTION)
-            elif tile in (BRICK, HARD_BLOCK):
+            if tile in (BRICK, HARD_BLOCK):
                 level.set(column, row, GROUND)
 
 
@@ -801,11 +732,10 @@ def finish_level(level, number):
     rng = random.Random(1000 + number)
     raise_right_sides_of_gaps(level)
     wanted = wanted_enemies(number, rng)
-    # Plants first, as their pipes change the level, then the floating blocks, then the other enemies
-    removed = remove_floating_blocks(level)
+    # There are no floating blocks. Plants first, as their pipes change the level
+    remove_floating_blocks(level)
     first = [PLANT]
     put_enemies(level, number, wanted, first, rng)
-    float_blocks_on_balloons(level, removed, rng)
     put_enemies(level, number, wanted, [kind for kind in ENEMY_ORDER if kind not in first], rng)
     put_question_blocks_up(level, rng)
     without_bricks_and_hard_blocks(level)
@@ -888,9 +818,6 @@ def main():
         finish_level(level, number)
         with open(f"assets/levels/level_{number}.tmx", "w") as file:
             file.write(level.to_tmx())
-    # Then make sure every level has enough power-ups
-    import ensure_power_ups
-    ensure_power_ups.main()
 
 
 if __name__ == "__main__":

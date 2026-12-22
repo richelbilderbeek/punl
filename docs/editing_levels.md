@@ -71,10 +71,10 @@ The player start tile is where the invisible, flying character is.
 - Each tile is 16 by 16 pixels
 - The **player start** tile (a person) is where the player starts
 - The **harmless_walker** tile is where a walker enemy without spikes starts.
-  The tiles of the other enemies, such as **forward_walker** and **squid_enemy**,
+  The tiles of the other enemies, such as **forward_walker** and **floating_enemy**,
   are where those enemies start
 - Standing on a **finish** tile (white) clears the level
 - A **question** block turns into a ground block when bumped from below
-- A **power-up block** looks like a question block, and gives a Magic Mushroom
+- A **power-up block** looks like a question block, and gives a Cross
 - A **pipe with an enemy** looks like a pipe with a hole in its top
 - An **extra life block** looks like a question block, and gives an extra life

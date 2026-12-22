@@ -25,9 +25,6 @@ TRACK_DASH = 6
 
 # name: (darker color, lighter color, width, height, outline, walks)
 OUTLINES = {
-    "squid_enemy": ("#505070", "#7878a0", 16, 16,
-        "M8 1 Q13 4 12.5 9 L14 15 L11.5 12 L10 15 L8 12.5 L6 15 L4.5 12 L2 15 L3.5 9 Q3 4 8 1 Z",
-        False),
     "lava_ball_enemy": ("#c04000", "#f07020", 16, 16,
         "M8 15 C2 15 1 9 3 6 L3.5 2 L5.5 4.5 L8 1 L10.5 4.5 L12.5 2 L13 6 C15 9 14 15 8 15 Z",
         False),
@@ -58,20 +55,16 @@ OUTLINES.update({
     "player_2": ("#108a10", "#30d030", 16, 16, PLAYER_OUTLINE, True),
     # The tile that marks where the player starts
     "player_start": ("#c020c0", "#ff40ff", 16, 16, PLAYER_OUTLINE, False),
-    "magic_mushroom": ("#d02020", "#ff3030", 16, 16,
-        "M1 9.5 C1 4 4 1 8 1 C12 1 15 4 15 9.5 Q15 10.5 13.5 10.5 L11 10.5 L11.5 14 "
-        "Q11.5 15 10.5 15 L5.5 15 Q4.5 15 4.5 14 L5 10.5 L2.5 10.5 Q1 10.5 1 9.5 Z",
+    # A cross: a vertical and a horizontal bar that cross in the middle
+    "cross": ("#d02020", "#ff3030", 16, 16,
+        "M6.5 1 L9.5 1 L10 1.5 L10 6 L14.5 6 L15 6.5 L15 9.5 L14.5 10 L10 10 L10 14.5 L9.5 15 L6.5 15 "
+        "L6 14.5 L6 10 L1.5 10 L1 9.5 L1 6.5 L1.5 6 L6 6 L6 1.5 Z",
         True),
     "extra_life": ("#20a020", "#60e060", 16, 16,
         "M8 4 Q10 0.5 13 1.5 Q16 3 14.5 7 L8 14.5 L1.5 7 Q0 3 3 1.5 Q6 0.5 8 4 Z",
         False),
     # A balloon, two blocks high and one block wide, with a rope at the bottom.
     # It will hold blocks in the air
-    "balloon": ("#c03060", "#ff6090", 16, 32,
-        "M8 1 C12.5 1 15 4.5 15 9.5 C15 15 11.5 19.5 9 21 L9.8 22.5 L8.6 22.5 Q9.6 25 8.6 27 "
-        "Q7.8 29 8.6 31 L7.6 31 Q6.8 29 7.6 27 Q8.6 25 7.6 22.5 L6.2 22.5 L7 21 "
-        "C4.5 19.5 1 15 1 9.5 C1 4.5 3.5 1 8 1 Z",
-        False),
 })
 # The walker enemies: half a circle, with the flat side at its bottom, facing to the left.
 # Three compartments, like pie pieces: at the front (left), in the center and at the back (right).
@@ -127,6 +120,36 @@ def walker_colors(name, start, end):
     angle = math.degrees(math.atan2(middle[1], middle[0]))
     spike = front if angle > 120 else center if angle > 60 else back
     return WALKER_RED if spike else WALKER_GREEN
+
+
+# The floating_enemy: a circle with 6 compartments, like pie pieces, counter-clockwise
+# from the right. Which compartments have a spike
+FLOATING_SPIKES = (False, True, False, True, False, True)
+# The colors of a compartment with a spike (blue): darker and lighter
+FLOATING_BLUE = ("#1030b0", "#4060f0")
+FLOATING_CENTER = (8.0, 8.0)
+FLOATING_LINES = 4
+
+
+def floating_outline():
+    """A circle of straight lines"""
+    corners = []
+    for step in range(6 * FLOATING_LINES):
+        angle = step * 2 * math.pi / (6 * FLOATING_LINES)
+        corners.append((FLOATING_CENTER[0] + WALKER_RADIUS * math.cos(angle),
+                        FLOATING_CENTER[1] - WALKER_RADIUS * math.sin(angle)))
+    return "M" + " L".join(f"{round(x, 3):g} {round(y, 3):g}" for x, y in corners) + " Z"
+
+
+OUTLINES["floating_enemy"] = ("#1030b0", "#1030b0", 16, 16, floating_outline(), False)
+
+
+def floating_colors(start, end):
+    """The darker and lighter color of a line of the outline of a floating_enemy:
+    blue at a compartment with a spike, green elsewhere"""
+    middle = ((start[0] + end[0]) / 2 - FLOATING_CENTER[0], FLOATING_CENTER[1] - (start[1] + end[1]) / 2)
+    angle = math.degrees(math.atan2(middle[1], middle[0])) % 360
+    return FLOATING_BLUE if FLOATING_SPIKES[int(angle // 60) % 6] else WALKER_GREEN
 
 
 # What is drawn only as a tile, not as a sprite of its own
@@ -197,6 +220,8 @@ def line_color(name, start, end):
     darker, lighter = OUTLINES[name][:2]
     if name in WALKER_SPIKES:
         darker, lighter = walker_colors(name, start, end)
+    if name == "floating_enemy":
+        darker, lighter = floating_colors(start, end)
     return mix(lighter, darker, steepness(start, end))
 
 

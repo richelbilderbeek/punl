@@ -91,7 +91,7 @@ The requirements of these requirements.
 - [x] R4.8: The Ardean View updates when the character moves
 - [x] R4.9: Whatever the zoom, the character sees 10 blocks far in all directions in the Ardean View
 - [x] R4.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
-  the player is small or big: the view of a big player is twice as thick
+  the player has thick skin: the view of a player with thick skin is twice as thick
 - [x] R4.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
 
 ## 5. Sprites
@@ -101,7 +101,7 @@ The requirements of these requirements.
 - [x] R5.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
   as vertical lines are more dangerous: these indicate cliffs.
   The steeper a line, the darker
-- [x] R5.4: The players and the power-ups (the Magic Mushroom and the extra life)
+- [x] R5.4: The players and the power-ups (the Cross and the extra life)
   are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
   The Ardean View sees the outlines of power-ups as they are drawn
 - [x] R5.5: There are no flag and castle sprites: they are not used in this game
@@ -119,9 +119,10 @@ The requirements of these requirements.
   so that the player seems to drive itself. When the player moves 10 pixels to the right,
   its outline moves 10 pixels clockwise
 - [x] R6.5: A player starts with 3 lives
-- [x] R6.6: When the player touches a Magic Mushroom, the player grows: twice as tall, and equally wide,
-  with a 1 second sound effect. A player can only grow once
-- [x] R6.7: When a big player is hit, the player becomes small again
+- [x] R6.6: When the player touches a Cross, the player gets thick skin, with a 1 second sound effect:
+  its sprite keeps the same size, but its outline is twice as thick.
+  A player can only get thick skin once
+- [x] R6.7: When a player with thick skin is hit, the player loses its thick skin
   and is invincible for 5 seconds, with a 1 second sound effect.
   The player sprite flickers while invincible
 - [x] R6.8: When the player touches an extra life, the player gets one more life, with a sound
@@ -135,9 +136,9 @@ The requirements of these requirements.
 ![question](sprites/tiles/question.svg){ width="48" } ![question](sprites/design_tiles/question.svg){ width="48" } ![power_up_block](sprites/tiles/power_up_block.svg){ width="48" } ![power_up_block](sprites/design_tiles/power_up_block.svg){ width="48" } ![extra_life_block](sprites/tiles/extra_life_block.svg){ width="48" } ![extra_life_block](sprites/design_tiles/extra_life_block.svg){ width="48" }
 
 - [x] R7.2: A question block, when bumped from below, does one of three things.
-  Level 1 has blocks that do each of these:
+  Level 1 has blocks that do each of these, all of the second kind, in the ground:
     - [x] R7.2.1: turn into a ground block
-    - [x] R7.2.2: create a Magic Mushroom
+    - [x] R7.2.2: create a Cross
     - [x] R7.2.3: create an extra life
     - [x] R7.2.4: the item that a question block creates appears under the block,
       so that the player can reach it
@@ -145,7 +146,8 @@ The requirements of these requirements.
       by standing on it and pressing Down, and its item appears above it.
       Except for that, it behaves the same. Its tiles are `question_up`, `power_up_block_up`
       and `extra_life_block_up`
-    - [x] R7.2.6: every level has question blocks of this second kind, in its ground
+    - [x] R7.2.6: every level has question blocks of this second kind, in its ground.
+      These are the only question blocks in the levels
     - [x] R7.2.7: a question block of the second kind only shows a line at its top:
       the rest of it is in the ground, hidden from the 2D view.
       It always has a regular ground block at its left and at its right
@@ -165,47 +167,38 @@ The requirements of these requirements.
   and in the tiles just below these. Below the space, the pipe is an empty pipe
 - [x] R7.5: The lower vertical part of a pipe is a bit darker than its upper part
 
-### Balloon
-
-![balloon](sprites/balloon.svg){ width="48" }
-
-- [x] R7.6: There is a sprite of a balloon, `balloon.svg`: two blocks high and one block wide,
-  with a rope at the bottom. It will be used to hold other blocks in the air
-- [x] R7.7: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
-  that show the top and bottom half of the balloon. Players and enemies go through balloons
-
 ### Ground
 
-- [x] R7.8: The ground is shown as its outline only, not its insides:
+- [x] R7.6: The ground is shown as its outline only, not its insides:
   a ground block shows a line only at its sides where there is no ground next to it.
   For example, a ground block with ground at its left, right and below shows only a line at its top.
   The sides of the level and what is below the level count as ground
-    - [x] R7.8.1: The horizontal lines of the ground are white, its vertical lines are grey
-- [x] R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead.
-  A block that floats on a balloon and holds nothing is a question block
+    - [x] R7.6.1: The horizontal lines of the ground are white, its vertical lines are grey
+- [x] R7.7: There are no brick blocks and no hard blocks: ground blocks are used instead
+- [x] R7.8: There are no blocks that float in the air, and there are no balloons
 
 
 ## 8. Power-ups
 
-- [x] R8.1: Power-ups (the Magic Mushroom and the extra life) never overlap with an enemy:
+- [x] R8.1: Power-ups (the Cross and the extra life) never overlap with an enemy:
   when one bumps into an enemy, it bounces back
 
-### Magic Mushroom
+### Cross
 
-![magic_mushroom](sprites/magic_mushroom.svg){ width="48" }
+![cross](sprites/cross.svg){ width="48" }
 
-- [x] R8.2: Like the player, the Magic Mushroom is colored in alternating reds, that move as if it is a tank track.
+- [x] R8.2: Like the player, the Cross is colored in alternating reds, that move as if it is a tank track.
   It moves as the first power-up does in a famous platform game:
   to the right, turning around at walls and falling down
-- [x] R8.3: The Magic Mushroom, `magic_mushroom.svg`, is the outline of a mushroom:
-  a round cap on a stem, of the same size as a block
+- [x] R8.3: The Cross, `cross.svg`, is the outline of a cross:
+  a vertical and a horizontal bar that cross in the middle, of the same size as a block
 
 ### Extra life
 
 ![extra_life](sprites/extra_life.svg){ width="48" }
 
-- [x] R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
-- [x] R8.5: There are only two power-ups: the Magic Mushroom and the extra life.
+- [x] R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Cross
+- [x] R8.5: There are only two power-ups: the Cross and the extra life.
   There is no fire flower and no star
 
 ## 9. Enemies
@@ -228,7 +221,7 @@ The requirements of these requirements.
 - [x] R9.6: Each level introduces one new type of enemy.
   For example, level 1 introduces the harmless_walker, level 2 introduces the plant_enemy, etc.
   The order is: harmless_walker, plant_enemy, forward_walker, lava_ball_enemy, horizontal_walker,
-  squid_enemy, upwards_walker, boss_enemy and aggressive_walker.
+  floating_enemy, upwards_walker, boss_enemy and aggressive_walker.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in a pipe with an enemy
 - [x] R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
@@ -250,7 +243,7 @@ Table 1: which enemies are introduced at which level
 | 3 | [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
 | 4 | [Lava ball enemy](sprites/lava_ball_enemy.svg) | [<img src="sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](sprites/lava_ball_enemy.svg) |
 | 5 | [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
-| 6 | [Squid enemy](sprites/squid_enemy.svg) | [<img src="sprites/squid_enemy.svg" alt="squid_enemy" width="48">](sprites/squid_enemy.svg) |
+| 6 | [Floating enemy](sprites/floating_enemy.svg) | [<img src="sprites/floating_enemy.svg" alt="floating_enemy" width="48">](sprites/floating_enemy.svg) |
 | 7 | [Upwards walker](sprites/upwards_walker.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) |
 | 8 | [Boss enemy](sprites/boss_enemy.svg) | [<img src="sprites/boss_enemy.svg" alt="boss_enemy" width="48">](sprites/boss_enemy.svg) |
 | 9 | [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
@@ -295,12 +288,20 @@ Table 1: which enemies are introduced at which level
   It does not come out while the player is next to or on its pipe.
   It cannot be jumped on
 
-### squid_enemy
+### floating_enemy
 
-![squid_enemy](sprites/squid_enemy.svg){ width="48" }
+![floating_enemy](sprites/floating_enemy.svg){ width="48" }
 
-- [x] R9.15: a squid_enemy sinks slowly, then darts up towards the player.
-  It cannot be jumped on
+- [x] R9.15: a floating_enemy floats through the air, as a squid swims:
+  it sinks slowly, then darts up towards the player
+    - [x] R9.15.1: a floating_enemy looks like a circle, one block wide
+    - [x] R9.15.2: a floating_enemy has 6 compartments, like 6 pie pieces of the circle.
+      Each compartment has a spike, or not. The outside of a compartment with a spike is blue,
+      the outside of a compartment without a spike is green.
+      The player that touches a compartment with a spike is hurt.
+      The player that jumps on a compartment without a spike kills the floating_enemy
+    - [x] R9.15.3: a floating_enemy has a spike in every other compartment:
+      at its top, at its bottom left and at its bottom right
 
 ### lava_ball_enemy
 
@@ -461,23 +462,15 @@ The maps of all levels, from level 1 at the top:
   This tileset for level design is `tileset_design.svg`; the game itself only uses outlines
 - [x] R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
-- [x] R11.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
-  on a balloon at a height that (1) is low enough so that the player can pounce into it by jumping,
-  (2) is high enough so that the player cannot jump on top of the block.
-  This is: a floating block has a balloon directly above it,
-  and has 4 empty tiles between it and any walkable tile below it.
-  A floating block is a block that is not connected to the bottom of the level by other blocks.
-  Any walkable tile below it includes those up to two columns to its side,
-  from where the player could jump on top of it
-- [x] R11.8: Each level has at least 6 Magic Mushroom power-ups and 1 extra life
-- [x] R11.9: A level never has more than 30 floating blocks
-- [x] R11.10: Floating blocks may touch each other horizontally
-- [x] R11.11: There is never a floating block above a floating block
-- [x] R11.12: The left side of a gap is never higher than its right side,
+- [x] R11.7: Levels never have free-floating ceilings, nor blocks that float in the air:
+  every block is connected to the bottom of the level by other blocks
+- [x] R11.8: Each level has at least 6 Cross power-ups and 1 extra life,
+  in question blocks of the second kind, in its ground
+- [x] R11.9: The left side of a gap is never higher than its right side,
   so that players can see the gaps. A gap is a stretch of columns without any blocks
-- [x] R11.13: The levels used as menu backgrounds follow the same principles of level design
-  as the other levels: no brick blocks and no hard blocks, blocks floating on balloons
-  at the right height, question blocks of the second kind in the ground,
+- [x] R11.10: The levels used as menu backgrounds follow the same principles of level design
+  as the other levels: no brick blocks and no hard blocks, no floating blocks,
+  question blocks of the second kind in the ground,
   and gaps that are never higher at their left side
 
 ## 12. Music and sound

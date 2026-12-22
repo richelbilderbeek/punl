@@ -24,7 +24,6 @@
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_left.svg" alt="enemy_pipe_left" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/enemy_pipe_right.svg" alt="enemy_pipe_right" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_right.svg" alt="enemy_pipe_right" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balloon.svg" alt="balloon" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/level_maps.svg" alt="The maps of all levels" width="100%">
 
 use std::path::Path;
@@ -51,13 +50,9 @@ pub enum Tile {
     EnemyPipeTopRight,
     EnemyPipeLeft,
     EnemyPipeRight,
-    SquidEnemy,
+    FloatingEnemy,
     LavaBallEnemy,
     BossEnemy,
-    /// The top half of a balloon, that holds a block in the air
-    BalloonTop,
-    /// The bottom half of a balloon, with its rope, right above the block it holds
-    BalloonBottom,
     /// A question block that the player triggers by pressing Down on it: its item appears above it
     QuestionUp,
     /// As a power-up block, but triggered by pressing Down on it
@@ -72,7 +67,7 @@ pub enum Tile {
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 28] = [
+    pub const ALL: [Tile; 26] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -89,11 +84,9 @@ impl Tile {
         Tile::EnemyPipeTopRight,
         Tile::EnemyPipeLeft,
         Tile::EnemyPipeRight,
-        Tile::SquidEnemy,
+        Tile::FloatingEnemy,
         Tile::LavaBallEnemy,
         Tile::BossEnemy,
-        Tile::BalloonTop,
-        Tile::BalloonBottom,
         Tile::QuestionUp,
         Tile::PowerUpBlockUp,
         Tile::ExtraLifeBlockUp,
@@ -169,11 +162,9 @@ impl Tile {
             Tile::EnemyPipeTopRight => "pipe with an enemy top right",
             Tile::EnemyPipeLeft => "pipe with an enemy left",
             Tile::EnemyPipeRight => "pipe with an enemy right",
-            Tile::SquidEnemy => "squid_enemy",
+            Tile::FloatingEnemy => "floating_enemy",
             Tile::LavaBallEnemy => "lava_ball_enemy",
             Tile::BossEnemy => "boss_enemy",
-            Tile::BalloonTop => "balloon top",
-            Tile::BalloonBottom => "balloon bottom",
             Tile::QuestionUp => "question_up",
             Tile::PowerUpBlockUp => "power_up_block_up",
             Tile::ExtraLifeBlockUp => "extra_life_block_up",
@@ -422,7 +413,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 28);
+        assert_eq!(Tile::ALL.len(), 26);
     }
 
     #[test]
@@ -711,7 +702,7 @@ mod tests {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             assert!(!level.find(Tile::WalkEnemy).is_empty(), "level {number}");
-            assert!(!level.find(Tile::Question).is_empty(), "level {number}");
+            assert!(!level.find(Tile::QuestionUp).is_empty(), "level {number}");
         }
         // All enemies are in the levels
         let tiles = crate::enemies::EnemyKind::ALL
@@ -733,14 +724,18 @@ mod tests {
         }
     }
 
-    /// Tests R11.8: Each level has at least 6 Magic Mushroom power-ups and 1 extra life
+    /// Tests R11.8: Each level has at least 6 Cross power-ups and 1 extra life,
+    /// in question blocks of the second kind, in its ground
     #[test]
     fn every_level_has_enough_power_ups() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
-            assert!(level.find(Tile::PowerUpBlock).len() >= 6, "level {number}");
             assert!(
-                !level.find(Tile::ExtraLifeBlock).is_empty(),
+                level.find(Tile::PowerUpBlockUp).len() >= 6,
+                "level {number}"
+            );
+            assert!(
+                !level.find(Tile::ExtraLifeBlockUp).is_empty(),
                 "level {number}"
             );
         }
@@ -754,7 +749,7 @@ mod tests {
         Tile::ForwardWalker,
         Tile::LavaBallEnemy,
         Tile::HorizontalWalker,
-        Tile::SquidEnemy,
+        Tile::FloatingEnemy,
         Tile::UpwardsWalker,
         Tile::BossEnemy,
         Tile::AggressiveWalker,
@@ -818,17 +813,6 @@ mod tests {
         }
     }
 
-    /// Tests R7.7: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
-    /// that show the top and bottom half of the balloon. Players and enemies go through balloons
-    #[test]
-    fn a_balloon_is_two_tiles_that_are_not_solid() {
-        assert!(!Tile::BalloonTop.is_solid());
-        assert!(!Tile::BalloonBottom.is_solid());
-        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        assert!(tileset.contains(r#"id="balloon_top""#));
-        assert!(tileset.contains(r#"id="balloon_bottom""#));
-    }
-
     /// The blocks of a level that are not connected to the bottom of the level by other blocks
     fn floating_blocks(level: &Level) -> Vec<(i32, i32)> {
         let (width, height) = (level.width() as i32, level.height() as i32);
@@ -856,47 +840,29 @@ mod tests {
             .collect()
     }
 
-    /// Floating blocks hang on a balloon, with 4 empty tiles below them
+    /// There are no floating blocks
     fn check_floating_blocks(level: &Level, name: &str) {
-        let floating = floating_blocks(level);
-        assert!(floating.len() <= 30, "{name}");
-        for &(column, row) in &floating {
-            let place = format!("{name}, column {column}, row {row}");
-            assert_eq!(level.tile(column, row - 1), Tile::BalloonBottom, "{place}");
-            assert_eq!(level.tile(column, row - 2), Tile::BalloonTop, "{place}");
-            // No walkable tile in the 4 rows below it, also not up to two columns to its side
-            for side in column - 2..=column + 2 {
-                for below in row + 1..=row + 4 {
-                    assert!(!level.tile(side, below).is_solid(), "{place}, {side}");
-                }
-            }
-            assert!(level.tile(column, row + 5).is_solid(), "{place}");
-            // There is never a floating block above a floating block
-            assert!(
-                !floating
-                    .iter()
-                    .any(|&(other, above)| other == column && above < row),
-                "{place}"
-            );
-        }
+        assert_eq!(floating_blocks(level), [] as [(i32, i32); 0], "{name}");
     }
 
-    /// Tests R11.7: Levels never have free-floating ceilings. Instead, there will only be blocks
-    /// floating on a balloon at a height that the player can pounce into it by jumping,
-    /// but cannot jump on top of
+    /// Tests R11.7: Levels never have free-floating ceilings, nor blocks that float in the air
     #[test]
-    fn floating_blocks_hang_on_a_balloon_4_tiles_above_the_ground() {
-        let level = Level::load(level_path(1)).unwrap();
-        assert_ne!(floating_blocks(&level), [] as [(i32, i32); 0]);
+    fn there_are_no_floating_blocks() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             check_floating_blocks(&level, &format!("level {number}"));
         }
-        // A jump is high enough to bump a block 4 tiles above the ground with the head,
-        // but not to land on it
-        let jump_height = crate::physics::JUMP_SPEED.powi(2) / (-2.0 * crate::physics::GRAVITY);
-        assert!(jump_height + TILE_SIZE >= 4.0 * TILE_SIZE);
-        assert!(jump_height < 5.0 * TILE_SIZE);
+        // A level with a floating block has one
+        let mut level = Level::new(3, 5);
+        level.set_tile(1, 1, Tile::Question);
+        assert_eq!(floating_blocks(&level), [(1, 1)]);
+    }
+
+    /// Tests R7.8: There are no blocks that float in the air, and there are no balloons
+    #[test]
+    fn there_are_no_balloons() {
+        assert!(!Tile::ALL.iter().any(|tile| tile.name().contains("balloon")));
+        assert!(!std::path::Path::new("assets/sprites/balloon.svg").exists());
     }
 
     /// Tests R7.2.7: a question block of the second kind only shows a line at its top:
@@ -988,7 +954,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.8.1: The horizontal lines of the ground are white, its vertical lines are grey
+    /// Tests R7.6.1: The horizontal lines of the ground are white, its vertical lines are grey
     #[test]
     fn horizontal_ground_lines_are_white_and_vertical_ones_grey() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -1013,7 +979,7 @@ mod tests {
         assert_eq!(vertical, 12);
     }
 
-    /// Tests R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead
+    /// Tests R7.7: There are no brick blocks and no hard blocks: ground blocks are used instead
     #[test]
     fn there_are_no_brick_blocks_and_no_hard_blocks() {
         assert!(
@@ -1026,7 +992,7 @@ mod tests {
         assert!(!tileset.contains(r#"id="hard_block""#));
     }
 
-    /// Tests R11.12: The left side of a gap is never higher than its right side
+    /// Tests R11.9: The left side of a gap is never higher than its right side
     #[test]
     fn the_left_side_of_a_gap_is_never_higher_than_its_right_side() {
         for number in 1..=LEVEL_COUNT {
@@ -1069,7 +1035,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.13: The levels used as menu backgrounds follow the same principles
+    /// Tests R11.10: The levels used as menu backgrounds follow the same principles
     /// of level design as the other levels
     #[test]
     fn menu_levels_follow_the_principles_of_level_design() {
@@ -1078,46 +1044,6 @@ mod tests {
             check_floating_blocks(&level, name);
             check_question_blocks_up(&level, name);
             check_gaps(&level, name);
-            // Floating blocks on balloons, as in the other levels
-            assert_ne!(floating_blocks(&level), [] as [(i32, i32); 0], "{name}");
-        }
-    }
-
-    /// Tests R11.9: A level never has more than 30 floating blocks
-    #[test]
-    fn a_level_has_at_most_30_floating_blocks() {
-        for number in 1..=LEVEL_COUNT {
-            let level = Level::load(level_path(number)).unwrap();
-            assert!(floating_blocks(&level).len() <= 30, "level {number}");
-        }
-    }
-
-    /// Tests R11.10: Floating blocks may touch each other horizontally
-    #[test]
-    fn floating_blocks_may_touch_each_other_horizontally() {
-        let level = Level::load(level_path(1)).unwrap();
-        let floating = floating_blocks(&level);
-        assert!(
-            floating
-                .iter()
-                .any(|&(column, row)| floating.contains(&(column + 1, row)))
-        );
-    }
-
-    /// Tests R11.11: There is never a floating block above a floating block
-    #[test]
-    fn there_is_never_a_floating_block_above_a_floating_block() {
-        for number in 1..=LEVEL_COUNT {
-            let level = Level::load(level_path(number)).unwrap();
-            let floating = floating_blocks(&level);
-            for &(column, row) in &floating {
-                assert!(
-                    !floating
-                        .iter()
-                        .any(|&(other, above)| other == column && above < row),
-                    "level {number}, column {column}"
-                );
-            }
         }
     }
 
@@ -1142,12 +1068,16 @@ mod tests {
         }
     }
 
-    /// Tests R7.2: A question block, when bumped from below, does one of four things.
-    /// Level 1 has blocks that do each of these
+    /// Tests R7.2: A question block, when bumped from below, does one of three things.
+    /// Level 1 has blocks that do each of these, all of the second kind, in the ground
     #[test]
-    fn level_1_has_blocks_that_do_each_of_the_four_things() {
+    fn level_1_has_blocks_that_do_each_of_the_three_things() {
         let level = Level::load(level_path(1)).unwrap();
-        for tile in [Tile::Question, Tile::PowerUpBlock, Tile::ExtraLifeBlock] {
+        for tile in [
+            Tile::QuestionUp,
+            Tile::PowerUpBlockUp,
+            Tile::ExtraLifeBlockUp,
+        ] {
             assert_ne!(level.find(tile), [] as [(usize, usize); 0], "{tile:?}");
         }
     }

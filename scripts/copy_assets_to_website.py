@@ -25,10 +25,10 @@ def main():
     shutil.copy("assets/fonts/ArdeanFont.ttf", "docs/fonts/ArdeanFont.ttf")
     os.makedirs("docs/sprites/tiles", exist_ok=True)
     for name in ["player_1", "player_2", "harmless_walker", "forward_walker",
-    "horizontal_walker", "upwards_walker", "aggressive_walker", "magic_mushroom", "extra_life",
+    "horizontal_walker", "upwards_walker", "aggressive_walker", "cross", "extra_life",
     "plant_enemy",
-    "squid_enemy",
-    "lava_ball_enemy", "boss_enemy", "boss_fire", "balloon"]:
+    "floating_enemy",
+    "lava_ball_enemy", "boss_enemy", "boss_fire"]:
         shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
     # The tileset for level design, as shown on the 'Editing levels' page
     shutil.copy("assets/levels/tileset_design.svg", "docs/sprites/tileset_design.svg")

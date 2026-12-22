@@ -6,8 +6,7 @@ In the middle is where the character starts: in the menu screens,
 it is invisible and flies, and the Ardean View looks from there.
 Each level has enemies that move, so that the Ardean View changes.
 The levels follow the same principles of level design as the other levels:
-blocks float on balloons, 4 empty tiles above the ground, and there are question blocks
-of the second kind in the ground.
+no blocks float, and the question blocks are of the second kind, in the ground.
 The level of the 'Controls' screen has a pipe with an enemy in its bottom right corner.
 
 Usage, from the root of the repository:
@@ -23,7 +22,7 @@ from create_levels import (  # noqa: E402
     BRICK, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT, ENEMY_PIPE_TOP_LEFT,
     ENEMY_PIPE_TOP_RIGHT, GROUND, HARD_BLOCK, PLAYER_START, QUESTION,
     FORWARD_WALKER, UPWARDS_WALKER, WALK_ENEMY, Level, without_bricks_and_hard_blocks,
-    POWER_UP_BLOCK, QUESTION_UP, EXTRA_LIFE_BLOCK_UP, put_floating_block,
+    POWER_UP_BLOCK_UP, QUESTION_UP, EXTRA_LIFE_BLOCK_UP,
 )
 
 WIDTH = 20
@@ -44,21 +43,11 @@ def room():
     return level
 
 
-# The row of a floating block: 4 empty tiles above the floor
-FLOATING_ROW = HEIGHT - 2 - 5
-
-
-def floating_blocks(level, columns, tiles):
-    """Blocks that float on balloons, 4 empty tiles above the floor"""
-    for column, tile in zip(columns, tiles):
-        put_floating_block(level, column, FLOATING_ROW, tile)
-
 
 def menu():
     level = room()
-    floating_blocks(level, range(3, 7), [BRICK, QUESTION, BRICK, BRICK])
-    floating_blocks(level, range(13, 17), [BRICK, BRICK, POWER_UP_BLOCK, BRICK])
     level.set(8, HEIGHT - 2, QUESTION_UP)
+    level.set(12, HEIGHT - 2, POWER_UP_BLOCK_UP)
     level.set(3, HEIGHT - 3, WALK_ENEMY)
     level.set(15, HEIGHT - 3, FORWARD_WALKER)
     return level
@@ -69,7 +58,6 @@ def about():
     for step in range(4):
         for row in range(HEIGHT - 3 - step, HEIGHT - 2):
             level.set(WIDTH - 2 - step, row, HARD_BLOCK)
-    floating_blocks(level, range(4, 7), [BRICK, QUESTION, BRICK])
     level.set(11, HEIGHT - 2, EXTRA_LIFE_BLOCK_UP)
     level.set(3, HEIGHT - 3, UPWARDS_WALKER)
     level.set(9, HEIGHT - 3, WALK_ENEMY)
@@ -84,7 +72,6 @@ def controls():
     level.set(column + 1, HEIGHT - 4, ENEMY_PIPE_TOP_RIGHT)
     level.set(column, HEIGHT - 3, ENEMY_PIPE_LEFT)
     level.set(column + 1, HEIGHT - 3, ENEMY_PIPE_RIGHT)
-    floating_blocks(level, range(4, 9), [BRICK, BRICK, QUESTION, BRICK, BRICK])
     level.set(14, HEIGHT - 2, QUESTION_UP)
     level.set(3, HEIGHT - 3, WALK_ENEMY)
     level.set(12, HEIGHT - 3, WALK_ENEMY)

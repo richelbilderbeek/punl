@@ -1,6 +1,6 @@
 //! The enemies that are not walker enemies or plants:
 //!
-//! - `squid_enemy`: sinks slowly, then darts up towards the player. It cannot be jumped on
+//! - `floating_enemy`: sinks slowly, then darts up towards the player. It cannot be jumped on
 //! - `lava_ball_enemy`: jumps up out of its pit and falls back.
 //!   It cannot be jumped on or killed
 //! - `boss_enemy`: at the end of a city, walks back and forth, jumps,
@@ -12,7 +12,7 @@
 //! The sprites:
 //!
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg" alt="squid_enemy" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg" alt="floating_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg" alt="boss_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_fire.svg" alt="boss_fire" width="48">
@@ -26,7 +26,7 @@
 //! | 3 | [Forward walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg" alt="forward_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) |
 //! | 4 | [Lava ball enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg) |
 //! | 5 | [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) |
-//! | 6 | [Squid enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg" alt="squid_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg) |
+//! | 6 | [Floating enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg" alt="floating_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg) |
 //! | 7 | [Upwards walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) |
 //! | 8 | [Boss enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg" alt="boss_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg) |
 //! | 9 | [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) |
@@ -52,19 +52,19 @@ use bevy::prelude::*;
 /// The kinds of walking enemies
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum EnemyKind {
-    Squid,
+    Floating,
     LavaBall,
     Boss,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 3] = [EnemyKind::Squid, EnemyKind::LavaBall, EnemyKind::Boss];
+    pub const ALL: [EnemyKind; 3] = [EnemyKind::Floating, EnemyKind::LavaBall, EnemyKind::Boss];
 
     /// The tile that marks where an enemy of this kind starts
     #[must_use]
     pub fn tile(self) -> Tile {
         match self {
-            EnemyKind::Squid => Tile::SquidEnemy,
+            EnemyKind::Floating => Tile::FloatingEnemy,
             EnemyKind::LavaBall => Tile::LavaBallEnemy,
             EnemyKind::Boss => Tile::BossEnemy,
         }
@@ -74,7 +74,7 @@ impl EnemyKind {
     #[must_use]
     pub fn name(self) -> &'static str {
         match self {
-            EnemyKind::Squid => "squid_enemy",
+            EnemyKind::Floating => "floating_enemy",
             EnemyKind::LavaBall => "lava_ball_enemy",
             EnemyKind::Boss => "boss_enemy",
         }
@@ -83,10 +83,7 @@ impl EnemyKind {
     /// Can this kind of enemy be jumped on?
     #[must_use]
     pub fn can_be_jumped_on(self) -> bool {
-        !matches!(
-            self,
-            EnemyKind::Squid | EnemyKind::LavaBall | EnemyKind::Boss
-        )
+        !matches!(self, EnemyKind::LavaBall | EnemyKind::Boss)
     }
 
     /// Does this kind of enemy walk on the ground?
@@ -108,12 +105,12 @@ pub enum EnemyState {
 
 /// The walking speed of these enemies, in pixels per second
 pub const ENEMY_SPEED: f32 = 30.0;
-/// How long a squid sinks, then darts, in seconds
-pub const SQUID_SINK_SECONDS: f32 = 1.0;
-pub const SQUID_DART_SECONDS: f32 = 0.5;
-/// The speed of a sinking squid, and of a darting squid, in pixels per second
-pub const SQUID_SINK: Vec2 = Vec2::new(0.0, -30.0);
-pub const SQUID_DART: Vec2 = Vec2::new(60.0, 90.0);
+/// How long a floating enemy sinks, then darts, in seconds
+pub const FLOATING_SINK_SECONDS: f32 = 1.0;
+pub const FLOATING_DART_SECONDS: f32 = 0.5;
+/// The speed of a sinking floating enemy, and of a darting floating enemy, in pixels per second
+pub const FLOATING_SINK: Vec2 = Vec2::new(0.0, -30.0);
+pub const FLOATING_DART: Vec2 = Vec2::new(60.0, 90.0);
 /// The speed at the start of a jump of a lava ball, in pixels per second
 pub const LAVA_BALL_JUMP: f32 = 500.0;
 /// The time between two jumps of a lava ball, in seconds
@@ -321,7 +318,7 @@ fn move_outlines(
 /// The image of an enemy in a state
 fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
     match (enemy.kind, enemy.state) {
-        (EnemyKind::Squid, _) => assets.squid_enemy.clone(),
+        (EnemyKind::Floating, _) => assets.floating_enemy.clone(),
         (EnemyKind::LavaBall, _) => assets.lava_ball_enemy.clone(),
         (EnemyKind::Boss, _) => assets.boss_enemy.clone(),
     }
@@ -358,7 +355,7 @@ pub const INTRODUCED_ENEMIES: [&str; 9] = [
     "forward_walker",
     "lava_ball_enemy",
     "horizontal_walker",
-    "squid_enemy",
+    "floating_enemy",
     "upwards_walker",
     "boss_enemy",
     "aggressive_walker",
@@ -441,7 +438,7 @@ fn move_enemies(
     }
 }
 
-/// Move a squid, that does not go through the level, or a lava ball, that does
+/// Move a floating enemy, that does not go through the level, or a lava ball, that does
 fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level, seconds: f32) {
     let towards_player = if player.position.x >= body.position.x {
         1.0
@@ -449,16 +446,16 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         -1.0
     };
     enemy.seconds += seconds;
-    if enemy.kind == EnemyKind::Squid {
-        if enemy.seconds >= SQUID_SINK_SECONDS + SQUID_DART_SECONDS {
+    if enemy.kind == EnemyKind::Floating {
+        if enemy.seconds >= FLOATING_SINK_SECONDS + FLOATING_DART_SECONDS {
             enemy.seconds = 0.0;
         }
-        body.velocity = if enemy.seconds < SQUID_SINK_SECONDS {
-            SQUID_SINK
+        body.velocity = if enemy.seconds < FLOATING_SINK_SECONDS {
+            FLOATING_SINK
         } else {
-            Vec2::new(towards_player * SQUID_DART.x, SQUID_DART.y)
+            Vec2::new(towards_player * FLOATING_DART.x, FLOATING_DART.y)
         };
-        // A squid does not go through the level
+        // A floating enemy does not go through the level
         step(body, level, seconds);
     } else {
         if body.position.y <= LAVA_BALL_WAIT_HEIGHT && body.velocity.y <= 0.0 {
@@ -622,12 +619,16 @@ fn enemy_contacts(
 ) {
     for (player_entity, mut player) in &mut players {
         for (entity, body, enemy) in &enemies {
-            let touch = enemy
-                .parts(body)
-                .iter()
-                .map(|part| contact(&player, part))
-                .find(|&touch| touch != Contact::None)
-                .unwrap_or(Contact::None);
+            let touch = if enemy.kind == EnemyKind::Floating {
+                crate::floating::floating_contact(&player, body)
+            } else {
+                enemy
+                    .parts(body)
+                    .iter()
+                    .map(|part| contact(&player, part))
+                    .find(|&touch| touch != Contact::None)
+                    .unwrap_or(Contact::None)
+            };
             if touch == Contact::None {
                 continue;
             }
@@ -722,7 +723,7 @@ mod tests {
             let _ = body;
         }
         // Enemies that fly, float or swim do not have a moving outline
-        for kind in [EnemyKind::Squid, EnemyKind::LavaBall] {
+        for kind in [EnemyKind::Floating, EnemyKind::LavaBall] {
             assert!(!kind.has_moving_outline());
             let mut app = play_with(kind);
             app.update();
@@ -732,19 +733,19 @@ mod tests {
 
     #[test]
     fn walking_into_an_enemy_hurts_the_player() {
-        let mut app = play_with(EnemyKind::Squid);
+        let mut app = play_with(EnemyKind::Boss);
         walk_into_enemy(&mut app);
         assert!(died(&app));
     }
 
-    /// Tests R9.15: a `squid_enemy` sinks slowly, then darts up towards the player
+    /// Tests R9.15: a `floating_enemy` sinks slowly, then darts up towards the player
     #[test]
-    fn a_squid_sinks_and_darts_and_cannot_be_jumped_on() {
-        // A squid high in the air
+    fn a_floating_enemy_sinks_and_darts_and_cannot_be_jumped_on() {
+        // A floating enemy high in the air
         let mut level = flat_level();
-        level.set_tile(6, 8, Tile::SquidEnemy);
+        level.set_tile(6, 8, Tile::FloatingEnemy);
         let mut app = test_app();
-        let path = temp_level_path("squid");
+        let path = temp_level_path("floating_enemy");
         level.save(&path).unwrap();
         app.insert_resource(LevelPath(path));
         go_to(&mut app, AppState::Playing);
@@ -824,6 +825,97 @@ mod tests {
         set_player(&mut app, body.position, Vec2::ZERO);
         app.update();
         assert_eq!(count::<Enemy>(&mut app), 1);
+    }
+
+    #[test]
+    fn enemies_far_away_from_the_player_do_not_move() {
+        let mut level = flat_level();
+        level.set_tile(38, 8, Tile::FloatingEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("far_away");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        let start = enemy(&mut app).1.position;
+        for _ in 0..10 {
+            app.update();
+        }
+        assert_eq!(enemy(&mut app).1.position, start);
+    }
+
+    #[test]
+    fn jumping_on_a_floating_enemy_where_it_has_no_spike_kills_it() {
+        let mut level = flat_level();
+        level.set_tile(6, 8, Tile::FloatingEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("floating_stomp");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        // Falling on its top right compartment, which has no spike
+        let (_, body) = enemy(&mut app);
+        set_player(
+            &mut app,
+            body.position + Vec2::new(12.0, 11.0),
+            Vec2::new(0.0, -100.0),
+        );
+        app.update();
+        assert!(!died(&app));
+        assert_eq!(count::<Enemy>(&mut app), 0);
+        assert!(player_velocity(&mut app).y > 0.0);
+    }
+
+    fn player_velocity(app: &mut App) -> Vec2 {
+        app.world_mut()
+            .query_filtered::<&Body, With<Player>>()
+            .single(app.world())
+            .unwrap()
+            .velocity
+    }
+
+    #[test]
+    fn thrown_fire_hurts_the_player_and_is_gone_far_away() {
+        let mut app = play_with(EnemyKind::Boss);
+        let player = app
+            .world_mut()
+            .query_filtered::<&Body, With<Player>>()
+            .single(app.world())
+            .unwrap()
+            .position;
+        for (position, velocity) in [
+            (player, Vec2::ZERO),
+            (
+                player + Vec2::new(ACTIVATION_DISTANCE + 50.0, 0.0),
+                Vec2::ZERO,
+            ),
+        ] {
+            app.world_mut().spawn((
+                Thrown::BossFire,
+                Body {
+                    position,
+                    velocity,
+                    size: Vec2::new(16.0, 7.0),
+                },
+                Transform::default(),
+            ));
+        }
+        app.update();
+        assert!(
+            died(&app)
+                || app
+                    .world_mut()
+                    .query_filtered::<(), With<Hurt>>()
+                    .iter(app.world())
+                    .count()
+                    > 0
+                || app
+                    .world_mut()
+                    .query_filtered::<(), With<crate::game::Invincible>>()
+                    .iter(app.world())
+                    .count()
+                    > 0
+        );
+        assert!(thrown(&mut app).len() <= 2);
     }
 
     /// Let the player not be hurt for a long while

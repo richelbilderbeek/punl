@@ -7,7 +7,7 @@
 //!
 //! The sprites:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/magic_mushroom.svg" alt="magic_mushroom" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/cross.svg" alt="cross" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/extra_life.svg" alt="extra_life" width="48">
 
 use crate::MainCamera;
@@ -20,8 +20,8 @@ use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path, menu_level_p
 use crate::level_start::go_to_level_of;
 use crate::music::Music;
 use crate::physics::{
-    BOUNCE_SPEED, Body, Contact, Controls, MAGIC_MUSHROOM_SPEED, apply_controls, contact,
-    stands_on, step, tile_center, walk_step, walk_step_at,
+    BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, apply_controls, contact, stands_on, step,
+    tile_center, walk_step, walk_step_at,
 };
 use crate::plant_enemy::{PLANT_HEIGHT, PLANT_SHY_DISTANCE, PLANT_WIDTH, PlantEnemy, plants_in};
 use crate::players::Players;
@@ -135,7 +135,7 @@ pub struct Hurt;
 #[derive(Component)]
 pub struct StompSound;
 
-/// Marks the sound played when the player takes a Magic Mushroom and grows
+/// Marks the sound played when the player takes a Cross and gets thick skin
 #[derive(Component)]
 pub struct GrowSound;
 
@@ -147,10 +147,10 @@ pub struct HitSound;
 #[derive(Component, Debug)]
 pub struct Invincible(pub Timer);
 
-/// A Magic Mushroom: an item that comes out of a question block.
+/// A Cross: an item that comes out of a question block.
 /// When the player touches it, the player gets twice as big
 #[derive(Component, Debug)]
-pub struct MagicMushroom {
+pub struct Cross {
     /// -1.0 for moving left, 1.0 for moving right
     pub direction: f32,
 }
@@ -326,12 +326,12 @@ impl Plugin for GamePlayPlugin {
                         player_controls,
                         trigger_question_blocks_up,
                         move_player,
-                        move_magic_mushrooms,
+                        move_crosses,
                         move_extra_lives,
                         extra_life_contacts,
                         enemy_contacts,
                         hurt_players,
-                        magic_mushroom_contacts,
+                        cross_contacts,
                         check_fall,
                         check_finish,
                     )
@@ -555,7 +555,7 @@ fn spawn_item(commands: &mut Commands, assets: &GameAssets, block: Tile, positio
             spawn_extra_life(commands, assets, position);
         }
         Tile::PowerUpBlock | Tile::PowerUpBlockUp => {
-            spawn_magic_mushroom(commands, assets, position);
+            spawn_cross(commands, assets, position);
         }
         _ => {}
     }
@@ -626,19 +626,19 @@ fn move_player(
     }
 }
 
-/// Spawn a Magic Mushroom, that starts moving to the right
-pub fn spawn_magic_mushroom(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
+/// Spawn a Cross, that starts moving to the right
+pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
     commands.spawn((
         DespawnOnExit(AppState::Playing),
-        MagicMushroom { direction: 1.0 },
+        Cross { direction: 1.0 },
         Track::default(),
         Body::new(position, Vec2::splat(TILE_SIZE)),
-        sprite_of(&assets.magic_mushroom_frames[0]),
+        sprite_of(&assets.cross_frames[0]),
         Transform::from_translation(position.extend(1.5)),
     ));
 }
 
-/// An extra life: an item that moves like a Magic Mushroom, and gives one more life
+/// An extra life: an item that moves like a Cross, and gives one more life
 #[derive(Component)]
 pub struct ExtraLife {
     /// 1.0 when moving to the right, -1.0 when moving to the left
@@ -678,7 +678,7 @@ fn move_plants(
     }
 }
 
-/// Extra lives move like Magic Mushrooms: to the right, turning around at walls, falling down
+/// Extra lives move like Crosses: to the right, turning around at walls, falling down
 fn move_extra_lives(
     mut commands: Commands,
     time: Res<Time>,
@@ -690,7 +690,7 @@ fn move_extra_lives(
         walk_step_at(
             &mut body,
             &mut extra_life.direction,
-            MAGIC_MUSHROOM_SPEED,
+            CROSS_SPEED,
             &level.0,
             delta_seconds,
         );
@@ -725,19 +725,19 @@ fn extra_life_contacts(
     }
 }
 
-/// Magic Mushrooms move, turn around at walls and fall down
-fn move_magic_mushrooms(
+/// Crosses move, turn around at walls and fall down
+fn move_crosses(
     mut commands: Commands,
     time: Res<Time>,
     level: Res<CurrentLevel>,
-    mut magic_mushrooms: Query<(Entity, &mut Body, &mut MagicMushroom), Without<Player>>,
+    mut crosses: Query<(Entity, &mut Body, &mut Cross), Without<Player>>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (entity, mut body, mut magic_mushroom) in &mut magic_mushrooms {
+    for (entity, mut body, mut cross) in &mut crosses {
         walk_step_at(
             &mut body,
-            &mut magic_mushroom.direction,
-            MAGIC_MUSHROOM_SPEED,
+            &mut cross.direction,
+            CROSS_SPEED,
             &level.0,
             delta_seconds,
         );
@@ -747,19 +747,22 @@ fn move_magic_mushrooms(
     }
 }
 
-/// When a small player touches a Magic Mushroom, the player gets twice as big,
-/// and the camera zooms out, so that the player fills as much of the screen as before
-fn magic_mushroom_contacts(
+/// The player has thick skin: its outline is twice as thick.
+/// A player with thick skin that is hit loses its thick skin, instead of dying
+#[derive(Component, Debug)]
+pub struct ThickSkin;
+
+/// When a player without thick skin touches a Cross, the player gets thick skin
+fn cross_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
-    mut players: Query<(&mut Body, &mut Sprite), With<Player>>,
-    magic_mushrooms: Query<(Entity, &Body), (With<MagicMushroom>, Without<Player>)>,
-    mut projections: Query<&mut Projection, With<MainCamera>>,
+    players: Query<(Entity, &Body, Has<ThickSkin>), With<Player>>,
+    crosses: Query<(Entity, &Body), (With<Cross>, Without<Player>)>,
 ) {
-    for (mut player, mut sprite) in &mut players {
-        for (entity, magic_mushroom) in &magic_mushrooms {
-            // A player can only grow once
-            if player.overlaps(magic_mushroom) && player.size.y <= TILE_SIZE {
+    for (player_entity, player, thick_skin) in &players {
+        for (entity, cross) in &crosses {
+            // A player can only get thick skin once
+            if player.overlaps(cross) && !thick_skin {
                 commands.entity(entity).try_despawn();
                 commands.spawn((
                     DespawnOnExit(AppState::Playing),
@@ -767,15 +770,7 @@ fn magic_mushroom_contacts(
                     AudioPlayer::new(assets.grow_sound.clone()),
                     PlaybackSettings::DESPAWN,
                 ));
-                // The player gets twice as tall, and stays as wide
-                player.position.y += player.size.y / 2.0;
-                player.size.y *= 2.0;
-                sprite.custom_size = Some(player.size);
-                for mut projection in &mut projections {
-                    if let Projection::Orthographic(orthographic) = &mut *projection {
-                        orthographic.scale *= 2.0;
-                    }
-                }
+                commands.entity(player_entity).try_insert(ThickSkin);
             }
         }
     }
@@ -862,36 +857,25 @@ pub fn play_sound(commands: &mut Commands, marker: impl Component, sound: &Handl
 }
 
 /// The player touched something that hurts: an invincible player is not hurt,
-/// a big player becomes small again,
-/// and a small player dies. A player that was hurt is invincible for a while
+/// a player with thick skin loses its thick skin,
+/// and a player without thick skin dies. A player that was hurt is invincible for a while
 fn hurt_players(
     mut commands: Commands,
     assets: Res<GameAssets>,
-    mut players: Query<
-        (Entity, &mut Body, &mut Sprite, Has<Invincible>),
-        (With<Player>, With<Hurt>),
-    >,
-    mut projections: Query<&mut Projection, With<MainCamera>>,
+    players: Query<(Entity, Has<Invincible>, Has<ThickSkin>), (With<Player>, With<Hurt>)>,
 ) {
-    for (player_entity, mut player, mut sprite, invincible) in &mut players {
+    for (player_entity, invincible, thick_skin) in &players {
         commands.entity(player_entity).try_remove::<Hurt>();
         if invincible {
             continue;
         }
-        if player.size.y <= TILE_SIZE {
+        if !thick_skin {
             commands.insert_resource(Death::new());
             continue;
         }
-        player.size.y /= 2.0;
-        player.position.y -= player.size.y / 2.0;
-        sprite.custom_size = Some(player.size);
-        for mut projection in &mut projections {
-            if let Projection::Orthographic(orthographic) = &mut *projection {
-                orthographic.scale /= 2.0;
-            }
-        }
         commands
             .entity(player_entity)
+            .try_remove::<ThickSkin>()
             .try_insert(Invincible(Timer::from_seconds(
                 INVINCIBLE_SECONDS,
                 TimerMode::Once,
@@ -1083,23 +1067,25 @@ fn sync_transforms(mut bodies: Query<(&Body, &mut Transform), Changed<Body>>) {
     }
 }
 
-/// The track of the player or a Magic Mushroom turns with its speed:
+/// The track of the player or a Cross turns with its speed:
 /// clockwise when moving to the right, counter-clockwise when moving to the left
 fn drive_track(
     time: Res<Time>,
     assets: Res<GameAssets>,
     players: Res<Players>,
-    mut tracks: Query<(&Body, &mut Track, &mut Sprite, Has<MagicMushroom>)>,
+    mut tracks: Query<(&Body, &mut Track, &mut Sprite, Has<Cross>, Has<ThickSkin>)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     // Player 1 is Yendred, player 2 is Drabk
     let drabk = players.number() == 2;
-    for (body, mut track, mut sprite, is_magic_mushroom) in &mut tracks {
+    for (body, mut track, mut sprite, is_cross, thick_skin) in &mut tracks {
         track.distance += body.velocity.x * delta_seconds;
-        let frames = match (is_magic_mushroom, drabk) {
-            (true, _) => &assets.magic_mushroom_frames,
-            (false, false) => &assets.player_frames,
-            (false, true) => &assets.player_2_frames,
+        let frames = match (is_cross, drabk, thick_skin) {
+            (true, _, _) => &assets.cross_frames,
+            (false, false, false) => &assets.player_frames,
+            (false, true, false) => &assets.player_2_frames,
+            (false, false, true) => &assets.player_thick_frames,
+            (false, true, true) => &assets.player_2_thick_frames,
         };
         sprite.image = frames[track_frame(track.distance)].clone();
     }
@@ -1140,7 +1126,7 @@ fn put_items_in_regular_view(
         Entity,
         (
             Or<(
-                With<MagicMushroom>,
+                With<Cross>,
                 With<ExtraLife>,
                 With<crate::enemies::Enemy>,
                 With<crate::enemies::Thrown>,
@@ -1335,15 +1321,6 @@ mod tests {
         press(&mut app, KeyCode::F1);
         app.update();
         assert!((camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
-        // A big player fills half of the screen too, after debug mode
-        let player = player_body(&mut app);
-        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
-        app.update();
-        press(&mut app, KeyCode::F1);
-        app.update();
-        press(&mut app, KeyCode::F1);
-        app.update();
-        assert!((camera_zoom(&mut app) - 2.0 * DEFAULT_ZOOM).abs() < 0.0001);
     }
 
     #[test]
@@ -1371,7 +1348,7 @@ mod tests {
         press(&mut app, KeyCode::F1);
         app.update();
         let player = player_body(&mut app);
-        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         go_to(&mut app, AppState::Menu);
         go_to(&mut app, AppState::Playing);
@@ -1580,21 +1557,21 @@ mod tests {
             .unwrap()
     }
 
-    fn add_magic_mushroom(app: &mut App, position: Vec2) {
+    fn add_cross(app: &mut App, position: Vec2) {
         let assets = app.world().resource::<GameAssets>().clone();
-        spawn_magic_mushroom(&mut app.world_mut().commands(), &assets, position);
+        spawn_cross(&mut app.world_mut().commands(), &assets, position);
         app.world_mut().flush();
     }
 
-    fn magic_mushroom_body(app: &mut App) -> Body {
+    fn cross_body(app: &mut App) -> Body {
         *app.world_mut()
-            .query_filtered::<&Body, With<MagicMushroom>>()
+            .query_filtered::<&Body, With<Cross>>()
             .single(app.world())
             .unwrap()
     }
 
     #[test]
-    fn bumping_a_power_up_block_makes_a_magic_mushroom() {
+    fn bumping_a_power_up_block_makes_a_cross() {
         let mut level = small_level();
         level.set_tile(2, 9, Tile::PowerUpBlock);
         let mut app = play(&level);
@@ -1604,71 +1581,70 @@ mod tests {
         }
         release(&mut app, KeyCode::Space);
         app.update();
-        // The Magic Mushroom appears under the block, where the player takes it at once
-        assert!(player_body(&mut app).size.y > TILE_SIZE);
+        // The Cross appears under the block, where the player takes it at once
+        assert_eq!(count::<ThickSkin>(&mut app), 1);
         assert_eq!(
             app.world().resource::<CurrentLevel>().0.tile(2, 9),
             Tile::Ground
         );
     }
 
-    /// Tests R8.2: Like the player, the Magic Mushroom is colored in alternating reds, and moves
+    /// Tests R8.2: Like the player, the Cross is colored in alternating reds, and moves
     #[test]
-    fn magic_mushroom_moves_right_and_turns_around_at_a_wall() {
+    fn cross_moves_right_and_turns_around_at_a_wall() {
         let mut level = small_level();
         level.set_tile(20, 12, Tile::Empty);
         level.set_tile(14, 12, Tile::PipeLeft);
         let mut app = play(&level);
-        add_magic_mushroom(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         app.update();
-        assert!(magic_mushroom_body(&mut app).velocity.x > 0.0);
+        assert!(cross_body(&mut app).velocity.x > 0.0);
         for _ in 0..60 {
             app.update();
         }
-        assert!(magic_mushroom_body(&mut app).velocity.x < 0.0);
+        assert!(cross_body(&mut app).velocity.x < 0.0);
     }
 
     #[test]
-    fn magic_mushroom_track_turns_when_it_moves() {
+    fn cross_track_turns_when_it_moves() {
         let mut app = play(&small_level());
-        add_magic_mushroom(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         for _ in 0..5 {
             app.update();
         }
         let mut query = app
             .world_mut()
-            .query_filtered::<(&Track, &Sprite), With<MagicMushroom>>();
+            .query_filtered::<(&Track, &Sprite), With<Cross>>();
         let (track, sprite) = query.single(app.world()).unwrap();
         assert!(track.distance > 0.0);
-        let expected = app.world().resource::<GameAssets>().magic_mushroom_frames
-            [track_frame(track.distance)]
-        .clone();
+        let expected =
+            app.world().resource::<GameAssets>().cross_frames[track_frame(track.distance)].clone();
         assert_eq!(sprite.image, expected);
     }
 
     #[test]
-    fn a_player_grows_only_once() {
+    fn a_player_gets_thick_skin_only_once() {
         let mut app = play(&small_level());
         let player = player_body(&mut app);
-        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         let big = player_body(&mut app);
-        add_magic_mushroom(&mut app, big.position + Vec2::new(4.0, 0.0));
+        add_cross(&mut app, big.position + Vec2::new(4.0, 0.0));
         app.update();
-        // Nothing happens: the player stays as big, the Magic Mushroom stays
+        // Nothing happens: the player stays as big, the Cross stays
         assert_eq!(player_body(&mut app).size, big.size);
-        assert_eq!(count::<MagicMushroom>(&mut app), 1);
+        assert_eq!(count::<Cross>(&mut app), 1);
         assert_eq!(count::<GrowSound>(&mut app), 1);
     }
 
-    /// Let the player jump into the block at column 2, row 8 or 9, as a big player if `big`
+    /// Let the player jump into the block at column 2, row 8 or 9, as a player with thick skin if `big`
     fn bump(tile: Tile, row: usize, big: bool) -> App {
         let mut level = small_level();
         level.set_tile(2, row, tile);
         let mut app = play(&level);
         if big {
             let player = player_body(&mut app);
-            add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
+            add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
             app.update();
         }
         hold(&mut app, KeyCode::Space);
@@ -1769,10 +1745,10 @@ mod tests {
     #[test]
     fn bumping_a_question_block_only_makes_it_a_ground_block() {
         let mut app = bump(Tile::Question, 9, false);
-        assert_eq!(count::<MagicMushroom>(&mut app), 0);
+        assert_eq!(count::<Cross>(&mut app), 0);
         // Bumping a ground block does nothing
         let mut app = bump(Tile::Ground, 9, false);
-        assert_eq!(count::<MagicMushroom>(&mut app), 0);
+        assert_eq!(count::<Cross>(&mut app), 0);
         assert_eq!(count::<ExtraLife>(&mut app), 0);
     }
 
@@ -1839,7 +1815,7 @@ mod tests {
         let mut app = stand_on(Tile::PowerUpBlockUp);
         press(&mut app, KeyCode::ArrowDown);
         app.update();
-        assert!(player_body(&mut app).size.y > TILE_SIZE);
+        assert_eq!(count::<ThickSkin>(&mut app), 1);
         let mut app = stand_on(Tile::ExtraLifeBlockUp);
         press(&mut app, KeyCode::ArrowDown);
         app.update();
@@ -1847,16 +1823,16 @@ mod tests {
         // Pressing Down elsewhere does nothing
         let mut app = play(&small_level());
         press(&mut app, KeyCode::ArrowDown);
-        assert!(player_body(&mut app).size.y <= TILE_SIZE);
+        assert_eq!(count::<ThickSkin>(&mut app), 0);
     }
 
-    /// Tests R7.2.2: create a Magic Mushroom
+    /// Tests R7.2.2: create a Cross
     #[test]
-    fn a_small_player_bumping_a_power_up_block_makes_a_magic_mushroom() {
+    fn a_small_player_bumping_a_power_up_block_makes_a_cross() {
         // The item appears under the block, where the player takes it at once
         let mut app = bump(Tile::PowerUpBlock, 9, false);
         app.update();
-        assert!(player_body(&mut app).size.y > TILE_SIZE);
+        assert_eq!(count::<ThickSkin>(&mut app), 1);
     }
 
     /// Tests R7.2.3: create an extra life
@@ -1876,9 +1852,9 @@ mod tests {
         app.world_mut().flush();
     }
 
-    /// Tests R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Magic Mushroom
+    /// Tests R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Cross
     #[test]
-    fn an_extra_life_moves_like_a_magic_mushroom() {
+    fn an_extra_life_moves_like_a_cross() {
         let mut level = small_level();
         level.set_tile(20, 12, Tile::Empty);
         level.set_tile(14, 12, Tile::PipeLeft);
@@ -1933,7 +1909,7 @@ mod tests {
             Vec2::new(100.0, 100.0),
         );
         app.world_mut().flush();
-        add_magic_mushroom(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
+        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         add_extra_life(&mut app, Vec2::new(12.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         app.update();
         let root = app
@@ -1943,35 +1919,51 @@ mod tests {
             .unwrap();
         let mut query = app
             .world_mut()
-            .query_filtered::<&ChildOf, Or<(With<MagicMushroom>, With<ExtraLife>)>>();
+            .query_filtered::<&ChildOf, Or<(With<Cross>, With<ExtraLife>)>>();
         let parents: Vec<Entity> = query.iter(app.world()).map(ChildOf::parent).collect();
         assert_eq!(parents, vec![root, root, root]);
     }
 
     #[test]
-    fn magic_mushrooms_fall_into_pits() {
+    fn crosses_fall_into_pits() {
         let mut app = play(&small_level());
-        add_magic_mushroom(&mut app, Vec2::new(30.5 * TILE_SIZE, DEATH_HEIGHT - 1.0));
+        add_cross(&mut app, Vec2::new(30.5 * TILE_SIZE, DEATH_HEIGHT - 1.0));
         app.update();
-        assert_eq!(count::<MagicMushroom>(&mut app), 0);
+        assert_eq!(count::<Cross>(&mut app), 0);
     }
 
-    /// Tests R6.6: When the player touches a Magic Mushroom, the player grows: twice as tall, and equally wide,
+    /// Tests R6.6: When the player touches a Cross, the player gets thick skin:
+    /// its sprite keeps the same size, but its outline is twice as thick
     #[test]
-    fn touching_a_magic_mushroom_makes_the_player_twice_as_tall_and_equally_wide() {
+    fn touching_a_cross_gives_the_player_thick_skin() {
         let mut app = play(&small_level());
         let zoom = camera_zoom(&mut app);
         let player = player_body(&mut app);
-        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
-        assert_eq!(count::<MagicMushroom>(&mut app), 0);
+        assert_eq!(count::<Cross>(&mut app), 0);
         assert_eq!(count::<GrowSound>(&mut app), 1);
-        let tall = Vec2::new(player.size.x, 2.0 * player.size.y);
-        assert_eq!(player_body(&mut app).size, tall);
+        assert_eq!(count::<ThickSkin>(&mut app), 1);
+        assert_eq!(player_body(&mut app).size, player.size);
         let mut query = app.world_mut().query_filtered::<&Sprite, With<Player>>();
-        assert_eq!(query.single(app.world()).unwrap().custom_size, Some(tall));
-        // The player still fills half of the screen's height
-        assert!((camera_zoom(&mut app) - 2.0 * zoom).abs() < 0.0001);
+        assert_eq!(
+            query.single(app.world()).unwrap().custom_size,
+            Some(player.size)
+        );
+        assert!((camera_zoom(&mut app) - zoom).abs() < 0.0001);
+        // The outline is twice as thick
+        app.update();
+        let image = player_image(&mut app);
+        let assets = app.world().resource::<GameAssets>();
+        assert!(assets.player_thick_frames.contains(&image));
+        assert!(
+            crate::assets::thick_svg(crate::assets::PLAYER_SVG).contains("stroke-width=\"1.5\"")
+        );
+        // A player can only get thick skin once
+        let position = player_body(&mut app).position;
+        add_cross(&mut app, position);
+        app.update();
+        assert_eq!(count::<GrowSound>(&mut app), 1);
     }
 
     fn walk(app: &mut App, key: KeyCode, updates: usize) {
@@ -2053,6 +2045,20 @@ mod tests {
         app.update();
         let frames = app.world().resource::<GameAssets>().player_2_frames.clone();
         assert_eq!(frames.len(), crate::assets::TRACK_FRAMES);
+        assert!(frames.contains(&player_image(&mut app)));
+        // Drabk with thick skin
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        app.world_mut().entity_mut(player).insert(ThickSkin);
+        app.update();
+        let frames = app
+            .world()
+            .resource::<GameAssets>()
+            .player_2_thick_frames
+            .clone();
         assert!(frames.contains(&player_image(&mut app)));
     }
 
@@ -2241,11 +2247,11 @@ mod tests {
         assert!(!died(&app));
     }
 
-    /// Make the player big, then let it walk into a `walk_enemy`
+    /// Give the player thick skin, then let it walk into a walker enemy
     fn hit_big_player() -> App {
         let mut app = play(&small_level());
         let player = player_body(&mut app);
-        add_magic_mushroom(&mut app, player.position + Vec2::new(4.0, 0.0));
+        add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
         let mut body = player_body(&mut app);
         body.position.x = 20.0 * TILE_SIZE;
@@ -2281,11 +2287,12 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R6.7: When a big player is hit, the player becomes small again
+    /// Tests R6.7: When a player with thick skin is hit, the player loses its thick skin
     #[test]
-    fn hit_big_player_becomes_small_and_invincible() {
+    fn hit_player_with_thick_skin_loses_it_and_is_invincible() {
         let mut app = hit_big_player();
         assert!(!died(&app));
+        assert_eq!(count::<ThickSkin>(&mut app), 0);
         assert_eq!(player_body(&mut app).size, Vec2::splat(TILE_SIZE));
         assert!(invincible(&mut app));
         assert_eq!(count::<HitSound>(&mut app), 1);

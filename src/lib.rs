@@ -15,6 +15,7 @@ pub mod controls;
 pub mod debug;
 pub mod enemies;
 pub mod enemy_sounds;
+pub mod floating;
 pub mod game;
 pub mod game_over;
 pub mod game_won;
