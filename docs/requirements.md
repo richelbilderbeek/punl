@@ -56,7 +56,6 @@ Requirements about the code of the game.
 ## 4. Controls
 
 - [x] R4.1: By default, the arrow keys move and Space jumps
-- [x] R4.2: The player cannot run: the game has no key for running
 - [x] R4.3: Escape goes back to the main menu
 - [x] R4.4: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
@@ -85,7 +84,8 @@ Developer mode is for the developers of the game, to test it.
 ![The Ardean View](screenshots/2026-12-21_screens/ardean_view.png){ width="384" }
 
 - [x] R6.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
-- [x] R6.2: The Ardean View is the only view, unless the 2D view is shown in developer mode
+- [ ] R6.2: The Ardean View is the only view, unless (1) the player uses a flashbang,
+  or (2) the 2D view is shown in developer mode
 - [x] R6.3: The Ardean View is a circle around the character, as big as fits on the screen,
   drawn over the 2D view
 - [x] R6.4: At each angle, the circle shows the color of the outline of the first block
