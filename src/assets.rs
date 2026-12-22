@@ -548,7 +548,8 @@ mod tests {
                 attribute_values(content, "stroke").join(",")
             })
             .collect();
-        assert_eq!(groups.len(), Tile::ALL.len() - 1);
+        // Not empty, and three question blocks of the second kind look as the first one
+        assert_eq!(groups.len(), Tile::ALL.len() - 1 - 3);
     }
 
     /// Tests R7.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,

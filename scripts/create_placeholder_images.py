@@ -81,9 +81,10 @@ TILES.extend(
     (name, color, f'<path class="horizontal" stroke="{color}" stroke-linecap="butt" '
                   f'd="{QUESTION_UP_HORIZONTAL}"/>')
     for name, color in (
+        # All look the same: what is inside is a surprise until opening it
         ("question_up", "#b08800"),
-        ("power_up_block_up", "#b08c00"),
-        ("extra_life_block_up", "#b09000"),
+        ("power_up_block_up", "#b08800"),
+        ("extra_life_block_up", "#b08800"),
     )
 )
 # The walker enemies with spikes
@@ -124,8 +125,8 @@ TILES.extend([
 ])
 # A question block in the ground with a flashbang, triggered by pressing Down on it
 TILES.append(
-    ("flashbang_block_up", "#b09400",
-     f'<path class="horizontal" stroke="#b09400" stroke-linecap="butt" d="{QUESTION_UP_HORIZONTAL}"/>'))
+    ("flashbang_block_up", "#b08800",
+     f'<path class="horizontal" stroke="#b08800" stroke-linecap="butt" d="{QUESTION_UP_HORIZONTAL}"/>'))
 # The bouncing enemies
 TILES.extend(
     (name, OUTLINES[name][0], tile_shapes(name))

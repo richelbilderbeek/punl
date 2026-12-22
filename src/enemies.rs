@@ -395,9 +395,10 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         } else {
             Vec2::new(towards_player * FLOATING_DART.x, FLOATING_DART.y)
         };
-        // A floating enemy does not go through the level
+        // A floating enemy does not go through the level, nor through the invisible wall at its left
         let before = body.position.y;
         step(body, level, seconds);
+        body.position.x = body.position.x.max(body.size.x / 2.0);
         // It always has at least 1 empty block under it
         let mut below = *body;
         below.position.y -= TILE_SIZE;

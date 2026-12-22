@@ -846,6 +846,12 @@ fn move_walk_enemies(
                     delta_seconds,
                 );
             }
+            // An invisible wall at the left of the level: a walker turns around there
+            let left = body.size.x / 2.0;
+            if body.position.x < left {
+                body.position.x = left;
+                walk_enemy.direction = 1.0;
+            }
             // A walker that falls off the level, or into lava, dies
             if body.position.y < DEATH_HEIGHT
                 || crate::physics::touches_tile(&level.0, &body, Tile::Lava)
@@ -2228,8 +2234,8 @@ mod tests {
         assert!(!player_body(&mut app).overlaps(&walker));
     }
 
-    /// Tests R8.3: At the start of a level there is an invisible wall, so that the player cannot
-    /// walk off the level at its left side
+    /// Tests R8.3: At the start of a level there is an invisible wall, so that neither the player
+    /// nor enemies can fall off the level at its left side
     #[test]
     fn the_player_cannot_walk_off_the_left_side_of_the_level() {
         let mut app = play(&small_level());
@@ -2241,6 +2247,27 @@ mod tests {
         assert!(!died(&app));
         let body = player_body(&mut app);
         assert!(body.position.x - body.size.x / 2.0 >= 0.0);
+        // A walker enemy that walks to the left turns around at the invisible wall
+        let mut level = tests_support::flat_level();
+        level.set_tile(3, 12, Tile::WalkEnemy);
+        let mut app = play(&level);
+        tests_support::set_player(
+            &mut app,
+            Vec2::new(12.5 * TILE_SIZE, 2.5 * TILE_SIZE),
+            Vec2::ZERO,
+        );
+        let mut turned = false;
+        for _ in 0..200 {
+            app.update();
+            let (walker, direction) = {
+                let mut query = app.world_mut().query::<(&Body, &WalkEnemy)>();
+                let (body, walker) = query.single(app.world()).unwrap();
+                (*body, walker.direction)
+            };
+            assert!(walker.position.x - walker.size.x / 2.0 >= 0.0);
+            turned |= direction > 0.0;
+        }
+        assert!(turned);
     }
 
     /// Tests R8.2: The player is always in the center of the screen, and can move left and right

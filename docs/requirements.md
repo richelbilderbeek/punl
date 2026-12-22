@@ -125,7 +125,7 @@ Developer mode is for the developers of the game, to test it.
 
 - [x] R8.1: The game is zoomed in so that the player fills half of the screen's height
 - [x] R8.2: The player is always in the center of the screen, and can move left and right
-- [ ] R8.3: At the start of a level there is an invisible wall, so that neither the player nor enemies
+- [x] R8.3: At the start of a level there is an invisible wall, so that neither the player nor enemies
   can fall off the level at its left side
 - [x] R8.4: The outline of the player looks like the continuous track of a tank,
   with long parts of alternating colors. When the player moves to the right,
@@ -173,7 +173,7 @@ Developer mode is for the developers of the game, to test it.
       a simple horizontal dark-yellow line, one block wide.
       The rest of it is in the ground, hidden from the 2D view.
       It always has a regular ground block at its left and at its right
-    - [ ] R9.2.9: all question blocks of the second kind look the same:
+    - [x] R9.2.9: all question blocks of the second kind look the same:
       what is inside a question block is a surprise to the player until opening it
     - [x] R9.2.8: a question block that creates a cross is not opened when the player
       already has thick skin. It can be opened once the player has lost its thick skin
