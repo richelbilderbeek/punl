@@ -337,11 +337,14 @@ impl Enemy {
     }
 }
 
-/// A launcher of bullets, at the tile of a `bullet_enemy`
+/// A launcher of bullets, at a cannon block: the tile of a `bullet_enemy`
+/// (pointing to the left) or a `bullet_enemy_right` (pointing to the right)
 #[derive(Component, Debug, Clone, PartialEq)]
 pub struct Launcher {
     /// The time since the last bullet, in seconds
     pub seconds: f32,
+    /// Where the cannon points to: -1.0 to the left, 1.0 to the right
+    pub direction: f32,
 }
 
 /// The images with a moving outline, of enemies that walk
@@ -568,7 +571,10 @@ pub fn spawn_enemy(
         return commands
             .spawn((
                 DespawnOnExit(AppState::Playing),
-                Launcher { seconds: 0.0 },
+                Launcher {
+                    seconds: 0.0,
+                    direction: -1.0,
+                },
                 Transform::from_translation(position.extend(1.0)),
                 Visibility::Hidden,
             ))
@@ -1025,10 +1031,11 @@ fn launch_bullets(
                 continue;
             }
             launcher.seconds = 0.0;
+            // At the side of the cannon block that it points to, flying in that direction
+            let position = position + Vec2::new(launcher.direction * TILE_SIZE, 0.0);
             let mut enemy = Enemy::new(EnemyKind::Bullet);
             enemy.start = position;
-            // Towards the player
-            enemy.direction = (player.position.x - position.x).signum();
+            enemy.direction = launcher.direction;
             commands.spawn((
                 DespawnOnExit(AppState::Playing),
                 Body::new(position, size(&enemy)),

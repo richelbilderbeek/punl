@@ -104,7 +104,7 @@ class Level:
 
     def to_tmx(self):
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 32
+        tile_count = 33
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -422,11 +422,16 @@ def create_level(number):
 # The tiles of a balloon, that holds a floating block in the air
 BALLOON_TOP, BALLOON_BOTTOM = 31, 32
 
+# A cannon block that points to the right. A bullet_enemy tile is one that points to the left
+BULLET_ENEMY_RIGHT = 33
+
 # The tiles that a player and enemies can stand on, as `Tile::is_solid` in src/level.rs
 SOLID = {
     GROUND, BRICK, QUESTION, HARD_BLOCK, PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT,
     FINISH, POWER_UP_BLOCK, STAR_BLOCK, EXTRA_LIFE_BLOCK,
     ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT,
+    # Cannon blocks
+    BULLET_ENEMY, BULLET_ENEMY_RIGHT,
 }
 
 # The most floating blocks a level has, and the fewest
@@ -610,6 +615,8 @@ def enemies_of(level):
             tile = level.get(column, row)
             if tile in ENEMY_TILES:
                 found[tile].append((column, row))
+            elif tile == BULLET_ENEMY_RIGHT:
+                found[BULLET_ENEMY].append((column, row))
             elif tile == ENEMY_PIPE_TOP_LEFT:
                 found[PLANT].append((column, row))
     return found
@@ -647,7 +654,8 @@ def places_for(level, kind):
             for row in range(1, level.height - 1):
                 below = level.get(column, row + 1)
                 if free(level, column, row) and free(level, column, row - 1) \
-                        and below in SOLID and below != FINISH:
+                        and below in SOLID and below != FINISH \
+                        and (kind != BULLET_ENEMY or cannon_fits(level, column, row)):
                     places.append((column, row))
         elif place == "pit":
             bottom = level.height - 1
@@ -667,6 +675,15 @@ def places_for(level, kind):
                 if level.get(column, row) == PIPE_TOP_LEFT and level.get(column, row + 1) == PIPE_LEFT:
                     places.append((column, row))
     return places
+
+
+def cannon_fits(level, column, row):
+    """A cannon block is a solid block: it stands on flat ground, with room at both sides for
+    its bullets, and not near a floating block, so that the player cannot jump on top of that"""
+    return all(free(level, side, row) and is_solid(level, side, row + 1) for side in (column - 1, column + 1)) \
+        and not any(level.get(near, above - 1) == BALLOON_BOTTOM
+                    for near in range(column - 2, column + 3) for above in range(row - 4, row)
+                    if 0 <= near < level.width and above >= 1)
 
 
 def carve_pit(level, rng):
@@ -731,6 +748,9 @@ def add_enemy(level, kind, rng):
         level.set(column + 1, row, ENEMY_PIPE_TOP_RIGHT)
         level.set(column, row + 1, ENEMY_PIPE_LEFT)
         level.set(column + 1, row + 1, ENEMY_PIPE_RIGHT)
+    elif kind == BULLET_ENEMY:
+        # A cannon block points to the left or to the right
+        level.set(column, row, rng.choice([BULLET_ENEMY, BULLET_ENEMY_RIGHT]))
     else:
         level.set(column, row, kind)
     return True
@@ -767,7 +787,9 @@ def put_enemies(level, number, wanted, kinds, rng):
         for column, row in places[wanted[kind]:]:
             remove_enemy(level, kind, column, row)
     # The enemies that are hardest to place first
-    for kind in sorted(kinds, key=lambda kind: ["pipe", "pit", "sky", "air", "stand"].index(PLACE[kind])):
+    # Cannon blocks need the most room of what stands
+    order = ["pipe", "pit", "sky", "air", "stand"]
+    for kind in sorted(kinds, key=lambda kind: (order.index(PLACE[kind]), kind != BULLET_ENEMY)):
         while len(enemies_of(level)[kind]) < wanted[kind]:
             if not add_enemy(level, kind, rng):
                 raise RuntimeError(f"No room for enemy {kind} in level {number}")

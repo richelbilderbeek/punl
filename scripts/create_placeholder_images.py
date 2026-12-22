@@ -87,6 +87,9 @@ ENEMY_TILES = [
 ]
 
 TILES.extend((name, OUTLINES[name][0], tile_shapes(name)) for name in ENEMY_TILES)
+# The tile of a bullet_enemy is a cannon block that points to the left
+TILES[[name for name, _, _ in TILES].index("bullet_enemy")] = (
+    "bullet_enemy", OUTLINES["bullet_enemy"][0], segments("cannon_left"))
 
 # A balloon, that holds a block in the air, is two tiles: its top half and its bottom half,
 # with the rope. Each tile shows its half of the balloon sprite. The bottom half has the lighter color
@@ -94,6 +97,8 @@ TILES.extend([
     ("balloon_top", OUTLINES["balloon"][0], segments("balloon")),
     ("balloon_bottom", OUTLINES["balloon"][1], segments("balloon", 1.0, (0.0, -16.0))),
 ])
+# A cannon block that points to the right, in the lighter color of a bullet_enemy
+TILES.append(("bullet_enemy_right", OUTLINES["bullet_enemy"][1], segments("cannon_right")))
 
 
 # In level design, with Tiled, tiles show what they will be in the game:

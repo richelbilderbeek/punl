@@ -513,7 +513,28 @@ pub fn spawn_level(
             .entity(enemy)
             .try_insert((ChildOf(regular_view), DespawnOnExit(state)));
     }
+    // A cannon block that points to the right
+    for (column, row) in level.find(Tile::BulletEnemyRight) {
+        let launcher = spawn_enemy(
+            commands,
+            assets,
+            EnemyKind::Bullet,
+            tile_center(&level, column, row),
+        );
+        commands.entity(launcher).try_insert((
+            crate::enemies::Launcher {
+                seconds: 0.0,
+                direction: 1.0,
+            },
+            ChildOf(regular_view),
+            DespawnOnExit(state),
+        ));
+    }
+    // The tiles of enemies are gone, apart from cannon blocks, which are solid blocks
     for kind in EnemyKind::ALL {
+        if kind == EnemyKind::Bullet {
+            continue;
+        }
         for (column, row) in level.find(kind.tile()) {
             level.set_tile(column, row, Tile::Empty);
         }

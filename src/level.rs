@@ -160,6 +160,8 @@ impl Tile {
                 | Tile::EnemyPipeTopRight
                 | Tile::EnemyPipeLeft
                 | Tile::EnemyPipeRight
+                | Tile::BulletEnemy
+                | Tile::BulletEnemyRight
         )
     }
 
@@ -761,7 +763,15 @@ mod tests {
         let level = Level::load(level_path(number)).unwrap();
         ENEMY_ORDER
             .iter()
-            .map(|tile| level.find(*tile).len())
+            .map(|tile| {
+                // A cannon block points to the left or to the right
+                level.find(*tile).len()
+                    + if *tile == Tile::BulletEnemy {
+                        level.find(Tile::BulletEnemyRight).len()
+                    } else {
+                        0
+                    }
+            })
             .collect()
     }
 

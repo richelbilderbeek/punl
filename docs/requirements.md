@@ -353,10 +353,10 @@ Table 1: which enemies are introduced at which level
 - [x] R9.21: the tile of a bullet_enemy is a launcher, a cannon block, that shoots bullets
   every few seconds. A bullet flies straight, and can be jumped on
     - [x] R9.21.1: a bullet_enemy has bright colors, so that it can be seen on the black background
-    - [ ] R9.21.2: there are two kinds of cannon blocks: one that points to the left,
+    - [x] R9.21.2: there are two kinds of cannon blocks: one that points to the left,
       the tile `bullet_enemy`, and one that points to the right, the tile `bullet_enemy_right`.
       A cannon block is a solid block, that looks like a cannon
-    - [ ] R9.21.3: a bullet_enemy appears at the side of the cannon block that it points to,
+    - [x] R9.21.3: a bullet_enemy appears at the side of the cannon block that it points to,
       and flies in that direction
 
 ### lava_ball_enemy

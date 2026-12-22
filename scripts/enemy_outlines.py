@@ -130,8 +130,15 @@ OUTLINES.update({
         "C4.5 19.5 1 15 1 9.5 C1 4.5 3.5 1 8 1 Z",
         False),
 })
+# Cannon blocks, that shoot bullet_enemies: a block with a barrel, pointing left or right
+OUTLINES.update({
+    "cannon_left": ("#0080b0", "#00b0e0", 16, 16,
+        "M1 5 L7 5 L7 2 L15 2 L15 15 L7 15 L7 11 L1 11 Z", False),
+    "cannon_right": ("#0080b0", "#00b0e0", 16, 16,
+        "M15 5 L9 5 L9 2 L1 2 L1 15 L9 15 L9 11 L15 11 Z", False),
+})
 # What is drawn only as a tile, not as a sprite of its own
-TILE_ONLY = ["player_start"]
+TILE_ONLY = ["player_start", "cannon_left", "cannon_right"]
 
 
 def solid_svg(name, fill):
