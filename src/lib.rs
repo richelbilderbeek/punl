@@ -32,6 +32,7 @@ pub mod physics;
 pub mod plant_enemy;
 pub mod players;
 pub mod requirements;
+pub mod spikes;
 pub mod svg;
 #[cfg(test)]
 pub mod test_utils;
@@ -66,6 +67,7 @@ impl Plugin for GamePlugin {
                 bounce::BouncePlugin,
                 enemy_sounds::EnemySoundsPlugin,
                 flashbang::FlashbangPlugin,
+                spikes::SpikesPlugin,
             ))
             .init_asset_loader::<svg::SvgLoader>()
             .add_systems(Startup, (spawn_camera, assets::load_assets));

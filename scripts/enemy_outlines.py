@@ -58,6 +58,11 @@ OUTLINES.update({
         "M5 4 L5 2.5 L7 1 L9 1 L10 2.5 L13 3.5 L12.5 5 L11 4.5 L11 14 Q11 15 10 15 L6 15 "
         "Q5 15 5 14 Z",
         False),
+    # A spike, that extrudes from a compartment of an enemy, pointing up, down, left or right
+    "spike_up": ("#c01010", "#ff5050", 16, 16, "M3 15 L8 1 L13 15 Z", False),
+    "spike_down": ("#c01010", "#ff5050", 16, 16, "M3 1 L13 1 L8 15 Z", False),
+    "spike_left": ("#c01010", "#ff5050", 16, 16, "M15 3 L15 13 L1 8 Z", False),
+    "spike_right": ("#c01010", "#ff5050", 16, 16, "M1 3 L15 8 L1 13 Z", False),
     "extra_life": ("#20a020", "#60e060", 16, 16,
         "M8 4 Q10 0.5 13 1.5 Q16 3 14.5 7 L8 14.5 L1.5 7 Q0 3 3 1.5 Q6 0.5 8 4 Z",
         False),

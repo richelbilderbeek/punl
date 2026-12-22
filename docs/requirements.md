@@ -262,6 +262,9 @@ Developer mode is for the developers of the game, to test it.
       When both are equally strong, the walker going down (towards the edges of the continent,
       where it is lower) lies down, as the walker going up already has the tougher walk.
       When the other has passed, the walker that lay down stands up again
+    - [x] R11.5.3: whenever a compartment with a spike is touched by the player, for 500 ms,
+      a spike is drawn that extrudes from that compartment. This is one of the few exceptions
+      where sprites may overlap: when the player and a spike overlap, it is clear that the player is hurt
 - [x] R11.6: Each level introduces one or more new types of enemy, as in Table 1.
   Levels 1 to 4 introduce one new type, levels 5 and 6 introduce two new types
   and levels 7 to 9 introduce three new types: a walker enemy, a floating enemy

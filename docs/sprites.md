@@ -48,3 +48,4 @@ For this page, each tile is put in a file of its own.
 | [![extra_life_block](sprites/tiles/extra_life_block.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset.svg) | [`extra_life_block.svg`](sprites/tiles/extra_life_block.svg) | [![extra_life_block in level design](sprites/design_tiles/extra_life_block.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset_design.svg) | A tile in `tileset.svg`. An extra life block: looks like a question block, and gives an extra life |
 
 </div>
+| [![spike_up](sprites/spike_up.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/spike_up.svg) | [`spike_up.svg`](sprites/spike_up.svg) | | A spike, that extrudes from a compartment of an enemy for 500 ms when it stabs the player. There are also `spike_down.svg`, `spike_left.svg` and `spike_right.svg` |

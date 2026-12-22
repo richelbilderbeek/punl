@@ -1,0 +1,215 @@
+//! The spikes of enemies: whenever a compartment with a spike is touched by the player,
+//! for 500 ms, a spike is drawn that extrudes from that compartment.
+//! This is one of the few exceptions where sprites may overlap:
+//! when the player and a spike overlap, it is clear that the player is hurt.
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/spike_up.svg" alt="spike_up" width="48">
+
+use crate::app_state::AppState;
+use crate::physics::Body;
+use bevy::prelude::*;
+
+/// How long a spike is drawn, in seconds
+pub const SPIKE_SECONDS: f32 = 0.5;
+
+/// Where a spike points to
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SpikeDirection {
+    Up,
+    Down,
+    Left,
+    Right,
+}
+
+impl SpikeDirection {
+    /// The direction from an enemy to the player that touches it: the side of the enemy
+    /// that the player touches
+    #[must_use]
+    pub fn towards(enemy: &Body, player: &Body) -> SpikeDirection {
+        let offset = (player.position - enemy.position) / (enemy.size + player.size);
+        if offset.x.abs() > offset.y.abs() {
+            if offset.x > 0.0 {
+                SpikeDirection::Right
+            } else {
+                SpikeDirection::Left
+            }
+        } else if offset.y > 0.0 {
+            SpikeDirection::Up
+        } else {
+            SpikeDirection::Down
+        }
+    }
+
+    /// The name of the image of a spike that points this way
+    #[must_use]
+    pub fn name(self) -> &'static str {
+        match self {
+            SpikeDirection::Up => "spike_up",
+            SpikeDirection::Down => "spike_down",
+            SpikeDirection::Left => "spike_left",
+            SpikeDirection::Right => "spike_right",
+        }
+    }
+
+    /// One block in this direction
+    #[must_use]
+    pub fn unit(self) -> Vec2 {
+        match self {
+            SpikeDirection::Up => Vec2::Y,
+            SpikeDirection::Down => -Vec2::Y,
+            SpikeDirection::Left => -Vec2::X,
+            SpikeDirection::Right => Vec2::X,
+        }
+    }
+}
+
+/// A spike that extrudes from an enemy, and how long it is still drawn, in seconds
+#[derive(Component, Debug)]
+pub struct Spike {
+    pub enemy: Entity,
+    pub direction: SpikeDirection,
+    pub seconds: f32,
+}
+
+pub struct SpikesPlugin;
+
+impl Plugin for SpikesPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(Update, retract_spikes);
+    }
+}
+
+/// Draw a spike that extrudes from an enemy, at the side that the player touches.
+/// A spike that is already drawn there is drawn for another 500 ms
+pub fn spawn_spike(
+    commands: &mut Commands,
+    asset_server: Option<&AssetServer>,
+    spikes: &mut Query<&mut Spike>,
+    enemy_entity: Entity,
+    enemy: &Body,
+    player: &Body,
+) {
+    let direction = SpikeDirection::towards(enemy, player);
+    if let Some(mut spike) = spikes
+        .iter_mut()
+        .find(|spike| spike.enemy == enemy_entity && spike.direction == direction)
+    {
+        spike.seconds = SPIKE_SECONDS;
+        return;
+    }
+    let size = Vec2::splat(crate::level::TILE_SIZE / 2.0);
+    let position =
+        enemy.position + direction.unit() * (enemy.size.dot(direction.unit().abs()) + size.x) / 2.0;
+    let mut spike = commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        Spike {
+            enemy: enemy_entity,
+            direction,
+            seconds: SPIKE_SECONDS,
+        },
+        Body::new(position, size),
+        Transform::from_translation(position.extend(2.5)),
+    ));
+    if let Some(asset_server) = asset_server {
+        spike.insert(Sprite {
+            image: asset_server.load(format!("sprites/{}.svg", direction.name())),
+            custom_size: Some(size),
+            ..default()
+        });
+    }
+}
+
+/// After 500 ms, a spike is gone
+fn retract_spikes(
+    mut commands: Commands,
+    time: Res<Time>,
+    mut spikes: Query<(Entity, &mut Spike)>,
+) {
+    for (entity, mut spike) in &mut spikes {
+        spike.seconds -= time.delta_secs();
+        if spike.seconds <= 0.0 {
+            commands.entity(entity).try_despawn();
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::game::LevelPath;
+    use crate::game::tests_support::{flat_level, set_player};
+    use crate::level::{TILE_SIZE, Tile};
+    use crate::test_utils::*;
+
+    fn spikes(app: &mut App) -> Vec<(SpikeDirection, Body)> {
+        app.world_mut()
+            .query::<(&Spike, &Body)>()
+            .iter(app.world())
+            .map(|(spike, body)| (spike.direction, *body))
+            .collect()
+    }
+
+    /// Tests R11.5.3: whenever a compartment with a spike is touched by the player, for 500 ms,
+    /// a spike is drawn that extrudes from that compartment. This is one of the few exceptions
+    /// where sprites may overlap: when the player and a spike overlap, it is clear that
+    /// the player is hurt
+    #[test]
+    fn touching_a_spike_draws_it_for_500_ms() {
+        // A forward walker, walking to the left, at the left of which is the player
+        let mut level = flat_level();
+        level.set_tile(6, 12, Tile::ForwardWalker);
+        let mut app = test_app();
+        let path = temp_level_path("spike");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        assert!(spikes(&mut app).is_empty());
+        let walker = *app
+            .world_mut()
+            .query_filtered::<&Body, With<crate::game::WalkEnemy>>()
+            .single(app.world())
+            .unwrap();
+        set_player(
+            &mut app,
+            walker.position + Vec2::new(-(TILE_SIZE - 2.0), 4.0),
+            Vec2::ZERO,
+        );
+        app.update();
+        app.update();
+        let shown = spikes(&mut app);
+        assert_eq!(shown.len(), 1);
+        // It extrudes from the front of the walker, towards the player
+        assert_eq!(shown[0].0, SpikeDirection::Left);
+        assert!(shown[0].1.position.x < walker.position.x - walker.size.x / 2.0);
+        // After 500 ms, it is gone
+        for _ in 0..30 {
+            app.update();
+        }
+        assert!(spikes(&mut app).is_empty());
+        // A spike of a floating enemy too, and in every direction
+        let enemy = Body::new(Vec2::ZERO, Vec2::splat(TILE_SIZE));
+        let at = |x: f32, y: f32| Body::new(Vec2::new(x, y), Vec2::splat(TILE_SIZE));
+        assert_eq!(
+            SpikeDirection::towards(&enemy, &at(0.0, 14.0)),
+            SpikeDirection::Up
+        );
+        assert_eq!(
+            SpikeDirection::towards(&enemy, &at(0.0, -14.0)),
+            SpikeDirection::Down
+        );
+        assert_eq!(
+            SpikeDirection::towards(&enemy, &at(14.0, 0.0)),
+            SpikeDirection::Right
+        );
+        for direction in [
+            SpikeDirection::Up,
+            SpikeDirection::Down,
+            SpikeDirection::Left,
+            SpikeDirection::Right,
+        ] {
+            assert!(
+                std::path::Path::new(&format!("assets/sprites/{}.svg", direction.name())).exists()
+            );
+        }
+    }
+}
