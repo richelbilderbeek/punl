@@ -106,7 +106,7 @@ class Level:
 
     def to_tmx(self):
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 33
+        tile_count = 37
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -427,6 +427,9 @@ BALLOON_TOP, BALLOON_BOTTOM = 31, 32
 # A cannon block that points to the right. A bullet_enemy tile is one that points to the left
 BULLET_ENEMY_RIGHT = 33
 
+# The question blocks that the player triggers by pressing Down on them, in the ground
+QUESTION_UP, POWER_UP_BLOCK_UP, STAR_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 34, 35, 36, 37
+
 # The tiles that a player and enemies can stand on, as `Tile::is_solid` in src/level.rs
 SOLID = {
     GROUND, BRICK, QUESTION, HARD_BLOCK, PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT,
@@ -434,6 +437,8 @@ SOLID = {
     ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT,
     # Cannon blocks
     BULLET_ENEMY, BULLET_ENEMY_RIGHT,
+    # Question blocks that the player triggers by pressing Down on them
+    QUESTION_UP, POWER_UP_BLOCK_UP, STAR_BLOCK_UP, EXTRA_LIFE_BLOCK_UP,
 }
 
 # The most floating blocks a level has, and the fewest
@@ -821,6 +826,24 @@ def put_enemies(level, number, wanted, kinds, rng):
                 raise RuntimeError(f"No room for enemy {kind} in level {number}")
 
 
+def put_question_blocks_up(level, rng):
+    """Question blocks that the player triggers by pressing Down on them, in the ground:
+    a power-up block and one other kind"""
+    places = [
+        (column, row)
+        for column in range(level.width) if in_middle(level, column)
+        for row in [ground_below(level, column)] if row is not None and row >= 1
+        if level.get(column, row) in (GROUND, HARD_BLOCK) and not is_solid(level, column, row - 1)
+        and is_solid(level, column, row + 1)
+        and level.get(column - 1, row) in (GROUND, HARD_BLOCK)
+        and level.get(column + 1, row) in (GROUND, HARD_BLOCK)
+    ]
+    rng.shuffle(places)
+    kinds = [POWER_UP_BLOCK_UP, rng.choice([QUESTION_UP, STAR_BLOCK_UP, EXTRA_LIFE_BLOCK_UP])]
+    for (column, row), kind in zip(places, kinds):
+        level.set(column, row, kind)
+
+
 def finish_level(level, number):
     """Make a level follow the rules for blocks and enemies"""
     rng = random.Random(1000 + number)
@@ -833,6 +856,7 @@ def finish_level(level, number):
     put_enemies(level, number, wanted, first, rng)
     float_blocks_on_balloons(level, removed, rng)
     put_enemies(level, number, wanted, [kind for kind in ENEMY_ORDER if kind not in first], rng)
+    put_question_blocks_up(level, rng)
 
 
 # The length of level 1, in blocks, before the finish

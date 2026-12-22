@@ -352,6 +352,7 @@ impl Plugin for GamePlayPlugin {
                 (
                     (
                         player_controls,
+                        trigger_question_blocks_up,
                         move_player,
                         move_magic_mushrooms,
                         move_stars,
@@ -592,6 +593,71 @@ fn player_controls(
     }
 }
 
+/// The item of a question block, at a position.
+/// A big player gets a fire flower from a power-up block, a small player a Magic Mushroom
+fn spawn_item(
+    commands: &mut Commands,
+    assets: &GameAssets,
+    block: Tile,
+    position: Vec2,
+    big: bool,
+) {
+    match block {
+        Tile::StarBlock | Tile::StarBlockUp => spawn_star(commands, assets, position),
+        Tile::ExtraLifeBlock | Tile::ExtraLifeBlockUp => {
+            spawn_extra_life(commands, assets, position);
+        }
+        Tile::PowerUpBlock | Tile::PowerUpBlockUp if big => {
+            spawn_fire_flower(commands, assets, position);
+        }
+        Tile::PowerUpBlock | Tile::PowerUpBlockUp => {
+            spawn_magic_mushroom(commands, assets, position);
+        }
+        _ => {}
+    }
+}
+
+/// A question block of the second kind is triggered by standing on it and pressing Down:
+/// it turns into a regular solid block, and its item appears above it
+fn trigger_question_blocks_up(
+    mut commands: Commands,
+    keys: Res<ButtonInput<KeyCode>>,
+    bindings: Res<KeyBindings>,
+    assets: Res<GameAssets>,
+    mut level: ResMut<CurrentLevel>,
+    players: Query<(&Body, &Player)>,
+) {
+    if !keys.just_pressed(bindings.key(Action::Down)) {
+        return;
+    }
+    for (body, player) in &players {
+        if !player.on_ground {
+            continue;
+        }
+        let column = (body.position.x / TILE_SIZE).floor() as i32;
+        let world_row = ((body.position.y - body.size.y / 2.0 - 0.5) / TILE_SIZE).floor() as i32;
+        let row = level.0.height() as i32 - 1 - world_row;
+        let block = level.0.tile(column, row);
+        if !matches!(
+            block,
+            Tile::QuestionUp | Tile::PowerUpBlockUp | Tile::StarBlockUp | Tile::ExtraLifeBlockUp
+        ) {
+            continue;
+        }
+        level
+            .0
+            .set_tile(column as usize, row as usize, Tile::HardBlock);
+        let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;
+        spawn_item(
+            &mut commands,
+            &assets,
+            block,
+            above,
+            body.size.y > TILE_SIZE,
+        );
+    }
+}
+
 fn move_player(
     mut commands: Commands,
     time: Res<Time>,
@@ -628,16 +694,13 @@ fn move_player(
             .set_tile(column as usize, row as usize, Tile::HardBlock);
         // The item appears under the block, so that the player can reach it
         let under = tile_center(&level.0, column as usize, row as usize) - Vec2::Y * TILE_SIZE;
-        match bumped_tile {
-            Tile::StarBlock => spawn_star(&mut commands, &assets, under),
-            Tile::ExtraLifeBlock => spawn_extra_life(&mut commands, &assets, under),
-            // A big player gets a fire flower, a small player a Magic Mushroom
-            Tile::PowerUpBlock if body.size.y > TILE_SIZE => {
-                spawn_fire_flower(&mut commands, &assets, under);
-            }
-            Tile::PowerUpBlock => spawn_magic_mushroom(&mut commands, &assets, under),
-            _ => {}
-        }
+        spawn_item(
+            &mut commands,
+            &assets,
+            bumped_tile,
+            under,
+            body.size.y > TILE_SIZE,
+        );
     }
 }
 
