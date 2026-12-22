@@ -7,6 +7,7 @@ repo_name = "richelbilderbeek/super_ardean_brothers"
 nav = [
   { "Home" = "index.md" },
   { "How to play" = "how_to_play.md" },
+  { "Arde" = "arde.md" },
   { "Screenshots" = "screenshots.md" },
   { "FAQ" = "faq.md" },
   { "Editing levels" = "editing_levels.md" },
