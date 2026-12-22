@@ -60,7 +60,7 @@ The requirements of these requirements.
   so that the player is half the screen tall.
   This is so wherever debug mode is turned on: in the menu, in the game or elsewhere
 - [x] R3.5: F2 zooms in and F3 zooms out
-- [x] R3.6: F4 skips to the next level directly
+- [ ] R3.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
 - [x] R3.7: Escape goes back to the main menu
 - [x] R3.8: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)

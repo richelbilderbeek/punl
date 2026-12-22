@@ -3007,17 +3007,21 @@ mod tests {
         assert_eq!(player_body(&mut app).position, start);
     }
 
-    /// Tests R3.6: F4 skips to the next level directly
+    /// Tests R3.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
     #[test]
     fn pressing_f4_skips_to_the_next_level_directly() {
         let mut app = play(&small_level());
         app.update();
         press(&mut app, KeyCode::F4);
         app.update();
+        app.update();
         assert!(!cleared(&app));
         assert_eq!(count::<LevelClearedMusic>(&mut app), 0);
-        assert_eq!(state(&app), AppState::LevelStart);
+        assert_eq!(state(&app), AppState::Playing);
         assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(2));
+        // Level 2 is played: it is wider than the small level
+        assert!(app.world().resource::<CurrentLevel>().0.width() > small_level().width());
+        assert_eq!(count::<Player>(&mut app), 1);
     }
 
     #[test]
