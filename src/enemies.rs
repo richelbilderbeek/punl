@@ -611,6 +611,7 @@ impl Plugin for EnemiesPlugin {
                 move_enemies,
                 move_thrown,
                 break_hammers,
+                break_bullets,
                 enemy_contacts,
                 sliding_shells_kill_enemies,
                 show_enemies,
@@ -672,6 +673,11 @@ fn move_enemies(
             }
             if !enemy.kind.walks() {
                 move_flying(&mut enemy, &mut body, player, &level.0, delta_seconds);
+                // A bullet cannot pass blocks: it is destroyed when it hits one
+                if enemy.kind == EnemyKind::Bullet && crate::physics::touches_solid(&level.0, &body)
+                {
+                    commands.entity(entity).try_despawn();
+                }
                 continue;
             }
             let speed = match enemy.state {
@@ -951,6 +957,32 @@ pub struct ThrownBy(pub Entity);
 
 /// The hammers a `hammer_enemy` throws never overlap with other sprites:
 /// when a hammer hits a sprite, the hammer breaks
+/// A bullet is destroyed when it hits another sprite
+fn break_bullets(
+    mut commands: Commands,
+    enemies: Query<(Entity, &Enemy, &Body)>,
+    sprites: Query<
+        (Entity, &Body),
+        Or<(
+            With<Enemy>,
+            With<crate::game::WalkEnemy>,
+            With<crate::game::MagicMushroom>,
+            With<crate::game::ExtraLife>,
+            With<crate::plant_enemy::PlantEnemy>,
+        )>,
+    >,
+) {
+    for (bullet, enemy, body) in &enemies {
+        if enemy.kind == EnemyKind::Bullet
+            && sprites
+                .iter()
+                .any(|(sprite, other)| sprite != bullet && body.overlaps(other))
+        {
+            commands.entity(bullet).try_despawn();
+        }
+    }
+}
+
 fn break_hammers(
     mut commands: Commands,
     hammers: Query<(Entity, &Thrown, &ThrownBy, &Body)>,
@@ -1670,7 +1702,7 @@ mod tests {
         // A bullet that hits another sprite is destroyed, and the sprite stays
         let mut level = flat_level();
         level.set_tile(10, 12, Tile::BulletEnemy);
-        level.set_tile(8, 12, Tile::ShellEnemy);
+        level.set_tile(5, 12, Tile::ShellEnemy);
         let mut app = test_app();
         let path = temp_level_path("bullet_and_shell");
         level.save(&path).unwrap();

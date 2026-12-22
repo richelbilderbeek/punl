@@ -332,7 +332,7 @@ Table 1: which enemies are introduced at which level
       A cannon block is a solid block, that looks like a cannon
     - [x] R9.21.3: a bullet_enemy appears at the side of the cannon block that it points to,
       and flies in that direction
-    - [ ] R9.21.4: a bullet_enemy cannot pass ground blocks or other blocks.
+    - [x] R9.21.4: a bullet_enemy cannot pass ground blocks or other blocks.
       It is destroyed when it hits a block, or another sprite
 
 ### lava_ball_enemy
@@ -370,7 +370,7 @@ Table 1: which enemies are introduced at which level
 
 - [x] R9.25: a cloud_enemy follows the player high in the air,
   and throws spike_enemies, at most 3 at a time. It can be jumped on
-    - [ ] R9.25.1: cloud_enemies cannot pass through each other: they bounce into each other,
+    - [x] R9.25.1: cloud_enemies cannot pass through each other: they bounce into each other,
       as all sprites do
 
 ### boss_enemy

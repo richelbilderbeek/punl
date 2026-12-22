@@ -29,6 +29,8 @@ enum Role {
     Item,
     /// A `fish_enemy`: it bounces back from the sprites it bumps into
     Fish,
+    /// A `cloud_enemy`: it bounces into other clouds
+    Cloud,
     /// Another enemy: items bounce back from it
     Enemy,
 }
@@ -45,6 +47,9 @@ fn role(walk_enemy: bool, enemy: Option<&Enemy>, item: bool) -> Option<Role> {
     if enemy.kind == crate::enemies::EnemyKind::Fish {
         return Some(Role::Fish);
     }
+    if enemy.kind == crate::enemies::EnemyKind::Cloud {
+        return Some(Role::Cloud);
+    }
     Some(
         if enemy.kind.walks() && enemy.state == EnemyState::Walking {
             Role::Walker
@@ -60,7 +65,9 @@ fn role(walk_enemy: bool, enemy: Option<&Enemy>, item: bool) -> Option<Role> {
 /// another enemy none of it
 fn share(role: Role, other: Role) -> f32 {
     match (role, other) {
-        (Role::Walker, Role::Walker | Role::Item) | (Role::Item, Role::Walker) => 0.5,
+        (Role::Walker, Role::Walker | Role::Item)
+        | (Role::Item, Role::Walker)
+        | (Role::Cloud, Role::Cloud) => 0.5,
         (Role::Item, Role::Enemy | Role::Fish) | (Role::Fish, _) => 1.0,
         _ => 0.0,
     }
