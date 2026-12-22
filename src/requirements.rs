@@ -98,6 +98,44 @@ mod tests {
     }
 
     /// The text of a file of the repository
+    /// Tests R1.3: The section headings are numbered successively, starting at 1,
+    /// and the requirements of a section start with the number of their section
+    #[test]
+    fn sections_and_requirements_are_numbered_successively() {
+        let text = read("docs/requirements.md");
+        let mut section = 0;
+        let mut numbers: Vec<usize> = Vec::new();
+        for line in text.lines() {
+            if let Some(heading) = line.strip_prefix("## ") {
+                section += 1;
+                assert!(heading.starts_with(&format!("{section}. ")), "{heading}");
+                numbers.clear();
+                continue;
+            }
+            let trimmed = line.trim_start();
+            let Some(rest) = trimmed
+                .strip_prefix("- [x] R")
+                .or_else(|| trimmed.strip_prefix("- [ ] R"))
+            else {
+                continue;
+            };
+            let parts: Vec<usize> = rest
+                .split(':')
+                .next()
+                .unwrap()
+                .split('.')
+                .map(|part| part.parse().unwrap())
+                .collect();
+            assert_eq!(parts[0], section, "{line}");
+            let depth = parts.len() - 1;
+            numbers.truncate(depth);
+            numbers.resize(depth, 0);
+            numbers[depth - 1] += 1;
+            assert_eq!(&parts[1..], &numbers[..], "{line}");
+        }
+        assert!(text.contains("## 1. Requirements"));
+    }
+
     fn read(path: &str) -> String {
         std::fs::read_to_string(path).unwrap()
     }

@@ -16,6 +16,9 @@ The requirements of these requirements.
   in the section (and `Ra.b.c` for a part of a requirement).
   Each requirement that is done is tested by one minimal test,
   of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...`
+- [ ] R1.3: The section headings are numbered successively, starting at 1, such as '1. Requirements'.
+  The requirements of a section start with the number of their section, such as `R1.`,
+  and are numbered successively, as are their parts
 
 ## General
 
