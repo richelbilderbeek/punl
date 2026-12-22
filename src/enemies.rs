@@ -449,36 +449,33 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         -1.0
     };
     enemy.seconds += seconds;
-    match enemy.kind {
-        EnemyKind::Squid => {
-            if enemy.seconds >= SQUID_SINK_SECONDS + SQUID_DART_SECONDS {
-                enemy.seconds = 0.0;
-            }
-            body.velocity = if enemy.seconds < SQUID_SINK_SECONDS {
-                SQUID_SINK
-            } else {
-                Vec2::new(towards_player * SQUID_DART.x, SQUID_DART.y)
-            };
-            // A squid does not go through the level
-            step(body, level, seconds);
+    if enemy.kind == EnemyKind::Squid {
+        if enemy.seconds >= SQUID_SINK_SECONDS + SQUID_DART_SECONDS {
+            enemy.seconds = 0.0;
         }
-        _ => {
-            if body.position.y <= LAVA_BALL_WAIT_HEIGHT && body.velocity.y <= 0.0 {
-                // Wait under the ground, then jump again
-                body.velocity = Vec2::ZERO;
-                if enemy.seconds >= LAVA_BALL_SECONDS {
-                    enemy.seconds = 0.0;
-                    body.velocity.y = LAVA_BALL_JUMP;
-                } else {
-                    return;
-                }
+        body.velocity = if enemy.seconds < SQUID_SINK_SECONDS {
+            SQUID_SINK
+        } else {
+            Vec2::new(towards_player * SQUID_DART.x, SQUID_DART.y)
+        };
+        // A squid does not go through the level
+        step(body, level, seconds);
+    } else {
+        if body.position.y <= LAVA_BALL_WAIT_HEIGHT && body.velocity.y <= 0.0 {
+            // Wait under the ground, then jump again
+            body.velocity = Vec2::ZERO;
+            if enemy.seconds >= LAVA_BALL_SECONDS {
+                enemy.seconds = 0.0;
+                body.velocity.y = LAVA_BALL_JUMP;
+            } else {
+                return;
             }
-            body.velocity.y += crate::physics::GRAVITY * seconds;
-            body.position += body.velocity * seconds;
-            // It never falls further than where it waits
-            if body.position.y <= LAVA_BALL_WAIT_HEIGHT && body.velocity.y <= 0.0 {
-                body.position = Vec2::new(enemy.start.x, LAVA_BALL_WAIT_HEIGHT);
-            }
+        }
+        body.velocity.y += crate::physics::GRAVITY * seconds;
+        body.position += body.velocity * seconds;
+        // It never falls further than where it waits
+        if body.position.y <= LAVA_BALL_WAIT_HEIGHT && body.velocity.y <= 0.0 {
+            body.position = Vec2::new(enemy.start.x, LAVA_BALL_WAIT_HEIGHT);
         }
     }
 }
@@ -740,17 +737,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    fn enemy_of(app: &mut App, kind: EnemyKind) -> (Enemy, Body) {
-        let (enemy, body) = app
-            .world_mut()
-            .query::<(&Enemy, &Body)>()
-            .iter(app.world())
-            .find(|(enemy, _)| enemy.kind == kind)
-            .unwrap();
-        (enemy.clone(), *body)
-    }
-
-    /// Tests R9.16: a `squid_enemy` sinks slowly, then darts up towards the player
+    /// Tests R9.15: a `squid_enemy` sinks slowly, then darts up towards the player
     #[test]
     fn a_squid_sinks_and_darts_and_cannot_be_jumped_on() {
         // A squid high in the air
@@ -780,17 +767,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// The enemies of a kind, with their bodies
-    fn enemies_of_kind(app: &mut App, kind: EnemyKind) -> Vec<(Enemy, Body)> {
-        app.world_mut()
-            .query::<(&Enemy, &Body)>()
-            .iter(app.world())
-            .filter(|(enemy, _)| enemy.kind == kind)
-            .map(|(enemy, body)| (enemy.clone(), *body))
-            .collect()
-    }
-
-    /// Tests R9.17.1: a `lava_ball_enemy` is always visible: between jumps, it waits
+    /// Tests R9.16.1: a `lava_ball_enemy` is always visible: between jumps, it waits
     /// three blocks under the main ground
     #[test]
     fn a_lava_ball_is_always_visible_and_waits_under_the_ground() {
@@ -813,7 +790,7 @@ mod tests {
         assert!(waited);
     }
 
-    /// Tests R9.17: a `lava_ball_enemy` jumps out of a pit in a city, and falls back
+    /// Tests R9.16: a `lava_ball_enemy` jumps out of a pit in a city, and falls back
     #[test]
     fn a_lava_ball_jumps_and_cannot_be_killed() {
         let mut app = play_with(EnemyKind::LavaBall);
@@ -878,7 +855,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R9.19: a `boss_enemy` is on the bridge at the end of every city. It walks back and forth,
+    /// Tests R9.17: a `boss_enemy` is on the bridge at the end of every city. It walks back and forth,
     #[test]
     fn a_boss_breathes_fire_cannot_be_jumped_on_and_falls_when_the_player_gets_past() {
         let mut app = play_with(EnemyKind::Boss);

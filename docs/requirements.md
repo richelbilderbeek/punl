@@ -299,23 +299,23 @@ Table 1: which enemies are introduced at which level
 
 ![squid_enemy](sprites/squid_enemy.svg){ width="48" }
 
-- [x] R9.16: a squid_enemy sinks slowly, then darts up towards the player.
+- [x] R9.15: a squid_enemy sinks slowly, then darts up towards the player.
   It cannot be jumped on
 
 ### lava_ball_enemy
 
 ![lava_ball_enemy](sprites/lava_ball_enemy.svg){ width="48" }
 
-- [x] R9.17: a lava_ball_enemy jumps out of a pit in a city, and falls back.
+- [x] R9.16: a lava_ball_enemy jumps out of a pit in a city, and falls back.
   It cannot be jumped on or killed
-    - [x] R9.17.1: a lava_ball_enemy is always visible: between jumps, it waits
+    - [x] R9.16.1: a lava_ball_enemy is always visible: between jumps, it waits
       three blocks under the main ground
 
 ### boss_enemy
 
 ![boss_enemy](sprites/boss_enemy.svg){ width="48" } ![boss_fire](sprites/boss_fire.svg){ width="48" }
 
-- [x] R9.19: a boss_enemy is on the bridge at the end of every city. It walks back and forth,
+- [x] R9.17: a boss_enemy is on the bridge at the end of every city. It walks back and forth,
   jumps and breathes fire at the player. It cannot be jumped on or killed.
   When the player gets past it, it falls into the pit below its bridge
 
