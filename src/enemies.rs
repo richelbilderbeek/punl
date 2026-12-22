@@ -603,7 +603,13 @@ mod tests {
         }
         assert!(count > 0);
         // Bobbing, it stays within the three blocks of water around its center
-        assert!(TILE_SIZE + BALAT_SRAR_BOB <= 1.5 * TILE_SIZE);
+        let mut app = play_with(EnemyKind::BalatSrar);
+        let (_, start) = enemy(&mut app);
+        for _ in 0..100 {
+            app.update();
+            let (_, body) = enemy(&mut app);
+            assert!((body.position.y - start.position.y).abs() + TILE_SIZE <= 1.5 * TILE_SIZE);
+        }
     }
 
     /// Tests R9.17: a `lava_ball_enemy` jumps out of the lava of a lower area, and falls back
