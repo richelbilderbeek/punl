@@ -1125,6 +1125,7 @@ fn check_finish(
             level_number.0,
             &mut all_players,
             &mut next_state,
+            AppState::Playing,
         );
         return;
     }
@@ -1166,24 +1167,32 @@ fn wait_after_level_cleared(
 ) {
     if cleared.0.tick(time.delta()).just_finished() {
         commands.remove_resource::<LevelCleared>();
-        go_to_next_level(&mut commands, level_number.0, &mut players, &mut next_state);
+        go_to_next_level(
+            &mut commands,
+            level_number.0,
+            &mut players,
+            &mut next_state,
+            AppState::LevelStart,
+        );
     }
 }
 
 /// This player goes to the next level, and with two players, the other player plays next.
+/// It starts in a state: the 'Start level' screen, or playing at once.
 /// After the last level, the game is won
 fn go_to_next_level(
     commands: &mut Commands,
     level_number: usize,
     players: &mut Players,
     next_state: &mut NextState<AppState>,
+    start: AppState,
 ) {
     if level_number < LEVEL_COUNT {
         let current = players.current;
         players.levels[current] = level_number + 1;
         players.next();
         go_to_level_of(players, commands);
-        next_state.set(AppState::LevelStart);
+        next_state.set(start);
     } else {
         next_state.set(AppState::GameWon);
     }
