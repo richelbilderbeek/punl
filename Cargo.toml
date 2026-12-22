@@ -44,3 +44,5 @@ cast_possible_wrap = "allow"
 [dev-dependencies]
 # For the run-time speed profile of the website, made by examples/profile.rs
 pprof = { version = "0.15", features = ["flamegraph"] }
+# For a test of the volume of the sounds that play, without a sound device
+rodio = { version = "0.22.2", default-features = false }

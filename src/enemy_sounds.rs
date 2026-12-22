@@ -209,5 +209,19 @@ mod tests {
         assert!(far.abs() < f32::EPSILON);
         assert!(near > 0.0);
         assert!(nearer > near);
+        // A sound that plays gets the volume of its enemy
+        let sound = app
+            .world_mut()
+            .spawn((
+                EnemySound {
+                    name: "walk_enemy",
+                    volume: 0.5,
+                },
+                AudioSink::new(rodio::Player::new().0),
+            ))
+            .id();
+        app.update();
+        let sink = app.world().get::<AudioSink>(sound).unwrap();
+        assert!((sink.volume().to_linear() - 0.5).abs() < 0.001);
     }
 }

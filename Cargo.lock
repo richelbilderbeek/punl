@@ -5303,6 +5303,7 @@ dependencies = [
  "getrandom",
  "pprof",
  "resvg",
+ "rodio",
  "tiled",
 ]
 
