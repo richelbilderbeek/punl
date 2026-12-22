@@ -538,6 +538,10 @@ The maps of all levels, from level 1 at the top:
 - [x] R11.11: There is never a floating block above a floating block
 - [x] R11.12: The left side of a gap is never higher than its right side,
   so that players can see the gaps. A gap is a stretch of columns without any blocks
+- [ ] R11.13: The levels used as menu backgrounds follow the same principles of level design
+  as the other levels: no brick blocks and no hard blocks, blocks floating on balloons
+  at the right height, question blocks of the second kind in the ground,
+  and gaps that are never higher at their left side
 
 ## 12. Music and sound
 
