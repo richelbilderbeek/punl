@@ -593,7 +593,8 @@ mod tests {
         }
     }
 
-    /// Tests R11.3: Every level ends with a vertical wall of white finish blocks, at the right
+    /// Tests R11.3: Every level ends with a vertical wall of white finish blocks, at the right,
+    /// one block wide
     #[test]
     fn every_level_ends_with_a_wall_of_finish_blocks_the_player_can_reach() {
         for number in 1..=LEVEL_COUNT {
@@ -606,6 +607,8 @@ mod tests {
             }
             let finish = level.find(Tile::Finish);
             let first = finish.iter().map(|&(column, _)| column).min().unwrap() as i32;
+            // One block wide
+            assert_eq!(first, last, "level {number}");
             // The player can walk up to the wall
             let reached = reachable(&level);
             assert!(
