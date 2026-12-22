@@ -185,4 +185,42 @@ mod tests {
         level.set_tile(6, 11, Tile::Ground);
         assert_eq!(plants_in(&level), vec![(3.5 * TILE_SIZE, 4.0 * TILE_SIZE)]);
     }
+
+    /// Tests R9.13.1: the outline of a `plant_enemy` never overlaps with its surroundings:
+    /// the vertical lines of its block in the ground are at the sides of that block
+    #[test]
+    fn a_plant_does_not_overlap_with_the_lines_of_its_block() {
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        let group = tileset
+            .lines()
+            .find(|line| line.contains(r#"id="plant_enemy""#))
+            .unwrap();
+        let vertical = group
+            .split(r#"class="vertical""#)
+            .nth(1)
+            .unwrap()
+            .split(r#" d=""#)
+            .nth(1)
+            .unwrap()
+            .split('"')
+            .next()
+            .unwrap();
+        let numbers: Vec<f32> = vertical
+            .split(|c: char| c.is_ascii_alphabetic() || c.is_whitespace())
+            .filter(|part| !part.is_empty())
+            .map(|part| part.parse().unwrap())
+            .collect();
+        // The x of every point of the vertical lines is at a side of the block
+        for x in numbers.iter().step_by(2) {
+            assert!(*x <= 1.0 || *x >= 15.0, "{vertical}");
+        }
+        // The plant stays between them
+        let svg = std::fs::read_to_string("assets/sprites/plant_enemy.svg").unwrap();
+        for segment in crate::outline::outline_segments(&svg) {
+            for point in [segment.start, segment.end] {
+                let x = point.x * PLANT_HEIGHT + PLANT_WIDTH / 2.0;
+                assert!(x > 1.25 && x < 14.75, "{x}");
+            }
+        }
+    }
 }
