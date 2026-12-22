@@ -1696,7 +1696,7 @@ mod tests {
         plant.timer = Timer::from_seconds(100.0, TimerMode::Once);
     }
 
-    /// Tests R9.17: a `plant_enemy` is always visible, also when it hides in its pipe
+    /// Tests R9.13: a `plant_enemy` is always visible, also when it hides in its pipe
     #[test]
     fn a_pipe_with_an_enemy_has_a_plant_that_comes_out() {
         let mut app = play(&level_with_a_plant());

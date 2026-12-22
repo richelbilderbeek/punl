@@ -277,14 +277,14 @@ Table 1: which enemies are introduced at which level
 
 ![spike_enemy](sprites/spike_enemy.svg){ width="48" }
 
-- [x] R9.16: a spike_enemy walks, and cannot be jumped on
+- [x] R9.12: a spike_enemy walks, and cannot be jumped on
 
 ### plant_enemy
 
 ![plant_enemy](sprites/plant_enemy.svg){ width="48" }
 
-- [x] R9.17: a plant_enemy is always visible, also when it hides in its pipe
-- [x] R9.18: a plant_enemy lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
+- [x] R9.13: a plant_enemy is always visible, also when it hides in its pipe
+- [x] R9.14: a plant_enemy lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
   rises out of it in 1 second, stays up for 1 second, then goes back.
   It does not come out while the player is next to or on its pipe.
   It cannot be jumped on
@@ -293,39 +293,39 @@ Table 1: which enemies are introduced at which level
 
 ![fish_enemy](sprites/fish_enemy.svg){ width="48" }
 
-- [x] R9.19: a fish_enemy leaps out from below in an arc, again and again,
+- [x] R9.15: a fish_enemy leaps out from below in an arc, again and again,
   for example from under the bridges. It can be jumped on
 
 ### squid_enemy
 
 ![squid_enemy](sprites/squid_enemy.svg){ width="48" }
 
-- [x] R9.20: a squid_enemy sinks slowly, then darts up towards the player.
+- [x] R9.16: a squid_enemy sinks slowly, then darts up towards the player.
   It cannot be jumped on
 
 ### lava_ball_enemy
 
 ![lava_ball_enemy](sprites/lava_ball_enemy.svg){ width="48" }
 
-- [x] R9.22: a lava_ball_enemy jumps out of a pit in a city, and falls back.
+- [x] R9.17: a lava_ball_enemy jumps out of a pit in a city, and falls back.
   It cannot be jumped on or killed
-    - [x] R9.22.1: a lava_ball_enemy is always visible: between jumps, it waits
+    - [x] R9.17.1: a lava_ball_enemy is always visible: between jumps, it waits
       three blocks under the main ground
 
 ### cloud_enemy
 
 ![cloud_enemy](sprites/cloud_enemy.svg){ width="48" }
 
-- [x] R9.25: a cloud_enemy follows the player high in the air,
+- [x] R9.18: a cloud_enemy follows the player high in the air,
   and throws spike_enemies, at most 3 at a time. It can be jumped on
-    - [x] R9.25.1: cloud_enemies cannot pass through each other: they bounce into each other,
+    - [x] R9.18.1: cloud_enemies cannot pass through each other: they bounce into each other,
       as all sprites do
 
 ### boss_enemy
 
 ![boss_enemy](sprites/boss_enemy.svg){ width="48" } ![boss_fire](sprites/boss_fire.svg){ width="48" }
 
-- [x] R9.26: a boss_enemy is on the bridge at the end of every city. It walks back and forth,
+- [x] R9.19: a boss_enemy is on the bridge at the end of every city. It walks back and forth,
   jumps and breathes fire at the player. It cannot be jumped on or killed.
   When the player gets past it, it falls into the pit below its bridge
 

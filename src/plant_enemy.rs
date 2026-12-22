@@ -142,7 +142,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.18: a `plant_enemy` lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
+    /// Tests R9.14: a `plant_enemy` lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
     #[test]
     fn a_plant_hides_rises_stays_up_and_goes_back() {
         let mut plant = PlantEnemy::new(100.0);

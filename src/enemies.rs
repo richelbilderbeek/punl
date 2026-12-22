@@ -881,7 +881,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.16: a `spike_enemy` walks, and cannot be jumped on
+    /// Tests R9.12: a `spike_enemy` walks, and cannot be jumped on
     #[test]
     fn jumping_on_a_spike_enemy_hurts_the_player() {
         let mut app = play_with(EnemyKind::Spike);
@@ -907,7 +907,7 @@ mod tests {
         (enemy.clone(), *body)
     }
 
-    /// Tests R9.19: a `fish_enemy` leaps out from below in an arc, again and again,
+    /// Tests R9.15: a `fish_enemy` leaps out from below in an arc, again and again,
     #[test]
     fn a_fish_leaps_in_an_arc_and_comes_back() {
         let mut app = fish_in_a_pit("fish", &[]);
@@ -1004,7 +1004,7 @@ mod tests {
         assert!(fish.velocity.x > 0.0);
     }
 
-    /// Tests R9.20: a `squid_enemy` sinks slowly, then darts up towards the player
+    /// Tests R9.16: a `squid_enemy` sinks slowly, then darts up towards the player
     #[test]
     fn a_squid_sinks_and_darts_and_cannot_be_jumped_on() {
         // A squid high in the air
@@ -1044,7 +1044,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R9.25.1: `cloud_enemies` cannot pass through each other: they bounce into each other
+    /// Tests R9.18.1: `cloud_enemies` cannot pass through each other: they bounce into each other
     #[test]
     fn clouds_bounce_into_each_other() {
         let mut level = flat_level();
@@ -1065,7 +1065,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.22.1: a `lava_ball_enemy` is always visible: between jumps, it waits
+    /// Tests R9.17.1: a `lava_ball_enemy` is always visible: between jumps, it waits
     /// three blocks under the main ground
     #[test]
     fn a_lava_ball_is_always_visible_and_waits_under_the_ground() {
@@ -1088,7 +1088,7 @@ mod tests {
         assert!(waited);
     }
 
-    /// Tests R9.22: a `lava_ball_enemy` jumps out of a pit in a city, and falls back
+    /// Tests R9.17: a `lava_ball_enemy` jumps out of a pit in a city, and falls back
     #[test]
     fn a_lava_ball_jumps_and_cannot_be_killed() {
         let mut app = play_with(EnemyKind::LavaBall);
@@ -1153,7 +1153,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R9.25: a `cloud_enemy` follows the player high in the air,
+    /// Tests R9.18: a `cloud_enemy` follows the player high in the air,
     #[test]
     fn a_cloud_enemy_follows_the_player_and_throws_at_most_3_spike_enemies() {
         let mut level = flat_level();
@@ -1201,7 +1201,7 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 0);
     }
 
-    /// Tests R9.26: a `boss_enemy` is on the bridge at the end of every city. It walks back and forth,
+    /// Tests R9.19: a `boss_enemy` is on the bridge at the end of every city. It walks back and forth,
     #[test]
     fn a_boss_breathes_fire_cannot_be_jumped_on_and_falls_when_the_player_gets_past() {
         let mut app = play_with(EnemyKind::Boss);
