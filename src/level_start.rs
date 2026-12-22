@@ -451,12 +451,16 @@ mod tests {
         for (level, sprites) in [
             (1, vec!["sprites/harmless_walker.svg"]),
             (2, vec!["sprites/plant_enemy.svg"]),
-            (5, vec!["sprites/balat_srar.svg"]),
+            (
+                5,
+                vec!["sprites/balat_srar.svg", "sprites/harmless_bouncer.svg"],
+            ),
             (
                 9,
                 vec![
                     "sprites/aggressive_walker.svg",
                     "sprites/aggressive_floater.svg",
+                    "sprites/aggressive_bouncer.svg",
                 ],
             ),
         ] {
@@ -476,8 +480,8 @@ mod tests {
                 assert_ne!(node.right, Val::Auto);
             }
             // Next to each other
-            if shown.len() == 2 {
-                assert_ne!(shown[0].1.right, shown[1].1.right);
+            for pair in shown.windows(2) {
+                assert_ne!(pair[0].1.right, pair[1].1.right);
             }
         }
     }

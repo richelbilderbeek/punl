@@ -4,6 +4,7 @@ Ardean
 Ardeans
 Balat
 Bevy
+Bouncer
 CI
 Clippy
 Dahl
@@ -37,6 +38,8 @@ apt
 ardean
 balat
 blocky
+bouncer
+bouncers
 cargo
 com
 crate

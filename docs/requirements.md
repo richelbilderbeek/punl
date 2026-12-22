@@ -227,7 +227,7 @@ The requirements of these requirements.
 - [x] R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
   counter-clockwise when it goes left
-- [x] R9.4: There are 12 enemies, of which some are based on the enemies of a famous platform game.
+- [x] R9.4: There are 17 enemies, of which some are based on the enemies of a famous platform game.
   There is no shell_enemy, beetle_enemy, flying_shell_enemy, hammer_enemy,
   bullet_enemy (nor its cannon blocks), fire_bar_enemy, spike_enemy, fish_enemy, cloud_enemy,
   boss_enemy or lava_ball_enemy.
@@ -242,19 +242,21 @@ The requirements of these requirements.
       When both are equally strong, the walker going down (towards the edges of the continent,
       where it is lower) lies down, as the walker going up already has the tougher walk.
       When the other has passed, the walker that lay down stands up again
-- [x] R9.6: Each level introduces one or two new types of enemy, as in Table 1.
-  Levels 1 to 6 introduce one new type, levels 7 to 9 introduce two new types:
-  a walker enemy and a floating enemy.
+- [x] R9.6: Each level introduces one or more new types of enemy, as in Table 1.
+  Levels 1 to 4 introduce one new type, levels 5 and 6 introduce two new types
+  and levels 7 to 9 introduce three new types: a walker enemy, a floating enemy
+  and a bouncing enemy.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in its block in the ground
 - [x] R9.7: In each level, at least 1 in 4 enemies is of a newly introduced type
 - [x] R9.8: The number of enemies goes up by 1 per level: level 1 has 6 enemies, level 2 has 7 enemies, etc.
     - [x] R9.8.1: a level never has more than 2 walker enemies per 40 horizontal blocks
     - [x] R9.8.2: a level never has more than 1 floating enemy per 60 horizontal blocks
+    - [x] R9.8.3: a level never has more than 1 bouncing enemy per 40 horizontal blocks
 - [x] R9.9: The requirements and the documentation of the code show which enemies are introduced
   at which level, in 'Table 1: which enemies are introduced at which level',
   with the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite).
-  For levels that introduce two new enemies, both are shown
+  For levels that introduce more new enemies, all are shown
 
 Table 1: which enemies are introduced at which level
 
@@ -264,11 +266,11 @@ Table 1: which enemies are introduced at which level
 | 2 | [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
 | 3 | [Harmless floater](sprites/harmless_floater.svg) | [<img src="sprites/harmless_floater.svg" alt="harmless_floater" width="48">](sprites/harmless_floater.svg) |
 | 4 | [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
-| 5 | [Balat srar](sprites/balat_srar.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) |
-| 6 | [Forward floater](sprites/forward_floater.svg) | [<img src="sprites/forward_floater.svg" alt="forward_floater" width="48">](sprites/forward_floater.svg) |
-| 7 | [Horizontal walker](sprites/horizontal_walker.svg), [Downward floater](sprites/downward_floater.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) [<img src="sprites/downward_floater.svg" alt="downward_floater" width="48">](sprites/downward_floater.svg) |
-| 8 | [Upwards walker](sprites/upwards_walker.svg), [Upwards floater](sprites/upwards_floater.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) [<img src="sprites/upwards_floater.svg" alt="upwards_floater" width="48">](sprites/upwards_floater.svg) |
-| 9 | [Aggressive walker](sprites/aggressive_walker.svg), [Aggressive floater](sprites/aggressive_floater.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) [<img src="sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">](sprites/aggressive_floater.svg) |
+| 5 | [Balat srar](sprites/balat_srar.svg), [Harmless bouncer](sprites/harmless_bouncer.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) [<img src="sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">](sprites/harmless_bouncer.svg) |
+| 6 | [Forward floater](sprites/forward_floater.svg), [Forward bouncer](sprites/forward_bouncer.svg) | [<img src="sprites/forward_floater.svg" alt="forward_floater" width="48">](sprites/forward_floater.svg) [<img src="sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">](sprites/forward_bouncer.svg) |
+| 7 | [Horizontal walker](sprites/horizontal_walker.svg), [Downward floater](sprites/downward_floater.svg), [Downward bouncer](sprites/downward_bouncer.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) [<img src="sprites/downward_floater.svg" alt="downward_floater" width="48">](sprites/downward_floater.svg) [<img src="sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">](sprites/downward_bouncer.svg) |
+| 8 | [Upwards walker](sprites/upwards_walker.svg), [Upwards floater](sprites/upwards_floater.svg), [Upwards bouncer](sprites/upwards_bouncer.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) [<img src="sprites/upwards_floater.svg" alt="upwards_floater" width="48">](sprites/upwards_floater.svg) [<img src="sprites/upwards_bouncer.svg" alt="upwards_bouncer" width="48">](sprites/upwards_bouncer.svg) |
+| 9 | [Aggressive walker](sprites/aggressive_walker.svg), [Aggressive floater](sprites/aggressive_floater.svg), [Aggressive bouncer](sprites/aggressive_bouncer.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) [<img src="sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">](sprites/aggressive_floater.svg) [<img src="sprites/aggressive_bouncer.svg" alt="aggressive_bouncer" width="48">](sprites/aggressive_bouncer.svg) |
 
 ### Walker enemies
 
@@ -335,6 +337,27 @@ Table 1: which enemies are introduced at which level
     - [x] R9.15.5: the downward_floater only has a spike at its bottom, that stabs downwards
     - [x] R9.15.6: the upwards_floater only has a spike at its top, that stabs upwards
     - [x] R9.15.7: the aggressive_floater has all four spikes,
+      and stabs in all horizontal and vertical directions
+
+### Bouncing enemies
+
+![harmless_bouncer](sprites/harmless_bouncer.svg){ width="48" } ![forward_bouncer](sprites/forward_bouncer.svg){ width="48" } ![downward_bouncer](sprites/downward_bouncer.svg){ width="48" } ![upwards_bouncer](sprites/upwards_bouncer.svg){ width="48" } ![aggressive_bouncer](sprites/aggressive_bouncer.svg){ width="48" }
+
+- [x] R9.16: There are 5 types of bouncing enemies. A bouncing enemy does not walk:
+  it stays where it is, and jumps up 3 blocks high, again and again.
+  Its front is at the side of the player
+    - [x] R9.16.1: all bouncing enemies look like half an ellipse, with the flat side at the bottom,
+      one block wide and one block high
+    - [x] R9.16.2: a bouncing enemy has 4 compartments, as a floating enemy: at its top, front,
+      bottom (its flat side) and back. The outside of a compartment with a spike is magenta,
+      the outside of a compartment without a spike is green.
+      The player that touches a compartment with a spike is hurt.
+      The player that jumps on a compartment without a spike kills the bouncing enemy
+    - [x] R9.16.3: the harmless_bouncer has no spikes. It does not harm the player. It is completely green
+    - [x] R9.16.4: the forward_bouncer only has a spike at its front, that stabs forwards
+    - [x] R9.16.5: the downward_bouncer only has a spike at its bottom, that stabs downwards
+    - [x] R9.16.6: the upwards_bouncer only has a spike at its top, that stabs upwards
+    - [x] R9.16.7: the aggressive_bouncer has all four spikes,
       and stabs in all horizontal and vertical directions
 
 ## 10. Screens

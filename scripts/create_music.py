@@ -298,6 +298,11 @@ ENEMY_SOUNDS = {
     "downward_floater": (240, "triangle", [0, -5, -10], 0.35, 0.05, -0.3),
     "upwards_floater": (280, "triangle", [0, 5, 10], 0.35, 0.05, 0.3),
     "aggressive_floater": (600, "square", [0, 6], 0.15, 0.05, 0.0),
+    "harmless_bouncer": (200, "square", [0, 12, 0], 0.25, 0.0, 0.5),
+    "forward_bouncer": (230, "square", [0, 7, 12], 0.25, 0.0, 0.5),
+    "downward_bouncer": (210, "saw", [12, 7, 0], 0.25, 0.0, -0.5),
+    "upwards_bouncer": (250, "saw", [0, 5, 12], 0.25, 0.0, 0.5),
+    "aggressive_bouncer": (700, "square", [0, 12], 0.12, 0.0, 0.5),
 }
 
 

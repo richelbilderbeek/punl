@@ -159,6 +159,49 @@ def floating_colors(name, start, end):
     return FLOATER_MAGENTA if spike else WALKER_GREEN
 
 
+# The bouncing enemies: half an ellipse, with the flat side at its bottom, facing to the left,
+# one block wide and one block high. Four compartments, as the floating enemies:
+# at its top, front (left), bottom (the flat side) and back (right)
+BOUNCER_SPIKES = {
+    "harmless_bouncer": (False, False, False, False),
+    "forward_bouncer": (False, True, False, False),
+    "downward_bouncer": (False, False, True, False),
+    "upwards_bouncer": (True, False, False, False),
+    "aggressive_bouncer": (True, True, True, True),
+}
+BOUNCER_CENTER = (8.0, 15.25)
+BOUNCER_RADII = (7.25, 14.5)
+BOUNCER_LINES = 4
+
+
+def bouncer_outline():
+    """Half an ellipse of straight lines, closed by its flat bottom"""
+    corners = []
+    for step in range(3 * BOUNCER_LINES + 1):
+        angle = math.pi - step * math.pi / (3 * BOUNCER_LINES)
+        corners.append((BOUNCER_CENTER[0] + BOUNCER_RADII[0] * math.cos(angle),
+                        BOUNCER_CENTER[1] - BOUNCER_RADII[1] * math.sin(angle)))
+    return "M" + " L".join(f"{round(x, 3):g} {round(y, 3):g}" for x, y in corners) + " Z"
+
+
+for bouncer, bouncer_spikes in BOUNCER_SPIKES.items():
+    color = FLOATER_MAGENTA[0] if any(bouncer_spikes) else WALKER_GREEN[0]
+    OUTLINES[bouncer] = (color, color, 16, 16, bouncer_outline(), False)
+
+
+def bouncer_colors(name, start, end):
+    """The darker and lighter color of a line of the outline of a bouncing enemy:
+    magenta at a compartment with a spike, green elsewhere"""
+    top, front, bottom, back = BOUNCER_SPIKES[name]
+    if abs(start[1] - BOUNCER_CENTER[1]) < 0.01 and abs(end[1] - BOUNCER_CENTER[1]) < 0.01:
+        spike = bottom
+    else:
+        middle = ((start[0] + end[0]) / 2 - BOUNCER_CENTER[0], BOUNCER_CENTER[1] - (start[1] + end[1]) / 2)
+        angle = math.degrees(math.atan2(middle[1], middle[0]))
+        spike = front if angle > 120 else top if angle > 60 else back
+    return FLOATER_MAGENTA if spike else WALKER_GREEN
+
+
 # What is drawn only as a tile, not as a sprite of its own
 TILE_ONLY = ["player_start"]
 
@@ -224,6 +267,8 @@ def line_color(name, start, end):
         darker, lighter = walker_colors(name, start, end)
     if name in FLOATER_SPIKES:
         darker, lighter = floating_colors(name, start, end)
+    if name in BOUNCER_SPIKES:
+        darker, lighter = bouncer_colors(name, start, end)
     return mix(lighter, darker, steepness(start, end))
 
 

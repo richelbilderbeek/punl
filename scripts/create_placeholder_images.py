@@ -121,6 +121,12 @@ TILES.extend([
     ("closed_door", "#ffffff",
      f'<path class="horizontal" stroke="#ffffff" stroke-linecap="butt" d="{CLOSED_DOOR}"/>'),
 ])
+# The bouncing enemies
+TILES.extend(
+    (name, OUTLINES[name][0], tile_shapes(name))
+    for name in ["harmless_bouncer", "forward_bouncer", "downward_bouncer", "upwards_bouncer",
+                 "aggressive_bouncer"]
+)
 
 
 # In level design, with Tiled, tiles show what they will be in the game:

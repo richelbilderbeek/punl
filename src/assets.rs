@@ -22,6 +22,8 @@ pub struct GameAssets {
     pub plant_enemy: Handle<Image>,
     /// The floating enemies, in the order of `FloaterKind::ALL`
     pub floaters: Vec<Handle<Image>>,
+    /// The bouncing enemies, in the order of `BouncerKind::ALL`
+    pub bouncers: Vec<Handle<Image>>,
     pub balat_srar: Handle<Image>,
     /// What enemies throw
     /// The sad music on the 'Game Over' screen
@@ -215,6 +217,10 @@ pub fn load_assets(
         extra_life: asset_server.load("sprites/extra_life.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
         floaters: crate::floating::FloaterKind::ALL
+            .iter()
+            .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))
+            .collect(),
+        bouncers: crate::bouncing::BouncerKind::ALL
             .iter()
             .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))
             .collect(),
@@ -915,6 +921,11 @@ mod tests {
             "downward_floater",
             "upwards_floater",
             "aggressive_floater",
+            "harmless_bouncer",
+            "forward_bouncer",
+            "downward_bouncer",
+            "upwards_bouncer",
+            "aggressive_bouncer",
             "plant_enemy",
         ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
@@ -967,6 +978,11 @@ mod tests {
             "downward_floater",
             "upwards_floater",
             "aggressive_floater",
+            "harmless_bouncer",
+            "forward_bouncer",
+            "downward_bouncer",
+            "upwards_bouncer",
+            "aggressive_bouncer",
         ] {
             let group = tile_group(&design, id);
             let color = attribute_values(&group, "stroke")[0].clone();

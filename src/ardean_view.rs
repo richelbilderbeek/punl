@@ -108,6 +108,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Floater(kind)) => floater_svg(kind),
+        Thing::Enemy(crate::enemies::EnemyKind::Bouncer(kind)) => bouncer_svg(kind),
         Thing::Enemy(crate::enemies::EnemyKind::BalatSrar) => BALAT_SRAR_SVG,
     }
 }
@@ -157,6 +158,27 @@ fn floater_svg(kind: crate::floating::FloaterKind) -> &'static str {
         }
         crate::floating::FloaterKind::Aggressive => {
             include_str!("../assets/sprites/aggressive_floater.svg")
+        }
+    }
+}
+
+/// The bouncing enemies, from which their colors are read
+fn bouncer_svg(kind: crate::bouncing::BouncerKind) -> &'static str {
+    match kind {
+        crate::bouncing::BouncerKind::Harmless => {
+            include_str!("../assets/sprites/harmless_bouncer.svg")
+        }
+        crate::bouncing::BouncerKind::Forward => {
+            include_str!("../assets/sprites/forward_bouncer.svg")
+        }
+        crate::bouncing::BouncerKind::Downward => {
+            include_str!("../assets/sprites/downward_bouncer.svg")
+        }
+        crate::bouncing::BouncerKind::Upwards => {
+            include_str!("../assets/sprites/upwards_bouncer.svg")
+        }
+        crate::bouncing::BouncerKind::Aggressive => {
+            include_str!("../assets/sprites/aggressive_bouncer.svg")
         }
     }
 }

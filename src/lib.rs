@@ -11,6 +11,7 @@ pub mod app_state;
 pub mod ardean_view;
 pub mod assets;
 pub mod bounce;
+pub mod bouncing;
 pub mod controls;
 pub mod debug;
 pub mod enemies;

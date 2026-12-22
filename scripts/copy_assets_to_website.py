@@ -29,6 +29,8 @@ def main():
     "plant_enemy",
     "harmless_floater", "forward_floater", "downward_floater", "upwards_floater",
     "aggressive_floater",
+    "harmless_bouncer", "forward_bouncer", "downward_bouncer", "upwards_bouncer",
+    "aggressive_bouncer",
     "balat_srar"]:
         shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
     # The tileset for level design, as shown on the 'Editing levels' page

@@ -63,11 +63,16 @@ pub enum Tile {
     ClosedDoorStairs,
     /// A closed door, in the ground: the right half of a closed door, that marks a house
     ClosedDoor,
+    HarmlessBouncer,
+    ForwardBouncer,
+    DownwardBouncer,
+    UpwardsBouncer,
+    AggressiveBouncer,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 27] = [
+    pub const ALL: [Tile; 32] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -95,6 +100,11 @@ impl Tile {
         Tile::AggressiveFloater,
         Tile::ClosedDoorStairs,
         Tile::ClosedDoor,
+        Tile::HarmlessBouncer,
+        Tile::ForwardBouncer,
+        Tile::DownwardBouncer,
+        Tile::UpwardsBouncer,
+        Tile::AggressiveBouncer,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -171,6 +181,11 @@ impl Tile {
             Tile::AggressiveFloater => "aggressive_floater",
             Tile::ClosedDoorStairs => "closed_door_stairs",
             Tile::ClosedDoor => "closed_door",
+            Tile::HarmlessBouncer => "harmless_bouncer",
+            Tile::ForwardBouncer => "forward_bouncer",
+            Tile::DownwardBouncer => "downward_bouncer",
+            Tile::UpwardsBouncer => "upwards_bouncer",
+            Tile::AggressiveBouncer => "aggressive_bouncer",
         }
     }
 }
@@ -405,7 +420,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 27);
+        assert_eq!(Tile::ALL.len(), 32);
     }
 
     #[test]
@@ -663,7 +678,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.4: There are 12 enemies, of which some are based on the enemies of a famous platform game.
+    /// Tests R9.4: There are 17 enemies, of which some are based on the enemies of a famous platform game.
     /// There is no `shell_enemy`, `beetle_enemy`, `flying_shell_enemy`, `hammer_enemy`,
     /// `bullet_enemy` (nor its cannon blocks), `fire_bar_enemy`, `spike_enemy`, `fish_enemy`
     /// `cloud_enemy`, `boss_enemy` or `lava_ball_enemy`
@@ -673,7 +688,7 @@ mod tests {
         // The plant_enemy is no EnemyKind
         assert_eq!(
             crate::enemies::EnemyKind::ALL.len() + crate::walkers::WalkerKind::ALL.len() + 1,
-            12
+            17
         );
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         for name in [
@@ -744,11 +759,32 @@ mod tests {
         &[Tile::PlantEnemy],
         &[Tile::HarmlessFloater],
         &[Tile::ForwardWalker],
-        &[Tile::BalatSrar],
-        &[Tile::ForwardFloater],
-        &[Tile::HorizontalWalker, Tile::DownwardFloater],
-        &[Tile::UpwardsWalker, Tile::UpwardsFloater],
-        &[Tile::AggressiveWalker, Tile::AggressiveFloater],
+        &[Tile::BalatSrar, Tile::HarmlessBouncer],
+        &[Tile::ForwardFloater, Tile::ForwardBouncer],
+        &[
+            Tile::HorizontalWalker,
+            Tile::DownwardFloater,
+            Tile::DownwardBouncer,
+        ],
+        &[
+            Tile::UpwardsWalker,
+            Tile::UpwardsFloater,
+            Tile::UpwardsBouncer,
+        ],
+        &[
+            Tile::AggressiveWalker,
+            Tile::AggressiveFloater,
+            Tile::AggressiveBouncer,
+        ],
+    ];
+
+    /// The bouncing enemies
+    const BOUNCERS: [Tile; 5] = [
+        Tile::HarmlessBouncer,
+        Tile::ForwardBouncer,
+        Tile::DownwardBouncer,
+        Tile::UpwardsBouncer,
+        Tile::AggressiveBouncer,
     ];
 
     /// The floating enemies
@@ -774,15 +810,21 @@ mod tests {
             .sum()
     }
 
-    /// Tests R9.6: Each level introduces one or two new types of enemy, as in Table 1.
-    /// Levels 1 to 6 introduce one new type, levels 7 to 9 introduce two new types:
-    /// a walker enemy and a floating enemy
+    /// Tests R9.6: Each level introduces one or more new types of enemy, as in Table 1.
+    /// Levels 1 to 4 introduce one new type, levels 5 and 6 introduce two new types
+    /// and levels 7 to 9 introduce three new types: a walker enemy, a floating enemy
+    /// and a bouncing enemy
     #[test]
-    fn each_level_introduces_one_or_two_new_types_of_enemy() {
+    fn each_level_introduces_new_types_of_enemy() {
         assert_eq!(NEW_ENEMIES.len(), LEVEL_COUNT);
         for number in 1..=LEVEL_COUNT {
             let new = NEW_ENEMIES[number - 1];
-            assert_eq!(new.len(), if number <= 6 { 1 } else { 2 });
+            let expected = match number {
+                1..=4 => 1,
+                5 | 6 => 2,
+                _ => 3,
+            };
+            assert_eq!(new.len(), expected, "level {number}");
             for tile in new {
                 assert!(enemy_count(number, *tile) > 0, "level {number}, {tile:?}");
             }
@@ -857,6 +899,18 @@ mod tests {
             let level = Level::load(level_path(number)).unwrap();
             assert!(
                 most_in_a_window(&level, &FLOATERS, 60) <= 1,
+                "level {number}"
+            );
+        }
+    }
+
+    /// Tests R9.8.3: a level never has more than 1 bouncing enemy per 40 horizontal blocks
+    #[test]
+    fn at_most_1_bouncer_per_40_blocks() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            assert!(
+                most_in_a_window(&level, &BOUNCERS, 40) <= 1,
                 "level {number}"
             );
         }

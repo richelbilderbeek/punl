@@ -38,7 +38,9 @@ FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 12, 13, 1
 LAVA, WATER, PIT_EDGE, PLANT_ENEMY, BALAT_SRAR = 16, 17, 18, 19, 20
 FORWARD_FLOATER, DOWNWARD_FLOATER, UPWARDS_FLOATER, AGGRESSIVE_FLOATER = 21, 22, 23, 24
 CLOSED_DOOR_STAIRS, CLOSED_DOOR = 25, 26
-TILE_COUNT = 26
+HARMLESS_BOUNCER, FORWARD_BOUNCER, DOWNWARD_BOUNCER, UPWARDS_BOUNCER, AGGRESSIVE_BOUNCER = (
+    27, 28, 29, 30, 31)
+TILE_COUNT = 31
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -56,17 +58,21 @@ LEVELS = {
     9: ("overground", WIDTH),
 }
 
-# The types of enemies that each level introduces: levels 1 to 6 introduce one,
-# levels 7 to 9 introduce two, a walker enemy and a floating enemy
+# The types of enemies that each level introduces: levels 1 to 4 introduce one,
+# levels 5 and 6 introduce two, levels 7 to 9 introduce three:
+# a walker enemy, a floating enemy and a bouncing enemy
 NEW_ENEMIES = [
-    [WALK_ENEMY], [PLANT_ENEMY], [HARMLESS_FLOATER], [FORWARD_WALKER], [BALAT_SRAR], [FORWARD_FLOATER],
-    [HORIZONTAL_WALKER, DOWNWARD_FLOATER], [UPWARDS_WALKER, UPWARDS_FLOATER],
-    [AGGRESSIVE_WALKER, AGGRESSIVE_FLOATER],
+    [WALK_ENEMY], [PLANT_ENEMY], [HARMLESS_FLOATER], [FORWARD_WALKER],
+    [BALAT_SRAR, HARMLESS_BOUNCER], [FORWARD_FLOATER, FORWARD_BOUNCER],
+    [HORIZONTAL_WALKER, DOWNWARD_FLOATER, DOWNWARD_BOUNCER],
+    [UPWARDS_WALKER, UPWARDS_FLOATER, UPWARDS_BOUNCER],
+    [AGGRESSIVE_WALKER, AGGRESSIVE_FLOATER, AGGRESSIVE_BOUNCER],
 ]
 # All types of enemies, in the order that the levels introduce these
 ENEMY_ORDER = [kind for kinds in NEW_ENEMIES for kind in kinds]
 WALKERS = [WALK_ENEMY, FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER]
 FLOATERS = [HARMLESS_FLOATER, FORWARD_FLOATER, DOWNWARD_FLOATER, UPWARDS_FLOATER, AGGRESSIVE_FLOATER]
+BOUNCERS = [HARMLESS_BOUNCER, FORWARD_BOUNCER, DOWNWARD_BOUNCER, UPWARDS_BOUNCER, AGGRESSIVE_BOUNCER]
 
 # The columns where the player starts, and where the wall of finish blocks starts
 START_COLUMN = 3
@@ -127,8 +133,10 @@ def number_of_enemies(number):
 # At most 2 walkers per 40 horizontal blocks, and at most 1 floating enemy per 60 blocks
 WALKER_WINDOW, MOST_WALKERS = 40, 2
 FLOATER_WINDOW, MOST_FLOATERS = 60, 1
+# At most 1 bouncing enemy per 40 blocks
+BOUNCER_WINDOW, MOST_BOUNCERS = 40, 1
 # The most walkers and floating enemies that fit in a level
-MOST_OF_KIND = {"walkers": 6, "floaters": 3}
+MOST_OF_KIND = {"walkers": 6, "floaters": 3, "bouncers": 3}
 
 
 def group_of(kind):
@@ -137,6 +145,8 @@ def group_of(kind):
         return "walkers"
     if kind in FLOATERS:
         return "floaters"
+    if kind in BOUNCERS:
+        return "bouncers"
     return None
 
 
@@ -287,10 +297,11 @@ def build(number):
         level.set(column, tops[column], PLANT_ENEMY)
         take(column - 1, column + 1)
     # The other enemies: walkers on the ground, floating enemies in the air
-    placed = {"walkers": [], "floaters": []}
-    limits = {"walkers": (WALKER_WINDOW, MOST_WALKERS), "floaters": (FLOATER_WINDOW, MOST_FLOATERS)}
+    placed = {"walkers": [], "floaters": [], "bouncers": []}
+    limits = {"walkers": (WALKER_WINDOW, MOST_WALKERS), "floaters": (FLOATER_WINDOW, MOST_FLOATERS),
+              "bouncers": (BOUNCER_WINDOW, MOST_BOUNCERS)}
     # Floating enemies first, as these need the most room
-    for kind in FLOATERS + WALKERS:
+    for kind in FLOATERS + BOUNCERS + WALKERS:
         group = group_of(kind)
         window, most = limits[group]
         for _ in range(wanted[kind]):

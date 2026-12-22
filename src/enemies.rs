@@ -1,6 +1,7 @@
 //! The enemies that are not walker enemies or plants:
 //!
 //! - the floating enemies: sink slowly, then dart up towards the player
+//! - the bouncing enemies: stay where they are, and jump up 3 blocks high, again and again
 //! - `balat_srar`: floats in the water of a lower area, bobbing up and down.
 //!   It cannot be jumped on
 //!
@@ -20,14 +21,15 @@
 //! | 2 | [Plant enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) |
 //! | 3 | [Harmless floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg" alt="harmless_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg) |
 //! | 4 | [Forward walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg" alt="forward_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) |
-//! | 5 | [Balat srar](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) |
-//! | 6 | [Forward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg" alt="forward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) |
-//! | 7 | [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg), [Downward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg" alt="downward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg) |
-//! | 8 | [Upwards walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg), [Upwards floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg" alt="upwards_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg) |
-//! | 9 | [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg), [Aggressive floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg) |
+//! | 5 | [Balat srar](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg), [Harmless bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg) |
+//! | 6 | [Forward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg), [Forward bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg" alt="forward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg) |
+//! | 7 | [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg), [Downward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg), [Downward bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg" alt="downward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg) |
+//! | 8 | [Upwards walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg), [Upwards floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg), [Upwards bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg" alt="upwards_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_bouncer.svg" alt="upwards_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_bouncer.svg) |
+//! | 9 | [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg), [Aggressive floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg), [Aggressive bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_bouncer.svg" alt="aggressive_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_bouncer.svg) |
 
 use crate::app_state::AppState;
 use crate::assets::GameAssets;
+use crate::bouncing::BouncerKind;
 use crate::floating::FloaterKind;
 use crate::game::{
     ACTIVATION_DISTANCE, CurrentLevel, Hurt, MAX_DELTA_SECONDS, Player, StompSound, play_sound,
@@ -42,16 +44,23 @@ use bevy::prelude::*;
 pub enum EnemyKind {
     /// A floating enemy, of a type
     Floater(FloaterKind),
+    /// A bouncing enemy, of a type
+    Bouncer(BouncerKind),
     BalatSrar,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 6] = [
+    pub const ALL: [EnemyKind; 11] = [
         EnemyKind::Floater(FloaterKind::Harmless),
         EnemyKind::Floater(FloaterKind::Forward),
         EnemyKind::Floater(FloaterKind::Downward),
         EnemyKind::Floater(FloaterKind::Upwards),
         EnemyKind::Floater(FloaterKind::Aggressive),
+        EnemyKind::Bouncer(BouncerKind::Harmless),
+        EnemyKind::Bouncer(BouncerKind::Forward),
+        EnemyKind::Bouncer(BouncerKind::Downward),
+        EnemyKind::Bouncer(BouncerKind::Upwards),
+        EnemyKind::Bouncer(BouncerKind::Aggressive),
         EnemyKind::BalatSrar,
     ];
 
@@ -60,6 +69,7 @@ impl EnemyKind {
     pub fn tile(self) -> Tile {
         match self {
             EnemyKind::Floater(kind) => kind.tile(),
+            EnemyKind::Bouncer(kind) => kind.tile(),
             EnemyKind::BalatSrar => Tile::BalatSrar,
         }
     }
@@ -69,6 +79,7 @@ impl EnemyKind {
     pub fn name(self) -> &'static str {
         match self {
             EnemyKind::Floater(kind) => kind.name(),
+            EnemyKind::Bouncer(kind) => kind.name(),
             EnemyKind::BalatSrar => "balat_srar",
         }
     }
@@ -239,6 +250,7 @@ fn move_outlines(
 fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
     match (enemy.kind, enemy.state) {
         (EnemyKind::Floater(kind), _) => assets.floaters[kind as usize].clone(),
+        (EnemyKind::Bouncer(kind), _) => assets.bouncers[kind as usize].clone(),
         (EnemyKind::BalatSrar, _) => assets.balat_srar.clone(),
     }
 }
@@ -268,17 +280,21 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
 }
 
 /// The names of the types of enemies that each level introduces: level 1 introduces the first,
-/// level 2 the second, and so on. Levels 7 to 9 introduce a walker and a floating enemy
+/// level 2 the second, and so on. Levels 5 to 9 introduce more than one
 pub const INTRODUCED_ENEMIES: [&[&str]; 9] = [
     &["harmless_walker"],
     &["plant_enemy"],
     &["harmless_floater"],
     &["forward_walker"],
-    &["balat_srar"],
-    &["forward_floater"],
-    &["horizontal_walker", "downward_floater"],
-    &["upwards_walker", "upwards_floater"],
-    &["aggressive_walker", "aggressive_floater"],
+    &["balat_srar", "harmless_bouncer"],
+    &["forward_floater", "forward_bouncer"],
+    &["horizontal_walker", "downward_floater", "downward_bouncer"],
+    &["upwards_walker", "upwards_floater", "upwards_bouncer"],
+    &[
+        "aggressive_walker",
+        "aggressive_floater",
+        "aggressive_bouncer",
+    ],
 ];
 
 /// The names of the new types of enemy that a level introduces
@@ -331,11 +347,11 @@ impl Plugin for EnemiesPlugin {
     }
 }
 
-/// A floating enemy faces where its front is, at the side of the player.
+/// A floating or bouncing enemy faces where its front is, at the side of the player.
 /// Its image faces to the left
 fn face_floaters(mut floaters: Query<(&Enemy, &mut Sprite)>) {
     for (enemy, mut sprite) in &mut floaters {
-        if let EnemyKind::Floater(_) = enemy.kind {
+        if matches!(enemy.kind, EnemyKind::Floater(_) | EnemyKind::Bouncer(_)) {
             sprite.flip_x = enemy.direction > 0.0;
         }
     }
@@ -359,7 +375,8 @@ fn move_enemies(
     }
 }
 
-/// Move a floating enemy, that does not go through the level, or a `balat_srar`, that bobs in the water
+/// Move a floating enemy, that does not go through the level, a bouncing enemy, that jumps,
+/// or a `balat_srar`, that bobs in the water
 fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level, seconds: f32) {
     let towards_player = if player.position.x >= body.position.x {
         1.0
@@ -380,6 +397,20 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         };
         // A floating enemy does not go through the level
         step(body, level, seconds);
+    } else if let EnemyKind::Bouncer(_) = enemy.kind {
+        // Its front is at the side of the player
+        enemy.direction = towards_player;
+        // It waits on the ground, then jumps up 3 blocks high
+        body.velocity.x = 0.0;
+        let result = step(body, level, seconds);
+        if result.on_ground {
+            if enemy.seconds >= crate::bouncing::BOUNCER_WAIT_SECONDS {
+                enemy.seconds = 0.0;
+                body.velocity.y = crate::bouncing::bouncer_jump_speed();
+            }
+        } else {
+            enemy.seconds = 0.0;
+        }
     } else {
         // A balat_srar floats in the water, bobbing up and down
         body.position.y =
@@ -404,6 +435,8 @@ fn enemy_contacts(
         for (entity, body, enemy) in &enemies {
             let touch = if let EnemyKind::Floater(kind) = enemy.kind {
                 crate::floating::floater_contact(kind, &player, body, enemy.direction > 0.0)
+            } else if let EnemyKind::Bouncer(kind) = enemy.kind {
+                crate::bouncing::bouncer_contact(kind, &player, body, enemy.direction > 0.0)
             } else {
                 enemy
                     .parts(body)
@@ -608,6 +641,33 @@ mod tests {
             app.update();
         }
         assert_eq!(enemy(&mut app).1.position, start);
+    }
+
+    /// Tests R9.16: There are 5 types of bouncing enemies. A bouncing enemy does not walk:
+    /// it stays where it is, and jumps up 3 blocks high, again and again.
+    /// Its front is at the side of the player
+    #[test]
+    fn a_bouncing_enemy_jumps_up_3_blocks_high_again_and_again() {
+        assert_eq!(BouncerKind::ALL.len(), 5);
+        let mut app = play_with(EnemyKind::Bouncer(BouncerKind::Harmless));
+        let (_, start) = enemy(&mut app);
+        let (mut highest, mut jumps, mut was_up) = (start.position.y, 0, false);
+        for _ in 0..300 {
+            app.update();
+            let (enemy, body) = enemy(&mut app);
+            // It stays where it is, with its front at the side of the player, at its left
+            assert_eq!(body.position.x, start.position.x);
+            assert!(enemy.direction < 0.0);
+            highest = highest.max(body.position.y);
+            let up = body.position.y > start.position.y + 1.0;
+            if up && !was_up {
+                jumps += 1;
+            }
+            was_up = up;
+        }
+        assert!(jumps >= 2);
+        // 3 blocks high, give or take the steps of the game
+        assert!((highest - start.position.y - 3.0 * TILE_SIZE).abs() < 4.0);
     }
 
     #[test]
