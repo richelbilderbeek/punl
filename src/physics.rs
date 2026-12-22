@@ -192,6 +192,30 @@ pub fn contact(player: &Body, enemy: &Body) -> Contact {
     }
 }
 
+/// The player bounces off an enemy, so that the two do not overlap:
+/// the player is moved out along the direction in which they overlap the least,
+/// and stops moving towards the enemy. Returns the direction in which the player moved away
+/// horizontally (-1.0 to the left, 1.0 to the right), or 0.0 when moved vertically or not at all
+pub fn bounce_off(player: &mut Body, enemy: &Body) -> f32 {
+    if !player.overlaps(enemy) {
+        return 0.0;
+    }
+    let reach = (player.size + enemy.size) / 2.0;
+    let distance = player.position - enemy.position;
+    let overlap = reach - distance.abs();
+    if overlap.x <= overlap.y {
+        let away = if distance.x < 0.0 { -1.0 } else { 1.0 };
+        player.position.x = enemy.position.x + away * (reach.x + 0.01);
+        player.velocity.x = away * player.velocity.x.abs();
+        away
+    } else {
+        let away = if distance.y < 0.0 { -1.0 } else { 1.0 };
+        player.position.y = enemy.position.y + away * (reach.y + 0.01);
+        player.velocity.y = away * player.velocity.y.abs();
+        0.0
+    }
+}
+
 /// Move a walking enemy: it turns around when it walks into a wall
 pub fn walk_step(body: &mut Body, direction: &mut f32, level: &Level, delta_seconds: f32) {
     let before = *body;
@@ -453,6 +477,34 @@ mod tests {
         let enemy = player_at(40.0, 24.0);
         assert_eq!(contact(&player, &enemy), Contact::Hurt);
         assert_eq!(contact(&player_at(0.0, 24.0), &enemy), Contact::None);
+    }
+
+    #[test]
+    fn the_player_bounces_off_an_enemy_in_the_direction_it_overlaps_least() {
+        let enemy = Body::new(Vec2::ZERO, Vec2::splat(16.0));
+        // Not touching
+        let mut player = Body::new(Vec2::new(40.0, 0.0), Vec2::splat(16.0));
+        assert!(bounce_off(&mut player, &enemy).abs() < f32::EPSILON);
+        // At the left, moving right
+        let mut player = Body::new(Vec2::new(-14.0, 2.0), Vec2::splat(16.0));
+        player.velocity = Vec2::new(50.0, 0.0);
+        assert!((bounce_off(&mut player, &enemy) + 1.0).abs() < f32::EPSILON);
+        assert!(!player.overlaps(&enemy));
+        assert!(player.velocity.x < 0.0);
+        // At the right
+        let mut player = Body::new(Vec2::new(14.0, 2.0), Vec2::splat(16.0));
+        assert!((bounce_off(&mut player, &enemy) - 1.0).abs() < f32::EPSILON);
+        assert!(!player.overlaps(&enemy));
+        // Below, moving up
+        let mut player = Body::new(Vec2::new(2.0, -14.0), Vec2::splat(16.0));
+        player.velocity = Vec2::new(0.0, 50.0);
+        assert!(bounce_off(&mut player, &enemy).abs() < f32::EPSILON);
+        assert!(!player.overlaps(&enemy));
+        assert!(player.velocity.y < 0.0);
+        // Above
+        let mut player = Body::new(Vec2::new(2.0, 14.0), Vec2::splat(16.0));
+        bounce_off(&mut player, &enemy);
+        assert!(!player.overlaps(&enemy));
     }
 
     /// A walker turns around at a wall

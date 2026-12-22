@@ -813,7 +813,7 @@ fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
     mut players: Query<(Entity, &mut Body), With<Player>>,
-    walk_enemies: Query<(Entity, &Body, &WalkEnemy), Without<Player>>,
+    mut walk_enemies: Query<(Entity, &Body, &mut WalkEnemy), Without<Player>>,
     plants: Query<(Entity, &Body, &PlantEnemy), Without<Player>>,
 ) {
     // Walker enemies stab with their spikes, plants cannot be jumped on:
@@ -848,7 +848,15 @@ fn enemy_contacts(
                 Contact::Hurt => {
                     commands.entity(player_entity).try_insert(Hurt);
                 }
-                Contact::None => {}
+                Contact::None => {
+                    // The player bounces off the enemy, and a walker walks away from the player
+                    let away = crate::physics::bounce_off(&mut player, enemy);
+                    if away != 0.0
+                        && let Ok((_, _, mut walk_enemy)) = walk_enemies.get_mut(entity)
+                    {
+                        walk_enemy.direction = -away;
+                    }
+                }
             }
         }
     }

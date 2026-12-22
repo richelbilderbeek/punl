@@ -421,6 +421,10 @@ fn enemy_contacts(
                     .unwrap_or(Contact::None)
             };
             if touch == Contact::None {
+                // The player bounces off the enemy
+                for part in enemy.parts(body) {
+                    crate::physics::bounce_off(&mut player, &part);
+                }
                 continue;
             }
             if touch == Contact::Stomp && enemy.kind.can_be_jumped_on() {
