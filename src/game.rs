@@ -617,6 +617,12 @@ fn move_player(
     for (mut body, mut player, thick_skin) in &mut players {
         let result = step(&mut body, &level.0, delta_seconds);
         player.on_ground = result.on_ground;
+        // An invisible wall at the left of the level
+        let left = body.size.x / 2.0;
+        if body.position.x < left {
+            body.position.x = left;
+            body.velocity.x = body.velocity.x.max(0.0);
+        }
         let Some((column, row)) = result.bumped else {
             continue;
         };
