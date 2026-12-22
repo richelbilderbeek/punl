@@ -149,7 +149,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R11.5.3: whenever a compartment with a spike is touched by the player, for 500 ms,
+    /// Tests R11.5.4: whenever a compartment with a spike is touched by the player, for 500 ms,
     /// a spike is drawn that extrudes from that compartment. This is one of the few exceptions
     /// where sprites may overlap: when the player and a spike overlap, it is clear that
     /// the player is hurt

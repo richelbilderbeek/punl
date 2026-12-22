@@ -623,7 +623,7 @@ mod tests {
         assert!(count::<LyingDown>(&mut app) <= 1);
     }
 
-    /// Tests R11.5.2: walker enemies that meet do not bounce back from each other.
+    /// Tests R11.5.3: walker enemies that meet do not bounce back from each other.
     /// As is the custom of Arde, one walker lies down and the other walks over it:
     /// the stronger walker, with more spikes, lies down to let the weaker pass.
     /// When both are equally strong, the walker going down (towards the edges of the continent,

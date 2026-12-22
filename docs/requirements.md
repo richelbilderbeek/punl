@@ -269,13 +269,13 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
     - [x] R11.5.1: an enemy that bumps into a power-up bounces back
     - [x] R11.5.2: when a walker enemy bumps into a bouncing enemy, the walker enemy turns around.
       Their sprites do not overlap
-    - [x] R11.5.2: walker enemies that meet do not bounce back from each other.
+    - [x] R11.5.3: walker enemies that meet do not bounce back from each other.
       As is the custom of Arde, one walker lies down and the other walks over it:
       the stronger walker, with more spikes, lies down to let the weaker pass.
       When both are equally strong, the walker going down (towards the edges of the continent,
       where it is lower) lies down, as the walker going up already has the tougher walk.
       When the other has passed, the walker that lay down stands up again
-    - [x] R11.5.3: whenever a compartment with a spike is touched by the player, for 500 ms,
+    - [x] R11.5.4: whenever a compartment with a spike is touched by the player, for 500 ms,
       a spike is drawn that extrudes from that compartment. This is one of the few exceptions
       where sprites may overlap: when the player and a spike overlap, it is clear that the player is hurt
 - [x] R11.6: Each level introduces one or more new types of enemy, as in Table 1.
