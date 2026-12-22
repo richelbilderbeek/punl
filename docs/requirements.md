@@ -154,7 +154,8 @@ The requirements of these requirements.
     - [x] R7.2.6: every level has question blocks of this second kind, in its ground.
       These are the only question blocks in the levels
     - [x] R7.2.7: a question block of the second kind only shows a line at its top:
-      the rest of it is in the ground, hidden from the 2D view.
+      a simple horizontal dark-yellow line, one block wide.
+      The rest of it is in the ground, hidden from the 2D view.
       It always has a regular ground block at its left and at its right
     - [x] R7.2.8: a question block that creates a Cross is not opened when the player
       already has thick skin. It can be opened once the player has lost its thick skin
