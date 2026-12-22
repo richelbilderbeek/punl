@@ -47,6 +47,27 @@
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/cloud_enemy.svg" alt="cloud_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg" alt="boss_enemy" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_fire.svg" alt="boss_fire" width="48">
+//!
+//! Table 1: which enemies are introduced at which level
+//!
+//! | Level | Enemy name | Enemy sprite |
+//! |-------|------------|--------------|
+//! | 1 | [Walk enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/walk_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/walk_enemy.svg" alt="walk_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/walk_enemy.svg) |
+//! | 2 | [Plant enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) |
+//! | 3 | [Shell enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/shell_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/shell_enemy.svg" alt="shell_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/shell_enemy.svg) |
+//! | 4 | [Beetle enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/beetle_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/beetle_enemy.svg" alt="beetle_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/beetle_enemy.svg) |
+//! | 5 | [Flying shell enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/flying_shell_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/flying_shell_enemy.svg" alt="flying_shell_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/flying_shell_enemy.svg) |
+//! | 6 | [Spike enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/spike_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/spike_enemy.svg" alt="spike_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/spike_enemy.svg) |
+//! | 7 | [Fish enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fish_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fish_enemy.svg" alt="fish_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fish_enemy.svg) |
+//! | 8 | [Squid enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg" alt="squid_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/squid_enemy.svg) |
+//! | 9 | [Bullet enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bullet_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bullet_enemy.svg" alt="bullet_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bullet_enemy.svg) |
+//! | 10 | [Lava ball enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/lava_ball_enemy.svg) |
+//! | 11 | [Fire bar enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fire_bar_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fire_bar_enemy.svg" alt="fire_bar_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/fire_bar_enemy.svg) |
+//! | 12 | [Hammer enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/hammer_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/hammer_enemy.svg" alt="hammer_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/hammer_enemy.svg) |
+//! | 13 | [Cloud enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/cloud_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/cloud_enemy.svg" alt="cloud_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/cloud_enemy.svg) |
+//! | 14 | [Boss enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg" alt="boss_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/boss_enemy.svg) |
+//! | 15 |  |  |
+//! | 16 |  |  |
 
 use crate::app_state::AppState;
 use crate::assets::GameAssets;

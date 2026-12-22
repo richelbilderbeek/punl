@@ -250,10 +250,31 @@ The requirements of these requirements.
 - [x] R13.8: In the levels that cannot introduce a new type of enemy anymore
   (level 15 and higher, as there are only 14 types of enemies), use random amounts of each enemy
 - [x] R13.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
-- [ ] R13.26: The requirements and the documentation of the code show which enemies are introduced
+- [x] R13.26: The requirements and the documentation of the code show which enemies are introduced
   at which level, in 'Table 1: which enemies are introduced at which level',
   with the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite).
   For levels that introduce no new enemy, 'Enemy name' and 'Enemy sprite' are empty
+
+Table 1: which enemies are introduced at which level
+
+| Level | Enemy name | Enemy sprite |
+|-------|------------|--------------|
+| 1 | [Walk enemy](sprites/walk_enemy.svg) | [<img src="sprites/walk_enemy.svg" alt="walk_enemy" width="48">](sprites/walk_enemy.svg) |
+| 2 | [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
+| 3 | [Shell enemy](sprites/shell_enemy.svg) | [<img src="sprites/shell_enemy.svg" alt="shell_enemy" width="48">](sprites/shell_enemy.svg) |
+| 4 | [Beetle enemy](sprites/beetle_enemy.svg) | [<img src="sprites/beetle_enemy.svg" alt="beetle_enemy" width="48">](sprites/beetle_enemy.svg) |
+| 5 | [Flying shell enemy](sprites/flying_shell_enemy.svg) | [<img src="sprites/flying_shell_enemy.svg" alt="flying_shell_enemy" width="48">](sprites/flying_shell_enemy.svg) |
+| 6 | [Spike enemy](sprites/spike_enemy.svg) | [<img src="sprites/spike_enemy.svg" alt="spike_enemy" width="48">](sprites/spike_enemy.svg) |
+| 7 | [Fish enemy](sprites/fish_enemy.svg) | [<img src="sprites/fish_enemy.svg" alt="fish_enemy" width="48">](sprites/fish_enemy.svg) |
+| 8 | [Squid enemy](sprites/squid_enemy.svg) | [<img src="sprites/squid_enemy.svg" alt="squid_enemy" width="48">](sprites/squid_enemy.svg) |
+| 9 | [Bullet enemy](sprites/bullet_enemy.svg) | [<img src="sprites/bullet_enemy.svg" alt="bullet_enemy" width="48">](sprites/bullet_enemy.svg) |
+| 10 | [Lava ball enemy](sprites/lava_ball_enemy.svg) | [<img src="sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](sprites/lava_ball_enemy.svg) |
+| 11 | [Fire bar enemy](sprites/fire_bar_enemy.svg) | [<img src="sprites/fire_bar_enemy.svg" alt="fire_bar_enemy" width="48">](sprites/fire_bar_enemy.svg) |
+| 12 | [Hammer enemy](sprites/hammer_enemy.svg) | [<img src="sprites/hammer_enemy.svg" alt="hammer_enemy" width="48">](sprites/hammer_enemy.svg) |
+| 13 | [Cloud enemy](sprites/cloud_enemy.svg) | [<img src="sprites/cloud_enemy.svg" alt="cloud_enemy" width="48">](sprites/cloud_enemy.svg) |
+| 14 | [Boss enemy](sprites/boss_enemy.svg) | [<img src="sprites/boss_enemy.svg" alt="boss_enemy" width="48">](sprites/boss_enemy.svg) |
+| 15 |  |  |
+| 16 |  |  |
 
 ### walk_enemy
 
