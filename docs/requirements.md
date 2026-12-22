@@ -214,9 +214,10 @@ The requirements of these requirements.
 - [x] R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
   counter-clockwise when it goes left
-- [x] R9.4: There are 9 enemies, of which some are based on the enemies of a famous platform game.
+- [x] R9.4: There are 8 enemies, of which some are based on the enemies of a famous platform game.
   There is no shell_enemy, beetle_enemy, flying_shell_enemy, hammer_enemy,
-  bullet_enemy (nor its cannon blocks), fire_bar_enemy, spike_enemy, fish_enemy, cloud_enemy or boss_enemy.
+  bullet_enemy (nor its cannon blocks), fire_bar_enemy, spike_enemy, fish_enemy, cloud_enemy,
+  boss_enemy or lava_ball_enemy.
   All are in the levels, in the same kinds of places as in a famous platform game,
   each with a tile to mark where it starts, and behave as in a famous platform game, as below
 - [x] R9.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
@@ -224,13 +225,13 @@ The requirements of these requirements.
     - [x] R9.5.1: an enemy that bumps into a power-up bounces back
 - [x] R9.6: Each level introduces one new type of enemy.
   For example, level 1 introduces the harmless_walker, level 2 introduces the plant_enemy, etc.
-  The order is: harmless_walker, plant_enemy, forward_walker, lava_ball_enemy, balat_srar,
+  The order is: harmless_walker, plant_enemy, forward_walker, balat_srar,
   horizontal_walker, floating_enemy, upwards_walker and aggressive_walker.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in its block in the ground
 - [x] R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
 - [x] R9.8: In the levels that cannot introduce a new type of enemy anymore
-  (level 10 and higher, as there are only 9 types of enemies), use random amounts of each enemy
+  (level 9, as there are only 8 types of enemies), use random amounts of each enemy
   that may be in that level
 - [x] R9.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
 - [x] R9.10: The requirements and the documentation of the code show which enemies are introduced
@@ -245,12 +246,12 @@ Table 1: which enemies are introduced at which level
 | 1 | [Harmless walker](sprites/harmless_walker.svg) | [<img src="sprites/harmless_walker.svg" alt="harmless_walker" width="48">](sprites/harmless_walker.svg) |
 | 2 | [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
 | 3 | [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
-| 4 | [Lava ball enemy](sprites/lava_ball_enemy.svg) | [<img src="sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](sprites/lava_ball_enemy.svg) |
-| 5 | [Balat srar](sprites/balat_srar.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) |
-| 6 | [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
-| 7 | [Floating enemy](sprites/floating_enemy.svg) | [<img src="sprites/floating_enemy.svg" alt="floating_enemy" width="48">](sprites/floating_enemy.svg) |
-| 8 | [Upwards walker](sprites/upwards_walker.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) |
-| 9 | [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
+| 4 | [Balat srar](sprites/balat_srar.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) |
+| 5 | [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
+| 6 | [Floating enemy](sprites/floating_enemy.svg) | [<img src="sprites/floating_enemy.svg" alt="floating_enemy" width="48">](sprites/floating_enemy.svg) |
+| 7 | [Upwards walker](sprites/upwards_walker.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) |
+| 8 | [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
+| 9 | | |
 
 ### Walker enemies
 
@@ -312,14 +313,6 @@ Table 1: which enemies are introduced at which level
       The player that jumps on a compartment without a spike kills the floating_enemy
     - [x] R9.16.3: a floating_enemy has a spike in every other compartment:
       at its top, at its bottom left and at its bottom right
-
-### lava_ball_enemy
-
-![lava_ball_enemy](sprites/lava_ball_enemy.svg){ width="48" }
-
-- [x] R9.17: a lava_ball_enemy jumps out of the lava of a lower area, and falls back.
-  It cannot be jumped on or killed
-    - [x] R9.17.1: a lava_ball_enemy is always visible: between jumps, it waits in the lava
 
 ## 10. Screens
 

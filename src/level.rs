@@ -618,17 +618,17 @@ mod tests {
         }
     }
 
-    /// Tests R9.4: There are 9 enemies, of which some are based on the enemies of a famous platform game.
+    /// Tests R9.4: There are 8 enemies, of which some are based on the enemies of a famous platform game.
     /// There is no `shell_enemy`, `beetle_enemy`, `flying_shell_enemy`, `hammer_enemy`,
     /// `bullet_enemy` (nor its cannon blocks), `fire_bar_enemy`, `spike_enemy`, `fish_enemy`
-    /// `cloud_enemy` or `boss_enemy`
+    /// `cloud_enemy`, `boss_enemy` or `lava_ball_enemy`
     #[test]
     fn every_level_has_enemies_and_question_blocks() {
         // The walk_enemy and the plant_enemy are no EnemyKind
         // The plant_enemy is no EnemyKind
         assert_eq!(
             crate::enemies::EnemyKind::ALL.len() + crate::walkers::WalkerKind::ALL.len() + 1,
-            9
+            8
         );
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         for name in [
@@ -642,6 +642,7 @@ mod tests {
             "fish_enemy",
             "cloud_enemy",
             "boss_enemy",
+            "lava_ball_enemy",
         ] {
             assert!(!tileset.contains(&format!(r#"id="{name}""#)), "{name}");
             assert!(
