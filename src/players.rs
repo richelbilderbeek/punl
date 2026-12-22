@@ -90,11 +90,10 @@ impl Players {
     }
 }
 
-/// The name of a level, as in a famous platform game: world and level within that world.
-/// For example, level 5 is '2-1'
+/// The name of a level: its number. For example, level 5 is '5'
 #[must_use]
 pub fn level_name(number: usize) -> String {
-    format!("{}-{}", (number - 1) / 4 + 1, (number - 1) % 4 + 1)
+    number.to_string()
 }
 
 #[cfg(test)]

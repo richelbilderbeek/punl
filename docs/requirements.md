@@ -374,7 +374,7 @@ The screen while playing: the player in the Ardean View.
 
 ![Game screen](screenshots/2026-12-21_screens/game.png){ width="384" }
 
-- [ ] R10.12: At the top right of the game screen is the level, e.g. 'Level 1' for the first level
+- [x] R10.12: At the top right of the game screen is the level, e.g. 'Level 1' for the first level
 - [x] R10.13: At the bottom left of the game screen are the lives left: their number, an 'x'
   and a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left
 
@@ -386,7 +386,7 @@ The screen while playing: the player in the Ardean View.
   It is mostly black, without music, and shows:
     - [x] R10.14.1: which player is playing
     - [x] R10.14.2: how many lives the player has left
-    - [ ] R10.14.3: which level, by its number, e.g. 'Level 5' for the fifth level
+    - [x] R10.14.3: which level, by its number, e.g. 'Level 5' for the fifth level
     - [x] R10.14.4: the player's sprite, left of the text
     - [x] R10.14.5: at the bottom, the journey of the brothers: a thick white line from left to right,
       with on it a bigger white dot for every level of the game (not the levels of the menus),
@@ -439,7 +439,7 @@ The maps of all levels, from level 1 at the top:
 
 ![The maps of all levels](sprites/level_maps.svg){ width="100%" }
 
-- [ ] R11.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
+- [x] R11.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
 - [x] R11.2: All levels are made by the script `scripts/create_levels.py`, level 1 too.
   Level 1 is an original level, not inspired by level 1-1 of a famous platform game:
   an easy walk out of the city of Vanizla, with only walk_enemies.

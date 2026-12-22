@@ -1446,7 +1446,7 @@ mod tests {
         assert_eq!(texts, vec!["3x", "Level 1"]);
     }
 
-    /// Tests R10.12: At the top right of the game screen is the level, e.g. 'Level 1-1'
+    /// Tests R10.12: At the top right of the game screen is the level, e.g. 'Level 1'
     #[test]
     fn the_level_is_shown_at_the_top_right() {
         let mut app = play(&small_level());

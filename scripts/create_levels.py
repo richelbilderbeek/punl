@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Create all 16 levels, based on the levels of a famous platform game.
+"""Create all 9 levels, based on the kinds of levels of a famous platform game.
 
 Level 1 is an original, easy level: a walk out of the city of Vanizla.
-The levels go world by world: level 2 is world 1 level 2, level 5 is world 2 level 1,
-and so on, up to level 16, which is world 4 level 4.
-For levels that have two parts, only the bigger part is used.
 
 Each level is recreated by its kind (overground, underground, treetops, city,
 bridge or water, where water has no swimming yet) and its length,
@@ -52,13 +49,6 @@ LEVELS = {
     7: ("bridge", 160),
     8: ("city", 170),
     9: ("overground", 210),
-    10: ("overground", 210),
-    11: ("treetops", 160),
-    12: ("city", 170),
-    13: ("overground", 230),
-    14: ("underground", 200),
-    15: ("treetops", 150),
-    16: ("city", 200),
 }
 
 

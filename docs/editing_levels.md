@@ -5,11 +5,8 @@ To edit a level, use the [Tiled map editor](https://www.mapeditor.org/).
 
 ## Levels
 
-The game has 16 levels, stored in the folder `assets/levels`,
-one for each level of a famous platform game, world by world:
-`level_1.tmx` is world 1 level 1, `level_5.tmx` is world 2 level 1,
-up to `level_16.tmx`, which is world 4 level 4.
-For levels that have two parts, only the bigger part is used.
+The game has 9 levels, stored in the folder `assets/levels`,
+from `level_1.tmx` to `level_9.tmx`.
 
 All levels are made by the script `scripts/create_levels.py`.
 
@@ -24,13 +21,6 @@ All levels are made by the script `scripts/create_levels.py`.
 | [`level_7.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_7.tmx) | ![level_7](sprites/levels/level_7.svg) |
 | [`level_8.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_8.tmx) | ![level_8](sprites/levels/level_8.svg) |
 | [`level_9.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_9.tmx) | ![level_9](sprites/levels/level_9.svg) |
-| [`level_10.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_10.tmx) | ![level_10](sprites/levels/level_10.svg) |
-| [`level_11.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_11.tmx) | ![level_11](sprites/levels/level_11.svg) |
-| [`level_12.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_12.tmx) | ![level_12](sprites/levels/level_12.svg) |
-| [`level_13.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_13.tmx) | ![level_13](sprites/levels/level_13.svg) |
-| [`level_14.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_14.tmx) | ![level_14](sprites/levels/level_14.svg) |
-| [`level_15.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_15.tmx) | ![level_15](sprites/levels/level_15.svg) |
-| [`level_16.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_16.tmx) | ![level_16](sprites/levels/level_16.svg) |
 
 Every level ends with a row of 10 finish blocks, that the player can reach.
 

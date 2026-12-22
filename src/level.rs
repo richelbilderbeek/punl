@@ -308,13 +308,6 @@ const EMBEDDED_LEVELS: [&str; LEVEL_COUNT] = [
     include_str!("../assets/levels/level_7.tmx"),
     include_str!("../assets/levels/level_8.tmx"),
     include_str!("../assets/levels/level_9.tmx"),
-    include_str!("../assets/levels/level_10.tmx"),
-    include_str!("../assets/levels/level_11.tmx"),
-    include_str!("../assets/levels/level_12.tmx"),
-    include_str!("../assets/levels/level_13.tmx"),
-    include_str!("../assets/levels/level_14.tmx"),
-    include_str!("../assets/levels/level_15.tmx"),
-    include_str!("../assets/levels/level_16.tmx"),
 ];
 
 /// Read a Tiled map from a file
@@ -365,7 +358,7 @@ pub fn game_path(path: &Path) -> std::path::PathBuf {
 }
 
 /// The number of levels in the game
-pub const LEVEL_COUNT: usize = 16;
+pub const LEVEL_COUNT: usize = 9;
 
 /// The names of the levels of the menu screens: the main menu, 'About' and 'Controls'
 pub const MENU_LEVELS: [&str; 3] = ["menu", "about", "controls"];
