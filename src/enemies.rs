@@ -576,6 +576,7 @@ impl Plugin for EnemiesPlugin {
                 launch_bullets,
                 move_enemies,
                 move_thrown,
+                break_hammers,
                 enemy_contacts,
                 sliding_shells_kill_enemies,
                 show_enemies,
@@ -865,7 +866,7 @@ fn spawn_thrown(
     throw: Throw,
     position: Vec2,
     velocity: Vec2,
-    _thrower: Entity,
+    thrower: Entity,
 ) {
     match throw {
         Throw::Spike => {
@@ -891,6 +892,7 @@ fn spawn_thrown(
             commands.spawn((
                 DespawnOnExit(AppState::Playing),
                 thrown,
+                ThrownBy(thrower),
                 Body {
                     position,
                     velocity,
@@ -904,6 +906,45 @@ fn spawn_thrown(
                 },
                 Transform::from_translation(position.extend(1.5)),
             ));
+        }
+    }
+}
+
+/// The enemy that threw something
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct ThrownBy(pub Entity);
+
+/// The hammers a `hammer_enemy` throws never overlap with other sprites:
+/// when a hammer hits a sprite, the hammer breaks
+fn break_hammers(
+    mut commands: Commands,
+    hammers: Query<(Entity, &Thrown, &ThrownBy, &Body)>,
+    sprites: Query<
+        (Entity, &Body),
+        (
+            Without<Thrown>,
+            Or<(
+                With<Enemy>,
+                With<Player>,
+                With<crate::game::WalkEnemy>,
+                With<crate::game::MagicMushroom>,
+                With<crate::game::FireFlower>,
+                With<crate::game::Star>,
+                With<crate::game::ExtraLife>,
+                With<crate::game::FireBall>,
+            )>,
+        ),
+    >,
+) {
+    for (hammer, thrown, thrower, body) in &hammers {
+        if *thrown != Thrown::Hammer {
+            continue;
+        }
+        if sprites
+            .iter()
+            .any(|(sprite, other)| sprite != thrower.0 && body.overlaps(other))
+        {
+            commands.entity(hammer).try_despawn();
         }
     }
 }
