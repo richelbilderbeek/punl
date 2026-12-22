@@ -183,6 +183,17 @@ The requirements of these requirements.
 - [x] R7.7: There are no brick blocks and no hard blocks: ground blocks are used instead
 - [x] R7.8: There are no blocks that float in the air, and there are no balloons
 
+### Houses
+
+![closed_door_stairs](sprites/tiles/closed_door_stairs.svg){ width="48" } ![closed_door](sprites/tiles/closed_door.svg){ width="48" }
+
+- [ ] R7.9: A closed door marks a house, under the ground. It lies in the ground and is two blocks wide:
+  a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`),
+  both white, with a regular ground block at its left and at its right.
+  The player can walk over it
+    - [ ] R7.9.1: the first and the last level are in cities, and have at least 10 closed doors.
+      The second and the one-but-last level have 5 closed doors
+
 
 ## 8. Power-ups
 

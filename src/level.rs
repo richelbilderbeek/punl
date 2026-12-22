@@ -1254,6 +1254,65 @@ mod tests {
         }
     }
 
+    /// The closed doors of a level: the columns of their stairs
+    fn closed_doors(level: &Level) -> Vec<(i32, i32)> {
+        level
+            .find(Tile::ClosedDoorStairs)
+            .into_iter()
+            .map(|(column, row)| (column as i32, row as i32))
+            .collect()
+    }
+
+    /// Tests R7.9: A closed door marks a house, under the ground. It lies in the ground and is
+    /// two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself
+    /// (`closed_door`), both white, with a regular ground block at its left and at its right.
+    /// The player can walk over it
+    #[test]
+    fn a_closed_door_lies_in_the_ground_between_ground_blocks() {
+        assert!(Tile::ClosedDoorStairs.is_solid());
+        assert!(Tile::ClosedDoor.is_solid());
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        for name in ["closed_door_stairs", "closed_door"] {
+            let group = tileset
+                .lines()
+                .find(|line| line.contains(&format!(r#"id="{name}""#)))
+                .unwrap();
+            for stroke in group.split(r#"stroke=""#).skip(1) {
+                assert!(stroke.starts_with("#ffffff"), "{name}: {group}");
+            }
+        }
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            assert_eq!(
+                level.find(Tile::ClosedDoorStairs).len(),
+                level.find(Tile::ClosedDoor).len()
+            );
+            for (column, row) in closed_doors(&level) {
+                assert_eq!(level.tile(column + 1, row), Tile::ClosedDoor);
+                assert_eq!(level.tile(column - 1, row), Tile::Ground, "level {number}");
+                assert_eq!(level.tile(column + 2, row), Tile::Ground, "level {number}");
+                assert!(level.tile(column, row + 1).is_solid());
+                assert!(!level.tile(column, row - 1).is_solid());
+                assert!(!level.tile(column + 1, row - 1).is_solid());
+            }
+        }
+    }
+
+    /// Tests R7.9.1: the first and the last level are in cities, and have at least 10 closed doors.
+    /// The second and the one-but-last level have 5 closed doors
+    #[test]
+    fn city_levels_have_closed_doors() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let doors = closed_doors(&level).len();
+            if number == 1 || number == LEVEL_COUNT {
+                assert!(doors >= 10, "level {number}");
+            } else if number == 2 || number == LEVEL_COUNT - 1 {
+                assert_eq!(doors, 5, "level {number}");
+            }
+        }
+    }
+
     /// Tests R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
     #[test]
     fn saved_levels_use_the_tileset_for_level_design() {
