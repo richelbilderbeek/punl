@@ -2122,6 +2122,20 @@ mod tests {
         assert_eq!(count::<FireFlower>(&mut app), 0);
     }
 
+    /// Tests R7.3.5: the item that a question block creates appears under the block,
+    /// so that the player can reach it
+    #[test]
+    fn the_item_of_a_question_block_appears_under_it() {
+        // The block is right above where the player stands: the player gets the extra life
+        let mut app = bump(Tile::ExtraLifeBlock, 9, false);
+        for _ in 0..30 {
+            app.update();
+        }
+        assert_eq!(app.world().resource::<Players>().lives(), 4);
+        // Before, the extra life appeared on top of the block, out of reach
+        assert_eq!(count::<ExtraLife>(&mut app), 0);
+    }
+
     /// Tests R7.3.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
     #[test]
     fn a_small_player_bumping_a_power_up_block_makes_a_magic_mushroom() {
