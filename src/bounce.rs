@@ -28,6 +28,8 @@ enum Role {
     Enemy,
     /// A power-up, that does not move: walking enemies bounce back from it
     PowerUp,
+    /// A bouncing enemy, that stays where it is: walking enemies bounce back from it
+    Bouncer,
 }
 
 /// The role of a sprite, if any
@@ -38,15 +40,22 @@ fn role(walk_enemy: bool, enemy: Option<&Enemy>, power_up: bool) -> Option<Role>
     if walk_enemy {
         return Some(Role::Walker);
     }
-    enemy.map(|_| Role::Enemy)
+    enemy.map(|enemy| {
+        if matches!(enemy.kind, crate::enemies::EnemyKind::Bouncer(_)) {
+            Role::Bouncer
+        } else {
+            Role::Enemy
+        }
+    })
 }
 
 /// The share of the overlap that a sprite moves away, when it bumps into another:
-/// a walking enemy moves all of it away from a power-up, other sprites none of it
+/// a walking enemy moves all of it away from a power-up or a bouncing enemy,
+/// other sprites none of it
 fn share(role: Role, other: Role) -> f32 {
     match (role, other) {
         // Walkers walk over each other, as is the custom of Arde
-        (Role::Walker, Role::PowerUp) => 1.0,
+        (Role::Walker, Role::PowerUp | Role::Bouncer) => 1.0,
         _ => 0.0,
     }
 }
@@ -259,7 +268,8 @@ mod tests {
     #[test]
     fn a_walker_turns_around_at_a_bouncing_enemy() {
         let mut level = flat_level();
-        level.set_tile(9, 12, Tile::WalkEnemy);
+        // Next to the bouncing enemy, which first waits on the ground
+        level.set_tile(8, 12, Tile::WalkEnemy);
         level.set_tile(6, 12, Tile::HarmlessBouncer);
         let mut app = test_app();
         let path = temp_level_path("walker_and_bouncer");
