@@ -396,7 +396,15 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
             Vec2::new(towards_player * FLOATING_DART.x, FLOATING_DART.y)
         };
         // A floating enemy does not go through the level
+        let before = body.position.y;
         step(body, level, seconds);
+        // It always has at least 1 empty block under it
+        let mut below = *body;
+        below.position.y -= TILE_SIZE;
+        if body.position.y < before && crate::physics::touches_solid(level, &below) {
+            body.position.y = before;
+            body.velocity.y = 0.0;
+        }
     } else if let EnemyKind::Bouncer(_) = enemy.kind {
         // Its front is at the side of the player
         enemy.direction = towards_player;
