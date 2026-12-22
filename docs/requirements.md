@@ -267,6 +267,8 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 - [x] R11.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
   When an enemy walks into a block, it turns around:
     - [x] R11.5.1: an enemy that bumps into a power-up bounces back
+    - [ ] R11.5.2: when a walker enemy bumps into a bouncing enemy, the walker enemy turns around.
+      Their sprites do not overlap
     - [x] R11.5.2: walker enemies that meet do not bounce back from each other.
       As is the custom of Arde, one walker lies down and the other walks over it:
       the stronger walker, with more spikes, lies down to let the weaker pass.

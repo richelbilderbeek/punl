@@ -253,4 +253,35 @@ mod tests {
         // The enemy bounced back from both
         assert_eq!(directions.len(), 2);
     }
+
+    /// Tests R11.5.2: when a walker enemy bumps into a bouncing enemy, the walker enemy turns around.
+    /// Their sprites do not overlap
+    #[test]
+    fn a_walker_turns_around_at_a_bouncing_enemy() {
+        let mut level = flat_level();
+        level.set_tile(9, 12, Tile::WalkEnemy);
+        level.set_tile(6, 12, Tile::HarmlessBouncer);
+        let mut app = test_app();
+        let path = temp_level_path("walker_and_bouncer");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        crate::game::tests_support::set_player(
+            &mut app,
+            Vec2::new(20.5 * TILE_SIZE, 2.5 * TILE_SIZE),
+            Vec2::ZERO,
+        );
+        let mut turned = false;
+        for _ in 0..200 {
+            app.update();
+            let bouncer = {
+                let mut query = app.world_mut().query_filtered::<&Body, With<Enemy>>();
+                *query.single(app.world()).unwrap()
+            };
+            let (walker, direction) = walk_enemies(&mut app)[0];
+            assert!(!walker.overlaps(&bouncer));
+            turned |= direction > 0.0;
+        }
+        assert!(turned);
+    }
 }
