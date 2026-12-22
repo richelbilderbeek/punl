@@ -1,5 +1,6 @@
-//! Sprites never overlap: walking enemies bounce back when they bump into each other,
-//! and items that move bounce back when they bump into an enemy.
+//! Sprites never overlap: walking enemies bounce back when they bump into each other
+//! or into a power-up, items that move bounce back when they bump into an enemy,
+//! and a `fish_enemy` bounces back when it bumps into an enemy.
 
 use crate::enemies::{Enemy, EnemyState};
 use crate::game::{ExtraLife, MagicMushroom, Star, WalkEnemy};
@@ -26,6 +27,8 @@ enum Role {
     Walker,
     /// An item that moves: it bounces back from enemies
     Item,
+    /// A `fish_enemy`: it bounces back from the sprites it bumps into
+    Fish,
     /// Another enemy: items bounce back from it
     Enemy,
 }
@@ -39,6 +42,9 @@ fn role(walk_enemy: bool, enemy: Option<&Enemy>, item: bool) -> Option<Role> {
         return Some(Role::Walker);
     }
     let enemy = enemy?;
+    if enemy.kind == crate::enemies::EnemyKind::Fish {
+        return Some(Role::Fish);
+    }
     Some(
         if enemy.kind.walks() && enemy.state == EnemyState::Walking {
             Role::Walker
@@ -49,11 +55,13 @@ fn role(walk_enemy: bool, enemy: Option<&Enemy>, item: bool) -> Option<Role> {
 }
 
 /// The share of the overlap that a sprite moves away, when it bumps into another:
-/// walking enemies both move half of it, an item moves all of it, an enemy none of it
+/// a walking enemy and what it bumps into both move half of it,
+/// an item moves all of it away from an enemy, a fish moves all of it,
+/// another enemy none of it
 fn share(role: Role, other: Role) -> f32 {
     match (role, other) {
-        (Role::Walker, Role::Walker) => 0.5,
-        (Role::Item, Role::Walker | Role::Enemy) => 1.0,
+        (Role::Walker, Role::Walker | Role::Item) | (Role::Item, Role::Walker) => 0.5,
+        (Role::Item, Role::Enemy | Role::Fish) | (Role::Fish, _) => 1.0,
         _ => 0.0,
     }
 }
@@ -114,6 +122,14 @@ fn bounce(
                 continue;
             }
             sprite.0.position.x += away * (share * overlap + 0.01);
+            // A fish goes back the other way
+            if sprite
+                .2
+                .as_ref()
+                .is_some_and(|enemy| enemy.kind == crate::enemies::EnemyKind::Fish)
+            {
+                sprite.0.velocity.x = away * sprite.0.velocity.x.abs();
+            }
             let direction = [
                 sprite
                     .1

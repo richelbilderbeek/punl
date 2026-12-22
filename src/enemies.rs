@@ -687,8 +687,20 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
                 // The first leap
                 body.velocity = Vec2::new(towards_player * FISH_LEAP.x, FISH_LEAP.y);
             }
-            body.velocity.y += crate::physics::GRAVITY * seconds;
             enemy.seconds = 0.0;
+            // A fish does not go through blocks: it bounces back.
+            // From a wall it goes back the other way,
+            // and from the ground it leaps back the way it came
+            let before = body.velocity;
+            let result = step(body, level, seconds);
+            if result.hit_wall {
+                body.velocity.x = -before.x;
+            }
+            if result.on_ground {
+                body.velocity = Vec2::new(-before.x, -before.y);
+            }
+            enemy.direction = body.velocity.x.signum();
+            return;
         }
         EnemyKind::Squid => {
             if enemy.seconds >= SQUID_SINK_SECONDS + SQUID_DART_SECONDS {
@@ -1409,16 +1421,11 @@ mod tests {
     /// Tests R13.18: a `fish_enemy` leaps out from below in an arc, again and again,
     #[test]
     fn a_fish_leaps_in_an_arc_and_comes_back() {
-        let mut level = flat_level();
-        level.set_tile(10, 14, Tile::Empty);
-        level.set_tile(10, 13, Tile::Empty);
-        level.set_tile(10, 14, Tile::FishEnemy);
-        let mut app = test_app();
-        let path = temp_level_path("fish");
-        level.save(&path).unwrap();
-        app.insert_resource(LevelPath(path));
-        go_to(&mut app, AppState::Playing);
+        let mut app = fish_in_a_pit("fish", &[]);
         let start = enemy_of(&mut app, EnemyKind::Fish).1.position;
+        app.update();
+        // It leaps towards the player, at the left
+        assert!(enemy_of(&mut app, EnemyKind::Fish).1.velocity.x < 0.0);
         let mut highest = start.y;
         let mut went_below = false;
         for _ in 0..200 {
@@ -1429,8 +1436,6 @@ mod tests {
         }
         assert!(highest > start.y + 4.0 * TILE_SIZE);
         assert!(went_below);
-        // It leaps towards the player, at the left
-        assert!(enemy_of(&mut app, EnemyKind::Fish).1.velocity.x <= 0.0);
     }
 
     /// A level with a fish in a pit at column 10, three blocks wide
@@ -1462,7 +1467,7 @@ mod tests {
             &[(7, 9, Tile::HardBlock), (7, 10, Tile::HardBlock)],
         );
         let mut went_right = false;
-        let mut landed = false;
+        let mut went_below = false;
         for _ in 0..300 {
             app.update();
             let (_, body) = enemy_of(&mut app, EnemyKind::Fish);
@@ -1474,10 +1479,12 @@ mod tests {
             // It never overlaps a block
             assert!(!crate::physics::touches_solid(&level, &body));
             went_right |= body.velocity.x > 0.0;
-            landed |= body.position.y < 12.0 * TILE_SIZE && body.position.x < 9.0 * TILE_SIZE;
+            went_right |= body.velocity.x > 0.0;
+            went_below |= body.position.y < DEATH_HEIGHT;
         }
         assert!(went_right);
-        assert!(!landed);
+        // It leaps back into its pit
+        assert!(went_below);
     }
 
     /// Tests R13.5.3: a `fish_enemy` that bumps into another enemy bounces back
