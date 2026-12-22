@@ -1273,16 +1273,26 @@ fn show_regular_view(
 fn zoom_for_two_d_view(
     two_d_view: Res<TwoDView>,
     flashbang: Res<crate::flashbang::FlashbangShown>,
+    death: Option<Res<Death>>,
+    mut was_dead: Local<bool>,
     players: Query<(&Body, Ref<Player>)>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
+    // When the player dies, zoom out, so that the player can see what happened
+    let dead = death.is_some();
+    let death_changed = dead != *was_dead;
+    *was_dead = dead;
     for (player, added) in &players {
-        if !two_d_view.is_changed() && !flashbang.is_changed() && !added.is_added() {
+        if !two_d_view.is_changed()
+            && !flashbang.is_changed()
+            && !death_changed
+            && !added.is_added()
+        {
             continue;
         }
         for mut projection in &mut projections {
             if let Projection::Orthographic(orthographic) = &mut *projection {
-                orthographic.scale = if two_d_view.0 || flashbang.0 {
+                orthographic.scale = if two_d_view.0 || flashbang.0 || dead {
                     REGULAR_ZOOM
                 } else {
                     DEFAULT_ZOOM * player.size.y / TILE_SIZE

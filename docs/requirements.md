@@ -494,7 +494,7 @@ The screen while playing: the player in the Ardean View.
   with the text 'You died', and a 5 second song that fits the situation.
   The player loses a life. Then the 'Start level' screen is shown.
   With two players, the other player then plays: if player 1 just died, player 2 plays next
-    - [ ] R12.15.1: when the player dies, the game zooms out to the zoom of the 2D view,
+    - [x] R12.15.1: when the player dies, the game zooms out to the zoom of the 2D view,
       so that the player can see what happened to the character
 
 ### 'Game Over' screen
