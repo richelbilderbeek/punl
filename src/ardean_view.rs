@@ -27,8 +27,8 @@ pub const THICKNESS_PIXELS: f32 = 20.0;
 pub const WINDOW_HEIGHT_PIXELS: f32 = 720.0;
 /// The color of a segment in a direction in which the character sees nothing
 pub const NOTHING_COLOR: Color = Color::srgb(0.15, 0.15, 0.15);
-/// How far the character can see, in pixels, whatever the zoom: 10 blocks
-pub const SIGHT_DISTANCE: f32 = 10.0 * TILE_SIZE;
+/// How far the character can see, in pixels, whatever the zoom: 13 blocks
+pub const SIGHT_DISTANCE: f32 = 13.0 * TILE_SIZE;
 /// The Ardean View is drawn over everything else
 pub const ARDEAN_VIEW_Z: f32 = 10.0;
 
