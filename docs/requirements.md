@@ -169,13 +169,13 @@ The requirements of these requirements.
 
 ### Ground
 
-- [x] R7.8: The ground is shown as its outline only, not its insides:
+- [x] R7.6: The ground is shown as its outline only, not its insides:
   a ground block shows a line only at its sides where there is no ground next to it.
   For example, a ground block with ground at its left, right and below shows only a line at its top.
   The sides of the level and what is below the level count as ground
-    - [x] R7.8.1: The horizontal lines of the ground are white, its vertical lines are grey
-- [x] R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead
-- [x] R7.10: There are no blocks that float in the air, and there are no balloons
+    - [x] R7.6.1: The horizontal lines of the ground are white, its vertical lines are grey
+- [x] R7.7: There are no brick blocks and no hard blocks: ground blocks are used instead
+- [x] R7.8: There are no blocks that float in the air, and there are no balloons
 
 
 ## 8. Power-ups
@@ -466,9 +466,9 @@ The maps of all levels, from level 1 at the top:
   every block is connected to the bottom of the level by other blocks
 - [x] R11.8: Each level has at least 6 Cross power-ups and 1 extra life,
   in question blocks of the second kind, in its ground
-- [x] R11.12: The left side of a gap is never higher than its right side,
+- [x] R11.9: The left side of a gap is never higher than its right side,
   so that players can see the gaps. A gap is a stretch of columns without any blocks
-- [x] R11.13: The levels used as menu backgrounds follow the same principles of level design
+- [x] R11.10: The levels used as menu backgrounds follow the same principles of level design
   as the other levels: no brick blocks and no hard blocks, no floating blocks,
   question blocks of the second kind in the ground,
   and gaps that are never higher at their left side

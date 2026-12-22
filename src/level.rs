@@ -858,7 +858,7 @@ mod tests {
         assert_eq!(floating_blocks(&level), [(1, 1)]);
     }
 
-    /// Tests R7.10: There are no blocks that float in the air, and there are no balloons
+    /// Tests R7.8: There are no blocks that float in the air, and there are no balloons
     #[test]
     fn there_are_no_balloons() {
         assert!(!Tile::ALL.iter().any(|tile| tile.name().contains("balloon")));
@@ -954,7 +954,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.8.1: The horizontal lines of the ground are white, its vertical lines are grey
+    /// Tests R7.6.1: The horizontal lines of the ground are white, its vertical lines are grey
     #[test]
     fn horizontal_ground_lines_are_white_and_vertical_ones_grey() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -979,7 +979,7 @@ mod tests {
         assert_eq!(vertical, 12);
     }
 
-    /// Tests R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead
+    /// Tests R7.7: There are no brick blocks and no hard blocks: ground blocks are used instead
     #[test]
     fn there_are_no_brick_blocks_and_no_hard_blocks() {
         assert!(
@@ -992,7 +992,7 @@ mod tests {
         assert!(!tileset.contains(r#"id="hard_block""#));
     }
 
-    /// Tests R11.12: The left side of a gap is never higher than its right side
+    /// Tests R11.9: The left side of a gap is never higher than its right side
     #[test]
     fn the_left_side_of_a_gap_is_never_higher_than_its_right_side() {
         for number in 1..=LEVEL_COUNT {
@@ -1035,7 +1035,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.13: The levels used as menu backgrounds follow the same principles
+    /// Tests R11.10: The levels used as menu backgrounds follow the same principles
     /// of level design as the other levels
     #[test]
     fn menu_levels_follow_the_principles_of_level_design() {

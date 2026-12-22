@@ -397,7 +397,7 @@ mod tests {
     use super::*;
     use crate::test_utils::*;
 
-    /// Tests R7.8: The ground is shown as its outline only, not its insides:
+    /// Tests R7.6: The ground is shown as its outline only, not its insides:
     /// a ground block shows a line only at its sides where there is no ground next to it
     #[test]
     fn the_ground_is_shown_as_its_outline_only() {
