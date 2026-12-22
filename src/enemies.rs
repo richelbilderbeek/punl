@@ -83,10 +83,7 @@ impl EnemyKind {
     /// Can this kind of enemy be jumped on?
     #[must_use]
     pub fn can_be_jumped_on(self) -> bool {
-        !matches!(
-            self,
-            EnemyKind::Floating | EnemyKind::LavaBall | EnemyKind::Boss
-        )
+        !matches!(self, EnemyKind::LavaBall | EnemyKind::Boss)
     }
 
     /// Does this kind of enemy walk on the ground?
@@ -622,12 +619,16 @@ fn enemy_contacts(
 ) {
     for (player_entity, mut player) in &mut players {
         for (entity, body, enemy) in &enemies {
-            let touch = enemy
-                .parts(body)
-                .iter()
-                .map(|part| contact(&player, part))
-                .find(|&touch| touch != Contact::None)
-                .unwrap_or(Contact::None);
+            let touch = if enemy.kind == EnemyKind::Floating {
+                crate::floating::floating_contact(&player, body)
+            } else {
+                enemy
+                    .parts(body)
+                    .iter()
+                    .map(|part| contact(&player, part))
+                    .find(|&touch| touch != Contact::None)
+                    .unwrap_or(Contact::None)
+            };
             if touch == Contact::None {
                 continue;
             }
@@ -732,7 +733,7 @@ mod tests {
 
     #[test]
     fn walking_into_an_enemy_hurts_the_player() {
-        let mut app = play_with(EnemyKind::Floating);
+        let mut app = play_with(EnemyKind::Boss);
         walk_into_enemy(&mut app);
         assert!(died(&app));
     }

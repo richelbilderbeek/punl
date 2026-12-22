@@ -702,12 +702,7 @@ mod tests {
     }
 
     /// The enemies
-    const ENEMIES: [&str; 4] = [
-        "plant_enemy",
-        "floating_enemy",
-        "lava_ball_enemy",
-        "boss_enemy",
-    ];
+    const ENEMIES: [&str; 3] = ["plant_enemy", "lava_ball_enemy", "boss_enemy"];
 
     /// The colors of an outline, flattest line first
     fn colors_by_steepness(name: &str) -> Vec<Srgba> {

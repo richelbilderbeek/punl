@@ -25,9 +25,6 @@ TRACK_DASH = 6
 
 # name: (darker color, lighter color, width, height, outline, walks)
 OUTLINES = {
-    "floating_enemy": ("#505070", "#7878a0", 16, 16,
-        "M8 1 Q13 4 12.5 9 L14 15 L11.5 12 L10 15 L8 12.5 L6 15 L4.5 12 L2 15 L3.5 9 Q3 4 8 1 Z",
-        False),
     "lava_ball_enemy": ("#c04000", "#f07020", 16, 16,
         "M8 15 C2 15 1 9 3 6 L3.5 2 L5.5 4.5 L8 1 L10.5 4.5 L12.5 2 L13 6 C15 9 14 15 8 15 Z",
         False),
@@ -129,6 +126,36 @@ def walker_colors(name, start, end):
     return WALKER_RED if spike else WALKER_GREEN
 
 
+# The floating_enemy: a circle with 6 compartments, like pie pieces, counter-clockwise
+# from the right. Which compartments have a spike
+FLOATING_SPIKES = (False, True, False, True, False, True)
+# The colors of a compartment with a spike (blue): darker and lighter
+FLOATING_BLUE = ("#1030b0", "#4060f0")
+FLOATING_CENTER = (8.0, 8.0)
+FLOATING_LINES = 4
+
+
+def floating_outline():
+    """A circle of straight lines"""
+    corners = []
+    for step in range(6 * FLOATING_LINES):
+        angle = step * 2 * math.pi / (6 * FLOATING_LINES)
+        corners.append((FLOATING_CENTER[0] + WALKER_RADIUS * math.cos(angle),
+                        FLOATING_CENTER[1] - WALKER_RADIUS * math.sin(angle)))
+    return "M" + " L".join(f"{round(x, 3):g} {round(y, 3):g}" for x, y in corners) + " Z"
+
+
+OUTLINES["floating_enemy"] = ("#1030b0", "#1030b0", 16, 16, floating_outline(), False)
+
+
+def floating_colors(start, end):
+    """The darker and lighter color of a line of the outline of a floating_enemy:
+    blue at a compartment with a spike, green elsewhere"""
+    middle = ((start[0] + end[0]) / 2 - FLOATING_CENTER[0], FLOATING_CENTER[1] - (start[1] + end[1]) / 2)
+    angle = math.degrees(math.atan2(middle[1], middle[0])) % 360
+    return FLOATING_BLUE if FLOATING_SPIKES[int(angle // 60) % 6] else WALKER_GREEN
+
+
 # What is drawn only as a tile, not as a sprite of its own
 TILE_ONLY = ["player_start"]
 
@@ -197,6 +224,8 @@ def line_color(name, start, end):
     darker, lighter = OUTLINES[name][:2]
     if name in WALKER_SPIKES:
         darker, lighter = walker_colors(name, start, end)
+    if name == "floating_enemy":
+        darker, lighter = floating_colors(start, end)
     return mix(lighter, darker, steepness(start, end))
 
 

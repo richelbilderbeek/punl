@@ -301,13 +301,13 @@ Table 1: which enemies are introduced at which level
 
 - [x] R9.15: a floating_enemy floats through the air, as a squid swims:
   it sinks slowly, then darts up towards the player
-    - [ ] R9.15.1: a floating_enemy looks like a circle, one block wide
-    - [ ] R9.15.2: a floating_enemy has 6 compartments, like 6 pie pieces of the circle.
+    - [x] R9.15.1: a floating_enemy looks like a circle, one block wide
+    - [x] R9.15.2: a floating_enemy has 6 compartments, like 6 pie pieces of the circle.
       Each compartment has a spike, or not. The outside of a compartment with a spike is blue,
       the outside of a compartment without a spike is green.
       The player that touches a compartment with a spike is hurt.
       The player that jumps on a compartment without a spike kills the floating_enemy
-    - [ ] R9.15.3: a floating_enemy has a spike in every other compartment:
+    - [x] R9.15.3: a floating_enemy has a spike in every other compartment:
       at its top, at its bottom left and at its bottom right
 
 ### lava_ball_enemy
