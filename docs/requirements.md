@@ -194,6 +194,14 @@ The requirements of these requirements.
 - [x] R7.8: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
   that show the top and bottom half of the balloon. Players and enemies go through balloons
 
+### Ground
+
+- [ ] R7.9: The ground is shown as its outline only, not its insides:
+  a ground block shows a line only at its sides where there is no ground next to it.
+  For example, a ground block with ground at its left, right and below shows only a line at its top.
+  The sides of the level and what is below the level count as ground
+
+
 ## 8. Power-ups
 
 - [x] R8.1: Power-ups that move (the Magic Mushroom, the star and the extra life) never overlap with an enemy:

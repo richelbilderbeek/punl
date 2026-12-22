@@ -278,6 +278,29 @@ pub fn load_assets(
     });
 }
 
+/// The sides of a ground block that show a line: those without ground next to it
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct GroundEdges {
+    pub top: bool,
+    pub right: bool,
+    pub bottom: bool,
+    pub left: bool,
+}
+
+impl GroundEdges {
+    /// The index of the image of this kind of ground block, in the tileset
+    #[must_use]
+    pub fn atlas_index(self) -> usize {
+        0
+    }
+}
+
+/// The sides of a ground block that show a line
+#[must_use]
+pub fn ground_edges(_level: &Level, _column: i32, _row: i32) -> GroundEdges {
+    GroundEdges::default()
+}
+
 /// The position of a tile in a level
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct TileCell {
@@ -350,6 +373,51 @@ pub fn refresh_tiles(level: &Level, tiles: &mut Query<(&TileCell, &mut Sprite, &
 mod tests {
     use super::*;
     use crate::test_utils::*;
+
+    /// Tests R7.9: The ground is shown as its outline only, not its insides:
+    /// a ground block shows a line only at its sides where there is no ground next to it
+    #[test]
+    fn the_ground_is_shown_as_its_outline_only() {
+        let mut level = Level::new(5, 4);
+        for column in 0..5 {
+            for row in 2..4 {
+                level.set_tile(column, row, Tile::Ground);
+            }
+        }
+        level.set_tile(2, 1, Tile::Ground);
+        // A ground block with ground at its left, right and below: only a line at its top
+        assert_eq!(
+            ground_edges(&level, 1, 2),
+            GroundEdges {
+                top: true,
+                right: false,
+                bottom: false,
+                left: false
+            }
+        );
+        // A ground block on top of the hill: lines at its top, left and right
+        assert_eq!(
+            ground_edges(&level, 2, 1),
+            GroundEdges {
+                top: true,
+                right: true,
+                bottom: false,
+                left: true
+            }
+        );
+        // Below the hill, inside the ground, and at the sides and the bottom of the level: no lines
+        assert_eq!(ground_edges(&level, 2, 2), GroundEdges::default());
+        assert_eq!(ground_edges(&level, 0, 3), GroundEdges::default());
+        // Each kind of ground block has its own image
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        for index in 0..16 {
+            assert!(tileset.contains(&format!(r#"id="ground_edges_{index}""#)));
+        }
+        let a = ground_edges(&level, 1, 2).atlas_index();
+        let b = ground_edges(&level, 2, 1).atlas_index();
+        assert_ne!(a, b);
+        assert!(a >= Tile::ALL.len() - 1);
+    }
 
     #[test]
     fn assets_are_loaded_at_startup() {
