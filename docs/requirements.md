@@ -173,9 +173,9 @@ Developer mode is for the developers of the game, to test it.
       a simple horizontal dark-yellow line, one block wide.
       The rest of it is in the ground, hidden from the 2D view.
       It always has a regular ground block at its left and at its right
-    - [x] R9.2.9: all question blocks of the second kind look the same:
+    - [x] R9.2.8: all question blocks of the second kind look the same:
       what is inside a question block is a surprise to the player until opening it
-    - [x] R9.2.8: a question block that creates a cross is not opened when the player
+    - [x] R9.2.9: a question block that creates a cross is not opened when the player
       already has thick skin. It can be opened once the player has lost its thick skin
 
 ### Lower areas: lava, water and their edges

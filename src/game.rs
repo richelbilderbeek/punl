@@ -1937,7 +1937,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.2.8: a question block that creates a cross is not opened when the player
+    /// Tests R9.2.9: a question block that creates a cross is not opened when the player
     /// already has thick skin. It can be opened once the player has lost its thick skin
     #[test]
     fn a_cross_block_is_not_opened_by_a_player_with_thick_skin() {
