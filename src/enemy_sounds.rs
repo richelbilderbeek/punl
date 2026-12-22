@@ -50,8 +50,69 @@ pub struct EnemySoundsPlugin;
 
 impl Plugin for EnemySoundsPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Update, ().run_if(in_state(AppState::Playing)));
+        app.add_systems(
+            Update,
+            (
+                start_enemy_sounds,
+                set_enemy_sound_volumes,
+                apply_enemy_sound_volumes,
+            )
+                .chain()
+                .run_if(in_state(AppState::Playing)),
+        );
     }
+}
+
+/// Every enemy plays its own sound, over and over again, starting silent
+fn start_enemy_sounds(
+    mut commands: Commands,
+    asset_server: Res<AssetServer>,
+    enemies: Query<
+        (Entity, Option<&Enemy>, Has<PlantEnemy>),
+        (
+            Or<(With<Enemy>, With<WalkEnemy>, With<PlantEnemy>)>,
+            Without<MakesSound>,
+        ),
+    >,
+) {
+    for (entity, enemy, is_plant) in &enemies {
+        let name = match (enemy, is_plant) {
+            (Some(enemy), _) => enemy.kind.name(),
+            (None, true) => "plant_enemy",
+            (None, false) => "walk_enemy",
+        };
+        commands.entity(entity).insert(MakesSound);
+        commands.spawn((
+            ChildOf(entity),
+            EnemySound { name, volume: 0.0 },
+            AudioPlayer::<AudioSource>::new(asset_server.load(enemy_sound_path(name))),
+            PlaybackSettings::LOOP.with_volume(Volume::Linear(0.0)),
+        ));
+    }
+}
+
+/// The sound of an enemy is louder when the enemy is closer to a player
+fn set_enemy_sound_volumes(
+    players: Query<&Body, With<Player>>,
+    enemies: Query<&Body, With<MakesSound>>,
+    mut sounds: Query<(&ChildOf, &mut EnemySound)>,
+) {
+    for (parent, mut sound) in &mut sounds {
+        if let Ok(body) = enemies.get(parent.parent()) {
+            let distance = players
+                .iter()
+                .map(|player| player.position.distance(body.position))
+                .fold(f32::INFINITY, f32::min);
+            sound.volume = enemy_sound_volume(distance);
+        }
+    }
+}
+
+/// The sounds that are playing get their volume
+fn apply_enemy_sound_volumes(mut sinks: Query<(&EnemySound, &mut AudioSink)>) {
+    sinks
+        .iter_mut()
+        .for_each(|(sound, mut sink)| sink.set_volume(Volume::Linear(sound.volume)));
 }
 
 #[cfg(test)]
@@ -115,7 +176,7 @@ mod tests {
             .world_mut()
             .query_filtered::<&PlaybackSettings, With<EnemySound>>();
         for settings in query.iter(app.world()) {
-            assert_eq!(settings.mode, bevy::audio::PlaybackMode::Loop);
+            assert!(matches!(settings.mode, bevy::audio::PlaybackMode::Loop));
         }
     }
 
@@ -135,9 +196,10 @@ mod tests {
         level.set_tile(30, 12, Tile::EnemyPipeLeft);
         level.set_tile(31, 12, Tile::EnemyPipeRight);
         let mut app = play(&level, "plant_sound");
-        let ground = 13.0 * TILE_SIZE;
+        let mut query = app.world_mut().query_filtered::<&Body, With<Player>>();
+        let height = query.single(app.world()).unwrap().position.y;
         let mut volume_at = |column: f32| {
-            set_player(&mut app, Vec2::new(column * TILE_SIZE, ground), Vec2::ZERO);
+            set_player(&mut app, Vec2::new(column * TILE_SIZE, height), Vec2::ZERO);
             app.update();
             sounds(&mut app)[0].1
         };

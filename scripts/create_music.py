@@ -260,7 +260,7 @@ def game_over_song():
 
 
 def enemy_sound(base, wave, notes, duration, wobble=0.0, slide=0.0):
-    """A short, soft sound of an enemy: a few notes of a base frequency,
+    """A soft sound of an enemy, that loops: a few notes of a base frequency,
     of a wave ('square', 'triangle', 'noise' or 'saw'), that can wobble and slide"""
     total = []
     note_duration = duration / len(notes)
@@ -279,7 +279,9 @@ def enemy_sound(base, wave, notes, duration, wobble=0.0, slide=0.0):
         else:
             sound = random.uniform(-1, 1, n) * (np.sin(2 * np.pi * phase) > 0)
         total.append(sound * envelope(n, release=note_duration / 2))
-    return np.concatenate(total) * 0.4
+    pattern = np.concatenate(total) * 0.3
+    # The sound plays over and over again: repeat the pattern to fill about a second, without a pause
+    return np.tile(pattern, max(1, round(1.0 / duration)))
 
 
 # The sound of every kind of enemy: base frequency, wave, notes, duration, wobble, slide
