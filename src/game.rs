@@ -570,19 +570,20 @@ fn spawn_item(commands: &mut Commands, assets: &GameAssets, block: Tile, positio
 }
 
 /// A question block of the second kind is triggered by standing on it and pressing Down:
-/// it turns into a regular solid block, and its item appears above it
+/// it turns into a regular solid block, and its item appears above it.
+/// A block with a Cross is not opened by a player that already has thick skin
 fn trigger_question_blocks_up(
     mut commands: Commands,
     keys: Res<ButtonInput<KeyCode>>,
     bindings: Res<KeyBindings>,
     assets: Res<GameAssets>,
     mut level: ResMut<CurrentLevel>,
-    players: Query<(&Body, &Player)>,
+    players: Query<(&Body, &Player, Has<ThickSkin>)>,
 ) {
     if !keys.just_pressed(bindings.key(Action::Down)) {
         return;
     }
-    for (body, player) in &players {
+    for (body, player, thick_skin) in &players {
         if !player.on_ground {
             continue;
         }
@@ -593,7 +594,8 @@ fn trigger_question_blocks_up(
         if !matches!(
             block,
             Tile::QuestionUp | Tile::PowerUpBlockUp | Tile::ExtraLifeBlockUp
-        ) {
+        ) || (thick_skin && block == Tile::PowerUpBlockUp)
+        {
             continue;
         }
         level
@@ -609,10 +611,10 @@ fn move_player(
     time: Res<Time>,
     assets: Res<GameAssets>,
     mut level: ResMut<CurrentLevel>,
-    mut players: Query<(&mut Body, &mut Player)>,
+    mut players: Query<(&mut Body, &mut Player, Has<ThickSkin>)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (mut body, mut player) in &mut players {
+    for (mut body, mut player, thick_skin) in &mut players {
         let result = step(&mut body, &level.0, delta_seconds);
         player.on_ground = result.on_ground;
         let Some((column, row)) = result.bumped else {
@@ -622,7 +624,8 @@ fn move_player(
         if !matches!(
             bumped_tile,
             Tile::Question | Tile::PowerUpBlock | Tile::ExtraLifeBlock
-        ) {
+        ) || (thick_skin && bumped_tile == Tile::PowerUpBlock)
+        {
             continue;
         }
         level
