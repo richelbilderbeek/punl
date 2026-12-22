@@ -1669,7 +1669,7 @@ mod tests {
         app
     }
 
-    /// A small level with a plant_enemy block at column 10
+    /// A small level with a `plant_enemy` block at column 10
     fn level_with_a_plant() -> Level {
         let mut level = small_level();
         level.set_tile(10, 13, Tile::PlantEnemy);
