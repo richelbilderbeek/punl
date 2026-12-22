@@ -237,8 +237,12 @@ The requirements of these requirements.
 - [x] R13.4: There are 14 enemies, based on the enemies of a famous platform game.
   All are in the levels, in the same kinds of places as in a famous platform game,
   each with a tile to mark where it starts, and behave as in a famous platform game, as below
-- [x] R13.5: Sprites never overlap: walking enemies cannot walk through each other.
-  When two walking enemies bump into each other, both bounce back
+- [x] R13.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
+  When an enemy does, it bounces back. This is especially important for the fish_enemy:
+    - [ ] R13.5.1: an enemy that bumps into a power-up bounces back
+    - [ ] R13.5.2: a fish_enemy that bumps into a block bounces back:
+      from a wall it goes back the other way, and from the ground it leaps back the way it came
+    - [ ] R13.5.3: a fish_enemy that bumps into another enemy bounces back
 - [x] R13.6: Each level introduces one new type of enemy.
   For example, level 1 introduces the walk_enemy, level 2 introduces the plant_enemy, etc.
   The order is: walk_enemy, plant_enemy, shell_enemy, beetle_enemy, flying_shell_enemy,

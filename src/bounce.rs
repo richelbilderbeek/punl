@@ -174,7 +174,8 @@ mod tests {
         walkers
     }
 
-    /// Tests R13.5: Sprites never overlap: walking enemies cannot walk through each other
+    /// Tests R13.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
+    /// When an enemy does, it bounces back
     #[test]
     fn walking_enemies_bounce_back_when_they_bump_into_each_other() {
         let mut app = two_walk_enemies();
@@ -187,6 +188,38 @@ mod tests {
         let walkers = walk_enemies(&mut app);
         assert_eq!(walkers[0].1, -1.0);
         assert_eq!(walkers[1].1, 1.0);
+    }
+
+    /// Tests R13.5.1: an enemy that bumps into a power-up bounces back
+    #[test]
+    fn an_enemy_bounces_back_from_a_power_up() {
+        let mut level = flat_level();
+        level.set_tile(9, 12, Tile::WalkEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("walk_enemy_and_star");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        crate::game::tests_support::set_player(
+            &mut app,
+            Vec2::new(30.5 * TILE_SIZE, 2.5 * TILE_SIZE),
+            Vec2::ZERO,
+        );
+        let mut query = app.world_mut().query::<&mut WalkEnemy>();
+        query.single_mut(app.world_mut()).unwrap().direction = -1.0;
+        let assets = app.world().resource::<crate::assets::GameAssets>().clone();
+        crate::game::spawn_magic_mushroom(
+            &mut app.world_mut().commands(),
+            &assets,
+            Vec2::new(6.5 * TILE_SIZE, 12.5 * TILE_SIZE),
+        );
+        app.world_mut().flush();
+        let mut bounced = false;
+        for _ in 0..90 {
+            app.update();
+            bounced |= walk_enemies(&mut app)[0].1 > 0.0;
+        }
+        assert!(bounced);
     }
 
     /// Tests R12.1: Items that move never overlap with an enemy

@@ -1433,6 +1433,68 @@ mod tests {
         assert!(enemy_of(&mut app, EnemyKind::Fish).1.velocity.x <= 0.0);
     }
 
+    /// A level with a fish in a pit at column 10, three blocks wide
+    fn fish_in_a_pit(name: &str, extra: &[(i32, i32, Tile)]) -> App {
+        let mut level = flat_level();
+        for column in 9..=11 {
+            level.set_tile(column, 13, Tile::Empty);
+            level.set_tile(column, 14, Tile::Empty);
+        }
+        level.set_tile(10, 14, Tile::FishEnemy);
+        for &(column, row, tile) in extra {
+            level.set_tile(column, row, tile);
+        }
+        let mut app = test_app();
+        let path = temp_level_path(name);
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app
+    }
+
+    /// Tests R13.5.2: a `fish_enemy` that bumps into a block bounces back:
+    /// from a wall it goes back the other way, and from the ground it leaps back the way it came
+    #[test]
+    fn a_fish_bounces_back_from_blocks() {
+        // A wall at the left of the fish, in the air
+        let mut app = fish_in_a_pit(
+            "fish_and_wall",
+            &[(7, 9, Tile::HardBlock), (7, 10, Tile::HardBlock)],
+        );
+        let mut went_right = false;
+        let mut landed = false;
+        for _ in 0..300 {
+            app.update();
+            let (_, body) = enemy_of(&mut app, EnemyKind::Fish);
+            let level = app
+                .world()
+                .resource::<crate::game::CurrentLevel>()
+                .0
+                .clone();
+            // It never overlaps a block
+            assert!(!crate::physics::touches_solid(&level, &body));
+            went_right |= body.velocity.x > 0.0;
+            landed |= body.position.y < 12.0 * TILE_SIZE && body.position.x < 9.0 * TILE_SIZE;
+        }
+        assert!(went_right);
+        assert!(!landed);
+    }
+
+    /// Tests R13.5.3: a `fish_enemy` that bumps into another enemy bounces back
+    #[test]
+    fn a_fish_bounces_back_from_an_enemy() {
+        let mut app = fish_in_a_pit("fish_and_shell", &[(8, 9, Tile::ShellEnemy)]);
+        let mut went_right = false;
+        for _ in 0..120 {
+            app.update();
+            let fish = enemy_of(&mut app, EnemyKind::Fish).1;
+            let shell = enemy_of(&mut app, EnemyKind::Shell).1;
+            assert!(!fish.overlaps(&shell));
+            went_right |= fish.velocity.x > 0.0;
+        }
+        assert!(went_right);
+    }
+
     /// Tests R13.19: a `squid_enemy` sinks slowly, then darts up towards the player
     #[test]
     fn a_squid_sinks_and_darts_and_cannot_be_jumped_on() {
