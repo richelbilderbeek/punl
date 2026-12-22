@@ -599,6 +599,27 @@ mod tests {
         (lay_down, passed)
     }
 
+    #[test]
+    fn two_walkers_that_both_lie_down_stand_up_again() {
+        let mut app = meeting_walkers(WalkerKind::Harmless, WalkerKind::Harmless);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<(Entity, &mut Body), With<WalkEnemy>>();
+        let walkers: Vec<Entity> = query
+            .iter_mut(app.world_mut())
+            .map(|(entity, mut body)| {
+                body.position.x = 7.0 * TILE_SIZE;
+                entity
+            })
+            .collect();
+        for walker in walkers {
+            app.world_mut().entity_mut(walker).insert(LyingDown);
+        }
+        // Nobody walks over them, so they stand up again; then one lies down to let the other pass
+        app.update();
+        assert!(count::<LyingDown>(&mut app) <= 1);
+    }
+
     /// Tests R9.5.2: walker enemies that meet do not bounce back from each other.
     /// As is the custom of Arde, one walker lies down and the other walks over it:
     /// the stronger walker, with more spikes, lies down to let the weaker pass.
