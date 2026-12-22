@@ -30,10 +30,9 @@ HEIGHT = 18
 
 
 def room():
-    """A room: a brick ceiling, hard block walls, and a floor of ground"""
+    """A room without a ceiling, as all levels: hard block walls, and a floor of ground"""
     level = Level(WIDTH, HEIGHT)
     for column in range(WIDTH):
-        level.set(column, 0, BRICK)
         level.set(column, HEIGHT - 2, GROUND)
         level.set(column, HEIGHT - 1, GROUND)
     for row in range(HEIGHT):
