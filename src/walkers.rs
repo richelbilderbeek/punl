@@ -426,6 +426,28 @@ mod tests {
         );
     }
 
+    /// Tests R6.9: The player sprite never overlaps with an enemy sprite:
+    /// the player bounces off an enemy. The only exception is when an enemy stabs the player with a spike
+    #[test]
+    fn the_player_bounces_off_an_enemy() {
+        for front in [true, false] {
+            let mut app = play_with(WalkerKind::Harmless);
+            touch(&mut app, front);
+            let (_, _, walker_body) = walker(&mut app);
+            let player = *app
+                .world_mut()
+                .query_filtered::<&Body, With<crate::game::Player>>()
+                .single(app.world())
+                .unwrap();
+            assert!(!player.overlaps(&walker_body), "front: {front}");
+            assert!(!died(&app));
+        }
+        // A spike stabs the player
+        let mut app = play_with(WalkerKind::Forward);
+        touch(&mut app, true);
+        assert!(died(&app));
+    }
+
     /// Tests R9.12.2: the `forward_walker` only has a spike at its front, that stabs forwards
     #[test]
     fn a_forward_walker_stabs_forwards() {

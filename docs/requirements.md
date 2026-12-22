@@ -128,6 +128,8 @@ The requirements of these requirements.
   and is invincible for 5 seconds, with a 1 second sound effect.
   The player sprite flickers while invincible
 - [x] R6.8: When the player touches an extra life, the player gets one more life, with a sound
+- [ ] R6.9: The player sprite never overlaps with an enemy sprite: the player bounces off an enemy.
+  The only exception is when an enemy stabs the player with a spike
 
 ## 7. Blocks
 
