@@ -308,6 +308,53 @@ mod tests {
         );
     }
 
+    /// The colors of all lines of a walker enemy, with whether these are at its underside
+    fn line_colors(name: &str) -> Vec<(bool, Srgba)> {
+        let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
+        let mut colors: Vec<(bool, Srgba)> = crate::outline::outline_segments(&svg)
+            .into_iter()
+            .map(|segment| {
+                let bottom = segment.start.y.max(segment.end.y) < CENTER.y + 0.01;
+                (bottom, segment.color.to_srgba())
+            })
+            .collect();
+        // The dashes of its moving outline too
+        for part in svg.split("class=\"track\" stroke=\"").skip(1) {
+            colors.push((false, Srgba::hex(&part[..7]).unwrap()));
+        }
+        colors
+    }
+
+    /// Tests R9.11.3: all red parts of a walker enemy are of the same red, not lighter or darker
+    #[test]
+    fn all_red_parts_of_a_walker_are_of_the_same_red() {
+        let reds: std::collections::HashSet<String> = WalkerKind::ALL
+            .iter()
+            .flat_map(|kind| line_colors(kind.name()))
+            .map(|(_, color)| color)
+            .filter(|color| color.red > 2.0 * color.green)
+            .map(|color| color.to_hex())
+            .collect();
+        assert_eq!(reds.len(), 1, "{reds:?}");
+    }
+
+    /// Tests R9.12.6: the `aggressive_walker` has a red underside
+    #[test]
+    fn an_aggressive_walker_has_a_red_underside() {
+        for kind in WalkerKind::ALL {
+            let bottom: Vec<Srgba> = line_colors(kind.name())
+                .into_iter()
+                .filter(|(bottom, _)| *bottom)
+                .map(|(_, color)| color)
+                .collect();
+            assert!(!bottom.is_empty());
+            for color in bottom {
+                let red = color.red > 2.0 * color.green;
+                assert_eq!(red, kind == WalkerKind::Aggressive, "{kind:?}");
+            }
+        }
+    }
+
     /// Tests R9.12: The types of walker enemies, by their spikes
     #[test]
     fn walker_types_are_named_by_their_spikes() {
