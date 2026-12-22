@@ -522,8 +522,8 @@ mod tests {
 
     #[test]
     fn tiles_have_the_colors_of_the_tileset() {
-        let ground = Color::from(Srgba::hex("#c06020").unwrap());
-        let light_ground = Color::from(Srgba::hex("#d6986e").unwrap());
+        let ground = Color::from(Srgba::hex("#808080").unwrap());
+        let light_ground = Color::from(Srgba::hex("#ffffff").unwrap());
         assert_eq!(tile_color(Tile::Ground, Side::Vertical), Some(ground));
         assert_eq!(
             tile_color(Tile::Ground, Side::Horizontal),

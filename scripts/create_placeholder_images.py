@@ -43,7 +43,7 @@ BLOCK_VERTICAL = "M1 1 L1 15 M15 1 L15 15"
 # Each tile has its own color, which is the color of its vertical lines.
 # The lower part of a pipe is a bit darker than its top
 TILES = [
-    ("ground", "#c06020", outline("#c06020", BLOCK_HORIZONTAL, BLOCK_VERTICAL)),
+    ("ground", "#808080", outline("#808080", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
     ("question", "#e0b000", outline("#e0b000", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     ("pipe_top_left", "#00e000", outline("#00e000", "M16 1 L1 1 M1 7 L3 7", "M1 1 L1 7 M3 7 L3 16")),
     ("pipe_top_right", "#00b070", outline("#00b070", "M0 1 L15 1 M15 7 L13 7", "M15 1 L15 7 M13 7 L13 16")),
@@ -170,15 +170,15 @@ def ground_edges(index):
     parts = []
     if horizontal:
         parts.append(
-            f'<path class="horizontal" stroke="{lighter("#c06020")}" stroke-linecap="butt" d="{horizontal}"/>'
+            f'<path class="horizontal" stroke="#ffffff" stroke-linecap="butt" d="{horizontal}"/>'
         )
     if vertical:
-        parts.append(f'<path class="vertical" stroke-linecap="butt" d="{vertical}"/>')
+        parts.append(f'<path class="vertical" stroke="#808080" stroke-linecap="butt" d="{vertical}"/>')
     return "".join(parts)
 
 
 # The ground blocks of the game, after the tiles in the tileset of the game
-GROUND_EDGES = [(f"ground_edges_{index}", "#c06020", ground_edges(index)) for index in range(16)]
+GROUND_EDGES = [(f"ground_edges_{index}", "#808080", ground_edges(index)) for index in range(16)]
 
 
 def main():
