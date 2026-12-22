@@ -80,6 +80,9 @@ fn main() {
         "playing" | "ardean_view" | "walking" | "dying" | "items" | "level_2" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
     };
+    // In developer mode only when the F keys are needed, to show the 2D view
+    let developer_mode = matches!(arguments[1].as_str(), "menu_enter" | "items" | "level_2")
+        || arguments[1].starts_with("level:");
     App::new()
         .add_plugins(
             DefaultPlugins
@@ -94,8 +97,9 @@ fn main() {
                 }),
         )
         .add_plugins(super_ardean_brothers::GamePlugin)
-        // In developer mode, so that the F keys work
-        .insert_resource(super_ardean_brothers::developer::DeveloperMode(true))
+        .insert_resource(super_ardean_brothers::developer::DeveloperMode(
+            developer_mode,
+        ))
         .insert_resource(Target {
             state,
             path: arguments[2].clone(),
@@ -149,7 +153,8 @@ fn take_screenshot(
         if *frame == 15
             && let Ok(mut player) = players.single_mut()
         {
-            player.position = Vec2::new(column * 16.0, 7.0 * 16.0);
+            // High in the air, so that it falls on the ground, also in the higher levels
+            player.position = Vec2::new(column * 16.0, 14.0 * 16.0);
             player.velocity = Vec2::ZERO;
         }
         if *frame == 16 {

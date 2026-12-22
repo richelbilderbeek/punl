@@ -5,6 +5,30 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-22: version 0.18: flashbangs, floaters, bouncers, houses and developer mode
+
+Changes:
+
+- The flashbang: hold Space for 3 seconds to see the 2D view for 3 seconds.
+  In Beginner mode, a player starts with 3 flashbangs, finds 2 per level,
+  and sees how many are left at the bottom right. In Expert mode, there are none
+- Five floating enemies and five bouncing enemies, with magenta spikes
+- Walkers walk over each other, as is the custom of Arde, and the player can push a walker into lava
+- The player bounces off enemies, and keeps thick skin into the next level
+- Closed doors in the ground mark houses, in the city levels
+- The cross and the extra life do not move
+- Fewer, more spread-out enemies; the finish wall is a white line where the ground stops
+- Developer mode: type `iloverichel` to use the F keys; F1 shows the 2D view
+- The player cannot run anymore, and the lava ball enemy is gone
+
+![The menu, with a tip how to use a flashbang](screenshots/2026-12-22_release_0_18/menu.png)
+![Playing, with the lives at the bottom left and the flashbangs at the bottom right](screenshots/2026-12-22_release_0_18/playing.png)
+![Floating and bouncing enemies in level 9](screenshots/2026-12-22_release_0_18/level_9_column_143.png)
+![A harmless floater and bouncers in level 5](screenshots/2026-12-22_release_0_18/level_5_column_20.png)
+![Closed doors of houses in level 1](screenshots/2026-12-22_release_0_18/level_1_column_80.png)
+![The menu in developer mode, with the 2D view](screenshots/2026-12-22_release_0_18/menu_enter.png)
+![The About screen, with the version](screenshots/2026-12-22_release_0_18/about.png)
+
 ## 2026-12-22: version 0.17: water for the balat_srar, a one-block finish wall, bouncing off enemies
 
 Changes:
