@@ -288,16 +288,10 @@ def enemy_sound(base, wave, notes, duration, wobble=0.0, slide=0.0):
 ENEMY_SOUNDS = {
     "walk_enemy": (220, "square", [0, -5], 0.2, 0.0, 0.0),
     "plant_enemy": (330, "triangle", [0, 0, 0], 0.3, 0.0, 0.0),
-    "shell_enemy": (180, "square", [0, 3], 0.2, 0.0, 0.0),
-    "beetle_enemy": (140, "saw", [0, 0], 0.25, 0.0, 0.0),
-    "flying_shell_enemy": (600, "triangle", [0, 4, 0, 4], 0.3, 0.1, 0.0),
     "spike_enemy": (900, "square", [0], 0.12, 0.0, -0.5),
     "fish_enemy": (500, "triangle", [0, 7], 0.25, 0.0, 0.5),
     "squid_enemy": (260, "triangle", [0, -3, -6], 0.35, 0.05, 0.0),
-    "bullet_enemy": (120, "noise", [0], 0.3, 0.0, 0.0),
     "lava_ball_enemy": (200, "noise", [0, 5], 0.3, 0.0, 1.0),
-    "fire_bar_enemy": (800, "noise", [0, 0, 0], 0.3, 0.0, 0.0),
-    "hammer_enemy": (440, "square", [0, 12], 0.15, 0.0, 0.0),
     "cloud_enemy": (330, "triangle", [0, 2, 4, 2], 0.5, 0.02, 0.0),
     "boss_enemy": (80, "saw", [0, -1, 0], 0.5, 0.0, 0.0),
 }

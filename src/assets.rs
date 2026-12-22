@@ -19,22 +19,15 @@ pub struct GameAssets {
     pub extra_life: Handle<Image>,
     /// The `plant_enemy`, that lives in a pipe with an enemy
     pub plant_enemy: Handle<Image>,
-    pub shell_enemy: Handle<Image>,
-    pub shell_enemy_shell: Handle<Image>,
-    pub beetle_enemy: Handle<Image>,
-    pub beetle_enemy_shell: Handle<Image>,
-    pub flying_shell_enemy: Handle<Image>,
     pub spike_enemy: Handle<Image>,
     pub fish_enemy: Handle<Image>,
     pub squid_enemy: Handle<Image>,
     pub bullet_enemy: Handle<Image>,
     pub lava_ball_enemy: Handle<Image>,
     pub fire_bar_enemy: Handle<Image>,
-    pub hammer_enemy: Handle<Image>,
     pub cloud_enemy: Handle<Image>,
     pub boss_enemy: Handle<Image>,
     /// What enemies throw
-    pub hammer: Handle<Image>,
     pub boss_fire: Handle<Image>,
     /// The sad music on the 'Game Over' screen
     pub game_over_music: Handle<AudioSource>,
@@ -212,21 +205,14 @@ pub fn load_assets(
         walk_enemy: asset_server.load("sprites/walk_enemy.svg"),
         extra_life: asset_server.load("sprites/extra_life.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
-        shell_enemy: asset_server.load("sprites/shell_enemy.svg"),
-        shell_enemy_shell: asset_server.load("sprites/shell_enemy_shell.svg"),
-        beetle_enemy: asset_server.load("sprites/beetle_enemy.svg"),
-        beetle_enemy_shell: asset_server.load("sprites/beetle_enemy_shell.svg"),
-        flying_shell_enemy: asset_server.load("sprites/flying_shell_enemy.svg"),
         spike_enemy: asset_server.load("sprites/spike_enemy.svg"),
         fish_enemy: asset_server.load("sprites/fish_enemy.svg"),
         squid_enemy: asset_server.load("sprites/squid_enemy.svg"),
         bullet_enemy: asset_server.load("sprites/bullet_enemy.svg"),
         lava_ball_enemy: asset_server.load("sprites/lava_ball_enemy.svg"),
         fire_bar_enemy: asset_server.load("sprites/fire_bar_enemy.svg"),
-        hammer_enemy: asset_server.load("sprites/hammer_enemy.svg"),
         cloud_enemy: asset_server.load("sprites/cloud_enemy.svg"),
         boss_enemy: asset_server.load("sprites/boss_enemy.svg"),
-        hammer: asset_server.load("sprites/hammer.svg"),
         boss_fire: asset_server.load("sprites/boss_fire.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
@@ -774,19 +760,13 @@ mod tests {
     }
 
     /// The enemies
-    const ENEMIES: [&str; 13] = [
-        "shell_enemy",
-        "beetle_enemy",
-        "flying_shell_enemy",
+    const ENEMIES: [&str; 7] = [
         "plant_enemy",
-        "hammer_enemy",
         "cloud_enemy",
         "spike_enemy",
         "fish_enemy",
         "squid_enemy",
-        "bullet_enemy",
         "lava_ball_enemy",
-        "fire_bar_enemy",
         "boss_enemy",
     ];
 
@@ -963,9 +943,6 @@ mod tests {
             .fold(f32::MAX, f32::min);
         let names = ENEMIES.into_iter().chain([
             "walk_enemy",
-            "shell_enemy_shell",
-            "beetle_enemy_shell",
-            "hammer",
             "boss_fire",
         ]);
         for name in names {
@@ -1003,13 +980,8 @@ mod tests {
     fn walking_enemies_have_a_moving_outline_that_moves_like_the_track_of_the_player() {
         for name in [
             "walk_enemy",
-            "shell_enemy",
-            "beetle_enemy",
             "spike_enemy",
-            "hammer_enemy",
             "boss_enemy",
-            "shell_enemy_shell",
-            "beetle_enemy_shell",
         ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let offsets = attribute_values(&svg, "stroke-dashoffset");
@@ -1023,13 +995,10 @@ mod tests {
         }
         // Enemies that fly, float or swim do not have a moving outline
         for name in [
-            "flying_shell_enemy",
             "fish_enemy",
             "squid_enemy",
             "cloud_enemy",
-            "bullet_enemy",
             "lava_ball_enemy",
-            "fire_bar_enemy",
             "plant_enemy",
         ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
@@ -1183,16 +1152,10 @@ mod tests {
         // Enemies are fully filled in, in their own color
         for id in [
             "walk_enemy",
-            "shell_enemy",
-            "beetle_enemy",
-            "flying_shell_enemy",
             "spike_enemy",
             "fish_enemy",
             "squid_enemy",
-            "bullet_enemy",
             "lava_ball_enemy",
-            "fire_bar_enemy",
-            "hammer_enemy",
             "cloud_enemy",
             "boss_enemy",
         ] {

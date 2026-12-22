@@ -71,8 +71,8 @@ The player start tile is where the invisible, flying character is.
 - Each tile is 16 by 16 pixels
 - The **player start** tile (a person) is where the player starts
 - The **walk_enemy** tile is where an enemy starts.
-  The tiles of the other enemies, such as **shell_enemy** and **fire_bar_enemy**,
-  are where those enemies start. The **bullet_enemy** tile is a launcher of bullets
+  The tiles of the other enemies, such as **spike_enemy** and **cloud_enemy**,
+  are where those enemies start
 - Standing on a **finish** tile (white) clears the level
 - A **question** block turns into a ground block when bumped from below
 - A **power-up block** looks like a question block, and gives a Magic Mushroom

@@ -50,19 +50,14 @@ pub enum Thing {
     ExtraLife,
     PlantEnemy,
     Enemy(crate::enemies::EnemyKind),
-    /// An enemy that hides in its shell, or slides as a shell
-    Shell(crate::enemies::EnemyKind),
     Thrown(crate::enemies::Thrown),
 }
 
-/// The shells of enemies that hide in their shell
-const SHELL_ENEMY_SHELL_SVG: &str = include_str!("../assets/sprites/shell_enemy_shell.svg");
-const BEETLE_ENEMY_SHELL_SVG: &str = include_str!("../assets/sprites/beetle_enemy_shell.svg");
 
 /// The image of an enemy or item, of which the Ardean View sees the outline, if it is one
 fn outline_svg(thing: Thing) -> Option<&'static str> {
     match thing {
-        Thing::PlantEnemy | Thing::Enemy(crate::enemies::EnemyKind::FireBar) => None,
+        Thing::PlantEnemy => None,
         _ => Some(thing_svg(thing)),
     }
 }
@@ -73,7 +68,7 @@ static OUTLINES: std::sync::LazyLock<
 > = std::sync::LazyLock::new(Default::default);
 
 /// The lines of the outline of an enemy, as the Ardean View sees these.
-/// Plants and fire bars are seen as boxes instead
+/// Plants are seen as boxes instead
 ///
 /// # Panics
 ///
@@ -92,7 +87,7 @@ pub fn thing_outline(thing: Thing) -> Option<&'static [crate::outline::Segment]>
 /// For an enemy, its flattest line is its horizontal side, its steepest line its vertical side
 #[must_use]
 pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
-    // Plants and fire bars are seen as boxes, but are drawn as outlines too
+    // Plants are seen as boxes, but are drawn as outlines too
     let segments = crate::outline::outline_segments(thing_svg(thing));
     let steepness = |segment: &&crate::outline::Segment| segment.steepness();
     let segment = match side {
@@ -113,22 +108,13 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::MagicMushroom => MAGIC_MUSHROOM_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::Shell) => SHELL_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::Beetle) => BEETLE_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::FlyingShell) => FLYING_SHELL_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Spike) => SPIKE_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Fish) => FISH_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Squid) => SQUID_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::Bullet) => BULLET_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::LavaBall) => LAVA_BALL_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::FireBar) => FIRE_BAR_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::Hammer) => HAMMER_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Cloud) => CLOUD_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Boss) => BOSS_ENEMY_SVG,
-        Thing::Thrown(crate::enemies::Thrown::Hammer) => HAMMER_SVG,
         Thing::Thrown(crate::enemies::Thrown::BossFire) => BOSS_FIRE_SVG,
-        Thing::Shell(crate::enemies::EnemyKind::Beetle) => BEETLE_ENEMY_SHELL_SVG,
-        Thing::Shell(_) => SHELL_ENEMY_SHELL_SVG,
     }
 }
 
@@ -159,19 +145,12 @@ const WALK_ENEMY_SVG: &str = include_str!("../assets/sprites/walk_enemy.svg");
 const MAGIC_MUSHROOM_SVG: &str = include_str!("../assets/sprites/magic_mushroom.svg");
 
 /// The walking enemies, from which their colors are read
-const SHELL_ENEMY_SVG: &str = include_str!("../assets/sprites/shell_enemy.svg");
-const BEETLE_ENEMY_SVG: &str = include_str!("../assets/sprites/beetle_enemy.svg");
-const FLYING_SHELL_ENEMY_SVG: &str = include_str!("../assets/sprites/flying_shell_enemy.svg");
 const SPIKE_ENEMY_SVG: &str = include_str!("../assets/sprites/spike_enemy.svg");
 const FISH_ENEMY_SVG: &str = include_str!("../assets/sprites/fish_enemy.svg");
 const SQUID_ENEMY_SVG: &str = include_str!("../assets/sprites/squid_enemy.svg");
-const BULLET_ENEMY_SVG: &str = include_str!("../assets/sprites/bullet_enemy.svg");
 const LAVA_BALL_ENEMY_SVG: &str = include_str!("../assets/sprites/lava_ball_enemy.svg");
-const FIRE_BAR_ENEMY_SVG: &str = include_str!("../assets/sprites/fire_bar_enemy.svg");
-const HAMMER_ENEMY_SVG: &str = include_str!("../assets/sprites/hammer_enemy.svg");
 const CLOUD_ENEMY_SVG: &str = include_str!("../assets/sprites/cloud_enemy.svg");
 const BOSS_ENEMY_SVG: &str = include_str!("../assets/sprites/boss_enemy.svg");
-const HAMMER_SVG: &str = include_str!("../assets/sprites/hammer.svg");
 const BOSS_FIRE_SVG: &str = include_str!("../assets/sprites/boss_fire.svg");
 
 /// The `plant_enemy`, from which the colors of plants are read
@@ -474,16 +453,7 @@ fn update_ardean_view(
                         .parts(body)
                         .into_iter()
                         .map(|part| {
-                            let thing = if matches!(
-                                enemy.state,
-                                crate::enemies::EnemyState::InShell
-                                    | crate::enemies::EnemyState::Sliding
-                            ) {
-                                Thing::Shell(enemy.kind)
-                            } else {
-                                Thing::Enemy(enemy.kind)
-                            };
-                            (part.position, thing)
+                            (part.position, Thing::Enemy(enemy.kind))
                         })
                         .collect::<Vec<_>>()
                 }))
@@ -794,11 +764,9 @@ mod tests {
         let enemy = center_of(6, 5);
         for thing in [
             Thing::WalkEnemy,
-            Thing::Enemy(crate::enemies::EnemyKind::Shell),
+            Thing::Enemy(crate::enemies::EnemyKind::Spike),
             Thing::Enemy(crate::enemies::EnemyKind::Boss),
-            Thing::Shell(crate::enemies::EnemyKind::Beetle),
-            Thing::Shell(crate::enemies::EnemyKind::Shell),
-            Thing::Thrown(crate::enemies::Thrown::Hammer),
+            Thing::Thrown(crate::enemies::Thrown::BossFire),
         ] {
             let mut seen = Vec::new();
             for step in -20..=20 {
@@ -852,8 +820,7 @@ mod tests {
             assert_eq!(vertical, steepest);
             assert_ne!(vertical, horizontal);
         }
-        // Plants and fire bars are seen as boxes
-        assert!(thing_outline(Thing::Enemy(crate::enemies::EnemyKind::FireBar)).is_none());
+        // Plants are seen as boxes
         assert!(thing_outline(Thing::PlantEnemy).is_none());
     }
 
@@ -967,10 +934,7 @@ mod tests {
             colors.insert(format!("{vertical:?}"));
         }
         assert_eq!(colors.len(), crate::enemies::EnemyKind::ALL.len());
-        for thrown in [
-            crate::enemies::Thrown::Hammer,
-            crate::enemies::Thrown::BossFire,
-        ] {
+        for thrown in [crate::enemies::Thrown::BossFire] {
             assert!(thing_color(Thing::Thrown(thrown), Side::Vertical).is_some());
         }
     }

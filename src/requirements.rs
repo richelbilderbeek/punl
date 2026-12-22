@@ -569,16 +569,10 @@ mod tests {
         let enemies = [
             "walk",
             "plant",
-            "shell",
-            "beetle",
-            "flying_shell",
             "spike",
             "fish",
             "squid",
-            "bullet",
             "lava_ball",
-            "fire_bar",
-            "hammer",
             "cloud",
             "boss",
         ];

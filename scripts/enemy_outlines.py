@@ -29,18 +29,6 @@ OUTLINES = {
     "walk_enemy": ("#6018a0", "#9030d0", 16, 8,
         "M0.75 7.75 C0.75 3.75 4 0.5 8 0.5 C12 0.5 15.25 3.75 15.25 7.75 Z",
         True),
-    "shell_enemy": ("#2a8a2a", "#40b040", 16, 16,
-        "M1 6 Q1 2 4 2 Q6.5 2 6.5 5 L6.5 7 Q8 3 12 4 Q15.5 5 15 11 L14 12 L13 15 L10 15 L10 13 "
-        "L7 13 L7 15 L4 15 L4.5 12 Q3 9 3.5 8 Q1 8 1 6 Z",
-        True),
-    "beetle_enemy": ("#304080", "#4a60b0", 16, 12,
-        "M1 9 Q1 7 3 7 Q4 1 10 1 Q15 1 15 8 L15 9 L13 9 L13 11 L10 11 L10 10 L6 10 L6 11 "
-        "L3 11 L3 10 Q1 10.5 1 9 Z",
-        True),
-    "flying_shell_enemy": ("#a02020", "#d04040", 16, 16,
-        "M1 6 Q1 2 4 2 Q6.5 2 6.5 5 L6.5 7 Q7.5 4 9 3.5 L8 0.5 Q12 0.5 13 4.2 Q15.5 5 15 11 "
-        "L14 12 L13 15 L10 15 L10 13 L7 13 L7 15 L4 15 L4.5 12 Q3 9 3.5 8 Q1 8 1 6 Z",
-        False),
     "spike_enemy": ("#b03010", "#e05030", 16, 12,
         "M1 10 L2 6 L1 4 L4 4.5 L4.5 1.5 L7 3.5 L9 1 L10.5 3.8 L13 2 L13 5 L15 5 L14.5 8 "
         "L15 10 L13 10 L13 11 L10 11 L10 10.5 L6 10.5 L6 11 L3 11 L3 10.5 Z",
@@ -51,20 +39,9 @@ OUTLINES = {
     "squid_enemy": ("#505070", "#7878a0", 16, 16,
         "M8 1 Q13 4 12.5 9 L14 15 L11.5 12 L10 15 L8 12.5 L6 15 L4.5 12 L2 15 L3.5 9 Q3 4 8 1 Z",
         False),
-    "bullet_enemy": ("#0080b0", "#00b0e0", 16, 16,
-        "M1 8 C1 3 4 2 8 2 L13 2 L13 1 L15 1 L15 15 L13 15 L13 14 L8 14 C4 14 1 13 1 8 Z",
-        False),
     "lava_ball_enemy": ("#c04000", "#f07020", 16, 16,
         "M8 15 C2 15 1 9 3 6 L3.5 2 L5.5 4.5 L8 1 L10.5 4.5 L12.5 2 L13 6 C15 9 14 15 8 15 Z",
         False),
-    "fire_bar_enemy": ("#b05000", "#e08020", 32, 6,
-        "M3 1 Q5.5 0 8 1 Q10.5 0 13 1 Q15.5 0 18 1 Q20.5 0 23 1 Q25.5 0 28 1 Q31 1 31 3 "
-        "Q31 5 28 5 Q25.5 6 23 5 Q20.5 6 18 5 Q15.5 6 13 5 Q10.5 6 8 5 Q5.5 6 3 5 Q1 5 1 3 Q1 1 3 1 Z",
-        False),
-    "hammer_enemy": ("#2a7a5a", "#40a080", 16, 16,
-        "M5 15 L5.5 11 Q3 10 3.5 7 Q2 6.5 2.5 4 Q3 1.5 6 1.5 Q8.5 1.5 8.5 4 L8.5 5 L11 3 L10 1 "
-        "L15 0.5 L15.5 3 L12.5 3.5 L10 7 Q11 9 10 11 L11 15 L8 15 L8 12.5 L7.5 12.5 L7.5 15 Z",
-        True),
     "cloud_enemy": ("#707020", "#a0a040", 16, 16,
         "M2 13 Q0.5 13 0.5 10.5 Q0.5 8 3 8 Q3 5 6 5.5 L6 3 Q6 1 8 1 Q10 1 10 3 L10 5.5 "
         "Q13 5 13 8 Q15.5 8 15.5 10.5 Q15.5 13 13.5 13 Q12 15.5 9.5 14 Q8 15.5 6.5 14 Q4 15.5 2 13 Z",
@@ -78,16 +55,7 @@ OUTLINES = {
         "Q12 15.5 14.5 13.5 Q12 12 9 13 L9 10 Q11 10 13 7 L10 5 L14 1.5 Q8 0 2 1.5 Z",
         False),
     # The shells of the enemies that hide in their shell after being jumped on
-    "shell_enemy_shell": ("#2a8a2a", "#40b040", 16, 12,
-        "M1 9 Q1 1 8 1 Q15 1 15 9 L14 11 L2 11 Z",
-        True),
-    "beetle_enemy_shell": ("#304080", "#4a60b0", 16, 12,
-        "M1 10 Q1 2 8 1 Q15 2 15 10 Q8 11.5 1 10 Z",
-        True),
     # What enemies throw: a hammer of the hammer_enemy, and the fire of the boss_enemy
-    "hammer": ("#505050", "#808080", 10, 9,
-        "M1 0.5 L9 0.5 Q9.8 2 9 3.5 L6 3.5 L6.3 8.5 L3.7 8.5 L4 3.5 L1 3.5 Q0.2 2 1 0.5 Z",
-        False),
     "boss_fire": ("#c04010", "#e07030", 16, 7,
         "M1 3.5 Q4 0.5 9 1.5 L15 0.5 L12.5 2.5 L15.5 3.5 L12.5 4.5 L15 6.5 L9 5.5 Q4 6.5 1 3.5 Z",
         False),
@@ -120,25 +88,14 @@ OUTLINES.update({
         "C4.5 19.5 1 15 1 9.5 C1 4.5 3.5 1 8 1 Z",
         False),
 })
-# Cannon blocks, that shoot bullet_enemies: a block with a barrel, pointing left or right
-OUTLINES.update({
-    "cannon_left": ("#0080b0", "#00b0e0", 16, 16,
-        "M1 5 L7 5 L7 2 L15 2 L15 15 L7 15 L7 11 L1 11 Z", False),
-    "cannon_right": ("#0080b0", "#00b0e0", 16, 16,
-        "M15 5 L9 5 L9 2 L1 2 L1 15 L9 15 L9 11 L15 11 Z", False),
-})
-# The block that a fire_bar_enemy hangs from
-OUTLINES.update({
-    "fire_bar_block": ("#c04000", "#f08020", 16, 16, "M1 1 L15 1 L15 15 L9 15 L8 13 L7 15 L1 15 Z", False),
-})
 # What is drawn only as a tile, not as a sprite of its own
-TILE_ONLY = ["player_start", "cannon_left", "cannon_right", "fire_bar_block"]
+TILE_ONLY = ["player_start"]
 
 
 # The enemies of which the shell is drawn after being jumped on
-SHELLS = ["shell_enemy_shell", "beetle_enemy_shell"]
+SHELLS = []
 # What enemies throw
-THROWN = ["hammer", "boss_fire"]
+THROWN = ["boss_fire"]
 
 
 def bezier(points, t):

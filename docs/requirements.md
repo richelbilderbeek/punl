@@ -217,8 +217,9 @@ The requirements of these requirements.
 - [x] R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
   counter-clockwise when it goes left
-- [ ] R9.4: There are 10 enemies, based on the enemies of a famous platform game.
-  There is no shell_enemy, beetle_enemy, flying_shell_enemy or hammer_enemy.
+- [x] R9.4: There are 8 enemies, based on the enemies of a famous platform game.
+  There is no shell_enemy, beetle_enemy, flying_shell_enemy, hammer_enemy,
+  bullet_enemy (nor its cannon blocks) or fire_bar_enemy.
   All are in the levels, in the same kinds of places as in a famous platform game,
   each with a tile to mark where it starts, and behave as in a famous platform game, as below
 - [x] R9.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
@@ -229,15 +230,14 @@ The requirements of these requirements.
     - [x] R9.5.3: a fish_enemy that bumps into another enemy bounces back
 - [x] R9.6: Each level introduces one new type of enemy.
   For example, level 1 introduces the walk_enemy, level 2 introduces the plant_enemy, etc.
-  The order is: walk_enemy, plant_enemy, shell_enemy, beetle_enemy, flying_shell_enemy,
-  spike_enemy, fish_enemy, squid_enemy, bullet_enemy, lava_ball_enemy, fire_bar_enemy,
-  hammer_enemy, cloud_enemy and boss_enemy.
+  The order is: walk_enemy, plant_enemy, spike_enemy, fish_enemy, squid_enemy,
+  lava_ball_enemy, cloud_enemy and boss_enemy.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in a pipe with an enemy
 - [x] R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
 - [x] R9.8: In the levels that cannot introduce a new type of enemy anymore
-  (level 15 and higher, as there are only 14 types of enemies), use random amounts of each enemy
-  that may be in that level: fire_bar_enemies are only in cities
+  (level 9 and higher, as there are only 8 types of enemies), use random amounts of each enemy
+  that may be in that level
 - [x] R9.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
 - [x] R9.10: The requirements and the documentation of the code show which enemies are introduced
   at which level, in 'Table 1: which enemies are introduced at which level',
@@ -250,18 +250,18 @@ Table 1: which enemies are introduced at which level
 |-------|------------|--------------|
 | 1 | [Walk enemy](sprites/walk_enemy.svg) | [<img src="sprites/walk_enemy.svg" alt="walk_enemy" width="48">](sprites/walk_enemy.svg) |
 | 2 | [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
-| 3 | [Shell enemy](sprites/shell_enemy.svg) | [<img src="sprites/shell_enemy.svg" alt="shell_enemy" width="48">](sprites/shell_enemy.svg) |
-| 4 | [Beetle enemy](sprites/beetle_enemy.svg) | [<img src="sprites/beetle_enemy.svg" alt="beetle_enemy" width="48">](sprites/beetle_enemy.svg) |
-| 5 | [Flying shell enemy](sprites/flying_shell_enemy.svg) | [<img src="sprites/flying_shell_enemy.svg" alt="flying_shell_enemy" width="48">](sprites/flying_shell_enemy.svg) |
-| 6 | [Spike enemy](sprites/spike_enemy.svg) | [<img src="sprites/spike_enemy.svg" alt="spike_enemy" width="48">](sprites/spike_enemy.svg) |
-| 7 | [Fish enemy](sprites/fish_enemy.svg) | [<img src="sprites/fish_enemy.svg" alt="fish_enemy" width="48">](sprites/fish_enemy.svg) |
-| 8 | [Squid enemy](sprites/squid_enemy.svg) | [<img src="sprites/squid_enemy.svg" alt="squid_enemy" width="48">](sprites/squid_enemy.svg) |
-| 9 | [Bullet enemy](sprites/bullet_enemy.svg) | [<img src="sprites/bullet_enemy.svg" alt="bullet_enemy" width="48">](sprites/bullet_enemy.svg) |
-| 10 | [Lava ball enemy](sprites/lava_ball_enemy.svg) | [<img src="sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](sprites/lava_ball_enemy.svg) |
-| 11 | [Fire bar enemy](sprites/fire_bar_enemy.svg) | [<img src="sprites/fire_bar_enemy.svg" alt="fire_bar_enemy" width="48">](sprites/fire_bar_enemy.svg) |
-| 12 | [Hammer enemy](sprites/hammer_enemy.svg) | [<img src="sprites/hammer_enemy.svg" alt="hammer_enemy" width="48">](sprites/hammer_enemy.svg) |
-| 13 | [Cloud enemy](sprites/cloud_enemy.svg) | [<img src="sprites/cloud_enemy.svg" alt="cloud_enemy" width="48">](sprites/cloud_enemy.svg) |
-| 14 | [Boss enemy](sprites/boss_enemy.svg) | [<img src="sprites/boss_enemy.svg" alt="boss_enemy" width="48">](sprites/boss_enemy.svg) |
+| 3 | [Spike enemy](sprites/spike_enemy.svg) | [<img src="sprites/spike_enemy.svg" alt="spike_enemy" width="48">](sprites/spike_enemy.svg) |
+| 4 | [Fish enemy](sprites/fish_enemy.svg) | [<img src="sprites/fish_enemy.svg" alt="fish_enemy" width="48">](sprites/fish_enemy.svg) |
+| 5 | [Squid enemy](sprites/squid_enemy.svg) | [<img src="sprites/squid_enemy.svg" alt="squid_enemy" width="48">](sprites/squid_enemy.svg) |
+| 6 | [Lava ball enemy](sprites/lava_ball_enemy.svg) | [<img src="sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](sprites/lava_ball_enemy.svg) |
+| 7 | [Cloud enemy](sprites/cloud_enemy.svg) | [<img src="sprites/cloud_enemy.svg" alt="cloud_enemy" width="48">](sprites/cloud_enemy.svg) |
+| 8 | [Boss enemy](sprites/boss_enemy.svg) | [<img src="sprites/boss_enemy.svg" alt="boss_enemy" width="48">](sprites/boss_enemy.svg) |
+| 9 |  |  |
+| 10 |  |  |
+| 11 |  |  |
+| 12 |  |  |
+| 13 |  |  |
+| 14 |  |  |
 | 15 |  |  |
 | 16 |  |  |
 
@@ -272,30 +272,6 @@ Table 1: which enemies are introduced at which level
 - [x] R9.11: a walk_enemy walks. It can be jumped on
     - [x] R9.11.1: a walk_enemy is the outline of half a circle,
       with the flat side at its bottom
-
-### shell_enemy
-
-![shell_enemy](sprites/shell_enemy.svg){ width="48" } ![shell_enemy_shell](sprites/shell_enemy_shell.svg){ width="48" }
-
-- [x] R9.12: a shell_enemy walks. Jumped on, it hides in its shell.
-  Touching or jumping on a shell kicks it: it slides away fast,
-  killing the enemies it touches and hurting the player.
-  Jumping on a sliding shell stops it.
-  Level 1 has a shell_enemy before the last stairs
-- [x] R9.13: A kicked shell keeps sliding, also when it is far away from the player, out of the screen.
-  It only disappears when it falls out of the level, into a pit
-
-### beetle_enemy
-
-![beetle_enemy](sprites/beetle_enemy.svg){ width="48" } ![beetle_enemy_shell](sprites/beetle_enemy_shell.svg){ width="48" }
-
-- [x] R9.14: a beetle_enemy behaves as a shell_enemy
-
-### flying_shell_enemy
-
-![flying_shell_enemy](sprites/flying_shell_enemy.svg){ width="48" }
-
-- [x] R9.15: a flying_shell_enemy hops. Jumped on, it becomes a shell_enemy
 
 ### spike_enemy
 
@@ -327,21 +303,6 @@ Table 1: which enemies are introduced at which level
 - [x] R9.20: a squid_enemy sinks slowly, then darts up towards the player.
   It cannot be jumped on
 
-### bullet_enemy
-
-![bullet_enemy](sprites/bullet_enemy.svg){ width="48" }
-
-- [x] R9.21: the tile of a bullet_enemy is a launcher, a cannon block, that shoots bullets
-  every few seconds. A bullet flies straight, and can be jumped on
-    - [x] R9.21.1: a bullet_enemy has bright colors, so that it can be seen on the black background
-    - [x] R9.21.2: there are two kinds of cannon blocks: one that points to the left,
-      the tile `bullet_enemy`, and one that points to the right, the tile `bullet_enemy_right`.
-      A cannon block is a solid block, that looks like a cannon
-    - [x] R9.21.3: a bullet_enemy appears at the side of the cannon block that it points to,
-      and flies in that direction
-    - [x] R9.21.4: a bullet_enemy cannot pass ground blocks or other blocks.
-      It is destroyed when it hits a block, or another sprite
-
 ### lava_ball_enemy
 
 ![lava_ball_enemy](sprites/lava_ball_enemy.svg){ width="48" }
@@ -350,26 +311,6 @@ Table 1: which enemies are introduced at which level
   It cannot be jumped on or killed
     - [x] R9.22.1: a lava_ball_enemy is always visible: between jumps, it waits
       three blocks under the main ground
-
-### fire_bar_enemy
-
-![fire_bar_enemy](sprites/fire_bar_enemy.svg){ width="48" }
-
-- [x] R9.23: a fire_bar_enemy is a bar of fire balls connected to a flying block
-    - [x] R9.23.1: the flying block has a balloon, as other floating blocks do
-    - [x] R9.23.2: the fire_bar_enemy swings like a pendulum: from horizontal,
-      then vertically down, to horizontal at the other side, and back
-    - [x] R9.23.3: the fire_bar_enemy is only present in cities
-    - [x] R9.23.4: the fire_bar_enemy cannot be jumped on or killed
-
-### hammer_enemy
-
-![hammer_enemy](sprites/hammer_enemy.svg){ width="48" } ![hammer](sprites/hammer.svg){ width="48" }
-
-- [x] R9.24: a hammer_enemy moves back and forth, jumps now and then,
-  and throws hammers at the player. It can be jumped on
-    - [x] R9.24.1: the hammers a hammer_enemy throws never overlap with other sprites:
-      when a hammer hits a sprite, the hammer breaks
 
 ### cloud_enemy
 
@@ -520,7 +461,6 @@ The maps of all levels, from level 1 at the top:
   an easy walk out of the city of Vanizla, with only walk_enemies.
   Levels 2 to 16 are recreated by the kind and length of their level
   in a famous platform game. For levels that have two parts, only the bigger part is used.
-  Levels 11 and 12 are swapped, so that level 11, which introduces the fire_bar_enemy, is a city
 - [x] R11.3: Every level ends with a row of 10 white finish blocks at the right,
   that the player can reach
 - [x] R11.4: The levels are stored in Tiled maps, read with the

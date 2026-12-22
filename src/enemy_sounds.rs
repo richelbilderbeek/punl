@@ -163,7 +163,7 @@ mod tests {
         // Every enemy plays its own sound, over and over again
         let mut level = flat_level();
         level.set_tile(6, 12, Tile::WalkEnemy);
-        level.set_tile(9, 12, Tile::ShellEnemy);
+        level.set_tile(9, 12, Tile::SpikeEnemy);
         level.set_tile(12, 11, Tile::EnemyPipeTopLeft);
         level.set_tile(13, 11, Tile::EnemyPipeTopRight);
         level.set_tile(12, 12, Tile::EnemyPipeLeft);
@@ -171,7 +171,7 @@ mod tests {
         let mut app = play(&level, "enemy_sounds");
         let mut names: Vec<&str> = sounds(&mut app).iter().map(|(name, _)| *name).collect();
         names.sort_unstable();
-        assert_eq!(names, ["plant_enemy", "shell_enemy", "walk_enemy"]);
+        assert_eq!(names, ["plant_enemy", "spike_enemy", "walk_enemy"]);
         let mut query = app
             .world_mut()
             .query_filtered::<&PlaybackSettings, With<EnemySound>>();

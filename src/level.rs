@@ -51,24 +51,16 @@ pub enum Tile {
     EnemyPipeTopRight,
     EnemyPipeLeft,
     EnemyPipeRight,
-    ShellEnemy,
-    BeetleEnemy,
-    FlyingShellEnemy,
     SpikeEnemy,
     FishEnemy,
     SquidEnemy,
-    BulletEnemy,
     LavaBallEnemy,
-    FireBarEnemy,
-    HammerEnemy,
     CloudEnemy,
     BossEnemy,
     /// The top half of a balloon, that holds a block in the air
     BalloonTop,
     /// The bottom half of a balloon, with its rope, right above the block it holds
     BalloonBottom,
-    /// A cannon block that points to the right: bullets fly out of its right side
-    BulletEnemyRight,
     /// A question block that the player triggers by pressing Down on it: its item appears above it
     QuestionUp,
     /// As a power-up block, but triggered by pressing Down on it
@@ -79,7 +71,7 @@ pub enum Tile {
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 34] = [
+    pub const ALL: [Tile; 27] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -96,21 +88,14 @@ impl Tile {
         Tile::EnemyPipeTopRight,
         Tile::EnemyPipeLeft,
         Tile::EnemyPipeRight,
-        Tile::ShellEnemy,
-        Tile::BeetleEnemy,
-        Tile::FlyingShellEnemy,
         Tile::SpikeEnemy,
         Tile::FishEnemy,
         Tile::SquidEnemy,
-        Tile::BulletEnemy,
         Tile::LavaBallEnemy,
-        Tile::FireBarEnemy,
-        Tile::HammerEnemy,
         Tile::CloudEnemy,
         Tile::BossEnemy,
         Tile::BalloonTop,
         Tile::BalloonBottom,
-        Tile::BulletEnemyRight,
         Tile::QuestionUp,
         Tile::PowerUpBlockUp,
         Tile::ExtraLifeBlockUp,
@@ -156,8 +141,6 @@ impl Tile {
                 | Tile::EnemyPipeTopRight
                 | Tile::EnemyPipeLeft
                 | Tile::EnemyPipeRight
-                | Tile::BulletEnemy
-                | Tile::BulletEnemyRight
                 | Tile::QuestionUp
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
@@ -184,21 +167,14 @@ impl Tile {
             Tile::EnemyPipeTopRight => "pipe with an enemy top right",
             Tile::EnemyPipeLeft => "pipe with an enemy left",
             Tile::EnemyPipeRight => "pipe with an enemy right",
-            Tile::ShellEnemy => "shell_enemy",
-            Tile::BeetleEnemy => "beetle_enemy",
-            Tile::FlyingShellEnemy => "flying_shell_enemy",
             Tile::SpikeEnemy => "spike_enemy",
             Tile::FishEnemy => "fish_enemy",
             Tile::SquidEnemy => "squid_enemy",
-            Tile::BulletEnemy => "bullet_enemy",
             Tile::LavaBallEnemy => "lava_ball_enemy",
-            Tile::FireBarEnemy => "fire_bar_enemy",
-            Tile::HammerEnemy => "hammer_enemy",
             Tile::CloudEnemy => "cloud_enemy",
             Tile::BossEnemy => "boss_enemy",
             Tile::BalloonTop => "balloon top",
             Tile::BalloonBottom => "balloon bottom",
-            Tile::BulletEnemyRight => "bullet_enemy_right",
             Tile::QuestionUp => "question_up",
             Tile::PowerUpBlockUp => "power_up_block_up",
             Tile::ExtraLifeBlockUp => "extra_life_block_up",
@@ -443,7 +419,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 34);
+        assert_eq!(Tile::ALL.len(), 27);
     }
 
     #[test]
@@ -699,18 +675,21 @@ mod tests {
         );
     }
 
-    /// Tests R9.4: There are 10 enemies, based on the enemies of a famous platform game.
-    /// There is no `shell_enemy`, `beetle_enemy`, `flying_shell_enemy` or `hammer_enemy`
+    /// Tests R9.4: There are 8 enemies, based on the enemies of a famous platform game.
+    /// There is no `shell_enemy`, `beetle_enemy`, `flying_shell_enemy`, `hammer_enemy`,
+    /// `bullet_enemy` (nor its cannon blocks) or `fire_bar_enemy`
     #[test]
     fn every_level_has_enemies_and_question_blocks() {
         // The walk_enemy and the plant_enemy are no EnemyKind
-        assert_eq!(crate::enemies::EnemyKind::ALL.len() + 2, 10);
+        assert_eq!(crate::enemies::EnemyKind::ALL.len() + 2, 8);
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         for name in [
             "shell_enemy",
             "beetle_enemy",
             "flying_shell_enemy",
             "hammer_enemy",
+            "bullet_enemy",
+            "fire_bar_enemy",
         ] {
             assert!(!tileset.contains(&format!(r#"id="{name}""#)), "{name}");
             assert!(
@@ -753,19 +732,13 @@ mod tests {
 
     /// The types of enemies, in the order that the levels introduce these.
     /// A `plant_enemy` is in a pipe with an enemy
-    const ENEMY_ORDER: [Tile; 14] = [
+    const ENEMY_ORDER: [Tile; 8] = [
         Tile::WalkEnemy,
         Tile::EnemyPipeTopLeft,
-        Tile::ShellEnemy,
-        Tile::BeetleEnemy,
-        Tile::FlyingShellEnemy,
         Tile::SpikeEnemy,
         Tile::FishEnemy,
         Tile::SquidEnemy,
-        Tile::BulletEnemy,
         Tile::LavaBallEnemy,
-        Tile::FireBarEnemy,
-        Tile::HammerEnemy,
         Tile::CloudEnemy,
         Tile::BossEnemy,
     ];
@@ -775,15 +748,7 @@ mod tests {
         let level = Level::load(level_path(number)).unwrap();
         ENEMY_ORDER
             .iter()
-            .map(|tile| {
-                // A cannon block points to the left or to the right
-                level.find(*tile).len()
-                    + if *tile == Tile::BulletEnemy {
-                        level.find(Tile::BulletEnemyRight).len()
-                    } else {
-                        0
-                    }
-            })
+            .map(|tile| level.find(*tile).len())
             .collect()
     }
 
@@ -813,15 +778,6 @@ mod tests {
         }
     }
 
-    /// The numbers of the city levels, as in `scripts/create_levels.py`
-    fn city_levels() -> Vec<usize> {
-        std::fs::read_to_string("scripts/create_levels.py")
-            .unwrap()
-            .lines()
-            .filter(|line| line.contains(": (\"city\","))
-            .map(|line| line.trim().split(':').next().unwrap().parse().unwrap())
-            .collect()
-    }
 
     /// Tests R9.8: In the levels that cannot introduce a new type of enemy anymore,
     /// use random amounts of each enemy that may be in that level
@@ -830,10 +786,7 @@ mod tests {
         for number in ENEMY_ORDER.len() + 1..=LEVEL_COUNT {
             let counts = enemy_counts(number);
             for (tile, count) in ENEMY_ORDER.iter().zip(&counts) {
-                // Fire bars are only in cities
-                if *tile != Tile::FireBarEnemy || city_levels().contains(&number) {
-                    assert!(*count > 0, "level {number}, {tile:?}");
-                }
+                assert!(*count > 0, "level {number}, {tile:?}");
             }
             let different: std::collections::HashSet<_> = counts.iter().collect();
             assert!(different.len() > 2, "level {number}");
@@ -930,65 +883,8 @@ mod tests {
         assert!(jump_height < 5.0 * TILE_SIZE);
     }
 
-    /// Tests R9.21.2: there are two kinds of cannon blocks: one that points to the left,
-    /// the tile `bullet_enemy`, and one that points to the right, the tile `bullet_enemy_right`.
-    /// A cannon block is a solid block, that looks like a cannon
-    #[test]
-    fn there_are_cannon_blocks_pointing_left_and_right() {
-        assert!(Tile::BulletEnemy.is_solid());
-        assert!(Tile::BulletEnemyRight.is_solid());
-        assert_eq!(Tile::BulletEnemy.name(), "bullet_enemy");
-        assert_eq!(Tile::BulletEnemyRight.name(), "bullet_enemy_right");
-        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        assert!(tileset.contains(r#"id="bullet_enemy_right""#));
-        // Both kinds are used in the levels
-        let used = |tile: Tile| {
-            (1..=LEVEL_COUNT).any(|number| {
-                !Level::load(level_path(number))
-                    .unwrap()
-                    .find(tile)
-                    .is_empty()
-            })
-        };
-        assert!(used(Tile::BulletEnemy));
-        assert!(used(Tile::BulletEnemyRight));
-    }
 
-    /// Tests R9.23.1: the flying block of a `fire_bar_enemy` has a balloon, as other floating blocks do
-    #[test]
-    fn the_block_of_a_fire_bar_has_a_balloon() {
-        let mut found = 0;
-        for number in 1..=LEVEL_COUNT {
-            let level = Level::load(level_path(number)).unwrap();
-            for (column, row) in level.find(Tile::FireBarEnemy) {
-                let (column, row) = (column as i32, row as i32);
-                assert_eq!(
-                    level.tile(column, row - 1),
-                    Tile::BalloonBottom,
-                    "level {number}"
-                );
-                assert_eq!(
-                    level.tile(column, row - 2),
-                    Tile::BalloonTop,
-                    "level {number}"
-                );
-                found += 1;
-            }
-        }
-        assert!(found > 0);
-    }
 
-    /// Tests R9.23.3: the `fire_bar_enemy` is only present in cities
-    #[test]
-    fn fire_bars_are_only_in_cities() {
-        assert!(city_levels().contains(&11));
-        for number in 1..=LEVEL_COUNT {
-            let level = Level::load(level_path(number)).unwrap();
-            if !city_levels().contains(&number) {
-                assert!(level.find(Tile::FireBarEnemy).is_empty(), "level {number}");
-            }
-        }
-    }
 
     /// Tests R7.2.7: a question block of the second kind only shows a line at its top:
     /// the rest of it is in the ground, hidden from the 2D view.

@@ -80,18 +80,12 @@ def group(color, shapes, x=0, name=None):
 
 # The enemies that can be put in a level have a tile in the tileset, that marks where they start
 ENEMY_TILES = [
-    "shell_enemy", "beetle_enemy", "flying_shell_enemy", "spike_enemy",
-    "fish_enemy", "squid_enemy", "bullet_enemy", "lava_ball_enemy", "fire_bar_enemy",
-    "hammer_enemy", "cloud_enemy", "boss_enemy",
+    "spike_enemy",
+    "fish_enemy", "squid_enemy", "lava_ball_enemy",
+    "cloud_enemy", "boss_enemy",
 ]
 
 TILES.extend((name, OUTLINES[name][0], tile_shapes(name)) for name in ENEMY_TILES)
-# The tile of a fire_bar_enemy is the block that it hangs from
-TILES[[name for name, _, _ in TILES].index("fire_bar_enemy")] = (
-    "fire_bar_enemy", OUTLINES["fire_bar_enemy"][0], segments("fire_bar_block"))
-# The tile of a bullet_enemy is a cannon block that points to the left
-TILES[[name for name, _, _ in TILES].index("bullet_enemy")] = (
-    "bullet_enemy", OUTLINES["bullet_enemy"][0], segments("cannon_left"))
 
 # A balloon, that holds a block in the air, is two tiles: its top half and its bottom half,
 # with the rope. Each tile shows its half of the balloon sprite. The bottom half has the lighter color
@@ -99,8 +93,6 @@ TILES.extend([
     ("balloon_top", OUTLINES["balloon"][0], segments("balloon")),
     ("balloon_bottom", OUTLINES["balloon"][1], segments("balloon", 1.0, (0.0, -16.0))),
 ])
-# A cannon block that points to the right, in the lighter color of a bullet_enemy
-TILES.append(("bullet_enemy_right", OUTLINES["bullet_enemy"][1], segments("cannon_right")))
 # The question blocks that the player triggers by pressing Down on them
 # These are in the ground: only their top line shows, the rest is hidden from the 2D view
 TILES.extend(

@@ -364,6 +364,8 @@ impl Plugin for GamePlayPlugin {
                     put_items_in_regular_view,
                 )
                     .chain()
+                    // The camera follows the player after the player moved
+                    .after(move_player)
                     .run_if(in_a_scene)
                     .run_if(resource_exists::<CurrentLevel>),
             );
@@ -481,29 +483,8 @@ pub fn spawn_level(
             .entity(enemy)
             .try_insert((ChildOf(regular_view), DespawnOnExit(state)));
     }
-    // A cannon block that points to the right
-    for (column, row) in level.find(Tile::BulletEnemyRight) {
-        let launcher = spawn_enemy(
-            commands,
-            assets,
-            EnemyKind::Bullet,
-            tile_center(&level, column, row),
-        );
-        commands.entity(launcher).try_insert((
-            crate::enemies::Launcher {
-                seconds: 0.0,
-                direction: 1.0,
-            },
-            ChildOf(regular_view),
-            DespawnOnExit(state),
-        ));
-    }
-    // The tiles of enemies are gone, apart from cannon blocks, which are solid blocks,
-    // and the blocks that fire bars hang from
+    // The tiles of enemies are gone
     for kind in EnemyKind::ALL {
-        if matches!(kind, EnemyKind::Bullet | EnemyKind::FireBar) {
-            continue;
-        }
         for (column, row) in level.find(kind.tile()) {
             level.set_tile(column, row, Tile::Empty);
         }

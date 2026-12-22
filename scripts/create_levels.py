@@ -31,9 +31,9 @@ EMPTY, GROUND, QUESTION = 0, 1, 2
 PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 3, 4, 5, 6
 PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 7, 8, 9, 10, 11
 ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 12, 13, 14, 15
-SHELL_ENEMY, BEETLE_ENEMY, FLYING_SHELL_ENEMY, SPIKE_ENEMY = 16, 17, 18, 19
-FISH_ENEMY, SQUID_ENEMY, BULLET_ENEMY, LAVA_BALL_ENEMY, FIRE_BAR_ENEMY = 20, 21, 22, 23, 24
-HAMMER_ENEMY, CLOUD_ENEMY, BOSS_ENEMY = 25, 26, 27
+SPIKE_ENEMY = 16
+FISH_ENEMY, SQUID_ENEMY, LAVA_BALL_ENEMY = 17, 18, 19
+CLOUD_ENEMY, BOSS_ENEMY = 20, 21
 
 # Bricks and hard blocks are only used while a level is made: in the end, these become
 # ground blocks, or question blocks where these float on a balloon. Stars are not used
@@ -53,10 +53,8 @@ LEVELS = {
     8: ("city", 170),
     9: ("overground", 210),
     10: ("overground", 210),
-    # Levels 11 and 12 are swapped, so that level 11, which introduces the fire_bar_enemy,
-    # is a city
-    11: ("city", 170),
-    12: ("treetops", 160),
+    11: ("treetops", 160),
+    12: ("city", 170),
     13: ("overground", 230),
     14: ("underground", 200),
     15: ("treetops", 150),
@@ -111,7 +109,7 @@ class Level:
     def to_tmx(self):
         assert not any(tile in (BRICK, HARD_BLOCK) for row in self.tiles for tile in row)
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 33
+        tile_count = 26
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
@@ -152,11 +150,11 @@ def enemy_kinds(number, kind):
     """The kinds of enemies in a level, as in a famous platform game"""
     world = (number - 1) // 4 + 1
     if kind == "underground":
-        return [WALK_ENEMY, WALK_ENEMY, BEETLE_ENEMY]
+        return [WALK_ENEMY]
     if kind in ("overground", "treetops", "bridge", "water"):
-        kinds = [WALK_ENEMY, WALK_ENEMY, SHELL_ENEMY]
+        kinds = [WALK_ENEMY, WALK_ENEMY]
         if world >= 3:
-            kinds.append(FLYING_SHELL_ENEMY)
+            kinds.append(SPIKE_ENEMY)
         return kinds
     return [WALK_ENEMY]
 
@@ -180,28 +178,15 @@ def hazards(level, number, kind, length):
         for column in pits:
             level.set(column, HEIGHT - 1, FISH_ENEMY)
     if kind == "city":
-        # Lava balls jump out of the pits, fire bars turn in the air
+        # Lava balls jump out of the pits
         for column in pits:
             level.set(column, HEIGHT - 1, LAVA_BALL_ENEMY)
-        for column in range(30, length - 35, 25):
-            if level.get(column, 8) == EMPTY:
-                level.set(column, 8, FIRE_BAR_ENEMY)
-    if kind == "overground" and world >= 3:
-        # A thrower of hammers, before the last stairs
-        column = length - 40
-        if level.get(column, GROUND_ROW - 1) == EMPTY:
-            level.set(column, GROUND_ROW - 1, HAMMER_ENEMY)
     if number in (13, 21, 30):
         # A cloud_enemy, that throws spike_enemies, as in 4-1, 6-1 and 8-2
         level.set(30, 3, CLOUD_ENEMY)
     if kind == "city" and number % 4 == 0:
         # The boss, on the bridge at the end of the city
         level.set(length - 25, GROUND_ROW - 1, BOSS_ENEMY)
-    if kind == "overground" and world >= 3:
-        # Launchers of bullets, above the ground
-        for column in range(40, length - 30, 40):
-            if level.get(column, 10) == EMPTY and rng.random() < 0.7:
-                level.set(column, 10, BULLET_ENEMY)
 
 
 def overground(level, rng, length):
@@ -427,21 +412,16 @@ def create_level(number):
 
 
 # The tiles of a balloon, that holds a floating block in the air
-BALLOON_TOP, BALLOON_BOTTOM = 28, 29
-
-# A cannon block that points to the right. A bullet_enemy tile is one that points to the left
-BULLET_ENEMY_RIGHT = 30
+BALLOON_TOP, BALLOON_BOTTOM = 22, 23
 
 # The question blocks that the player triggers by pressing Down on them, in the ground
-QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 31, 32, 33
+QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 24, 25, 26
 
 # The tiles that a player and enemies can stand on, as `Tile::is_solid` in src/level.rs
 SOLID = {
     GROUND, BRICK, QUESTION, HARD_BLOCK, PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT,
     FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK, BRICK, HARD_BLOCK,
     ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT,
-    # Cannon blocks
-    BULLET_ENEMY, BULLET_ENEMY_RIGHT,
     # Question blocks that the player triggers by pressing Down on them
     QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP,
 }
@@ -462,18 +442,17 @@ PLANT = "plant"
 
 # The types of enemies, in the order that the levels introduce these
 ENEMY_ORDER = [
-    WALK_ENEMY, PLANT, SHELL_ENEMY, BEETLE_ENEMY, FLYING_SHELL_ENEMY, SPIKE_ENEMY,
-    FISH_ENEMY, SQUID_ENEMY, BULLET_ENEMY, LAVA_BALL_ENEMY, FIRE_BAR_ENEMY,
-    HAMMER_ENEMY, CLOUD_ENEMY, BOSS_ENEMY,
+    WALK_ENEMY, PLANT, SPIKE_ENEMY,
+    FISH_ENEMY, SQUID_ENEMY, LAVA_BALL_ENEMY,
+    CLOUD_ENEMY, BOSS_ENEMY,
 ]
 
 # Where each type of enemy starts: standing on something, in a pit, in the air or in the sky
 PLACE = {
-    WALK_ENEMY: "stand", SHELL_ENEMY: "stand", BEETLE_ENEMY: "stand",
-    FLYING_SHELL_ENEMY: "stand", SPIKE_ENEMY: "stand", BULLET_ENEMY: "stand",
-    HAMMER_ENEMY: "stand", BOSS_ENEMY: "stand",
+    WALK_ENEMY: "stand", SPIKE_ENEMY: "stand",
+    BOSS_ENEMY: "stand",
     FISH_ENEMY: "pit", LAVA_BALL_ENEMY: "pit",
-    SQUID_ENEMY: "air", FIRE_BAR_ENEMY: "hang",
+    SQUID_ENEMY: "air",
     CLOUD_ENEMY: "sky",
     PLANT: "pipe",
 }
@@ -609,8 +588,8 @@ def put_floating_block(level, column, row, tile):
 
 
 ENEMY_TILES = [
-    WALK_ENEMY, SHELL_ENEMY, BEETLE_ENEMY, FLYING_SHELL_ENEMY, SPIKE_ENEMY, FISH_ENEMY,
-    SQUID_ENEMY, BULLET_ENEMY, LAVA_BALL_ENEMY, FIRE_BAR_ENEMY, HAMMER_ENEMY, CLOUD_ENEMY,
+    WALK_ENEMY, SPIKE_ENEMY, FISH_ENEMY,
+    SQUID_ENEMY, LAVA_BALL_ENEMY, CLOUD_ENEMY,
     BOSS_ENEMY,
 ]
 
@@ -627,18 +606,12 @@ def enemies_of(level):
             tile = level.get(column, row)
             if tile in ENEMY_TILES:
                 found[tile].append((column, row))
-            elif tile == BULLET_ENEMY_RIGHT:
-                found[BULLET_ENEMY].append((column, row))
             elif tile == ENEMY_PIPE_TOP_LEFT:
                 found[PLANT].append((column, row))
     return found
 
 
 def remove_enemy(level, kind, column, row):
-    if kind == FIRE_BAR_ENEMY and row >= 2 and level.get(column, row - 1) == BALLOON_BOTTOM:
-        # Its balloon is gone too
-        level.set(column, row - 1, EMPTY)
-        level.set(column, row - 2, EMPTY)
     if kind == PLANT:
         # The pipe stays, without an enemy
         level.set(column, row, PIPE_TOP_LEFT)
@@ -670,8 +643,7 @@ def places_for(level, kind):
             for row in range(1, level.height - 1):
                 below = level.get(column, row + 1)
                 if free(level, column, row) and free(level, column, row - 1) \
-                        and below in SOLID and below != FINISH \
-                        and (kind != BULLET_ENEMY or cannon_fits(level, column, row)):
+                        and below in SOLID and below != FINISH:
                     places.append((column, row))
         elif place == "pit":
             bottom = level.height - 1
@@ -683,15 +655,6 @@ def places_for(level, kind):
                 row = ground - 4
                 if row >= 2 and nothing_around(level, column, row):
                     places.append((column, row))
-        elif place == "hang":
-            # A fire bar hangs from a block on a balloon, away from other fire bars
-            row = floating_place(level, column)
-            if row is not None and not any(
-                level.get(near, other) == FIRE_BAR_ENEMY
-                for near in range(column - 4, column + 5) for other in range(level.height)
-                if 0 <= near < level.width
-            ):
-                places.append((column, row))
         elif place == "sky":
             if nothing_around(level, column, 3) and column % 3 == 0:
                 places.append((column, 3))
@@ -701,14 +664,6 @@ def places_for(level, kind):
                     places.append((column, row))
     return places
 
-
-def cannon_fits(level, column, row):
-    """A cannon block is a solid block: it stands on flat ground, with room at both sides for
-    its bullets, and not near a floating block, so that the player cannot jump on top of that"""
-    return all(free(level, side, row) and is_solid(level, side, row + 1) for side in (column - 1, column + 1)) \
-        and not any(level.get(near, above - 1) == BALLOON_BOTTOM
-                    for near in range(column - 2, column + 3) for above in range(row - 4, row)
-                    if 0 <= near < level.width and above >= 1)
 
 
 def carve_pit(level, rng):
@@ -767,18 +722,12 @@ def add_enemy(level, kind, rng):
         if not made:
             return False
         places = places_for(level, kind)
-    # Fire bars are packed from left to right, so that as many fit as can be
-    column, row = min(places) if PLACE[kind] == "hang" else rng.choice(places)
+    column, row = rng.choice(places)
     if kind == PLANT:
         level.set(column, row, ENEMY_PIPE_TOP_LEFT)
         level.set(column + 1, row, ENEMY_PIPE_TOP_RIGHT)
         level.set(column, row + 1, ENEMY_PIPE_LEFT)
         level.set(column + 1, row + 1, ENEMY_PIPE_RIGHT)
-    elif kind == FIRE_BAR_ENEMY:
-        put_floating_block(level, column, row, FIRE_BAR_ENEMY)
-    elif kind == BULLET_ENEMY:
-        # A cannon block points to the left or to the right
-        level.set(column, row, rng.choice([BULLET_ENEMY, BULLET_ENEMY_RIGHT]))
     else:
         level.set(column, row, kind)
     return True
@@ -788,12 +737,10 @@ def wanted_enemies(number, rng):
     """How many enemies of each type a level has.
     Each level introduces a new type of enemy, of which there are at least 1 in 3 enemies.
     The other enemies are of the types that earlier levels introduced.
-    After all types are introduced, there are random amounts of each type.
-    Fire bars are only in cities"""
+    After all types are introduced, there are random amounts of each type"""
     total = number_of_enemies(number)
     wanted = {kind: 0 for kind in ENEMY_ORDER}
-    city = LEVELS.get(number, ("overground",))[0] == "city"
-    possible = [kind for kind in ENEMY_ORDER if city or kind != FIRE_BAR_ENEMY]
+    possible = list(ENEMY_ORDER)
     if number <= len(ENEMY_ORDER):
         known = [kind for kind in ENEMY_ORDER[:number - 1] if kind in possible]
         new = ENEMY_ORDER[number - 1]
@@ -814,18 +761,13 @@ def put_enemies(level, number, wanted, kinds, rng):
     for kind, places in enemies_of(level).items():
         if kind not in kinds:
             continue
-        if kind == FIRE_BAR_ENEMY:
-            # A fire bar is put back on a block with a balloon
-            for column, row in places:
-                remove_enemy(level, kind, column, row)
-            continue
         rng.shuffle(places)
         for column, row in places[wanted[kind]:]:
             remove_enemy(level, kind, column, row)
     # The enemies that are hardest to place first
     # Cannon blocks need the most room of what stands
-    order = ["pipe", "pit", "hang", "sky", "air", "stand"]
-    for kind in sorted(kinds, key=lambda kind: (order.index(PLACE[kind]), kind != BULLET_ENEMY)):
+    order = ["pipe", "pit", "sky", "air", "stand"]
+    for kind in sorted(kinds, key=lambda kind: order.index(PLACE[kind])):
         while len(enemies_of(level)[kind]) < wanted[kind]:
             if not add_enemy(level, kind, rng):
                 raise RuntimeError(f"No room for enemy {kind} in level {number}")
@@ -872,10 +814,9 @@ def finish_level(level, number):
     rng = random.Random(1000 + number)
     raise_right_sides_of_gaps(level)
     wanted = wanted_enemies(number, rng)
-    # Plants first, as their pipes change the level, and fire bars, as these need the most room,
-    # then the floating blocks, then the other enemies
+    # Plants first, as their pipes change the level, then the floating blocks, then the other enemies
     removed = remove_floating_blocks(level)
-    first = [PLANT, FIRE_BAR_ENEMY]
+    first = [PLANT]
     put_enemies(level, number, wanted, first, rng)
     float_blocks_on_balloons(level, removed, rng)
     put_enemies(level, number, wanted, [kind for kind in ENEMY_ORDER if kind not in first], rng)
