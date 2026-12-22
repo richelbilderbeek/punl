@@ -202,18 +202,29 @@ def build(number):
     for kind, count in areas:
         width = 3 if count == 2 else rng.choice([2, 3])
         candidates = places(width, 2)
+        if kind == WATER:
+            # Room for three blocks of water, with ground below it
+            candidates = [column for column in candidates if tops[column] + 3 < HEIGHT]
         assert candidates, f"No room for a lower area in level {number}"
         column = rng.choice(candidates)
         top = tops[column]
         for offset in range(width):
-            level.set(column + offset, top, WATER if kind == WATER else EMPTY)
-            level.set(column + offset, top + 1, kind)
+            if kind == WATER:
+                # Three blocks deep, so that a balat_srar is completely submerged
+                for depth in range(3):
+                    level.set(column + offset, top + depth, WATER)
+            else:
+                level.set(column + offset, top, EMPTY)
+                level.set(column + offset, top + 1, LAVA)
         # The ground blocks at its edges
         level.set(column - 1, top, PIT_EDGE)
         level.set(column + width, top, PIT_EDGE)
         for index in range(count):
-            # A lava ball waits in the lava. Half of a balat_srar sticks out of the water
-            level.set(column + 2 * index, top, LAVA_BALL_ENEMY if kind == LAVA else BALAT_SRAR)
+            # A lava ball waits in the lava. A balat_srar is in the middle of the water
+            if kind == LAVA:
+                level.set(column + 2 * index, top, LAVA_BALL_ENEMY)
+            else:
+                level.set(column + 2 * index, top + 1, BALAT_SRAR)
         take(column - 2, column + width + 1)
     # Question blocks in the ground, spread over the level: the only question blocks
     blocks = [POWER_UP_BLOCK_UP] * 6 + [EXTRA_LIFE_BLOCK_UP] + [QUESTION_UP] * 2

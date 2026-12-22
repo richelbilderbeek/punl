@@ -1013,7 +1013,7 @@ mod tests {
             let (column, row) = (column as i32, row as i32);
             assert!(
                 level.tile(column, row + 1).is_solid()
-                    || level.tile(column, row + 1) == Tile::Water
+                    || matches!(level.tile(column, row + 1), Tile::Water | Tile::BalatSrar)
             );
         }
     }

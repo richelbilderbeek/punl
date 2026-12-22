@@ -275,11 +275,12 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
 
 /// The names of the types of enemies, in the order that the levels introduce these:
 /// level 1 introduces the first, level 2 the second, and so on
-pub const INTRODUCED_ENEMIES: [&str; 8] = [
+pub const INTRODUCED_ENEMIES: [&str; 9] = [
     "harmless_walker",
     "plant_enemy",
     "forward_walker",
     "lava_ball_enemy",
+    "balat_srar",
     "horizontal_walker",
     "floating_enemy",
     "upwards_walker",
