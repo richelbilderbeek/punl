@@ -273,6 +273,21 @@ fn spawn_level_start(
     let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
     let journey = journey(&mut images, level_number.0);
     let world = world_of_arde(&mut images, &asset_server);
+    // The new type of enemy of this level, at the top-right corner
+    let new_enemy = crate::enemies::introduced_enemy(level_number.0).map(|name| {
+        (
+            NewEnemy,
+            ImageNode::new(asset_server.load(format!("sprites/{name}.svg"))),
+            Node {
+                position_type: PositionType::Absolute,
+                top: px(24),
+                right: px(24),
+                // As high as the image is, for its width
+                width: px(96),
+                ..default()
+            },
+        )
+    });
     commands
         .spawn(screen(AppState::LevelStart, Color::BLACK))
         .with_children(|parent| {
@@ -309,6 +324,9 @@ fn spawn_level_start(
                 });
             parent.spawn(journey);
             parent.spawn(world);
+            if let Some(new_enemy) = new_enemy {
+                parent.spawn(new_enemy);
+            }
         });
     commands.insert_resource(LevelStartTimer(Timer::from_seconds(
         LEVEL_START_SECONDS,

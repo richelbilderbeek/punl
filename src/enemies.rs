@@ -531,6 +531,31 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
         .collect()
 }
 
+/// The names of the types of enemies, in the order that the levels introduce these:
+/// level 1 introduces the first, level 2 the second, and so on
+pub const INTRODUCED_ENEMIES: [&str; 14] = [
+    "walk_enemy",
+    "plant_enemy",
+    "shell_enemy",
+    "beetle_enemy",
+    "flying_shell_enemy",
+    "spike_enemy",
+    "fish_enemy",
+    "squid_enemy",
+    "bullet_enemy",
+    "lava_ball_enemy",
+    "fire_bar_enemy",
+    "hammer_enemy",
+    "cloud_enemy",
+    "boss_enemy",
+];
+
+/// The name of the new type of enemy that a level introduces, if any
+#[must_use]
+pub fn introduced_enemy(level: usize) -> Option<&'static str> {
+    INTRODUCED_ENEMIES.get(level.checked_sub(1)?).copied()
+}
+
 /// Spawn an enemy
 pub fn spawn_enemy(
     commands: &mut Commands,

@@ -478,7 +478,7 @@ The screen while playing: the player in the Ardean View.
       travel from one side of the continent Ajam Kollosh to the other, from the city Vanizla
       to the city Kollosh. The continent is surrounded by water at its outer edges.
       The names of the world, the continent and the two cities are shown
-    - [ ] R10.14.7: if the level introduces a new type of enemy, its sprite at the top-right corner
+    - [x] R10.14.7: if the level introduces a new type of enemy, its sprite at the top-right corner
 
 ### Dying
 
