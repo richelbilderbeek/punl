@@ -21,9 +21,7 @@ pub struct GameAssets {
     /// The `plant_enemy`, that lives in a pipe with an enemy
     pub plant_enemy: Handle<Image>,
     pub floating_enemy: Handle<Image>,
-    pub bullet_enemy: Handle<Image>,
     pub lava_ball_enemy: Handle<Image>,
-    pub fire_bar_enemy: Handle<Image>,
     pub boss_enemy: Handle<Image>,
     /// What enemies throw
     pub boss_fire: Handle<Image>,
@@ -218,9 +216,7 @@ pub fn load_assets(
         extra_life: asset_server.load("sprites/extra_life.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
         floating_enemy: asset_server.load("sprites/floating_enemy.svg"),
-        bullet_enemy: asset_server.load("sprites/bullet_enemy.svg"),
         lava_ball_enemy: asset_server.load("sprites/lava_ball_enemy.svg"),
-        fire_bar_enemy: asset_server.load("sprites/fire_bar_enemy.svg"),
         boss_enemy: asset_server.load("sprites/boss_enemy.svg"),
         boss_fire: asset_server.load("sprites/boss_fire.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
@@ -668,6 +664,18 @@ mod tests {
         let assets = app.world().resource::<GameAssets>();
         assert_eq!(assets.cross_frames.len(), TRACK_FRAMES);
         assert_ne!(assets.cross_frames[0], assets.player_frames[0]);
+    }
+
+    #[test]
+    fn every_file_that_is_loaded_exists() {
+        let code = std::fs::read_to_string("src/assets.rs").unwrap();
+        for part in code.split("asset_server.load(\"").skip(1) {
+            let path = part.split('"').next().unwrap();
+            assert!(
+                std::path::Path::new(&format!("assets/{path}")).exists(),
+                "{path}"
+            );
+        }
     }
 
     #[test]
