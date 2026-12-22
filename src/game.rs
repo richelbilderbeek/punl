@@ -1771,6 +1771,10 @@ mod tests {
     fn bumping_a_question_block_only_makes_it_a_ground_block() {
         let mut app = bump(Tile::Question, 9, false);
         assert_eq!(count::<MagicMushroom>(&mut app), 0);
+        // Bumping a ground block does nothing
+        let mut app = bump(Tile::Ground, 9, false);
+        assert_eq!(count::<MagicMushroom>(&mut app), 0);
+        assert_eq!(count::<ExtraLife>(&mut app), 0);
     }
 
     /// Tests R7.2.4: the item that a question block creates appears under the block,
@@ -1812,6 +1816,20 @@ mod tests {
             app.world().resource::<CurrentLevel>().0.tile(2, 13),
             Tile::QuestionUp
         );
+        // Pressing Down while jumping above it does not trigger it
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..3 {
+            app.update();
+        }
+        press(&mut app, KeyCode::ArrowDown);
+        release(&mut app, KeyCode::Space);
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(2, 13),
+            Tile::QuestionUp
+        );
+        for _ in 0..80 {
+            app.update();
+        }
         // Pressing Down on it does: it turns into a regular solid block
         press(&mut app, KeyCode::ArrowDown);
         assert_eq!(
