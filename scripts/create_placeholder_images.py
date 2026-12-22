@@ -101,9 +101,9 @@ TILES.extend([
     ("lava", "#c02000", f'<path class="horizontal" stroke="#ff6020" d="{LAVA_TOP}"/>'),
     ("water", "#1050c0", f'<path class="horizontal" stroke="#4090ff" d="{WATER_TOP}"/>'),
     ("pit_edge", "#7c7c7c", outline("#7c7c7c", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
+    # Its vertical lines are at its sides, so that the plant does not overlap with them
     ("plant_enemy", "#848484",
-     '<path class="horizontal" stroke="#ffffff" stroke-linecap="butt" d="M0 1 L5 1 M11 1 L16 1"/>'
-     '<path class="vertical" stroke="#808080" stroke-linecap="butt" d="M5 1 L5 15 M11 1 L11 15"/>'),
+     '<path class="vertical" stroke="#808080" stroke-linecap="butt" d="M0.5 1 L0.5 15 M15.5 1 L15.5 15"/>'),
     ("balat_srar", OUTLINES["balat_srar"][0], tile_shapes("balat_srar")),
 ])
 # The floating enemies with spikes

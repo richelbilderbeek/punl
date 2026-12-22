@@ -307,7 +307,7 @@ Table 1: which enemies are introduced at which level
   It hides in the ground for 2 seconds, rises out of it in 1 second, stays up for 1 second,
   then goes back. It does not come out while the player is next to or on its block.
   It cannot be jumped on
-    - [ ] R9.13.1: the outline of a plant_enemy never overlaps with its surroundings:
+    - [x] R9.13.1: the outline of a plant_enemy never overlaps with its surroundings:
       the vertical lines of its block in the ground are at the sides of that block
 
 ### balat_srar
