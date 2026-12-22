@@ -2574,7 +2574,7 @@ mod tests {
         assert_eq!(walk_enemy.position.x, 39.5 * TILE_SIZE);
     }
 
-    /// Tests R4.3: Escape goes back to the main menu
+    /// Tests R4.2: Escape goes back to the main menu
     #[test]
     fn escape_goes_back_to_the_menu() {
         let mut app = play(&small_level());
