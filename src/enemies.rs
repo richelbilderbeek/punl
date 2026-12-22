@@ -245,12 +245,10 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
     }
 }
 
-/// The size of an enemy
+/// The size of an enemy: one block
 #[must_use]
-pub fn size(enemy: &Enemy) -> Vec2 {
-    match enemy.kind {
-        _ => Vec2::splat(TILE_SIZE),
-    }
+pub fn size(_enemy: &Enemy) -> Vec2 {
+    Vec2::splat(TILE_SIZE)
 }
 
 /// The enemies of a level, with where they start
