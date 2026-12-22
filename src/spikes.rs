@@ -163,7 +163,7 @@ mod tests {
         level.save(&path).unwrap();
         app.insert_resource(LevelPath(path));
         go_to(&mut app, AppState::Playing);
-        assert!(spikes(&mut app).is_empty());
+        assert_eq!(spikes(&mut app).len(), 0);
         let walker = *app
             .world_mut()
             .query_filtered::<&Body, With<crate::game::WalkEnemy>>()
@@ -185,7 +185,7 @@ mod tests {
         for _ in 0..30 {
             app.update();
         }
-        assert!(spikes(&mut app).is_empty());
+        assert_eq!(spikes(&mut app).len(), 0);
         // A spike of a floating enemy too, and in every direction
         let enemy = Body::new(Vec2::ZERO, Vec2::splat(TILE_SIZE));
         let at = |x: f32, y: f32| Body::new(Vec2::new(x, y), Vec2::splat(TILE_SIZE));
@@ -210,6 +210,7 @@ mod tests {
             assert!(
                 std::path::Path::new(&format!("assets/sprites/{}.svg", direction.name())).exists()
             );
+            assert!((direction.unit().length() - 1.0).abs() < f32::EPSILON);
         }
     }
 }

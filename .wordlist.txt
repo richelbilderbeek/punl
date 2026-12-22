@@ -80,6 +80,7 @@ tarpaulin
 tileset
 tmx
 toc
+travelled
 vF
 walkable
 westwards
