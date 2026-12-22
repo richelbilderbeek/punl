@@ -22,17 +22,15 @@ pub enum Action {
     Up,
     Down,
     Jump,
-    Run,
 }
 
 impl Action {
-    pub const ALL: [Action; 6] = [
+    pub const ALL: [Action; 5] = [
         Action::Left,
         Action::Right,
         Action::Up,
         Action::Down,
         Action::Jump,
-        Action::Run,
     ];
 
     #[must_use]
@@ -43,7 +41,6 @@ impl Action {
             Action::Up => "Up",
             Action::Down => "Down",
             Action::Jump => "Jump",
-            Action::Run => "Run",
         }
     }
 }
@@ -51,11 +48,11 @@ impl Action {
 /// The key of every action
 #[derive(Resource, Debug, Clone, PartialEq)]
 pub struct KeyBindings {
-    pub keys: [KeyCode; 6],
+    pub keys: [KeyCode; 5],
 }
 
 impl Default for KeyBindings {
-    /// The arrows to move, Space to jump and Left Shift to run
+    /// The arrows to move and Space to jump
     fn default() -> Self {
         KeyBindings {
             keys: [
@@ -64,7 +61,6 @@ impl Default for KeyBindings {
                 KeyCode::ArrowUp,
                 KeyCode::ArrowDown,
                 KeyCode::Space,
-                KeyCode::ShiftLeft,
             ],
         }
     }
@@ -290,16 +286,21 @@ mod tests {
             .collect()
     }
 
-    /// Tests R3.1: By default, the arrow keys move, Space jumps and Left Shift runs
+    /// Tests R3.1: By default, the arrow keys move and Space jumps
     #[test]
-    fn the_default_keys_are_the_arrows_space_to_jump_and_left_shift_to_run() {
+    fn the_default_keys_are_the_arrows_and_space_to_jump() {
         let bindings = KeyBindings::default();
         assert_eq!(bindings.key(Action::Left), KeyCode::ArrowLeft);
         assert_eq!(bindings.key(Action::Right), KeyCode::ArrowRight);
         assert_eq!(bindings.key(Action::Up), KeyCode::ArrowUp);
         assert_eq!(bindings.key(Action::Down), KeyCode::ArrowDown);
         assert_eq!(bindings.key(Action::Jump), KeyCode::Space);
-        assert_eq!(bindings.key(Action::Run), KeyCode::ShiftLeft);
+    }
+
+    /// Tests R3.2: The player cannot run: the game has no key for running
+    #[test]
+    fn there_is_no_key_for_running() {
+        assert!(!Action::ALL.iter().any(|action| action.name() == "Run"));
     }
 
     #[test]
@@ -323,8 +324,7 @@ mod tests {
                 "Right: [ArrowRight]",
                 "Up: [ArrowUp]",
                 "Down: [ArrowDown]",
-                "Jump: [Space]",
-                "Run: [ShiftLeft]"
+                "Jump: [Space]"
             ]
         );
         app.update();
@@ -335,7 +335,6 @@ mod tests {
             KeyCode::ArrowUp,
             KeyCode::ArrowDown,
             KeyCode::Space,
-            KeyCode::ShiftLeft,
             KeyCode::Enter,
             KeyCode::Escape,
         ] {

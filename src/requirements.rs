@@ -184,24 +184,13 @@ mod tests {
         }
     }
 
-    /// Tests R2.6: The website properly attributes the game and the book as its source of inspiration
+    /// Tests R2.6: The website properly attributes the book as its source of inspiration
     #[test]
-    fn the_game_and_the_book_are_attributed_as_inspiration() {
-        for attribution in ["Super Mario Bros. by Nintendo", "The Planiverse", "Dewdney"] {
+    fn the_book_is_attributed_as_inspiration() {
+        for attribution in ["The Planiverse", "Dewdney"] {
             assert!(read("docs/index.md").contains(attribution), "{attribution}");
             assert!(read("README.md").contains(attribution), "{attribution}");
         }
-    }
-
-    /// Tests R2.10: There are no coins: they are not relevant to this game
-    #[test]
-    fn there_are_no_coins() {
-        assert!(
-            crate::level::Tile::ALL
-                .iter()
-                .all(|tile| !format!("{tile:?}").to_lowercase().contains("coin"))
-        );
-        assert!(!std::path::Path::new("assets/sprites/coin.svg").exists());
     }
 
     /// Tests R2.11: The game can be played online, on the website

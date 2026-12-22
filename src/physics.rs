@@ -12,8 +12,6 @@ pub const GRAVITY: f32 = -900.0;
 pub const MAX_FALL_SPEED: f32 = -400.0;
 /// Walking speed of the player, in pixels per second
 pub const WALK_SPEED: f32 = 90.0;
-/// Running speed of the player, in pixels per second
-pub const RUN_SPEED: f32 = 1.5 * WALK_SPEED;
 /// Upwards speed at the start of a jump, in pixels per second
 pub const JUMP_SPEED: f32 = 370.0;
 /// Upwards speed after stomping an enemy, in pixels per second
@@ -152,18 +150,17 @@ pub fn stands_on(level: &Level, body: &Body, kind: crate::level::Tile) -> bool {
 }
 
 /// The buttons the player presses: each is pressed or not
-#[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Controls {
     pub left: bool,
     pub right: bool,
     pub jump: bool,
-    pub run: bool,
 }
 
 /// Change the velocity of the player according to the controls
 pub fn apply_controls(velocity: &mut Vec2, controls: Controls, on_ground: bool) {
-    let speed = if controls.run { RUN_SPEED } else { WALK_SPEED };
+    // The player cannot run: it always walks at the same speed
+    let speed = WALK_SPEED;
     velocity.x = match (controls.left, controls.right) {
         (true, false) => -speed,
         (false, true) => speed,
@@ -433,23 +430,6 @@ mod tests {
             true,
         );
         assert_eq!(velocity.x, 0.0);
-    }
-
-    /// Tests R3.2: Running is 1.5 times as fast as walking
-    #[test]
-    fn running_is_faster_than_walking() {
-        let mut velocity = Vec2::ZERO;
-        apply_controls(
-            &mut velocity,
-            Controls {
-                right: true,
-                run: true,
-                ..default_controls()
-            },
-            true,
-        );
-        assert_eq!(velocity.x, RUN_SPEED);
-        assert_eq!(RUN_SPEED, 1.5 * WALK_SPEED);
     }
 
     fn default_controls() -> Controls {

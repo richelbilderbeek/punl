@@ -23,39 +23,40 @@ The requirements of these requirements.
 ## 2. General
 
 - [x] R2.1: The game is called 'Super Ardean Brothers'
-- [x] R2.2: The code is at <https://github.com/richelbilderbeek/super_ardean_brothers>
-- [x] R2.3: Written in Rust, using the Bevy game engine
-- [x] R2.4: Developed using test-driven development: write a minimal test first,
-  commit, confirm that the code is broken, fix the code,
-  confirm that the code works again, then commit and push
-- [x] R2.5: It is a game inspired by the Nintendo game 'Super Mario Brothers'
-  and the book 'The Planiverse' by A.K. Dewdney
-- [x] R2.6: The website properly attributes the game and the book as its source of inspiration
+- [x] R2.5: It is a game inspired by the book 'The Planiverse' by A.K. Dewdney
+- [x] R2.6: The website properly attributes the book as its source of inspiration
 - [x] R2.7: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
 - [x] R2.8: The game makes clear what the story is, on the screen at the start of a level:
   the player travels over the land of Arde, eastwards,
   from Vanizla to Kollosh, on the continent of Ajam Kollosh.
   The levels scroll from left to right: from west to east
-- [x] R2.9: There is no score: it is not relevant to this game
-- [x] R2.10: There are no coins: they are not relevant to this game
 - [x] R2.11: The game can be played online, on the website.
   A script converts the game to WebAssembly, which Bevy supports.
   The home page of the website has the link 'Play online', right after the description of the game,
   that opens the game on a page of its own, in a new tab. There is no 'Play online' page
+- [x] R2.16: The game is a true 2D platform game, which means that there is no hidden
+  third dimension that keeps (e.g. floating) blocks in place
+
+## 3. Technical
+
+Requirements about the code of the game.
+
+- [x] R2.2: The code is at <https://github.com/richelbilderbeek/super_ardean_brothers>
+- [x] R2.3: Written in Rust, using the Bevy game engine
+- [x] R2.4: Developed using test-driven development: write a minimal test first,
+  commit, confirm that the code is broken, fix the code,
+  confirm that the code works again, then commit and push
 - [x] R2.12: The game finds its levels wherever it is started from, as it finds its images
 - [x] R2.13: The game builds cleanly: building the game and its tests gives no warnings.
   The CI script that checks the build fails on a warning
 - [x] R2.14: The game runs without warnings
 - [x] R2.15: The code follows the style of the Clippy linter, in the pedantic setting.
   A CI script checks this
-- [x] R2.16: The game is a true 2D platform game, which means that there is no hidden
-  third dimension that keeps (e.g. floating) blocks in place
 
 ## 3. Controls
 
-- [x] R3.1: By default, the arrow keys move, Space jumps and Left Shift runs:
-  Left Shift is the most standard key for running in platform games played with a keyboard
-- [x] R3.2: Running is 1.5 times as fast as walking
+- [x] R3.1: By default, the arrow keys move and Space jumps
+- [x] R3.2: The player cannot run: the game has no key for running
 - [x] R3.3: F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen
@@ -402,7 +403,7 @@ The rules for all screens, then the rules for each screen.
 ![Controls screen](screenshots/2026-12-21_screens/controls.png){ width="384" }
 
 - [x] R10.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
-  for left, right, up, down, jump and run
+  for left, right, up, down and jump
 
 ### About screen
 

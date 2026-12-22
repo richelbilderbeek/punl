@@ -16,7 +16,6 @@ would observe it.
 | ++arrow-right++              | Walk right           |
 | ++arrow-down++               | On a question block with a peak: open it |
 | ++space++                    | Jump                 |
-| ++shift++                    | Run, while walking   |
 | ++f2++                       | Zoom in              |
 | ++f3++                       | Zoom out             |
 | ++f4++                       | Skip to the next level |

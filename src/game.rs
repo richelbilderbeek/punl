@@ -540,7 +540,6 @@ pub fn read_controls(keys: &ButtonInput<KeyCode>, bindings: &KeyBindings) -> Con
         left: keys.pressed(bindings.key(Action::Left)),
         right: keys.pressed(bindings.key(Action::Right)),
         jump: keys.pressed(bindings.key(Action::Jump)),
-        run: keys.pressed(bindings.key(Action::Run)),
     }
 }
 
@@ -1454,7 +1453,7 @@ mod tests {
         assert_eq!(LevelPath::default().0, PathBuf::from(level_path(1)));
     }
 
-    /// Tests R2.5: It is a game inspired by the Nintendo game 'Super Mario Brothers' and the book 'The Planiverse'
+    /// Tests R2.5: It is a game inspired by the book 'The Planiverse' by A.K. Dewdney
     #[test]
     fn playing_level_1_spawns_player_enemies_and_tiles() {
         let mut app = test_app();
@@ -1464,9 +1463,8 @@ mod tests {
         assert_eq!(count::<TileCell>(&mut app), 200 * 15);
     }
 
-    /// Tests R2.9: There is no score: it is not relevant to this game
     #[test]
-    fn there_is_no_score_or_other_text_while_playing() {
+    fn only_the_lives_and_the_level_are_shown_while_playing() {
         let mut app = play(&small_level());
         app.update();
         let mut texts: Vec<String> = app
@@ -2186,21 +2184,21 @@ mod tests {
     }
 
     #[test]
-    fn holding_the_run_key_moves_the_player_faster() {
+    fn holding_shift_does_not_move_the_player_faster() {
         let walked = {
             let mut app = play(&small_level());
             let start = player_body(&mut app).position.x;
             walk(&mut app, KeyCode::ArrowRight, 30);
             player_body(&mut app).position.x - start
         };
-        let ran = {
+        let with_shift = {
             let mut app = play(&small_level());
             let start = player_body(&mut app).position.x;
             hold(&mut app, KeyCode::ShiftLeft);
             walk(&mut app, KeyCode::ArrowRight, 30);
             player_body(&mut app).position.x - start
         };
-        assert!(ran > 1.4 * walked, "{ran} {walked}");
+        assert!((with_shift - walked).abs() < 0.001, "{with_shift} {walked}");
     }
 
     /// Tests R3.5: F2 zooms in and F3 zooms out
@@ -2659,8 +2657,7 @@ mod tests {
             Controls {
                 left: false,
                 right: true,
-                jump: true,
-                run: true
+                jump: true
             }
         );
         // The keys can be changed
