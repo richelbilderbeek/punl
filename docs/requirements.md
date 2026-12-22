@@ -376,6 +376,8 @@ Table 1: which enemies are introduced at which level
 
 - [x] R9.24: a hammer_enemy moves back and forth, jumps now and then,
   and throws hammers at the player. It can be jumped on
+    - [ ] R9.24.1: the hammers a hammer_enemy throws never overlap with other sprites:
+      when a hammer hits a sprite, the hammer breaks
 
 ### cloud_enemy
 

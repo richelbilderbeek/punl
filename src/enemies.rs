@@ -628,7 +628,7 @@ fn move_enemies(
                     delta_seconds,
                     spikes,
                 ) {
-                    spawn_thrown(&mut commands, &assets, thrown, position, velocity);
+                    spawn_thrown(&mut commands, &assets, thrown, position, velocity, entity);
                 }
                 if body.position.y < DEATH_HEIGHT {
                     commands.entity(entity).try_despawn();
@@ -865,6 +865,7 @@ fn spawn_thrown(
     throw: Throw,
     position: Vec2,
     velocity: Vec2,
+    _thrower: Entity,
 ) {
     match throw {
         Throw::Spike => {
@@ -1694,6 +1695,50 @@ mod tests {
             .iter(app.world())
             .map(|(thrown, body)| (*thrown, *body))
             .collect()
+    }
+
+    /// Tests R9.24.1: the hammers a `hammer_enemy` throws never overlap with other sprites:
+    /// when a hammer hits a sprite, the hammer breaks
+    #[test]
+    fn a_hammer_breaks_when_it_hits_a_sprite() {
+        let mut app = play_with(EnemyKind::Hammer);
+        make_invincible(&mut app, true);
+        let thrower = app
+            .world_mut()
+            .query_filtered::<Entity, With<Enemy>>()
+            .single(app.world())
+            .unwrap();
+        let assets = app.world().resource::<GameAssets>().clone();
+        let thrower_position = enemy(&mut app).1.position;
+        // A hammer does not break on the hammer_enemy that throws it
+        spawn_thrown(
+            &mut app.world_mut().commands(),
+            &assets,
+            Throw::Thing(Thrown::Hammer),
+            thrower_position,
+            Vec2::new(-50.0, 200.0),
+            thrower,
+        );
+        app.world_mut().flush();
+        app.update();
+        assert_eq!(thrown(&mut app).len(), 1);
+        // A hammer that hits another enemy breaks, and the enemy stays
+        let shell_position = Vec2::new(20.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        let shell = spawn_enemy(
+            &mut app.world_mut().commands(),
+            &assets,
+            EnemyKind::Shell,
+            shell_position,
+        );
+        let mut query = app.world_mut().query_filtered::<&mut Body, With<Thrown>>();
+        for mut body in query.iter_mut(app.world_mut()) {
+            body.position = shell_position;
+            body.velocity = Vec2::ZERO;
+        }
+        app.world_mut().flush();
+        app.update();
+        assert_eq!(thrown(&mut app).len(), 0);
+        assert!(app.world().get_entity(shell).is_ok());
     }
 
     /// Tests R9.24: a `hammer_enemy` moves back and forth, jumps now and then,
