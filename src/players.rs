@@ -25,6 +25,8 @@ pub struct Players {
     pub levels: [usize; 2],
     /// Is the game over for a player?
     pub game_over: [bool; 2],
+    /// Does a player start its next level with thick skin?
+    pub thick_skin: [bool; 2],
 }
 
 impl Default for Players {
@@ -43,6 +45,7 @@ impl Players {
             lives: [START_LIVES; 2],
             levels: [1; 2],
             game_over: [false; 2],
+            thick_skin: [false; 2],
         }
     }
 
@@ -67,6 +70,8 @@ impl Players {
     /// The player that plays died: a player without lives left is out of the game,
     /// else it loses a life. Returns if the game is over for this player
     pub fn die(&mut self) -> bool {
+        // A player that died loses its thick skin
+        self.thick_skin[self.current] = false;
         if self.lives() == 0 {
             self.game_over[self.current] = true;
         } else {

@@ -393,10 +393,24 @@ fn setup_level(
     mut commands: Commands,
     level_path: Res<LevelPath>,
     assets: Res<GameAssets>,
+    players: Option<Res<Players>>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
+    // A player that finished the previous level with thick skin keeps it
+    let thick_skin = players.is_some_and(|players| players.thick_skin[players.current]);
     match Level::load(&level_path.0) {
-        Ok(level) => spawn_level(&mut commands, &assets, level, AppState::Playing, false),
+        Ok(level) => {
+            spawn_level(&mut commands, &assets, level, AppState::Playing, false);
+            if thick_skin {
+                commands.queue(|world: &mut World| {
+                    let mut query = world.query_filtered::<Entity, With<Player>>();
+                    let players: Vec<Entity> = query.iter(world).collect();
+                    for player in players {
+                        world.entity_mut(player).insert(ThickSkin);
+                    }
+                });
+            }
+        }
         Err(error) => {
             error!("Cannot load level {}: {error}", level_path.0.display());
             next_state.set(AppState::Menu);
@@ -911,11 +925,13 @@ fn check_finish(
     level_number: Res<LevelNumber>,
     mut all_players: ResMut<Players>,
     mut next_state: ResMut<NextState<AppState>>,
-    players: Query<(&Body, &Player)>,
+    players: Query<(&Body, &Player, Has<ThickSkin>)>,
     developer_mode: Option<Res<crate::developer::DeveloperMode>>,
 ) {
     // In developer mode, F4 skips to the next level
     if crate::developer::in_developer_mode(developer_mode) && keys.just_pressed(KeyCode::F4) {
+        let current = all_players.current;
+        all_players.thick_skin[current] = players.iter().any(|(_, _, thick_skin)| thick_skin);
         go_to_next_level(
             &mut commands,
             level_number.0,
@@ -925,7 +941,7 @@ fn check_finish(
         );
         return;
     }
-    for (body, _) in &players {
+    for (body, _, _) in &players {
         if crate::physics::touches_tile(&level.0, body, Tile::Finish) {
             commands.insert_resource(LevelCleared::new());
         }
@@ -956,9 +972,13 @@ fn wait_after_level_cleared(
     level_number: Res<LevelNumber>,
     mut players: ResMut<Players>,
     mut next_state: ResMut<NextState<AppState>>,
+    thick_skins: Query<(), (With<Player>, With<ThickSkin>)>,
 ) {
     if cleared.0.tick(time.delta()).just_finished() {
         commands.remove_resource::<LevelCleared>();
+        // A player that finished the level with thick skin keeps it in the next level
+        let current = players.current;
+        players.thick_skin[current] = !thick_skins.is_empty();
         go_to_next_level(
             &mut commands,
             level_number.0,
