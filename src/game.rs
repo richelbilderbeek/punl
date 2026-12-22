@@ -604,15 +604,16 @@ fn move_player(
         level
             .0
             .set_tile(column as usize, row as usize, Tile::HardBlock);
-        let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;
+        // The item appears under the block, so that the player can reach it
+        let under = tile_center(&level.0, column as usize, row as usize) - Vec2::Y * TILE_SIZE;
         match bumped_tile {
-            Tile::StarBlock => spawn_star(&mut commands, &assets, above),
-            Tile::ExtraLifeBlock => spawn_extra_life(&mut commands, &assets, above),
+            Tile::StarBlock => spawn_star(&mut commands, &assets, under),
+            Tile::ExtraLifeBlock => spawn_extra_life(&mut commands, &assets, under),
             // A big player gets a fire flower, a small player a Magic Mushroom
             Tile::PowerUpBlock if body.size.y > TILE_SIZE => {
-                spawn_fire_flower(&mut commands, &assets, above);
+                spawn_fire_flower(&mut commands, &assets, under);
             }
-            Tile::PowerUpBlock => spawn_magic_mushroom(&mut commands, &assets, above),
+            Tile::PowerUpBlock => spawn_magic_mushroom(&mut commands, &assets, under),
             _ => {}
         }
     }
@@ -1901,7 +1902,9 @@ mod tests {
             app.update();
         }
         release(&mut app, KeyCode::Space);
-        assert_eq!(count::<MagicMushroom>(&mut app), 1);
+        app.update();
+        // The Magic Mushroom appears under the block, where the player takes it at once
+        assert!(player_body(&mut app).size.y > TILE_SIZE);
         assert_eq!(
             app.world().resource::<CurrentLevel>().0.tile(2, 9),
             Tile::HardBlock
@@ -2139,17 +2142,28 @@ mod tests {
     /// Tests R7.3.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
     #[test]
     fn a_small_player_bumping_a_power_up_block_makes_a_magic_mushroom() {
+        // The item appears under the block, where the player takes it at once
         let mut app = bump(Tile::PowerUpBlock, 9, false);
-        assert_eq!(count::<MagicMushroom>(&mut app), 1);
-        assert_eq!(count::<FireFlower>(&mut app), 0);
+        app.update();
+        assert!(player_body(&mut app).size.y > TILE_SIZE);
+        assert_eq!(count::<Solid>(&mut app), 0);
+        let mut app = bump(Tile::PowerUpBlock, 8, true);
+        app.update();
+        assert_eq!(count::<Solid>(&mut app), 1);
     }
 
     /// Tests R8.4: The fire flower, `fire_flower.svg`, is a flower
     #[test]
     fn a_big_player_bumping_a_power_up_block_makes_a_fire_flower_that_stays_put() {
-        let mut app = bump(Tile::PowerUpBlock, 8, true);
+        let mut app = play(&small_level());
+        let assets = app.world().resource::<GameAssets>().clone();
+        spawn_fire_flower(
+            &mut app.world_mut().commands(),
+            &assets,
+            Vec2::new(10.5 * TILE_SIZE, 4.5 * TILE_SIZE),
+        );
+        app.world_mut().flush();
         assert_eq!(count::<FireFlower>(&mut app), 1);
-        assert_eq!(count::<MagicMushroom>(&mut app), 0);
         let mut query = app.world_mut().query_filtered::<&Body, With<FireFlower>>();
         let start = *query.single(app.world()).unwrap();
         for _ in 0..30 {
@@ -2164,7 +2178,9 @@ mod tests {
     fn bumping_an_extra_life_block_makes_an_extra_life() {
         for big in [false, true] {
             let mut app = bump(Tile::ExtraLifeBlock, if big { 8 } else { 9 }, big);
-            assert_eq!(count::<ExtraLife>(&mut app), 1);
+            app.update();
+            // It appears under the block, where the player takes it at once
+            assert_eq!(app.world().resource::<Players>().lives(), 4);
         }
     }
 
@@ -2226,7 +2242,9 @@ mod tests {
     fn bumping_a_star_block_makes_a_star() {
         for big in [false, true] {
             let mut app = bump(Tile::StarBlock, if big { 8 } else { 9 }, big);
-            assert_eq!(count::<Star>(&mut app), 1);
+            app.update();
+            // It appears under the block, where the player takes it at once
+            assert_eq!(count::<StarPower>(&mut app), 1);
         }
     }
 

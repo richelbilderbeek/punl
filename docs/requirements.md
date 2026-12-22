@@ -167,7 +167,7 @@ The requirements of these requirements.
     - [x] R7.3.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
     - [x] R7.3.3: create a star
     - [x] R7.3.4: create an extra life
-    - [ ] R7.3.5: the item that a question block creates appears under the block,
+    - [x] R7.3.5: the item that a question block creates appears under the block,
       so that the player can reach it
 
 ### Pipes
