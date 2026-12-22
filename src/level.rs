@@ -1124,7 +1124,11 @@ mod tests {
             // The lowest row of which the top is still visible
             let lowest = (center + half_height).floor() as i32;
             for column in 1..level.width() as i32 - 1 {
-                assert_eq!(ground_top(&level, column), lowest, "{name}, column {column}");
+                assert_eq!(
+                    ground_top(&level, column),
+                    lowest,
+                    "{name}, column {column}"
+                );
             }
         }
     }
@@ -1139,7 +1143,11 @@ mod tests {
             let first = finish.iter().map(|&(column, _)| column).min().unwrap() as i32;
             let top = ground_top(&level, first - 1);
             for column in first - 10..first {
-                assert_eq!(ground_top(&level, column), top, "level {number}, column {column}");
+                assert_eq!(
+                    ground_top(&level, column),
+                    top,
+                    "level {number}, column {column}"
+                );
             }
         }
     }

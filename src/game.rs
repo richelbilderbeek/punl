@@ -2554,7 +2554,7 @@ mod tests {
             .iter(app.world())
             .count();
         assert_eq!(players, 0);
-        assert_eq!(app.world().resource::<CurrentLevel>().0.height(), 18);
+        assert_eq!(app.world().resource::<CurrentLevel>().0.height(), 20);
     }
 
     #[test]

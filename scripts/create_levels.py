@@ -168,7 +168,7 @@ def build(number):
         for row in range(top, HEIGHT):
             level.set(column, row, GROUND)
     # Columns that are used for something, so that features do not overlap
-    used = set(range(0, 12)) | set(range(FINISH_COLUMN - 6, WIDTH))
+    used = set(range(0, 12)) | set(range(FINISH_COLUMN - 12, WIDTH))
     for column in steps:
         used |= {column - 2, column - 1, column, column + 1}
 

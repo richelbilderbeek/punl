@@ -38,7 +38,7 @@ mod tests {
             }
             app.update();
             let level = &app.world().resource::<CurrentLevel>().0;
-            assert_eq!((level.width(), level.height()), (20, 18));
+            assert_eq!((level.width(), level.height()), (20, 20));
             assert_eq!(count::<ArdeanView>(&mut app), 1, "{state:?}");
             assert_eq!(count::<Player>(&mut app), 1);
             assert_eq!(count::<Flying>(&mut app), 1);

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Create the levels of the menu screens: assets/levels/menu.tmx, about.tmx and controls.tmx.
 
-Each level is as big as the screen at the regular zoom: 20 blocks wide and 18 blocks high.
+Each level is as wide as the screen at the regular zoom: 20 blocks wide.
+It is 20 blocks high, with a ground of two blocks high. The screen is 18.75 blocks high,
+centered on the character, so the top of the ground is just visible: the ground is
+as low as possible while still being visible,
+and the enemies, when shown in debug mode, do not go through the text of the menu screens.
 In the middle is where the character starts: in the menu screens,
 it is invisible and flies, and the Ardean View looks from there.
 Each level has enemies that move, so that the Ardean View changes.
@@ -25,7 +29,9 @@ from create_levels import (  # noqa: E402
 )
 
 WIDTH = 20
-HEIGHT = 18
+HEIGHT = 20
+# The row where the character starts, in the middle of the screen
+START_ROW = 9
 
 
 def room():
@@ -37,7 +43,7 @@ def room():
     for row in range(HEIGHT):
         level.set(0, row, HARD_BLOCK)
         level.set(WIDTH - 1, row, HARD_BLOCK)
-    level.set(WIDTH // 2, HEIGHT // 2, PLAYER_START)
+    level.set(WIDTH // 2, START_ROW, PLAYER_START)
     return level
 
 
@@ -53,9 +59,6 @@ def menu():
 
 def about():
     level = room()
-    for step in range(4):
-        for row in range(HEIGHT - 3 - step, HEIGHT - 2):
-            level.set(WIDTH - 2 - step, row, HARD_BLOCK)
     level.set(11, HEIGHT - 2, EXTRA_LIFE_BLOCK_UP)
     level.set(3, HEIGHT - 3, UPWARDS_WALKER)
     level.set(9, HEIGHT - 3, WALK_ENEMY)

@@ -468,10 +468,10 @@ The maps of all levels, from level 1 at the top:
   as the other levels: no brick blocks and no hard blocks, no floating blocks,
   question blocks of the second kind in the ground, and no gaps
     - [x] R11.11.1: like all regular levels, the levels behind the menu screens have no ceiling
-    - [ ] R11.11.2: the ground of the levels behind the menu screens is as low as possible
+    - [x] R11.11.2: the ground of the levels behind the menu screens is as low as possible
       while still being visible, so that the enemies, when shown in debug mode,
       do not go through the text of the menu screens
-- [ ] R11.12: Levels have no staircase at the end: the ground before the wall of finish blocks is flat
+- [x] R11.12: Levels have no staircase at the end: the ground before the wall of finish blocks is flat
 
 ## 12. Music and sound
 
