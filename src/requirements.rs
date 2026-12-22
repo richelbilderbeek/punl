@@ -624,4 +624,19 @@ mod tests {
         // A module
         assert!(page.contains(&format!("[`about`]({code}about/index.html)")));
     }
+
+    /// Tests R15.20: A page called 'Run-time speed profile' shows where the game spends its time
+    /// while it is played: a flame graph, and how long a frame takes
+    #[test]
+    fn the_website_shows_a_run_time_speed_profile() {
+        assert!(
+            read("zensical.toml")
+                .contains("\"Run-time speed profile\" = \"run_time_speed_profile.md\"")
+        );
+        let page = read("docs/run_time_speed_profile.md");
+        assert!(page.contains("(profile/flame_graph.svg)"));
+        assert!(page.contains("milliseconds"));
+        assert!(read(".github/workflows/deploy_website.yml").contains("--example profile"));
+        assert!(read("examples/profile.rs").contains("pprof"));
+    }
 }

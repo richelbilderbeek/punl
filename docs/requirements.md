@@ -627,6 +627,9 @@ The maps of all levels, from level 1 at the top:
   with the readable font
 - [x] R15.19: On the 'Documentation' page, every class, in the class diagrams and in the list
   below these, and every module, links to its documentation in the documentation of the code
+- [ ] R15.20: A page called 'Run-time speed profile' shows where the game spends its time
+  while it is played: a flame graph, and how long a frame takes.
+  It is updated by the CI script that builds the website, so whenever the code changes
 
 ## 16. Release
 
