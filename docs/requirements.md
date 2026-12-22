@@ -259,6 +259,7 @@ The requirements of these requirements.
 - [x] R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
 - [x] R9.8: In the levels that cannot introduce a new type of enemy anymore
   (level 15 and higher, as there are only 14 types of enemies), use random amounts of each enemy
+  that may be in that level: fire_bar_enemies are only in castles
 - [x] R9.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
 - [x] R9.10: The requirements and the documentation of the code show which enemies are introduced
   at which level, in 'Table 1: which enemies are introduced at which level',
@@ -372,8 +373,12 @@ Table 1: which enemies are introduced at which level
 
 ![fire_bar_enemy](sprites/fire_bar_enemy.svg){ width="48" }
 
-- [x] R9.23: a fire_bar_enemy is a bar of fire balls that turns around its middle,
-  in castles. It cannot be jumped on or killed
+- [ ] R9.23: a fire_bar_enemy is a bar of fire balls connected to a flying block
+    - [ ] R9.23.1: the flying block has a balloon, as other floating blocks do
+    - [ ] R9.23.2: the fire_bar_enemy swings like a pendulum: from horizontal,
+      then vertically down, to horizontal at the other side, and back
+    - [ ] R9.23.3: the fire_bar_enemy is only present in castles
+    - [ ] R9.23.4: the fire_bar_enemy cannot be jumped on or killed
 
 ### hammer_enemy
 
@@ -530,7 +535,8 @@ The maps of all levels, from level 1 at the top:
   Level 1 is an original level, not inspired by level 1-1 of a famous platform game:
   an easy walk out of the city of Vanizla, with only walk_enemies.
   Levels 2 to 16 are recreated by the kind and length of their level
-  in a famous platform game. For levels that have two parts, only the bigger part is used
+  in a famous platform game. For levels that have two parts, only the bigger part is used.
+  Levels 11 and 12 are swapped, so that level 11, which introduces the fire_bar_enemy, is a castle
 - [x] R11.3: Every level ends with a row of 10 white finish blocks at the right,
   that the player can reach
 - [x] R11.4: The levels are stored in Tiled maps, read with the
@@ -627,7 +633,7 @@ The maps of all levels, from level 1 at the top:
   with the readable font
 - [x] R15.19: On the 'Documentation' page, every class, in the class diagrams and in the list
   below these, and every module, links to its documentation in the documentation of the code
-- [ ] R15.20: A page called 'Run-time speed profile' shows where the game spends its time
+- [x] R15.20: A page called 'Run-time speed profile' shows where the game spends its time
   while it is played: a flame graph, and how long a frame takes.
   It is updated by the CI script that builds the website, so whenever the code changes
 

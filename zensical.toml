@@ -13,6 +13,7 @@ nav = [
   { "Sprites" = "sprites.md" },
   { "Development" = "development.md" },
   { "Documentation" = "documentation.md" },
+  { "Run-time speed profile" = "run_time_speed_profile.md" },
   { "Requirements" = "requirements.md" },
 ]
 extra_css = ["stylesheets/theme.css"]

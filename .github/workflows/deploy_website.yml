@@ -48,6 +48,8 @@ jobs:
         run: ./scripts/build_code_documentation.sh
       - name: Create the class diagram, for the 'Documentation' page
         run: python3 scripts/create_class_diagram.py
+      - name: Measure the run-time speed profile, for the 'Run-time speed profile' page
+        run: cargo run --release --example profile
       - name: Copy the sprites and the font to the website
         run: python3 scripts/copy_assets_to_website.py
       - run: zensical build --clean
