@@ -201,6 +201,18 @@ pub struct LivesText;
 #[derive(Component)]
 pub struct LivesImage;
 
+/// In debug mode, F5 gives the player an extra life
+fn debug_extra_life(
+    keys: Res<ButtonInput<KeyCode>>,
+    debug_mode: Res<crate::debug::DebugMode>,
+    mut players: ResMut<Players>,
+) {
+    if debug_mode.0 && keys.just_pressed(KeyCode::F5) {
+        let current = players.current;
+        players.lives[current] += 1;
+    }
+}
+
 /// The text of the lives left: their number and an 'x'
 fn lives_text(players: &Players) -> String {
     format!("{}x", players.lives())
@@ -315,9 +327,13 @@ impl Plugin for GamePlayPlugin {
             .add_systems(OnEnter(AppState::Playing), (setup_level, spawn_hud))
             .add_systems(
                 Update,
-                update_lives_text
-                    .run_if(in_state(AppState::Playing))
-                    .run_if(resource_changed::<Players>),
+                (
+                    debug_extra_life.run_if(in_state(AppState::Playing)),
+                    update_lives_text
+                        .run_if(in_state(AppState::Playing))
+                        .run_if(resource_changed::<Players>),
+                )
+                    .chain(),
             )
             .add_systems(OnExit(AppState::Playing), remove_level)
             // A menu screen shows its level as soon as the images of the game are loaded

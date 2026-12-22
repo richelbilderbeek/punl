@@ -21,3 +21,4 @@ would observe it.
 | ++f4++                       | Skip to the next level |
 | ++escape++                   | Back to the main menu |
 | ++f1++                       | Debug mode on or off: shows the regular view too |
+| ++f5++                       | In debug mode: an extra life |

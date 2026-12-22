@@ -68,7 +68,7 @@ The requirements of these requirements.
 - [x] R3.8: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
   and on the website
-- [ ] R3.9: In debug mode, F5 gives the player an extra life
+- [x] R3.9: In debug mode, F5 gives the player an extra life
 
 ## 4. Ardean View
 
