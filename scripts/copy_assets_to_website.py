@@ -27,7 +27,8 @@ def main():
     for name in ["player_1", "player_2", "harmless_walker", "forward_walker",
     "horizontal_walker", "upwards_walker", "aggressive_walker", "cross", "extra_life",
     "plant_enemy",
-    "floating_enemy",
+    "harmless_floater", "forward_floater", "downward_floater", "upwards_floater",
+    "aggressive_floater",
     "balat_srar"]:
         shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
     # The tileset for level design, as shown on the 'Editing levels' page

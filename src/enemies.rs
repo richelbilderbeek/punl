@@ -1,6 +1,6 @@
 //! The enemies that are not walker enemies or plants:
 //!
-//! - `floating_enemy`: sinks slowly, then darts up towards the player. It cannot be jumped on
+//! - the floating enemies: sink slowly, then dart up towards the player
 //! - `balat_srar`: floats in the water of a lower area, bobbing up and down.
 //!   It cannot be jumped on
 //!
@@ -9,7 +9,7 @@
 //! The sprites:
 //!
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg" alt="floating_enemy" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg" alt="harmless_floater" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">
 //!
 //! Table 1: which enemies are introduced at which level
@@ -18,16 +18,17 @@
 //! |-------|------------|--------------|
 //! | 1 | [Harmless walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg" alt="harmless_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg) |
 //! | 2 | [Plant enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) |
-//! | 3 | [Forward walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg" alt="forward_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) |
-//! | 4 | [Balat srar](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) |
-//! | 5 | [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) |
-//! | 6 | [Floating enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg" alt="floating_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/floating_enemy.svg) |
-//! | 7 | [Upwards walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) |
-//! | 8 | [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) |
-//! | 9 |  |  |
+//! | 3 | [Harmless floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg" alt="harmless_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg) |
+//! | 4 | [Forward walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg" alt="forward_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) |
+//! | 5 | [Balat srar](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) |
+//! | 6 | [Forward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg" alt="forward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) |
+//! | 7 | [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg), [Downward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg" alt="downward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg) |
+//! | 8 | [Upwards walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg), [Upwards floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg" alt="upwards_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg) |
+//! | 9 | [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg), [Aggressive floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg) |
 
 use crate::app_state::AppState;
 use crate::assets::GameAssets;
+use crate::floating::FloaterKind;
 use crate::game::{
     ACTIVATION_DISTANCE, CurrentLevel, Hurt, MAX_DELTA_SECONDS, Player, StompSound, play_sound,
 };
@@ -39,18 +40,26 @@ use bevy::prelude::*;
 /// The kinds of walking enemies
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum EnemyKind {
-    Floating,
+    /// A floating enemy, of a type
+    Floater(FloaterKind),
     BalatSrar,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 2] = [EnemyKind::Floating, EnemyKind::BalatSrar];
+    pub const ALL: [EnemyKind; 6] = [
+        EnemyKind::Floater(FloaterKind::Harmless),
+        EnemyKind::Floater(FloaterKind::Forward),
+        EnemyKind::Floater(FloaterKind::Downward),
+        EnemyKind::Floater(FloaterKind::Upwards),
+        EnemyKind::Floater(FloaterKind::Aggressive),
+        EnemyKind::BalatSrar,
+    ];
 
     /// The tile that marks where an enemy of this kind starts
     #[must_use]
     pub fn tile(self) -> Tile {
         match self {
-            EnemyKind::Floating => Tile::FloatingEnemy,
+            EnemyKind::Floater(kind) => kind.tile(),
             EnemyKind::BalatSrar => Tile::BalatSrar,
         }
     }
@@ -59,7 +68,7 @@ impl EnemyKind {
     #[must_use]
     pub fn name(self) -> &'static str {
         match self {
-            EnemyKind::Floating => "floating_enemy",
+            EnemyKind::Floater(kind) => kind.name(),
             EnemyKind::BalatSrar => "balat_srar",
         }
     }
@@ -229,7 +238,7 @@ fn move_outlines(
 /// The image of an enemy in a state
 fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
     match (enemy.kind, enemy.state) {
-        (EnemyKind::Floating, _) => assets.floating_enemy.clone(),
+        (EnemyKind::Floater(kind), _) => assets.floaters[kind as usize].clone(),
         (EnemyKind::BalatSrar, _) => assets.balat_srar.clone(),
     }
 }
@@ -258,23 +267,28 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
         .collect()
 }
 
-/// The names of the types of enemies, in the order that the levels introduce these:
-/// level 1 introduces the first, level 2 the second, and so on
-pub const INTRODUCED_ENEMIES: [&str; 8] = [
-    "harmless_walker",
-    "plant_enemy",
-    "forward_walker",
-    "balat_srar",
-    "horizontal_walker",
-    "floating_enemy",
-    "upwards_walker",
-    "aggressive_walker",
+/// The names of the types of enemies that each level introduces: level 1 introduces the first,
+/// level 2 the second, and so on. Levels 7 to 9 introduce a walker and a floating enemy
+pub const INTRODUCED_ENEMIES: [&[&str]; 9] = [
+    &["harmless_walker"],
+    &["plant_enemy"],
+    &["harmless_floater"],
+    &["forward_walker"],
+    &["balat_srar"],
+    &["forward_floater"],
+    &["horizontal_walker", "downward_floater"],
+    &["upwards_walker", "upwards_floater"],
+    &["aggressive_walker", "aggressive_floater"],
 ];
 
-/// The name of the new type of enemy that a level introduces, if any
+/// The names of the new types of enemy that a level introduces
 #[must_use]
-pub fn introduced_enemy(level: usize) -> Option<&'static str> {
-    INTRODUCED_ENEMIES.get(level.checked_sub(1)?).copied()
+pub fn introduced_enemies(level: usize) -> &'static [&'static str] {
+    level
+        .checked_sub(1)
+        .and_then(|index| INTRODUCED_ENEMIES.get(index))
+        .copied()
+        .unwrap_or(&[])
 }
 
 /// Spawn an enemy
@@ -307,13 +321,23 @@ impl Plugin for EnemiesPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(
             Update,
-            (move_enemies, enemy_contacts, move_outlines)
+            (move_enemies, enemy_contacts, move_outlines, face_floaters)
                 .chain()
                 .run_if(crate::game::in_a_scene)
                 .run_if(resource_exists::<CurrentLevel>)
                 .run_if(not(resource_exists::<crate::game::Death>))
                 .run_if(not(resource_exists::<crate::game::LevelCleared>)),
         );
+    }
+}
+
+/// A floating enemy faces where its front is, at the side of the player.
+/// Its image faces to the left
+fn face_floaters(mut floaters: Query<(&Enemy, &mut Sprite)>) {
+    for (enemy, mut sprite) in &mut floaters {
+        if let EnemyKind::Floater(_) = enemy.kind {
+            sprite.flip_x = enemy.direction > 0.0;
+        }
     }
 }
 
@@ -343,7 +367,9 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         -1.0
     };
     enemy.seconds += seconds;
-    if enemy.kind == EnemyKind::Floating {
+    if let EnemyKind::Floater(_) = enemy.kind {
+        // Its front is at the side of the player
+        enemy.direction = towards_player;
         if enemy.seconds >= FLOATING_SINK_SECONDS + FLOATING_DART_SECONDS {
             enemy.seconds = 0.0;
         }
@@ -376,8 +402,8 @@ fn enemy_contacts(
 ) {
     for (player_entity, mut player) in &mut players {
         for (entity, body, enemy) in &enemies {
-            let touch = if enemy.kind == EnemyKind::Floating {
-                crate::floating::floating_contact(&player, body)
+            let touch = if let EnemyKind::Floater(kind) = enemy.kind {
+                crate::floating::floater_contact(kind, &player, body, enemy.direction > 0.0)
             } else {
                 enemy
                     .parts(body)
@@ -468,17 +494,20 @@ mod tests {
 
     #[test]
     fn walking_into_an_enemy_hurts_the_player() {
-        let mut app = play_with(EnemyKind::Floating);
+        let mut app = play_with(EnemyKind::Floater(FloaterKind::Aggressive));
         walk_into_enemy(&mut app);
         assert!(died(&app));
     }
 
-    /// Tests R9.16: a `floating_enemy` sinks slowly, then darts up towards the player
+    /// Tests R9.16: There are 5 types of floating enemies. A floating enemy floats through the air,
+    /// as a squid swims: it sinks slowly, then darts up towards the player.
+    /// Its front is at the side of the player
     #[test]
-    fn a_floating_enemy_sinks_and_darts_and_cannot_be_jumped_on() {
-        // A floating enemy high in the air
+    fn a_floating_enemy_sinks_and_darts_towards_the_player() {
+        assert_eq!(FloaterKind::ALL.len(), 5);
+        // A floating enemy high in the air, with a spike at its top
         let mut level = flat_level();
-        level.set_tile(6, 8, Tile::FloatingEnemy);
+        level.set_tile(6, 8, Tile::UpwardsFloater);
         let mut app = test_app();
         let path = temp_level_path("floating_enemy");
         level.save(&path).unwrap();
@@ -494,6 +523,15 @@ mod tests {
         }
         let darting = enemy(&mut app).1;
         assert!(darting.velocity.y > 0.0 && darting.velocity.x < 0.0);
+        // Its front is at the side of the player, at its left
+        assert!(enemy(&mut app).0.direction < 0.0);
+        let flipped = app
+            .world_mut()
+            .query_filtered::<&Sprite, With<Enemy>>()
+            .single(app.world())
+            .unwrap()
+            .flip_x;
+        assert!(!flipped);
         // After darting, it sinks again
         for _ in 0..30 {
             app.update();
@@ -559,7 +597,7 @@ mod tests {
     #[test]
     fn enemies_far_away_from_the_player_do_not_move() {
         let mut level = flat_level();
-        level.set_tile(38, 8, Tile::FloatingEnemy);
+        level.set_tile(38, 8, Tile::HarmlessFloater);
         let mut app = test_app();
         let path = temp_level_path("far_away");
         level.save(&path).unwrap();
@@ -575,7 +613,7 @@ mod tests {
     #[test]
     fn jumping_on_a_floating_enemy_where_it_has_no_spike_kills_it() {
         let mut level = flat_level();
-        level.set_tile(6, 8, Tile::FloatingEnemy);
+        level.set_tile(6, 8, Tile::HarmlessFloater);
         let mut app = test_app();
         let path = temp_level_path("floating_stomp");
         level.save(&path).unwrap();

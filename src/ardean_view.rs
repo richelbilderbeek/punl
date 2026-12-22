@@ -107,7 +107,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::Cross => CROSS_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
-        Thing::Enemy(crate::enemies::EnemyKind::Floating) => FLOATING_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::Floater(kind)) => floater_svg(kind),
         Thing::Enemy(crate::enemies::EnemyKind::BalatSrar) => BALAT_SRAR_SVG,
     }
 }
@@ -140,8 +140,28 @@ fn walker_svg(kind: crate::walkers::WalkerKind) -> &'static str {
 /// The Cross item, from which the color of Crosses is read
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 
-/// The walking enemies, from which their colors are read
-const FLOATING_ENEMY_SVG: &str = include_str!("../assets/sprites/floating_enemy.svg");
+/// The floating enemies, from which their colors are read
+fn floater_svg(kind: crate::floating::FloaterKind) -> &'static str {
+    match kind {
+        crate::floating::FloaterKind::Harmless => {
+            include_str!("../assets/sprites/harmless_floater.svg")
+        }
+        crate::floating::FloaterKind::Forward => {
+            include_str!("../assets/sprites/forward_floater.svg")
+        }
+        crate::floating::FloaterKind::Downward => {
+            include_str!("../assets/sprites/downward_floater.svg")
+        }
+        crate::floating::FloaterKind::Upwards => {
+            include_str!("../assets/sprites/upwards_floater.svg")
+        }
+        crate::floating::FloaterKind::Aggressive => {
+            include_str!("../assets/sprites/aggressive_floater.svg")
+        }
+    }
+}
+
+/// The `balat_srar`, from which its colors are read
 const BALAT_SRAR_SVG: &str = include_str!("../assets/sprites/balat_srar.svg");
 
 /// The `plant_enemy`, from which the colors of plants are read
@@ -775,7 +795,9 @@ mod tests {
         for thing in [
             Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
             Thing::Walker(crate::walkers::WalkerKind::Upwards, true),
-            Thing::Enemy(crate::enemies::EnemyKind::Floating),
+            Thing::Enemy(crate::enemies::EnemyKind::Floater(
+                crate::floating::FloaterKind::Aggressive,
+            )),
         ] {
             let mut seen = Vec::new();
             for step in -20..=20 {
@@ -819,7 +841,9 @@ mod tests {
     fn a_line_of_an_enemy_outline_is_darker_when_steeper() {
         for thing in [
             Thing::Walker(crate::walkers::WalkerKind::Harmless, false),
-            Thing::Enemy(crate::enemies::EnemyKind::Floating),
+            Thing::Enemy(crate::enemies::EnemyKind::Floater(
+                crate::floating::FloaterKind::Aggressive,
+            )),
         ] {
             let vertical = thing_color(thing, Side::Vertical).unwrap();
             let horizontal = thing_color(thing, Side::Horizontal).unwrap();
@@ -955,7 +979,8 @@ mod tests {
             assert_ne!(vertical, horizontal);
             colors.insert(format!("{vertical:?}"));
         }
-        assert_eq!(colors.len(), crate::enemies::EnemyKind::ALL.len());
+        // Floating enemies share the colors of their compartments: green and magenta
+        assert!(colors.len() > 2);
     }
 
     #[test]

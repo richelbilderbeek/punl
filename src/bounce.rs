@@ -138,7 +138,9 @@ mod tests {
 
     #[test]
     fn an_enemy_that_is_not_a_walker_has_the_enemy_role() {
-        let enemy = crate::enemies::Enemy::new(crate::enemies::EnemyKind::Floating);
+        let enemy = crate::enemies::Enemy::new(crate::enemies::EnemyKind::Floater(
+            crate::floating::FloaterKind::Harmless,
+        ));
         assert!(matches!(
             role(false, Some(&enemy), false),
             Some(Role::Enemy)

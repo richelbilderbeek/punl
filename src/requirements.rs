@@ -560,16 +560,7 @@ mod tests {
     /// are introduced at which level, in 'Table 1: which enemies are introduced at which level'
     #[test]
     fn a_table_shows_which_enemies_are_introduced_at_which_level() {
-        let enemies = [
-            "harmless_walker",
-            "plant_enemy",
-            "forward_walker",
-            "balat_srar",
-            "horizontal_walker",
-            "floating_enemy",
-            "upwards_walker",
-            "aggressive_walker",
-        ];
+        let enemies = crate::enemies::INTRODUCED_ENEMIES;
         let caption = "Table 1: which enemies are introduced at which level";
         let header = "| Level | Enemy name | Enemy sprite |";
         let url = "https://richelbilderbeek.github.io/super_ardean_brothers/";
@@ -580,17 +571,26 @@ mod tests {
             assert!(text.contains(caption));
             assert!(text.contains(&format!("{prefix}{header}")));
             for level in 1..=crate::level::LEVEL_COUNT {
-                let row = match enemies.get(level - 1) {
-                    Some(enemy) => {
+                let names: Vec<String> = enemies[level - 1]
+                    .iter()
+                    .map(|enemy| {
                         let name = enemy.replace('_', " ");
                         let name = name[..1].to_uppercase() + &name[1..];
+                        format!("[{name}]({site}sprites/{enemy}.svg)")
+                    })
+                    .collect();
+                let images: Vec<String> = enemies[level - 1]
+                    .iter()
+                    .map(|enemy| {
                         let sprite = format!("{site}sprites/{enemy}.svg");
-                        format!(
-                            "{prefix}| {level} | [{name}]({sprite}) | [<img src=\"{sprite}\" alt=\"{enemy}\" width=\"48\">]({sprite}) |"
-                        )
-                    }
-                    None => format!("{prefix}| {level} |  |  |"),
-                };
+                        format!("[<img src=\"{sprite}\" alt=\"{enemy}\" width=\"48\">]({sprite})")
+                    })
+                    .collect();
+                let row = format!(
+                    "{prefix}| {level} | {} | {} |",
+                    names.join(", "),
+                    images.join(" ")
+                );
                 assert!(text.contains(&row), "{row}");
             }
         }

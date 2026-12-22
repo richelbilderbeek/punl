@@ -69,7 +69,7 @@ def group(color, shapes, x=0, name=None):
 
 # The enemies that can be put in a level have a tile in the tileset, that marks where they start
 ENEMY_TILES = [
-    "floating_enemy",
+    "harmless_floater",
 ]
 
 TILES.extend((name, OUTLINES[name][0], tile_shapes(name)) for name in ENEMY_TILES)
@@ -106,6 +106,11 @@ TILES.extend([
      '<path class="vertical" stroke="#808080" stroke-linecap="butt" d="M5 1 L5 15 M11 1 L11 15"/>'),
     ("balat_srar", OUTLINES["balat_srar"][0], tile_shapes("balat_srar")),
 ])
+# The floating enemies with spikes
+TILES.extend(
+    (name, OUTLINES[name][0], tile_shapes(name))
+    for name in ["forward_floater", "downward_floater", "upwards_floater", "aggressive_floater"]
+)
 
 
 # In level design, with Tiled, tiles show what they will be in the game:

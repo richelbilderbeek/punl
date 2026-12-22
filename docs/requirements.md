@@ -216,7 +216,7 @@ The requirements of these requirements.
 - [x] R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
   counter-clockwise when it goes left
-- [x] R9.4: There are 8 enemies, of which some are based on the enemies of a famous platform game.
+- [x] R9.4: There are 12 enemies, of which some are based on the enemies of a famous platform game.
   There is no shell_enemy, beetle_enemy, flying_shell_enemy, hammer_enemy,
   bullet_enemy (nor its cannon blocks), fire_bar_enemy, spike_enemy, fish_enemy, cloud_enemy,
   boss_enemy or lava_ball_enemy.
@@ -225,23 +225,19 @@ The requirements of these requirements.
 - [x] R9.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
   When an enemy does, it bounces back:
     - [x] R9.5.1: an enemy that bumps into a power-up bounces back
-- [x] R9.6: Each level introduces one new type of enemy.
-  For example, level 1 introduces the harmless_walker, level 2 introduces the plant_enemy, etc.
-  The order is: harmless_walker, plant_enemy, forward_walker, balat_srar,
-  horizontal_walker, floating_enemy, upwards_walker and aggressive_walker.
+- [x] R9.6: Each level introduces one or two new types of enemy, as in Table 1.
+  Levels 1 to 6 introduce one new type, levels 7 to 9 introduce two new types:
+  a walker enemy and a floating enemy.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in its block in the ground
-- [x] R9.7: In each level, at least 1 in 4 enemies is of the newly introduced type
-- [x] R9.8: In the levels that cannot introduce a new type of enemy anymore
-  (level 9, as there are only 8 types of enemies), use random amounts of each enemy
-  that may be in that level
+- [x] R9.7: In each level, at least 1 in 4 enemies is of a newly introduced type
 - [x] R9.9: The number of enemies goes up by 1 per level: level 1 has 6 enemies, level 2 has 7 enemies, etc.
     - [x] R9.9.1: a level never has more than 2 walker enemies per 40 horizontal blocks
     - [x] R9.9.2: a level never has more than 1 floating enemy per 60 horizontal blocks
 - [x] R9.10: The requirements and the documentation of the code show which enemies are introduced
   at which level, in 'Table 1: which enemies are introduced at which level',
   with the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite).
-  For levels that introduce no new enemy, 'Enemy name' and 'Enemy sprite' are empty
+  For levels that introduce two new enemies, both are shown
 
 Table 1: which enemies are introduced at which level
 
@@ -249,13 +245,13 @@ Table 1: which enemies are introduced at which level
 |-------|------------|--------------|
 | 1 | [Harmless walker](sprites/harmless_walker.svg) | [<img src="sprites/harmless_walker.svg" alt="harmless_walker" width="48">](sprites/harmless_walker.svg) |
 | 2 | [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
-| 3 | [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
-| 4 | [Balat srar](sprites/balat_srar.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) |
-| 5 | [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
-| 6 | [Floating enemy](sprites/floating_enemy.svg) | [<img src="sprites/floating_enemy.svg" alt="floating_enemy" width="48">](sprites/floating_enemy.svg) |
-| 7 | [Upwards walker](sprites/upwards_walker.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) |
-| 8 | [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
-| 9 |  |  |
+| 3 | [Harmless floater](sprites/harmless_floater.svg) | [<img src="sprites/harmless_floater.svg" alt="harmless_floater" width="48">](sprites/harmless_floater.svg) |
+| 4 | [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
+| 5 | [Balat srar](sprites/balat_srar.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) |
+| 6 | [Forward floater](sprites/forward_floater.svg) | [<img src="sprites/forward_floater.svg" alt="forward_floater" width="48">](sprites/forward_floater.svg) |
+| 7 | [Horizontal walker](sprites/horizontal_walker.svg), [Downward floater](sprites/downward_floater.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) [<img src="sprites/downward_floater.svg" alt="downward_floater" width="48">](sprites/downward_floater.svg) |
+| 8 | [Upwards walker](sprites/upwards_walker.svg), [Upwards floater](sprites/upwards_floater.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) [<img src="sprites/upwards_floater.svg" alt="upwards_floater" width="48">](sprites/upwards_floater.svg) |
+| 9 | [Aggressive walker](sprites/aggressive_walker.svg), [Aggressive floater](sprites/aggressive_floater.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) [<img src="sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">](sprites/aggressive_floater.svg) |
 
 ### Walker enemies
 
@@ -303,20 +299,26 @@ Table 1: which enemies are introduced at which level
     - [x] R9.15.1: a balat_srar is completely submerged in water: it never sticks out of the water.
       A lower area with water is three blocks deep, so that a balat_srar fits in it
 
-### floating_enemy
+### Floating enemies
 
-![floating_enemy](sprites/floating_enemy.svg){ width="48" }
+![harmless_floater](sprites/harmless_floater.svg){ width="48" } ![forward_floater](sprites/forward_floater.svg){ width="48" } ![downward_floater](sprites/downward_floater.svg){ width="48" } ![upwards_floater](sprites/upwards_floater.svg){ width="48" } ![aggressive_floater](sprites/aggressive_floater.svg){ width="48" }
 
-- [x] R9.16: a floating_enemy floats through the air, as a squid swims:
-  it sinks slowly, then darts up towards the player
-    - [x] R9.16.1: a floating_enemy looks like a circle, one block wide
-    - [x] R9.16.2: a floating_enemy has 6 compartments, like 6 pie pieces of the circle.
-      Each compartment has a spike, or not. The outside of a compartment with a spike is blue,
+- [x] R9.16: There are 5 types of floating enemies. A floating enemy floats through the air,
+  as a squid swims: it sinks slowly, then darts up towards the player.
+  Its front is at the side of the player
+    - [x] R9.16.1: all floating enemies look like a circle, one block wide
+    - [x] R9.16.2: a floating enemy has 4 compartments, like 4 pie pieces of the circle:
+      at its top, front, bottom and back.
+      Each compartment has a spike, or not. The outside of a compartment with a spike is magenta,
       the outside of a compartment without a spike is green.
       The player that touches a compartment with a spike is hurt.
-      The player that jumps on a compartment without a spike kills the floating_enemy
-    - [x] R9.16.3: a floating_enemy has a spike in every other compartment:
-      at its top, at its bottom left and at its bottom right
+      The player that jumps on a compartment without a spike kills the floating enemy
+    - [x] R9.16.3: the harmless_floater has no spikes. It does not harm the player. It is completely green
+    - [x] R9.16.4: the forward_floater only has a spike at its front, that stabs forwards
+    - [x] R9.16.5: the downward_floater only has a spike at its bottom, that stabs downwards
+    - [x] R9.16.6: the upwards_floater only has a spike at its top, that stabs upwards
+    - [x] R9.16.7: the aggressive_floater has all four spikes,
+      and stabs in all horizontal and vertical directions
 
 ## 10. Screens
 
@@ -402,7 +404,7 @@ The screen while playing: the player in the Ardean View.
       travel from one side of the continent Ajam Kollosh to the other, from the city Vanizla
       to the city Kollosh. The continent is surrounded by water at its outer edges.
       The names of the world, the continent and the two cities are shown
-    - [x] R10.14.7: if the level introduces a new type of enemy, its sprite at the top-right corner
+    - [x] R10.14.7: if the level introduces new types of enemy, their sprites at the top-right corner
 
 ### Dying
 

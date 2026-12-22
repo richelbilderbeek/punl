@@ -116,34 +116,47 @@ def walker_colors(name, start, end):
     return WALKER_RED if spike else WALKER_GREEN
 
 
-# The floating_enemy: a circle with 6 compartments, like pie pieces, counter-clockwise
-# from the right. Which compartments have a spike
-FLOATING_SPIKES = (False, True, False, True, False, True)
-# The colors of a compartment with a spike (blue): darker and lighter
-FLOATING_BLUE = ("#1030b0", "#4060f0")
+# The floating enemies: a circle, facing to the left, with 4 compartments like pie pieces:
+# at its top, front (left), bottom and back (right).
+# Which compartments have a spike: (top, front, bottom, back)
+FLOATER_SPIKES = {
+    "harmless_floater": (False, False, False, False),
+    "forward_floater": (False, True, False, False),
+    "downward_floater": (False, False, True, False),
+    "upwards_floater": (True, False, False, False),
+    "aggressive_floater": (True, True, True, True),
+}
+# The colors of a compartment with a spike (magenta): darker and lighter
+FLOATER_MAGENTA = ("#a010a0", "#d030d0")
 FLOATING_CENTER = (8.0, 8.0)
-FLOATING_LINES = 4
+FLOATING_LINES = 6
 
 
 def floating_outline():
     """A circle of straight lines"""
     corners = []
-    for step in range(6 * FLOATING_LINES):
-        angle = step * 2 * math.pi / (6 * FLOATING_LINES)
+    for step in range(4 * FLOATING_LINES):
+        # Starting at 45 degrees, so that every compartment has its own lines
+        angle = math.pi / 4 + step * 2 * math.pi / (4 * FLOATING_LINES)
         corners.append((FLOATING_CENTER[0] + WALKER_RADIUS * math.cos(angle),
                         FLOATING_CENTER[1] - WALKER_RADIUS * math.sin(angle)))
     return "M" + " L".join(f"{round(x, 3):g} {round(y, 3):g}" for x, y in corners) + " Z"
 
 
-OUTLINES["floating_enemy"] = ("#1030b0", "#1030b0", 16, 16, floating_outline(), False)
+for floater, floater_spikes in FLOATER_SPIKES.items():
+    color = FLOATER_MAGENTA[0] if any(floater_spikes) else WALKER_GREEN[0]
+    OUTLINES[floater] = (color, color, 16, 16, floating_outline(), False)
 
 
-def floating_colors(start, end):
-    """The darker and lighter color of a line of the outline of a floating_enemy:
-    blue at a compartment with a spike, green elsewhere"""
+def floating_colors(name, start, end):
+    """The darker and lighter color of a line of the outline of a floating enemy:
+    magenta at a compartment with a spike, green elsewhere"""
     middle = ((start[0] + end[0]) / 2 - FLOATING_CENTER[0], FLOATING_CENTER[1] - (start[1] + end[1]) / 2)
     angle = math.degrees(math.atan2(middle[1], middle[0])) % 360
-    return FLOATING_BLUE if FLOATING_SPIKES[int(angle // 60) % 6] else WALKER_GREEN
+    top, front, bottom, back = FLOATER_SPIKES[name]
+    # Counter-clockwise from the right: back, top, front, bottom
+    spike = [back, top, front, bottom][int(((angle + 45) % 360) // 90)]
+    return FLOATER_MAGENTA if spike else WALKER_GREEN
 
 
 # What is drawn only as a tile, not as a sprite of its own
@@ -209,8 +222,8 @@ def line_color(name, start, end):
     darker, lighter = OUTLINES[name][:2]
     if name in WALKER_SPIKES:
         darker, lighter = walker_colors(name, start, end)
-    if name == "floating_enemy":
-        darker, lighter = floating_colors(start, end)
+    if name in FLOATER_SPIKES:
+        darker, lighter = floating_colors(name, start, end)
     return mix(lighter, darker, steepness(start, end))
 
 

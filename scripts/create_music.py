@@ -293,7 +293,11 @@ ENEMY_SOUNDS = {
     "plant_enemy": (330, "triangle", [0, 0, 0], 0.3, 0.0, 0.0),
     "balat_srar": (180, "triangle", [0, 3, 7, 3], 0.6, 0.03, 0.0),
     "aggressive_walker": (900, "square", [0], 0.12, 0.0, -0.5),
-    "floating_enemy": (260, "triangle", [0, -3, -6], 0.35, 0.05, 0.0),
+    "harmless_floater": (260, "triangle", [0, -3, -6], 0.35, 0.05, 0.0),
+    "forward_floater": (290, "triangle", [0, 4, 0, -3], 0.35, 0.05, 0.0),
+    "downward_floater": (240, "triangle", [0, -5, -10], 0.35, 0.05, -0.3),
+    "upwards_floater": (280, "triangle", [0, 5, 10], 0.35, 0.05, 0.3),
+    "aggressive_floater": (600, "square", [0, 6], 0.15, 0.05, 0.0),
 }
 
 

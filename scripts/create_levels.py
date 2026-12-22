@@ -32,11 +32,12 @@ HEIGHT = 15
 EMPTY, GROUND, QUESTION, PLAYER_START = 0, 1, 2, 3
 # A walk_enemy tile is a harmless_walker
 WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 4, 5, 6, 7
-FLOATING_ENEMY = 8
+HARMLESS_FLOATER = 8
 QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 9, 10, 11
 FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 12, 13, 14, 15
 LAVA, WATER, PIT_EDGE, PLANT_ENEMY, BALAT_SRAR = 16, 17, 18, 19, 20
-TILE_COUNT = 20
+FORWARD_FLOATER, DOWNWARD_FLOATER, UPWARDS_FLOATER, AGGRESSIVE_FLOATER = 21, 22, 23, 24
+TILE_COUNT = 24
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -54,12 +55,17 @@ LEVELS = {
     9: ("overground", WIDTH),
 }
 
-# The types of enemies, in the order that the levels introduce these
-ENEMY_ORDER = [
-    WALK_ENEMY, PLANT_ENEMY, FORWARD_WALKER, BALAT_SRAR,
-    HORIZONTAL_WALKER, FLOATING_ENEMY, UPWARDS_WALKER, AGGRESSIVE_WALKER,
+# The types of enemies that each level introduces: levels 1 to 6 introduce one,
+# levels 7 to 9 introduce two, a walker enemy and a floating enemy
+NEW_ENEMIES = [
+    [WALK_ENEMY], [PLANT_ENEMY], [HARMLESS_FLOATER], [FORWARD_WALKER], [BALAT_SRAR], [FORWARD_FLOATER],
+    [HORIZONTAL_WALKER, DOWNWARD_FLOATER], [UPWARDS_WALKER, UPWARDS_FLOATER],
+    [AGGRESSIVE_WALKER, AGGRESSIVE_FLOATER],
 ]
+# All types of enemies, in the order that the levels introduce these
+ENEMY_ORDER = [kind for kinds in NEW_ENEMIES for kind in kinds]
 WALKERS = [WALK_ENEMY, FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER]
+FLOATERS = [HARMLESS_FLOATER, FORWARD_FLOATER, DOWNWARD_FLOATER, UPWARDS_FLOATER, AGGRESSIVE_FLOATER]
 
 # The columns where the player starts, and where the wall of finish blocks starts
 START_COLUMN = 3
@@ -128,7 +134,7 @@ def group_of(kind):
     """The group of a type of enemy that has a limit, if any"""
     if kind in WALKERS:
         return "walkers"
-    if kind == FLOATING_ENEMY:
+    if kind in FLOATERS:
         return "floaters"
     return None
 
@@ -143,7 +149,7 @@ def fits(columns, column, window, most):
 
 def wanted_enemies(number, rng):
     """How many enemies of each type a level has.
-    Each level introduces a new type of enemy, of which there are at least 1 in 4 enemies.
+    Each level introduces one or two new types of enemy, of which there are at least 1 in 4 enemies.
     The other enemies are of the types that earlier levels introduced.
     There are never more walkers or floating enemies than fit in a level"""
     total = number_of_enemies(number)
@@ -159,18 +165,13 @@ def wanted_enemies(number, rng):
         kind = rng.choice([kind for kind in kinds if room(kind)])
         wanted[kind] += 1
 
-    known = ENEMY_ORDER[:min(number, len(ENEMY_ORDER)) - 1]
-    if number <= len(ENEMY_ORDER):
-        new = ENEMY_ORDER[number - 1]
-        for _ in range(total if not known else -(-total // 4)):
-            add([new])
-        while sum(wanted.values()) < total:
-            add(known)
-    else:
-        for kind in ENEMY_ORDER:
-            wanted[kind] = 1
-        while sum(wanted.values()) < total:
-            add(ENEMY_ORDER)
+    new = NEW_ENEMIES[number - 1]
+    known = [kind for kinds in NEW_ENEMIES[:number - 1] for kind in kinds]
+    for _ in range(total if not known else -(-total // 4)):
+        # Each new type equally often
+        add([min(new, key=lambda kind: wanted[kind])])
+    while sum(wanted.values()) < total:
+        add(known)
     return wanted
 
 
@@ -277,18 +278,23 @@ def build(number):
     # The other enemies: walkers on the ground, floating enemies in the air
     placed = {"walkers": [], "floaters": []}
     limits = {"walkers": (WALKER_WINDOW, MOST_WALKERS), "floaters": (FLOATER_WINDOW, MOST_FLOATERS)}
-    for kind in WALKERS + [FLOATING_ENEMY]:
+    # Floating enemies first, as these need the most room
+    for kind in FLOATERS + WALKERS:
         group = group_of(kind)
         window, most = limits[group]
         for _ in range(wanted[kind]):
+            # A floating enemy is in the air, so it does not need free ground under it
             candidates = [column for column in range(12, FINISH_COLUMN - 6)
-                          if column not in used and level.get(column, tops[column]) == GROUND
+                          if (kind in FLOATERS or
+                              (column not in used and level.get(column, tops[column]) == GROUND))
                           and fits(placed[group], column, window, most)]
             assert candidates, f"No room for enemy {kind} in level {number}"
-            column = rng.choice(candidates)
-            row = tops[column] - (4 if kind == FLOATING_ENEMY else 1)
+            # From left to right, so that there is room for the next ones
+            column = rng.choice(candidates[:12])
+            row = tops[column] - (4 if kind in FLOATERS else 1)
             level.set(column, row, kind)
-            used.add(column)
+            if kind not in FLOATERS:
+                used.add(column)
             placed[group].append(column)
     level.set(START_COLUMN, tops[START_COLUMN] - 1, PLAYER_START)
     # The end of the level: a vertical wall of finish blocks

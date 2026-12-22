@@ -93,7 +93,7 @@ fn journey_dot(level: usize, level_number: usize) -> impl Bundle {
 #[derive(Component)]
 pub struct WorldOfArde;
 
-/// The sprite of the new type of enemy that a level introduces, at the top-right corner
+/// The sprite of a new type of enemy that a level introduces, at the top-right corner
 #[derive(Component)]
 pub struct NewEnemy;
 
@@ -273,21 +273,26 @@ fn spawn_level_start(
     let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
     let journey = journey(&mut images, level_number.0);
     let world = world_of_arde(&mut images, &asset_server);
-    // The new type of enemy of this level, at the top-right corner
-    let new_enemy = crate::enemies::introduced_enemy(level_number.0).map(|name| {
-        (
-            NewEnemy,
-            ImageNode::new(asset_server.load(format!("sprites/{name}.svg"))),
-            Node {
-                position_type: PositionType::Absolute,
-                top: px(24),
-                right: px(24),
-                // As high as the image is, for its width
-                width: px(96),
-                ..default()
-            },
-        )
-    });
+    // The new types of enemy of this level, at the top-right corner, next to each other
+    let new_enemies: Vec<_> = crate::enemies::introduced_enemies(level_number.0)
+        .iter()
+        .rev()
+        .enumerate()
+        .map(|(index, name)| {
+            (
+                NewEnemy,
+                ImageNode::new(asset_server.load(format!("sprites/{name}.svg"))),
+                Node {
+                    position_type: PositionType::Absolute,
+                    top: px(24),
+                    right: px(24.0 + 112.0 * index as f32),
+                    // As high as the image is, for its width
+                    width: px(96),
+                    ..default()
+                },
+            )
+        })
+        .collect();
     commands
         .spawn(screen(AppState::LevelStart, Color::BLACK))
         .with_children(|parent| {
@@ -324,7 +329,7 @@ fn spawn_level_start(
                 });
             parent.spawn(journey);
             parent.spawn(world);
-            if let Some(new_enemy) = new_enemy {
+            for new_enemy in new_enemies {
                 parent.spawn(new_enemy);
             }
         });
@@ -440,32 +445,39 @@ mod tests {
         app
     }
 
-    /// Tests R10.14.7: if the level introduces a new type of enemy, its sprite at the top-right corner
+    /// Tests R10.14.7: if the level introduces new types of enemy, their sprites at the top-right corner
     #[test]
-    fn the_new_type_of_enemy_is_shown_at_the_top_right() {
-        for (level, sprite) in [
-            (1, Some("sprites/harmless_walker.svg")),
-            (2, Some("sprites/plant_enemy.svg")),
-            (4, Some("sprites/balat_srar.svg")),
-            (8, Some("sprites/aggressive_walker.svg")),
-            (9, None),
+    fn the_new_types_of_enemy_are_shown_at_the_top_right() {
+        for (level, sprites) in [
+            (1, vec!["sprites/harmless_walker.svg"]),
+            (2, vec!["sprites/plant_enemy.svg"]),
+            (5, vec!["sprites/balat_srar.svg"]),
+            (
+                9,
+                vec![
+                    "sprites/aggressive_walker.svg",
+                    "sprites/aggressive_floater.svg",
+                ],
+            ),
         ] {
             let mut app = start_level(level);
-            let shown: Vec<(String, Node)> = app
+            let mut shown: Vec<(String, Node)> = app
                 .world_mut()
                 .query_filtered::<(&ImageNode, &Node), With<NewEnemy>>()
                 .iter(app.world())
                 .map(|(image, node)| (image.image.path().unwrap().to_string(), node.clone()))
                 .collect();
-            match sprite {
-                Some(sprite) => {
-                    assert_eq!(shown.len(), 1, "level {level}");
-                    assert_eq!(shown[0].0, sprite);
-                    assert_eq!(shown[0].1.position_type, PositionType::Absolute);
-                    assert_ne!(shown[0].1.top, Val::Auto);
-                    assert_ne!(shown[0].1.right, Val::Auto);
-                }
-                None => assert!(shown.is_empty(), "level {level}"),
+            shown.sort_by_key(|(name, _)| sprites.iter().position(|sprite| sprite == name));
+            let names: Vec<&str> = shown.iter().map(|(name, _)| name.as_str()).collect();
+            assert_eq!(names, sprites, "level {level}");
+            for (_, node) in &shown {
+                assert_eq!(node.position_type, PositionType::Absolute);
+                assert_ne!(node.top, Val::Auto);
+                assert_ne!(node.right, Val::Auto);
+            }
+            // Next to each other
+            if shown.len() == 2 {
+                assert_ne!(shown[0].1.right, shown[1].1.right);
             }
         }
     }

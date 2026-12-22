@@ -32,7 +32,7 @@ pub enum Tile {
     Finish,
     PowerUpBlock,
     ExtraLifeBlock,
-    FloatingEnemy,
+    HarmlessFloater,
     /// A question block that the player triggers by pressing Down on it: its item appears above it
     QuestionUp,
     /// As a power-up block, but triggered by pressing Down on it
@@ -53,11 +53,15 @@ pub enum Tile {
     PlantEnemy,
     /// Where a `balat_srar` starts: in the water of a lower area
     BalatSrar,
+    ForwardFloater,
+    DownwardFloater,
+    UpwardsFloater,
+    AggressiveFloater,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 21] = [
+    pub const ALL: [Tile; 25] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -66,7 +70,7 @@ impl Tile {
         Tile::Finish,
         Tile::PowerUpBlock,
         Tile::ExtraLifeBlock,
-        Tile::FloatingEnemy,
+        Tile::HarmlessFloater,
         Tile::QuestionUp,
         Tile::PowerUpBlockUp,
         Tile::ExtraLifeBlockUp,
@@ -79,6 +83,10 @@ impl Tile {
         Tile::PitEdge,
         Tile::PlantEnemy,
         Tile::BalatSrar,
+        Tile::ForwardFloater,
+        Tile::DownwardFloater,
+        Tile::UpwardsFloater,
+        Tile::AggressiveFloater,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -134,7 +142,7 @@ impl Tile {
             Tile::Finish => "finish",
             Tile::PowerUpBlock => "power-up block",
             Tile::ExtraLifeBlock => "extra life block",
-            Tile::FloatingEnemy => "floating_enemy",
+            Tile::HarmlessFloater => "harmless_floater",
             Tile::QuestionUp => "question_up",
             Tile::PowerUpBlockUp => "power_up_block_up",
             Tile::ExtraLifeBlockUp => "extra_life_block_up",
@@ -147,6 +155,10 @@ impl Tile {
             Tile::PitEdge => "pit_edge",
             Tile::PlantEnemy => "plant_enemy",
             Tile::BalatSrar => "balat_srar",
+            Tile::ForwardFloater => "forward_floater",
+            Tile::DownwardFloater => "downward_floater",
+            Tile::UpwardsFloater => "upwards_floater",
+            Tile::AggressiveFloater => "aggressive_floater",
         }
     }
 }
@@ -381,7 +393,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 21);
+        assert_eq!(Tile::ALL.len(), 25);
     }
 
     #[test]
@@ -639,7 +651,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.4: There are 8 enemies, of which some are based on the enemies of a famous platform game.
+    /// Tests R9.4: There are 12 enemies, of which some are based on the enemies of a famous platform game.
     /// There is no `shell_enemy`, `beetle_enemy`, `flying_shell_enemy`, `hammer_enemy`,
     /// `bullet_enemy` (nor its cannon blocks), `fire_bar_enemy`, `spike_enemy`, `fish_enemy`
     /// `cloud_enemy`, `boss_enemy` or `lava_ball_enemy`
@@ -649,7 +661,7 @@ mod tests {
         // The plant_enemy is no EnemyKind
         assert_eq!(
             crate::enemies::EnemyKind::ALL.len() + crate::walkers::WalkerKind::ALL.len() + 1,
-            8
+            12
         );
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         for name in [
@@ -713,65 +725,73 @@ mod tests {
         }
     }
 
-    /// The types of enemies, in the order that the levels introduce these.
+    /// The types of enemies that each level introduces.
     /// A `plant_enemy` is in its block in the ground
-    const ENEMY_ORDER: [Tile; 8] = [
-        Tile::WalkEnemy,
-        Tile::PlantEnemy,
-        Tile::ForwardWalker,
-        Tile::BalatSrar,
-        Tile::HorizontalWalker,
-        Tile::FloatingEnemy,
-        Tile::UpwardsWalker,
-        Tile::AggressiveWalker,
+    const NEW_ENEMIES: [&[Tile]; 9] = [
+        &[Tile::WalkEnemy],
+        &[Tile::PlantEnemy],
+        &[Tile::HarmlessFloater],
+        &[Tile::ForwardWalker],
+        &[Tile::BalatSrar],
+        &[Tile::ForwardFloater],
+        &[Tile::HorizontalWalker, Tile::DownwardFloater],
+        &[Tile::UpwardsWalker, Tile::UpwardsFloater],
+        &[Tile::AggressiveWalker, Tile::AggressiveFloater],
     ];
 
-    /// The number of enemies of each type in a level, in the order of `ENEMY_ORDER`
-    fn enemy_counts(number: usize) -> Vec<usize> {
-        let level = Level::load(level_path(number)).unwrap();
-        ENEMY_ORDER
-            .iter()
-            .map(|tile| level.find(*tile).len())
-            .collect()
+    /// The floating enemies
+    const FLOATERS: [Tile; 5] = [
+        Tile::HarmlessFloater,
+        Tile::ForwardFloater,
+        Tile::DownwardFloater,
+        Tile::UpwardsFloater,
+        Tile::AggressiveFloater,
+    ];
+
+    /// The number of enemies of a type in a level
+    fn enemy_count(number: usize, tile: Tile) -> usize {
+        Level::load(level_path(number)).unwrap().find(tile).len()
     }
 
-    /// Tests R9.6: Each level introduces one new type of enemy
+    /// The number of enemies in a level
+    fn enemy_total(number: usize) -> usize {
+        NEW_ENEMIES
+            .iter()
+            .flat_map(|tiles| tiles.iter())
+            .map(|tile| enemy_count(number, *tile))
+            .sum()
+    }
+
+    /// Tests R9.6: Each level introduces one or two new types of enemy, as in Table 1.
+    /// Levels 1 to 6 introduce one new type, levels 7 to 9 introduce two new types:
+    /// a walker enemy and a floating enemy
     #[test]
-    fn each_level_introduces_one_new_type_of_enemy() {
+    fn each_level_introduces_one_or_two_new_types_of_enemy() {
+        assert_eq!(NEW_ENEMIES.len(), LEVEL_COUNT);
         for number in 1..=LEVEL_COUNT {
-            let counts = enemy_counts(number);
-            for (index, count) in counts.iter().enumerate() {
-                if index + 1 > number {
-                    assert_eq!(*count, 0, "level {number}, {:?}", ENEMY_ORDER[index]);
+            let new = NEW_ENEMIES[number - 1];
+            assert_eq!(new.len(), if number <= 6 { 1 } else { 2 });
+            for tile in new {
+                assert!(enemy_count(number, *tile) > 0, "level {number}, {tile:?}");
+            }
+            // No enemies that a later level introduces
+            for later in &NEW_ENEMIES[number..] {
+                for tile in *later {
+                    assert_eq!(enemy_count(number, *tile), 0, "level {number}, {tile:?}");
                 }
             }
-            if number <= ENEMY_ORDER.len() {
-                assert!(counts[number - 1] > 0, "level {number}");
-            }
         }
     }
 
-    /// Tests R9.7: In each level, at least 1 in 4 enemies is of the newly introduced type
+    /// Tests R9.7: In each level, at least 1 in 4 enemies is of a newly introduced type
     #[test]
-    fn at_least_1_in_4_enemies_is_of_the_new_type() {
-        for number in 1..=ENEMY_ORDER.len() {
-            let counts = enemy_counts(number);
-            let total: usize = counts.iter().sum();
-            assert!(4 * counts[number - 1] >= total, "level {number}");
-        }
-    }
-
-    /// Tests R9.8: In the levels that cannot introduce a new type of enemy anymore,
-    /// use random amounts of each enemy that may be in that level
-    #[test]
-    fn the_last_levels_have_enemies_of_every_type() {
-        for number in ENEMY_ORDER.len() + 1..=LEVEL_COUNT {
-            let counts = enemy_counts(number);
-            for (tile, count) in ENEMY_ORDER.iter().zip(&counts) {
-                assert!(*count > 0, "level {number}, {tile:?}");
-            }
-            let different: std::collections::HashSet<_> = counts.iter().collect();
-            assert!(different.len() > 2, "level {number}");
+    fn at_least_1_in_4_enemies_is_of_a_new_type() {
+        for number in 1..=LEVEL_COUNT {
+            let new: usize = NEW_ENEMIES[number - 1]
+                .iter()
+                .map(|tile| enemy_count(number, *tile))
+                .sum();
+            assert!(4 * new >= enemy_total(number), "level {number}");
         }
     }
 
@@ -780,8 +800,7 @@ mod tests {
     #[test]
     fn the_number_of_enemies_goes_up_by_1_per_level() {
         for number in 1..=LEVEL_COUNT {
-            let total: usize = enemy_counts(number).iter().sum();
-            assert_eq!(total, 6 + (number - 1), "level {number}");
+            assert_eq!(enemy_total(number), 6 + (number - 1), "level {number}");
         }
     }
 
@@ -825,7 +844,7 @@ mod tests {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             assert!(
-                most_in_a_window(&level, &[Tile::FloatingEnemy], 60) <= 1,
+                most_in_a_window(&level, &FLOATERS, 60) <= 1,
                 "level {number}"
             );
         }

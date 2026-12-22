@@ -20,7 +20,8 @@ pub struct GameAssets {
     pub extra_life: Handle<Image>,
     /// The `plant_enemy`, that lives in its block in the ground
     pub plant_enemy: Handle<Image>,
-    pub floating_enemy: Handle<Image>,
+    /// The floating enemies, in the order of `FloaterKind::ALL`
+    pub floaters: Vec<Handle<Image>>,
     pub balat_srar: Handle<Image>,
     /// What enemies throw
     /// The sad music on the 'Game Over' screen
@@ -213,7 +214,10 @@ pub fn load_assets(
             .collect(),
         extra_life: asset_server.load("sprites/extra_life.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
-        floating_enemy: asset_server.load("sprites/floating_enemy.svg"),
+        floaters: crate::floating::FloaterKind::ALL
+            .iter()
+            .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))
+            .collect(),
         balat_srar: asset_server.load("sprites/balat_srar.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
@@ -903,7 +907,14 @@ mod tests {
             assert_moved_along(&svg, 1.0);
         }
         // Enemies that fly, float or swim do not have a moving outline
-        for name in ["floating_enemy", "plant_enemy"] {
+        for name in [
+            "harmless_floater",
+            "forward_floater",
+            "downward_floater",
+            "upwards_floater",
+            "aggressive_floater",
+            "plant_enemy",
+        ] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             assert!(!svg.contains("stroke-dashoffset"), "{name}");
         }
@@ -949,7 +960,11 @@ mod tests {
             "horizontal_walker",
             "upwards_walker",
             "aggressive_walker",
-            "floating_enemy",
+            "harmless_floater",
+            "forward_floater",
+            "downward_floater",
+            "upwards_floater",
+            "aggressive_floater",
         ] {
             let group = tile_group(&design, id);
             let color = attribute_values(&group, "stroke")[0].clone();
