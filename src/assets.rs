@@ -759,12 +759,7 @@ mod tests {
     /// Tests R5.4: The players and the items (the Magic Mushroom, the fire flower, the star and the extra life)
     #[test]
     fn players_and_items_are_outlines_at_any_angle_darker_when_steeper() {
-        for name in [
-            "player_1",
-            "player_2",
-            "magic_mushroom",
-            "extra_life",
-        ] {
+        for name in ["player_1", "player_2", "magic_mushroom", "extra_life"] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let segments = crate::outline::outline_segments(&svg);
             assert!(segments.len() > 4, "{name}");
@@ -895,11 +890,7 @@ mod tests {
 
     #[test]
     fn the_players_and_the_magic_mushroom_have_a_moving_outline() {
-        for name in [
-            "player_1",
-            "player_2",
-            "magic_mushroom",
-        ] {
+        for name in ["player_1", "player_2", "magic_mushroom"] {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let offsets = attribute_values(&svg, "stroke-dashoffset");
             assert_eq!(
@@ -1132,11 +1123,7 @@ mod tests {
         assert!(!tile_group(&tileset, "ground").contains("fill-opacity"));
         // The kinds of question blocks look different
         let mut letters = std::collections::HashSet::new();
-        for id in [
-            "question",
-            "power_up_block",
-            "extra_life_block",
-        ] {
+        for id in ["question", "power_up_block", "extra_life_block"] {
             let group = tile_group(&design, id);
             let letter = group
                 .split("<text")

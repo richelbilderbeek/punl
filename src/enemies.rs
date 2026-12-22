@@ -1641,6 +1641,92 @@ mod tests {
         }
     }
 
+    /// Tests R9.21.4: a `bullet_enemy` cannot pass ground blocks or other blocks.
+    /// It is destroyed when it hits a block, or another sprite
+    #[test]
+    fn a_bullet_is_destroyed_when_it_hits_a_block_or_a_sprite() {
+        // A wall of ground at column 6, and a cannon at column 10 that points to the left
+        let mut level = flat_level();
+        level.set_tile(6, 12, Tile::Ground);
+        level.set_tile(6, 11, Tile::Ground);
+        level.set_tile(10, 12, Tile::BulletEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("bullet_and_wall");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        make_invincible(&mut app, true);
+        let mut shot = false;
+        for _ in 0..((BULLET_SECONDS / 0.02) as usize + 60) {
+            app.update();
+            let level = app.world().resource::<CurrentLevel>().0.clone();
+            for (_, body) in enemies_of_kind(&mut app, EnemyKind::Bullet) {
+                shot = true;
+                assert!(!crate::physics::touches_solid(&level, &body));
+                assert!(body.position.x > 6.5 * TILE_SIZE);
+            }
+        }
+        assert!(shot);
+        // A bullet that hits another sprite is destroyed, and the sprite stays
+        let mut level = flat_level();
+        level.set_tile(10, 12, Tile::BulletEnemy);
+        level.set_tile(8, 12, Tile::ShellEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("bullet_and_shell");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        make_invincible(&mut app, true);
+        // The shell stays where it is
+        let mut query = app.world_mut().query::<&mut Enemy>();
+        for mut enemy in query.iter_mut(app.world_mut()) {
+            enemy.state = EnemyState::InShell;
+        }
+        let mut shot = false;
+        for _ in 0..((BULLET_SECONDS / 0.02) as usize + 30) {
+            app.update();
+            let shells = enemies_of_kind(&mut app, EnemyKind::Shell);
+            for (_, bullet) in enemies_of_kind(&mut app, EnemyKind::Bullet) {
+                shot = true;
+                assert!(!shells.iter().any(|(_, shell)| bullet.overlaps(shell)));
+            }
+        }
+        assert!(shot);
+        assert_eq!(enemies_of_kind(&mut app, EnemyKind::Shell).len(), 1);
+        assert_eq!(enemies_of_kind(&mut app, EnemyKind::Bullet).len(), 0);
+    }
+
+    /// The enemies of a kind, with their bodies
+    fn enemies_of_kind(app: &mut App, kind: EnemyKind) -> Vec<(Enemy, Body)> {
+        app.world_mut()
+            .query::<(&Enemy, &Body)>()
+            .iter(app.world())
+            .filter(|(enemy, _)| enemy.kind == kind)
+            .map(|(enemy, body)| (enemy.clone(), *body))
+            .collect()
+    }
+
+    /// Tests R9.25.1: `cloud_enemies` cannot pass through each other: they bounce into each other
+    #[test]
+    fn clouds_bounce_into_each_other() {
+        let mut level = flat_level();
+        level.set_tile(8, 3, Tile::CloudEnemy);
+        level.set_tile(14, 3, Tile::CloudEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("two_clouds");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        make_invincible(&mut app, true);
+        // Both clouds follow the player, at the left
+        for _ in 0..400 {
+            app.update();
+            let clouds = enemies_of_kind(&mut app, EnemyKind::Cloud);
+            assert_eq!(clouds.len(), 2);
+            assert!(!clouds[0].1.overlaps(&clouds[1].1));
+        }
+    }
+
     /// Tests R9.21: the tile of a `bullet_enemy` is a launcher, a cannon block, that shoots bullets
     #[test]
     fn a_launcher_shoots_bullets_at_the_player_that_can_be_jumped_on() {
