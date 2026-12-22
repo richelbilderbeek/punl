@@ -840,11 +840,11 @@ mod tests {
     #[test]
     fn enemies_are_original_outlines_at_any_angle_darker_when_steeper_and_darker_than_blocks() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        // The lighter color of every block
+        // The lighter color of every block. Question blocks in the ground are only a dark line
         let block_brightness = tileset
             .split("<g ")
             .skip(1)
-            .filter(|group| group.contains("class=\"horizontal\""))
+            .filter(|group| group.contains("class=\"horizontal\"") && !group.contains("_up\""))
             .map(|group| brightness(&attribute_values(group, "stroke")[1]))
             .fold(f32::MAX, f32::min);
         // Walker enemies have the colors of their compartments instead

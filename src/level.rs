@@ -859,9 +859,18 @@ mod tests {
             // A simple horizontal line, one block wide
             assert_eq!(numbers, [0.0, 1.0, 16.0, 1.0], "{name}: {path}");
             // Dark yellow
-            let stroke = group.split(r#"stroke=""#).nth(1).unwrap().split('"').next().unwrap();
+            let stroke = group
+                .split(r#"stroke=""#)
+                .nth(1)
+                .unwrap()
+                .split('"')
+                .next()
+                .unwrap();
             let color = bevy::color::Srgba::hex(stroke).unwrap();
-            assert!(color.red > 0.5 && color.green > 0.4 && color.blue < 0.2, "{name}: {stroke}");
+            assert!(
+                color.red > 0.5 && color.green > 0.4 && color.blue < 0.2,
+                "{name}: {stroke}"
+            );
             assert!(color.red < 0.8, "{name}: {stroke}");
         }
         let levels = (1..=LEVEL_COUNT)
