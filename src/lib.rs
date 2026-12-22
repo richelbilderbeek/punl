@@ -13,7 +13,7 @@ pub mod assets;
 pub mod bounce;
 pub mod bouncing;
 pub mod controls;
-pub mod debug;
+pub mod developer;
 pub mod enemies;
 pub mod enemy_sounds;
 pub mod floating;
@@ -59,7 +59,7 @@ impl Plugin for GamePlugin {
                 game_over::GameOverPlugin,
                 controls::ControlsPlugin,
                 enemies::EnemiesPlugin,
-                debug::DebugPlugin,
+                developer::DeveloperPlugin,
                 music::MusicPlugin,
                 ardean_view::ArdeanViewPlugin,
                 bounce::BouncePlugin,

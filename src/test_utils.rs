@@ -8,8 +8,31 @@ use bevy::time::TimeUpdateStrategy;
 use std::path::PathBuf;
 use std::time::Duration;
 
-/// A game without a window, which has done its first update
+/// A game without a window, in developer mode, which has done its first update
 pub fn test_app() -> App {
+    let mut app = test_app_without_developer_mode();
+    app.insert_resource(crate::developer::DeveloperMode(true));
+    app.update();
+    app
+}
+
+/// The zoom of the main camera
+///
+/// # Panics
+///
+/// When there is not exactly one main camera with an orthographic projection
+pub fn main_camera_zoom(app: &mut App) -> f32 {
+    let mut query = app
+        .world_mut()
+        .query_filtered::<&Projection, With<crate::MainCamera>>();
+    match query.single(app.world()).unwrap() {
+        Projection::Orthographic(orthographic) => orthographic.scale,
+        _ => panic!("The camera must have an orthographic projection"),
+    }
+}
+
+/// A game without a window, not in developer mode, which has done its first update
+pub fn test_app_without_developer_mode() -> App {
     let mut app = App::new();
     app.add_plugins((MinimalPlugins, StatesPlugin, AssetPlugin::default()))
         .init_asset::<Image>()

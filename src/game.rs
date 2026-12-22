@@ -14,7 +14,7 @@ use crate::MainCamera;
 use crate::app_state::{AppState, escape_to_menu, screen};
 use crate::assets::{GameAssets, TileCell, refresh_tiles, spawn_tiles, sprite_of, track_frame};
 use crate::controls::{Action, KeyBindings};
-use crate::debug::DebugMode;
+use crate::developer::TwoDView;
 use crate::enemies::{EnemyKind, enemies_in, spawn_enemy};
 use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path, menu_level_path};
 use crate::level_start::go_to_level_of;
@@ -167,13 +167,9 @@ pub struct LivesText;
 #[derive(Component)]
 pub struct LivesImage;
 
-/// In debug mode, F5 gives the player an extra life
-fn debug_extra_life(
-    keys: Res<ButtonInput<KeyCode>>,
-    debug_mode: Res<crate::debug::DebugMode>,
-    mut players: ResMut<Players>,
-) {
-    if debug_mode.0 && keys.just_pressed(KeyCode::F5) {
+/// In developer mode, F5 gives the player an extra life
+fn developer_extra_life(keys: Res<ButtonInput<KeyCode>>, mut players: ResMut<Players>) {
+    if keys.just_pressed(KeyCode::F5) {
         let current = players.current;
         players.lives[current] += 1;
     }
@@ -296,7 +292,9 @@ impl Plugin for GamePlayPlugin {
             .add_systems(
                 Update,
                 (
-                    debug_extra_life.run_if(in_state(AppState::Playing)),
+                    developer_extra_life
+                        .run_if(in_state(AppState::Playing))
+                        .run_if(crate::developer::in_developer_mode),
                     update_lives_text
                         .run_if(in_state(AppState::Playing))
                         .run_if(resource_changed::<Players>),
@@ -339,7 +337,11 @@ impl Plugin for GamePlayPlugin {
                         start_level_cleared.run_if(resource_added::<LevelCleared>),
                         wait_after_level_cleared.run_if(resource_exists::<LevelCleared>),
                     ),
-                    (drive_track, zoom, escape_to_menu),
+                    (
+                        drive_track,
+                        zoom.run_if(crate::developer::in_developer_mode),
+                        escape_to_menu,
+                    ),
                 )
                     .chain()
                     .run_if(in_state(AppState::Playing))
@@ -358,7 +360,7 @@ impl Plugin for GamePlayPlugin {
                     update_tile_sprites.run_if(resource_exists_and_changed::<CurrentLevel>),
                     sync_transforms,
                     follow_player,
-                    zoom_for_debug_mode,
+                    zoom_for_two_d_view,
                     show_regular_view,
                     put_items_in_regular_view,
                 )
@@ -910,8 +912,10 @@ fn check_finish(
     mut all_players: ResMut<Players>,
     mut next_state: ResMut<NextState<AppState>>,
     players: Query<(&Body, &Player)>,
+    developer_mode: Option<Res<crate::developer::DeveloperMode>>,
 ) {
-    if keys.just_pressed(KeyCode::F4) {
+    // In developer mode, F4 skips to the next level
+    if crate::developer::in_developer_mode(developer_mode) && keys.just_pressed(KeyCode::F4) {
         go_to_next_level(
             &mut commands,
             level_number.0,
@@ -1146,12 +1150,12 @@ fn put_items_in_regular_view(
 
 /// The regular view is shown in debug mode, and after the player died
 fn show_regular_view(
-    debug_mode: Res<DebugMode>,
+    two_d_view: Res<TwoDView>,
     death: Option<Res<Death>>,
     mut views: Query<&mut Visibility, With<RegularView>>,
 ) {
     for mut visibility in &mut views {
-        *visibility = if debug_mode.0 || death.is_some() {
+        *visibility = if two_d_view.0 || death.is_some() {
             Visibility::Inherited
         } else {
             Visibility::Hidden
@@ -1163,18 +1167,18 @@ fn show_regular_view(
 /// Else, zoom so that the player fills half of the screen's height
 /// This is done when debug mode is turned on or off, also outside of the game,
 /// and when a level starts
-fn zoom_for_debug_mode(
-    debug_mode: Res<DebugMode>,
+fn zoom_for_two_d_view(
+    two_d_view: Res<TwoDView>,
     players: Query<(&Body, Ref<Player>)>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
     for (player, added) in &players {
-        if !debug_mode.is_changed() && !added.is_added() {
+        if !two_d_view.is_changed() && !added.is_added() {
             continue;
         }
         for mut projection in &mut projections {
             if let Projection::Orthographic(orthographic) = &mut *projection {
-                orthographic.scale = if debug_mode.0 {
+                orthographic.scale = if two_d_view.0 {
                     REGULAR_ZOOM
                 } else {
                     DEFAULT_ZOOM * player.size.y / TILE_SIZE
@@ -1184,7 +1188,7 @@ fn zoom_for_debug_mode(
     }
 }
 
-/// F2 zooms in, F3 zooms out
+/// In developer mode, F2 zooms in, F3 zooms out
 fn zoom(
     keys: Res<ButtonInput<KeyCode>>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
@@ -1317,18 +1321,18 @@ mod tests {
     /// 20 blocks wide. When debug mode is turned off, the zoom is set back,
     /// so that the player is half the screen tall
     #[test]
-    fn debug_mode_uses_the_regular_zoom_and_back() {
+    fn two_d_view_uses_the_regular_zoom_and_back() {
         let mut app = play(&small_level());
         press(&mut app, KeyCode::F1);
         app.update();
-        assert!((camera_zoom(&mut app) - REGULAR_ZOOM).abs() < 0.0001);
+        assert!((main_camera_zoom(&mut app) - REGULAR_ZOOM).abs() < 0.0001);
         press(&mut app, KeyCode::F1);
         app.update();
-        assert!((camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
+        assert!((main_camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
     }
 
     #[test]
-    fn debug_mode_turned_on_before_playing_zooms_out_the_game() {
+    fn two_d_view_turned_on_before_playing_zooms_out_the_game() {
         let mut app = test_app();
         let path = temp_level_path("debug_before_playing");
         small_level().save(&path).unwrap();
@@ -1336,18 +1340,18 @@ mod tests {
         press(&mut app, KeyCode::F1);
         go_to(&mut app, AppState::Playing);
         app.update();
-        assert!((camera_zoom(&mut app) - REGULAR_ZOOM).abs() < 0.0001);
+        assert!((main_camera_zoom(&mut app) - REGULAR_ZOOM).abs() < 0.0001);
     }
 
     #[test]
-    fn debug_mode_stays_zoomed_out_after_the_level_restarts() {
+    fn two_d_view_stays_zoomed_out_after_the_level_restarts() {
         let mut app = play(&small_level());
         press(&mut app, KeyCode::F1);
         app.update();
         go_to(&mut app, AppState::Menu);
         go_to(&mut app, AppState::Playing);
         app.update();
-        assert!((camera_zoom(&mut app) - REGULAR_ZOOM).abs() < 0.0001);
+        assert!((main_camera_zoom(&mut app) - REGULAR_ZOOM).abs() < 0.0001);
         // Without debug mode, a new level has the default zoom
         press(&mut app, KeyCode::F1);
         app.update();
@@ -1357,23 +1361,13 @@ mod tests {
         go_to(&mut app, AppState::Menu);
         go_to(&mut app, AppState::Playing);
         app.update();
-        assert!((camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
+        assert!((main_camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
     }
 
     #[test]
     fn the_regular_zoom_shows_about_20_blocks_wide() {
         let width = REGULAR_ZOOM * VIEW_HEIGHT * 768.0 / 720.0;
         assert!((width / TILE_SIZE - 20.0).abs() < 0.5);
-    }
-
-    fn camera_zoom(app: &mut App) -> f32 {
-        let mut query = app
-            .world_mut()
-            .query_filtered::<&Projection, With<MainCamera>>();
-        match query.single(app.world()).unwrap() {
-            Projection::Orthographic(orthographic) => orthographic.scale,
-            _ => panic!("The camera must have an orthographic projection"),
-        }
     }
 
     fn regular_view_visibility(app: &mut App) -> Visibility {
@@ -1392,7 +1386,7 @@ mod tests {
     }
 
     #[test]
-    fn debug_mode_shows_the_regular_view() {
+    fn two_d_view_shows_the_regular_view() {
         let mut app = play(&small_level());
         press(&mut app, KeyCode::F1);
         assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
@@ -1442,7 +1436,7 @@ mod tests {
         app.update();
         let mut texts: Vec<String> = app
             .world_mut()
-            .query_filtered::<&crate::svg::OutlinedText, Without<crate::debug::DebugText>>()
+            .query_filtered::<&crate::svg::OutlinedText, Without<crate::developer::DeveloperText>>()
             .iter(app.world())
             .map(|text| text.0.clone())
             .collect();
@@ -1942,7 +1936,7 @@ mod tests {
     #[test]
     fn touching_a_cross_gives_the_player_thick_skin() {
         let mut app = play(&small_level());
-        let zoom = camera_zoom(&mut app);
+        let zoom = main_camera_zoom(&mut app);
         let player = player_body(&mut app);
         add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
         app.update();
@@ -1955,7 +1949,7 @@ mod tests {
             query.single(app.world()).unwrap().custom_size,
             Some(player.size)
         );
-        assert!((camera_zoom(&mut app) - zoom).abs() < 0.0001);
+        assert!((main_camera_zoom(&mut app) - zoom).abs() < 0.0001);
         // The outline is twice as thick
         app.update();
         let image = player_image(&mut app);
@@ -2161,19 +2155,19 @@ mod tests {
     #[test]
     fn f2_zooms_in_and_f3_zooms_out() {
         let mut app = play(&small_level());
-        let start = camera_zoom(&mut app);
+        let start = main_camera_zoom(&mut app);
         press(&mut app, KeyCode::F2);
-        assert!(camera_zoom(&mut app) < start);
+        assert!(main_camera_zoom(&mut app) < start);
         press(&mut app, KeyCode::F3);
         press(&mut app, KeyCode::F3);
-        assert!(camera_zoom(&mut app) > start);
+        assert!(main_camera_zoom(&mut app) > start);
     }
 
     /// Tests R7.1: The game is zoomed in so that the player fills half of the screen's height
     #[test]
     fn player_fills_half_of_the_screen_height() {
         let mut app = play(&small_level());
-        let visible_height = VIEW_HEIGHT * camera_zoom(&mut app);
+        let visible_height = VIEW_HEIGHT * main_camera_zoom(&mut app);
         assert!((player_body(&mut app).size.y / visible_height - 0.5).abs() < 0.001);
     }
 
@@ -2425,17 +2419,13 @@ mod tests {
         assert_eq!(player_body(&mut app).position, start);
     }
 
-    /// Tests R4.9: In debug mode, F5 gives the player an extra life
+    /// Tests R4.9: F5 gives the player an extra life
     #[test]
-    fn in_debug_mode_f5_gives_an_extra_life() {
+    fn f5_gives_an_extra_life() {
         let mut app = play(&small_level());
         app.update();
         let lives = |app: &App| app.world().resource::<Players>().lives();
         assert_eq!(lives(&app), 3);
-        // Not outside of debug mode
-        press(&mut app, KeyCode::F5);
-        assert_eq!(lives(&app), 3);
-        app.world_mut().resource_mut::<crate::debug::DebugMode>().0 = true;
         press(&mut app, KeyCode::F5);
         assert_eq!(lives(&app), 4);
         // The lives shown are updated too

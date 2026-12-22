@@ -8,6 +8,7 @@
 - assets/sounds/extra_life.ogg: a 1 second happy sound for taking an extra life
 - assets/music/game_over.ogg: 5 seconds of sad music, for the 'Game Over' screen
 - assets/sounds/stomp.ogg: a short sound for when the player jumps on an enemy
+- assets/sounds/pling.ogg: a short pling for when developer mode is turned on
 - assets/music/level_cleared.ogg: a 5 second happy song for when a level is cleared
 - assets/music/game_won.ogg: a 10 second happy song for when the game is won
 
@@ -240,6 +241,15 @@ def extra_life_sound():
     return np.concatenate(parts)
 
 
+
+def pling_sound():
+    """A short pling: a high bell-like tone that fades out"""
+    duration = 0.6
+    t = np.arange(int(duration * SAMPLE_RATE)) / SAMPLE_RATE
+    tone = np.sin(2 * np.pi * 1760 * t) + 0.5 * np.sin(2 * np.pi * 3520 * t)
+    return tone * np.exp(-t * 7) * envelope(len(t)) * 0.5
+
+
 GAME_OVER_MELODY = [("C5", 3), ("G4", 3), ("E4", 2), ("A4", 2), ("B4", 2), ("A4", 2), ("G#4", 2), ("A#4", 2),
                     ("G#4", 2), ("G4", 1), ("F4", 1), ("G4", 3), ("R", 2)]
 GAME_OVER_BASS = [("C3", 8), ("F2", 8), ("C3", 6), ("G2", 3), ("C2", 2)]
@@ -330,6 +340,7 @@ def main():
     write_ogg(grow_sound(), "assets/sounds/grow.ogg")
     write_ogg(stomp_sound(), "assets/sounds/stomp.ogg")
     write_ogg(extra_life_sound(), "assets/sounds/extra_life.ogg")
+    write_ogg(pling_sound(), "assets/sounds/pling.ogg")
     for name, (base, wave, notes, duration, wobble, slide) in ENEMY_SOUNDS.items():
         write_ogg(enemy_sound(base, wave, notes, duration, wobble, slide), f"assets/sounds/{name}.ogg")
     write_ogg(game_over_song(), "assets/music/game_over.ogg")

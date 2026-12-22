@@ -95,7 +95,7 @@ mod tests {
     }
 
     #[test]
-    fn the_regular_view_is_only_shown_in_debug_mode() {
+    fn the_regular_view_is_only_shown_in_two_d_view() {
         let mut app = test_app();
         app.update();
         let shown = |app: &mut App| {

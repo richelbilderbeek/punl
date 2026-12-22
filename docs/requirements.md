@@ -57,27 +57,35 @@ Requirements about the code of the game.
 
 - [x] R4.1: By default, the arrow keys move and Space jumps
 - [x] R4.2: The player cannot run: the game has no key for running
-- [x] R4.3: F1 is the debug key: pressing it enters debug mode, pressing it again
-  goes back to normal mode. In debug mode, 'Debug mode' is shown at the
-  top-left of the screen
-- [x] R4.4: In debug mode, the 2D view is shown at the zoom in which the screen is around 20 blocks wide.
-  When debug mode is turned off, the zoom is set back, so that the player is half the screen tall.
-  This is so wherever debug mode is turned on: in the menu, in the game or elsewhere
-- [x] R4.5: F2 zooms in and F3 zooms out
-- [x] R4.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
 - [x] R4.7: Escape goes back to the main menu
 - [x] R4.8: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
   and on the website
-- [x] R4.9: In debug mode, F5 gives the player an extra life
+
+## 5. Developer mode
+
+Developer mode is for the developers of the game, to test it.
+
+- [ ] R4.10: Developer mode is turned on by typing `iloverichel` anywhere:
+  all letters in lowercase, without spaces. A pling is heard when developer mode is turned on.
+  Developer mode cannot be turned off. In developer mode, 'Developer mode' is shown at the
+  top-left of the screen
+- [ ] R4.11: All F keys (F1, F2, etc.) are part of developer mode:
+  when the game is not in developer mode, the F keys have no effect
+- [x] R4.3: F1 shows the 2D view: pressing it shows the 2D view, pressing it again hides it
+- [x] R4.4: The 2D view is shown at the zoom in which the screen is around 20 blocks wide.
+  When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall.
+  This is so wherever the 2D view is shown: in the menu, in the game or elsewhere
+- [x] R4.5: F2 zooms in and F3 zooms out
+- [x] R4.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
+- [x] R4.9: F5 gives the player an extra life
 
 ## 5. Ardean View
 
 ![The Ardean View](screenshots/2026-12-21_screens/ardean_view.png){ width="384" }
 
 - [x] R5.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
-- [x] R5.2: Outside of debug mode, the Ardean View is the only view.
-  Only in debug mode is the 2D view shown
+- [x] R5.2: The Ardean View is the only view, unless the 2D view is shown in developer mode
 - [x] R5.3: The Ardean View is a circle around the character, as big as fits on the screen,
   drawn over the 2D view
 - [x] R5.4: At each angle, the circle shows the color of the outline of the first block
@@ -88,7 +96,7 @@ Requirements about the code of the game.
   A slanted line has a color between the lighter and the darker color:
   the steeper the line, the darker
 - [x] R5.7: The Ardean View sees enemies and power-ups too, with the same rules as tiles.
-  Enemies and power-ups are not shown as images outside of debug mode
+  Enemies and power-ups are only shown as images in the 2D view
 - [x] R5.8: The Ardean View updates when the character moves
 - [x] R5.9: Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View,
   so that, in the menu screens, it also sees the enemies in the corners of the room
@@ -369,7 +377,7 @@ The rules for all screens, then the rules for each screen.
   Each menu screen has its own level, that matches its size,
   with at least one enemy that moves, so that the Ardean View changes.
   The level of the 'Controls' screen has a plant_enemy in the ground.
-  As in the game, the 2D view is only shown in debug mode.
+  As in the game, the 2D view is only shown in developer mode.
   The menu screens have no enemies outside their level: the Ardean View shows the enemies
   of the level only
 
@@ -516,7 +524,7 @@ The maps of all levels, from level 1 at the top:
   question blocks of the second kind in the ground, and no gaps
     - [x] R12.11.1: like all regular levels, the levels behind the menu screens have no ceiling
     - [x] R12.11.2: the ground of the levels behind the menu screens is as low as possible
-      while still being visible, so that the enemies, when shown in debug mode,
+      while still being visible, so that the enemies, when shown in the 2D view,
       do not go through the text of the menu screens
 - [x] R12.12: Levels have no staircase at the end: the ground before the wall of finish blocks is flat
 

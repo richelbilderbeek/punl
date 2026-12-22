@@ -141,8 +141,8 @@ impl Plugin for MenuPlugin {
                     update_labels.run_if(resource_changed::<Menu>),
                     show_menu_players.run_if(resource_changed::<Menu>),
                     fly_menu_hint,
-                    remove_hint_after_debug_mode
-                        .run_if(resource_changed::<crate::debug::DebugMode>),
+                    remove_hint_after_two_d_view
+                        .run_if(resource_changed::<crate::developer::TwoDView>),
                 )
                     .chain()
                     .run_if(in_state(AppState::Menu)),
@@ -305,12 +305,12 @@ fn hint_node(hint: &MenuHint) -> Node {
 pub const MENU_HINT_SPEED: f32 = 0.125;
 
 /// After pressing F1 for debug mode, the hint is gone: there is only one hint
-fn remove_hint_after_debug_mode(
+fn remove_hint_after_two_d_view(
     mut commands: Commands,
-    debug_mode: Res<crate::debug::DebugMode>,
+    two_d_view: Res<crate::developer::TwoDView>,
     hints: Query<Entity, With<MenuHint>>,
 ) {
-    if debug_mode.0 {
+    if two_d_view.0 {
         hints
             .iter()
             .for_each(|entity| commands.entity(entity).try_despawn());
@@ -568,16 +568,17 @@ mod tests {
         let mut app = test_app();
         let mut query = app
             .world_mut()
-            .query_filtered::<&crate::svg::OutlinedText, (Without<crate::debug::DebugText>, Without<MenuHint>)>();
-        let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
+            .query_filtered::<&crate::svg::OutlinedText, (Without<crate::developer::DeveloperText>, Without<MenuHint>)>();
+        let mut texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
+        texts.sort();
         assert_eq!(
             texts,
             vec![
-                "Super Ardean Brothers",
-                "Start 1 player game",
-                "Controls",
                 "About",
-                "Quit"
+                "Controls",
+                "Quit",
+                "Start 1 player game",
+                "Super Ardean Brothers"
             ]
         );
     }
@@ -585,7 +586,8 @@ mod tests {
     fn start_label(app: &mut App) -> String {
         let mut query = app
             .world_mut()
-            .query_filtered::<&crate::svg::OutlinedText, Without<crate::debug::DebugText>>();
+            .query_filtered::<&crate::svg::OutlinedText, Without<crate::developer::DeveloperText>>(
+            );
         query
             .iter(app.world())
             .map(|text| text.0.clone())
