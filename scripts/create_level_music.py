@@ -7,7 +7,7 @@ and drums. The kind of the level sets the mood:
 - above the ground: major, quick and happy
 - under the ground: minor, slow, with few drums
 - treetops: major, with a melody that jumps a lot
-- castle: harmonic minor, fast and with many drums
+- city: harmonic minor, fast and with many drums
 - bridge: major, quick
 - water: minor, slow, like a waltz in a calm sea
 
@@ -49,7 +49,7 @@ KINDS = {
     "overground": ("major", 140, 165, 2, "full"),
     "underground": ("minor", 100, 120, 1, "sparse"),
     "treetops": ("major", 130, 150, 4, "full"),
-    "castle": ("harmonic minor", 160, 185, 2, "driving"),
+    "city": ("harmonic minor", 160, 185, 2, "driving"),
     "bridge": ("major", 145, 165, 2, "full"),
     "water": ("minor", 85, 100, 1, "sparse"),
 }

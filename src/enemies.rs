@@ -21,7 +21,7 @@
 //!   at the player. It can be jumped on
 //! - `cloud_enemy`: flies high, follows the player, and throws `spike_enemies`.
 //!   It can be jumped on
-//! - `boss_enemy`: at the end of a castle, walks back and forth, jumps,
+//! - `boss_enemy`: at the end of a city, walks back and forth, jumps,
 //!   and breathes fire at the player. It cannot be jumped on or killed.
 //!   When the player gets past it, it falls into the pit below its bridge
 //!
@@ -1715,7 +1715,7 @@ mod tests {
         assert!(waited);
     }
 
-    /// Tests R9.22: a `lava_ball_enemy` jumps out of a pit in a castle, and falls back
+    /// Tests R9.22: a `lava_ball_enemy` jumps out of a pit in a city, and falls back
     #[test]
     fn a_lava_ball_jumps_and_cannot_be_killed() {
         let mut app = play_with(EnemyKind::LavaBall);
@@ -1931,7 +1931,7 @@ mod tests {
         assert_eq!(count::<Enemy>(&mut app), 0);
     }
 
-    /// Tests R9.26: a `boss_enemy` is on the bridge at the end of every castle. It walks back and forth,
+    /// Tests R9.26: a `boss_enemy` is on the bridge at the end of every city. It walks back and forth,
     #[test]
     fn a_boss_breathes_fire_cannot_be_jumped_on_and_falls_when_the_player_gets_past() {
         let mut app = play_with(EnemyKind::Boss);

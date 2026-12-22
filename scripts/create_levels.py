@@ -6,7 +6,7 @@ The levels go world by world: level 2 is world 1 level 2, level 5 is world 2 lev
 and so on, up to level 16, which is world 4 level 4.
 For levels that have two parts, only the bigger part is used.
 
-Each level is recreated by its kind (overground, underground, treetops, castle,
+Each level is recreated by its kind (overground, underground, treetops, city,
 bridge or water, where water has no swimming yet) and its length,
 not block for block.
 Every level ends with a row of 10 finish blocks, that the player can reach:
@@ -42,19 +42,19 @@ GROUND_ROW = 13
 LEVELS = {
     2: ("underground", 190),
     3: ("treetops", 150),
-    4: ("castle", 150),
+    4: ("city", 150),
     5: ("overground", 210),
     6: ("water", 180),
     7: ("bridge", 160),
-    8: ("castle", 170),
+    8: ("city", 170),
     9: ("overground", 210),
     10: ("overground", 210),
     11: ("treetops", 160),
-    12: ("castle", 170),
+    12: ("city", 170),
     13: ("overground", 230),
     14: ("underground", 200),
     15: ("treetops", 150),
-    16: ("castle", 200),
+    16: ("city", 200),
 }
 
 
@@ -172,7 +172,7 @@ def hazards(level, number, kind, length):
                 level.set(column, 9, SQUID_ENEMY)
         for column in pits:
             level.set(column, HEIGHT - 1, FISH_ENEMY)
-    if kind == "castle":
+    if kind == "city":
         # Lava balls jump out of the pits, fire bars turn in the air
         for column in pits:
             level.set(column, HEIGHT - 1, LAVA_BALL_ENEMY)
@@ -187,8 +187,8 @@ def hazards(level, number, kind, length):
     if number in (13, 21, 30):
         # A cloud_enemy, that throws spike_enemies, as in 4-1, 6-1 and 8-2
         level.set(30, 3, CLOUD_ENEMY)
-    if kind == "castle" and number % 4 == 0:
-        # The boss, on the bridge at the end of the castle
+    if kind == "city" and number % 4 == 0:
+        # The boss, on the bridge at the end of the city
         level.set(length - 25, GROUND_ROW - 1, BOSS_ENEMY)
     if kind == "overground" and world >= 3:
         # Launchers of bullets, above the ground
@@ -291,7 +291,7 @@ def treetops(level, rng, length):
         level.ground(last_platform + 1, length - 15)
 
 
-def castle(level, rng, length):
+def city(level, rng, length):
     """Hard blocks, a low ceiling, and pits where the lava would be"""
     level.ground(0, length - 1, HARD_BLOCK)
     level.row_of(6, length - 20, 1, HARD_BLOCK)
@@ -316,7 +316,7 @@ def castle(level, rng, length):
         else:
             column += blocks_in_the_air(level, rng, column, 9)
         column += rng.randint(3, 7)
-    # A bridge over a long pit, at the end of the castle
+    # A bridge over a long pit, at the end of the city
     level.ground(length - 30, length - 21, EMPTY)
     level.row_of(length - 30, length - 21, GROUND_ROW, HARD_BLOCK)
     enemies(level, rng, 12, length - 32)
@@ -368,7 +368,7 @@ KINDS = {
     "overground": overground,
     "underground": underground,
     "treetops": treetops,
-    "castle": castle,
+    "city": city,
     "bridge": bridge,
     "water": water,
 }
@@ -390,7 +390,7 @@ def create_level(number):
             if level.get(column, row) != PLAYER_START:
                 level.set(column, row, EMPTY)
         level.ground(column, column)
-    if kind == "castle":
+    if kind == "city":
         for column in range(0, 8):
             level.ground(column, column, HARD_BLOCK)
     level.set(2, GROUND_ROW - 1, PLAYER_START)

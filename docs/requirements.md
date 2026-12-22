@@ -259,7 +259,7 @@ The requirements of these requirements.
 - [x] R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
 - [x] R9.8: In the levels that cannot introduce a new type of enemy anymore
   (level 15 and higher, as there are only 14 types of enemies), use random amounts of each enemy
-  that may be in that level: fire_bar_enemies are only in castles
+  that may be in that level: fire_bar_enemies are only in cities
 - [x] R9.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
 - [x] R9.10: The requirements and the documentation of the code show which enemies are introduced
   at which level, in 'Table 1: which enemies are introduced at which level',
@@ -364,7 +364,7 @@ Table 1: which enemies are introduced at which level
 
 ![lava_ball_enemy](sprites/lava_ball_enemy.svg){ width="48" }
 
-- [x] R9.22: a lava_ball_enemy jumps out of a pit in a castle, and falls back.
+- [x] R9.22: a lava_ball_enemy jumps out of a pit in a city, and falls back.
   It cannot be jumped on or killed
     - [x] R9.22.1: a lava_ball_enemy is always visible: between jumps, it waits
       three blocks under the main ground
@@ -377,7 +377,7 @@ Table 1: which enemies are introduced at which level
     - [ ] R9.23.1: the flying block has a balloon, as other floating blocks do
     - [ ] R9.23.2: the fire_bar_enemy swings like a pendulum: from horizontal,
       then vertically down, to horizontal at the other side, and back
-    - [ ] R9.23.3: the fire_bar_enemy is only present in castles
+    - [ ] R9.23.3: the fire_bar_enemy is only present in cities
     - [ ] R9.23.4: the fire_bar_enemy cannot be jumped on or killed
 
 ### hammer_enemy
@@ -400,7 +400,7 @@ Table 1: which enemies are introduced at which level
 
 ![boss_enemy](sprites/boss_enemy.svg){ width="48" } ![boss_fire](sprites/boss_fire.svg){ width="48" }
 
-- [x] R9.26: a boss_enemy is on the bridge at the end of every castle. It walks back and forth,
+- [x] R9.26: a boss_enemy is on the bridge at the end of every city. It walks back and forth,
   jumps and breathes fire at the player. It cannot be jumped on or killed.
   When the player gets past it, it falls into the pit below its bridge
 
@@ -536,7 +536,7 @@ The maps of all levels, from level 1 at the top:
   an easy walk out of the city of Vanizla, with only walk_enemies.
   Levels 2 to 16 are recreated by the kind and length of their level
   in a famous platform game. For levels that have two parts, only the bigger part is used.
-  Levels 11 and 12 are swapped, so that level 11, which introduces the fire_bar_enemy, is a castle
+  Levels 11 and 12 are swapped, so that level 11, which introduces the fire_bar_enemy, is a city
 - [x] R11.3: Every level ends with a row of 10 white finish blocks at the right,
   that the player can reach
 - [x] R11.4: The levels are stored in Tiled maps, read with the
@@ -568,7 +568,7 @@ The maps of all levels, from level 1 at the top:
   It plays until the game quits, except when another song plays
 - [x] R12.2: Every level has its own song, which plays when the level starts.
   The mood of the song fits the kind of level: for example,
-  slow and in minor under the ground, fast and in minor in castles
+  slow and in minor under the ground, fast and in minor in cities
 
 ## 13. Text
 
