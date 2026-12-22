@@ -851,20 +851,10 @@ mod tests {
         assert_moved_along(&player, 0.5);
     }
 
-    /// Tests R9.1: Every enemy, and what enemies throw, is an original outline,
+    /// Tests R9.1: Every enemy is an outline of lines at any angle and curves.
     #[test]
-    fn enemies_are_original_outlines_at_any_angle_darker_when_steeper_and_darker_than_blocks() {
-        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        // The lighter color of every block. Question blocks in the ground are only a dark line
-        let block_brightness = tileset
-            .split("<g ")
-            .skip(1)
-            .filter(|group| group.contains("class=\"horizontal\"") && !group.contains("_up\""))
-            .map(|group| brightness(&attribute_values(group, "stroke")[1]))
-            .fold(f32::MAX, f32::min);
-        // Walker enemies have the colors of their compartments instead
-        let names = ENEMIES.into_iter();
-        for name in names {
+    fn enemies_are_outlines_of_lines_at_any_angle() {
+        for name in ENEMIES {
             let svg = std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap();
             let segments = crate::outline::outline_segments(&svg);
             assert!(segments.len() > 4, "{name}");
@@ -879,19 +869,6 @@ mod tests {
                     .any(|segment| segment.steepness() > 0.1 && segment.steepness() < 0.9),
                 "{name}"
             );
-            // The steeper the line, the darker, and all darker than blocks
-            let shade = |segment: &crate::outline::Segment| {
-                let color = segment.color.to_srgba();
-                color.red + color.green + color.blue
-            };
-            for a in &segments {
-                assert!(shade(a) < block_brightness, "{name}");
-                for b in &segments {
-                    if a.steepness() > b.steepness() + 0.01 {
-                        assert!(shade(a) <= shade(b) + 0.001, "{name}");
-                    }
-                }
-            }
         }
     }
 

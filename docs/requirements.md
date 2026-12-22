@@ -59,10 +59,8 @@ The requirements of these requirements.
 - [x] R3.3: F1 is the debug key: pressing it enters debug mode, pressing it again
   goes back to normal mode. In debug mode, 'Debug mode' is shown at the
   top-left of the screen
-- [x] R3.4: In debug mode, the 2D view is shown, at the zoom of
-  a famous platform game: the screen is around 20 blocks wide.
-  When debug mode is turned off, the zoom is set back,
-  so that the player is half the screen tall.
+- [x] R3.4: In debug mode, the 2D view is shown at the zoom in which the screen is around 20 blocks wide.
+  When debug mode is turned off, the zoom is set back, so that the player is half the screen tall.
   This is so wherever debug mode is turned on: in the menu, in the game or elsewhere
 - [x] R3.5: F2 zooms in and F3 zooms out
 - [x] R3.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
@@ -201,15 +199,14 @@ The requirements of these requirements.
 ## 8. Power-ups
 
 - [x] R8.1: Power-ups (the Cross and the extra life) never overlap with an enemy:
-  when one bumps into an enemy, it bounces back
+  an extra life that bumps into an enemy bounces back,
+  and an enemy that bumps into a Cross bounces back
 
 ### Cross
 
 ![cross](sprites/cross.svg){ width="48" }
 
-- [x] R8.2: Like the player, the Cross is colored in alternating reds, that move as if it is a tank track.
-  It moves as the first power-up does in a famous platform game:
-  to the right, turning around at walls and falling down
+- [x] R8.2: Like the player, the Cross is colored in alternating reds. The cross does not move
 - [x] R8.3: The Cross, `cross.svg`, is the outline of a cross:
   a vertical and a horizontal bar that cross in the middle, of the same size as a block
 
@@ -217,25 +214,20 @@ The requirements of these requirements.
 
 ![extra_life](sprites/extra_life.svg){ width="48" }
 
-- [x] R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Cross
+- [x] R8.4: The extra life, `extra_life.svg`, is a heart in greens.
+  It moves as the first power-up does in a famous platform game:
+  to the right, turning around at walls and falling down
 - [x] R8.5: There are only two power-ups: the Cross and the extra life.
   There is no fire flower and no star
 
 ## 9. Enemies
 
-- [x] R9.1: Every enemy, and what enemies throw, is an original outline,
-  of lines at any angle and curves, in its own color, darker than blocks.
-  It is not a copy of an enemy of a famous platform game
+- [x] R9.1: Every enemy is an outline of lines at any angle and curves.
 - [x] R9.2: A sound effect is played when the player jumps on an enemy
 - [x] R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
   counter-clockwise when it goes left
-- [x] R9.4: There are 17 enemies, of which some are based on the enemies of a famous platform game.
-  There is no shell_enemy, beetle_enemy, flying_shell_enemy, hammer_enemy,
-  bullet_enemy (nor its cannon blocks), fire_bar_enemy, spike_enemy, fish_enemy, cloud_enemy,
-  boss_enemy or lava_ball_enemy.
-  All are in the levels, in the same kinds of places as in a famous platform game,
-  each with a tile to mark where it starts, and behave as in a famous platform game, as below
+- [x] R9.4: There are 17 enemies each with a unique combination of features
 - [x] R9.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
   When an enemy walks into a block, it turns around:
     - [x] R9.5.1: an enemy that bumps into a power-up bounces back

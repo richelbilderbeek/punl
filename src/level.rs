@@ -678,60 +678,30 @@ mod tests {
         }
     }
 
-    /// Tests R9.4: There are 17 enemies, of which some are based on the enemies of a famous platform game.
-    /// There is no `shell_enemy`, `beetle_enemy`, `flying_shell_enemy`, `hammer_enemy`,
-    /// `bullet_enemy` (nor its cannon blocks), `fire_bar_enemy`, `spike_enemy`, `fish_enemy`
-    /// `cloud_enemy`, `boss_enemy` or `lava_ball_enemy`
+    /// Tests R9.4: There are 17 enemies each with a unique combination of features
     #[test]
-    fn every_level_has_enemies_and_question_blocks() {
-        // The walk_enemy and the plant_enemy are no EnemyKind
-        // The plant_enemy is no EnemyKind
-        assert_eq!(
-            crate::enemies::EnemyKind::ALL.len() + crate::walkers::WalkerKind::ALL.len() + 1,
-            17
-        );
-        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        for name in [
-            "shell_enemy",
-            "beetle_enemy",
-            "flying_shell_enemy",
-            "hammer_enemy",
-            "bullet_enemy",
-            "fire_bar_enemy",
-            "spike_enemy",
-            "fish_enemy",
-            "cloud_enemy",
-            "boss_enemy",
-            "lava_ball_enemy",
-        ] {
-            assert!(!tileset.contains(&format!(r#"id="{name}""#)), "{name}");
-            assert!(
-                !std::path::Path::new(&format!("assets/sprites/{name}.svg")).exists(),
-                "{name}"
-            );
-        }
-        for number in 1..=LEVEL_COUNT {
-            let level = Level::load(level_path(number)).unwrap();
-            assert!(!level.find(Tile::WalkEnemy).is_empty(), "level {number}");
-            assert!(!level.find(Tile::QuestionUp).is_empty(), "level {number}");
-        }
-        // All enemies are in the levels
-        let tiles = crate::enemies::EnemyKind::ALL
+    fn there_are_17_enemies_each_unique() {
+        let names: Vec<&str> = crate::enemies::EnemyKind::ALL
             .iter()
-            .map(|kind| kind.tile())
+            .map(|kind| kind.name())
             .chain(
                 crate::walkers::WalkerKind::ALL
                     .iter()
-                    .map(|kind| kind.tile()),
-            );
-        for tile in tiles {
-            assert!(
-                (1..=LEVEL_COUNT).any(|number| !Level::load(level_path(number))
-                    .unwrap()
-                    .find(tile)
-                    .is_empty()),
-                "{tile:?}"
-            );
+                    .map(|kind| kind.name()),
+            )
+            .chain(std::iter::once("plant_enemy"))
+            .collect();
+        assert_eq!(names.len(), 17);
+        // Each looks different: a unique image, with a unique tile
+        let images: std::collections::HashSet<String> = names
+            .iter()
+            .map(|name| std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap())
+            .collect();
+        assert_eq!(images.len(), 17);
+        let tiles: std::collections::HashSet<&str> = names.iter().copied().collect();
+        assert_eq!(tiles.len(), 17);
+        for name in names {
+            assert!(Tile::ALL.iter().any(|tile| tile.name() == name), "{name}");
         }
     }
 

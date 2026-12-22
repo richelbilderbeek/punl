@@ -147,13 +147,10 @@ pub struct HitSound;
 #[derive(Component, Debug)]
 pub struct Invincible(pub Timer);
 
-/// A Cross: an item that comes out of a question block.
-/// When the player touches it, the player gets twice as big
+/// A Cross: an item that comes out of a question block. It does not move.
+/// When the player touches it, the player gets thick skin
 #[derive(Component, Debug)]
-pub struct Cross {
-    /// -1.0 for moving left, 1.0 for moving right
-    pub direction: f32,
-}
+pub struct Cross;
 
 /// The level, at the top right of the game screen
 #[derive(Component)]
@@ -326,7 +323,6 @@ impl Plugin for GamePlayPlugin {
                         player_controls,
                         trigger_question_blocks_up,
                         move_player,
-                        move_crosses,
                         move_extra_lives,
                         extra_life_contacts,
                         enemy_contacts,
@@ -646,11 +642,11 @@ fn move_player(
     }
 }
 
-/// Spawn a Cross, that starts moving to the right
+/// Spawn a Cross, that does not move
 pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
     commands.spawn((
         DespawnOnExit(AppState::Playing),
-        Cross { direction: 1.0 },
+        Cross,
         Track::default(),
         Body::new(position, Vec2::splat(TILE_SIZE)),
         sprite_of(&assets.cross_frames[0]),
@@ -658,7 +654,7 @@ pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2)
     ));
 }
 
-/// An extra life: an item that moves like a Cross, and gives one more life
+/// An extra life: an item that moves, and gives one more life
 #[derive(Component)]
 pub struct ExtraLife {
     /// 1.0 when moving to the right, -1.0 when moving to the left
@@ -698,7 +694,7 @@ fn move_plants(
     }
 }
 
-/// Extra lives move like Crosses: to the right, turning around at walls, falling down
+/// Extra lives move: to the right, turning around at walls, falling down
 fn move_extra_lives(
     mut commands: Commands,
     time: Res<Time>,
@@ -741,28 +737,6 @@ fn extra_life_contacts(
                     PlaybackSettings::DESPAWN,
                 ));
             }
-        }
-    }
-}
-
-/// Crosses move, turn around at walls and fall down
-fn move_crosses(
-    mut commands: Commands,
-    time: Res<Time>,
-    level: Res<CurrentLevel>,
-    mut crosses: Query<(Entity, &mut Body, &mut Cross), Without<Player>>,
-) {
-    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (entity, mut body, mut cross) in &mut crosses {
-        walk_step_at(
-            &mut body,
-            &mut cross.direction,
-            CROSS_SPEED,
-            &level.0,
-            delta_seconds,
-        );
-        if body.position.y < DEATH_HEIGHT {
-            commands.entity(entity).try_despawn();
         }
     }
 }
@@ -1367,7 +1341,9 @@ mod tests {
         assert_eq!(image, frames[track_frame(outline.distance)]);
     }
 
-    /// Tests R3.4: In debug mode, the 2D view is shown, at the zoom of
+    /// Tests R3.4: In debug mode, the 2D view is shown at the zoom in which the screen is around
+    /// 20 blocks wide. When debug mode is turned off, the zoom is set back,
+    /// so that the player is half the screen tall
     #[test]
     fn debug_mode_uses_the_regular_zoom_and_back() {
         let mut app = play(&small_level());
@@ -1645,37 +1621,25 @@ mod tests {
         );
     }
 
-    /// Tests R8.2: Like the player, the Cross is colored in alternating reds, and moves
+    /// Tests R8.2: Like the player, the Cross is colored in alternating reds. The cross does not move
     #[test]
-    fn cross_moves_right_and_turns_around_at_a_wall() {
-        let mut level = small_level();
-        level.set_tile(20, 12, Tile::Empty);
-        level.set_tile(14, 12, Tile::Ground);
-        let mut app = play(&level);
-        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
-        app.update();
-        assert!(cross_body(&mut app).velocity.x > 0.0);
+    fn a_cross_does_not_move() {
+        let mut app = play(&small_level());
+        let start = Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        add_cross(&mut app, start);
         for _ in 0..60 {
             app.update();
+            assert_eq!(cross_body(&mut app).position, start);
         }
-        assert!(cross_body(&mut app).velocity.x < 0.0);
-    }
-
-    #[test]
-    fn cross_track_turns_when_it_moves() {
-        let mut app = play(&small_level());
-        add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
-        for _ in 0..5 {
-            app.update();
-        }
-        let mut query = app
-            .world_mut()
-            .query_filtered::<(&Track, &Sprite), With<Cross>>();
-        let (track, sprite) = query.single(app.world()).unwrap();
-        assert!(track.distance > 0.0);
-        let expected =
-            app.world().resource::<GameAssets>().cross_frames[track_frame(track.distance)].clone();
-        assert_eq!(sprite.image, expected);
+        // Alternating reds
+        let svg = std::fs::read_to_string("assets/sprites/cross.svg").unwrap();
+        let reds: std::collections::HashSet<String> = crate::outline::outline_segments(&svg)
+            .iter()
+            .map(|segment| segment.color.to_srgba())
+            .inspect(|color| assert!(color.red > 2.0 * color.green.max(color.blue)))
+            .map(|color| format!("{color:?}"))
+            .collect();
+        assert!(reds.len() >= 2);
     }
 
     #[test]
@@ -1945,9 +1909,11 @@ mod tests {
         app.world_mut().flush();
     }
 
-    /// Tests R8.4: The extra life, `extra_life.svg`, is a heart in greens, that moves like a Cross
+    /// Tests R8.4: The extra life, `extra_life.svg`, is a heart in greens.
+    /// It moves as the first power-up does in a famous platform game:
+    /// to the right, turning around at walls and falling down
     #[test]
-    fn an_extra_life_moves_like_a_cross() {
+    fn an_extra_life_moves_right_and_turns_around_at_a_wall() {
         let mut level = small_level();
         level.set_tile(20, 12, Tile::Empty);
         level.set_tile(14, 12, Tile::Ground);
@@ -2015,14 +1981,6 @@ mod tests {
             .query_filtered::<&ChildOf, Or<(With<Cross>, With<ExtraLife>)>>();
         let parents: Vec<Entity> = query.iter(app.world()).map(ChildOf::parent).collect();
         assert_eq!(parents, vec![root, root, root]);
-    }
-
-    #[test]
-    fn crosses_fall_into_pits() {
-        let mut app = play(&small_level());
-        add_cross(&mut app, Vec2::new(30.5 * TILE_SIZE, DEATH_HEIGHT - 1.0));
-        app.update();
-        assert_eq!(count::<Cross>(&mut app), 0);
     }
 
     /// Tests R6.6: When the player touches a Cross, the player gets thick skin:
@@ -2128,6 +2086,23 @@ mod tests {
         release(&mut app, KeyCode::ArrowRight);
         assert!(pushed_away);
         assert!(!died(&app));
+        // A walker against a wall cannot be pushed: the player bounces off it
+        let mut level = tests_support::flat_level();
+        level.set_tile(9, 12, Tile::Ground);
+        level.set_tile(8, 12, Tile::WalkEnemy);
+        let mut app = play(&level);
+        hold(&mut app, KeyCode::ArrowRight);
+        for _ in 0..200 {
+            app.update();
+        }
+        release(&mut app, KeyCode::ArrowRight);
+        assert!(!died(&app));
+        let walker = *app
+            .world_mut()
+            .query_filtered::<&Body, With<WalkEnemy>>()
+            .single(app.world())
+            .unwrap();
+        assert!(!player_body(&mut app).overlaps(&walker));
     }
 
     /// Tests R6.3: At the start of a level there is an invisible wall, so that the player cannot
