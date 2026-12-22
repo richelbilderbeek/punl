@@ -1,55 +1,73 @@
 #!/usr/bin/env python3
-"""Create all 9 levels, based on the kinds of levels of a famous platform game.
+"""Create all 9 levels: assets/levels/level_1.tmx to level_9.tmx.
 
-Level 1 is an original, easy level: a walk out of the city of Vanizla.
+Every level is 200 blocks wide. Level 1 is an easy walk out of the city of Vanizla.
+The rules for every level:
 
-Each level is recreated by its kind (overground, underground, treetops, city,
-bridge or water, where water has no swimming yet) and its length,
-not block for block.
-Every level ends with a row of 10 finish blocks, that the player can reach:
-steps are at most 4 blocks high and gaps at most 3 blocks wide.
-
-Then every level is made to follow the rules for blocks and enemies:
-there are no floating blocks, and the question blocks are in the ground.
-Each level introduces a new type of enemy, and has 5 enemies more than the level before.
+- the ground is connected from the start to the end: there are no gaps.
+  Instead of pits, there are lower areas, two blocks deeper than the ground around them,
+  with lava at their bottom, or holding water and a balat_srar
+- the ground blocks at the edges of a lower area are pit_edge blocks,
+  at which walker enemies turn around
+- the center of the continent is higher than its edges: levels 1 to 4 go up,
+  levels 6 to 9 go down, by at least 5 blocks, and level 5 is in the highest region, Dahl Radam
+- there are no floating blocks: the question blocks are in the ground
+- a plant_enemy comes out of its block in the ground, between two regular ground blocks
+- every level ends with a vertical wall of finish blocks
+- each level introduces a new type of enemy, of which there are at least 1 in 3 enemies,
+  and has 5 enemies more than the level before
 
 Usage, from the root of the repository:
 
-  python3 scripts/create_levels.py
+    python3 scripts/create_levels.py
 """
 
 import random
 
-WIDTH_OF_FINISH = 10
+# The width and height of every level, in blocks
+WIDTH = 200
 HEIGHT = 15
 
 # The Tiled global tile IDs, as in Tile::ALL in src/level.rs
-EMPTY, GROUND, QUESTION = 0, 1, 2
-PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT = 3, 4, 5, 6
-PLAYER_START, WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 7, 8, 9, 10, 11
-ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT = 12, 13, 14, 15
-FLOATING_ENEMY, LAVA_BALL_ENEMY = 16, 17
-# The walker enemies with spikes. A walk_enemy tile is a harmless_walker
-FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 21, 22, 23, 24
+EMPTY, GROUND, QUESTION, PLAYER_START = 0, 1, 2, 3
+# A walk_enemy tile is a harmless_walker
+WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 4, 5, 6, 7
+FLOATING_ENEMY, LAVA_BALL_ENEMY = 8, 9
+QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 10, 11, 12
+FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 13, 14, 15, 16
+LAVA, WATER, PIT_EDGE, PLANT_ENEMY, BALAT_SRAR = 17, 18, 19, 20, 21
+TILE_COUNT = 21
 
-# Bricks and hard blocks are only used while a level is made: in the end, these become
-# ground blocks, or are removed where these float. Stars are not used
+# Bricks and hard blocks are only used while a menu level is made: in the end,
+# these become ground blocks
 BRICK, HARD_BLOCK = 100, 101
 
-# The rows of the ground: the player walks on row 13, standing in row 12
-GROUND_ROW = 13
-
-# For each level from 2 to 16: its kind and its length, in blocks, before the finish
+# The kind of each level, which sets the mood of its song
 LEVELS = {
-    2: ("underground", 190),
-    3: ("treetops", 150),
-    4: ("city", 150),
-    5: ("overground", 210),
-    6: ("water", 180),
-    7: ("bridge", 160),
-    8: ("city", 170),
-    9: ("overground", 210),
+    2: ("underground", WIDTH),
+    3: ("treetops", WIDTH),
+    4: ("city", WIDTH),
+    5: ("overground", WIDTH),
+    6: ("water", WIDTH),
+    7: ("bridge", WIDTH),
+    8: ("city", WIDTH),
+    9: ("overground", WIDTH),
 }
+
+# The types of enemies, in the order that the levels introduce these
+ENEMY_ORDER = [
+    WALK_ENEMY, PLANT_ENEMY, FORWARD_WALKER, LAVA_BALL_ENEMY, BALAT_SRAR,
+    HORIZONTAL_WALKER, FLOATING_ENEMY, UPWARDS_WALKER, AGGRESSIVE_WALKER,
+]
+WALKERS = [WALK_ENEMY, FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER]
+
+# The columns where the player starts, and where the wall of finish blocks starts
+START_COLUMN = 3
+FINISH_COLUMN = WIDTH - 3
+# The lowest and the highest row of the top of the ground
+LOW, HIGH = 12, 6
+# How much higher or lower the finish is than the start, in the first and last half of the levels
+CLIMB = 6
 
 
 class Level:
@@ -65,49 +83,17 @@ class Level:
     def get(self, column, row):
         return self.tiles[row][column]
 
-    def ground(self, first, last, tile=GROUND, top=GROUND_ROW):
-        """Ground from column first to last, both included, from the top row down"""
-        for column in range(first, last + 1):
-            for row in range(top, self.height):
-                self.set(column, row, tile)
-
-    def row_of(self, first, last, row, tile):
-        for column in range(first, last + 1):
-            self.set(column, row, tile)
-
-    def pipe(self, column, height, top=GROUND_ROW):
-        """A pipe, two blocks wide, standing on the ground.
-        As in a famous platform game, from level 2 on, pipes hold an enemy.
-        The space for the plant ends in the tiles below the top: below that, it is an empty pipe"""
-        for row in range(top - height, top):
-            if row == top - height:
-                left, right = ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT
-            elif row == top - height + 1:
-                left, right = ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT
-            else:
-                left, right = PIPE_LEFT, PIPE_RIGHT
-            self.set(column, row, left)
-            self.set(column + 1, row, right)
-
-    def stairs(self, column, height, up=True, top=GROUND_ROW):
-        """Stairs of hard blocks, going up (or down) to the right"""
-        for step in range(height):
-            step_height = step + 1 if up else height - step
-            for row in range(top - step_height, top):
-                self.set(column + step, row, HARD_BLOCK)
-
     def to_tmx(self):
         assert not any(tile in (BRICK, HARD_BLOCK) for row in self.tiles for tile in row)
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
-        tile_count = 24
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" '
             f'width="{self.width}" height="{self.height}" tilewidth="16" tileheight="16" infinite="0" '
             'nextlayerid="2" nextobjectid="1">\n'
             f' <tileset firstgid="1" name="tileset" tilewidth="16" tileheight="16" '
-            f'tilecount="{tile_count}" columns="{tile_count}">\n'
-            f'  <image source="tileset_design.svg" width="{16 * tile_count}" height="16"/>\n'
+            f'tilecount="{TILE_COUNT}" columns="{TILE_COUNT}">\n'
+            f'  <image source="tileset_design.svg" width="{16 * TILE_COUNT}" height="16"/>\n'
             ' </tileset>\n'
             f' <layer id="1" name="level" width="{self.width}" height="{self.height}">\n'
             '  <data encoding="csv">\n'
@@ -118,310 +104,12 @@ class Level:
         )
 
 
-def blocks_in_the_air(level, rng, column, row):
-    """A short row of bricks and question blocks, sometimes with a power-up block"""
-    length = rng.choice([1, 3, 5])
-    for offset in range(length):
-        tile = BRICK if offset % 2 == 0 and length > 1 else QUESTION
-        level.set(column + offset, row, tile)
-    if rng.random() < 0.15:
-        level.set(column + length // 2, row, POWER_UP_BLOCK)
-    return length
-
-
-def enemies(level, rng, first, last, row=GROUND_ROW - 1, chance=0.35):
-    """Enemies on empty places with ground under them, of the kinds of the level"""
-    for column in range(first, last, 6):
-        if rng.random() < chance and level.get(column, row) == EMPTY and level.get(column, row + 1) != EMPTY:
-            level.set(column, row, level.enemy_kind_random.choice(level.enemy_kinds))
-
-
-def enemy_kinds(number, kind):
-    """The kinds of enemies in a level, as in a famous platform game"""
-    world = (number - 1) // 4 + 1
-    if kind == "underground":
-        return [WALK_ENEMY]
-    if kind in ("overground", "treetops", "bridge", "water"):
-        return [WALK_ENEMY, WALK_ENEMY]
-    return [WALK_ENEMY]
-
-
-def hazards(level, number, kind, length):
-    """The enemies that do not walk, in the same kinds of places as in a famous platform game"""
-    world = (number - 1) // 4 + 1
-    rng = level.enemy_kind_random
-    pits = [
-        column for column in range(20, length - 20)
-        if level.get(column, HEIGHT - 1) == EMPTY and level.get(column - 1, HEIGHT - 1) != EMPTY
-    ]
-    if kind == "water":
-        for column in range(30, length - 30, 20):
-            if level.get(column, 9) == EMPTY:
-                level.set(column, 9, FLOATING_ENEMY)
-    if kind == "city":
-        # Lava balls jump out of the pits
-        for column in pits:
-            level.set(column, HEIGHT - 1, LAVA_BALL_ENEMY)
-
-
-def overground(level, rng, length):
-    level.ground(0, length - 1)
-    column = 16
-    while column < length - 30:
-        feature = rng.choice(["blocks", "pipe", "pit", "stairs", "blocks", "pipe"])
-        if feature == "blocks":
-            column += blocks_in_the_air(level, rng, column, 9) + 3
-            if rng.random() < 0.3:
-                blocks_in_the_air(level, rng, column - 2, 5)
-        elif feature == "pipe":
-            level.pipe(column, rng.choice([2, 3, 4]))
-            column += 6
-        elif feature == "pit":
-            gap = rng.choice([2, 3])
-            level.ground(column, column + gap - 1, EMPTY)
-            column += gap + 5
-        else:
-            height = rng.choice([3, 4])
-            level.stairs(column, height)
-            if rng.random() < 0.5:
-                # A pit between two stairs, as in a famous platform game
-                level.ground(column + height, column + height + 1, EMPTY)
-                level.stairs(column + height + 2, height, up=False)
-                column += 2 * height + 2
-            else:
-                column += height
-            column += 5
-        column += rng.randint(2, 6)
-    # The final big staircase, as in a famous platform game
-    level.stairs(length - 22, 8)
-    enemies(level, rng, 12, length - 30)
-
-
-def final_staircase(level, start, height):
-    """Stairs up, of at most 4 blocks higher than the previous step"""
-    for step in range(height):
-        for row in range(GROUND_ROW - step - 1, GROUND_ROW):
-            level.set(start + step, row, HARD_BLOCK)
-
-
-def underground(level, rng, length):
-    level.ground(0, length - 1)
-    # A brick ceiling, apart from the start and the end
-    level.row_of(8, length - 20, 2, BRICK)
-    column = 16
-    while column < length - 30:
-        feature = rng.choice(["bricks", "pipe", "pit", "wall", "blocks"])
-        if feature == "bricks":
-            width = rng.randint(3, 8)
-            level.row_of(column, column + width - 1, 9, BRICK)
-            column += width
-        elif feature == "blocks":
-            column += blocks_in_the_air(level, rng, column, 9)
-        elif feature == "pipe":
-            level.pipe(column, rng.choice([2, 3]))
-            column += 2
-        elif feature == "pit":
-            gap = rng.choice([2, 3])
-            level.ground(column, column + gap - 1, EMPTY)
-            column += gap
-        else:
-            height = rng.choice([2, 3, 4])
-            for row in range(GROUND_ROW - height, GROUND_ROW):
-                level.row_of(column, column + 1, row, BRICK)
-            column += 2
-        column += rng.randint(4, 8)
-    enemies(level, rng, 12, length - 30)
-
-
-def treetops(level, rng, length):
-    """Platforms high above a pit"""
-    level.ground(0, 14)
-    column = 15
-    top = GROUND_ROW
-    while column < length - 14:
-        width = rng.randint(4, 9)
-        new_top = max(6, min(GROUND_ROW, top + rng.randint(-3, 3)))
-        # Jumping up, a gap can only be 2 blocks wide
-        gap = 2 if new_top < top else rng.choice([2, 3])
-        column += gap
-        level.ground(column, min(column + width - 1, length - 15), GROUND, new_top)
-        if rng.random() < 0.3 and new_top >= 10:
-            blocks_in_the_air(level, rng, column + 1, new_top - 4)
-        if rng.random() < 0.4 and width >= 5:
-            level.set(column + width // 2, new_top - 1, level.enemy_kind_random.choice(level.enemy_kinds))
-        top = new_top
-        column += width
-    level.ground(length - 14, length - 1)
-    # Make sure the last platform leads down to the ground
-    last_platform = max(c for c in range(length - 14) if any(level.get(c, r) == GROUND for r in range(HEIGHT)))
-    if length - 14 - last_platform > 4:
-        level.ground(last_platform + 1, length - 15)
-
-
-def city(level, rng, length):
-    """Hard blocks, a low ceiling, and pits where the lava would be"""
-    level.ground(0, length - 1, HARD_BLOCK)
-    level.row_of(6, length - 20, 1, HARD_BLOCK)
-    level.row_of(6, length - 20, 2, HARD_BLOCK)
-    column = 16
-    while column < length - 30:
-        feature = rng.choice(["pit", "step", "blocks", "pit", "ceiling"])
-        if feature == "pit":
-            gap = rng.choice([2, 3])
-            level.ground(column, column + gap - 1, EMPTY)
-            column += gap
-        elif feature == "step":
-            height = rng.choice([2, 3])
-            width = rng.randint(3, 8)
-            level.ground(column, column + width - 1, HARD_BLOCK, GROUND_ROW - height)
-            column += width
-        elif feature == "ceiling":
-            width = rng.randint(3, 6)
-            for row in range(3, 6):
-                level.row_of(column, column + width - 1, row, HARD_BLOCK)
-            column += width
-        else:
-            column += blocks_in_the_air(level, rng, column, 9)
-        column += rng.randint(3, 7)
-    # A bridge over a long pit, at the end of the city
-    level.ground(length - 30, length - 21, EMPTY)
-    level.row_of(length - 30, length - 21, GROUND_ROW, HARD_BLOCK)
-    enemies(level, rng, 12, length - 32)
-
-
-def bridge(level, rng, length):
-    """A long bridge over a pit, held up by columns"""
-    level.ground(0, 14)
-    level.ground(length - 14, length - 1)
-    level.row_of(15, length - 15, 10, HARD_BLOCK)
-    column = 20
-    while column < length - 20:
-        level.ground(column, column + 1, HARD_BLOCK, 11)
-        if rng.random() < 0.5:
-            gap = rng.choice([2, 3])
-            gap_start = column + rng.randint(4, 8)
-            level.row_of(gap_start, gap_start + gap - 1, 10, EMPTY)
-        if rng.random() < 0.35:
-            blocks_in_the_air(level, rng, column + 3, 6)
-        column += rng.randint(12, 18)
-    # The end of the bridge is held up too
-    level.ground(length - 16, length - 15, HARD_BLOCK, 11)
-    enemies(level, rng, 18, length - 18, row=9)
-    enemies(level, rng, 4, 12)
-
-
-def water(level, rng, length):
-    """Without swimming yet: ground with columns of hard blocks, like coral"""
-    level.ground(0, length - 1)
-    column = 16
-    while column < length - 30:
-        feature = rng.choice(["coral", "coral", "pit", "blocks"])
-        if feature == "coral":
-            height = rng.choice([2, 3, 4])
-            for row in range(GROUND_ROW - height, GROUND_ROW):
-                level.set(column, row, HARD_BLOCK)
-            column += 1
-        elif feature == "pit":
-            gap = rng.choice([2, 3])
-            level.ground(column, column + gap - 1, EMPTY)
-            column += gap
-        else:
-            column += blocks_in_the_air(level, rng, column, 8)
-        column += rng.randint(4, 9)
-    enemies(level, rng, 12, length - 30)
-
-
-KINDS = {
-    "overground": overground,
-    "underground": underground,
-    "treetops": treetops,
-    "city": city,
-    "bridge": bridge,
-    "water": water,
-}
-
-
-def create_level(number):
-    kind, length = LEVELS[number]
-    rng = random.Random(number)
-    level = Level(length + WIDTH_OF_FINISH)
-    level.enemy_kinds = enemy_kinds(number, kind)
-    # A random generator of its own, so that the kinds of enemies do not change the level
-    level.enemy_kind_random = random.Random(100 + number)
-    KINDS[kind](level, rng, length)
-    # Every level has a question block near the start
-    level.set(10, 9, QUESTION)
-    # Clear the start, so the player does not start inside something
-    for column in range(0, 8):
-        for row in range(3, GROUND_ROW):
-            if level.get(column, row) != PLAYER_START:
-                level.set(column, row, EMPTY)
-        level.ground(column, column)
-    if kind == "city":
-        for column in range(0, 8):
-            level.ground(column, column, HARD_BLOCK)
-    level.set(2, GROUND_ROW - 1, PLAYER_START)
-    # The end: flat ground, then the finish blocks
-    for column in range(length - 12, length):
-        for row in range(0, HEIGHT):
-            level.set(column, row, EMPTY)
-    level.ground(length - 12, length - 1)
-    for column in range(length, length + WIDTH_OF_FINISH):
-        level.ground(column, column)
-        level.set(column, GROUND_ROW, FINISH)
-    hazards(level, number, kind, length)
-    # As in a famous platform game, some levels have an extra life in a question block
-    if kind in ("overground", "underground"):
-        questions = [
-            (column, row)
-            for column in range(40, length - 30)
-            for row in range(HEIGHT)
-            if level.get(column, row) == QUESTION
-        ]
-        if questions:
-            column, row = questions[0]
-            level.set(column, row, EXTRA_LIFE_BLOCK)
-    if kind not in ("overground", "treetops", "bridge"):
-        final_staircase(level, length - 20, 4)
-    return level
-
-
-
-# The question blocks that the player triggers by pressing Down on them, in the ground
-QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 18, 19, 20
-
-# The tiles that a player and enemies can stand on, as `Tile::is_solid` in src/level.rs
-SOLID = {
-    GROUND, BRICK, QUESTION, HARD_BLOCK, PIPE_TOP_LEFT, PIPE_TOP_RIGHT, PIPE_LEFT, PIPE_RIGHT,
-    FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK, BRICK, HARD_BLOCK,
-    ENEMY_PIPE_TOP_LEFT, ENEMY_PIPE_TOP_RIGHT, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT,
-    # Question blocks that the player triggers by pressing Down on them
-    QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP,
-}
-
-# How much a floating block is worth keeping: the most valuable are kept first
-VALUE = {EXTRA_LIFE_BLOCK: 5, POWER_UP_BLOCK: 3, QUESTION: 2, BRICK: 1}
-
-# A plant_enemy is not a tile: it is in a pipe with an enemy
-PLANT = "plant"
-
-# The types of enemies, in the order that the levels introduce these
-ENEMY_ORDER = [
-    WALK_ENEMY, PLANT, FORWARD_WALKER, LAVA_BALL_ENEMY, HORIZONTAL_WALKER,
-    FLOATING_ENEMY, UPWARDS_WALKER, AGGRESSIVE_WALKER,
-]
-
-# Where each type of enemy starts: standing on something, in a pit, in the air or in the sky
-PLACE = {
-    WALK_ENEMY: "stand", FORWARD_WALKER: "stand", HORIZONTAL_WALKER: "stand",
-    UPWARDS_WALKER: "stand", AGGRESSIVE_WALKER: "stand",
-    LAVA_BALL_ENEMY: "pit",
-    FLOATING_ENEMY: "air",
-    PLANT: "pipe",
-}
-
-# Enemies and blocks are not put this close to the start or the finish
-MARGIN = 12
+def without_bricks_and_hard_blocks(level):
+    """There are no brick blocks and no hard blocks: these become ground blocks"""
+    for row in range(level.height):
+        for column in range(level.width):
+            if level.get(column, row) in (BRICK, HARD_BLOCK):
+                level.set(column, row, GROUND)
 
 
 def number_of_enemies(number):
@@ -429,380 +117,143 @@ def number_of_enemies(number):
     return 20 + 5 * (number - 1)
 
 
-def is_solid(level, column, row):
-    if not (0 <= column < level.width and 0 <= row < level.height):
-        return False
-    return level.get(column, row) in SOLID
-
-
-def floating_blocks(level):
-    """The blocks that are not connected to the bottom of the level by other blocks"""
-    connected = set()
-    todo = [(column, level.height - 1) for column in range(level.width)]
-    while todo:
-        column, row = todo.pop()
-        if (column, row) in connected or not is_solid(level, column, row):
-            continue
-        connected.add((column, row))
-        todo += [(column - 1, row), (column + 1, row), (column, row - 1), (column, row + 1)]
-    return [
-        (column, row)
-        for column in range(level.width)
-        for row in range(level.height)
-        if is_solid(level, column, row) and (column, row) not in connected
-    ]
-
-
-def ground_below(level, column):
-    """The highest row with a block in a column, if any"""
-    for row in range(level.height):
-        if is_solid(level, column, row):
-            return row
-    return None
-
-
-def raise_right_sides_of_gaps(level):
-    """The left side of a gap is never higher than its right side, so that players can see the gaps.
-    Where it is, the right side is raised up to the height of the left side"""
-    column = 1
-    while column < level.width - 1:
-        if ground_below(level, column) is not None or ground_below(level, column - 1) is None:
-            column += 1
-            continue
-        end = column
-        while end < level.width and ground_below(level, end) is None:
-            end += 1
-        left, right = ground_below(level, column - 1), ground_below(level, end)
-        if left < right:
-            tile = level.get(end, right)
-            for row in range(left, right):
-                level.set(end, row, tile)
-        column = end + 1
-
-
-def remove_floating_blocks(level):
-    """Remove the floating blocks, and return the most valuable block of each column.
-    Floating blocks that the player cannot bump, such as ceilings, are not returned"""
-    removed = {}
-    for column, row in floating_blocks(level):
-        tile = level.get(column, row)
-        level.set(column, row, EMPTY)
-        # Only blocks the player could bump are kept: no ceilings
-        if tile in VALUE and (tile != BRICK or row >= 6):
-            if VALUE[tile] > VALUE.get(removed.get(column), 0):
-                removed[column] = tile
-    return removed
-
-
-ENEMY_TILES = [
-    WALK_ENEMY, FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER,
-    FLOATING_ENEMY, LAVA_BALL_ENEMY,
-]
-
-
-def in_middle(level, column):
-    return MARGIN <= column < level.width - WIDTH_OF_FINISH - MARGIN
-
-
-def enemies_of(level):
-    """Where the enemies of each type are: a plant_enemy by the top left of its pipe"""
-    found = {kind: [] for kind in ENEMY_ORDER}
-    for row in range(level.height):
-        for column in range(level.width):
-            tile = level.get(column, row)
-            if tile in ENEMY_TILES:
-                found[tile].append((column, row))
-            elif tile == ENEMY_PIPE_TOP_LEFT:
-                found[PLANT].append((column, row))
-    return found
-
-
-def remove_enemy(level, kind, column, row):
-    if kind == PLANT:
-        # The pipe stays, without an enemy
-        level.set(column, row, PIPE_TOP_LEFT)
-        level.set(column + 1, row, PIPE_TOP_RIGHT)
-        level.set(column, row + 1, PIPE_LEFT)
-        level.set(column + 1, row + 1, PIPE_RIGHT)
-    else:
-        level.set(column, row, EMPTY)
-
-
-def free(level, column, row):
-    return 0 <= row < level.height and level.get(column, row) == EMPTY
-
-
-def nothing_around(level, column, row):
-    return all(
-        free(level, column + dx, row + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
-    )
-
-
-def places_for(level, kind):
-    """Where an enemy of this type can start"""
-    place = PLACE[kind]
-    places = []
-    for column in range(level.width):
-        if not in_middle(level, column):
-            continue
-        if place == "stand":
-            for row in range(1, level.height - 1):
-                below = level.get(column, row + 1)
-                if free(level, column, row) and free(level, column, row - 1) \
-                        and below in SOLID and below != FINISH:
-                    places.append((column, row))
-        elif place == "pit":
-            bottom = level.height - 1
-            if free(level, column, bottom) and free(level, column, bottom - 1):
-                places.append((column, bottom))
-        elif place == "air":
-            ground = ground_below(level, column)
-            if ground is not None:
-                row = ground - 4
-                if row >= 2 and nothing_around(level, column, row):
-                    places.append((column, row))
-        elif place == "sky":
-            if nothing_around(level, column, 3) and column % 3 == 0:
-                places.append((column, 3))
-        elif place == "pipe":
-            for row in range(level.height - 1):
-                if level.get(column, row) == PIPE_TOP_LEFT and level.get(column, row + 1) == PIPE_LEFT:
-                    places.append((column, row))
-    return places
-
-
-
-def carve_pit(level, rng):
-    """A pit, two tiles wide, in flat ground with nothing above it"""
-    bottom = level.height - 1
-    candidates = []
-    for column in range(MARGIN, level.width - WIDTH_OF_FINISH - MARGIN - 1):
-        if all(is_solid(level, near, bottom) for near in range(column - 2, column + 4)) and all(
-            level.get(near, row) == EMPTY
-            for near in (column, column + 1)
-            for row in range(0, GROUND_ROW)
-        ) and all(level.get(near, row) in (GROUND, HARD_BLOCK)
-                  for near in (column, column + 1) for row in range(GROUND_ROW, level.height)) \
-                and ground_below(level, column - 1) >= ground_below(level, column + 2):
-            # The left side of the pit is not higher than its right side
-            candidates.append(column)
-    if not candidates:
-        return False
-    column = rng.choice(candidates)
-    level.ground(column, column + 1, EMPTY, 0)
-    return True
-
-
-def build_pipe(level, rng):
-    """A pipe, two tiles high, on flat ground with nothing above it"""
-    candidates = []
-    for column in range(MARGIN, level.width - WIDTH_OF_FINISH - MARGIN - 1):
-        ground = ground_below(level, column)
-        # Flat ground around the pipe, so that the player can always walk up to it
-        if ground is None or ground < 4 or any(
-            ground_below(level, near) != ground for near in range(column - 1, column + 3)
-        ):
-            continue
-        if all(level.get(near, row) == EMPTY
-               for near in range(column - 1, column + 3) for row in range(0, ground)
-               if 0 <= near < level.width):
-            candidates.append((column, ground))
-    if not candidates:
-        return False
-    column, ground = rng.choice(candidates)
-    level.pipe(column, 2, top=ground)
-    remove_enemy(level, PLANT, column, ground - 2)
-    return True
-
-
-def add_enemy(level, kind, rng):
-    """Put an enemy of a type in the level, if there is room for it"""
-    places = places_for(level, kind)
-    if not places:
-        made = carve_pit(level, rng) if PLACE[kind] == "pit" else (
-            build_pipe(level, rng) if kind == PLANT else False)
-        if not made:
-            return False
-        places = places_for(level, kind)
-    column, row = rng.choice(places)
-    if kind == PLANT:
-        level.set(column, row, ENEMY_PIPE_TOP_LEFT)
-        level.set(column + 1, row, ENEMY_PIPE_TOP_RIGHT)
-        level.set(column, row + 1, ENEMY_PIPE_LEFT)
-        level.set(column + 1, row + 1, ENEMY_PIPE_RIGHT)
-    else:
-        level.set(column, row, kind)
-    return True
-
-
 def wanted_enemies(number, rng):
     """How many enemies of each type a level has.
     Each level introduces a new type of enemy, of which there are at least 1 in 3 enemies.
-    The other enemies are of the types that earlier levels introduced.
-    After all types are introduced, there are random amounts of each type"""
+    The other enemies are of the types that earlier levels introduced"""
     total = number_of_enemies(number)
     wanted = {kind: 0 for kind in ENEMY_ORDER}
-    possible = list(ENEMY_ORDER)
+    known = ENEMY_ORDER[:min(number, len(ENEMY_ORDER)) - 1]
     if number <= len(ENEMY_ORDER):
-        known = [kind for kind in ENEMY_ORDER[:number - 1] if kind in possible]
         new = ENEMY_ORDER[number - 1]
         wanted[new] = total if not known else -(-total // 3)
         for _ in range(total - wanted[new]):
             wanted[rng.choice(known)] += 1
     else:
-        for kind in possible:
+        for kind in ENEMY_ORDER:
             wanted[kind] = 1
-        for _ in range(total - len(possible)):
-            wanted[rng.choice(possible)] += 1
+        for _ in range(total - len(ENEMY_ORDER)):
+            wanted[rng.choice(ENEMY_ORDER)] += 1
     return wanted
 
 
-def put_enemies(level, number, wanted, kinds, rng):
-    """Keep the enemies of these kinds that are already in the level where possible,
-    and add or remove enemies until each kind has the number it should have"""
-    for kind, places in enemies_of(level).items():
-        if kind not in kinds:
-            continue
-        rng.shuffle(places)
-        for column, row in places[wanted[kind]:]:
-            remove_enemy(level, kind, column, row)
-    # The enemies that are hardest to place first
-    # Cannon blocks need the most room of what stands
-    order = ["pipe", "pit", "sky", "air", "stand"]
-    for kind in sorted(kinds, key=lambda kind: order.index(PLACE[kind])):
-        while len(enemies_of(level)[kind]) < wanted[kind]:
-            if not add_enemy(level, kind, rng):
-                raise RuntimeError(f"No room for enemy {kind} in level {number}")
+def heights(number, rng):
+    """The row of the top of the ground in every column.
+    Levels 1 to 4 go up, levels 6 to 9 go down, level 5 stays high"""
+    if number < 5:
+        start, end = LOW, LOW - CLIMB
+    elif number > 5:
+        start, end = LOW - CLIMB, LOW
+    else:
+        start, end = HIGH, HIGH
+    steps = abs(end - start)
+    direction = -1 if end < start else 1
+    # The steps of one block are spread over the level
+    step_columns = sorted(rng.sample(range(25, FINISH_COLUMN - 15, 6), steps)) if steps else []
+    result = []
+    top = start
+    for column in range(WIDTH):
+        if column in step_columns:
+            top += direction
+        result.append(top)
+    return result, set(step_columns)
 
 
-def put_question_blocks_up(level, rng):
-    """Question blocks that the player triggers by pressing Down on them, in the ground,
-    spread over the level: 6 power-up blocks, an extra life block and 2 question blocks.
-    These are the only question blocks of the level"""
-    places = [
-        (column, row)
-        for column in range(level.width) if in_middle(level, column)
-        for row in [ground_below(level, column)] if row is not None and row >= 1
-        if level.get(column, row) in (GROUND, HARD_BLOCK) and not is_solid(level, column, row - 1)
-        and is_solid(level, column, row + 1)
-        and level.get(column - 1, row) in (GROUND, HARD_BLOCK)
-        and level.get(column + 1, row) in (GROUND, HARD_BLOCK)
-    ]
-    kinds = [POWER_UP_BLOCK_UP] * 6 + [EXTRA_LIFE_BLOCK_UP] + [QUESTION_UP] * 2
-    rng.shuffle(kinds)
-    # Spread over the level, from left to right
-    places.sort()
-    step = len(places) / len(kinds)
-    # Always between two regular ground blocks, also after another one has been put
-    for index, kind in enumerate(kinds):
-        for column, row in places[int(index * step):] + places:
-            if level.get(column - 1, row) in (GROUND, HARD_BLOCK) and \
-                    level.get(column + 1, row) in (GROUND, HARD_BLOCK) and \
-                    level.get(column, row) in (GROUND, HARD_BLOCK):
-                level.set(column, row, kind)
-                break
-
-
-def without_bricks_and_hard_blocks(level):
-    """There are no brick blocks and no hard blocks: these become ground blocks"""
-    for row in range(level.height):
-        for column in range(level.width):
-            tile = level.get(column, row)
-            if tile in (BRICK, HARD_BLOCK):
-                level.set(column, row, GROUND)
-
-
-def finish_level(level, number):
-    """Make a level follow the rules for blocks and enemies"""
+def build(number):
+    """Create a level"""
     rng = random.Random(1000 + number)
-    raise_right_sides_of_gaps(level)
+    level = Level(WIDTH)
+    tops, steps = heights(number, rng)
+    for column, top in enumerate(tops):
+        for row in range(top, HEIGHT):
+            level.set(column, row, GROUND)
+    # Columns that are used for something, so that features do not overlap
+    used = set(range(0, 12)) | set(range(FINISH_COLUMN - 6, WIDTH))
+    for column in steps:
+        used |= {column - 2, column - 1, column, column + 1}
+
+    def flat(first, last):
+        """Is the ground flat from column first to last, both included, and nothing used there?"""
+        return all(0 <= column < WIDTH and tops[column] == tops[first] and column not in used
+                   for column in range(first, last + 1))
+
+    def places(width, margin):
+        """The first columns of free flat places of a width, with a margin at both sides"""
+        return [column for column in range(WIDTH)
+                if flat(column - margin, column + width - 1 + margin)]
+
+    def take(first, last):
+        used.update(range(first, last + 1))
+
     wanted = wanted_enemies(number, rng)
-    # There are no floating blocks. Plants first, as their pipes change the level
-    remove_floating_blocks(level)
-    first = [PLANT]
-    put_enemies(level, number, wanted, first, rng)
-    put_enemies(level, number, wanted, [kind for kind in ENEMY_ORDER if kind not in first], rng)
-    put_question_blocks_up(level, rng)
-    without_bricks_and_hard_blocks(level)
-
-
-# The length of level 1, in blocks, before the finish
-LEVEL_1_LENGTH = 170
-
-
-def level_1():
-    """Level 1: a short, easy walk out of the city of Vanizla, over hills, small pits and pipes.
-    It is the first level, so it has only walk_enemies and no pipes with an enemy"""
-    length = LEVEL_1_LENGTH
-    level = Level(length + WIDTH_OF_FINISH)
-    level.ground(0, length - 1)
-    level.set(3, GROUND_ROW - 1, PLAYER_START)
-    # A first question block, to try out jumping
-    level.set(12, 8, QUESTION)
-    # Rolling hills: up one, up two, and down again
-    level.ground(18, 23, top=12)
-    level.ground(24, 29, top=11)
-    level.ground(30, 33, top=12)
-    level.set(26, 6, POWER_UP_BLOCK)
-    # A first small pit, two blocks wide
-    level.ground(40, 41, EMPTY, 0)
-    # Up to a plateau, with blocks above it, and down again
-    level.ground(47, 48, top=12)
-    level.ground(49, 50, top=11)
-    level.ground(51, 60, top=10)
-    level.ground(61, 62, top=11)
-    level.ground(63, 64, top=12)
-    level.row_of(53, 55, 5, BRICK)
-    level.set(54, 5, QUESTION)
-    level.set(58, 5, POWER_UP_BLOCK)
-    # Two empty pipes, a low one and a higher one
-    for column, height in ((70, 2), (80, 3)):
-        level.pipe(column, height)
-        remove_enemy(level, PLANT, column, GROUND_ROW - height)
-    level.row_of(74, 77, 8, BRICK)
-    level.set(75, 8, POWER_UP_BLOCK)
-    level.set(76, 8, QUESTION)
-    # A valley, one block lower than the ground around it
-    level.ground(88, 97, EMPTY, 0)
-    level.ground(88, 97, top=HEIGHT - 1)
-    level.set(92, 9, QUESTION)
-    level.set(93, 9, POWER_UP_BLOCK)
-    # A wider pit, three blocks wide, between two hills
-    level.ground(102, 104, top=12)
-    level.ground(105, 107, EMPTY, 0)
-    level.ground(108, 110, top=12)
-    # A mound of hard blocks to climb over
-    level.stairs(116, 3)
-    level.row_of(119, 120, GROUND_ROW - 3, HARD_BLOCK)
-    level.row_of(119, 120, GROUND_ROW - 2, HARD_BLOCK)
-    level.row_of(119, 120, GROUND_ROW - 1, HARD_BLOCK)
-    level.stairs(121, 3, up=False)
-    # A row of floating blocks, with treasure in them
-    level.row_of(130, 136, 8, BRICK)
-    level.set(131, 8, POWER_UP_BLOCK)
-    level.set(133, 8, EXTRA_LIFE_BLOCK)
-    level.set(135, 8, QUESTION)
-    # A last small pit
-    level.ground(142, 143, EMPTY, 0)
-    # A ramp up, and a jump down to the finish
-    level.ground(150, 151, top=12)
-    level.ground(152, 153, top=11)
-    level.ground(154, 155, top=10)
-    level.ground(156, 157, top=9)
-    level.ground(length, length + WIDTH_OF_FINISH - 1, FINISH)
-    # Walk enemies, in groups that get bigger
-    for column in (22, 36, 44, 56, 66, 67, 84, 94, 95, 112, 113, 125, 126, 138, 146, 147):
-        row = next(row for row in range(HEIGHT) if level.get(column, row) != EMPTY) - 1
-        level.set(column, row, WALK_ENEMY)
+    # Lower areas: with lava, or holding water and a balat_srar. A lower area of 3 blocks wide
+    # can hold two lava balls or two balat_srars
+    areas = []
+    lava_balls, balat_srars = wanted[LAVA_BALL_ENEMY], wanted[BALAT_SRAR]
+    while lava_balls > 0:
+        areas.append((LAVA, min(2, lava_balls)))
+        lava_balls -= 2
+    while balat_srars > 0:
+        areas.append((WATER, min(2, balat_srars)))
+        balat_srars -= 2
+    # Every level has lower areas with lava
+    areas += [(LAVA, 0)] * max(0, 6 - len(areas))
+    rng.shuffle(areas)
+    for kind, count in areas:
+        width = 3 if count == 2 else rng.choice([2, 3])
+        candidates = places(width, 2)
+        assert candidates, f"No room for a lower area in level {number}"
+        column = rng.choice(candidates)
+        top = tops[column]
+        for offset in range(width):
+            level.set(column + offset, top, WATER if kind == WATER else EMPTY)
+            level.set(column + offset, top + 1, kind)
+        # The ground blocks at its edges
+        level.set(column - 1, top, PIT_EDGE)
+        level.set(column + width, top, PIT_EDGE)
+        for index in range(count):
+            # A lava ball waits in the lava. Half of a balat_srar sticks out of the water
+            level.set(column + 2 * index, top, LAVA_BALL_ENEMY if kind == LAVA else BALAT_SRAR)
+        take(column - 2, column + width + 1)
+    # Question blocks in the ground, spread over the level: the only question blocks
+    blocks = [POWER_UP_BLOCK_UP] * 6 + [EXTRA_LIFE_BLOCK_UP] + [QUESTION_UP] * 2
+    rng.shuffle(blocks)
+    for index, block in enumerate(blocks):
+        candidates = places(1, 1)
+        assert candidates, f"No room for a question block in level {number}"
+        wish = 15 + index * (FINISH_COLUMN - 30) // len(blocks)
+        column = min(candidates, key=lambda column: abs(column - wish))
+        level.set(column, tops[column], block)
+        take(column - 1, column + 1)
+    # Plants, in their block in the ground, between two regular ground blocks
+    for _ in range(wanted[PLANT_ENEMY]):
+        candidates = places(1, 1)
+        assert candidates, f"No room for a plant in level {number}"
+        column = rng.choice(candidates)
+        level.set(column, tops[column], PLANT_ENEMY)
+        take(column - 1, column + 1)
+    # The other enemies: walkers on the ground, floating enemies in the air
+    for kind in WALKERS + [FLOATING_ENEMY]:
+        for _ in range(wanted[kind]):
+            candidates = [column for column in range(12, FINISH_COLUMN - 6)
+                          if column not in used and level.get(column, tops[column]) == GROUND]
+            assert candidates, f"No room for enemy {kind} in level {number}"
+            column = rng.choice(candidates)
+            row = tops[column] - (4 if kind == FLOATING_ENEMY else 1)
+            level.set(column, row, kind)
+            used.add(column)
+    level.set(START_COLUMN, tops[START_COLUMN] - 1, PLAYER_START)
+    # The end of the level: a vertical wall of finish blocks
+    for column in range(FINISH_COLUMN, WIDTH):
+        for row in range(0, tops[column]):
+            level.set(column, row, FINISH)
     return level
 
 
 def main():
     for number in range(1, len(LEVELS) + 2):
-        level = level_1() if number == 1 else create_level(number)
-        finish_level(level, number)
         with open(f"assets/levels/level_{number}.tmx", "w") as file:
-            file.write(level.to_tmx())
+            file.write(build(number).to_tmx())
 
 
 if __name__ == "__main__":

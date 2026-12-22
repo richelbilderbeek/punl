@@ -1,11 +1,10 @@
-//! The `plant_enemy`: an enemy plant that lives in a pipe with an enemy,
-//! and behaves as in a famous platform game.
+//! The `plant_enemy`: an enemy plant that lives in its block in the ground,
+//! between two regular ground blocks.
 //!
-//! It hides in its pipe for a while, rises out of it, stays up for a while,
-//! then goes back into its pipe, over and over again.
-//! It does not come out while the player is next to or on top of its pipe.
-//! It cannot be jumped on: touching it hurts the player, unless the player is invincible
-//! by a star, which kills it.
+//! It hides in the ground for a while, rises out of it, stays up for a while,
+//! then goes back into the ground, over and over again.
+//! It does not come out while the player is next to or on top of its block.
+//! It cannot be jumped on: touching it hurts the player.
 
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::{Body, tile_center};
@@ -15,18 +14,18 @@ use bevy::prelude::*;
 pub const PLANT_WIDTH: f32 = 16.0;
 /// The height of the `plant_enemy`, in pixels, as in its image
 pub const PLANT_HEIGHT: f32 = 21.25;
-/// How far the plant stays in its pipe when fully out, in pixels:
-/// the image of the plant and the top of the pipe both have a margin of 1 pixel,
-/// so that the stem of the plant then touches the top of its pipe
+/// How far the plant stays in its ground block when fully out, in pixels:
+/// the image of the plant and the top of the ground block both have a margin of 1 pixel,
+/// so that the stem of the plant then touches the top of its ground block
 pub const PLANT_SINK: f32 = 2.0;
-/// How long the plant hides in its pipe, in seconds
+/// How long the plant hides in its ground block, in seconds
 pub const PLANT_HIDDEN_SECONDS: f32 = 2.0;
-/// How long the plant stays out of its pipe, in seconds
+/// How long the plant stays out of its ground block, in seconds
 pub const PLANT_UP_SECONDS: f32 = 1.0;
-/// How fast the plant rises out of and goes back into its pipe, in pixels per second:
+/// How fast the plant rises out of and goes back into its ground block, in pixels per second:
 /// it takes one second
 pub const PLANT_SPEED: f32 = PLANT_HEIGHT;
-/// The plant does not come out while the player is this close to the middle of its pipe,
+/// The plant does not come out while the player is this close to the middle of its ground block,
 /// in pixels
 pub const PLANT_SHY_DISTANCE: f32 = 1.5 * TILE_SIZE + PLANT_WIDTH / 2.0;
 
@@ -39,12 +38,12 @@ pub enum PlantPhase {
     Lowering,
 }
 
-/// A `plant_enemy`, in the pipe of which the top is at `pipe_top`
+/// A `plant_enemy`, in the ground block of which the top is at `block_top`
 #[derive(Component, Debug, Clone, PartialEq)]
 pub struct PlantEnemy {
-    /// The height of the top of the pipe, in world units
-    pub pipe_top: f32,
-    /// How far the plant is out of its pipe: from 0.0 (hidden) to `PLANT_HEIGHT` (fully out)
+    /// The height of the top of the ground block, in world units
+    pub block_top: f32,
+    /// How far the plant is out of its ground block: from 0.0 (hidden) to `PLANT_HEIGHT` (fully out)
     pub out: f32,
     pub phase: PlantPhase,
     /// The time in the phase, for the phases of waiting
@@ -52,11 +51,11 @@ pub struct PlantEnemy {
 }
 
 impl PlantEnemy {
-    /// A plant that hides in the pipe of which the top is at a height
+    /// A plant that hides in the ground block of which the top is at a height
     #[must_use]
-    pub fn new(pipe_top: f32) -> Self {
+    pub fn new(block_top: f32) -> Self {
         PlantEnemy {
-            pipe_top,
+            block_top,
             out: 0.0,
             phase: PlantPhase::Hidden,
             timer: Timer::from_seconds(PLANT_HIDDEN_SECONDS, TimerMode::Once),
@@ -68,18 +67,18 @@ impl PlantEnemy {
     pub fn center(&self, x: f32) -> Vec2 {
         Vec2::new(
             x,
-            self.pipe_top + self.out - PLANT_HEIGHT / 2.0 - PLANT_SINK,
+            self.block_top + self.out - PLANT_HEIGHT / 2.0 - PLANT_SINK,
         )
     }
 
-    /// The part of the plant that is out of its pipe, if any
+    /// The part of the plant that is out of its ground block, if any
     #[must_use]
     pub fn exposed(&self, x: f32) -> Option<Body> {
         if self.out <= 0.0 {
             return None;
         }
         Some(Body::new(
-            Vec2::new(x, self.pipe_top + self.out / 2.0),
+            Vec2::new(x, self.block_top + self.out / 2.0),
             Vec2::new(PLANT_WIDTH, self.out),
         ))
     }
@@ -117,16 +116,16 @@ impl PlantEnemy {
     }
 }
 
-/// The plants of a level: for every pipe with an enemy, the middle of its top,
-/// as the x coordinate of the plant and the height of the top of the pipe
+/// The plants of a level: for every `plant_enemy` block, the middle of its top,
+/// as the x coordinate of the plant and the height of the top of the block
 #[must_use]
 pub fn plants_in(level: &Level) -> Vec<(f32, f32)> {
     level
-        .find(Tile::EnemyPipeTopLeft)
+        .find(Tile::PlantEnemy)
         .into_iter()
         .map(|(column, row)| {
             let center = tile_center(level, column, row);
-            (center.x + TILE_SIZE / 2.0, center.y + TILE_SIZE / 2.0)
+            (center.x, center.y + TILE_SIZE / 2.0)
         })
         .collect()
 }
@@ -142,7 +141,9 @@ mod tests {
         }
     }
 
-    /// Tests R9.14: a `plant_enemy` lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
+    /// Tests R9.14: a `plant_enemy` lives in a `plant_enemy` block in the ground,
+    /// between two regular ground blocks. It hides in the ground for 2 seconds,
+    /// rises out of it in 1 second, stays up for 1 second, then goes back
     #[test]
     fn a_plant_hides_rises_stays_up_and_goes_back() {
         let mut plant = PlantEnemy::new(100.0);
@@ -178,11 +179,10 @@ mod tests {
     }
 
     #[test]
-    fn every_pipe_with_an_enemy_has_a_plant_in_the_middle_of_its_top() {
+    fn every_plant_block_has_a_plant_in_the_middle_of_its_top() {
         let mut level = Level::new(10, 15);
-        level.set_tile(3, 11, Tile::EnemyPipeTopLeft);
-        level.set_tile(4, 11, Tile::EnemyPipeTopRight);
-        level.set_tile(6, 11, Tile::PipeTopLeft);
-        assert_eq!(plants_in(&level), vec![(4.0 * TILE_SIZE, 4.0 * TILE_SIZE)]);
+        level.set_tile(3, 11, Tile::PlantEnemy);
+        level.set_tile(6, 11, Tile::Ground);
+        assert_eq!(plants_in(&level), vec![(3.5 * TILE_SIZE, 4.0 * TILE_SIZE)]);
     }
 }

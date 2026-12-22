@@ -7,7 +7,7 @@ it is invisible and flies, and the Ardean View looks from there.
 Each level has enemies that move, so that the Ardean View changes.
 The levels follow the same principles of level design as the other levels:
 no blocks float, and the question blocks are of the second kind, in the ground.
-The level of the 'Controls' screen has a pipe with an enemy in its bottom right corner.
+The level of the 'Controls' screen has a plant_enemy in the ground.
 
 Usage, from the root of the repository:
 
@@ -19,10 +19,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from create_levels import (  # noqa: E402
-    BRICK, ENEMY_PIPE_LEFT, ENEMY_PIPE_RIGHT, ENEMY_PIPE_TOP_LEFT,
-    ENEMY_PIPE_TOP_RIGHT, GROUND, HARD_BLOCK, PLAYER_START, QUESTION,
-    FORWARD_WALKER, UPWARDS_WALKER, WALK_ENEMY, Level, without_bricks_and_hard_blocks,
-    POWER_UP_BLOCK_UP, QUESTION_UP, EXTRA_LIFE_BLOCK_UP,
+    EXTRA_LIFE_BLOCK_UP, FORWARD_WALKER, GROUND, HARD_BLOCK, PLANT_ENEMY, PLAYER_START,
+    POWER_UP_BLOCK_UP, QUESTION_UP, UPWARDS_WALKER, WALK_ENEMY, Level,
+    without_bricks_and_hard_blocks,
 )
 
 WIDTH = 20
@@ -65,12 +64,8 @@ def about():
 
 def controls():
     level = room()
-    # A pipe with an enemy in the bottom right corner
-    column = WIDTH - 3
-    level.set(column, HEIGHT - 4, ENEMY_PIPE_TOP_LEFT)
-    level.set(column + 1, HEIGHT - 4, ENEMY_PIPE_TOP_RIGHT)
-    level.set(column, HEIGHT - 3, ENEMY_PIPE_LEFT)
-    level.set(column + 1, HEIGHT - 3, ENEMY_PIPE_RIGHT)
+    # A plant_enemy in the ground, between two regular ground blocks
+    level.set(WIDTH - 4, HEIGHT - 2, PLANT_ENEMY)
     level.set(14, HEIGHT - 2, QUESTION_UP)
     level.set(3, HEIGHT - 3, WALK_ENEMY)
     level.set(12, HEIGHT - 3, WALK_ENEMY)

@@ -504,11 +504,10 @@ mod tests {
         }
     }
 
-    /// Tests R11.2: All levels are made by the script `scripts/create_levels.py`, level 1 too
     #[test]
     fn all_levels_are_made_by_a_script() {
         let script = read("scripts/create_levels.py");
-        assert!(script.contains("def level_1()"));
+        assert!(script.contains("WIDTH = 200"));
         // Level 1 is original
         assert!(!script.contains("1-1"));
         assert!(!read("docs/requirements.md").contains("Level 1 is similar to level 1-1"));
@@ -571,6 +570,7 @@ mod tests {
             "plant_enemy",
             "forward_walker",
             "lava_ball_enemy",
+            "balat_srar",
             "horizontal_walker",
             "floating_enemy",
             "upwards_walker",
@@ -585,7 +585,7 @@ mod tests {
         ] {
             assert!(text.contains(caption));
             assert!(text.contains(&format!("{prefix}{header}")));
-            for level in 1..=16 {
+            for level in 1..=crate::level::LEVEL_COUNT {
                 let row = match enemies.get(level - 1) {
                     Some(enemy) => {
                         let name = enemy.replace('_', " ");

@@ -168,10 +168,7 @@ mod tests {
         let mut level = flat_level();
         level.set_tile(6, 12, Tile::WalkEnemy);
         level.set_tile(9, 12, Tile::AggressiveWalker);
-        level.set_tile(12, 11, Tile::EnemyPipeTopLeft);
-        level.set_tile(13, 11, Tile::EnemyPipeTopRight);
-        level.set_tile(12, 12, Tile::EnemyPipeLeft);
-        level.set_tile(13, 12, Tile::EnemyPipeRight);
+        level.set_tile(12, 13, Tile::PlantEnemy);
         let mut app = play(&level, "enemy_sounds");
         let mut names: Vec<&str> = sounds(&mut app).iter().map(|(name, _)| *name).collect();
         names.sort_unstable();
@@ -198,10 +195,7 @@ mod tests {
         assert!(enemy_sound_volume(TILE_SIZE) > enemy_sound_volume(4.0 * TILE_SIZE));
         // A plant enemy, which stays where it is
         let mut level = flat_level();
-        level.set_tile(30, 11, Tile::EnemyPipeTopLeft);
-        level.set_tile(31, 11, Tile::EnemyPipeTopRight);
-        level.set_tile(30, 12, Tile::EnemyPipeLeft);
-        level.set_tile(31, 12, Tile::EnemyPipeRight);
+        level.set_tile(30, 13, Tile::PlantEnemy);
         let mut app = play(&level, "plant_sound");
         let mut query = app.world_mut().query_filtered::<&Body, With<Player>>();
         let height = query.single(app.world()).unwrap().position.y;

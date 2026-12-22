@@ -82,11 +82,11 @@ mod tests {
     }
 
     #[test]
-    fn the_controls_level_has_a_pipe_with_a_plant_in_its_bottom_right_corner() {
+    fn the_controls_level_has_a_plant_in_the_ground() {
         let level = Level::load(menu_level_path("controls")).unwrap();
-        let pipes = level.find(Tile::EnemyPipeTopLeft);
-        assert_eq!(pipes.len(), 1);
-        let (column, row) = pipes[0];
+        let plants = level.find(Tile::PlantEnemy);
+        assert_eq!(plants.len(), 1);
+        let (column, row) = plants[0];
         assert!(column >= level.width() - 4 && row >= level.height() - 5);
         for name in MENU_LEVELS {
             let level = Level::load(menu_level_path(name)).unwrap();

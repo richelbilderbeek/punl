@@ -109,6 +109,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::Floating) => FLOATING_ENEMY_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::LavaBall) => LAVA_BALL_ENEMY_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::BalatSrar) => BALAT_SRAR_SVG,
     }
 }
 
@@ -143,6 +144,7 @@ const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 /// The walking enemies, from which their colors are read
 const FLOATING_ENEMY_SVG: &str = include_str!("../assets/sprites/floating_enemy.svg");
 const LAVA_BALL_ENEMY_SVG: &str = include_str!("../assets/sprites/lava_ball_enemy.svg");
+const BALAT_SRAR_SVG: &str = include_str!("../assets/sprites/balat_srar.svg");
 
 /// The `plant_enemy`, from which the colors of plants are read
 const PLANT_ENEMY_SVG: &str = include_str!("../assets/sprites/plant_enemy.svg");
@@ -171,6 +173,12 @@ fn outline_color(group: &str, side: Side) -> Option<Color> {
 /// The color of the outline of a side of a tile, as in the tileset
 #[must_use]
 pub fn tile_color(tile: Tile, side: Side) -> Option<Color> {
+    // A pit_edge block looks the same as a regular ground block
+    let tile = if tile == Tile::PitEdge {
+        Tile::Ground
+    } else {
+        tile
+    };
     let index = tile.atlas_index()?;
     let group = TILESET_SVG
         .split("<g ")
@@ -492,9 +500,11 @@ mod tests {
             tile_color(Tile::Ground, Side::Horizontal),
             Some(light_ground)
         );
-        // A tile without horizontal lines shows its vertical color from every side
-        let pipe = Color::from(Srgba::hex("#00a800").unwrap());
-        assert_eq!(tile_color(Tile::PipeLeft, Side::Horizontal), Some(pipe));
+        // A pit_edge block looks the same as a regular ground block
+        assert_eq!(tile_color(Tile::PitEdge, Side::Vertical), Some(ground));
+        // A tile without vertical lines shows the color of its tile at its sides
+        let lava = Color::from(Srgba::hex("#c02000").unwrap());
+        assert_eq!(tile_color(Tile::Lava, Side::Vertical), Some(lava));
         assert_eq!(tile_color(Tile::Empty, Side::Vertical), None);
     }
 
@@ -539,11 +549,11 @@ mod tests {
     #[test]
     fn sees_along_a_diagonal() {
         let mut level = empty_level();
-        level.set_tile(6, 3, Tile::PipeLeft);
+        level.set_tile(6, 3, Tile::Ground);
         let direction = Vec2::new(1.0, 1.0);
         assert_eq!(
             first_tile_seen(&level, center_of(4, 5), direction, 1000.0).map(|(tile, _)| tile),
-            Some(Tile::PipeLeft)
+            Some(Tile::Ground)
         );
     }
 

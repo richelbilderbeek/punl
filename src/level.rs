@@ -8,22 +8,12 @@
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/power_up_block.svg" alt="power_up_block" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/extra_life_block.svg" alt="extra_life_block" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/extra_life_block.svg" alt="extra_life_block" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pipe_top_left.svg" alt="pipe_top_left" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pipe_top_left.svg" alt="pipe_top_left" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pipe_top_right.svg" alt="pipe_top_right" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pipe_top_right.svg" alt="pipe_top_right" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pipe_left.svg" alt="pipe_left" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pipe_left.svg" alt="pipe_left" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pipe_right.svg" alt="pipe_right" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pipe_right.svg" alt="pipe_right" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/enemy_pipe_top_left.svg" alt="enemy_pipe_top_left" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_top_left.svg" alt="enemy_pipe_top_left" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/enemy_pipe_top_right.svg" alt="enemy_pipe_top_right" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_top_right.svg" alt="enemy_pipe_top_right" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/enemy_pipe_left.svg" alt="enemy_pipe_left" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_left.svg" alt="enemy_pipe_left" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/enemy_pipe_right.svg" alt="enemy_pipe_right" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/enemy_pipe_right.svg" alt="enemy_pipe_right" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/lava.svg" alt="lava" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/lava.svg" alt="lava" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/water.svg" alt="water" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/water.svg" alt="water" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pit_edge.svg" alt="pit_edge" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pit_edge.svg" alt="pit_edge" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/level_maps.svg" alt="The maps of all levels" width="100%">
 
 use std::path::Path;
@@ -37,19 +27,11 @@ pub enum Tile {
     Empty,
     Ground,
     Question,
-    PipeTopLeft,
-    PipeTopRight,
-    PipeLeft,
-    PipeRight,
     PlayerStart,
     WalkEnemy,
     Finish,
     PowerUpBlock,
     ExtraLifeBlock,
-    EnemyPipeTopLeft,
-    EnemyPipeTopRight,
-    EnemyPipeLeft,
-    EnemyPipeRight,
     FloatingEnemy,
     LavaBallEnemy,
     /// A question block that the player triggers by pressing Down on it: its item appears above it
@@ -62,27 +44,29 @@ pub enum Tile {
     HorizontalWalker,
     UpwardsWalker,
     AggressiveWalker,
+    /// Lava, at the bottom of a lower area: the player that touches it dies
+    Lava,
+    /// Water, in a lower area: the player can walk through it
+    Water,
+    /// A ground block at the edge of a lower area: walker enemies turn around at its edge
+    PitEdge,
+    /// A block in the ground, from which a `plant_enemy` comes out
+    PlantEnemy,
+    /// Where a `balat_srar` starts: in the water of a lower area
+    BalatSrar,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 25] = [
+    pub const ALL: [Tile; 22] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
-        Tile::PipeTopLeft,
-        Tile::PipeTopRight,
-        Tile::PipeLeft,
-        Tile::PipeRight,
         Tile::PlayerStart,
         Tile::WalkEnemy,
         Tile::Finish,
         Tile::PowerUpBlock,
         Tile::ExtraLifeBlock,
-        Tile::EnemyPipeTopLeft,
-        Tile::EnemyPipeTopRight,
-        Tile::EnemyPipeLeft,
-        Tile::EnemyPipeRight,
         Tile::FloatingEnemy,
         Tile::LavaBallEnemy,
         Tile::QuestionUp,
@@ -92,6 +76,11 @@ impl Tile {
         Tile::HorizontalWalker,
         Tile::UpwardsWalker,
         Tile::AggressiveWalker,
+        Tile::Lava,
+        Tile::Water,
+        Tile::PitEdge,
+        Tile::PlantEnemy,
+        Tile::BalatSrar,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -123,20 +112,15 @@ impl Tile {
             self,
             Tile::Ground
                 | Tile::Question
-                | Tile::PipeTopLeft
-                | Tile::PipeTopRight
-                | Tile::PipeLeft
-                | Tile::PipeRight
                 | Tile::Finish
                 | Tile::PowerUpBlock
                 | Tile::ExtraLifeBlock
-                | Tile::EnemyPipeTopLeft
-                | Tile::EnemyPipeTopRight
-                | Tile::EnemyPipeLeft
-                | Tile::EnemyPipeRight
                 | Tile::QuestionUp
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
+                | Tile::Lava
+                | Tile::PitEdge
+                | Tile::PlantEnemy
         )
     }
 
@@ -147,19 +131,11 @@ impl Tile {
             Tile::Empty => "empty",
             Tile::Ground => "ground",
             Tile::Question => "question block",
-            Tile::PipeTopLeft => "pipe top left",
-            Tile::PipeTopRight => "pipe top right",
-            Tile::PipeLeft => "pipe left",
-            Tile::PipeRight => "pipe right",
             Tile::PlayerStart => "player start",
             Tile::WalkEnemy => "harmless_walker",
             Tile::Finish => "finish",
             Tile::PowerUpBlock => "power-up block",
             Tile::ExtraLifeBlock => "extra life block",
-            Tile::EnemyPipeTopLeft => "pipe with an enemy top left",
-            Tile::EnemyPipeTopRight => "pipe with an enemy top right",
-            Tile::EnemyPipeLeft => "pipe with an enemy left",
-            Tile::EnemyPipeRight => "pipe with an enemy right",
             Tile::FloatingEnemy => "floating_enemy",
             Tile::LavaBallEnemy => "lava_ball_enemy",
             Tile::QuestionUp => "question_up",
@@ -169,6 +145,11 @@ impl Tile {
             Tile::HorizontalWalker => "horizontal_walker",
             Tile::UpwardsWalker => "upwards_walker",
             Tile::AggressiveWalker => "aggressive_walker",
+            Tile::Lava => "lava",
+            Tile::Water => "water",
+            Tile::PitEdge => "pit_edge",
+            Tile::PlantEnemy => "plant_enemy",
+            Tile::BalatSrar => "balat_srar",
         }
     }
 }
@@ -403,7 +384,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 25);
+        assert_eq!(Tile::ALL.len(), 22);
     }
 
     #[test]
@@ -427,13 +408,16 @@ mod tests {
     fn empty_tile_has_no_image() {
         assert_eq!(Tile::Empty.atlas_index(), None);
         assert_eq!(Tile::Ground.atlas_index(), Some(0));
-        assert_eq!(Tile::WalkEnemy.atlas_index(), Some(7));
+        assert_eq!(Tile::WalkEnemy.atlas_index(), Some(3));
     }
 
     #[test]
     fn blocks_are_solid_and_decorations_are_not() {
         assert!(Tile::Ground.is_solid());
-        assert!(Tile::PipeRight.is_solid());
+        assert!(Tile::PitEdge.is_solid());
+        assert!(Tile::PlantEnemy.is_solid());
+        assert!(Tile::Lava.is_solid());
+        assert!(!Tile::Water.is_solid());
         assert!(!Tile::Empty.is_solid());
         assert!(!Tile::PlayerStart.is_solid());
         assert!(!Tile::WalkEnemy.is_solid());
@@ -471,13 +455,6 @@ mod tests {
         assert_eq!(level.tile(0, -1), Tile::Empty);
         assert_eq!(level.tile(3, 0), Tile::Empty);
         assert_eq!(level.tile(0, 2), Tile::Empty);
-    }
-
-    #[test]
-    fn level_1_is_170_blocks_long_and_has_10_finish_blocks() {
-        let level = Level::load(level_path(1)).unwrap();
-        assert_eq!(level.width(), 170 + 10);
-        assert_eq!(level.height(), 15);
     }
 
     #[test]
@@ -551,38 +528,10 @@ mod tests {
     }
 
     #[test]
-    fn below_the_space_for_the_plant_a_pipe_with_an_enemy_is_an_empty_pipe() {
-        for number in 1..=LEVEL_COUNT {
-            let level = Level::load(level_path(number)).unwrap();
-            for (column, row) in level.find(Tile::EnemyPipeTopLeft) {
-                let (column, row) = (column as i32, row as i32);
-                assert_eq!(level.tile(column, row + 1), Tile::EnemyPipeLeft);
-                assert_eq!(level.tile(column + 1, row + 1), Tile::EnemyPipeRight);
-                assert_ne!(level.tile(column, row + 2), Tile::EnemyPipeLeft);
-                assert_ne!(level.tile(column + 1, row + 2), Tile::EnemyPipeRight);
-            }
-        }
-    }
-
-    #[test]
-    fn level_1_ends_with_10_white_finish_blocks() {
-        let level = Level::load(level_path(1)).unwrap();
-        assert_eq!(level.width(), 180);
-        for column in 170..180 {
-            assert_eq!(level.tile(column, 13), Tile::Finish);
-        }
-        assert_ne!(level.tile(169, 13), Tile::Finish);
+    fn finish_and_question_blocks_are_solid() {
         assert!(Tile::Finish.is_solid());
         assert!(Tile::PowerUpBlock.is_solid());
         assert!(Tile::ExtraLifeBlock.is_solid());
-        for tile in [
-            Tile::EnemyPipeTopLeft,
-            Tile::EnemyPipeTopRight,
-            Tile::EnemyPipeLeft,
-            Tile::EnemyPipeRight,
-        ] {
-            assert!(tile.is_solid());
-        }
         assert_eq!(Tile::Finish.name(), "finish");
     }
 
@@ -620,46 +569,56 @@ mod tests {
         reached
     }
 
-    /// Tests R11.3: Every level ends with a row of 10 white finish blocks at the right,
+    /// The row of the top of the ground in a column, not counting lava and water
+    fn ground_top(level: &Level, column: i32) -> i32 {
+        (0..level.height() as i32)
+            .find(|&row| {
+                matches!(
+                    level.tile(column, row),
+                    Tile::Ground
+                        | Tile::PitEdge
+                        | Tile::PlantEnemy
+                        | Tile::QuestionUp
+                        | Tile::PowerUpBlockUp
+                        | Tile::ExtraLifeBlockUp
+                )
+            })
+            .unwrap()
+    }
+
+    /// Tests R11.2: All levels are made by the script `scripts/create_levels.py`.
+    /// All levels are 200 blocks wide
     #[test]
-    fn every_level_ends_with_10_finish_blocks_the_player_can_reach() {
+    fn all_levels_are_200_blocks_wide() {
+        assert!(std::path::Path::new("scripts/create_levels.py").exists());
+        for number in 1..=LEVEL_COUNT {
+            assert_eq!(Level::load(level_path(number)).unwrap().width(), 200);
+        }
+    }
+
+    /// Tests R11.3: Every level ends with a vertical wall of white finish blocks, at the right
+    #[test]
+    fn every_level_ends_with_a_wall_of_finish_blocks_the_player_can_reach() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             assert_eq!(level.find(Tile::PlayerStart).len(), 1, "level {number}");
-            let width = level.width() as i32;
-            let finish = level.find(Tile::Finish);
-            let columns: std::collections::HashSet<usize> =
-                finish.iter().map(|&(column, _)| column).collect();
-            assert_eq!(columns.len(), 10, "level {number}");
-            for (column, _) in &finish {
-                assert!(*column as i32 >= width - 10, "level {number}");
+            let last = level.width() as i32 - 1;
+            // A wall from the top of the level down to the ground
+            for row in 0..ground_top(&level, last) {
+                assert_eq!(level.tile(last, row), Tile::Finish, "level {number}");
             }
+            let finish = level.find(Tile::Finish);
+            let first = finish.iter().map(|&(column, _)| column).min().unwrap() as i32;
+            // The player can walk up to the wall
             let reached = reachable(&level);
             assert!(
-                finish
-                    .iter()
-                    .any(|&(column, row)| reached.contains(&(column as i32, row as i32 - 1))),
+                reached.contains(&(first - 1, ground_top(&level, first - 1) - 1)),
                 "The finish of level {number} cannot be reached"
             );
         }
     }
 
-    #[test]
-    fn level_1_has_no_pipes_with_an_enemy_and_level_2_has() {
-        let level_1 = Level::load(level_path(1)).unwrap();
-        assert_eq!(
-            level_1.find(Tile::EnemyPipeTopLeft),
-            [] as [(usize, usize); 0]
-        );
-        assert_ne!(level_1.find(Tile::PipeTopLeft), [] as [(usize, usize); 0]);
-        let level_2 = Level::load(level_path(2)).unwrap();
-        assert_ne!(
-            level_2.find(Tile::EnemyPipeTopLeft),
-            [] as [(usize, usize); 0]
-        );
-    }
-
-    /// Tests R9.4: There are 8 enemies, of which some are based on the enemies of a famous platform game.
+    /// Tests R9.4: There are 9 enemies, of which some are based on the enemies of a famous platform game.
     /// There is no `shell_enemy`, `beetle_enemy`, `flying_shell_enemy`, `hammer_enemy`,
     /// `bullet_enemy` (nor its cannon blocks), `fire_bar_enemy`, `spike_enemy`, `fish_enemy`
     /// `cloud_enemy` or `boss_enemy`
@@ -669,7 +628,7 @@ mod tests {
         // The plant_enemy is no EnemyKind
         assert_eq!(
             crate::enemies::EnemyKind::ALL.len() + crate::walkers::WalkerKind::ALL.len() + 1,
-            8
+            9
         );
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         for name in [
@@ -733,12 +692,13 @@ mod tests {
     }
 
     /// The types of enemies, in the order that the levels introduce these.
-    /// A `plant_enemy` is in a pipe with an enemy
-    const ENEMY_ORDER: [Tile; 8] = [
+    /// A `plant_enemy` is in its block in the ground
+    const ENEMY_ORDER: [Tile; 9] = [
         Tile::WalkEnemy,
-        Tile::EnemyPipeTopLeft,
+        Tile::PlantEnemy,
         Tile::ForwardWalker,
         Tile::LavaBallEnemy,
+        Tile::BalatSrar,
         Tile::HorizontalWalker,
         Tile::FloatingEnemy,
         Tile::UpwardsWalker,
@@ -833,6 +793,18 @@ mod tests {
     /// There are no floating blocks
     fn check_floating_blocks(level: &Level, name: &str) {
         assert_eq!(floating_blocks(level), [] as [(i32, i32); 0], "{name}");
+    }
+
+    /// Tests R2.16: The game is a true 2D platform game, which means that there is no hidden
+    /// third dimension that keeps (e.g. floating) blocks in place
+    #[test]
+    fn there_is_no_hidden_third_dimension() {
+        let levels = (1..=LEVEL_COUNT)
+            .map(level_path)
+            .chain(MENU_LEVELS.iter().map(|name| menu_level_path(name)));
+        for path in levels {
+            check_floating_blocks(&Level::load(&path).unwrap(), &path);
+        }
     }
 
     /// Tests R11.7: Levels never have free-floating ceilings, nor blocks that float in the air
@@ -982,14 +954,103 @@ mod tests {
         assert!(!tileset.contains(r#"id="hard_block""#));
     }
 
-    /// Tests R11.9: The left side of a gap is never higher than its right side
+    /// Tests R11.9: There are no gaps: the ground is connected from the start to the end of a level
     #[test]
-    fn the_left_side_of_a_gap_is_never_higher_than_its_right_side() {
+    fn there_are_no_gaps() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
-            let gaps = check_gaps(&level, &format!("level {number}"));
-            assert!(gaps > 0 || number > 1, "level {number}");
+            assert_eq!(check_gaps(&level, &format!("level {number}")), 0);
+            let bottom = level.height() as i32 - 1;
+            for column in 0..level.width() as i32 {
+                assert!(level.tile(column, bottom).is_solid(), "level {number}");
+            }
         }
+    }
+
+    /// Tests R11.11: The levels show that the center of the continent is higher than its edges
+    #[test]
+    fn levels_go_up_to_the_center_of_the_continent_and_down_from_it() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let (start, _) = level.find(Tile::PlayerStart)[0];
+            let finish = level.find(Tile::Finish);
+            let first = finish.iter().map(|&(column, _)| column).min().unwrap() as i32;
+            // A larger row is lower
+            let rise = ground_top(&level, start as i32) - ground_top(&level, first - 1);
+            match number {
+                1..=4 => assert!(rise >= 5, "level {number}"),
+                5 => assert_eq!(rise, 0, "level {number}"),
+                _ => assert!(rise <= -5, "level {number}"),
+            }
+        }
+    }
+
+    /// Tests R7.3: Instead of pits, a level has lower areas: two blocks deeper than the ground
+    /// around it, with lava at their bottom
+    #[test]
+    fn lower_areas_have_lava_at_their_bottom() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let lava = level.find(Tile::Lava);
+            assert_ne!(lava, [] as [(usize, usize); 0], "level {number}");
+            for (column, row) in lava {
+                let (column, row) = (column as i32, row as i32);
+                // On the ground, with nothing above it
+                assert!(level.tile(column, row + 1).is_solid(), "level {number}");
+                assert!(!level.tile(column, row - 1).is_solid(), "level {number}");
+            }
+        }
+    }
+
+    /// Tests R7.4: Some lower areas hold water instead of lava. The player can walk through water
+    #[test]
+    fn some_lower_areas_hold_water() {
+        assert!(!Tile::Water.is_solid());
+        let level = Level::load(level_path(5)).unwrap();
+        let water = level.find(Tile::Water);
+        assert_ne!(water, [] as [(usize, usize); 0]);
+        for (column, row) in water {
+            let (column, row) = (column as i32, row as i32);
+            assert!(
+                level.tile(column, row + 1).is_solid()
+                    || level.tile(column, row + 1) == Tile::Water
+            );
+        }
+    }
+
+    /// Tests R7.5: The ground blocks at the edges of a lower area are `pit_edge` blocks
+    #[test]
+    fn the_edges_of_lower_areas_are_pit_edge_blocks() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            for (column, row) in level.find(Tile::PitEdge) {
+                let (column, row) = (column as i32, row as i32);
+                let lower = |tile: Tile| !tile.is_solid();
+                assert!(
+                    lower(level.tile(column - 1, row)) || lower(level.tile(column + 1, row)),
+                    "level {number}"
+                );
+            }
+            for (column, row) in level.find(Tile::Lava) {
+                let (column, row) = (column as i32, row as i32 - 1);
+                // The edges of the lower area, at the height of the ground around it
+                let mut left = column;
+                while level.tile(left, row) == Tile::Empty
+                    || level.tile(left, row) == Tile::LavaBallEnemy
+                {
+                    left -= 1;
+                }
+                assert_eq!(level.tile(left, row), Tile::PitEdge, "level {number}");
+            }
+        }
+        // It looks the same as a regular ground block
+        let mut level = Level::new(3, 2);
+        level.set_tile(0, 1, Tile::Ground);
+        level.set_tile(1, 1, Tile::PitEdge);
+        assert_eq!(
+            crate::assets::atlas_index_at(&level, 1, 1),
+            crate::assets::ground_edges(&level, 1, 1).atlas_index()
+        );
     }
 
     /// The left side of every gap is not higher than its right side.

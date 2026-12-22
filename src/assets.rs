@@ -18,10 +18,11 @@ pub struct GameAssets {
     pub walkers: Vec<Handle<Image>>,
     /// The extra life item
     pub extra_life: Handle<Image>,
-    /// The `plant_enemy`, that lives in a pipe with an enemy
+    /// The `plant_enemy`, that lives in its block in the ground
     pub plant_enemy: Handle<Image>,
     pub floating_enemy: Handle<Image>,
     pub lava_ball_enemy: Handle<Image>,
+    pub balat_srar: Handle<Image>,
     /// What enemies throw
     /// The sad music on the 'Game Over' screen
     pub game_over_music: Handle<AudioSource>,
@@ -215,6 +216,7 @@ pub fn load_assets(
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
         floating_enemy: asset_server.load("sprites/floating_enemy.svg"),
         lava_ball_enemy: asset_server.load("sprites/lava_ball_enemy.svg"),
+        balat_srar: asset_server.load("sprites/balat_srar.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
         player_2_frames: track_frames(2, &mut images),
@@ -280,7 +282,13 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
         // A question block in the ground is part of the ground
         matches!(
             level.tile(column, row),
-            Tile::Ground | Tile::QuestionUp | Tile::PowerUpBlockUp | Tile::ExtraLifeBlockUp
+            Tile::Ground
+                | Tile::QuestionUp
+                | Tile::PowerUpBlockUp
+                | Tile::ExtraLifeBlockUp
+                | Tile::PitEdge
+                | Tile::PlantEnemy
+                | Tile::Lava
         )
     };
     GroundEdges {
@@ -295,7 +303,9 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
 #[must_use]
 pub fn visibility_at(level: &Level, column: i32, row: i32) -> Visibility {
     let tile = level.tile(column, row);
-    if tile == Tile::Ground && ground_edges(level, column, row) == GroundEdges::default() {
+    if matches!(tile, Tile::Ground | Tile::PitEdge)
+        && ground_edges(level, column, row) == GroundEdges::default()
+    {
         Visibility::Hidden
     } else {
         tile_visibility(tile)
@@ -306,7 +316,8 @@ pub fn visibility_at(level: &Level, column: i32, row: i32) -> Visibility {
 #[must_use]
 pub fn atlas_index_at(level: &Level, column: i32, row: i32) -> usize {
     let tile = level.tile(column, row);
-    if tile == Tile::Ground {
+    // A pit_edge block looks the same as a regular ground block
+    if matches!(tile, Tile::Ground | Tile::PitEdge) {
         ground_edges(level, column, row).atlas_index()
     } else {
         tile.atlas_index().unwrap_or(0)
@@ -520,32 +531,12 @@ mod tests {
     #[test]
     fn horizontal_outlines_of_blocks_are_lighter() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        for id in [
-            "ground",
-            "question",
-            "pipe_top_left",
-            "pipe_top_right",
-            "finish",
-        ] {
+        for id in ["ground", "question", "finish", "pit_edge"] {
             let group = tile_group(&svg, id);
             let strokes = attribute_values(&group, "stroke");
             let (vertical, horizontal) = (&strokes[0], &strokes[1]);
             assert!(group.contains(r#"class="horizontal""#), "{id}");
             assert!(brightness(horizontal) > brightness(vertical), "{id}");
-        }
-    }
-
-    /// Tests R7.5: The lower vertical part of a pipe is a bit darker than its upper part
-    #[test]
-    fn lower_part_of_a_pipe_is_darker() {
-        let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        for (top, lower) in [
-            ("pipe_top_left", "pipe_left"),
-            ("pipe_top_right", "pipe_right"),
-        ] {
-            let top_color = attribute_values(&tile_group(&svg, top), "stroke")[0].clone();
-            let lower_color = attribute_values(&tile_group(&svg, lower), "stroke")[0].clone();
-            assert!(brightness(&lower_color) < brightness(&top_color), "{lower}");
         }
     }
 
@@ -944,22 +935,6 @@ mod tests {
             .collect()
     }
 
-    /// Tests R7.3: There are two kinds of pipes: empty pipes and pipes with an enemy
-    #[test]
-    fn a_pipe_with_an_enemy_has_a_hole_in_the_middle_for_the_plant_enemy() {
-        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        // The top line of the pipe, at y = 1, ends left of the hole and starts right of it
-        let left_end = horizontal_lines(&tileset, "enemy_pipe_top_left")[0].1;
-        let right_start = 16.0 + horizontal_lines(&tileset, "enemy_pipe_top_right")[0].0;
-        let plant = std::fs::read_to_string("assets/sprites/plant_enemy.svg").unwrap();
-        let plant_width: f32 = attribute_values(&plant, "width")[0].parse().unwrap();
-        // The pipe's lines are 1.5 pixels wide
-        assert!(right_start - left_end - 1.5 >= plant_width);
-        assert_eq!(f32::midpoint(left_end, right_start), 16.0);
-        // The pipe without an enemy has no hole
-        assert!(horizontal_lines(&tileset, "pipe_top_left")[0].1 >= 16.0);
-    }
-
     /// The vertical lines of a tile, as (x, top, bottom)
     fn vertical_lines(tileset: &str, id: &str) -> Vec<(f32, f32, f32)> {
         let group = tile_group(tileset, id);
@@ -989,42 +964,6 @@ mod tests {
                 )
             })
             .collect()
-    }
-
-    /// Tests R7.4: Below the hole, a pipe with an enemy has a space for the `plant_enemy`, as deep as the plant
-    #[test]
-    fn a_pipe_with_an_enemy_has_a_space_for_the_plant_enemy() {
-        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        let left_end = horizontal_lines(&tileset, "enemy_pipe_top_left")[0].1;
-        let right_start = horizontal_lines(&tileset, "enemy_pipe_top_right")[0].0;
-        // The sides of the space go down from the sides of the hole, through the top tiles
-        assert!(vertical_lines(&tileset, "enemy_pipe_top_left").contains(&(left_end, 1.0, 16.0)));
-        assert!(vertical_lines(&tileset, "enemy_pipe_top_right").contains(&(
-            right_start,
-            1.0,
-            16.0
-        )));
-        // Below the top tiles, the sides go on until the bottom of the space
-        let depth = crate::plant_enemy::PLANT_HEIGHT + crate::plant_enemy::PLANT_SINK - 16.0;
-        let left = vertical_lines(&tileset, "enemy_pipe_left");
-        let side = left.iter().find(|line| line.0 == left_end).unwrap();
-        assert_eq!(side.1, 0.0);
-        assert!(side.2 > depth);
-        let right = vertical_lines(&tileset, "enemy_pipe_right");
-        assert!(
-            right
-                .iter()
-                .any(|line| line.0 == right_start && line.2 == side.2)
-        );
-        // The bottom of the space is a horizontal line, from side to side
-        assert_eq!(
-            horizontal_lines(&tileset, "enemy_pipe_left"),
-            vec![(left_end, 16.0)]
-        );
-        assert_eq!(
-            horizontal_lines(&tileset, "enemy_pipe_right"),
-            vec![(0.0, right_start)]
-        );
     }
 
     /// The ids of the tiles of a tileset, in order

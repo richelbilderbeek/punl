@@ -48,6 +48,8 @@ The requirements of these requirements.
 - [x] R2.14: The game runs without warnings
 - [x] R2.15: The code follows the style of the Clippy linter, in the pedantic setting.
   A CI script checks this
+- [x] R2.16: The game is a true 2D platform game, which means that there is no hidden
+  third dimension that keeps (e.g. floating) blocks in place
 
 ## 3. Controls
 
@@ -152,20 +154,17 @@ The requirements of these requirements.
       the rest of it is in the ground, hidden from the 2D view.
       It always has a regular ground block at its left and at its right
 
-### Pipes
+### Lower areas: lava, water and their edges
 
-![pipe_top_left](sprites/tiles/pipe_top_left.svg){ width="48" } ![pipe_top_left](sprites/design_tiles/pipe_top_left.svg){ width="48" } ![pipe_top_right](sprites/tiles/pipe_top_right.svg){ width="48" } ![pipe_top_right](sprites/design_tiles/pipe_top_right.svg){ width="48" } ![pipe_left](sprites/tiles/pipe_left.svg){ width="48" } ![pipe_left](sprites/design_tiles/pipe_left.svg){ width="48" } ![pipe_right](sprites/tiles/pipe_right.svg){ width="48" } ![pipe_right](sprites/design_tiles/pipe_right.svg){ width="48" } ![enemy_pipe_top_left](sprites/tiles/enemy_pipe_top_left.svg){ width="48" } ![enemy_pipe_top_left](sprites/design_tiles/enemy_pipe_top_left.svg){ width="48" } ![enemy_pipe_top_right](sprites/tiles/enemy_pipe_top_right.svg){ width="48" } ![enemy_pipe_top_right](sprites/design_tiles/enemy_pipe_top_right.svg){ width="48" } ![enemy_pipe_left](sprites/tiles/enemy_pipe_left.svg){ width="48" } ![enemy_pipe_left](sprites/design_tiles/enemy_pipe_left.svg){ width="48" } ![enemy_pipe_right](sprites/tiles/enemy_pipe_right.svg){ width="48" } ![enemy_pipe_right](sprites/design_tiles/enemy_pipe_right.svg){ width="48" }
+![lava](sprites/tiles/lava.svg){ width="48" } ![lava](sprites/design_tiles/lava.svg){ width="48" } ![water](sprites/tiles/water.svg){ width="48" } ![water](sprites/design_tiles/water.svg){ width="48" } ![pit_edge](sprites/tiles/pit_edge.svg){ width="48" } ![pit_edge](sprites/design_tiles/pit_edge.svg){ width="48" }
 
-- [x] R7.3: There are two kinds of pipes: empty pipes and pipes with an enemy.
-  A pipe with an enemy is made of four tiles, together the same pipe,
-  with a hole in the middle of its top, big enough for a plant_enemy without overlap.
-  Pipes with an enemy are used in the same places as in a famous platform game:
-  not in level 1, and from level 2 on
-- [x] R7.4: Below the hole, a pipe with an enemy has a space for the plant_enemy, as deep as the plant:
-  two vertical lines down from the sides of the hole, and a horizontal line at the bottom,
-  in the colors of the pipe. The space is in the top tiles of the pipe
-  and in the tiles just below these. Below the space, the pipe is an empty pipe
-- [x] R7.5: The lower vertical part of a pipe is a bit darker than its upper part
+- [x] R7.3: Instead of pits, a level has lower areas: two blocks deeper than the ground around it,
+  with lava at their bottom. The player that touches lava dies
+- [x] R7.4: Some lower areas hold water instead of lava. The player can walk through water
+- [x] R7.5: The ground blocks at the edges of a lower area are `pit_edge` blocks:
+  these look the same as regular ground blocks, but a walker enemy turns around
+  at the edge of a `pit_edge` block, instead of walking into the lower area.
+  Walker enemies do walk down stairs
 
 ### Ground
 
@@ -210,7 +209,7 @@ The requirements of these requirements.
 - [x] R9.3: The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
   counter-clockwise when it goes left
-- [x] R9.4: There are 8 enemies, of which some are based on the enemies of a famous platform game.
+- [x] R9.4: There are 9 enemies, of which some are based on the enemies of a famous platform game.
   There is no shell_enemy, beetle_enemy, flying_shell_enemy, hammer_enemy,
   bullet_enemy (nor its cannon blocks), fire_bar_enemy, spike_enemy, fish_enemy, cloud_enemy or boss_enemy.
   All are in the levels, in the same kinds of places as in a famous platform game,
@@ -220,13 +219,13 @@ The requirements of these requirements.
     - [x] R9.5.1: an enemy that bumps into a power-up bounces back
 - [x] R9.6: Each level introduces one new type of enemy.
   For example, level 1 introduces the harmless_walker, level 2 introduces the plant_enemy, etc.
-  The order is: harmless_walker, plant_enemy, forward_walker, lava_ball_enemy, horizontal_walker,
-  floating_enemy, upwards_walker and aggressive_walker.
+  The order is: harmless_walker, plant_enemy, forward_walker, lava_ball_enemy, balat_srar,
+  horizontal_walker, floating_enemy, upwards_walker and aggressive_walker.
   A level has no enemies of a type that a later level introduces.
-  A plant_enemy is in a pipe with an enemy
+  A plant_enemy is in its block in the ground
 - [x] R9.7: In each level, at least 1 in 3 enemies is of the newly introduced type
 - [x] R9.8: In the levels that cannot introduce a new type of enemy anymore
-  (level 9 and higher, as there are only 8 types of enemies), use random amounts of each enemy
+  (level 10 and higher, as there are only 9 types of enemies), use random amounts of each enemy
   that may be in that level
 - [x] R9.9: The number of enemies goes up by 5 per level: level 1 has 20 enemies, level 2 has 25 enemies, etc.
 - [x] R9.10: The requirements and the documentation of the code show which enemies are introduced
@@ -242,18 +241,11 @@ Table 1: which enemies are introduced at which level
 | 2 | [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
 | 3 | [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
 | 4 | [Lava ball enemy](sprites/lava_ball_enemy.svg) | [<img src="sprites/lava_ball_enemy.svg" alt="lava_ball_enemy" width="48">](sprites/lava_ball_enemy.svg) |
-| 5 | [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
-| 6 | [Floating enemy](sprites/floating_enemy.svg) | [<img src="sprites/floating_enemy.svg" alt="floating_enemy" width="48">](sprites/floating_enemy.svg) |
-| 7 | [Upwards walker](sprites/upwards_walker.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) |
-| 8 | [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
-| 9 |  |  |
-| 10 |  |  |
-| 11 |  |  |
-| 12 |  |  |
-| 13 |  |  |
-| 14 |  |  |
-| 15 |  |  |
-| 16 |  |  |
+| 5 | [Balat srar](sprites/balat_srar.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) |
+| 6 | [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
+| 7 | [Floating enemy](sprites/floating_enemy.svg) | [<img src="sprites/floating_enemy.svg" alt="floating_enemy" width="48">](sprites/floating_enemy.svg) |
+| 8 | [Upwards walker](sprites/upwards_walker.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) |
+| 9 | [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
 
 ### Walker enemies
 
@@ -284,10 +276,19 @@ Table 1: which enemies are introduced at which level
 
 ![plant_enemy](sprites/plant_enemy.svg){ width="48" }
 
-- [x] R9.13: a plant_enemy is always visible, also when it hides in its pipe
-- [x] R9.14: a plant_enemy lives in a pipe with an enemy. It hides in its pipe for 2 seconds,
-  rises out of it in 1 second, stays up for 1 second, then goes back.
-  It does not come out while the player is next to or on its pipe.
+- [x] R9.13: a plant_enemy is always visible, also when it hides in the ground
+- [x] R9.14: a plant_enemy lives in a `plant_enemy` block in the ground,
+  between two regular ground blocks. There are no pipes.
+  It hides in the ground for 2 seconds, rises out of it in 1 second, stays up for 1 second,
+  then goes back. It does not come out while the player is next to or on its block.
+  It cannot be jumped on
+
+### balat_srar
+
+![balat_srar](sprites/balat_srar.svg){ width="48" }
+
+- [x] R9.18: a balat_srar floats in the water of a lower area, bobbing up and down.
+  It looks like a long leaf, two blocks high and one block wide, with a curl at its bottom.
   It cannot be jumped on
 
 ### floating_enemy
@@ -309,10 +310,9 @@ Table 1: which enemies are introduced at which level
 
 ![lava_ball_enemy](sprites/lava_ball_enemy.svg){ width="48" }
 
-- [x] R9.16: a lava_ball_enemy jumps out of a pit in a city, and falls back.
+- [x] R9.16: a lava_ball_enemy jumps out of the lava of a lower area, and falls back.
   It cannot be jumped on or killed
-    - [x] R9.16.1: a lava_ball_enemy is always visible: between jumps, it waits
-      three blocks under the main ground
+    - [x] R9.16.1: a lava_ball_enemy is always visible: between jumps, it waits in the lava
 
 ## 10. Screens
 
@@ -325,7 +325,7 @@ The rules for all screens, then the rules for each screen.
   except that the character is invisible and flies.
   Each menu screen has its own level, that matches its size,
   with at least one enemy that moves, so that the Ardean View changes.
-  The level of the 'Controls' screen has a pipe with a plant_enemy in the bottom right corner.
+  The level of the 'Controls' screen has a plant_enemy in the ground.
   As in the game, the 2D view is only shown in debug mode.
   The menu screens have no enemies outside their level: the Ardean View shows the enemies
   of the level only
@@ -440,13 +440,10 @@ The maps of all levels, from level 1 at the top:
 ![The maps of all levels](sprites/level_maps.svg){ width="100%" }
 
 - [x] R11.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
-- [x] R11.2: All levels are made by the script `scripts/create_levels.py`, level 1 too.
-  Level 1 is an original level, not inspired by level 1-1 of a famous platform game:
-  an easy walk out of the city of Vanizla, with only walk_enemies.
-  Levels 2 to 16 are recreated by the kind and length of their level
-  in a famous platform game. For levels that have two parts, only the bigger part is used.
-- [x] R11.3: Every level ends with a row of 10 white finish blocks at the right,
-  that the player can reach
+- [x] R11.2: All levels are made by the script `scripts/create_levels.py`.
+  All levels are 200 blocks wide
+- [x] R11.3: Every level ends with a vertical wall of white finish blocks, at the right.
+  The player that touches the wall from the side clears the level
 - [x] R11.4: The levels are stored in Tiled maps, read with the
   [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
 - [x] R11.5: In level design, with Tiled, the tiles show what they will be in the game:
@@ -459,12 +456,17 @@ The maps of all levels, from level 1 at the top:
   every block is connected to the bottom of the level by other blocks
 - [x] R11.8: Each level has at least 6 Cross power-ups and 1 extra life,
   in question blocks of the second kind, in its ground
-- [x] R11.9: The left side of a gap is never higher than its right side,
-  so that players can see the gaps. A gap is a stretch of columns without any blocks
+- [x] R11.9: There are no gaps: the ground is connected from the start to the end of a level.
+  Instead of pits, there are lower areas
+- [x] R11.11: The levels show that the center of the continent is higher than its edges.
+  In the first half of the levels (levels 1 to 4), a level goes up:
+  the ground where the player starts is at least 5 blocks lower than the ground at the finish.
+  In the last half of the levels (levels 6 to 9), a level goes down:
+  the ground where the player starts is at least 5 blocks higher than the ground at the finish.
+  Level 5 is in the middle, in the highest region, Dahl Radam
 - [x] R11.10: The levels used as menu backgrounds follow the same principles of level design
   as the other levels: no brick blocks and no hard blocks, no floating blocks,
-  question blocks of the second kind in the ground,
-  and gaps that are never higher at their left side
+  question blocks of the second kind in the ground, and no gaps
     - [x] R11.10.1: like all regular levels, the levels behind the menu screens have no ceiling
 
 ## 12. Music and sound

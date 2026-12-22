@@ -291,6 +291,7 @@ ENEMY_SOUNDS = {
     "horizontal_walker": (300, "saw", [0, -7, 0], 0.3, 0.0, 0.0),
     "upwards_walker": (350, "triangle", [0, 12], 0.2, 0.0, 0.3),
     "plant_enemy": (330, "triangle", [0, 0, 0], 0.3, 0.0, 0.0),
+    "balat_srar": (180, "triangle", [0, 3, 7, 3], 0.6, 0.03, 0.0),
     "aggressive_walker": (900, "square", [0], 0.12, 0.0, -0.5),
     "floating_enemy": (260, "triangle", [0, -3, -6], 0.35, 0.05, 0.0),
     "lava_ball_enemy": (200, "noise", [0, 5], 0.3, 0.0, 1.0),

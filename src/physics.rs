@@ -194,7 +194,45 @@ pub fn contact(player: &Body, enemy: &Body) -> Contact {
 
 /// Move a walking enemy: it turns around when it walks into a wall
 pub fn walk_step(body: &mut Body, direction: &mut f32, level: &Level, delta_seconds: f32) {
+    let before = *body;
+    let front = |body: &Body, direction: f32| {
+        tile_below(
+            level,
+            body.position.x + direction * (body.size.x / 2.0 - 0.5),
+            body.position.y - body.size.y / 2.0,
+        )
+    };
+    let was_on_edge = front(&before, *direction) == crate::level::Tile::PitEdge;
+    let moving = *direction;
     walk_step_at(body, direction, WALK_ENEMY_SPEED, level, delta_seconds);
+    // A walker turns around at the edge of a pit_edge block, instead of walking off it
+    if was_on_edge && !front(body, moving).is_solid() {
+        body.position.x = before.position.x;
+        body.velocity.x = 0.0;
+        *direction = -moving;
+    }
+}
+
+/// Does a body touch a tile of a kind: overlap it, or stand next to it, on it or under it?
+#[must_use]
+pub fn touches_tile(level: &Level, body: &Body, kind: crate::level::Tile) -> bool {
+    let half = body.size / 2.0 + Vec2::splat(0.5);
+    let height = level.height() as i32;
+    let first_column = ((body.position.x - half.x) / TILE_SIZE).floor() as i32;
+    let last_column = ((body.position.x + half.x) / TILE_SIZE).floor() as i32;
+    let first_row = ((body.position.y - half.y) / TILE_SIZE).floor() as i32;
+    let last_row = ((body.position.y + half.y) / TILE_SIZE).floor() as i32;
+    (first_column..=last_column).any(|column| {
+        (first_row..=last_row).any(|world_row| level.tile(column, height - 1 - world_row) == kind)
+    })
+}
+
+/// The tile just below a point, such as the bottom of a body
+#[must_use]
+pub fn tile_below(level: &Level, x: f32, y: f32) -> crate::level::Tile {
+    let column = (x / TILE_SIZE).floor() as i32;
+    let world_row = ((y - 0.5) / TILE_SIZE).floor() as i32;
+    level.tile(column, level.height() as i32 - 1 - world_row)
 }
 
 /// Move something that walks at a speed: it turns around when it walks into a wall
@@ -421,7 +459,7 @@ mod tests {
     #[test]
     fn walker_turns_around_at_a_wall() {
         let mut level = floor_level();
-        level.set_tile(1, 3, Tile::PipeLeft);
+        level.set_tile(1, 3, Tile::Ground);
         let mut body = player_at(40.0, 24.0);
         let mut direction = -1.0;
         for _ in 0..120 {

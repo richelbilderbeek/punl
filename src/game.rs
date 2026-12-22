@@ -20,8 +20,8 @@ use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path, menu_level_p
 use crate::level_start::go_to_level_of;
 use crate::music::Music;
 use crate::physics::{
-    BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, apply_controls, contact, stands_on, step,
-    tile_center, walk_step, walk_step_at,
+    BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, apply_controls, contact, step, tile_center,
+    walk_step, walk_step_at,
 };
 use crate::plant_enemy::{PLANT_HEIGHT, PLANT_SHY_DISTANCE, PLANT_WIDTH, PlantEnemy, plants_in};
 use crate::players::Players;
@@ -493,14 +493,19 @@ pub fn spawn_level(
             .entity(enemy)
             .try_insert((ChildOf(regular_view), DespawnOnExit(state)));
     }
-    // The tiles of enemies are gone
+    // The tiles of enemies are gone: a balat_srar was in water
     for kind in EnemyKind::ALL {
+        let left = if kind == EnemyKind::BalatSrar {
+            Tile::Water
+        } else {
+            Tile::Empty
+        };
         for (column, row) in level.find(kind.tile()) {
-            level.set_tile(column, row, Tile::Empty);
+            level.set_tile(column, row, left);
         }
     }
-    for (x, pipe_top) in plants_in(&level) {
-        let plant = PlantEnemy::new(pipe_top);
+    for (x, block_top) in plants_in(&level) {
+        let plant = PlantEnemy::new(block_top);
         let center = plant.center(x);
         commands.spawn((
             DespawnOnExit(state),
@@ -888,15 +893,22 @@ fn hurt_players(
 }
 
 /// The player dies when falling down, into a pit or off the level
-fn check_fall(mut commands: Commands, players: Query<&Body, With<Player>>) {
+fn check_fall(
+    mut commands: Commands,
+    level: Res<CurrentLevel>,
+    players: Query<&Body, With<Player>>,
+) {
     for body in &players {
-        if body.position.y < DEATH_HEIGHT {
+        // Falling out of the level, or touching lava, kills the player
+        if body.position.y < DEATH_HEIGHT
+            || crate::physics::touches_tile(&level.0, body, Tile::Lava)
+        {
             commands.insert_resource(Death::new());
         }
     }
 }
 
-/// The level is cleared when the player stands on a finish block.
+/// The level is cleared when the player touches a finish block.
 /// F4 skips to the next level directly
 fn check_finish(
     mut commands: Commands,
@@ -917,8 +929,8 @@ fn check_finish(
         );
         return;
     }
-    for (body, player) in &players {
-        if player.on_ground && stands_on(&level.0, body, Tile::Finish) {
+    for (body, _) in &players {
+        if crate::physics::touches_tile(&level.0, body, Tile::Finish) {
             commands.insert_resource(LevelCleared::new());
         }
     }
@@ -1427,7 +1439,7 @@ mod tests {
         go_to(&mut app, AppState::Playing);
         assert_eq!(count::<Player>(&mut app), 1);
         assert!(count::<WalkEnemy>(&mut app) > 10);
-        assert_eq!(count::<TileCell>(&mut app), 180 * 15);
+        assert_eq!(count::<TileCell>(&mut app), 200 * 15);
     }
 
     /// Tests R2.9: There is no score: it is not relevant to this game
@@ -1592,7 +1604,7 @@ mod tests {
     fn cross_moves_right_and_turns_around_at_a_wall() {
         let mut level = small_level();
         level.set_tile(20, 12, Tile::Empty);
-        level.set_tile(14, 12, Tile::PipeLeft);
+        level.set_tile(14, 12, Tile::Ground);
         let mut app = play(&level);
         add_cross(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         app.update();
@@ -1660,10 +1672,7 @@ mod tests {
     /// A small level with a pipe with an enemy at columns 10 and 11
     fn level_with_a_plant() -> Level {
         let mut level = small_level();
-        level.set_tile(10, 11, Tile::EnemyPipeTopLeft);
-        level.set_tile(11, 11, Tile::EnemyPipeTopRight);
-        level.set_tile(10, 12, Tile::EnemyPipeLeft);
-        level.set_tile(11, 12, Tile::EnemyPipeRight);
+        level.set_tile(10, 13, Tile::PlantEnemy);
         level
     }
 
@@ -1715,7 +1724,7 @@ mod tests {
     fn a_plant_does_not_come_out_when_the_player_is_on_its_pipe() {
         let mut app = play(&level_with_a_plant());
         let mut body = player_body(&mut app);
-        body.position = Vec2::new(11.0 * TILE_SIZE, 4.5 * TILE_SIZE);
+        body.position = Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE);
         set_player_body(&mut app, body);
         for _ in 0..((crate::plant_enemy::PLANT_HIDDEN_SECONDS / 0.02) as usize + 60) {
             app.update();
@@ -1729,7 +1738,7 @@ mod tests {
         raise_plant(&mut app);
         app.update();
         let mut body = player_body(&mut app);
-        body.position = Vec2::new(11.0 * TILE_SIZE, 4.0 * TILE_SIZE + PLANT_HEIGHT + 6.0);
+        body.position = Vec2::new(10.5 * TILE_SIZE, 2.0 * TILE_SIZE + PLANT_HEIGHT + 6.0);
         body.velocity = Vec2::new(0.0, -100.0);
         set_player_body(&mut app, body);
         for _ in 0..5 {
@@ -1855,7 +1864,7 @@ mod tests {
     fn an_extra_life_moves_like_a_cross() {
         let mut level = small_level();
         level.set_tile(20, 12, Tile::Empty);
-        level.set_tile(14, 12, Tile::PipeLeft);
+        level.set_tile(14, 12, Tile::Ground);
         let mut app = play(&level);
         add_extra_life(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
         let body = |app: &mut App| {
@@ -2032,6 +2041,32 @@ mod tests {
         set_player_body(&mut app, body);
         app.update();
         assert_eq!(camera_position(&mut app), player_body(&mut app).position);
+    }
+
+    #[test]
+    fn touching_lava_kills_the_player() {
+        let mut level = small_level();
+        level.set_tile(5, 13, Tile::Lava);
+        let mut app = play(&level);
+        let mut body = player_body(&mut app);
+        body.position = Vec2::new(5.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        set_player_body(&mut app, body);
+        app.update();
+        assert!(died(&app));
+    }
+
+    #[test]
+    fn touching_the_wall_of_finish_blocks_from_the_side_clears_the_level() {
+        let mut level = small_level();
+        for row in 0..13 {
+            level.set_tile(8, row, Tile::Finish);
+        }
+        let mut app = play(&level);
+        let mut body = player_body(&mut app);
+        body.position = Vec2::new(7.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        set_player_body(&mut app, body);
+        app.update();
+        assert!(app.world().get_resource::<LevelCleared>().is_some());
     }
 
     #[test]

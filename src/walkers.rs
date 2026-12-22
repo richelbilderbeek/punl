@@ -355,6 +355,51 @@ mod tests {
         }
     }
 
+    /// The x coordinates of a walker, while it walks for a while
+    fn walk(level: &crate::level::Level, name: &str, updates: usize) -> Vec<f32> {
+        let mut app = test_app();
+        let path = temp_level_path(name);
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        (0..updates)
+            .map(|_| {
+                app.update();
+                walker(&mut app).2.position.x
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_walker_turns_around_at_a_pit_edge_but_walks_down_stairs() {
+        // A lower area at columns 3 and 4, with a pit_edge block at column 5
+        let mut level = flat_level();
+        level.set_tile(3, 13, Tile::Empty);
+        level.set_tile(4, 13, Tile::Empty);
+        level.set_tile(3, 14, Tile::Lava);
+        level.set_tile(4, 14, Tile::Lava);
+        level.set_tile(5, 13, Tile::PitEdge);
+        level.set_tile(8, 12, Tile::WalkEnemy);
+        let xs = walk(&level, "pit_edge", 300);
+        assert!(xs.iter().all(|&x| x > 5.0 * TILE_SIZE));
+        assert!(xs.last().unwrap() > &xs[100]);
+        // Without the pit_edge block, the walker walks into the lower area
+        level.set_tile(5, 13, Tile::Ground);
+        let xs = walk(&level, "no_pit_edge", 300);
+        assert!(xs.iter().any(|&x| x < 5.0 * TILE_SIZE));
+        // Down a stair of one block, a walker walks on
+        let mut level = flat_level();
+        for column in 0..8 {
+            level.set_tile(column, 12, Tile::Ground);
+        }
+        // A wall at the left
+        level.set_tile(2, 11, Tile::Ground);
+        level.set_tile(17, 12, Tile::PlayerStart);
+        level.set_tile(5, 11, Tile::WalkEnemy);
+        let xs = walk(&level, "stairs", 400);
+        assert!(xs.iter().any(|&x| x > 9.0 * TILE_SIZE));
+    }
+
     /// Tests R9.12: The types of walker enemies, by their spikes
     #[test]
     fn walker_types_are_named_by_their_spikes() {

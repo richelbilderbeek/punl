@@ -45,24 +45,12 @@ BLOCK_VERTICAL = "M1 1 L1 15 M15 1 L15 15"
 TILES = [
     ("ground", "#808080", outline("#808080", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
     ("question", "#e0b000", outline("#e0b000", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
-    ("pipe_top_left", "#00e000", outline("#00e000", "M16 1 L1 1 M1 7 L3 7", "M1 1 L1 7 M3 7 L3 16")),
-    ("pipe_top_right", "#00b070", outline("#00b070", "M0 1 L15 1 M15 7 L13 7", "M15 1 L15 7 M13 7 L13 16")),
-    ("pipe_left", "#00a800", outline("#00a800", None, "M3 0 L3 16")),
-    ("pipe_right", "#007850", outline("#007850", None, "M13 0 L13 16")),
     ("player_start", OUTLINES["player_start"][0], tile_shapes("player_start")),
     ("harmless_walker", OUTLINES["harmless_walker"][0], tile_shapes("harmless_walker")),
     ("finish", "#d8d8d8", outline("#d8d8d8", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
     # Question blocks with something in them look almost the same as a question block
     ("power_up_block", "#e0b400", outline("#e0b400", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
     ("extra_life_block", "#e0bc00", outline("#e0bc00", QUESTION_HORIZONTAL, QUESTION_VERTICAL)),
-    # A pipe with an enemy looks like a pipe, with a hole in the middle of its top,
-    # wide enough for a plant_enemy (16 pixels wide) to come out of it.
-    # Below the hole is a space for the plant, as deep as the plant:
-    # its sides go down through the top tiles, and it ends in the tiles below these
-    ("enemy_pipe_top_left", "#00d800", outline("#00d800", "M6 1 L1 1 M1 7 L3 7", "M1 1 L1 7 M3 7 L3 16 M6 1 L6 16")),
-    ("enemy_pipe_top_right", "#00a868", outline("#00a868", "M10 1 L15 1 M15 7 L13 7", "M15 1 L15 7 M13 7 L13 16 M10 1 L10 16")),
-    ("enemy_pipe_left", "#00a000", outline("#00a000", "M6 8.5 L16 8.5", "M3 0 L3 16 M6 0 L6 8.5", lighter("#00a000", 0.55))),
-    ("enemy_pipe_right", "#007048", outline("#007048", "M0 8.5 L10 8.5", "M13 0 L13 16 M10 0 L10 8.5", lighter("#007048", 0.55))),
 ]
 
 
@@ -101,15 +89,27 @@ TILES.extend(
     (name, OUTLINES[name][0], tile_shapes(name))
     for name in ["forward_walker", "horizontal_walker", "upwards_walker", "aggressive_walker"]
 )
+# Lava, at the bottom of a lower area: a red zigzag at its top
+LAVA_TOP = "M0 3 L2 1 L4 3 L6 1 L8 3 L10 1 L12 3 L14 1 L16 3"
+# Water, in a lower area: a blue wave at its top
+WATER_TOP = "M0 2 Q2 0 4 2 Q6 4 8 2 Q10 0 12 2 Q14 4 16 2"
+# The ground block at the edge of a lower area: in the game, it looks the same as a ground block.
+# The ground from which a plant_enemy comes out: a ground block with a hole in its top
+TILES.extend([
+    ("lava", "#c02000", f'<path class="horizontal" stroke="#ff6020" d="{LAVA_TOP}"/>'),
+    ("water", "#1050c0", f'<path class="horizontal" stroke="#4090ff" d="{WATER_TOP}"/>'),
+    ("pit_edge", "#7c7c7c", outline("#7c7c7c", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
+    ("plant_enemy", "#848484",
+     '<path class="horizontal" stroke="#ffffff" stroke-linecap="butt" d="M0 1 L5 1 M11 1 L16 1"/>'
+     '<path class="vertical" stroke="#808080" stroke-linecap="butt" d="M5 1 L5 15 M11 1 L11 15"/>'),
+    ("balat_srar", OUTLINES["balat_srar"][0], tile_shapes("balat_srar")),
+])
 
 
 # In level design, with Tiled, tiles show what they will be in the game:
 # blocks are filled in, and every kind of question block has its own letter.
 # The game itself only uses the outlines, of tileset.svg
-DESIGN_FILLED = [
-    "ground", "pipe_top_left", "pipe_top_right", "pipe_left", "pipe_right",
-    "enemy_pipe_top_left", "enemy_pipe_top_right", "enemy_pipe_left", "enemy_pipe_right", "finish",
-]
+DESIGN_FILLED = ["ground", "finish", "lava", "water", "pit_edge", "plant_enemy"]
 DESIGN_LETTERS = {
     "question": "?",
     "power_up_block": "P",
@@ -117,6 +117,8 @@ DESIGN_LETTERS = {
     "question_up": "v?",
     "power_up_block_up": "vP",
     "extra_life_block_up": "v+",
+    "pit_edge": "|",
+    "plant_enemy": "pl",
 }
 
 
