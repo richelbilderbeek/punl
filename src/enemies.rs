@@ -643,6 +643,27 @@ mod tests {
         assert_eq!(enemy(&mut app).1.position, start);
     }
 
+    /// Tests R9.15.8: a floating enemy always has at least 1 empty block under it:
+    /// it does not sink lower than that
+    #[test]
+    fn a_floating_enemy_always_has_an_empty_block_under_it() {
+        // A floating enemy low above the ground, at the top of row 13
+        let mut level = flat_level();
+        level.set_tile(6, 10, Tile::HarmlessFloater);
+        let mut app = test_app();
+        let path = temp_level_path("low_floater");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        let ground_top = 2.0 * TILE_SIZE;
+        for _ in 0..300 {
+            app.update();
+            let (_, body) = enemy(&mut app);
+            let bottom = body.position.y - body.size.y / 2.0;
+            assert!(bottom >= ground_top + TILE_SIZE - 0.01, "{bottom}");
+        }
+    }
+
     /// Tests R9.16: There are 5 types of bouncing enemies. A bouncing enemy does not walk:
     /// it stays where it is, and jumps up 3 blocks high, again and again.
     /// Its front is at the side of the player

@@ -343,6 +343,8 @@ Table 1: which enemies are introduced at which level
     - [x] R9.15.6: the upwards_floater only has a spike at its top, that stabs upwards
     - [x] R9.15.7: the aggressive_floater has all four spikes,
       and stabs in all horizontal and vertical directions
+    - [ ] R9.15.8: a floating enemy always has at least 1 empty block under it:
+      it does not sink lower than that
 
 ### Bouncing enemies
 
