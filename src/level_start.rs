@@ -93,6 +93,10 @@ fn journey_dot(level: usize, level_number: usize) -> impl Bundle {
 #[derive(Component)]
 pub struct WorldOfArde;
 
+/// The sprite of the new type of enemy that a level introduces, at the top-right corner
+#[derive(Component)]
+pub struct NewEnemy;
+
 /// A name in the world of Arde: of the world, the continent or a city
 #[derive(Component)]
 pub struct WorldName;
@@ -416,6 +420,35 @@ mod tests {
         go_to(&mut app, AppState::LevelStart);
         app.update();
         app
+    }
+
+    /// Tests R10.14.7: if the level introduces a new type of enemy, its sprite at the top-right corner
+    #[test]
+    fn the_new_type_of_enemy_is_shown_at_the_top_right() {
+        for (level, sprite) in [
+            (1, Some("sprites/walk_enemy.svg")),
+            (2, Some("sprites/plant_enemy.svg")),
+            (14, Some("sprites/boss_enemy.svg")),
+            (15, None),
+        ] {
+            let mut app = start_level(level);
+            let shown: Vec<(String, Node)> = app
+                .world_mut()
+                .query_filtered::<(&ImageNode, &Node), With<NewEnemy>>()
+                .iter(app.world())
+                .map(|(image, node)| (image.image.path().unwrap().to_string(), node.clone()))
+                .collect();
+            match sprite {
+                Some(sprite) => {
+                    assert_eq!(shown.len(), 1, "level {level}");
+                    assert_eq!(shown[0].0, sprite);
+                    assert_eq!(shown[0].1.position_type, PositionType::Absolute);
+                    assert_ne!(shown[0].1.top, Val::Auto);
+                    assert_ne!(shown[0].1.right, Val::Auto);
+                }
+                None => assert!(shown.is_empty(), "level {level}"),
+            }
+        }
     }
 
     fn dots(app: &mut App) -> Vec<(JourneyDot, Node, BackgroundColor)> {
