@@ -3016,6 +3016,31 @@ mod tests {
         assert_eq!(player_body(&mut app).position, start);
     }
 
+    /// Tests R3.9: In debug mode, F5 gives the player an extra life
+    #[test]
+    fn in_debug_mode_f5_gives_an_extra_life() {
+        let mut app = play(&small_level());
+        app.update();
+        let lives = |app: &App| app.world().resource::<Players>().lives();
+        assert_eq!(lives(&app), 3);
+        // Not outside of debug mode
+        press(&mut app, KeyCode::F5);
+        assert_eq!(lives(&app), 3);
+        app.world_mut().resource_mut::<crate::debug::DebugMode>().0 = true;
+        press(&mut app, KeyCode::F5);
+        assert_eq!(lives(&app), 4);
+        // The lives shown are updated too
+        app.update();
+        let shown = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, With<LivesText>>()
+            .single(app.world())
+            .unwrap()
+            .0
+            .clone();
+        assert_eq!(shown, "4x");
+    }
+
     /// Tests R3.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
     #[test]
     fn pressing_f4_skips_to_the_next_level_directly() {
