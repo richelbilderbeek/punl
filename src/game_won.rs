@@ -15,6 +15,10 @@ pub const GAME_WON_TEXT: &str = "Game Won!
 
 You have beaten Super Ardean Brothers!
 
+The brothers travelled over the land of Arde,
+eastwards, from Vanizla to Kollosh,
+on the continent of Ajam Kollosh.
+
 Press [Enter] to go back to the menu";
 
 /// Marks the text on the 'Game Won' screen
@@ -41,7 +45,7 @@ fn spawn_game_won(
     mut images: ResMut<Assets<Image>>,
     assets: Res<GameAssets>,
 ) {
-    let text = key_text(&mut images, GAME_WON_TEXT, 32.0);
+    let text = key_text(&mut images, GAME_WON_TEXT, 24.0);
     commands
         .spawn(screen(AppState::GameWon, Color::BLACK))
         .with_children(|parent| {
@@ -79,6 +83,17 @@ mod tests {
         assert_eq!(count::<GameWonMusic>(&mut app), 1);
         app.update();
         assert_eq!(keys_shown(&mut app), vec![KeyCode::Enter]);
+    }
+
+    /// Tests R12.19.1: the 'Game Won' screen shows the story of the game: the brothers travelled
+    /// over the land of Arde, eastwards, from Vanizla to Kollosh, on the continent of Ajam Kollosh
+    #[test]
+    fn game_won_screen_shows_the_story() {
+        let text = GAME_WON_TEXT.replace('\n', " ");
+        assert!(text.contains(
+            "The brothers travelled over the land of Arde, eastwards, from Vanizla to Kollosh, \
+             on the continent of Ajam Kollosh"
+        ));
     }
 
     #[test]
