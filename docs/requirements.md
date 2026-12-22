@@ -135,8 +135,8 @@ The requirements of these requirements.
 
 ![question](sprites/tiles/question.svg){ width="48" } ![question](sprites/design_tiles/question.svg){ width="48" } ![power_up_block](sprites/tiles/power_up_block.svg){ width="48" } ![power_up_block](sprites/design_tiles/power_up_block.svg){ width="48" } ![extra_life_block](sprites/tiles/extra_life_block.svg){ width="48" } ![extra_life_block](sprites/design_tiles/extra_life_block.svg){ width="48" }
 
-- [x] R7.2: A question block, when bumped from below, does one of three things.
-  Level 1 has blocks that do each of these:
+- [ ] R7.2: A question block, when bumped from below, does one of three things.
+  Level 1 has blocks that do each of these, all of the second kind, in the ground:
     - [x] R7.2.1: turn into a ground block
     - [x] R7.2.2: create a Cross
     - [x] R7.2.3: create an extra life
@@ -146,7 +146,8 @@ The requirements of these requirements.
       by standing on it and pressing Down, and its item appears above it.
       Except for that, it behaves the same. Its tiles are `question_up`, `power_up_block_up`
       and `extra_life_block_up`
-    - [x] R7.2.6: every level has question blocks of this second kind, in its ground
+    - [x] R7.2.6: every level has question blocks of this second kind, in its ground.
+      These are the only question blocks in the levels
     - [x] R7.2.7: a question block of the second kind only shows a line at its top:
       the rest of it is in the ground, hidden from the 2D view.
       It always has a regular ground block at its left and at its right
@@ -166,15 +167,6 @@ The requirements of these requirements.
   and in the tiles just below these. Below the space, the pipe is an empty pipe
 - [x] R7.5: The lower vertical part of a pipe is a bit darker than its upper part
 
-### Balloon
-
-![balloon](sprites/balloon.svg){ width="48" }
-
-- [x] R7.6: There is a sprite of a balloon, `balloon.svg`: two blocks high and one block wide,
-  with a rope at the bottom. It will be used to hold other blocks in the air
-- [x] R7.7: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
-  that show the top and bottom half of the balloon. Players and enemies go through balloons
-
 ### Ground
 
 - [x] R7.8: The ground is shown as its outline only, not its insides:
@@ -182,8 +174,8 @@ The requirements of these requirements.
   For example, a ground block with ground at its left, right and below shows only a line at its top.
   The sides of the level and what is below the level count as ground
     - [x] R7.8.1: The horizontal lines of the ground are white, its vertical lines are grey
-- [x] R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead.
-  A block that floats on a balloon and holds nothing is a question block
+- [x] R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead
+- [ ] R7.10: There are no blocks that float in the air, and there are no balloons
 
 
 ## 8. Power-ups
@@ -470,23 +462,15 @@ The maps of all levels, from level 1 at the top:
   This tileset for level design is `tileset_design.svg`; the game itself only uses outlines
 - [x] R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
-- [x] R11.7: Levels never have free-floating ceilings. Instead, there will only be blocks floating
-  on a balloon at a height that (1) is low enough so that the player can pounce into it by jumping,
-  (2) is high enough so that the player cannot jump on top of the block.
-  This is: a floating block has a balloon directly above it,
-  and has 4 empty tiles between it and any walkable tile below it.
-  A floating block is a block that is not connected to the bottom of the level by other blocks.
-  Any walkable tile below it includes those up to two columns to its side,
-  from where the player could jump on top of it
-- [x] R11.8: Each level has at least 6 Cross power-ups and 1 extra life
-- [x] R11.9: A level never has more than 30 floating blocks
-- [x] R11.10: Floating blocks may touch each other horizontally
-- [x] R11.11: There is never a floating block above a floating block
+- [ ] R11.7: Levels never have free-floating ceilings, nor blocks that float in the air:
+  every block is connected to the bottom of the level by other blocks
+- [ ] R11.8: Each level has at least 6 Cross power-ups and 1 extra life,
+  in question blocks of the second kind, in its ground
 - [x] R11.12: The left side of a gap is never higher than its right side,
   so that players can see the gaps. A gap is a stretch of columns without any blocks
 - [x] R11.13: The levels used as menu backgrounds follow the same principles of level design
-  as the other levels: no brick blocks and no hard blocks, blocks floating on balloons
-  at the right height, question blocks of the second kind in the ground,
+  as the other levels: no brick blocks and no hard blocks, no floating blocks,
+  question blocks of the second kind in the ground,
   and gaps that are never higher at their left side
 
 ## 12. Music and sound

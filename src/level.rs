@@ -733,14 +733,15 @@ mod tests {
         }
     }
 
-    /// Tests R11.8: Each level has at least 6 Cross power-ups and 1 extra life
+    /// Tests R11.8: Each level has at least 6 Cross power-ups and 1 extra life,
+    /// in question blocks of the second kind, in its ground
     #[test]
     fn every_level_has_enough_power_ups() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
-            assert!(level.find(Tile::PowerUpBlock).len() >= 6, "level {number}");
+            assert!(level.find(Tile::PowerUpBlockUp).len() >= 6, "level {number}");
             assert!(
-                !level.find(Tile::ExtraLifeBlock).is_empty(),
+                !level.find(Tile::ExtraLifeBlockUp).is_empty(),
                 "level {number}"
             );
         }
@@ -818,16 +819,6 @@ mod tests {
         }
     }
 
-    /// Tests R7.7: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
-    /// that show the top and bottom half of the balloon. Players and enemies go through balloons
-    #[test]
-    fn a_balloon_is_two_tiles_that_are_not_solid() {
-        assert!(!Tile::BalloonTop.is_solid());
-        assert!(!Tile::BalloonBottom.is_solid());
-        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        assert!(tileset.contains(r#"id="balloon_top""#));
-        assert!(tileset.contains(r#"id="balloon_bottom""#));
-    }
 
     /// The blocks of a level that are not connected to the bottom of the level by other blocks
     fn floating_blocks(level: &Level) -> Vec<(i32, i32)> {
@@ -856,47 +847,29 @@ mod tests {
             .collect()
     }
 
-    /// Floating blocks hang on a balloon, with 4 empty tiles below them
+    /// There are no floating blocks
     fn check_floating_blocks(level: &Level, name: &str) {
-        let floating = floating_blocks(level);
-        assert!(floating.len() <= 30, "{name}");
-        for &(column, row) in &floating {
-            let place = format!("{name}, column {column}, row {row}");
-            assert_eq!(level.tile(column, row - 1), Tile::BalloonBottom, "{place}");
-            assert_eq!(level.tile(column, row - 2), Tile::BalloonTop, "{place}");
-            // No walkable tile in the 4 rows below it, also not up to two columns to its side
-            for side in column - 2..=column + 2 {
-                for below in row + 1..=row + 4 {
-                    assert!(!level.tile(side, below).is_solid(), "{place}, {side}");
-                }
-            }
-            assert!(level.tile(column, row + 5).is_solid(), "{place}");
-            // There is never a floating block above a floating block
-            assert!(
-                !floating
-                    .iter()
-                    .any(|&(other, above)| other == column && above < row),
-                "{place}"
-            );
-        }
+        assert_eq!(floating_blocks(level), [] as [(i32, i32); 0], "{name}");
     }
 
-    /// Tests R11.7: Levels never have free-floating ceilings. Instead, there will only be blocks
-    /// floating on a balloon at a height that the player can pounce into it by jumping,
-    /// but cannot jump on top of
+    /// Tests R11.7: Levels never have free-floating ceilings, nor blocks that float in the air
     #[test]
-    fn floating_blocks_hang_on_a_balloon_4_tiles_above_the_ground() {
-        let level = Level::load(level_path(1)).unwrap();
-        assert_ne!(floating_blocks(&level), [] as [(i32, i32); 0]);
+    fn there_are_no_floating_blocks() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             check_floating_blocks(&level, &format!("level {number}"));
         }
-        // A jump is high enough to bump a block 4 tiles above the ground with the head,
-        // but not to land on it
-        let jump_height = crate::physics::JUMP_SPEED.powi(2) / (-2.0 * crate::physics::GRAVITY);
-        assert!(jump_height + TILE_SIZE >= 4.0 * TILE_SIZE);
-        assert!(jump_height < 5.0 * TILE_SIZE);
+        // A level with a floating block has one
+        let mut level = Level::new(3, 5);
+        level.set_tile(1, 1, Tile::Question);
+        assert_eq!(floating_blocks(&level), [(1, 1)]);
+    }
+
+    /// Tests R7.10: There are no blocks that float in the air, and there are no balloons
+    #[test]
+    fn there_are_no_balloons() {
+        assert!(!Tile::ALL.iter().any(|tile| tile.name().contains("balloon")));
+        assert!(!std::path::Path::new("assets/sprites/balloon.svg").exists());
     }
 
     /// Tests R7.2.7: a question block of the second kind only shows a line at its top:
@@ -1078,48 +1051,11 @@ mod tests {
             check_floating_blocks(&level, name);
             check_question_blocks_up(&level, name);
             check_gaps(&level, name);
-            // Floating blocks on balloons, as in the other levels
-            assert_ne!(floating_blocks(&level), [] as [(i32, i32); 0], "{name}");
         }
     }
 
-    /// Tests R11.9: A level never has more than 30 floating blocks
-    #[test]
-    fn a_level_has_at_most_30_floating_blocks() {
-        for number in 1..=LEVEL_COUNT {
-            let level = Level::load(level_path(number)).unwrap();
-            assert!(floating_blocks(&level).len() <= 30, "level {number}");
-        }
-    }
 
-    /// Tests R11.10: Floating blocks may touch each other horizontally
-    #[test]
-    fn floating_blocks_may_touch_each_other_horizontally() {
-        let level = Level::load(level_path(1)).unwrap();
-        let floating = floating_blocks(&level);
-        assert!(
-            floating
-                .iter()
-                .any(|&(column, row)| floating.contains(&(column + 1, row)))
-        );
-    }
 
-    /// Tests R11.11: There is never a floating block above a floating block
-    #[test]
-    fn there_is_never_a_floating_block_above_a_floating_block() {
-        for number in 1..=LEVEL_COUNT {
-            let level = Level::load(level_path(number)).unwrap();
-            let floating = floating_blocks(&level);
-            for &(column, row) in &floating {
-                assert!(
-                    !floating
-                        .iter()
-                        .any(|&(other, above)| other == column && above < row),
-                    "level {number}, column {column}"
-                );
-            }
-        }
-    }
 
     /// Tests R11.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
     #[test]
@@ -1142,12 +1078,12 @@ mod tests {
         }
     }
 
-    /// Tests R7.2: A question block, when bumped from below, does one of four things.
-    /// Level 1 has blocks that do each of these
+    /// Tests R7.2: A question block, when bumped from below, does one of three things.
+    /// Level 1 has blocks that do each of these, all of the second kind, in the ground
     #[test]
-    fn level_1_has_blocks_that_do_each_of_the_four_things() {
+    fn level_1_has_blocks_that_do_each_of_the_three_things() {
         let level = Level::load(level_path(1)).unwrap();
-        for tile in [Tile::Question, Tile::PowerUpBlock, Tile::ExtraLifeBlock] {
+        for tile in [Tile::QuestionUp, Tile::PowerUpBlockUp, Tile::ExtraLifeBlockUp] {
             assert_ne!(level.find(tile), [] as [(usize, usize); 0], "{tile:?}");
         }
     }
