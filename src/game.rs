@@ -2066,19 +2066,19 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
-    /// Tests R6.3: Left of the level there is nothing, so the player falls down when moving there
+    /// Tests R6.3: At the start of a level there is an invisible wall, so that the player cannot
+    /// walk off the level at its left side
     #[test]
-    fn player_falls_down_left_of_the_level() {
+    fn the_player_cannot_walk_off_the_left_side_of_the_level() {
         let mut app = play(&small_level());
         hold(&mut app, KeyCode::ArrowLeft);
-        for _ in 0..60 {
+        for _ in 0..120 {
             app.update();
         }
         release(&mut app, KeyCode::ArrowLeft);
-        // The player fell off the left side, so the player died and the level restarts
-        assert!(died(&app));
-        wait_for_restart(&mut app);
-        assert!(player_body(&mut app).position.x > 0.0);
+        assert!(!died(&app));
+        let body = player_body(&mut app);
+        assert!(body.position.x - body.size.x / 2.0 >= 0.0);
     }
 
     /// Tests R6.2: The player is always in the center of the screen, and can move left and right

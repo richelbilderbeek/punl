@@ -115,7 +115,8 @@ The requirements of these requirements.
 
 - [x] R6.1: The game is zoomed in so that the player fills half of the screen's height
 - [x] R6.2: The player is always in the center of the screen, and can move left and right
-- [x] R6.3: Left of the level there is nothing, so the player falls down when moving there
+- [x] R6.3: At the start of a level there is an invisible wall, so that the player cannot walk off the level
+  at its left side
 - [x] R6.4: The outline of the player looks like the continuous track of a tank,
   with long parts of alternating colors. When the player moves to the right,
   the track rotates clockwise; to the left, counter-clockwise,
