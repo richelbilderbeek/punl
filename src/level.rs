@@ -1004,6 +1004,31 @@ mod tests {
         }
     }
 
+    /// Tests R7.8.1: The horizontal lines of the ground are white, its vertical lines are grey
+    #[test]
+    fn horizontal_ground_lines_are_white_and_vertical_ones_grey() {
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        let mut horizontal = 0;
+        let mut vertical = 0;
+        for line in tileset
+            .lines()
+            .filter(|line| line.contains("ground_edges_"))
+        {
+            for path in line.split("<path").skip(1) {
+                if path.contains(r#"class="horizontal""#) {
+                    assert!(path.contains(r##"stroke="#ffffff""##), "{line}");
+                    horizontal += 1;
+                }
+                if path.contains(r#"class="vertical""#) {
+                    assert!(path.contains(r##"stroke="#808080""##), "{line}");
+                    vertical += 1;
+                }
+            }
+        }
+        assert_eq!(horizontal, 12);
+        assert_eq!(vertical, 12);
+    }
+
     /// Tests R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead
     #[test]
     fn there_are_no_brick_blocks_and_no_hard_blocks() {
