@@ -151,60 +151,56 @@ The requirements of these requirements.
 
 - [x] R7.1: Different tiles have different colors, to distinguish them
 
-### Brick
-
-![brick](sprites/tiles/brick.svg){ width="48" } ![brick](sprites/design_tiles/brick.svg){ width="48" }
-
-- [x] R7.2: When a brick is bumped from below, it disappears, with a sound effect
-
 ### Question blocks
 
 ![question](sprites/tiles/question.svg){ width="48" } ![question](sprites/design_tiles/question.svg){ width="48" } ![power_up_block](sprites/tiles/power_up_block.svg){ width="48" } ![power_up_block](sprites/design_tiles/power_up_block.svg){ width="48" } ![star_block](sprites/tiles/star_block.svg){ width="48" } ![star_block](sprites/design_tiles/star_block.svg){ width="48" } ![extra_life_block](sprites/tiles/extra_life_block.svg){ width="48" } ![extra_life_block](sprites/design_tiles/extra_life_block.svg){ width="48" }
 
-- [x] R7.3: A question block, when bumped from below, does one of four things.
+- [x] R7.2: A question block, when bumped from below, does one of four things.
   Level 1 has blocks that do each of these:
-    - [x] R7.3.1: turn into a regular solid block
-    - [x] R7.3.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
-    - [x] R7.3.3: create a star
-    - [x] R7.3.4: create an extra life
-    - [x] R7.3.5: the item that a question block creates appears under the block,
+    - [x] R7.2.1: turn into a ground block
+    - [x] R7.2.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
+    - [x] R7.2.3: create a star
+    - [x] R7.2.4: create an extra life
+    - [x] R7.2.5: the item that a question block creates appears under the block,
       so that the player can reach it
-    - [x] R7.3.6: there is a second kind of each question block: the player triggers it
+    - [x] R7.2.6: there is a second kind of each question block: the player triggers it
       by standing on it and pressing Down, and its item appears above it.
       Except for that, it behaves the same. Its tiles are `question_up`, `power_up_block_up`,
       `star_block_up` and `extra_life_block_up`
-    - [x] R7.3.7: every level has question blocks of this second kind, in its ground
+    - [x] R7.2.7: every level has question blocks of this second kind, in its ground
 
 ### Pipes
 
 ![pipe_top_left](sprites/tiles/pipe_top_left.svg){ width="48" } ![pipe_top_left](sprites/design_tiles/pipe_top_left.svg){ width="48" } ![pipe_top_right](sprites/tiles/pipe_top_right.svg){ width="48" } ![pipe_top_right](sprites/design_tiles/pipe_top_right.svg){ width="48" } ![pipe_left](sprites/tiles/pipe_left.svg){ width="48" } ![pipe_left](sprites/design_tiles/pipe_left.svg){ width="48" } ![pipe_right](sprites/tiles/pipe_right.svg){ width="48" } ![pipe_right](sprites/design_tiles/pipe_right.svg){ width="48" } ![enemy_pipe_top_left](sprites/tiles/enemy_pipe_top_left.svg){ width="48" } ![enemy_pipe_top_left](sprites/design_tiles/enemy_pipe_top_left.svg){ width="48" } ![enemy_pipe_top_right](sprites/tiles/enemy_pipe_top_right.svg){ width="48" } ![enemy_pipe_top_right](sprites/design_tiles/enemy_pipe_top_right.svg){ width="48" } ![enemy_pipe_left](sprites/tiles/enemy_pipe_left.svg){ width="48" } ![enemy_pipe_left](sprites/design_tiles/enemy_pipe_left.svg){ width="48" } ![enemy_pipe_right](sprites/tiles/enemy_pipe_right.svg){ width="48" } ![enemy_pipe_right](sprites/design_tiles/enemy_pipe_right.svg){ width="48" }
 
-- [x] R7.4: There are two kinds of pipes: empty pipes and pipes with an enemy.
+- [x] R7.3: There are two kinds of pipes: empty pipes and pipes with an enemy.
   A pipe with an enemy is made of four tiles, together the same pipe,
   with a hole in the middle of its top, big enough for a plant_enemy without overlap.
   Pipes with an enemy are used in the same places as in a famous platform game:
   not in level 1, and from level 2 on
-- [x] R7.5: Below the hole, a pipe with an enemy has a space for the plant_enemy, as deep as the plant:
+- [x] R7.4: Below the hole, a pipe with an enemy has a space for the plant_enemy, as deep as the plant:
   two vertical lines down from the sides of the hole, and a horizontal line at the bottom,
   in the colors of the pipe. The space is in the top tiles of the pipe
   and in the tiles just below these. Below the space, the pipe is an empty pipe
-- [x] R7.6: The lower vertical part of a pipe is a bit darker than its upper part
+- [x] R7.5: The lower vertical part of a pipe is a bit darker than its upper part
 
 ### Balloon
 
 ![balloon](sprites/balloon.svg){ width="48" }
 
-- [x] R7.7: There is a sprite of a balloon, `balloon.svg`: two blocks high and one block wide,
+- [x] R7.6: There is a sprite of a balloon, `balloon.svg`: two blocks high and one block wide,
   with a rope at the bottom. It will be used to hold other blocks in the air
-- [x] R7.8: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
+- [x] R7.7: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
   that show the top and bottom half of the balloon. Players and enemies go through balloons
 
 ### Ground
 
-- [x] R7.9: The ground is shown as its outline only, not its insides:
+- [x] R7.8: The ground is shown as its outline only, not its insides:
   a ground block shows a line only at its sides where there is no ground next to it.
   For example, a ground block with ground at its left, right and below shows only a line at its top.
   The sides of the level and what is below the level count as ground
+- [ ] R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead.
+  A block that floats on a balloon and holds nothing is a question block
 
 
 ## 8. Power-ups

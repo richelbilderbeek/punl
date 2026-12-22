@@ -2168,40 +2168,7 @@ mod tests {
         assert_eq!(count::<StarKillSound>(&mut app), 1);
     }
 
-    /// Tests R7.2: When a brick is bumped from below, it disappears, with a sound effect
-    #[test]
-    fn bumping_a_brick_makes_it_disappear_with_a_sound() {
-        let mut level = small_level();
-        level.set_tile(2, 9, Tile::Brick);
-        let mut app = play(&level);
-        hold(&mut app, KeyCode::Space);
-        for _ in 0..15 {
-            app.update();
-        }
-        assert_eq!(
-            app.world().resource::<CurrentLevel>().0.tile(2, 9),
-            Tile::Empty
-        );
-        assert_eq!(count::<BrickSound>(&mut app), 1);
-    }
-
-    #[test]
-    fn bumping_a_hard_block_does_nothing() {
-        let mut level = small_level();
-        level.set_tile(2, 9, Tile::HardBlock);
-        let mut app = play(&level);
-        hold(&mut app, KeyCode::Space);
-        for _ in 0..15 {
-            app.update();
-        }
-        assert_eq!(
-            app.world().resource::<CurrentLevel>().0.tile(2, 9),
-            Tile::HardBlock
-        );
-        assert_eq!(count::<BrickSound>(&mut app), 0);
-    }
-
-    /// Tests R7.3.1: turn into a regular solid block
+    /// Tests R7.2.1: turn into a ground block
     #[test]
     fn bumping_a_question_block_only_makes_it_a_hard_block() {
         let mut app = bump(Tile::Question, 9, false);
@@ -2210,7 +2177,7 @@ mod tests {
         assert_eq!(count::<FireFlower>(&mut app), 0);
     }
 
-    /// Tests R7.3.5: the item that a question block creates appears under the block,
+    /// Tests R7.2.5: the item that a question block creates appears under the block,
     /// so that the player can reach it
     #[test]
     fn the_item_of_a_question_block_appears_under_it() {
@@ -2231,7 +2198,7 @@ mod tests {
         play(&level)
     }
 
-    /// Tests R7.3.6: there is a second kind of each question block: the player triggers it
+    /// Tests R7.2.6: there is a second kind of each question block: the player triggers it
     /// by standing on it and pressing Down, and its item appears above it
     #[test]
     fn a_question_block_up_is_triggered_by_pressing_down_on_it() {
@@ -2274,7 +2241,7 @@ mod tests {
         assert_eq!(count::<StarPower>(&mut app), 0);
     }
 
-    /// Tests R7.3.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
+    /// Tests R7.2.2: if the player is small: create a Magic Mushroom. If the player is big: create a fire flower
     #[test]
     fn a_small_player_bumping_a_power_up_block_makes_a_magic_mushroom() {
         // The item appears under the block, where the player takes it at once
@@ -2308,7 +2275,7 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().position, start.position);
     }
 
-    /// Tests R7.3.4: create an extra life
+    /// Tests R7.2.4: create an extra life
     #[test]
     fn bumping_an_extra_life_block_makes_an_extra_life() {
         for big in [false, true] {
@@ -2372,7 +2339,7 @@ mod tests {
         assert_eq!(player_body(&mut app).size, player.size);
     }
 
-    /// Tests R7.3.3: create a star
+    /// Tests R7.2.3: create a star
     #[test]
     fn bumping_a_star_block_makes_a_star() {
         for big in [false, true] {

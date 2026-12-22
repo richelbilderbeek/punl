@@ -425,7 +425,7 @@ mod tests {
     use super::*;
     use crate::test_utils::*;
 
-    /// Tests R7.9: The ground is shown as its outline only, not its insides:
+    /// Tests R7.8: The ground is shown as its outline only, not its insides:
     /// a ground block shows a line only at its sides where there is no ground next to it
     #[test]
     fn the_ground_is_shown_as_its_outline_only() {
@@ -555,7 +555,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.6: The lower vertical part of a pipe is a bit darker than its upper part
+    /// Tests R7.5: The lower vertical part of a pipe is a bit darker than its upper part
     #[test]
     fn lower_part_of_a_pipe_is_darker() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -866,7 +866,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.7: There is a sprite of a balloon, two blocks high and one block wide,
+    /// Tests R7.6: There is a sprite of a balloon, two blocks high and one block wide,
     /// with a rope at the bottom
     #[test]
     fn the_balloon_is_two_blocks_high_and_one_wide_with_a_rope_at_the_bottom() {
@@ -1082,7 +1082,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R7.4: There are two kinds of pipes: empty pipes and pipes with an enemy
+    /// Tests R7.3: There are two kinds of pipes: empty pipes and pipes with an enemy
     #[test]
     fn a_pipe_with_an_enemy_has_a_hole_in_the_middle_for_the_plant_enemy() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -1129,7 +1129,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R7.5: Below the hole, a pipe with an enemy has a space for the `plant_enemy`, as deep as the plant
+    /// Tests R7.4: Below the hole, a pipe with an enemy has a space for the `plant_enemy`, as deep as the plant
     #[test]
     fn a_pipe_with_an_enemy_has_a_space_for_the_plant_enemy() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();

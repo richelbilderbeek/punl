@@ -857,7 +857,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.8: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
+    /// Tests R7.7: In a level, a balloon is two tiles, `balloon_top` and `balloon_bottom`,
     /// that show the top and bottom half of the balloon. Players and enemies go through balloons
     #[test]
     fn a_balloon_is_two_tiles_that_are_not_solid() {
@@ -984,7 +984,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.3.7: every level has question blocks of the second kind, in its ground
+    /// Tests R7.2.7: every level has question blocks of the second kind, in its ground
     #[test]
     fn every_level_has_question_blocks_up_in_its_ground() {
         for number in 1..=LEVEL_COUNT {
@@ -1006,6 +1006,19 @@ mod tests {
                 assert!(!level.tile(column, row - 1).is_solid(), "level {number}");
             }
         }
+    }
+
+    /// Tests R7.9: There are no brick blocks and no hard blocks: ground blocks are used instead
+    #[test]
+    fn there_are_no_brick_blocks_and_no_hard_blocks() {
+        assert!(
+            !Tile::ALL
+                .iter()
+                .any(|tile| matches!(tile.name(), "brick" | "hard block" | "hard_block"))
+        );
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        assert!(!tileset.contains(r#"id="brick""#));
+        assert!(!tileset.contains(r#"id="hard_block""#));
     }
 
     /// Tests R11.12: The left side of a gap is never higher than its right side
@@ -1101,7 +1114,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.3: A question block, when bumped from below, does one of four things.
+    /// Tests R7.2: A question block, when bumped from below, does one of four things.
     /// Level 1 has blocks that do each of these
     #[test]
     fn level_1_has_blocks_that_do_each_of_the_four_things() {
