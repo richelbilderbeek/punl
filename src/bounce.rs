@@ -183,19 +183,23 @@ mod tests {
     }
 
     /// Tests R9.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
-    /// When an enemy does, it bounces back
+    /// When an enemy walks into a block, it turns around
     #[test]
-    fn walking_enemies_bounce_back_when_they_bump_into_each_other() {
-        let mut app = two_walk_enemies();
-        for _ in 0..60 {
+    fn a_walking_enemy_turns_around_at_a_block() {
+        let mut level = flat_level();
+        level.set_tile(4, 12, Tile::Ground);
+        level.set_tile(6, 12, Tile::WalkEnemy);
+        let mut app = test_app();
+        let path = temp_level_path("walker_and_wall");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        for _ in 0..120 {
             app.update();
-            let walkers = walk_enemies(&mut app);
-            assert!(!walkers[0].0.overlaps(&walkers[1].0));
+            let walker = walk_enemies(&mut app)[0].0;
+            assert!(walker.position.x - walker.size.x / 2.0 >= 5.0 * TILE_SIZE - 0.01);
         }
-        // Both turned around
-        let walkers = walk_enemies(&mut app);
-        assert_eq!(walkers[0].1, -1.0);
-        assert_eq!(walkers[1].1, 1.0);
+        assert_eq!(walk_enemies(&mut app)[0].1, 1.0);
     }
 
     /// Tests R9.5.1: an enemy that bumps into a power-up bounces back

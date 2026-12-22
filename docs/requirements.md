@@ -234,8 +234,14 @@ The requirements of these requirements.
   All are in the levels, in the same kinds of places as in a famous platform game,
   each with a tile to mark where it starts, and behave as in a famous platform game, as below
 - [x] R9.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
-  When an enemy does, it bounces back:
+  When an enemy walks into a block, it turns around:
     - [x] R9.5.1: an enemy that bumps into a power-up bounces back
+    - [ ] R9.5.2: walker enemies that meet do not bounce back from each other.
+      As is the custom of Arde, one walker lies down and the other walks over it:
+      the stronger walker, with more spikes, lies down to let the weaker pass.
+      When both are equally strong, the walker going down (towards the edges of the continent,
+      where it is lower) lies down, as the walker going up already has the tougher walk.
+      When the other has passed, the walker that lay down stands up again
 - [x] R9.6: Each level introduces one or two new types of enemy, as in Table 1.
   Levels 1 to 6 introduce one new type, levels 7 to 9 introduce two new types:
   a walker enemy and a floating enemy.
