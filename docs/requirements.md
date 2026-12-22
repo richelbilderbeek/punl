@@ -200,8 +200,7 @@ Requirements about the code of the game.
 ## 9. Power-ups
 
 - [x] R9.1: Power-ups (the Cross and the extra life) never overlap with an enemy:
-  an extra life that bumps into an enemy bounces back,
-  and an enemy that bumps into a Cross bounces back
+  an enemy that bumps into a power-up bounces back
 
 ### Cross
 
@@ -215,9 +214,7 @@ Requirements about the code of the game.
 
 ![extra_life](sprites/extra_life.svg){ width="48" }
 
-- [x] R9.4: The extra life, `extra_life.svg`, is a heart in greens.
-  It moves as the first power-up does in a famous platform game:
-  to the right, turning around at walls and falling down
+- [x] R9.4: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
 - [x] R9.5: There are only two power-ups: the Cross and the extra life.
   There is no fire flower and no star
 

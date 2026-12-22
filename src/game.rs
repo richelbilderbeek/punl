@@ -20,8 +20,7 @@ use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path, menu_level_p
 use crate::level_start::go_to_level_of;
 use crate::music::Music;
 use crate::physics::{
-    BOUNCE_SPEED, Body, CROSS_SPEED, Contact, Controls, apply_controls, contact, step, tile_center,
-    walk_step, walk_step_at,
+    BOUNCE_SPEED, Body, Contact, Controls, apply_controls, contact, step, tile_center, walk_step,
 };
 use crate::plant_enemy::{PLANT_HEIGHT, PLANT_SHY_DISTANCE, PLANT_WIDTH, PlantEnemy, plants_in};
 use crate::players::Players;
@@ -323,7 +322,6 @@ impl Plugin for GamePlayPlugin {
                         player_controls,
                         trigger_question_blocks_up,
                         move_player,
-                        move_extra_lives,
                         extra_life_contacts,
                         enemy_contacts,
                         hurt_players,
@@ -653,22 +651,19 @@ pub fn spawn_cross(commands: &mut Commands, assets: &GameAssets, position: Vec2)
     ));
 }
 
-/// An extra life: an item that moves, and gives one more life
+/// An extra life: an item that is stationary, and gives one more life
 #[derive(Component)]
-pub struct ExtraLife {
-    /// 1.0 when moving to the right, -1.0 when moving to the left
-    pub direction: f32,
-}
+pub struct ExtraLife;
 
 /// Marks the sound played when the player takes an extra life
 #[derive(Component)]
 pub struct ExtraLifeSound;
 
-/// Spawn an extra life, that starts moving to the right
+/// Spawn an extra life, that is stationary
 pub fn spawn_extra_life(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
     commands.spawn((
         DespawnOnExit(AppState::Playing),
-        ExtraLife { direction: 1.0 },
+        ExtraLife,
         Body::new(position, Vec2::splat(TILE_SIZE)),
         sprite_of(&assets.extra_life),
         Transform::from_translation(position.extend(1.5)),
@@ -690,28 +685,6 @@ fn move_plants(
         plant.update(delta_seconds, player_is_near);
         body.position = plant.center(x);
         transform.translation.y = body.position.y;
-    }
-}
-
-/// Extra lives move: to the right, turning around at walls, falling down
-fn move_extra_lives(
-    mut commands: Commands,
-    time: Res<Time>,
-    level: Res<CurrentLevel>,
-    mut extra_lives: Query<(Entity, &mut Body, &mut ExtraLife), Without<Player>>,
-) {
-    let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (entity, mut body, mut extra_life) in &mut extra_lives {
-        walk_step_at(
-            &mut body,
-            &mut extra_life.direction,
-            CROSS_SPEED,
-            &level.0,
-            delta_seconds,
-        );
-        if body.position.y < DEATH_HEIGHT {
-            commands.entity(entity).try_despawn();
-        }
     }
 }
 
@@ -1907,38 +1880,21 @@ mod tests {
         app.world_mut().flush();
     }
 
-    /// Tests R9.4: The extra life, `extra_life.svg`, is a heart in greens.
-    /// It moves as the first power-up does in a famous platform game:
-    /// to the right, turning around at walls and falling down
+    /// Tests R9.4: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
     #[test]
-    fn an_extra_life_moves_right_and_turns_around_at_a_wall() {
-        let mut level = small_level();
-        level.set_tile(20, 12, Tile::Empty);
-        level.set_tile(14, 12, Tile::Ground);
-        let mut app = play(&level);
-        add_extra_life(&mut app, Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE));
-        let body = |app: &mut App| {
-            *app.world_mut()
-                .query_filtered::<&Body, With<ExtraLife>>()
-                .single(app.world())
-                .unwrap()
-        };
-        app.update();
-        assert!(body(&mut app).velocity.x > 0.0);
+    fn an_extra_life_is_stationary() {
+        let mut app = play(&small_level());
+        let start = Vec2::new(10.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        add_extra_life(&mut app, start);
         for _ in 0..60 {
             app.update();
+            let body = *app
+                .world_mut()
+                .query_filtered::<&Body, With<ExtraLife>>()
+                .single(app.world())
+                .unwrap();
+            assert_eq!(body.position, start);
         }
-        assert!(body(&mut app).velocity.x < 0.0);
-    }
-
-    #[test]
-    fn an_extra_life_that_falls_down_a_pit_disappears() {
-        let mut app = play(&small_level());
-        add_extra_life(&mut app, Vec2::new(30.5 * TILE_SIZE, 2.5 * TILE_SIZE));
-        for _ in 0..100 {
-            app.update();
-        }
-        assert_eq!(count::<ExtraLife>(&mut app), 0);
     }
 
     /// Tests R7.8: When the player touches an extra life, the player gets one more life, with a sound

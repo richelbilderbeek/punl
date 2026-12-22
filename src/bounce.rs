@@ -1,5 +1,5 @@
-//! Sprites never overlap: walking enemies bounce back when they bump into each other
-//! or into a power-up, and items that move bounce back when they bump into an enemy.
+//! Sprites never overlap: walking enemies bounce back when they bump into a power-up.
+//! Walking enemies walk over each other, as is the custom of Arde.
 
 use crate::enemies::Enemy;
 use crate::game::{Cross, ExtraLife, WalkEnemy};
@@ -24,21 +24,16 @@ impl Plugin for BouncePlugin {
 enum Role {
     /// A walking enemy: it bounces back from other walking enemies
     Walker,
-    /// An item that moves: it bounces back from enemies
-    Item,
     /// Another enemy: items bounce back from it
     Enemy,
-    /// A Cross, that does not move: walking enemies and items bounce back from it
-    Cross,
+    /// A power-up, that does not move: walking enemies bounce back from it
+    PowerUp,
 }
 
 /// The role of a sprite, if any
-fn role(walk_enemy: bool, enemy: Option<&Enemy>, cross: bool, item: bool) -> Option<Role> {
-    if cross {
-        return Some(Role::Cross);
-    }
-    if item {
-        return Some(Role::Item);
+fn role(walk_enemy: bool, enemy: Option<&Enemy>, power_up: bool) -> Option<Role> {
+    if power_up {
+        return Some(Role::PowerUp);
     }
     if walk_enemy {
         return Some(Role::Walker);
@@ -47,13 +42,11 @@ fn role(walk_enemy: bool, enemy: Option<&Enemy>, cross: bool, item: bool) -> Opt
 }
 
 /// The share of the overlap that a sprite moves away, when it bumps into another:
-/// a walking enemy and what it bumps into both move half of it,
-/// an item moves all of it away from an enemy, another enemy none of it
+/// a walking enemy moves all of it away from a power-up, other sprites none of it
 fn share(role: Role, other: Role) -> f32 {
     match (role, other) {
         // Walkers walk over each other, as is the custom of Arde
-        (Role::Walker, Role::Item) | (Role::Item, Role::Walker) => 0.5,
-        (Role::Item | Role::Walker, Role::Cross) | (Role::Item, Role::Enemy) => 1.0,
+        (Role::Walker, Role::PowerUp) => 1.0,
         _ => 0.0,
     }
 }
@@ -82,7 +75,7 @@ fn bounce(
             Option<&mut WalkEnemy>,
             Option<&mut Enemy>,
             Option<&Cross>,
-            Option<&mut ExtraLife>,
+            Option<&ExtraLife>,
         ),
         Without<crate::game::Player>,
     >,
@@ -90,8 +83,16 @@ fn bounce(
     let mut combinations = sprites.iter_combinations_mut();
     while let Some([a, b]) = combinations.fetch_next() {
         let roles = (
-            role(a.1.is_some(), a.2.as_deref(), a.3.is_some(), a.4.is_some()),
-            role(b.1.is_some(), b.2.as_deref(), b.3.is_some(), b.4.is_some()),
+            role(
+                a.1.is_some(),
+                a.2.as_deref(),
+                a.3.is_some() || a.4.is_some(),
+            ),
+            role(
+                b.1.is_some(),
+                b.2.as_deref(),
+                b.3.is_some() || b.4.is_some(),
+            ),
         );
         let (Some(role_a), Some(role_b)) = roles else {
             continue;
@@ -110,9 +111,6 @@ fn bounce(
                     .1
                     .map(|walk_enemy| &mut walk_enemy.into_inner().direction),
                 sprite.2.map(|enemy| &mut enemy.into_inner().direction),
-                sprite
-                    .4
-                    .map(|extra_life| &mut extra_life.into_inner().direction),
             ];
             for direction in direction.into_iter().flatten() {
                 *direction = away;
@@ -128,9 +126,9 @@ mod tests {
     use crate::game::LevelPath;
 
     #[test]
-    fn an_item_moves_all_the_way_away_from_an_enemy() {
-        assert!((share(Role::Item, Role::Enemy) - 1.0).abs() < f32::EPSILON);
-        assert!(share(Role::Enemy, Role::Item).abs() < f32::EPSILON);
+    fn a_walker_moves_all_the_way_away_from_a_power_up() {
+        assert!((share(Role::Walker, Role::PowerUp) - 1.0).abs() < f32::EPSILON);
+        assert!(share(Role::PowerUp, Role::Walker).abs() < f32::EPSILON);
     }
 
     #[test]
@@ -139,10 +137,10 @@ mod tests {
             crate::floating::FloaterKind::Harmless,
         ));
         assert!(matches!(
-            role(false, Some(&enemy), false, false),
+            role(false, Some(&enemy), false),
             Some(Role::Enemy)
         ));
-        assert!(role(false, None, false, false).is_none());
+        assert!(role(false, None, false).is_none());
     }
     use crate::game::tests_support::flat_level;
     use crate::level::{TILE_SIZE, Tile};
@@ -211,60 +209,48 @@ mod tests {
     }
 
     /// Tests R9.1: Power-ups (the Cross and the extra life) never overlap with an enemy:
-    /// an extra life that bumps into an enemy bounces back,
-    /// and an enemy that bumps into a Cross bounces back
+    /// an enemy that bumps into a power-up bounces back
     #[test]
-    fn a_cross_bounces_back_from_an_enemy() {
+    fn an_enemy_bounces_back_from_power_ups() {
         let mut level = flat_level();
         level.set_tile(9, 12, Tile::WalkEnemy);
         let mut app = test_app();
-        let path = temp_level_path("cross_and_walk_enemy");
+        let path = temp_level_path("power_ups_and_walk_enemy");
         level.save(&path).unwrap();
         app.insert_resource(LevelPath(path));
         go_to(&mut app, AppState::Playing);
         let assets = app.world().resource::<crate::assets::GameAssets>().clone();
-        crate::game::spawn_cross(
-            &mut app.world_mut().commands(),
-            &assets,
-            Vec2::new(6.5 * TILE_SIZE, 2.5 * TILE_SIZE),
-        );
-        // An extra life bounces back too
-        crate::game::spawn_extra_life(
-            &mut app.world_mut().commands(),
-            &assets,
-            Vec2::new(5.5 * TILE_SIZE, 2.5 * TILE_SIZE),
-        );
+        let cross_start = Vec2::new(6.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        let extra_life_start = Vec2::new(12.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        crate::game::spawn_cross(&mut app.world_mut().commands(), &assets, cross_start);
+        crate::game::spawn_extra_life(&mut app.world_mut().commands(), &assets, extra_life_start);
         app.world_mut().flush();
-        // The player is far away, so that it does not take the Cross
+        // The player is near, but far enough not to take the power-ups
         crate::game::tests_support::set_player(
             &mut app,
-            Vec2::new(30.5 * TILE_SIZE, 2.5 * TILE_SIZE),
+            Vec2::new(20.5 * TILE_SIZE, 2.5 * TILE_SIZE),
             Vec2::ZERO,
         );
-        let mut extra_life_bounced = false;
-        let start = {
-            let mut query = app.world_mut().query_filtered::<&Body, With<Cross>>();
-            query.single(app.world()).unwrap().position
-        };
-        for _ in 0..90 {
+        let mut directions = std::collections::HashSet::new();
+        for _ in 0..300 {
             app.update();
             let cross = {
                 let mut query = app.world_mut().query_filtered::<&Body, With<Cross>>();
                 *query.single(app.world()).unwrap()
             };
-            let mut query = app.world_mut().query_filtered::<&Body, With<WalkEnemy>>();
-            let enemy = *query.single(app.world()).unwrap();
+            let extra_life = {
+                let mut query = app.world_mut().query_filtered::<&Body, With<ExtraLife>>();
+                *query.single(app.world()).unwrap()
+            };
+            let (enemy, direction) = walk_enemies(&mut app)[0];
             assert!(!cross.overlaps(&enemy));
-            // The Cross stays where it is
-            assert_eq!(cross.position, start);
-            let mut query = app.world_mut().query::<(&Body, &ExtraLife)>();
-            let (extra_life, extra_life_direction) = query
-                .single(app.world())
-                .map(|(body, extra_life)| (*body, extra_life.direction))
-                .unwrap();
             assert!(!extra_life.overlaps(&enemy));
-            extra_life_bounced |= extra_life_direction < 0.0;
+            // The power-ups stay where they are
+            assert_eq!(cross.position, cross_start);
+            assert_eq!(extra_life.position, extra_life_start);
+            directions.insert(direction > 0.0);
         }
-        assert!(extra_life_bounced);
+        // The enemy bounced back from both
+        assert_eq!(directions.len(), 2);
     }
 }
