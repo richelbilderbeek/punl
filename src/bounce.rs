@@ -38,9 +38,7 @@ fn role(walk_enemy: bool, enemy: Option<&Enemy>, item: bool) -> Option<Role> {
     if walk_enemy {
         return Some(Role::Walker);
     }
-    let enemy = enemy?;
-    let _ = enemy;
-    Some(Role::Enemy)
+    enemy.map(|_| Role::Enemy)
 }
 
 /// The share of the overlap that a sprite moves away, when it bumps into another:
@@ -136,6 +134,16 @@ mod tests {
     fn an_item_moves_all_the_way_away_from_an_enemy() {
         assert!((share(Role::Item, Role::Enemy) - 1.0).abs() < f32::EPSILON);
         assert!(share(Role::Enemy, Role::Item).abs() < f32::EPSILON);
+    }
+
+    #[test]
+    fn an_enemy_that_is_not_a_walker_has_the_enemy_role() {
+        let enemy = crate::enemies::Enemy::new(crate::enemies::EnemyKind::Floating);
+        assert!(matches!(
+            role(false, Some(&enemy), false),
+            Some(Role::Enemy)
+        ));
+        assert!(role(false, None, false).is_none());
     }
     use crate::game::tests_support::flat_level;
     use crate::level::{TILE_SIZE, Tile};

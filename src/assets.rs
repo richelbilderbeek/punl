@@ -908,8 +908,6 @@ mod tests {
         }
     }
 
-
-
     /// The ids of the tiles of a tileset, in order
     fn tile_ids(svg: &str) -> Vec<String> {
         attribute_values(svg, "id")
