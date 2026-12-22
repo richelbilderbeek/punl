@@ -292,6 +292,8 @@ def build(number):
             placed[group].append(column)
     level.set(START_COLUMN, tops[START_COLUMN] - 1, PLAYER_START)
     # The end of the level: a vertical wall of finish blocks
+    # from the top to the ground. The ground under it is hidden, so that the top line of the ground
+    # stops at it
     for column in range(FINISH_COLUMN, WIDTH):
         for row in range(0, tops[column]):
             level.set(column, row, FINISH)

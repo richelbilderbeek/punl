@@ -277,7 +277,8 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
         if column < 0 || column >= width || row >= height {
             return true;
         }
-        // A question block in the ground is part of the ground
+        // A question block in the ground is part of the ground.
+        // The ground stops at the wall of finish blocks, without a line at its side
         matches!(
             level.tile(column, row),
             Tile::Ground
@@ -287,6 +288,7 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
                 | Tile::PitEdge
                 | Tile::PlantEnemy
                 | Tile::Lava
+                | Tile::Finish
         )
     };
     GroundEdges {
