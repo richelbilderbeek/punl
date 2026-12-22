@@ -14,6 +14,7 @@ pub mod bounce;
 pub mod controls;
 pub mod debug;
 pub mod enemies;
+pub mod enemy_sounds;
 pub mod game;
 pub mod game_over;
 pub mod game_won;
@@ -59,6 +60,7 @@ impl Plugin for GamePlugin {
                 music::MusicPlugin,
                 ardean_view::ArdeanViewPlugin,
                 bounce::BouncePlugin,
+                enemy_sounds::EnemySoundsPlugin,
             ))
             .init_asset_loader::<svg::SvgLoader>()
             .add_systems(Startup, (spawn_camera, assets::load_assets));
