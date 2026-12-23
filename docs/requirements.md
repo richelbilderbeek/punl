@@ -651,7 +651,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R13.12: Levels have no staircase at the end: the ground before the wall of finish blocks is flat
 - [x] R13.13: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
   in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
-- [ ] R13.14: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
+- [x] R13.14: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
   with only the features described in 'Tutorial level', and then a column of finish blocks
 
 ## 14. Music and sound
@@ -800,7 +800,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R20.2: At the start of the tutorial level, the main character says
   'Press [→] to move right', with the symbol of the key to move right.
   The text balloon goes away when the player pressed the key to move right
-- [ ] R20.3: The tutorial level has a minimal set of features to introduce the player
+- [x] R20.3: The tutorial level has a minimal set of features to introduce the player
   to the most important game mechanics. These are: (1) 1 ground block that is higher than the main ground.
   It is placed to the right, 1.1 AD right from the player's starting position,
   (2) a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position
@@ -809,16 +809,16 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R20.5: When the player has moved 1.0 AD to the right, the main character says
   'Hold [Space] to use a flashbang', with the symbol of the jump key.
   This text is visible until a flashbang has been used
-- [ ] R20.6: When the player has used a flashbang, the main character says
+- [x] R20.6: When the player has used a flashbang, the main character says
   'Press [Space] to jump', with the symbol of the jump key, until the player has progressed to 1.2 AD
-- [ ] R20.7: When the player has progressed to 1.3 AD, the main character says
+- [x] R20.7: When the player has progressed to 1.3 AD, the main character says
   'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD
-- [ ] R20.8: When the player has progressed to 2.0 AD, the main character says
+- [x] R20.8: When the player has progressed to 2.0 AD, the main character says
   'The circle, called the Ardean View, shows how I see the world', until the player reaches 2.5 AD
-- [ ] R20.9: When the player has progressed to 2.5 AD, the main character says
+- [x] R20.9: When the player has progressed to 2.5 AD, the main character says
   'We are approaching a pit with water. It is harmless. Try to jump over it using the Ardean View',
   until the player reaches 2.9 AD
-- [ ] R20.10: When the player has progressed to 3.2 AD, the main character says
+- [x] R20.10: When the player has progressed to 3.2 AD, the main character says
   'Well done! Understanding the Ardean View makes a beginner into an expert', until the player reaches 3.7 AD
 
 ## 21. Game

@@ -21,17 +21,58 @@ pub const TEXT_BALLOON_FONT_SIZE: f32 = 20.0;
 pub struct TutorialProgress {
     /// Where the player started, in pixels, once the player is there
     pub start_x: Option<f32>,
-    /// The text balloon shown last: 0 for how to move right, 1 for none, 2 for 'what is that',
-    /// 3 for none, 4 for how to use a flashbang, 5 for how to jump
+    /// 0 while the main character tells how to move right, after that 1 + the index in `TALKS`
+    /// of the next talk
     pub step: usize,
+    /// Is the text balloon of the current talk shown?
+    pub shown: bool,
 }
 
-/// How far the player moves right, in Ardean Distances, before wondering what it sees
-pub const WONDER_START: f32 = 0.5;
-/// How far the player moves right, in Ardean Distances, before it stops wondering
-pub const WONDER_END: f32 = 0.9;
-/// How far the player moves right, in Ardean Distances, before being told how to use a flashbang
-pub const FLASHBANG_START: f32 = 1.0;
+/// When a talk of the main character starts or ends
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Moment {
+    /// When the player has moved this many Ardean Distances to the right
+    At(f32),
+    /// When a flashbang has been used
+    Flashbang,
+}
+
+/// What the main character says in the tutorial, from when to when.
+/// `[Space]` is shown as the symbol of the jump key
+pub const TALKS: [(&str, Moment, Moment); 8] = [
+    (
+        "Hey, what is that? Keep moving to the right",
+        Moment::At(0.5),
+        Moment::At(0.9),
+    ),
+    (
+        "Hold [Space] to use a flashbang",
+        Moment::At(1.0),
+        Moment::Flashbang,
+    ),
+    ("Press [Space] to jump", Moment::Flashbang, Moment::At(1.2)),
+    (
+        "A flashbang only lasts a couple of seconds, before it fades out",
+        Moment::At(1.3),
+        Moment::At(1.9),
+    ),
+    (
+        "The circle, called the Ardean View, shows how I see the world",
+        Moment::At(2.0),
+        Moment::At(2.5),
+    ),
+    (
+        "We are approaching a pit with water. It is harmless. Try to jump over it using the Ardean View",
+        Moment::At(2.5),
+        Moment::At(2.9),
+    ),
+    (
+        "Well done! Understanding the Ardean View makes a beginner into an expert",
+        Moment::At(3.2),
+        Moment::At(3.7),
+    ),
+    ("", Moment::At(f32::INFINITY), Moment::At(f32::INFINITY)),
+];
 
 /// The text balloons of the tutorial
 pub struct TutorialPlugin;
@@ -156,41 +197,34 @@ fn follow_progress(
     let x = players.iter().map(|player| player.position.x).next();
     let start_x = *progress.start_x.get_or_insert(x.unwrap_or_default());
     let moved = (x.unwrap_or(start_x) - start_x) / crate::ardean_view::ARDEAN_DISTANCE;
-    let jump = bindings.key(crate::controls::Action::Jump);
-    let next = match progress.step {
-        1 if moved >= WONDER_START => Some((
-            vec![Part::Text(
-                "Hey, what is that? Keep moving to the right".to_string(),
-            )],
-            "Hey, what is that? Keep moving to the right",
-        )),
-        2 if moved >= WONDER_END => Some((vec![], "")),
-        3 if moved >= FLASHBANG_START => Some((
-            vec![
-                Part::Text("Hold ".to_string()),
-                Part::Key(jump),
-                Part::Text(" to use a flashbang".to_string()),
-            ],
-            "Hold [Space] to use a flashbang",
-        )),
-        4 if flashbang.is_some_and(|shown| shown.0) => Some((
-            vec![
-                Part::Text("Press ".to_string()),
-                Part::Key(jump),
-                Part::Text(" to jump".to_string()),
-            ],
-            "Press [Space] to jump",
-        )),
-        _ => None,
+    let flashbang_used = flashbang.is_some_and(|shown| shown.0);
+    let reached = |moment: Moment| match moment {
+        Moment::At(distance) => moved >= distance,
+        Moment::Flashbang => flashbang_used,
     };
-    if let Some((parts, text)) = next {
+    if progress.step == 0 {
+        return;
+    }
+    let (text, start, end) = TALKS[progress.step - 1];
+    if progress.shown && reached(end) {
         balloons
             .iter()
             .for_each(|balloon| commands.entity(balloon).despawn());
-        if !parts.is_empty() {
-            spawn_text_balloon(&mut commands, &mut images, parts, text);
-        }
+        progress.shown = false;
         progress.step += 1;
+    } else if !progress.shown && reached(start) {
+        let jump = bindings.key(crate::controls::Action::Jump);
+        let mut parts = vec![];
+        for (index, piece) in text.split("[Space]").enumerate() {
+            if index > 0 {
+                parts.push(Part::Key(jump));
+            }
+            if !piece.is_empty() {
+                parts.push(Part::Text(piece.to_string()));
+            }
+        }
+        spawn_text_balloon(&mut commands, &mut images, parts, text);
+        progress.shown = true;
     }
 }
 

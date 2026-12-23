@@ -379,18 +379,25 @@ def main():
 
 
 def build_tutorial():
-    """The tutorial level: flat, with only 200 horizontal ground blocks
-    and then a column of finish blocks"""
+    """The tutorial level: flat ground of 200 blocks wide, with only the features
+    to introduce the most important game mechanics, and then a column of finish blocks"""
+    ardean_distance = 13
+    surface = HEIGHT - 4
     level = Level(WIDTH + 1)
     for column in range(WIDTH):
-        level.set(column, HEIGHT - 1, GROUND)
+        for row in range(surface, HEIGHT):
+            level.set(column, row, GROUND)
     for row in range(HEIGHT):
         level.set(WIDTH, row, FINISH)
-    level.set(START_COLUMN, HEIGHT - 2, PLAYER_START)
-    # One higher ground block, 1.1 Ardean Distance (of 13 blocks) right of the player's start
-    level.set(START_COLUMN + round(1.1 * 13), HEIGHT - 2, GROUND)
+    level.set(START_COLUMN, surface - 1, PLAYER_START)
+    # One higher ground block, 1.1 Ardean Distance right of the player's start
+    level.set(START_COLUMN + round(1.1 * ardean_distance), surface - 1, GROUND)
+    # A pit with water, 2 blocks wide and 3 blocks deep, 3 Ardean Distances right of the start
+    pit = START_COLUMN + 3 * ardean_distance
+    for column in range(pit, pit + 2):
+        for row in range(surface, surface + 3):
+            level.set(column, row, WATER)
     return level
-
 
 if __name__ == "__main__":
     main()
