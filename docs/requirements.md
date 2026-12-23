@@ -803,7 +803,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 - [x] R20.1: In both the tutorial level and the main game, text is displayed via a text balloon
   from the main character, making it appear the main character is talking
-    - [ ] R20.1.1: A long text is split over multiple lines, so that the text balloon fits on the screen
+    - [x] R20.1.1: A long text is split over multiple lines, so that the text balloon fits on the screen
 - [x] R20.2: At the start of the tutorial level, the main character says
   'Press [→] to move right', with the symbol of the key to move right.
   The text balloon goes away when the player pressed the key to move right

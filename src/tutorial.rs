@@ -96,7 +96,25 @@ pub const BALLOON_LINE_LENGTH: usize = 40;
 /// The lines of a text balloon: a long text is split over multiple lines, at spaces
 #[must_use]
 pub fn balloon_lines(parts: Vec<crate::key_text::Part>) -> Vec<Vec<crate::key_text::Part>> {
-    vec![parts]
+    use crate::key_text::Part;
+    // A text with a key is short, and stays on one line
+    let [Part::Text(text)] = parts.as_slice() else {
+        return vec![parts];
+    };
+    let mut lines: Vec<String> = vec![];
+    for word in text.split(' ') {
+        match lines.last_mut() {
+            Some(line) if line.len() + 1 + word.len() <= BALLOON_LINE_LENGTH => {
+                line.push(' ');
+                line.push_str(word);
+            }
+            _ => lines.push(word.to_string()),
+        }
+    }
+    lines
+        .into_iter()
+        .map(|line| vec![Part::Text(line)])
+        .collect()
 }
 
 /// A text balloon above the main character, which is in the center of the screen,
@@ -108,7 +126,8 @@ pub fn spawn_text_balloon(
     text: &str,
 ) {
     let text_of_balloon = text;
-    let text = crate::key_text::parts_text(images, vec![parts], text, TEXT_BALLOON_FONT_SIZE);
+    let text =
+        crate::key_text::parts_text(images, balloon_lines(parts), text, TEXT_BALLOON_FONT_SIZE);
     commands
         .spawn((
             DespawnOnExit(AppState::Playing),
