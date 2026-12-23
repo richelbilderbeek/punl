@@ -6,12 +6,9 @@
 [![Check spelling](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_spelling.yml/badge.svg)](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_spelling.yml)
 [![Check links](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_links.yml/badge.svg)](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_links.yml)
 
-A platformer inspired by Super Mario Bros. by Nintendo,
-and by the book 'The Planiverse' by A. K. Dewdney,
+A platformer inspired by the book 'The Planiverse' by A. K. Dewdney,
 made with [Rust](https://www.rust-lang.org/)
 and the [Bevy](https://bevy.org/) game engine.
-Super Mario Bros. is a trademark of Nintendo.
-This game is not made by, or affiliated with, Nintendo.
 
 Read more on [the website](https://richelbilderbeek.github.io/super_ardean_brothers/).
 
