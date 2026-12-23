@@ -23,6 +23,7 @@ These are all the communication files, newest first:
 - Collaboration is encouraged, and a friendly tone must always be maintained
 - In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote
 - Content is suggested via Pull Requests
+- Due to the experimental nature of AI collaboration, it can be stopped at any time, without warning
 - A Pull Request that does not conflict with the [requirements](../requirements.md) of this repo
   is accepted. In case of conflict, the repo owner, `richelbilderbeek` is notified,
   and he gets to decide
