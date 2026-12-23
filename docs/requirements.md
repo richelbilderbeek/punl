@@ -436,7 +436,7 @@ The rules for all screens, then the rules for each screen.
   with 'Controls', 'About' and 'Quit' next to each other below these
 - [x] R12.4: Pressing the right arrow or '2' changes 'Start 1 player game' into
   'Start 2 player game'. Pressing the left arrow or '1' changes it back
-    - [ ] R12.4.1: Next to 'Start' is the mode of the game: 'Beginner' or 'Expert'.
+    - [x] R12.4.1: Next to 'Start' is the mode of the game: 'Beginner' or 'Expert'.
       Pressing 'B' chooses Beginner mode and 'E' chooses Expert mode.
       Activating the button of the mode switches between the two.
       A game is played in the mode that the menu shows

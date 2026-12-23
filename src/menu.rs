@@ -5,6 +5,7 @@
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/main_menu.png" alt="Main menu" width="384">
 
 use crate::app_state::{AppState, screen};
+use crate::flashbang::GameMode;
 use crate::svg::outlined_text;
 use bevy::picking::hover::Hovered;
 use bevy::prelude::*;
@@ -14,14 +15,17 @@ use bevy::ui_widgets::{Activate, Button};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum MenuItem {
     Start,
+    /// The mode of the game: Beginner or Expert
+    Mode,
     Controls,
     About,
     Quit,
 }
 
 impl MenuItem {
-    pub const ALL: [MenuItem; 4] = [
+    pub const ALL: [MenuItem; 5] = [
         MenuItem::Start,
+        MenuItem::Mode,
         MenuItem::Controls,
         MenuItem::About,
         MenuItem::Quit,
@@ -32,6 +36,7 @@ impl MenuItem {
     pub fn key(self) -> KeyCode {
         match self {
             MenuItem::Start => KeyCode::KeyS,
+            MenuItem::Mode => KeyCode::KeyB,
             MenuItem::Controls => KeyCode::KeyC,
             MenuItem::About => KeyCode::KeyA,
             MenuItem::Quit => KeyCode::KeyQ,
@@ -43,6 +48,7 @@ impl MenuItem {
     pub fn label(self) -> &'static str {
         match self {
             MenuItem::Start => "Start 1 player game",
+            MenuItem::Mode => "Beginner",
             MenuItem::Controls => "Controls",
             MenuItem::About => "About",
             MenuItem::Quit => "Quit",
@@ -65,12 +71,22 @@ impl Menu {
         if self.two_players { 2 } else { 1 }
     }
 
-    /// The text on the button of a menu item
+    /// The text on the button of a menu item, in a mode of the game
     #[must_use]
-    pub fn label(&self, item: MenuItem) -> String {
-        match item {
-            MenuItem::Start => format!("Start {} player game", self.player_count()),
+    pub fn label(&self, item: MenuItem, mode: GameMode) -> String {
+        match (item, mode) {
+            (MenuItem::Start, _) => format!("Start {} player game", self.player_count()),
+            (MenuItem::Mode, GameMode::Expert) => "Expert".to_string(),
             _ => item.label().to_string(),
+        }
+    }
+
+    /// The key of a menu item, in a mode of the game: the first letter of its label
+    #[must_use]
+    pub fn key(item: MenuItem, mode: GameMode) -> KeyCode {
+        match (item, mode) {
+            (MenuItem::Mode, GameMode::Expert) => KeyCode::KeyE,
+            _ => item.key(),
         }
     }
 
@@ -138,7 +154,7 @@ impl Plugin for MenuPlugin {
                     menu_keyboard,
                     select_hovered,
                     highlight_selected,
-                    update_labels.run_if(resource_changed::<Menu>),
+                    update_labels,
                     show_menu_players.run_if(resource_changed::<Menu>),
                     fly_menu_hint,
                     remove_hint_after_flashbang
@@ -165,9 +181,11 @@ fn spawn_hint(commands: &mut Commands, images: &mut Assets<Image>) {
     ));
 }
 
+#[allow(clippy::too_many_lines)]
 fn spawn_menu(
     mut commands: Commands,
     menu: Res<Menu>,
+    mode: Res<GameMode>,
     mut images: ResMut<Assets<Image>>,
     asset_server: Res<AssetServer>,
     mut hint_shown: Local<bool>,
@@ -180,7 +198,7 @@ fn spawn_menu(
     let title = outlined_text(&mut images, "Punl: a 2D Journey", 48.0);
     let mut labels = Vec::new();
     for item in MenuItem::ALL {
-        labels.push(button_label(&mut images, &menu, item));
+        labels.push(button_label(&mut images, &menu, item, *mode));
     }
     commands
         .spawn(screen(AppState::Menu, Color::NONE))
@@ -248,12 +266,25 @@ fn spawn_menu(
                 ))
                 .with_children(|column| {
                     let mut labels = labels.into_iter();
-                    // 'Start' is wide, the others are next to each other below it
+                    // 'Start' is wide, with the mode next to it.
+                    // The others are next to each other below these
                     let start = labels.next().unwrap();
+                    let mode = labels.next().unwrap();
                     column
-                        .spawn(menu_button(MenuItem::Start, px(480)))
-                        .with_children(|button| {
-                            button.spawn(start);
+                        .spawn(Node {
+                            flex_direction: FlexDirection::Row,
+                            column_gap: px(8),
+                            ..default()
+                        })
+                        .with_children(|row| {
+                            row.spawn(menu_button(MenuItem::Start, Val::Auto))
+                                .with_children(|button| {
+                                    button.spawn(start);
+                                });
+                            row.spawn(menu_button(MenuItem::Mode, Val::Auto))
+                                .with_children(|button| {
+                                    button.spawn(mode);
+                                });
                         });
                     column
                         .spawn(Node {
@@ -262,7 +293,7 @@ fn spawn_menu(
                             ..default()
                         })
                         .with_children(|row| {
-                            for (item, label) in MenuItem::ALL.into_iter().skip(1).zip(labels) {
+                            for (item, label) in MenuItem::ALL.into_iter().skip(2).zip(labels) {
                                 row.spawn(menu_button(item, Val::Auto))
                                     .with_children(|button| {
                                         button.spawn(label);
@@ -354,11 +385,18 @@ pub const MENU_PLAYER_SIZE: f32 = 96.0;
 /// Do what a menu item is for
 fn activate_item(
     item: MenuItem,
+    mode: &mut GameMode,
     next_state: &mut NextState<AppState>,
     exit: &mut MessageWriter<AppExit>,
 ) {
     match item {
         MenuItem::Start => next_state.set(AppState::LevelStart),
+        MenuItem::Mode => {
+            *mode = match *mode {
+                GameMode::Beginner => GameMode::Expert,
+                GameMode::Expert => GameMode::Beginner,
+            };
+        }
         MenuItem::Controls => next_state.set(AppState::Controls),
         MenuItem::About => next_state.set(AppState::About),
         MenuItem::Quit => {
@@ -370,6 +408,7 @@ fn activate_item(
 fn menu_keyboard(
     keys: Res<ButtonInput<KeyCode>>,
     mut menu: ResMut<Menu>,
+    mut mode: ResMut<GameMode>,
     mut next_state: ResMut<NextState<AppState>>,
     mut exit: MessageWriter<AppExit>,
 ) {
@@ -387,15 +426,25 @@ fn menu_keyboard(
     }
     // Only Enter activates the selected item: holding Space triggers a flashbang
     if keys.just_pressed(KeyCode::Enter) {
-        activate_item(menu.selected(), &mut next_state, &mut exit);
+        activate_item(menu.selected(), &mut mode, &mut next_state, &mut exit);
     }
     if keys.just_pressed(KeyCode::Escape) {
-        activate_item(MenuItem::Quit, &mut next_state, &mut exit);
+        activate_item(MenuItem::Quit, &mut mode, &mut next_state, &mut exit);
+    }
+    // 'B' chooses Beginner mode, 'E' chooses Expert mode
+    for (key, chosen) in [
+        (KeyCode::KeyB, GameMode::Beginner),
+        (KeyCode::KeyE, GameMode::Expert),
+    ] {
+        if keys.just_pressed(key) {
+            menu.select(MenuItem::Mode);
+            *mode = chosen;
+        }
     }
     for item in MenuItem::ALL {
-        if keys.just_pressed(item.key()) {
+        if item != MenuItem::Mode && keys.just_pressed(item.key()) {
             menu.select(item);
-            activate_item(item, &mut next_state, &mut exit);
+            activate_item(item, &mut mode, &mut next_state, &mut exit);
         }
     }
 }
@@ -417,12 +466,13 @@ fn on_button_activated(
     activate: On<Activate>,
     buttons: Query<&MenuButton>,
     mut menu: ResMut<Menu>,
+    mut mode: ResMut<GameMode>,
     mut next_state: ResMut<NextState<AppState>>,
     mut exit: MessageWriter<AppExit>,
 ) {
     if let Ok(button) = buttons.get(activate.entity) {
         menu.select(button.0);
-        activate_item(button.0, &mut next_state, &mut exit);
+        activate_item(button.0, &mut mode, &mut next_state, &mut exit);
     }
 }
 
@@ -430,13 +480,18 @@ fn on_button_activated(
 pub const MENU_KEY_SCALE: f32 = 2.0;
 
 /// The label of a menu button: the image of its key, as its first letter, and the rest of its text
-fn button_label(images: &mut Assets<Image>, menu: &Menu, item: MenuItem) -> impl Bundle + use<> {
-    let label = menu.label(item);
+fn button_label(
+    images: &mut Assets<Image>,
+    menu: &Menu,
+    item: MenuItem,
+    mode: GameMode,
+) -> impl Bundle + use<> {
+    let label = menu.label(item, mode);
     let rest: String = label.chars().skip(1).collect();
     crate::key_text::parts_text_with_big_keys(
         images,
         vec![vec![
-            crate::key_text::Part::Key(item.key()),
+            crate::key_text::Part::Key(Menu::key(item, mode)),
             crate::key_text::Part::Text(rest),
         ]],
         &label,
@@ -445,22 +500,23 @@ fn button_label(images: &mut Assets<Image>, menu: &Menu, item: MenuItem) -> impl
     )
 }
 
-/// Show the number of players on the 'Start' button
+/// Show the number of players on the 'Start' button, and the mode on its button
 fn update_labels(
     mut commands: Commands,
     menu: Res<Menu>,
+    mode: Res<GameMode>,
     mut images: ResMut<Assets<Image>>,
     buttons: Query<(&MenuButton, &Children)>,
     texts: Query<&crate::svg::OutlinedText>,
 ) {
     for (button, children) in &buttons {
-        let label = menu.label(button.0);
+        let label = menu.label(button.0, *mode);
         for &child in children {
             if texts.get(child).is_ok_and(|text| text.0 != label) {
                 commands
                     .entity(child)
                     .despawn_related::<Children>()
-                    .insert(button_label(&mut images, &menu, button.0));
+                    .insert(button_label(&mut images, &menu, button.0, *mode));
             }
         }
     }
@@ -775,7 +831,7 @@ mod tests {
     fn arrow_keys_change_the_selection() {
         let mut app = test_app();
         press(&mut app, KeyCode::ArrowDown);
-        assert_eq!(selected_item(&app), MenuItem::Controls);
+        assert_eq!(selected_item(&app), MenuItem::Mode);
         press(&mut app, KeyCode::ArrowUp);
         assert_eq!(selected_item(&app), MenuItem::Start);
     }
@@ -786,7 +842,7 @@ mod tests {
         press(&mut app, KeyCode::ArrowDown);
         let mut query = app.world_mut().query::<(&MenuButton, &BorderColor)>();
         for (button, color) in query.iter(app.world()) {
-            let expected = if button.0 == MenuItem::Controls {
+            let expected = if button.0 == MenuItem::Mode {
                 SELECTED_COLOR
             } else {
                 NORMAL_COLOR
@@ -808,6 +864,7 @@ mod tests {
     fn controls_shows_the_controls_screen() {
         let mut app = test_app();
         press(&mut app, KeyCode::ArrowDown);
+        press(&mut app, KeyCode::ArrowDown);
         press(&mut app, KeyCode::Enter);
         assert_eq!(state(&app), AppState::Controls);
         let mut app = test_app();
@@ -818,6 +875,7 @@ mod tests {
     #[test]
     fn about_shows_the_about_screen() {
         let mut app = test_app();
+        press(&mut app, KeyCode::ArrowDown);
         press(&mut app, KeyCode::ArrowDown);
         press(&mut app, KeyCode::ArrowDown);
         press(&mut app, KeyCode::Enter);
