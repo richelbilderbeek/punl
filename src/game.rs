@@ -1250,12 +1250,18 @@ fn wait_after_death(
     time: Res<Time>,
     mut death: ResMut<Death>,
     mut players: ResMut<Players>,
+    tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
     if !death.0.tick(time.delta()).just_finished() {
         return;
     }
     commands.remove_resource::<Death>();
+    // In the tutorial, a player has infinite lives
+    if tutorial.is_some() {
+        next_state.set(AppState::LevelStart);
+        return;
+    }
     if players.die() {
         next_state.set(AppState::GameOver);
         return;

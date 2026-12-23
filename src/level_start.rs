@@ -277,21 +277,39 @@ fn spawn_level_start(
     mut images: ResMut<Assets<Image>>,
     players: Res<Players>,
     level_number: Res<LevelNumber>,
+    tutorial: Option<Res<TutorialPlaying>>,
     music: Query<Entity, With<Music>>,
     asset_server: Res<AssetServer>,
 ) {
     music
         .iter()
         .for_each(|entity| commands.entity(entity).try_despawn());
+    // The 'Tutorial Start Screen' is like the 'Start level' screen, with infinite lives,
+    // without the journey and without new enemies
+    let tutorial = tutorial.is_some();
+    let lines = if tutorial {
+        [
+            format!("Player {}", players.number()),
+            "Lives: infinite".to_string(),
+            "Tutorial".to_string(),
+        ]
+    } else {
+        level_start_texts(&players, level_number.0)
+    };
     let mut texts = Vec::new();
-    for text in level_start_texts(&players, level_number.0) {
+    for text in lines {
         texts.push(outlined_text(&mut images, &text, 48.0));
     }
     let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
-    let journey = journey(&mut images, level_number.0);
+    let journey = (!tutorial).then(|| journey(&mut images, level_number.0));
     let world = world_of_arde(&mut images, &asset_server);
+    let introduced = if tutorial {
+        &[][..]
+    } else {
+        crate::enemies::introduced_enemies(level_number.0)
+    };
     // The new types of enemy of this level, at the top-right corner, next to each other
-    let new_enemies: Vec<_> = crate::enemies::introduced_enemies(level_number.0)
+    let new_enemies: Vec<_> = introduced
         .iter()
         .rev()
         .enumerate()
@@ -344,7 +362,9 @@ fn spawn_level_start(
                         }
                     });
                 });
-            parent.spawn(journey);
+            if let Some(journey) = journey {
+                parent.spawn(journey);
+            }
             parent.spawn(world);
             for new_enemy in new_enemies {
                 parent.spawn(new_enemy);
@@ -384,7 +404,8 @@ mod tests {
     #[test]
     fn starting_a_game_shows_player_1_with_3_lives_at_level_1_without_music() {
         let mut app = test_app();
-        press(&mut app, KeyCode::Enter);
+        press(&mut app, KeyCode::Digit1);
+        press(&mut app, KeyCode::KeyS);
         app.update();
         assert_eq!(state(&app), AppState::LevelStart);
         assert_eq!(texts(&mut app), vec!["Player 1", "Lives: 3", "Level 1"]);
