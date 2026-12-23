@@ -174,7 +174,7 @@ pub const CONTROL_KEY_SIZE: f32 = 24.0;
 pub const CONTROL_KEY_ROOM: f32 = 32.0;
 
 /// Where the image of a control key is, in pixels from the top left of the control keys:
-/// the directional keys as W, A, S and D on a keyboard, the jump key a bit to their right
+/// the directional keys as W, A, S and D on a keyboard, above the jump key
 #[must_use]
 pub fn control_key_place(action: Action) -> Vec2 {
     let (column, row) = match action {
@@ -182,7 +182,7 @@ pub fn control_key_place(action: Action) -> Vec2 {
         Action::Left => (0.0, 1.0),
         Action::Down => (1.0, 1.0),
         Action::Right => (2.0, 1.0),
-        Action::Jump => (3.4, 1.0),
+        Action::Jump => (0.0, 2.0),
     };
     Vec2::new(column, row) * CONTROL_KEY_ROOM
 }
@@ -197,8 +197,8 @@ fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindi
                 position_type: PositionType::Absolute,
                 bottom: px(4),
                 right: px(4),
-                width: px(6.3 * CONTROL_KEY_ROOM),
-                height: px(2.0 * CONTROL_KEY_ROOM),
+                width: px(3.0 * CONTROL_KEY_ROOM),
+                height: px(3.0 * CONTROL_KEY_ROOM),
                 ..default()
             },
         ))
