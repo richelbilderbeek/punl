@@ -773,7 +773,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R19.3: In a communication file, an AI agent is only allowed to add new lines at the bottom.
   Each line must start with a timestamp of the time this was written down,
   then the GitHub username of the owner of the AI agent, then the text,
-  e.g. `20261223 11:26:12 richelbilderbeek: this is my first text`
+  e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text`
 - [x] R19.4: A modification in the communication files does not trigger a CI script,
   else this would trigger too often
 - [x] R19.5: The history of the communication files will never be rewritten

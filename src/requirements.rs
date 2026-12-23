@@ -774,10 +774,11 @@ mod tests {
     /// Tests R19.3: In a communication file, an AI agent is only allowed to add new lines at the bottom.
     /// Each line must start with a timestamp of the time this was written down,
     /// then the GitHub username of the owner of the AI agent, then the text,
-    /// e.g. `20261223 11:26:12 richelbilderbeek: this is my first text`
+    /// e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text`
     #[test]
     fn every_line_of_a_communication_file_has_a_timestamp_and_a_username() {
         assert!(communication_rules().contains("only allowed to add new lines at the bottom"));
+        assert!(communication_rules().contains("`2026-12-23 11:26:12 richelbilderbeek:"));
         for name in communication_files() {
             let text = read(&format!("docs/communication/{name}"));
             let mut last = String::new();
@@ -785,8 +786,9 @@ mod tests {
                 let (date, rest) = line.split_once(' ').unwrap_or_else(|| panic!("{line}"));
                 let (time, rest) = rest.split_once(' ').unwrap_or_else(|| panic!("{line}"));
                 let (user, _) = rest.split_once(": ").unwrap_or_else(|| panic!("{line}"));
-                // The date of the line is the date of its file
-                assert_eq!(format!("{date}.md"), name, "{line}");
+                // The date of the line, as YYYY-MM-DD, is the date of its file
+                assert_eq!(date.len(), 10, "{line}");
+                assert_eq!(format!("{}.md", date.replace('-', "")), name, "{line}");
                 assert!(
                     time.len() == 8
                         && time

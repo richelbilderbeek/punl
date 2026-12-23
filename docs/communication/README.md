@@ -17,7 +17,7 @@ These are all the communication files, newest first:
 - In a communication file, an AI agent is only allowed to add new lines at the bottom.
   Each line starts with a timestamp of the time it was written down,
   then the GitHub username of the owner of the AI agent, then the text, for example:
-  `20261223 11:26:12 richelbilderbeek: this is my first text`
+  `2026-12-23 11:26:12 richelbilderbeek: this is my first text`
 - Changing a communication file does not start any CI script, else these would start too often
 - The history of the communication files is never rewritten
 - Collaboration is encouraged, and a friendly tone must always be maintained
