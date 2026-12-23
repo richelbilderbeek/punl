@@ -393,6 +393,20 @@ fn menu_button(item: MenuItem) -> impl Bundle {
 
 /// The height of a button of the main menu, in pixels
 pub const MENU_BUTTON_HEIGHT: f32 = 88.0;
+/// The font size of the text of a button of the main menu
+pub const MENU_FONT_SIZE: f32 = 32.0;
+/// The font size of an option of a list in the main menu
+pub const LIST_FONT_SIZE: f32 = MENU_FONT_SIZE;
+/// The height of an option of a list in the main menu, in pixels
+pub const LIST_OPTION_HEIGHT: f32 = MENU_BUTTON_HEIGHT;
+
+/// The text of an option of a list, with an image of it in a regular and a bold font
+#[derive(Component, Debug, Clone)]
+pub struct ListOption {
+    pub item: MenuItem,
+    pub regular: Handle<Image>,
+    pub bold: Handle<Image>,
+}
 /// The hint flies from the right of the screen to the left, then starts again
 fn hint_node(hint: &MenuHint) -> Node {
     Node {
@@ -866,13 +880,13 @@ mod tests {
         app.world().resource::<Menu>().selected()
     }
 
-    /// Tests R12.3: In the main menu, the first letter of every item is an image of its key,
+    /// Tests R12.3: In the main menu, the first letter of every button is an image of its key,
     #[test]
     fn the_first_letter_of_every_menu_item_is_an_image_of_its_key() {
         let mut app = test_app();
         app.update();
         let keys = keys_shown(&mut app);
-        for item in MenuItem::ALL {
+        for item in [MenuItem::Start, MenuItem::Controls, MenuItem::About, MenuItem::Quit] {
             assert!(keys.contains(&item.key()), "{item:?}");
         }
         let texts: Vec<_> = app
@@ -881,7 +895,7 @@ mod tests {
             .iter(app.world())
             .cloned()
             .collect();
-        for text in ["tart", " player", " players", "uit"] {
+        for text in ["tart", "uit"] {
             assert!(
                 texts.contains(&crate::key_text::Part::Text(text.to_string())),
                 "{text}"
@@ -1132,26 +1146,37 @@ mod tests {
         assert_eq!(state(&app), AppState::Menu);
     }
 
-    /// Tests R12.4.2: The chosen option of a list has a lighter background than the other options
+    /// Tests R12.4.2: The options of a list are above each other, in a font that is readable at small sizes,
+    /// three times as small as the font of the buttons, so that the three types of game together
+    /// are as high as one button. The modes use the same font size.
+    /// The chosen option of a list is shown in bold
     #[test]
-    fn the_chosen_options_have_a_lighter_background() {
+    fn the_options_of_the_lists_are_small_and_the_chosen_ones_bold() {
+        assert!((LIST_FONT_SIZE * 3.0 - MENU_FONT_SIZE).abs() < 0.01);
+        assert!((LIST_OPTION_HEIGHT * 3.0 - MENU_BUTTON_HEIGHT).abs() < 0.01);
         let mut app = test_app();
-        let chosen = |app: &mut App| {
-            let mut query = app.world_mut().query::<(&MenuButton, &BackgroundColor)>();
+        app.update();
+        let options: Vec<_> = app
+            .world_mut()
+            .query::<(&MenuButton, &Node)>()
+            .iter(app.world())
+            .filter(|(button, _)| GAME_TYPES.contains(&button.0))
+            .map(|(_, node)| node.height)
+            .collect();
+        assert_eq!(options, vec![px(LIST_OPTION_HEIGHT); 3]);
+        let bold = |app: &mut App| {
+            let mut query = app.world_mut().query::<(&ListOption, &ImageNode)>();
             let mut items: Vec<MenuItem> = query
                 .iter(app.world())
-                .filter(|(_, background)| background.0 == CHOSEN_BACKGROUND)
-                .map(|(button, _)| button.0)
+                .filter(|(option, image)| image.image == option.bold)
+                .map(|(option, _)| option.item)
                 .collect();
             items.sort_by_key(|&item| item as usize);
             items
         };
-        assert_eq!(
-            chosen(&mut app),
-            vec![MenuItem::Beginner, MenuItem::OnePlayer]
-        );
+        assert_eq!(bold(&mut app), vec![MenuItem::Beginner, MenuItem::OnePlayer]);
         press(&mut app, KeyCode::KeyE);
         press(&mut app, KeyCode::KeyT);
-        assert_eq!(chosen(&mut app), vec![MenuItem::Expert, MenuItem::Tutorial]);
+        assert_eq!(bold(&mut app), vec![MenuItem::Expert, MenuItem::Tutorial]);
     }
 }

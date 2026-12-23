@@ -465,12 +465,11 @@ The rules for all screens, then the rules for each screen.
 
 - [x] R12.2: The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'),
   a list of the modes ('Beginner' and 'Expert'), 'Controls', 'About' and 'Quit'
-- [x] R12.3: In the main menu, the first letter of every item is an image of its key,
-  such as the 'S' key for 'Start' and the '1' key for '1 player'.
+- [ ] R12.3: In the main menu, the first letter of every button is an image of its key,
+  such as the 'S' key for 'Start' and the 'Q' key for 'Quit'.
   These images of keys are twice as big as elsewhere.
-  To fit on the screen, 'Start' and the list of the modes are next to each other,
-  with the list of the types of game below these,
-  and 'Controls', 'About' and 'Quit' next to each other below that
+  To fit on the screen, 'Start', the list of the types of game and the list of the modes
+  are next to each other, with 'Controls', 'About' and 'Quit' next to each other below these
 - [x] R12.4: The list of the types of game always shows 'Tutorial', '1 player' and '2 players',
   of which one is chosen: at the start, '1 player'. Pressing 'T', '1' or '2' chooses that type of game.
   The right arrow chooses the next type of game, the left arrow the previous one.
@@ -478,7 +477,10 @@ The rules for all screens, then the rules for each screen.
     - [x] R12.4.1: The list of the modes always shows 'Beginner' and 'Expert',
       of which one is chosen: at the start, 'Beginner'. Pressing 'B' or 'E' chooses that mode.
       Activating an option chooses it. A game is played in the mode that the menu shows
-    - [x] R12.4.2: The chosen option of a list has a lighter background than the other options
+    - [ ] R12.4.2: The options of a list are above each other, in a font that is readable at small sizes,
+      three times as small as the font of the buttons, so that the three types of game together
+      are as high as one button. The modes use the same font size.
+      The chosen option of a list is shown in bold
 - [x] R12.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1.
   With '2 players', it shows the sprites of both players.
   The sprites are in the center of the Ardean View, with the title above them
