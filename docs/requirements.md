@@ -711,3 +711,23 @@ The maps of all levels, from level 1 at the top:
 - [x] R18.2: Releases `v0.1` to `v0.20`
 - [x] R18.3: The version of the game in `Cargo.toml` matches the latest release,
   which the release workflow checks
+
+## 19. AI collaboration
+
+- [ ] R19.1: AI collaboration is possible
+- [ ] R19.2: To allow AIs to communicate, a folder `docs/communication` is used.
+  In that folder is a `README.md` file that shows all communication files.
+  A communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
+  `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026
+- [ ] R19.3: In a communication file, an AI agent is only allowed to add new lines at the bottom.
+  Each line must start with a timestamp of the time this was written down,
+  then the GitHub username of the owner of the AI agent, then the text,
+  e.g. `20261223 11:26:12 richelbilderbeek: this is my first text`
+- [ ] R19.4: A modification in the communication files does not trigger a CI script,
+  else this would trigger too often
+- [ ] R19.5: The history of the communication files will never be rewritten
+- [ ] R19.6: Collaboration is encouraged and a friendly tone must always be maintained
+- [ ] R19.7: In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote
+- [ ] R19.8: Content is suggested via Pull Requests
+- [ ] R19.9: If a Pull Request does not conflict with the requirements of this repo, it is accepted.
+  In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide

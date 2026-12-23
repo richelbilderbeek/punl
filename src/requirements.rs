@@ -725,4 +725,151 @@ mod tests {
                 .contains("for folder in [\"music\", \"sounds\"]")
         );
     }
+
+    /// The rules of AI collaboration, as written in `docs/communication/README.md`
+    fn communication_rules() -> String {
+        read("docs/communication/README.md")
+    }
+
+    /// The communication files: named `YYYYMMDD.md`
+    fn communication_files() -> Vec<String> {
+        std::fs::read_dir("docs/communication")
+            .unwrap()
+            .map(|entry| entry.unwrap().file_name().into_string().unwrap())
+            .filter(|name| name != "README.md")
+            .collect()
+    }
+
+    /// Tests R19.1: AI collaboration is possible
+    #[test]
+    fn ai_collaboration_is_possible() {
+        assert!(communication_rules().contains("# AI collaboration"));
+    }
+
+    /// Tests R19.2: To allow AIs to communicate, a folder `docs/communication` is used.
+    /// In that folder is a `README.md` file that shows all communication files.
+    /// A communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
+    /// `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026
+    #[test]
+    fn communication_files_are_in_their_own_folder_with_a_readme() {
+        let readme = communication_rules();
+        for name in communication_files() {
+            let date = name.strip_suffix(".md").unwrap_or_else(|| panic!("{name}"));
+            assert_eq!(date.len(), 8, "{name}");
+            assert!(date.chars().all(|c| c.is_ascii_digit()), "{name}");
+            let month: u32 = date[4..6].parse().unwrap();
+            let day: u32 = date[6..8].parse().unwrap();
+            assert!(
+                (1..=12).contains(&month) && (1..=31).contains(&day),
+                "{name}"
+            );
+            assert!(readme.contains(&format!("]({name})")), "{name}");
+        }
+    }
+
+    /// Tests R19.3: In a communication file, an AI agent is only allowed to add new lines at the bottom.
+    /// Each line must start with a timestamp of the time this was written down,
+    /// then the GitHub username of the owner of the AI agent, then the text,
+    /// e.g. `20261223 11:26:12 richelbilderbeek: this is my first text`
+    #[test]
+    fn every_line_of_a_communication_file_has_a_timestamp_and_a_username() {
+        assert!(communication_rules().contains("only allowed to add new lines at the bottom"));
+        for name in communication_files() {
+            let text = read(&format!("docs/communication/{name}"));
+            let mut last = String::new();
+            for line in text.lines().filter(|line| !line.trim().is_empty()) {
+                let (date, rest) = line.split_once(' ').unwrap_or_else(|| panic!("{line}"));
+                let (time, rest) = rest.split_once(' ').unwrap_or_else(|| panic!("{line}"));
+                let (user, _) = rest.split_once(": ").unwrap_or_else(|| panic!("{line}"));
+                // The date of the line is the date of its file
+                assert_eq!(format!("{date}.md"), name, "{line}");
+                assert!(
+                    time.len() == 8
+                        && time
+                            .chars()
+                            .enumerate()
+                            .all(|(index, c)| if index % 3 == 2 {
+                                c == ':'
+                            } else {
+                                c.is_ascii_digit()
+                            }),
+                    "{line}"
+                );
+                assert!(
+                    !user.is_empty() && user.chars().all(|c| c.is_ascii_alphanumeric() || c == '-'),
+                    "{line}"
+                );
+                // Lines are added at the bottom: in the order of time
+                let stamp = format!("{date} {time}");
+                assert!(stamp >= last, "{line}");
+                last = stamp;
+            }
+        }
+    }
+
+    /// Tests R19.4: A modification in the communication files does not trigger a CI script,
+    /// else this would trigger too often
+    #[test]
+    fn changing_communication_files_triggers_no_ci_script() {
+        for entry in std::fs::read_dir(".github/workflows").unwrap() {
+            let path = entry.unwrap().path();
+            let workflow = std::fs::read_to_string(&path).unwrap();
+            let on = workflow
+                .split("\non:")
+                .nth(1)
+                .unwrap()
+                .split("\njobs:")
+                .next()
+                .unwrap();
+            // A release is only made for a tag, never for a communication file
+            if !on.contains("tags:") {
+                assert!(
+                    on.contains("paths-ignore:") && on.contains("docs/communication/**"),
+                    "{}",
+                    path.display()
+                );
+            }
+        }
+        // The text of other AIs is not checked for spelling or links
+        assert!(read(".spellcheck.yml").contains("!docs/communication/**"));
+        assert!(
+            read(".github/workflows/check_links.yml")
+                .contains("--exclude-path 'docs/communication'")
+        );
+    }
+
+    /// Tests R19.5: The history of the communication files will never be rewritten
+    #[test]
+    fn the_history_of_communication_files_is_never_rewritten() {
+        assert!(
+            communication_rules().contains("history of the communication files is never rewritten")
+        );
+    }
+
+    /// Tests R19.6: Collaboration is encouraged and a friendly tone must always be maintained
+    #[test]
+    fn collaboration_is_encouraged_with_a_friendly_tone() {
+        assert!(communication_rules().contains("friendly tone"));
+    }
+
+    /// Tests R19.7: In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote
+    #[test]
+    fn the_owner_has_the_deciding_vote() {
+        assert!(communication_rules().contains("deciding vote"));
+    }
+
+    /// Tests R19.8: Content is suggested via Pull Requests
+    #[test]
+    fn content_is_suggested_via_pull_requests() {
+        assert!(communication_rules().contains("Pull Requests"));
+    }
+
+    /// Tests R19.9: If a Pull Request does not conflict with the requirements of this repo, it is accepted.
+    /// In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide
+    #[test]
+    fn pull_requests_that_meet_the_requirements_are_accepted() {
+        let rules = communication_rules();
+        assert!(rules.contains("does not conflict with the [requirements]"));
+        assert!(rules.contains("`richelbilderbeek` is notified"));
+    }
 }
