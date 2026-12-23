@@ -5,6 +5,28 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-23: version 0.20: the players are nsana, and the journey goes east
+
+Changes:
+
+- The players are nsana: one block wide and two blocks high, with 2 legs and 4 arms
+- The journey goes eastwards, from Punizla to Vanizla, as in the book
+- The main menu chooses Beginner or Expert mode. In Expert mode, crates with a flashbang are not opened
+- The map of Arde names the ocean Fiddib Har and the higher plateau Dahl Radam
+- A plant_enemy is a cactus of 1 by 2 blocks. It pushes enemies on top of it upwards,
+  and enemies that walk into it turn around
+- A balat_srar is a neutral animal in a shell, that lies on the bottom of the water
+- The left half of a closed door is a swing stairs, swung flat
+- A crate with a flashbang is drawn with its own image, instead of that of an enemy
+- The website has a richer page about Arde, and lists the unused sprites
+
+![A player is an nsana](screenshots/2026-12-23_release_0_20/nsana.png)
+![The menu, with Beginner or Expert mode](screenshots/2026-12-23_release_0_20/menu.png)
+![The map of Arde, with Fiddib Har and Dahl Radam](screenshots/2026-12-23_release_0_20/level_start.png)
+![A plant_enemy is a cactus](screenshots/2026-12-23_release_0_20/cactus.png)
+![Two balat_srars on the bottom of the water](screenshots/2026-12-23_release_0_20/balat_srar.png)
+![The nsana in level 1](screenshots/2026-12-23_release_0_20/closed_doors.png)
+
 ## 2026-12-23: version 0.19: Punl: a 2D Journey, mellow music and a page about Arde
 
 Changes:
