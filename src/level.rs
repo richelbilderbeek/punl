@@ -737,11 +737,6 @@ mod tests {
         let names: Vec<&str> = crate::enemies::EnemyKind::ALL
             .iter()
             .map(|kind| kind.name())
-            .chain(
-                crate::walkers::WalkerKind::ALL
-                    .iter()
-                    .map(|kind| kind.name()),
-            )
             .chain(std::iter::once("plant_enemy"))
             .collect();
         assert_eq!(names.len(), 18);

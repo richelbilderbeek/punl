@@ -14,11 +14,7 @@ use bevy::prelude::*;
 /// The names of the enemies that make a sound, each its own sound
 #[must_use]
 pub fn enemy_sound_names() -> Vec<&'static str> {
-    let mut names: Vec<&'static str> = crate::walkers::WalkerKind::ALL
-        .iter()
-        .map(|kind| kind.name())
-        .collect();
-    names.push("plant_enemy");
+    let mut names: Vec<&'static str> = vec!["plant_enemy"];
     names.extend(EnemyKind::ALL.iter().map(|kind| kind.name()));
     names
 }
@@ -154,7 +150,7 @@ mod tests {
     #[test]
     fn every_kind_of_enemy_makes_its_own_sound() {
         let names = enemy_sound_names();
-        assert_eq!(names.len(), EnemyKind::ALL.len() + 6);
+        assert_eq!(names.len(), EnemyKind::ALL.len() + 1);
         let files: Vec<Vec<u8>> = names
             .iter()
             .map(|name| std::fs::read(format!("assets/{}", enemy_sound_path(name))).unwrap())
