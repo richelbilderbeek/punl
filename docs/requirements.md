@@ -429,12 +429,17 @@ The rules for all screens, then the rules for each screen.
 
 ![Main menu](screenshots/2026-12-21_screens/main_menu.png){ width="384" }
 
-- [x] R12.2: The main menu has 'Start 1 player game', 'Controls', 'About' and 'Quit'
+- [x] R12.2: The main menu has 'Start 1 player game', 'Beginner', 'Controls', 'About' and 'Quit'
 - [x] R12.3: In the main menu, the first letter of every item is an image of its key,
   such as the 'S' key for 'Start'. These images of keys are twice as big as elsewhere.
-  To fit on the screen, 'Controls', 'About' and 'Quit' are next to each other, below 'Start'
+  To fit on the screen, 'Start' and 'Beginner' are next to each other,
+  with 'Controls', 'About' and 'Quit' next to each other below these
 - [x] R12.4: Pressing the right arrow or '2' changes 'Start 1 player game' into
   'Start 2 player game'. Pressing the left arrow or '1' changes it back
+    - [ ] R12.4.1: Next to 'Start' is the mode of the game: 'Beginner' or 'Expert'.
+      Pressing 'B' chooses Beginner mode and 'E' chooses Expert mode.
+      Activating the button of the mode switches between the two.
+      A game is played in the mode that the menu shows
 - [x] R12.5: With 'Start 1 player game', the menu shows the sprite of player 1.
   With 'Start 2 player game', it shows the sprites of both players.
   The sprites are in the center of the Ardean View, with the title above them

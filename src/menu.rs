@@ -528,19 +528,28 @@ mod tests {
         assert_eq!(parent_of(MenuItem::About), row);
         assert_eq!(parent_of(MenuItem::Quit), row);
         assert_ne!(parent_of(MenuItem::Start), row);
+        // 'Start' and the mode are next to each other, above these
+        assert_eq!(parent_of(MenuItem::Mode), parent_of(MenuItem::Start));
+        assert_ne!(parent_of(MenuItem::Mode), row);
         assert_eq!(
             app.world().get::<Node>(row).unwrap().flex_direction,
             FlexDirection::Row
         );
     }
 
-    /// Tests R12.2: The main menu has 'Start 1 player game', 'Controls', 'About' and 'Quit'
+    /// Tests R12.2: The main menu has 'Start 1 player game', 'Beginner', 'Controls', 'About' and 'Quit'
     #[test]
     fn menu_has_start_about_quit() {
         let labels: Vec<_> = MenuItem::ALL.iter().map(|item| item.label()).collect();
         assert_eq!(
             labels,
-            vec!["Start 1 player game", "Controls", "About", "Quit"]
+            vec![
+                "Start 1 player game",
+                "Beginner",
+                "Controls",
+                "About",
+                "Quit"
+            ]
         );
     }
 
@@ -563,7 +572,7 @@ mod tests {
     #[test]
     fn menu_shows_four_buttons() {
         let mut app = test_app();
-        assert_eq!(count::<MenuButton>(&mut app), 4);
+        assert_eq!(count::<MenuButton>(&mut app), 5);
     }
 
     /// Tests R15.1: All text in the game is only outlines of the letters
@@ -579,6 +588,7 @@ mod tests {
             texts,
             vec![
                 "About",
+                "Beginner",
                 "Controls",
                 "Punl: a 2D Journey",
                 "Quit",
@@ -617,7 +627,7 @@ mod tests {
                 format!("Start {player_count} player game")
             );
         }
-        assert_eq!(count::<MenuButton>(&mut app), 4);
+        assert_eq!(count::<MenuButton>(&mut app), 5);
     }
 
     /// The numbers of the players shown above the title
@@ -881,6 +891,47 @@ mod tests {
         let entity = app.world_mut().spawn_empty().id();
         app.world_mut().trigger(Activate { entity });
         app.update();
+        assert_eq!(state(&app), AppState::Menu);
+    }
+
+    fn labels(app: &mut App) -> Vec<String> {
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, Without<crate::developer::DeveloperText>>(
+            );
+        query.iter(app.world()).map(|text| text.0.clone()).collect()
+    }
+
+    fn mode(app: &App) -> crate::flashbang::GameMode {
+        *app.world().resource::<crate::flashbang::GameMode>()
+    }
+
+    /// Tests R12.4.1: Next to 'Start' is the mode of the game: 'Beginner' or 'Expert'.
+    /// Pressing 'B' chooses Beginner mode and 'E' chooses Expert mode.
+    /// Activating the button of the mode switches between the two.
+    /// A game is played in the mode that the menu shows
+    #[test]
+    fn the_menu_chooses_beginner_or_expert_mode() {
+        use crate::flashbang::GameMode;
+        let mut app = test_app();
+        assert_eq!(mode(&app), GameMode::Beginner);
+        assert!(labels(&mut app).contains(&"Beginner".to_string()));
+        press(&mut app, KeyCode::KeyE);
+        app.update();
+        assert_eq!(mode(&app), GameMode::Expert);
+        assert!(labels(&mut app).contains(&"Expert".to_string()));
+        assert!(!labels(&mut app).contains(&"Beginner".to_string()));
+        press(&mut app, KeyCode::KeyB);
+        app.update();
+        assert_eq!(mode(&app), GameMode::Beginner);
+        // Activating the mode button switches the mode, and stays in the menu
+        app.world_mut()
+            .resource_mut::<Menu>()
+            .select(MenuItem::Mode);
+        press(&mut app, KeyCode::Enter);
+        assert_eq!(mode(&app), GameMode::Expert);
+        press(&mut app, KeyCode::Enter);
+        assert_eq!(mode(&app), GameMode::Beginner);
         assert_eq!(state(&app), AppState::Menu);
     }
 }
