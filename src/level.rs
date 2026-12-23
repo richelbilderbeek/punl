@@ -1333,7 +1333,8 @@ mod tests {
     }
 
     /// Tests R9.9.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs:
-    /// it looks like a stairs of at least 3 steps, going up to the door.
+    /// it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door,
+    /// rotated 45 degrees clockwise, so that the staircase is horizontal.
     /// The right half, `closed_door`, is the door, between the swing stairs and the ground
     #[test]
     fn the_left_half_of_a_closed_door_is_a_swing_stairs() {
@@ -1355,20 +1356,25 @@ mod tests {
             .map(|part| part.parse().unwrap())
             .collect();
         let points: Vec<(f32, f32)> = numbers.chunks(2).map(|xy| (xy[0], xy[1])).collect();
-        // One line from left to right, of treads and risers that take turns
+        // One line from left to right, of treads and risers that take turns.
+        // Rotated 45 degrees clockwise, a tread goes down-right and a riser up-right,
+        // both at 45 degrees
         assert_eq!(path.matches('M').count(), 1, "{path}");
         let mut risers = 0;
         for (index, pair) in points.windows(2).enumerate() {
             let ((x1, y1), (x2, y2)) = (pair[0], pair[1]);
+            assert!(x2 > x1, "{path}");
+            assert!(((y2 - y1).abs() - (x2 - x1)).abs() < 0.1, "45 degrees: {path}");
             if index % 2 == 0 {
-                assert!(y1 == y2 && x2 > x1, "a tread goes right: {path}");
+                assert!(y2 > y1, "a tread goes down-right: {path}");
             } else {
-                assert!(x1 == x2 && y2 < y1, "a riser goes up: {path}");
+                assert!(y2 < y1, "a riser goes up-right: {path}");
                 risers += 1;
             }
         }
         assert!(risers >= 3, "{path}");
-        // The highest step reaches the door, at the right
+        // The staircase is horizontal, from the left to the door at the right
+        assert_eq!(points.first().unwrap().0, 0.0, "{path}");
         assert_eq!(points.last().unwrap().0, 16.0, "{path}");
     }
 
