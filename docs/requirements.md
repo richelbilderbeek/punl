@@ -36,6 +36,8 @@ The requirements of these requirements.
   that opens the game on a page of its own, in a new tab. There is no 'Play online' page
 - [x] R2.7: The game is a true 2D platform game, which means that there is no hidden
   third dimension that keeps (e.g. floating) blocks in place
+- [ ] R2.8: The cross is spelled 'cross', without a capital, as it is not a name
+- [ ] R2.9: A block that holds an item is a crate: it is never called a power-up block
 
 ## 3. Technical
 

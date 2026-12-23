@@ -308,10 +308,7 @@ mod tests {
     /// Tests R17.4: The website documents that levels are edited with Tiled
     #[test]
     fn the_website_tells_how_to_edit_levels_with_tiled() {
-        assert!(
-            read("docs/levels.md")
-                .contains("[Tiled map editor](https://www.mapeditor.org/)")
-        );
+        assert!(read("docs/levels.md").contains("[Tiled map editor](https://www.mapeditor.org/)"));
     }
 
     /// Tests R17.5: A 'Documentation' page shows the documentation generated from the code
@@ -490,13 +487,7 @@ mod tests {
     fn the_pages_of_the_website_are_in_order() {
         let config = read("zensical.toml");
         let position = |page: &str| config.find(&format!("{{ \"{page}\" = ")).unwrap();
-        let pages = [
-            "Home",
-            "How to play",
-            "Screenshots",
-            "FAQ",
-            "Levels",
-        ];
+        let pages = ["Home", "How to play", "Screenshots", "FAQ", "Levels"];
         for pair in pages.windows(2) {
             assert!(position(pair[0]) < position(pair[1]), "{pair:?}");
         }
@@ -940,5 +931,79 @@ mod tests {
     #[test]
     fn contributions_do_not_reduce_testing() {
         assert!(communication_rules().contains("not allowed to reduce the amount of testing"));
+    }
+
+    /// The prose of the documentation and of the comments in the code,
+    /// without the release notes and the generated documentation
+    fn prose() -> Vec<(String, String)> {
+        let mut texts = vec![];
+        for folder in ["docs", "src", "examples", "scripts"] {
+            for entry in std::fs::read_dir(folder).unwrap() {
+                let path = entry.unwrap().path();
+                let name = path.display().to_string();
+                let extension = path.extension().map(|e| e.to_string_lossy().to_string());
+                if name.ends_with("screenshots.md") || name.ends_with("documentation.md") {
+                    continue;
+                }
+                let text = match extension.as_deref() {
+                    Some("md") => std::fs::read_to_string(&path).unwrap(),
+                    Some("rs" | "py") => std::fs::read_to_string(&path)
+                        .unwrap()
+                        .lines()
+                        .filter(|line| {
+                            let line = line.trim_start();
+                            line.starts_with("//")
+                                || line.starts_with('#')
+                                || line.starts_with("- ")
+                        })
+                        .collect::<Vec<_>>()
+                        .join("\n"),
+                    _ => continue,
+                };
+                texts.push((name, text));
+            }
+        }
+        texts
+    }
+
+    /// Tests R2.8: The cross is spelled 'cross', without a capital, as it is not a name
+    #[test]
+    fn the_cross_is_spelled_without_a_capital() {
+        for (name, text) in prose() {
+            for (index, _) in text.match_indices("Cross") {
+                let before = text[..index].chars().next_back().unwrap_or(' ');
+                let after = text[index + 5..].chars().next().unwrap_or(' ');
+                let is_identifier = before == '`'
+                    || before == ':'
+                    || before.is_alphanumeric()
+                    || after.is_alphanumeric()
+                    || after == '`';
+                assert!(
+                    is_identifier,
+                    "{name}: {}",
+                    &text[index.saturating_sub(40)..index + 5]
+                );
+            }
+        }
+    }
+
+    /// Tests R2.9: A block that holds an item is a crate: it is never called a power-up block
+    #[test]
+    fn a_block_with_an_item_is_a_crate() {
+        let requirements = read("docs/requirements.md");
+        for (name, text) in prose() {
+            let text = if name.ends_with("requirements.md") {
+                text.replace("it is never called a power-up block", "")
+            } else {
+                text
+            };
+            assert!(!text.to_lowercase().contains("power-up block"), "{name}");
+        }
+        assert!(requirements.contains("R2.9"));
+        assert!(
+            !crate::level::Tile::ALL
+                .iter()
+                .any(|tile| tile.name().contains("power-up"))
+        );
     }
 }

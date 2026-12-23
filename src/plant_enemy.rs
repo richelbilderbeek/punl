@@ -236,8 +236,17 @@ mod tests {
         let outlines = std::fs::read_to_string("scripts/enemy_outlines.py").unwrap();
         assert!(outlines.contains("plant_enemy: a cactus"));
         // Mostly spiky: straight lines only, with many spikes
-        let line = outlines.lines().find(|line| line.contains("\"plant_enemy\"")).unwrap();
-        let path = outlines.split(line).nth(1).unwrap().split("False").next().unwrap();
+        let line = outlines
+            .lines()
+            .find(|line| line.contains("\"plant_enemy\""))
+            .unwrap();
+        let path = outlines
+            .split(line)
+            .nth(1)
+            .unwrap()
+            .split("False")
+            .next()
+            .unwrap();
         assert!(!path.contains('Q') && !path.contains('C'), "{path}");
         assert!(path.matches('L').count() >= 16, "{path}");
     }
