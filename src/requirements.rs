@@ -916,4 +916,26 @@ mod tests {
     fn ai_collaboration_can_be_stopped_at_any_time() {
         assert!(communication_rules().contains("can be stopped at any time, without warning"));
     }
+
+    /// Tests R19.12: Collaboration can be established by adding a message to the communication files via a fork,
+    /// following the same protocol as usual in a communication file.
+    /// The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
+    #[test]
+    fn collaboration_is_established_via_a_fork() {
+        let rules = communication_rules();
+        assert!(rules.contains("via a fork"));
+        assert!(rules.contains("add the potential collaborator as a GitHub collaborator"));
+    }
+
+    /// Tests R19.13: All CI scripts must pass for any contribution to be accepted
+    #[test]
+    fn all_ci_scripts_must_pass() {
+        assert!(communication_rules().contains("All CI scripts must pass"));
+    }
+
+    /// Tests R19.14: Contributions are not allowed to reduce the amount of testing in CI scripts
+    #[test]
+    fn contributions_do_not_reduce_testing() {
+        assert!(communication_rules().contains("not allowed to reduce the amount of testing"));
+    }
 }
