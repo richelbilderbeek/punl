@@ -161,6 +161,68 @@ pub struct LevelText;
 #[derive(Component)]
 pub struct LivesDisplay;
 
+/// The control keys, at the bottom right of the game screen
+#[derive(Component)]
+pub struct ControlKeys;
+
+/// The image of a control key, for an action
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct ControlKey(pub Action);
+
+/// The height of the image of a control key, and the room for one key, in pixels
+pub const CONTROL_KEY_SIZE: f32 = 24.0;
+pub const CONTROL_KEY_ROOM: f32 = 32.0;
+
+/// Where the image of a control key is, in pixels from the top left of the control keys:
+/// the directional keys as W, A, S and D on a keyboard, the jump key a bit to their right
+#[must_use]
+pub fn control_key_place(action: Action) -> Vec2 {
+    let (column, row) = match action {
+        Action::Up => (1.0, 0.0),
+        Action::Left => (0.0, 1.0),
+        Action::Down => (1.0, 1.0),
+        Action::Right => (2.0, 1.0),
+        Action::Jump => (3.4, 1.0),
+    };
+    Vec2::new(column, row) * CONTROL_KEY_ROOM
+}
+
+/// Show the control keys at the bottom right, only as the images of those keys
+fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindings: &KeyBindings) {
+    commands
+        .spawn((
+            DespawnOnExit(AppState::Playing),
+            ControlKeys,
+            Node {
+                position_type: PositionType::Absolute,
+                bottom: px(4),
+                right: px(4),
+                width: px(6.3 * CONTROL_KEY_ROOM),
+                height: px(2.0 * CONTROL_KEY_ROOM),
+                ..default()
+            },
+        ))
+        .with_children(|keys| {
+            for action in Action::ALL {
+                let image = images.add(crate::key_text::key_image(
+                    bindings.key(action),
+                    CONTROL_KEY_SIZE,
+                ));
+                let place = control_key_place(action);
+                keys.spawn((
+                    ControlKey(action),
+                    ImageNode::new(image),
+                    Node {
+                        position_type: PositionType::Absolute,
+                        left: px(place.x),
+                        top: px(place.y),
+                        ..default()
+                    },
+                ));
+            }
+        });
+}
+
 /// The number of lives left, followed by an 'x'
 #[derive(Component)]
 pub struct LivesText;
@@ -207,7 +269,9 @@ fn spawn_hud(
     players: Res<Players>,
     level_number: Res<LevelNumber>,
     mode: Option<Res<crate::flashbang::GameMode>>,
+    bindings: Res<KeyBindings>,
 ) {
+    spawn_control_keys(&mut commands, &mut images, &bindings);
     // In Beginner mode, the flashbangs at the bottom left, above the lives.
     // In Expert mode, these are never shown
     if mode.is_none_or(|mode| *mode == crate::flashbang::GameMode::Beginner) {
@@ -2235,7 +2299,6 @@ mod tests {
             };
             (left, top)
         };
-        use crate::controls::Action;
         let (left, right, up, down, jump) = (
             place(Action::Left),
             place(Action::Right),
