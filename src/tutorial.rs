@@ -92,7 +92,7 @@ impl Plugin for TutorialPlugin {
 
 /// A text balloon above the main character, which is in the center of the screen,
 /// with a line from the balloon down to the main character
-fn spawn_text_balloon(
+pub fn spawn_text_balloon(
     commands: &mut Commands,
     images: &mut Assets<Image>,
     parts: Vec<crate::key_text::Part>,

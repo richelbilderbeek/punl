@@ -21,7 +21,115 @@ pub const JOURNEY_TALKS: [(usize, &str); 3] = [
 pub struct JourneyPlugin;
 
 impl Plugin for JourneyPlugin {
-    fn build(&self, _app: &mut App) {}
+    fn build(&self, app: &mut App) {
+        app.add_systems(OnEnter(AppState::Playing), start_journey_talks)
+            .add_systems(
+                Update,
+                tell_about_arde
+                    .run_if(in_state(AppState::Playing))
+                    .run_if(resource_exists::<JourneyProgress>)
+                    .run_if(resource_exists::<crate::game::CurrentLevel>),
+            );
+    }
+}
+
+/// What the main character tells in a level of the main game
+#[derive(Resource, Debug, Default)]
+pub struct JourneyProgress {
+    /// The text that the main character tells in this level
+    pub text: &'static str,
+    /// Is it told at the start of the level, until the player moves right?
+    pub at_start: bool,
+    /// Where it is told: between these x coordinates, in pixels, if not at the start:
+    /// where the bricks are. Not a number until the level is known
+    pub from_x: f32,
+    pub to_x: f32,
+    /// Is it being told now?
+    pub shown: bool,
+}
+
+/// In the main game, the main character tells about Arde: at the start of level 1,
+/// and where the remains of the dams are, in levels 4 and 6
+fn start_journey_talks(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
+    level_number: Res<crate::game::LevelNumber>,
+) {
+    commands.remove_resource::<JourneyProgress>();
+    let Some(&(number, text)) = JOURNEY_TALKS
+        .iter()
+        .find(|(number, _)| *number == level_number.0)
+    else {
+        return;
+    };
+    if tutorial.is_some() {
+        return;
+    }
+    let at_start = number == 1;
+    if at_start {
+        crate::tutorial::spawn_text_balloon(
+            &mut commands,
+            &mut images,
+            vec![crate::key_text::Part::Text(text.to_string())],
+            text,
+        );
+    }
+    commands.insert_resource(JourneyProgress {
+        text,
+        at_start,
+        from_x: f32::NAN,
+        to_x: f32::NAN,
+        shown: at_start,
+    });
+}
+
+/// The main character tells about Arde: at the start until the player moves right,
+/// or while it passes the remains of a dam
+fn tell_about_arde(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    keys: Res<ButtonInput<KeyCode>>,
+    bindings: Res<crate::controls::KeyBindings>,
+    mut progress: ResMut<JourneyProgress>,
+    level: Res<crate::game::CurrentLevel>,
+    players: Query<&crate::physics::Body, With<crate::game::Player>>,
+    balloons: Query<Entity, With<crate::tutorial::TextBalloon>>,
+) {
+    if progress.from_x.is_nan() {
+        let tile = crate::level::TILE_SIZE;
+        let bricks: Vec<f32> = level
+            .0
+            .find(crate::level::Tile::Brick)
+            .into_iter()
+            .map(|(column, _)| column as f32 * tile)
+            .collect();
+        progress.from_x = bricks.iter().copied().fold(f32::INFINITY, f32::min);
+        progress.to_x = bricks.iter().copied().fold(f32::NEG_INFINITY, f32::max) + tile;
+    }
+    let wanted = if progress.at_start {
+        progress.shown && !keys.just_pressed(bindings.key(crate::controls::Action::Right))
+    } else {
+        players
+            .iter()
+            .any(|player| (progress.from_x..progress.to_x).contains(&player.position.x))
+    };
+    if wanted == progress.shown {
+        return;
+    }
+    progress.shown = wanted;
+    balloons
+        .iter()
+        .for_each(|balloon| commands.entity(balloon).despawn());
+    if wanted {
+        let text = progress.text;
+        crate::tutorial::spawn_text_balloon(
+            &mut commands,
+            &mut images,
+            vec![crate::key_text::Part::Text(text.to_string())],
+            text,
+        );
+    }
 }
 
 #[cfg(test)]
@@ -116,7 +224,7 @@ mod tests {
         let mut app = start_level(4);
         put_player_at_column(&mut app, first - 20);
         assert_eq!(balloon_text(&mut app), None);
-        put_player_at_column(&mut app, (first + last) / 2);
+        put_player_at_column(&mut app, usize::midpoint(first, last));
         assert_eq!(
             balloon_text(&mut app).as_deref(),
             Some(
@@ -134,7 +242,7 @@ mod tests {
     fn at_the_dam_of_the_vanizlans_the_main_character_tells_about_it() {
         let (first, last) = brick_columns(6);
         let mut app = start_level(6);
-        put_player_at_column(&mut app, (first + last) / 2);
+        put_player_at_column(&mut app, usize::midpoint(first, last));
         assert_eq!(
             balloon_text(&mut app).as_deref(),
             Some(

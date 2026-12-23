@@ -1750,9 +1750,10 @@ mod tests {
             .query_filtered::<&crate::svg::OutlinedText, Without<crate::developer::DeveloperText>>()
             .iter(app.world())
             .map(|text| text.0.clone())
+            .filter(|text| text != "Punl it is")
             .collect();
         texts.sort();
-        // Only the lives, the flashbangs and the level
+        // Only the lives, the flashbangs and the level, besides what the main character says
         assert_eq!(texts, vec!["3x", "3x", "Level 1"]);
     }
 
