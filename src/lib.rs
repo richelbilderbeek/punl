@@ -26,6 +26,7 @@ pub mod level;
 pub mod level_start;
 pub mod menu;
 pub mod menu_view;
+pub mod nsana;
 pub mod music;
 pub mod outline;
 pub mod physics;

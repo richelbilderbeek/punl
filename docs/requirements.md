@@ -426,6 +426,21 @@ Table 1: which enemies are introduced at which level
       after 0.3 seconds, it rises until it lies on top of the ground. Touching it hurts the player.
       After 3 seconds, it slides back under the ground
 
+### nsana
+
+![nsana](sprites/player_1.svg){ width="24" }
+
+- [ ] R11.18: Besides the players, there are other nsana in the game: neutral mobs,
+  that use the same sprite as the player, as the player is an nsana too.
+  Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5.
+  An nsana walks to the west, and stands still where it cannot walk on
+    - [ ] R11.18.1: When the player meets an nsana, they pass each other following the rules
+      of nsana culture, as in Punizla in the book: the one traveling east walks over the one
+      traveling west, who lies down. When the player walks east into an nsana, the nsana lies down,
+      two blocks wide and one block high, and the player walks over it.
+      When the player has passed, the nsana stands up again.
+      When the player walks west into an nsana, nothing happens: the player cannot walk through it
+
 ## 12. Screens
 
 The rules for all screens, then the rules for each screen.

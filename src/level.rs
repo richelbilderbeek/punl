@@ -1565,4 +1565,24 @@ mod tests {
                 .contains("tutorial.tmx")
         );
     }
+
+    /// Tests R11.18: Besides the players, there are other nsana in the game: neutral mobs,
+    /// that use the same sprite as the player, as the player is an nsana too.
+    /// Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5.
+    /// An nsana walks to the west, and stands still where it cannot walk on
+    #[test]
+    fn every_level_has_nsana() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let nsana = level.find(Tile::Nsana);
+            let expected = if [4, 8].contains(&number) { 5 } else { 1 };
+            assert_eq!(nsana.len(), expected, "level {number}");
+            // Each stands on the ground, with room for its height of two blocks
+            for (column, row) in nsana {
+                let (column, row) = (column as i32, row as i32);
+                assert!(level.tile(column, row + 1).is_solid(), "level {number}");
+                assert!(!level.tile(column, row - 1).is_solid(), "level {number}");
+            }
+        }
+    }
 }
