@@ -167,8 +167,8 @@ mod tests {
         assert!(read("docs/development.md").contains("test-driven development"));
     }
 
-    /// Tests R1.1: All requirements are kept in `docs/requirements.md`,
-    /// with a checkbox in front of each requirement
+    /// Tests R1.1: All requirements are kept in `docs/requirements.md`, with a checkbox in front of each requirement.
+    /// The checkbox is checked when the requirement is fulfilled and empty when it is not yet fulfilled
     #[test]
     fn every_requirement_has_a_checkbox() {
         let text = read("docs/requirements.md");

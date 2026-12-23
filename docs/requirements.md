@@ -10,8 +10,8 @@ Requirements that are no longer needed are removed.
 
 The requirements of these requirements.
 
-- [x] R1.1: All requirements are kept in `docs/requirements.md`,
-  with a checkbox in front of each requirement
+- [x] R1.1: All requirements are kept in `docs/requirements.md`, with a checkbox in front of each requirement.
+  The checkbox is checked when the requirement is fulfilled and empty when it is not yet fulfilled
 - [x] R1.2: Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place
   in the section (and `Ra.b.c` for a part of a requirement).
   Each requirement that is done is tested by one minimal test,
