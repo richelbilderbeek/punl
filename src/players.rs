@@ -108,7 +108,7 @@ pub fn level_name(number: usize) -> String {
 mod tests {
     use super::*;
 
-    /// Tests R12.15.3: which level, by its number, e.g. 'Level 5' for the fifth level
+    /// Tests R13.15.3: which level, by its number, e.g. 'Level 5' for the fifth level
     #[test]
     fn levels_are_named_by_their_number() {
         assert_eq!(level_name(1), "1");
@@ -117,7 +117,7 @@ mod tests {
         assert_eq!(level_name(32), "32");
     }
 
-    /// Tests R8.8: A player starts with 3 lives
+    /// Tests R9.8: A player starts with 3 lives
     #[test]
     fn players_start_with_3_lives_at_level_1() {
         let players = Players::new(2);
@@ -127,7 +127,7 @@ mod tests {
         assert_eq!(Players::default(), Players::new(1));
     }
 
-    /// Helps to test R12.17: When a player without lives left dies, a 'Game Over' screen is shown
+    /// Helps to test R13.17: When a player without lives left dies, a 'Game Over' screen is shown
     #[test]
     fn a_player_without_lives_left_that_dies_is_out() {
         let mut players = Players::new(1);

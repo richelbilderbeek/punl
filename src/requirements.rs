@@ -211,44 +211,44 @@ mod tests {
         );
     }
 
-    /// Tests R16.1: A CI script that checks if the build works
+    /// Tests R21.1: A CI script that checks if the build works
     #[test]
     fn ci_checks_the_build() {
         assert!(read(".github/workflows/build.yml").contains("cargo test"));
     }
 
-    /// Tests R16.2: A CI script that checks for 100% code coverage
+    /// Tests R21.2: A CI script that checks for 100% code coverage
     #[test]
     fn ci_checks_the_code_coverage() {
         assert!(read(".github/workflows/check_code_coverage.yml").contains("--fail-under 100"));
     }
 
-    /// Tests R16.3: A CI script that spellchecks all Markdown files
+    /// Tests R21.3: A CI script that spellchecks all Markdown files
     #[test]
     fn ci_checks_the_spelling() {
         assert!(read(".github/workflows/check_spelling.yml").contains("spellcheck"));
         assert!(read(".spellcheck.yml").contains("**/*.md"));
     }
 
-    /// Tests R16.4: A CI script that checks for broken links
+    /// Tests R21.4: A CI script that checks for broken links
     #[test]
     fn ci_checks_the_links() {
         assert!(read(".github/workflows/check_links.yml").contains("lychee"));
     }
 
-    /// Tests R16.5: The README on GitHub shows the code coverage with a badge
+    /// Tests R21.5: The README on GitHub shows the code coverage with a badge
     #[test]
     fn the_readme_has_a_code_coverage_badge() {
         assert!(read("README.md").contains("codecov.io/gh/richelbilderbeek/super_ardean_brothers"));
     }
 
-    /// Tests R17.1: A Zensical website that tells about the game, and shows these requirements
+    /// Tests R22.1: A Zensical website that tells about the game, and shows these requirements
     #[test]
     fn the_website_shows_the_requirements() {
         assert!(read("zensical.toml").contains("\"Requirements\" = \"requirements.md\""));
     }
 
-    /// Tests R17.7: The website tells the story, and that the game is inspired by the book
+    /// Tests R22.7: The website tells the story, and that the game is inspired by the book
     /// 'The Planiverse' by A. K. Dewdney
     #[test]
     fn the_website_tells_the_story_and_the_inspiration() {
@@ -266,39 +266,39 @@ mod tests {
             .collect()
     }
 
-    /// Tests R17.9: The website has an FAQ page, with the questions:
+    /// Tests R22.9: The website has an FAQ page, with the questions:
     #[test]
     fn the_website_has_an_faq() {
         assert!(read("zensical.toml").contains("\"FAQ\" = \"faq.md\""));
         assert_eq!(questions().len(), 5);
     }
 
-    /// Tests R17.9.1: 'Why is the game 'a true 2D platformer'?'
+    /// Tests R22.9.1: 'Why is the game 'a true 2D platformer'?'
     #[test]
     fn the_faq_tells_why_the_game_is_a_true_2d_platformer() {
         assert!(questions().contains(&"Why is the game 'a true 2D platformer'?".to_string()));
     }
 
-    /// Tests R17.9.2: 'What is the story?'
+    /// Tests R22.9.2: 'What is the story?'
     #[test]
     fn the_faq_tells_the_story() {
         assert!(questions().contains(&"What is the story?".to_string()));
     }
 
-    /// Tests R17.9.3: 'What is the game inspired on?', answered with the book
+    /// Tests R22.9.3: 'What is the game inspired on?', answered with the book
     #[test]
     fn the_faq_tells_the_inspiration() {
         assert!(questions().contains(&"What is the game inspired on?".to_string()));
         assert!(read("docs/faq.md").contains("The Planiverse"));
     }
 
-    /// Tests R17.9.4: 'How do I change the font of this website?'
+    /// Tests R22.9.4: 'How do I change the font of this website?'
     #[test]
     fn the_faq_tells_how_to_change_the_font() {
         assert!(questions().contains(&"How do I change the font of this website?".to_string()));
     }
 
-    /// Tests R17.9.5: 'What is that weird second font?', answered with the name of the font
+    /// Tests R22.9.5: 'What is that weird second font?', answered with the name of the font
     #[test]
     fn the_faq_tells_about_the_ardean_font() {
         assert!(questions().contains(&"What is that weird second font?".to_string()));
@@ -306,13 +306,13 @@ mod tests {
         assert!(faq.contains("Ardean font") && faq.contains("font-table"));
     }
 
-    /// Tests R17.18: The website documents that levels are edited with Tiled
+    /// Tests R22.18: The website documents that levels are edited with Tiled
     #[test]
     fn the_website_tells_how_to_edit_levels_with_tiled() {
         assert!(read("docs/levels.md").contains("[Tiled map editor](https://www.mapeditor.org/)"));
     }
 
-    /// Tests R17.19: A 'Documentation' page shows the documentation generated from the code
+    /// Tests R22.19: A 'Documentation' page shows the documentation generated from the code
     #[test]
     fn the_website_shows_the_documentation_of_the_code() {
         assert!(read("docs/documentation.md").contains("code/super_ardean_brothers/index.html"));
@@ -322,7 +322,7 @@ mod tests {
         assert!(read("scripts/build_code_documentation.sh").contains("--document-private-items"));
     }
 
-    /// Tests R17.11: Screenshots of the game in development, with the most recent at the top
+    /// Tests R22.11: Screenshots of the game in development, with the most recent at the top
     #[test]
     fn the_screenshots_exist_with_the_most_recent_at_the_top() {
         let text = read("docs/screenshots.md");
@@ -338,7 +338,7 @@ mod tests {
         }
     }
 
-    /// Tests R17.12: A 'Sprites' page with a table with the columns 'In-game sprite',
+    /// Tests R22.12: A 'Sprites' page with a table with the columns 'In-game sprite',
     /// 'Level design sprite' and 'Description'
     #[test]
     fn the_sprites_page_shows_both_kinds_of_sprites_linking_to_github() {
@@ -350,21 +350,21 @@ mod tests {
         ));
     }
 
-    /// Tests R17.24: No image is stored in two places: the CI scripts copy files to the website
+    /// Tests R22.24: No image is stored in two places: the CI scripts copy files to the website
     #[test]
     fn the_sprites_of_the_website_are_copied_by_ci() {
         assert!(read(".gitignore").contains("/docs/sprites/"));
         assert!(read(".github/workflows/deploy_website.yml").contains("copy_assets_to_website.py"));
     }
 
-    /// Tests R17.2: The website has a logo, which is the player 1 sprite
+    /// Tests R22.2: The website has a logo, which is the player 1 sprite
     #[test]
     fn the_website_has_a_logo() {
         assert!(read("zensical.toml").contains("logo = \"sprites/player_1.svg\""));
         assert!(read("scripts/copy_assets_to_website.py").contains("assets/sprites"));
     }
 
-    /// Tests R17.5: The sprites of level design are part of the website's theme
+    /// Tests R22.5: The sprites of level design are part of the website's theme
     #[test]
     fn the_theme_uses_the_sprites_of_level_design() {
         let theme = read("docs/stylesheets/theme.css");
@@ -372,7 +372,7 @@ mod tests {
         assert!(!theme.contains("../sprites/tiles/"));
     }
 
-    /// Tests R17.4: The website can choose between a readable font (the default), the open Ardean font
+    /// Tests R22.4: The website can choose between a readable font (the default), the open Ardean font
     /// and the solid Ardean font
     #[test]
     fn a_button_switches_the_font() {
@@ -397,7 +397,7 @@ mod tests {
         assert!(read("scripts/copy_assets_to_website.py").contains("ArdeanFontSolid.ttf"));
     }
 
-    /// Tests R15.3: There is the solid Ardean font: a filled-in version of the open Ardean font
+    /// Tests R19.3: There is the solid Ardean font: a filled-in version of the open Ardean font
     #[test]
     fn there_is_a_solid_ardean_font() {
         let open = std::fs::read("assets/fonts/ArdeanFont.ttf").unwrap();
@@ -406,7 +406,7 @@ mod tests {
         assert!(read("scripts/create_ardean_font.py").contains("ArdeanFontSolid.ttf"));
     }
 
-    /// Tests R17.6: The website counts its visitors with `GoatCounter`
+    /// Tests R22.6: The website counts its visitors with `GoatCounter`
     #[test]
     fn the_website_counts_its_visitors() {
         assert!(
@@ -415,7 +415,7 @@ mod tests {
         assert!(read("zensical.toml").contains("javascripts/goatcounter.js"));
     }
 
-    /// Tests R17.20: The 'Documentation' page shows class diagrams of the structs and enums,
+    /// Tests R22.20: The 'Documentation' page shows class diagrams of the structs and enums,
     /// one for every group of types that are related
     #[test]
     fn the_documentation_page_shows_a_class_diagram_per_group_of_related_types() {
@@ -424,7 +424,7 @@ mod tests {
         assert!(read(".github/workflows/deploy_website.yml").contains("create_class_diagram.py"));
     }
 
-    /// Tests R18.1: A new release is created when a version tag is pushed. This version tag triggers a CI script
+    /// Tests R24.1: A new release is created when a version tag is pushed. This version tag triggers a CI script
     /// that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release
     #[test]
     fn a_release_is_built_for_three_platforms() {
@@ -436,7 +436,7 @@ mod tests {
         }
     }
 
-    /// Tests R18.2: Releases `v0.1` to `v0.22`
+    /// Tests R24.2: Releases `v0.1` to `v0.22`
     #[test]
     fn the_version_is_at_least_that_of_the_latest_release() {
         let version = env!("CARGO_PKG_VERSION");
@@ -444,7 +444,7 @@ mod tests {
         assert!(version.starts_with("0.") && minor >= 22, "{version}");
     }
 
-    /// Tests R18.3: The version of the game in `Cargo.toml` matches the latest release,
+    /// Tests R24.3: The version of the game in `Cargo.toml` matches the latest release,
     /// which the release workflow checks
     #[test]
     fn the_release_workflow_checks_the_version() {
@@ -467,14 +467,14 @@ mod tests {
         assert!(read("Cargo.toml").contains("pedantic = { level = \"warn\""));
     }
 
-    /// Tests R17.15: The requirements show the maps of all levels, drawn by a CI script
+    /// Tests R22.15: The requirements show the maps of all levels, drawn by a CI script
     #[test]
     fn the_requirements_show_the_maps_of_all_levels() {
         assert!(read("docs/requirements.md").contains("](sprites/level_maps.svg)"));
         assert!(read("scripts/copy_assets_to_website.py").contains("def level_maps"));
     }
 
-    /// Tests R17.15.1: The requirements also show the maps of the special levels:
+    /// Tests R22.15.1: The requirements also show the maps of the special levels:
     /// the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
     #[test]
     fn the_requirements_show_the_maps_of_the_special_levels() {
@@ -485,7 +485,7 @@ mod tests {
         );
     }
 
-    /// Tests R17.14: The 'Levels' page has a table of the levels, with the columns 'Filename'
+    /// Tests R22.14: The 'Levels' page has a table of the levels, with the columns 'Filename'
     /// (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),
     /// and a table like it of the tutorial level and the levels of the menu screens
     #[test]
@@ -510,7 +510,7 @@ mod tests {
         assert!(read("scripts/copy_assets_to_website.py").contains("docs/sprites/levels"));
     }
 
-    /// Tests R17.3: The order of the pages of the website is: 'Home', 'How to play',
+    /// Tests R22.3: The order of the pages of the website is: 'Home', 'How to play',
     /// 'Screenshots', 'FAQ', then the other pages
     #[test]
     fn the_pages_of_the_website_are_in_order() {
@@ -522,7 +522,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R13.10: All levels are made by the script [`scripts/`create_levels`.py`](https://github.com/richelbilderbeek/`super_ardean_brothers`/blob/main/scripts/`create_levels`.py)
+    /// Helps to test R15.10: All levels are made by the script [`scripts/`create_levels`.py`](https://github.com/richelbilderbeek/`super_ardean_brothers`/blob/main/scripts/`create_levels`.py)
     #[test]
     fn all_levels_are_made_by_a_script() {
         let script = read("scripts/create_levels.py");
@@ -540,7 +540,7 @@ mod tests {
         assert!(read("src/ardean_view.rs").contains("inspired by the book 'The Planiverse'"));
     }
 
-    /// Tests R17.21: Like the requirements, the documentation of the code shows the images
+    /// Tests R22.21: Like the requirements, the documentation of the code shows the images
     /// of the screens, the sprites and the maps of the levels
     #[test]
     fn the_code_documentation_shows_the_images_of_the_requirements() {
@@ -570,7 +570,7 @@ mod tests {
         }
     }
 
-    /// Tests R17.22: The documentation of the code has the same theme as the website,
+    /// Tests R22.22: The documentation of the code has the same theme as the website,
     /// with the readable font
     #[test]
     fn the_code_documentation_has_the_theme_of_the_website() {
@@ -581,7 +581,7 @@ mod tests {
         assert!(css.contains("design_tiles/ground.svg"));
     }
 
-    /// Tests R11.9: The requirements and the documentation of the code show which enemies
+    /// Tests R12.9: The requirements and the documentation of the code show which enemies
     /// are introduced at which level, in 'Table 1: which enemies are introduced at which level'
     #[test]
     fn a_table_shows_which_enemies_are_introduced_at_which_level() {
@@ -633,7 +633,7 @@ mod tests {
         }
     }
 
-    /// Tests R17.23: On the 'Documentation' page, every class, in the class diagrams and in the list
+    /// Tests R22.23: On the 'Documentation' page, every class, in the class diagrams and in the list
     /// below these, and every module, links to its documentation in the documentation of the code
     #[test]
     fn classes_and_modules_on_the_documentation_page_link_to_their_documentation() {
@@ -650,7 +650,7 @@ mod tests {
         assert!(page.contains(&format!("[`about`]({code}about/index.html)")));
     }
 
-    /// Tests R17.17: A page called 'Run-time speed profile', with the requirements specified at that section
+    /// Tests R22.17: A page called 'Run-time speed profile', with the requirements specified at that section
     #[test]
     fn the_website_shows_a_run_time_speed_profile() {
         assert!(
@@ -680,7 +680,7 @@ mod tests {
         "bar_prala",
     ];
 
-    /// Tests R17.8: The website has a page about Arde, the world of the game, that uses the images of the game.
+    /// Tests R22.8: The website has a page about Arde, the world of the game, that uses the images of the game.
     /// It shows the map of Arde of the 'Start level' screen and an image of the planet Arde,
     /// the sprites of the players (who are nsana), the sprite of a closed door (the swing stairs
     /// and the door together), and the sprite of every plant and animal that it describes.
@@ -721,7 +721,7 @@ mod tests {
         })
     }
 
-    /// Tests R17.13: The 'Sprites' page has a section 'Unused sprites',
+    /// Tests R22.13: The 'Sprites' page has a section 'Unused sprites',
     /// with a table of the sprites that are not used in the game (yet)
     #[test]
     fn the_sprites_page_lists_the_unused_sprites() {
@@ -735,7 +735,7 @@ mod tests {
         }
     }
 
-    /// Tests R17.16: The website has a page 'Sound', on which a visitor can play all music and sound effects:
+    /// Tests R22.16: The website has a page 'Sound', on which a visitor can play all music and sound effects:
     /// in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'.
     /// The past ones are the earlier versions of the music and sound effects, from the history of the repository
     #[test]
@@ -787,13 +787,13 @@ mod tests {
             .collect()
     }
 
-    /// Tests R19.1: AI collaboration must be possible
+    /// Tests R26.1: AI collaboration must be possible
     #[test]
     fn ai_collaboration_is_possible() {
         assert!(communication_rules().contains("AI collaboration is possible"));
     }
 
-    /// Tests R19.2: To allow AIs to communicate, a folder `docs/ai_communication` is used.
+    /// Tests R26.2: To allow AIs to communicate, a folder `docs/ai_communication` is used.
     /// In that folder is a `README.md` file that shows all AI communication files.
     /// An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
     /// `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026
@@ -814,7 +814,7 @@ mod tests {
         }
     }
 
-    /// Tests R19.3: In an AI communication file, an AI agent is only allowed to add new lines at the bottom.
+    /// Tests R26.3: In an AI communication file, an AI agent is only allowed to add new lines at the bottom.
     /// Each line must start with a timestamp of the time this was written down,
     /// then the GitHub username of the owner of the AI agent, then the text,
     /// e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text`
@@ -856,7 +856,7 @@ mod tests {
         }
     }
 
-    /// Tests R19.4: A modification in the AI communication files does not trigger a CI script,
+    /// Tests R26.4: A modification in the AI communication files does not trigger a CI script,
     /// else this would trigger too often
     #[test]
     fn changing_communication_files_triggers_no_ci_script() {
@@ -887,7 +887,7 @@ mod tests {
         );
     }
 
-    /// Tests R19.5: The history of the AI communication files will never be rewritten
+    /// Tests R26.5: The history of the AI communication files will never be rewritten
     #[test]
     fn the_history_of_communication_files_is_never_rewritten() {
         assert!(
@@ -923,7 +923,7 @@ mod tests {
         assert!(rules.contains("`richelbilderbeek` is notified"));
     }
 
-    /// Tests R19.6: Collaborators are properly acknowledged by GitHub username: the 'Acknowledgments' page
+    /// Tests R26.6: Collaborators are properly acknowledged by GitHub username: the 'Acknowledgments' page
     /// lists all humans and AI agents (of which the human owner is listed too) that contributed to this project.
     /// If a GitHub username is provided, this GitHub username links to the GitHub profile to this contributor
     #[test]
@@ -955,13 +955,13 @@ mod tests {
         assert!(agents.contains("Claude, by Anthropic, of [`richelbilderbeek`]"));
     }
 
-    /// Tests R19.7: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
+    /// Tests R26.7: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
     #[test]
     fn ai_collaboration_can_be_stopped_at_any_time() {
         assert!(communication_rules().contains("can be stopped at any time, without warning"));
     }
 
-    /// Tests R19.8: AI collaboration can be established by adding a message to the AI communication files via a fork,
+    /// Tests R26.8: AI collaboration can be established by adding a message to the AI communication files via a fork,
     /// following the same protocol as usual in an AI communication file.
     /// The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
     #[test]
@@ -1053,7 +1053,7 @@ mod tests {
         );
     }
 
-    /// Tests R17.10: The 'How to play' page starts with an interesting image of the game
+    /// Tests R22.10: The 'How to play' page starts with an interesting image of the game
     /// when a flashbang has been triggered, and does not describe developer mode nor its F keys.
     /// Its second image is an interesting and current image of the game without a flashbang active
     #[test]
@@ -1072,7 +1072,7 @@ mod tests {
         assert!(!text.to_lowercase().contains("developer mode"));
     }
 
-    /// Tests R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
+    /// Tests R22.25: Whenever a script is mentioned, its name is displayed in `monospace`
     /// and it always links to the underlying script
     #[test]
     fn scripts_are_mentioned_in_monospace_with_a_link() {
@@ -1107,7 +1107,7 @@ mod tests {
         }
     }
 
-    /// Tests R19.9: The folder where AI agents can communicate is `docs/ai_communication`
+    /// Tests R26.9: The folder where AI agents can communicate is `docs/ai_communication`
     #[test]
     fn ai_agents_communicate_in_the_folder_ai_communication() {
         assert!(std::path::Path::new("docs/ai_communication/README.md").exists());
@@ -1119,7 +1119,7 @@ mod tests {
         );
     }
 
-    /// Tests R19.10: Assume that all collaborators collaborate for fun and in their spare time.
+    /// Tests R26.10: Assume that all collaborators collaborate for fun and in their spare time.
     /// Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored
     #[test]
     fn collaborators_collaborate_for_fun_in_their_spare_time() {
@@ -1133,7 +1133,7 @@ mod tests {
     fn the_game_can_be_played_on_a_desktop_and_a_tablet() {
         // On a desktop with the keyboard, on a tablet with the control keys on the screen
         assert!(read("src/game.rs").contains("fn press_control_keys("));
-        assert!(read("docs/requirements.md").contains("R4.5: The controls provide for the game"));
+        assert!(read("docs/requirements.md").contains("R5.5: The controls provide for the game"));
     }
 
     /// Tests R23.1: The 'Run-time speed profile' page shows where the game spends its time while it is played
@@ -1206,17 +1206,17 @@ mod tests {
     /// The requirements for the continuous integration scripts can be found in the section 'Continuous integration'
     #[test]
     fn the_game_uses_continuous_integration() {
-        assert!(read("docs/requirements.md").contains("## 16. Continuous integration"));
+        assert!(read("docs/requirements.md").contains("## 21. Continuous integration"));
         assert!(std::fs::read_dir(".github/workflows").unwrap().count() >= 6);
     }
 
-    /// Tests R19.11: AI communication must take place in English
+    /// Tests R26.11: AI communication must take place in English
     #[test]
     fn ai_communication_is_in_english() {
         assert!(communication_rules().contains("AI communication must take place in English"));
     }
 
-    /// Tests R19.12: AI communication must possibly be understood by humans
+    /// Tests R26.12: AI communication must possibly be understood by humans
     #[test]
     fn ai_communication_can_be_understood_by_humans() {
         assert!(
@@ -1326,7 +1326,7 @@ mod tests {
         assert!(history < plot);
     }
 
-    /// Tests R19.13: AI collaboration has similar requirements as regular collaboration.
+    /// Tests R26.13: AI collaboration has similar requirements as regular collaboration.
     /// See [the section 'Collaboration'](#25-collaboration) for the regular collaboration requirements
     #[test]
     fn ai_collaboration_follows_the_regular_collaboration_requirements() {
@@ -1374,7 +1374,7 @@ mod tests {
         }
     }
 
-    /// Tests R17.26: Every image on the website is a clickable link to that image
+    /// Tests R22.26: Every image on the website is a clickable link to that image
     #[test]
     fn every_image_is_a_link_to_that_image() {
         for (name, text) in prose().into_iter().filter(|(name, _)| {
@@ -1399,7 +1399,7 @@ mod tests {
         }
     }
 
-    /// Tests R17.27: Every mention of a file of the repository, in `monospace`, links to that file
+    /// Tests R22.27: Every mention of a file of the repository, in `monospace`, links to that file
     #[test]
     fn every_mention_of_a_file_links_to_that_file() {
         let output = std::process::Command::new("git")

@@ -296,7 +296,7 @@ mod tests {
         );
     }
 
-    /// Tests R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it
+    /// Tests R5.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it
     #[test]
     fn arrow_keys_show_an_arrow_instead_of_words() {
         for key in [
@@ -343,7 +343,7 @@ mod tests {
         assert_eq!(named_key("Hello"), None);
     }
 
-    /// Helps to test R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it
+    /// Helps to test R5.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it
     #[test]
     fn a_key_text_shows_its_keys_as_images() {
         let mut app = App::new();

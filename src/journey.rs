@@ -274,7 +274,7 @@ mod tests {
         )
     }
 
-    /// Tests R24.1: The game is a journey from Punizla to Vanizla on the planet Arde
+    /// Tests R17.1: The game is a journey from Punizla to Vanizla on the planet Arde
     #[test]
     fn the_game_is_a_journey_from_punizla_to_vanizla() {
         let requirements = std::fs::read_to_string("docs/requirements.md").unwrap();
@@ -286,13 +286,13 @@ mod tests {
         );
     }
 
-    /// Tests R24.2: The player character is eager to tell about the features of its planet
+    /// Tests R17.2: The player character is eager to tell about the features of its planet
     #[test]
     fn the_main_character_tells_about_arde() {
         assert!(JOURNEY_TALKS.len() >= 3);
     }
 
-    /// Tests R24.3: At the start of level 1, the character says 'Punl it is'
+    /// Tests R17.3: At the start of level 1, the character says 'Punl it is'
     /// until the player presses the right arrow key
     #[test]
     fn at_the_start_of_level_1_the_main_character_says_punl_it_is() {
@@ -305,7 +305,7 @@ mod tests {
         assert_eq!(balloon_text(&mut app), None);
     }
 
-    /// Tests R24.4: When the character passes the remains of the dam at the Punizla side of Dahl Radam,
+    /// Tests R17.4: When the character passes the remains of the dam at the Punizla side of Dahl Radam,
     /// it says: 'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants'
     #[test]
     fn at_the_dam_of_the_punizlans_the_main_character_tells_about_it() {
@@ -327,7 +327,7 @@ mod tests {
         assert_eq!(balloon_text(&mut app), None);
     }
 
-    /// Tests R24.5: When the character passes the remains of the dam at the Vanizla side of Dahl Radam,
+    /// Tests R17.5: When the character passes the remains of the dam at the Vanizla side of Dahl Radam,
     /// it says: 'Long ago, the Vanizlans built a counter-dam on this plateau
     /// to prevent being flooded by the Punizlans. Here are its remnants'
     #[test]
@@ -345,7 +345,7 @@ mod tests {
         assert_eq!(balloon_text(&mut app), None);
     }
 
-    /// Tests R24.6: During the journey, the character also tells about Arde, as in Table 2.
+    /// Tests R17.6: During the journey, the character also tells about Arde, as in Table 2.
     /// A text at the start of a level is said until the player presses the right arrow key.
     /// A text at a place is said while the character passes that place
     #[test]

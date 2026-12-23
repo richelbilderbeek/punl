@@ -73,7 +73,7 @@ mod tests {
     use crate::svg::OutlinedText;
     use crate::test_utils::*;
 
-    /// Helps to test R12.20: Clearing the last level shows the 'Game Won' screen: it shows that the player
+    /// Helps to test R13.20: Clearing the last level shows the 'Game Won' screen: it shows that the player
     #[test]
     fn game_won_screen_shows_that_the_game_is_beaten_and_plays_a_song() {
         let mut app = test_app();
@@ -89,7 +89,7 @@ mod tests {
         assert_eq!(keys_shown(&mut app), vec![KeyCode::Enter]);
     }
 
-    /// Tests R12.20.1: the 'Game Won' screen shows the story of the game: the brothers travelled
+    /// Tests R13.20.1: the 'Game Won' screen shows the story of the game: the brothers travelled
     /// over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh
     #[test]
     fn game_won_screen_shows_the_story() {
@@ -100,7 +100,7 @@ mod tests {
         ));
     }
 
-    /// Tests R12.20.2: the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen
+    /// Tests R13.20.2: the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen
     #[test]
     fn game_won_screen_shows_the_map_of_arde() {
         let mut app = test_app();
@@ -112,7 +112,7 @@ mod tests {
         assert_eq!(map.image.path().unwrap().to_string(), "sprites/arde.svg");
     }
 
-    /// Helps to test R4.2: Escape goes back to the main menu
+    /// Helps to test R5.2: Escape goes back to the main menu
     #[test]
     fn enter_goes_back_to_the_menu() {
         let mut app = test_app();

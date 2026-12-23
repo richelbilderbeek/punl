@@ -377,7 +377,7 @@ mod tests {
         assert_eq!(body.position.x, 40.0);
     }
 
-    /// Helps to test R8.4: At the start of a level there is an invisible wall, so that neither the player nor enemies
+    /// Helps to test R9.4: At the start of a level there is an invisible wall, so that neither the player nor enemies
     #[test]
     fn outside_of_the_level_there_is_nothing() {
         let level = floor_level();
@@ -466,7 +466,7 @@ mod tests {
         assert_eq!(contact(&player_at(0.0, 24.0), &enemy), Contact::None);
     }
 
-    /// Helps to test R8.6: The player sprite never overlaps with an enemy sprite: the player bounces off an enemy
+    /// Helps to test R9.6: The player sprite never overlaps with an enemy sprite: the player bounces off an enemy
     #[test]
     fn the_player_bounces_off_an_enemy_in_the_direction_it_overlaps_least() {
         let enemy = Body::new(Vec2::ZERO, Vec2::splat(16.0));
@@ -516,7 +516,7 @@ mod tests {
         assert!(!stands_on(&level, &player_at(40.0, 24.0), Tile::Finish));
     }
 
-    /// Tests R7.5: As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension.
+    /// Tests R8.5: As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension.
     /// The exception to this rule is when this rule hurts gameplay too much
     #[test]
     fn bodies_that_meet_bounce_off_instead_of_overlapping() {

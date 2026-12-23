@@ -169,7 +169,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R12.11.2: The URL of the game must look clickable,
+    /// Tests R13.11.2: The URL of the game must look clickable,
     /// similar to how other HTML elements indicate that they are clickable
     #[test]
     fn the_url_looks_clickable() {
@@ -184,7 +184,7 @@ mod tests {
         assert_ne!(LINK_COLOR, crate::svg::TEXT_COLOR);
     }
 
-    /// Tests R12.11.3: When the user clicks on the URL of the game's Zensical homepage,
+    /// Tests R13.11.3: When the user clicks on the URL of the game's Zensical homepage,
     /// the game opens a web browser at that page
     #[test]
     fn clicking_the_url_opens_a_web_browser_at_that_page() {
@@ -200,7 +200,7 @@ mod tests {
         );
     }
 
-    /// Tests R12.11: 'About' only shows information about the game, the URL to the website,
+    /// Tests R13.11: 'About' only shows information about the game, the URL to the website,
     /// the software license and how to return to the main menu screen
     #[test]
     fn about_shows_the_game_its_website_its_license_and_how_to_go_back() {
@@ -218,14 +218,14 @@ mod tests {
         }
     }
 
-    /// Tests R12.11.1: 'About' shows the version of the game, as in `Cargo.toml`
+    /// Tests R13.11.1: 'About' shows the version of the game, as in `Cargo.toml`
     #[test]
     fn about_shows_the_version_of_the_game() {
         let version = env!("CARGO_PKG_VERSION");
         assert!(ABOUT_TEXT.contains(&format!("Version {version}")));
     }
 
-    /// Helps to test R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it
+    /// Helps to test R5.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it
     #[test]
     fn about_screen_shows_keys_as_images_of_keys() {
         let mut app = test_app();

@@ -194,7 +194,7 @@ mod tests {
         assert!(!crate::game::tests_support::died(&app));
     }
 
-    /// Tests R11.19: A Bar Prala is a mushroom: a neutral mob that is stationary.
+    /// Tests R12.19: A Bar Prala is a mushroom: a neutral mob that is stationary.
     /// Players and enemies bounce off it
     #[test]
     fn players_and_enemies_bounce_off_a_bar_prala() {
@@ -231,7 +231,7 @@ mod tests {
         Level::load(level_path(number)).unwrap().find(tile).len()
     }
 
-    /// Tests R11.19.1: a Bar Prala is only found far away from the cities:
+    /// Tests R12.19.1: a Bar Prala is only found far away from the cities:
     /// level 5, the middle level, has 3 of these, the other levels have none
     #[test]
     fn bar_prala_are_only_in_level_5() {
@@ -241,7 +241,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.20: A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
+    /// Tests R12.20: A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
     /// Players and enemies bounce off it
     #[test]
     fn players_and_enemies_bounce_off_a_jirri_basla() {
@@ -250,7 +250,7 @@ mod tests {
         assert_eq!(mob(&mut app).size, Vec2::new(3.0 * TILE_SIZE, TILE_SIZE));
     }
 
-    /// Tests R11.20.1: Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7,
+    /// Tests R12.20.1: Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7,
     /// in a crop field of 9 that are all on the same height. The other levels have none
     #[test]
     fn jirri_basla_grow_in_a_field_in_levels_3_and_7() {

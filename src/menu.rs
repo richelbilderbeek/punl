@@ -661,7 +661,7 @@ mod tests {
             .clone()
     }
 
-    /// Tests R12.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1
+    /// Tests R13.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1
     #[test]
     fn the_players_are_in_the_center_of_the_ardean_view_and_the_buttons_below_them() {
         let mut app = test_app();
@@ -739,7 +739,7 @@ mod tests {
         assert_eq!(MenuItem::OnePlayer.key(), KeyCode::Digit1);
     }
 
-    /// Tests R12.2: The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'),
+    /// Tests R13.2: The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'),
     /// a list of the modes ('Beginner' and 'Expert'), 'Controls', 'About' and 'Quit'
     #[test]
     fn menu_has_start_about_quit() {
@@ -808,7 +808,7 @@ mod tests {
         );
     }
 
-    /// Tests R12.4: The list of the types of game always shows 'Tutorial', '1 player' and '2 players',
+    /// Tests R13.4: The list of the types of game always shows 'Tutorial', '1 player' and '2 players',
     /// of which one is chosen. Pressing 'T', '1' or '2' chooses that type of game.
     /// The right arrow chooses the next type of game, the left arrow the previous one.
     /// Activating an option chooses it
@@ -857,7 +857,7 @@ mod tests {
         players
     }
 
-    /// Helps to test R12.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1
+    /// Helps to test R13.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1
     #[test]
     fn the_menu_shows_the_sprites_of_the_players_above_the_title() {
         let mut app = test_app();
@@ -870,7 +870,7 @@ mod tests {
         assert_eq!(shown_players(&mut app), vec![1]);
     }
 
-    /// Tests R12.9: The first time the menu is shown, the tip 'Tip: hold Space 3 seconds' flies over it,
+    /// Tests R13.9: The first time the menu is shown, the tip 'Tip: hold Space 3 seconds' flies over it,
     /// with an image of the Space key. After triggering a flashbang, the tip is gone: there is only one tip
     #[test]
     fn the_first_menu_shows_a_flying_tip_to_hold_space() {
@@ -929,7 +929,7 @@ mod tests {
         app.world().resource::<Menu>().selected()
     }
 
-    /// Tests R12.3: In the main menu, the first letter of every button is an image of its key,
+    /// Tests R13.3: In the main menu, the first letter of every button is an image of its key,
     /// with 1 pixel horizontally between the image of a key and the text after it
     #[test]
     fn the_first_letter_of_every_menu_item_is_an_image_of_its_key() {
@@ -1019,7 +1019,7 @@ mod tests {
         }
     }
 
-    /// Tests R12.6: 'Start' starts a game at level 1: for one player with '1 player',
+    /// Tests R13.6: 'Start' starts a game at level 1: for one player with '1 player',
     /// for two players with '2 players'. With 'Tutorial', it starts the tutorial level, for one player
     #[test]
     fn start_shows_the_start_level_screen() {
@@ -1055,7 +1055,7 @@ mod tests {
         }
     }
 
-    /// Tests R12.6.1: Finishing the tutorial level goes back to the main menu,
+    /// Tests R13.6.1: Finishing the tutorial level goes back to the main menu,
     /// with '1 player' as the chosen type of game
     #[test]
     fn finishing_the_tutorial_goes_back_to_the_menu_with_1_player() {
@@ -1075,7 +1075,7 @@ mod tests {
         );
     }
 
-    /// Tests R12.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
+    /// Tests R13.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
     #[test]
     fn controls_shows_the_controls_screen() {
         let mut app = test_app();
@@ -1089,7 +1089,7 @@ mod tests {
         assert_eq!(state(&app), AppState::Controls);
     }
 
-    /// Helps to test R12.1: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View
+    /// Helps to test R13.1: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View
     #[test]
     fn about_shows_the_about_screen() {
         let mut app = test_app();
@@ -1101,7 +1101,7 @@ mod tests {
         assert_eq!(state(&app), AppState::About);
     }
 
-    /// Tests R12.8: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
+    /// Tests R13.8: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
     #[test]
     fn letter_keys_activate_menu_items() {
         let mut app = test_app();
@@ -1115,7 +1115,7 @@ mod tests {
         assert_eq!(app.should_exit(), Some(AppExit::Success));
     }
 
-    /// Helps to test R12.7: 'Quit' quits the game
+    /// Helps to test R13.7: 'Quit' quits the game
     #[test]
     fn escape_quits_the_game() {
         let mut app = test_app();
@@ -1123,7 +1123,7 @@ mod tests {
         assert_eq!(app.should_exit(), Some(AppExit::Success));
     }
 
-    /// Tests R12.7: 'Quit' quits the game
+    /// Tests R13.7: 'Quit' quits the game
     #[test]
     fn quit_quits_the_game() {
         let mut app = test_app();
@@ -1184,7 +1184,7 @@ mod tests {
         *app.world().resource::<crate::flashbang::GameMode>()
     }
 
-    /// Tests R12.4.1: The list of the modes always shows 'Beginner' and 'Expert',
+    /// Tests R13.4.1: The list of the modes always shows 'Beginner' and 'Expert',
     /// of which one is chosen. Pressing 'B' or 'E' chooses that mode.
     /// Activating an option chooses it. A game is played in the mode that the menu shows
     #[test]
@@ -1214,7 +1214,7 @@ mod tests {
         assert_eq!(state(&app), AppState::Menu);
     }
 
-    /// Tests R12.4.2: The options of a list are above each other, in a font that is readable at small sizes,
+    /// Tests R13.4.2: The options of a list are above each other, in a font that is readable at small sizes,
     /// three times as small as the font of the buttons, so that the three types of game together
     /// are as high as one button. The modes use the same font size.
     /// The chosen option of a list is shown in bold
@@ -1251,7 +1251,7 @@ mod tests {
         assert_eq!(bold(&mut app), vec![MenuItem::Expert, MenuItem::OnePlayer]);
     }
 
-    /// Tests R12.4.3: At startup, the game type is 'Tutorial' and the game mode is 'Beginner'
+    /// Tests R13.4.3: At startup, the game type is 'Tutorial' and the game mode is 'Beginner'
     #[test]
     fn at_startup_the_tutorial_is_chosen_in_beginner_mode() {
         let app = test_app();
@@ -1262,7 +1262,7 @@ mod tests {
         assert_eq!(mode(&app), GameMode::Beginner);
     }
 
-    /// Tests R21.2: The game has three types of game: 'Tutorial', '1 player' and '2 players'
+    /// Tests R4.2: The game has three types of game: 'Tutorial', '1 player' and '2 players'
     #[test]
     fn there_are_three_types_of_game() {
         let labels: Vec<_> = GAME_TYPES.iter().map(|item| item.label()).collect();

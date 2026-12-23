@@ -430,7 +430,7 @@ mod tests {
     use super::*;
     use crate::test_utils::*;
 
-    /// Tests R9.6: The ground is shown as its outline only, not its insides:
+    /// Tests R10.6: The ground is shown as its outline only, not its insides:
     /// a ground block shows a line only at its sides where there is no ground next to it
     #[test]
     fn the_ground_is_shown_as_its_outline_only() {
@@ -478,7 +478,7 @@ mod tests {
         assert!(a >= Tile::ALL.len() - 1);
     }
 
-    /// Tests R10.2: There are three power-ups: the cross, the flashbang and the extra life
+    /// Tests R11.2: There are three power-ups: the cross, the flashbang and the extra life
     #[test]
     fn there_are_three_power_ups() {
         for path in [
@@ -546,7 +546,7 @@ mod tests {
         color.red + color.green + color.blue
     }
 
-    /// Tests R9.1: Different tiles have different colors, to distinguish them,
+    /// Tests R10.1: Different tiles have different colors, to distinguish them,
     /// apart from the crates of the second kind, of which the contents are a surprise
     #[test]
     fn every_tile_has_its_own_colors() {
@@ -570,7 +570,7 @@ mod tests {
         assert_eq!(groups.len(), Tile::ALL.len() - 1 - 3);
     }
 
-    /// Tests R7.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
+    /// Tests R8.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
     #[test]
     fn horizontal_outlines_of_blocks_are_lighter() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -584,7 +584,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R7.2: Every sprite and tile is only an outline, without lines inside it
+    /// Helps to test R8.2: Every sprite and tile is only an outline, without lines inside it
     #[test]
     fn sprites_have_thick_outlines() {
         // The player has a thin track instead
@@ -599,7 +599,7 @@ mod tests {
         }
     }
 
-    /// Tests R7.2: Every sprite and tile is only an outline, without lines inside it
+    /// Tests R8.2: Every sprite and tile is only an outline, without lines inside it
     #[test]
     fn every_tile_is_only_an_outline() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -726,7 +726,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R13.4: Every level ends with a vertical wall of white finish blocks, at the right
+    /// Helps to test R15.4: Every level ends with a vertical wall of white finish blocks, at the right
     #[test]
     fn finish_blocks_are_white() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -769,7 +769,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R7.4: The players and the items (the cross, the fire flower, the star and the extra life)
+    /// Tests R8.4: The players and the items (the cross, the fire flower, the star and the extra life)
     #[test]
     fn players_and_items_are_outlines_at_any_angle_darker_when_steeper() {
         for name in ["player_1", "player_2", "cross", "extra_life"] {
@@ -841,7 +841,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.4: The cross is the outline of a cross:
+    /// Tests R11.4: The cross is the outline of a cross:
     /// a vertical and a horizontal bar that cross in the middle
     #[test]
     fn the_cross_is_two_bars_that_cross_in_the_middle() {
@@ -867,7 +867,7 @@ mod tests {
         assert!(width(-0.15, 0.15) > 0.8);
     }
 
-    /// Helps to test R8.5: The outline of the player looks like the continuous track of a tank
+    /// Helps to test R9.5: The outline of the player looks like the continuous track of a tank
     #[test]
     fn the_players_and_the_cross_have_a_moving_outline() {
         for name in ["player_1", "player_2", "cross"] {
@@ -885,7 +885,7 @@ mod tests {
         assert_moved_along(&player, 0.5);
     }
 
-    /// Tests R11.1: Every enemy is an outline of lines at any angle and curves.
+    /// Tests R12.1: Every enemy is an outline of lines at any angle and curves.
     #[test]
     fn enemies_are_outlines_of_lines_at_any_angle() {
         for name in ENEMIES {
@@ -906,7 +906,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R11.3: The outline of an enemy that walks (not one that flies, floats or swims)
+    /// Helps to test R12.3: The outline of an enemy that walks (not one that flies, floats or swims)
     #[test]
     fn walking_enemies_have_a_moving_outline_that_moves_like_the_track_of_the_player() {
         for name in [
@@ -952,7 +952,7 @@ mod tests {
 
     /// The tiles of the tileset are in the same order as in `Tile::ALL`,
     /// so that every tile is drawn with its own image
-    /// Helps to test R13.13: In level design, with Tiled, the tiles show what they will be in the game
+    /// Helps to test R15.13: In level design, with Tiled, the tiles show what they will be in the game
     #[test]
     fn the_tileset_has_the_tiles_in_the_order_of_the_game() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -969,7 +969,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.13: In level design, with Tiled, the tiles show what they will be in the game
+    /// Tests R15.13: In level design, with Tiled, the tiles show what they will be in the game
     #[test]
     fn the_tileset_for_level_design_has_the_same_tiles_with_information_inside() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();

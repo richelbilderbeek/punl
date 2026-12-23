@@ -141,7 +141,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.13: A plant enemy lives in a `plant_enemy` block in the ground,
+    /// Tests R12.13: A plant enemy lives in a `plant_enemy` block in the ground,
     /// between two regular ground blocks. It hides in the ground for 2 seconds,
     /// rises out of it in 1 second, stays up for 1 second, then goes back
     #[test]
@@ -178,7 +178,7 @@ mod tests {
         assert_eq!(plant.phase, PlantPhase::Rising);
     }
 
-    /// Helps to test R11.13: A plant enemy lives in a `plant_enemy` block in the ground
+    /// Helps to test R12.13: A plant enemy lives in a `plant_enemy` block in the ground
     #[test]
     fn every_plant_block_has_a_plant_in_the_middle_of_its_top() {
         let mut level = Level::new(10, 15);
@@ -187,7 +187,7 @@ mod tests {
         assert_eq!(plants_in(&level), vec![(3.5 * TILE_SIZE, 4.0 * TILE_SIZE)]);
     }
 
-    /// Tests R11.13.1: the outline of a `plant_enemy` never overlaps with its surroundings:
+    /// Tests R12.13.1: the outline of a `plant_enemy` never overlaps with its surroundings:
     /// the vertical lines of its block in the ground are at the sides of that block
     #[test]
     fn a_plant_does_not_overlap_with_the_lines_of_its_block() {
@@ -225,7 +225,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.13.4: a `plant_enemy` is 1 block wide and 2 blocks high,
+    /// Tests R12.13.4: a `plant_enemy` is 1 block wide and 2 blocks high,
     /// and looks like a cactus on a short stem, that is mostly spiky
     #[test]
     fn a_plant_is_a_cactus_of_one_by_two_blocks() {

@@ -558,7 +558,7 @@ mod tests {
         crate::physics::tile_center(&empty_level(), column, row)
     }
 
-    /// Helps to test R9.1: Different tiles have different colors, to distinguish them
+    /// Helps to test R10.1: Different tiles have different colors, to distinguish them
     #[test]
     fn tiles_have_the_colors_of_the_tileset() {
         let ground = Color::from(Srgba::hex("#808080").unwrap());

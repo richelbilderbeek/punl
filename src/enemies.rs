@@ -692,7 +692,7 @@ mod tests {
         app.update();
     }
 
-    /// Tests R11.3: The outline of an enemy that walks (not one that flies, floats or swims)
+    /// Tests R12.3: The outline of an enemy that walks (not one that flies, floats or swims)
     #[test]
     fn walking_enemies_have_a_moving_outline() {
         // Enemies that fly, float or swim do not have a moving outline
@@ -711,7 +711,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R11.15: There are 5 types of floating enemies. A floating enemy floats through the air,
+    /// Tests R12.15: There are 5 types of floating enemies. A floating enemy floats through the air,
     /// as a squid swims: it sinks slowly, then darts up towards the player.
     /// Its front is at the side of the player
     #[test]
@@ -753,7 +753,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R11.14: A `balat_srar` is an animal in a shell that lives at the bottom of the sea,
+    /// Tests R12.14: A `balat_srar` is an animal in a shell that lives at the bottom of the sea,
     /// as in the book: it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf,
     /// lying down: two blocks wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
     /// As with nearly everything in a 2D world, the sprites of the player and a `balat_srar` never overlap
@@ -801,7 +801,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.14.1: a `balat_srar` is completely submerged in water: it lies on the bottom of
+    /// Tests R12.14.1: a `balat_srar` is completely submerged in water: it lies on the bottom of
     /// a lower area with water, which is three blocks deep
     #[test]
     fn a_balat_srar_is_completely_submerged_in_water() {
@@ -845,7 +845,7 @@ mod tests {
         app
     }
 
-    /// Tests R11.17.2: The Bes Sallur hunting animation does not pass/teleport through ground blocks:
+    /// Tests R12.17.2: The Bes Sallur hunting animation does not pass/teleport through ground blocks:
     /// the loose gravel above its pit opens while it is up, and closes when it is back under the ground
     #[test]
     fn a_bes_sallur_never_passes_through_ground_blocks() {
@@ -886,7 +886,7 @@ mod tests {
         assert!(gravel(&app).iter().all(|tile| *tile == Tile::Ground));
     }
 
-    /// Tests R11.17.1: when the player walks over its pit, a `bes_sallur` bursts up out of the ground,
+    /// Tests R12.17.1: when the player walks over its pit, a `bes_sallur` bursts up out of the ground,
     /// to trap the player between its head and its tail, as in the book:
     /// after 0.3 seconds, it rises until it lies on top of the ground. Touching it hurts the player.
     /// After 3 seconds, it slides back under the ground
@@ -947,7 +947,7 @@ mod tests {
         assert_eq!(enemy(&mut app).1.position, start);
     }
 
-    /// Tests R11.15.8: a floating enemy always has at least 1 empty block under it:
+    /// Tests R12.15.8: a floating enemy always has at least 1 empty block under it:
     /// it does not sink lower than that
     #[test]
     fn a_floating_enemy_always_has_an_empty_block_under_it() {
@@ -968,7 +968,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.16: There are 5 types of bouncing enemies. A bouncing enemy does not walk:
+    /// Tests R12.16: There are 5 types of bouncing enemies. A bouncing enemy does not walk:
     /// it stays where it is, and jumps up 3 blocks high, again and again.
     /// Its front is at the side of the player
     #[test]

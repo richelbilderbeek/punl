@@ -246,7 +246,7 @@ mod tests {
         assert_eq!(image.height(), 32);
     }
 
-    /// Helps to test R7.2: Every sprite and tile is only an outline, without lines inside it
+    /// Helps to test R8.2: Every sprite and tile is only an outline, without lines inside it
     #[test]
     fn outline_is_drawn_and_inside_is_transparent() {
         let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">
@@ -308,7 +308,7 @@ mod tests {
         pixmap_to_image(&pixmap)
     }
 
-    /// Tests R15.2: The website can use the open Ardean font: a font that only shows
+    /// Tests R19.2: The website can use the open Ardean font: a font that only shows
     /// the outer outline of letters
     #[test]
     fn letters_of_the_open_ardean_font_are_hollow() {
@@ -325,7 +325,7 @@ mod tests {
         assert_eq!(ink_runs(&a, a.height() * 2 / 5), 2);
     }
 
-    /// Tests R15.1: All text in the game uses the solid Ardean font
+    /// Tests R19.1: All text in the game uses the solid Ardean font
     #[test]
     fn text_in_the_game_uses_the_solid_ardean_font() {
         assert!(
@@ -347,7 +347,7 @@ mod tests {
         assert_eq!((image.width(), image.height()), (1, 1));
     }
 
-    /// Tests R7.1: The images are SVG files, with placeholder outlines of the characters
+    /// Tests R8.1: The images are SVG files, with placeholder outlines of the characters
     #[test]
     fn svg_files_are_loaded_as_images() {
         let mut app = test_app();

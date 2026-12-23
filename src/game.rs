@@ -1640,7 +1640,7 @@ mod tests {
         query.single(app.world()).unwrap().translation.truncate()
     }
 
-    /// Helps to test R11.3: The outline of an enemy that walks (not one that flies, floats or swims)
+    /// Helps to test R12.3: The outline of an enemy that walks (not one that flies, floats or swims)
     #[test]
     fn a_walk_enemy_has_a_moving_outline() {
         let mut app = play(&small_level());
@@ -1668,7 +1668,7 @@ mod tests {
         assert_eq!(image, frames[track_frame(outline.distance)]);
     }
 
-    /// Tests R26.2: In debug mode, the 2D view is shown at the zoom in which the screen is around
+    /// Tests R7.2: In debug mode, the 2D view is shown at the zoom in which the screen is around
     /// 20 blocks wide. When debug mode is turned off, the zoom is set back,
     /// so that the player is half the screen tall
     #[test]
@@ -1715,7 +1715,7 @@ mod tests {
         assert!((main_camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
     }
 
-    /// Helps to test R26.2: The 2D view is shown at the zoom in which the screen is around 20 blocks wide
+    /// Helps to test R7.2: The 2D view is shown at the zoom in which the screen is around 20 blocks wide
     #[test]
     fn the_regular_zoom_shows_about_20_blocks_wide() {
         let width = REGULAR_ZOOM * VIEW_HEIGHT * 768.0 / 720.0;
@@ -1748,7 +1748,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
     }
 
-    /// Helps to test R26.1: The 2D view shows the level as a regular 2D platform game would
+    /// Helps to test R7.1: The 2D view shows the level as a regular 2D platform game would
     #[test]
     fn two_d_view_shows_the_regular_view() {
         let mut app = play(&small_level());
@@ -1758,7 +1758,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
     }
 
-    /// Helps to test R26.1: The 2D view shows the level as a regular 2D platform game would
+    /// Helps to test R7.1: The 2D view shows the level as a regular 2D platform game would
     #[test]
     fn tiles_and_enemies_are_part_of_the_regular_view() {
         let mut app = play(&small_level());
@@ -1780,7 +1780,7 @@ mod tests {
         assert!(query.single(app.world()).unwrap().is_none());
     }
 
-    /// Helps to test R14.2: Every level has its own song, which plays when the level starts
+    /// Helps to test R18.2: Every level has its own song, which plays when the level starts
     #[test]
     fn start_plays_level_1() {
         assert_eq!(LevelPath::default().0, PathBuf::from(level_path(1)));
@@ -1812,7 +1812,7 @@ mod tests {
         assert_eq!(texts, vec!["3x", "3x", "Level 1"]);
     }
 
-    /// Tests R12.12: The level is displayed in the top-right corner of the game screen, above the number of lives.
+    /// Tests R13.12: The level is displayed in the top-right corner of the game screen, above the number of lives.
     /// The level is displayed as 'Level [level number]', e.g. 'Level 1'
     #[test]
     fn the_level_is_shown_at_the_top_right() {
@@ -1832,7 +1832,7 @@ mod tests {
         assert_ne!(node.right, Val::Auto);
     }
 
-    /// Tests R12.13: In the same corner where the level is displayed, under it, the number of lives is displayed.
+    /// Tests R13.13: In the same corner where the level is displayed, under it, the number of lives is displayed.
     /// The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player,
     /// e.g. '1x' and an image of Yendred if player 1 has 1 life left
     #[test]
@@ -1945,7 +1945,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R10.3: Like the player, the cross is colored in alternating reds. The cross does not move
+    /// Tests R11.3: Like the player, the cross is colored in alternating reds. The cross does not move
     #[test]
     fn a_cross_does_not_move() {
         let mut app = play(&small_level());
@@ -1966,7 +1966,7 @@ mod tests {
         assert!(reds.len() >= 2);
     }
 
-    /// Helps to test R8.10: When the player touches a cross, the player gets thick skin, with a 1 second sound effect
+    /// Helps to test R9.10: When the player touches a cross, the player gets thick skin, with a 1 second sound effect
     #[test]
     fn a_player_gets_thick_skin_only_once() {
         let mut app = play(&small_level());
@@ -2006,7 +2006,7 @@ mod tests {
         plant.timer = Timer::from_seconds(100.0, TimerMode::Once);
     }
 
-    /// Tests R11.12: A plant enemy is always visible, also when it hides in the ground
+    /// Tests R12.12: A plant enemy is always visible, also when it hides in the ground
     #[test]
     fn a_plant_block_has_a_plant_that_comes_out() {
         let mut app = play(&level_with_a_plant());
@@ -2062,7 +2062,7 @@ mod tests {
         walker.direction = direction;
     }
 
-    /// Tests R11.13.2: a `plant_enemy` that comes out of the ground never overlaps with an enemy:
+    /// Tests R12.13.2: a `plant_enemy` that comes out of the ground never overlaps with an enemy:
     /// an enemy on top of it is pushed upwards by the plant
     #[test]
     fn a_plant_pushes_an_enemy_on_top_of_it_upwards() {
@@ -2082,7 +2082,7 @@ mod tests {
         assert!(walker.position.y > exposed.position.y);
     }
 
-    /// Tests R11.13.3: an enemy that walks into a `plant_enemy` turns around
+    /// Tests R12.13.3: an enemy that walks into a `plant_enemy` turns around
     #[test]
     fn an_enemy_that_walks_into_a_plant_turns_around() {
         let mut app = play(&level_with_a_plant());
@@ -2126,7 +2126,7 @@ mod tests {
         play(&level)
     }
 
-    /// Tests R9.2: A crate is in the ground. The player opens it by standing on it and pressing Down,
+    /// Tests R10.2: A crate is in the ground. The player opens it by standing on it and pressing Down,
     /// after which it turns into a ground block, and its item appears above it.
     /// Jumping does not open it
     #[test]
@@ -2183,7 +2183,7 @@ mod tests {
         app
     }
 
-    /// Tests R10.1: Power-ups are never shown on-screen.
+    /// Tests R11.1: Power-ups are never shown on-screen.
     /// There are three types of power-ups: crosses, flashbangs and extra lives
     #[test]
     fn power_ups_are_never_shown_on_screen() {
@@ -2211,7 +2211,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.2.1: turn into a ground block, without an item
+    /// Tests R10.2.1: turn into a ground block, without an item
     #[test]
     fn an_empty_crate_turns_into_a_ground_block() {
         let mut app = open_crate(Tile::QuestionUp);
@@ -2219,7 +2219,7 @@ mod tests {
         assert_eq!(app.world().resource::<Players>().lives(), 3);
     }
 
-    /// Tests R9.2.2: create a cross
+    /// Tests R10.2.2: create a cross
     #[test]
     fn a_crate_creates_a_cross() {
         // The cross appears above it, where the player takes it at once
@@ -2227,14 +2227,14 @@ mod tests {
         assert_eq!(count::<ThickSkin>(&mut app), 1);
     }
 
-    /// Tests R9.2.3: create an extra life
+    /// Tests R10.2.3: create an extra life
     #[test]
     fn a_crate_creates_an_extra_life() {
         let app = open_crate(Tile::ExtraLifeBlockUp);
         assert_eq!(app.world().resource::<Players>().lives(), 4);
     }
 
-    /// Tests R9.2.4: create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang'
+    /// Tests R10.2.4: create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang'
     #[test]
     fn a_crate_creates_a_flashbang() {
         let app = open_crate(Tile::FlashbangBlockUp);
@@ -2258,7 +2258,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.2.8: a crate that creates a cross is not opened when the player
+    /// Tests R10.2.8: a crate that creates a cross is not opened when the player
     /// already has thick skin. It can be opened once the player has lost its thick skin
     #[test]
     fn a_cross_block_is_not_opened_by_a_player_with_thick_skin() {
@@ -2273,7 +2273,7 @@ mod tests {
         assert_eq!(tile(&app, 13), Tile::Ground);
     }
 
-    /// Tests R10.7.1: In Expert mode, crates with a flashbang are not opened
+    /// Tests R11.7.1: In Expert mode, crates with a flashbang are not opened
     #[test]
     fn in_expert_mode_a_flashbang_crate_is_not_opened() {
         use crate::flashbang::GameMode;
@@ -2293,7 +2293,7 @@ mod tests {
         app.world_mut().flush();
     }
 
-    /// Tests R10.5: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
+    /// Tests R11.5: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
     #[test]
     fn an_extra_life_is_stationary() {
         let mut app = play(&small_level());
@@ -2310,7 +2310,7 @@ mod tests {
         }
     }
 
-    /// Tests R8.9: When the player touches an extra life, the player gets one more life, with a sound
+    /// Tests R9.9: When the player touches an extra life, the player gets one more life, with a sound
     #[test]
     fn touching_an_extra_life_gives_one_more_life() {
         let mut app = play(&small_level());
@@ -2325,7 +2325,7 @@ mod tests {
         assert_eq!(player_body(&mut app).size, player.size);
     }
 
-    /// Helps to test R26.1: The 2D view shows the level as a regular 2D platform game would
+    /// Helps to test R7.1: The 2D view shows the level as a regular 2D platform game would
     #[test]
     fn items_are_part_of_the_regular_view() {
         let mut app = play(&small_level());
@@ -2351,7 +2351,7 @@ mod tests {
         assert_eq!(parents, vec![root, root, root]);
     }
 
-    /// Tests R8.10: When the player touches a cross, the player gets thick skin:
+    /// Tests R9.10: When the player touches a cross, the player gets thick skin:
     /// its sprite keeps the same size, but its outline is twice as thick
     #[test]
     fn touching_a_cross_gives_the_player_thick_skin() {
@@ -2393,7 +2393,7 @@ mod tests {
         release(app, key);
     }
 
-    /// Helps to test R8.5: The outline of the player looks like the continuous track of a tank
+    /// Helps to test R9.5: The outline of the player looks like the continuous track of a tank
     #[test]
     fn track_turns_clockwise_when_moving_right() {
         let mut app = play(&small_level());
@@ -2401,7 +2401,7 @@ mod tests {
         assert!(track(&mut app).distance > 0.0);
     }
 
-    /// Tests R8.5: The outline of the player looks like the continuous track of a tank,
+    /// Tests R9.5: The outline of the player looks like the continuous track of a tank,
     #[test]
     fn track_moves_as_far_as_the_player() {
         let mut app = play(&small_level());
@@ -2411,7 +2411,7 @@ mod tests {
         assert!((track(&mut app).distance - moved).abs() < 0.001);
     }
 
-    /// Helps to test R8.5: The outline of the player looks like the continuous track of a tank
+    /// Helps to test R9.5: The outline of the player looks like the continuous track of a tank
     #[test]
     fn track_turns_counter_clockwise_when_moving_left() {
         let mut app = play(&small_level());
@@ -2429,7 +2429,7 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
-    /// Tests R4.4: In the menu screens and in the game, the 5 control keys are always shown, only as the images of those keys:
+    /// Tests R5.4: In the menu screens and in the game, the 5 control keys are always shown, only as the images of those keys:
     /// the 4 directional keys at the bottom left, in the shape that W, A, S and D are on a keyboard,
     /// and the jump key (the space/action button) at the bottom right,
     /// so that the keys do not overlap with the Ardean View
@@ -2494,7 +2494,7 @@ mod tests {
         assert!(width <= 3.0 * CONTROL_KEY_ROOM);
     }
 
-    /// Tests R4.5: The controls provide for the game being played on either a regular desktop and a tablet:
+    /// Tests R5.5: The controls provide for the game being played on either a regular desktop and a tablet:
     /// the symbols of the control keys can be pressed/clicked at all times
     /// and do exactly the same as pressing these keys on a keyboard
     #[test]
@@ -2524,7 +2524,7 @@ mod tests {
         assert!(!keys.pressed(KeyCode::ArrowRight));
     }
 
-    /// Tests R12.14: In Beginner mode, the number of flashbangs of the player is shown in the same corner
+    /// Tests R13.14: In Beginner mode, the number of flashbangs of the player is shown in the same corner
     /// as where the lives are shown in the game screen. The number of flashbangs is shown below the lives,
     /// in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang.
     /// In Expert mode, the number of flashbangs is never shown
@@ -2573,7 +2573,7 @@ mod tests {
         assert_eq!(count::<FlashbangDisplay>(&mut app), 0);
     }
 
-    /// Tests R8.12: When a player finishes a level with thick skin, the player starts the next level
+    /// Tests R9.12: When a player finishes a level with thick skin, the player starts the next level
     /// with thick skin too
     #[test]
     fn thick_skin_stays_into_the_next_level() {
@@ -2601,7 +2601,7 @@ mod tests {
         assert!(!players.thick_skin[players.current]);
     }
 
-    /// Tests R8.7: The player can push a walker enemy, by walking against a side of it without
+    /// Tests R9.7: The player can push a walker enemy, by walking against a side of it without
     /// a spike. This way, the player can push a walker enemy into a lower area.
     /// A walker enemy that falls into lava dies
     #[test]
@@ -2647,7 +2647,7 @@ mod tests {
         assert!(!player_body(&mut app).overlaps(&walker));
     }
 
-    /// Tests R8.4: At the start of a level there is an invisible wall, so that neither the player
+    /// Tests R9.4: At the start of a level there is an invisible wall, so that neither the player
     /// nor enemies can fall off the level at its left side
     #[test]
     fn the_player_cannot_walk_off_the_left_side_of_the_level() {
@@ -2683,7 +2683,7 @@ mod tests {
         assert!(turned);
     }
 
-    /// Tests R8.3: The player is always in the center of the screen, and can move left and right
+    /// Tests R9.3: The player is always in the center of the screen, and can move left and right
     #[test]
     fn player_is_always_in_the_center_of_the_screen() {
         let mut app = play(&small_level());
@@ -2708,7 +2708,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Helps to test R13.4: Every level ends with a vertical wall of white finish blocks, at the right
+    /// Helps to test R15.4: Every level ends with a vertical wall of white finish blocks, at the right
     #[test]
     fn touching_the_wall_of_finish_blocks_from_the_side_clears_the_level() {
         let mut level = small_level();
@@ -2768,7 +2768,7 @@ mod tests {
         assert!((with_shift - walked).abs() < 0.001, "{with_shift} {walked}");
     }
 
-    /// Tests R5.4: F2 zooms in and F3 zooms out
+    /// Tests R20.4: F2 zooms in and F3 zooms out
     #[test]
     fn f2_zooms_in_and_f3_zooms_out() {
         let mut app = play(&small_level());
@@ -2780,7 +2780,7 @@ mod tests {
         assert!(main_camera_zoom(&mut app) > start);
     }
 
-    /// Tests R8.2: The game is zoomed in so that the player fills half of the screen's height
+    /// Tests R9.2: The game is zoomed in so that the player fills half of the screen's height
     #[test]
     fn player_fills_half_of_the_screen_height() {
         let mut app = play(&small_level());
@@ -2788,7 +2788,7 @@ mod tests {
         assert!((player_body(&mut app).size.y / visible_height - 0.5).abs() < 0.001);
     }
 
-    /// Tests R8.1: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
+    /// Tests R9.1: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
     /// 2 arms at each side
     #[test]
     fn a_player_is_one_block_wide_and_two_blocks_high() {
@@ -2805,7 +2805,7 @@ mod tests {
         assert!(outlines.contains("An nsana: 2 legs and 4 arms"));
     }
 
-    /// Helps to test R5.4: F2 zooms in and F3 zooms out
+    /// Helps to test R20.4: F2 zooms in and F3 zooms out
     #[test]
     fn zoom_has_limits() {
         assert_eq!(zoomed(1.0, true), 1.0 / ZOOM_STEP);
@@ -2814,7 +2814,7 @@ mod tests {
         assert_eq!(zoomed(MAX_ZOOM, false), MAX_ZOOM);
     }
 
-    /// Tests R11.2: A sound effect is played when the player jumps on an enemy
+    /// Tests R12.2: A sound effect is played when the player jumps on an enemy
     #[test]
     fn stomping_a_walk_enemy_removes_it() {
         let mut app = play(&small_level());
@@ -2847,7 +2847,7 @@ mod tests {
         assert_eq!(state(app), AppState::Playing);
     }
 
-    /// Helps to test R12.17: When a player without lives left dies, a 'Game Over' screen is shown
+    /// Helps to test R13.17: When a player without lives left dies, a 'Game Over' screen is shown
     #[test]
     fn dying_costs_a_life_and_without_lives_left_the_game_is_over() {
         let mut app = play(&small_level());
@@ -2896,7 +2896,7 @@ mod tests {
         assert!(player_body(&mut app).position.x < 10.0 * TILE_SIZE);
     }
 
-    /// Tests R12.16: When the player dies, the 2D view is shown for 5 seconds,
+    /// Tests R13.16: When the player dies, the 2D view is shown for 5 seconds,
     #[test]
     fn dying_shows_the_regular_view_and_you_died_and_plays_the_death_song() {
         let mut app = play(&small_level());
@@ -2915,7 +2915,7 @@ mod tests {
         assert_eq!(count::<DeathMusic>(&mut app), 1);
     }
 
-    /// Tests R12.16.1: when the player dies, the game zooms out to the zoom of the 2D view,
+    /// Tests R13.16.1: when the player dies, the game zooms out to the zoom of the 2D view,
     /// so that the player can see what happened to the character
     #[test]
     fn dying_zooms_out() {
@@ -2957,7 +2957,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
     }
 
-    /// Helps to test R4.2: Escape goes back to the main menu
+    /// Helps to test R5.2: Escape goes back to the main menu
     #[test]
     fn escape_while_dead_goes_back_to_the_menu() {
         let mut app = play(&small_level());
@@ -3008,7 +3008,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R8.11: When a player with thick skin is hit, the player loses its thick skin
+    /// Tests R9.11: When a player with thick skin is hit, the player loses its thick skin
     #[test]
     fn hit_player_with_thick_skin_loses_it_and_is_invincible() {
         let mut app = hit_big_player();
@@ -3055,7 +3055,7 @@ mod tests {
         app.world().get_resource::<LevelCleared>().is_some()
     }
 
-    /// Tests R12.19: When the player touches a finish block, the level is cleared
+    /// Tests R13.19: When the player touches a finish block, the level is cleared
     #[test]
     fn standing_on_a_finish_block_clears_the_level() {
         let mut app = play(&level_with_finish());
@@ -3069,7 +3069,7 @@ mod tests {
         assert_eq!(player_body(&mut app).position, start);
     }
 
-    /// Tests R5.6: F5 gives the player an extra life
+    /// Tests R20.6: F5 gives the player an extra life
     #[test]
     fn f5_gives_an_extra_life() {
         let mut app = play(&small_level());
@@ -3090,7 +3090,7 @@ mod tests {
         assert_eq!(shown, "4x");
     }
 
-    /// Tests R5.5: F4 skips to the next level directly, without delay: without the 'Start level' screen
+    /// Tests R20.5: F4 skips to the next level directly, without delay: without the 'Start level' screen
     #[test]
     fn pressing_f4_skips_to_the_next_level_directly() {
         let mut app = play(&small_level());
@@ -3107,7 +3107,7 @@ mod tests {
         assert_eq!(count::<Player>(&mut app), 1);
     }
 
-    /// Tests R12.19.1: To indicate that the level is cleared, a 5 second happy song is played,
+    /// Tests R13.19.1: To indicate that the level is cleared, a 5 second happy song is played,
     /// as well as the 2D view is shown for these 5 seconds
     #[test]
     fn clearing_a_level_plays_a_happy_song_and_shows_the_2d_view() {
@@ -3122,7 +3122,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
     }
 
-    /// Tests R12.19.2: After the song, the 'Start level' screen is shown for the next level.
+    /// Tests R13.19.2: After the song, the 'Start level' screen is shown for the next level.
     /// With two players, it is shown for the other player, if that player has lives left
     #[test]
     fn clearing_a_level_starts_the_next_level() {
@@ -3168,7 +3168,7 @@ mod tests {
         );
     }
 
-    /// Tests R12.20: Clearing the last level shows the 'Game Won' screen: it shows that the player
+    /// Tests R13.20: Clearing the last level shows the 'Game Won' screen: it shows that the player
     #[test]
     fn clearing_the_last_level_wins_the_game() {
         let mut app = play(&level_with_finish());
@@ -3241,8 +3241,8 @@ mod tests {
         assert_eq!(walk_enemy.position.x, 39.5 * TILE_SIZE);
     }
 
-    /// Tests R4.2: Escape goes back to the main menu
-    /// Helps to test R4.2: Escape goes back to the main menu
+    /// Tests R5.2: Escape goes back to the main menu
+    /// Helps to test R5.2: Escape goes back to the main menu
     #[test]
     fn escape_goes_back_to_the_menu() {
         let mut app = play(&small_level());
@@ -3283,7 +3283,7 @@ mod tests {
         assert!(read_controls(&keys, &bindings).left);
     }
 
-    /// Tests R4.1.1: Holding the action key for three seconds triggers a flashbang
+    /// Tests R5.1.1: Holding the action key for three seconds triggers a flashbang
     #[test]
     fn holding_the_action_key_triggers_a_flashbang() {
         let mut app = play(&small_level());
@@ -3301,7 +3301,7 @@ mod tests {
     }
 
     /// The up key makes the player jump; the action key does not
-    /// Helps to test R4.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
+    /// Helps to test R5.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
     #[test]
     fn the_up_key_jumps_and_the_action_key_does_not() {
         let mut app = play(&small_level());
@@ -3323,7 +3323,7 @@ mod tests {
         assert!(player_body(&mut app).position.y > ground + 8.0);
     }
 
-    /// Tests R4.6: Whenever a key is active (e.g. the action key is pressed or clicked),
+    /// Tests R5.6: Whenever a key is active (e.g. the action key is pressed or clicked),
     /// this is made visible by highlighting that key
     #[test]
     fn an_active_key_is_highlighted() {
@@ -3348,7 +3348,7 @@ mod tests {
         assert_eq!(color_of(&mut app, Action::Act), Color::WHITE);
     }
 
-    /// Tests R26.1: The 2D view shows the level as a regular 2D platform game would:
+    /// Tests R7.1: The 2D view shows the level as a regular 2D platform game would:
     /// its blocks, the players, the enemies and the items as their sprites.
     /// It is shown in developer mode (with F1), after triggering a flashbang, after dying,
     /// and while a level is cleared. Otherwise, only the Ardean View is shown

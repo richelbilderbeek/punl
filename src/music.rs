@@ -90,7 +90,7 @@ mod tests {
         assert_eq!(count::<Music>(&mut app), 1);
     }
 
-    /// Tests R14.1: The menu has a piece of retro game music that fits the game
+    /// Tests R18.1: The menu has a piece of retro game music that fits the game
     #[test]
     fn music_plays_over_and_over() {
         let mut app = test_app();
@@ -116,7 +116,7 @@ mod tests {
         players[0].0.path().unwrap().to_string()
     }
 
-    /// Tests R14.2: Every level has its own song, which plays when the level starts
+    /// Tests R18.2: Every level has its own song, which plays when the level starts
     #[test]
     fn every_level_has_its_own_song() {
         let mut app = test_app();
@@ -148,7 +148,7 @@ mod tests {
         (change / power).sqrt() * sample_rate / (2.0 * std::f64::consts::PI)
     }
 
-    /// Tests R14.4: All music fits the tranquil culture of Arde: it has a retro vibe,
+    /// Tests R18.4: All music fits the tranquil culture of Arde: it has a retro vibe,
     /// yet is smooth, mellow, synthy and ambient instead of beeps and blips,
     /// without too many high notes
     #[test]
@@ -164,7 +164,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R14.2: Every level has its own song, which plays when the level starts
+    /// Helps to test R18.2: Every level has its own song, which plays when the level starts
     #[test]
     fn the_songs_of_the_levels_exist_and_differ() {
         let mut songs = std::collections::HashSet::new();

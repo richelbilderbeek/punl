@@ -287,7 +287,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R4.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
+    /// Tests R5.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
     /// and the action key (Space) makes the player do an action
     #[test]
     fn the_default_keys_are_the_arrows_up_to_jump_and_space_for_an_action() {
@@ -313,7 +313,7 @@ mod tests {
         assert_eq!(key_name(KeyCode::Space), "Space");
     }
 
-    /// Helps to test R12.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
+    /// Helps to test R13.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
     #[test]
     fn the_controls_screen_shows_the_key_of_every_action() {
         let mut app = test_app();
@@ -344,7 +344,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R12.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
+    /// Helps to test R13.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
     #[test]
     fn the_key_of_an_action_can_be_changed() {
         let mut app = test_app();

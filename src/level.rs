@@ -572,7 +572,7 @@ mod tests {
         assert!(Level::load(&path).is_err());
     }
 
-    /// Tests R13.11: The levels are stored in Tiled maps, read with the
+    /// Tests R15.11: The levels are stored in Tiled maps, read with the
     #[test]
     fn saved_level_loads_the_same() {
         let mut level = Level::new(4, 3);
@@ -606,7 +606,7 @@ mod tests {
         assert_eq!(level_path(32), "assets/levels/level_32.tmx");
     }
 
-    /// Tests R13.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
+    /// Tests R15.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
     #[test]
     fn there_are_9_levels() {
         assert_eq!(LEVEL_COUNT, 9);
@@ -677,7 +677,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R13.10: All levels are made by the script `scripts/create_levels.py`.
+    /// Tests R15.10: All levels are made by the script `scripts/create_levels.py`.
     /// All levels are 200 blocks wide
     #[test]
     fn all_levels_are_200_blocks_wide() {
@@ -687,7 +687,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.4: Every level ends with a vertical wall of white finish blocks, at the right,
+    /// Tests R15.4: Every level ends with a vertical wall of white finish blocks, at the right,
     /// one block wide. A finish block is only a white vertical line at its left side, not a square.
     /// The wall goes from the top of the level down to the ground. The top line of the ground
     /// stops where the line of the finish blocks starts: the ground under the wall shows no lines
@@ -733,7 +733,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.17: A `bes_sallur` is a dangerous snake, with a head of one block and a body of five blocks,
+    /// Tests R12.17: A `bes_sallur` is a dangerous snake, with a head of one block and a body of five blocks,
     /// that lives on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these.
     /// It hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep,
     /// under the ground, so that the player can walk over it without seeing it
@@ -780,7 +780,7 @@ mod tests {
         assert!(svg.contains(r#"width="96" height="16""#));
     }
 
-    /// Tests R11.4: There are 18 enemies each with a unique combination of features
+    /// Tests R12.4: There are 18 enemies each with a unique combination of features
     #[test]
     fn there_are_18_enemies_each_unique() {
         let names: Vec<&str> = crate::enemies::EnemyKind::ALL
@@ -802,7 +802,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.7: Each level has at least 6 cross power-ups and 1 extra life,
+    /// Tests R15.7: Each level has at least 6 cross power-ups and 1 extra life,
     /// in crates of the second kind, in its ground
     #[test]
     fn every_level_has_enough_power_ups() {
@@ -865,7 +865,7 @@ mod tests {
             .sum()
     }
 
-    /// Tests R11.6: Each level introduces two or more new types of enemy, as in Table 1.
+    /// Tests R12.6: Each level introduces two or more new types of enemy, as in Table 1.
     /// Level 4, the first on Dahl Radam, introduces the `bes_sallur`
     #[test]
     fn each_level_introduces_new_types_of_enemy() {
@@ -885,7 +885,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.7: In each level, at least 1 in 4 enemies is of a newly introduced type
+    /// Tests R12.7: In each level, at least 1 in 4 enemies is of a newly introduced type
     #[test]
     fn at_least_1_in_4_enemies_is_of_a_new_type() {
         for number in 1..=LEVEL_COUNT {
@@ -897,7 +897,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.8: The number of enemies goes up by 1 per level: level 1 has 6 enemies,
+    /// Tests R12.8: The number of enemies goes up by 1 per level: level 1 has 6 enemies,
     /// level 2 has 7 enemies, etc.
     #[test]
     fn the_number_of_enemies_goes_up_by_1_per_level() {
@@ -924,7 +924,7 @@ mod tests {
             .unwrap_or(0)
     }
 
-    /// Tests R11.8.1: a level never has more than 2 walker enemies per 40 horizontal blocks
+    /// Tests R12.8.1: a level never has more than 2 walker enemies per 40 horizontal blocks
     #[test]
     fn at_most_2_walkers_per_40_blocks() {
         let walkers: Vec<Tile> = crate::walkers::WalkerKind::ALL
@@ -940,7 +940,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.8.2: a level never has more than 1 floating enemy per 60 horizontal blocks
+    /// Tests R12.8.2: a level never has more than 1 floating enemy per 60 horizontal blocks
     #[test]
     fn at_most_1_floater_per_60_blocks() {
         for number in 1..=LEVEL_COUNT {
@@ -952,7 +952,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.8.3: a level never has more than 1 bouncing enemy per 40 horizontal blocks
+    /// Tests R12.8.3: a level never has more than 1 bouncing enemy per 40 horizontal blocks
     #[test]
     fn at_most_1_bouncer_per_40_blocks() {
         for number in 1..=LEVEL_COUNT {
@@ -1008,7 +1008,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.6: Levels never have free-floating ceilings, nor blocks that float in the air
+    /// Tests R15.6: Levels never have free-floating ceilings, nor blocks that float in the air
     #[test]
     fn there_are_no_floating_blocks() {
         for number in 1..=LEVEL_COUNT {
@@ -1021,7 +1021,7 @@ mod tests {
         assert_eq!(floating_blocks(&level), [(1, 1)]);
     }
 
-    /// Tests R9.8: There are no blocks that float in the air
+    /// Tests R10.8: There are no blocks that float in the air
     #[test]
     fn there_are_no_blocks_that_float_in_the_air() {
         for number in 1..=LEVEL_COUNT {
@@ -1040,7 +1040,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.2.7: all crates look the same:
+    /// Tests R10.2.7: all crates look the same:
     /// what is inside a crate is a surprise to the player until opening it
     #[test]
     fn all_question_blocks_of_the_second_kind_look_the_same() {
@@ -1065,7 +1065,7 @@ mod tests {
         assert_eq!(looks.len(), 1, "{looks:?}");
     }
 
-    /// Tests R9.2.6: a crate only shows a line at its top:
+    /// Tests R10.2.6: a crate only shows a line at its top:
     /// a simple horizontal dark-yellow line, one block wide.
     /// The rest of it is in the ground, hidden from the 2D view.
     /// It always has a regular ground block at its left and at its right
@@ -1146,7 +1146,7 @@ mod tests {
         assert!(!edges(2, 2).top);
     }
 
-    /// Tests R9.2.5: every level has crates in its ground, among which crates that do each of these things.
+    /// Tests R10.2.5: every level has crates in its ground, among which crates that do each of these things.
     /// Their tiles are `question_up`, `power_up_block_up`, `extra_life_block_up` and `flashbang_block_up`
     #[test]
     fn every_level_has_question_blocks_up_in_its_ground() {
@@ -1190,7 +1190,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.6.1: The horizontal lines of the ground are white, its vertical lines are grey
+    /// Tests R10.6.1: The horizontal lines of the ground are white, its vertical lines are grey
     #[test]
     fn horizontal_ground_lines_are_white_and_vertical_ones_grey() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -1215,7 +1215,7 @@ mod tests {
         assert_eq!(vertical, 12);
     }
 
-    /// Tests R9.7: There are ground blocks and brick blocks that serve as the main blocks
+    /// Tests R10.7: There are ground blocks and brick blocks that serve as the main blocks
     /// for the player to walk on
     #[test]
     fn there_are_ground_blocks_and_brick_blocks() {
@@ -1233,7 +1233,7 @@ mod tests {
         assert!(edges.top && !edges.left && !edges.right);
     }
 
-    /// Tests R9.7.1: A brick block is identical to a ground block, except that it is red
+    /// Tests R10.7.1: A brick block is identical to a ground block, except that it is red
     #[test]
     fn a_brick_is_a_red_ground_block() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -1267,7 +1267,7 @@ mod tests {
         );
     }
 
-    /// Tests R9.7.2: Brick blocks are only used in levels 4 and 6, where the player enters and leaves
+    /// Tests R10.7.2: Brick blocks are only used in levels 4 and 6, where the player enters and leaves
     /// the flat part of the mountain
     #[test]
     fn bricks_are_where_the_slope_meets_the_flat_part_in_levels_4_and_6() {
@@ -1290,7 +1290,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.5: There are no gaps: the ground is connected from the start to the end of a level
+    /// Tests R15.5: There are no gaps: the ground is connected from the start to the end of a level
     #[test]
     fn there_are_no_gaps() {
         for number in 1..=LEVEL_COUNT {
@@ -1303,7 +1303,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.8: The levels show that the center of the continent is higher than its edges
+    /// Tests R15.8: The levels show that the center of the continent is higher than its edges
     #[test]
     fn levels_go_up_to_the_center_of_the_continent_and_down_from_it() {
         for number in 1..=LEVEL_COUNT {
@@ -1321,7 +1321,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.3: Instead of pits, a level has lower areas: two blocks deeper than the ground
+    /// Tests R10.3: Instead of pits, a level has lower areas: two blocks deeper than the ground
     /// around it, with lava at their bottom
     #[test]
     fn lower_areas_have_lava_at_their_bottom() {
@@ -1338,7 +1338,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.4: Some lower areas hold water instead of lava. The player can walk through water
+    /// Tests R10.4: Some lower areas hold water instead of lava. The player can walk through water
     #[test]
     fn some_lower_areas_hold_water() {
         assert!(!Tile::Water.is_solid());
@@ -1354,7 +1354,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.5: The ground blocks at the edges of a lower area are `pit_edge` blocks
+    /// Tests R10.5: The ground blocks at the edges of a lower area are `pit_edge` blocks
     #[test]
     fn the_edges_of_lower_areas_are_pit_edge_blocks() {
         for number in 1..=LEVEL_COUNT {
@@ -1420,7 +1420,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.3: The levels used as menu backgrounds follow the same principles
+    /// Tests R15.3: The levels used as menu backgrounds follow the same principles
     /// of level design as the other levels
     #[test]
     fn menu_levels_follow_the_principles_of_level_design() {
@@ -1432,7 +1432,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.3.1: like all regular levels, the levels behind the menu screens have no ceiling
+    /// Tests R15.3.1: like all regular levels, the levels behind the menu screens have no ceiling
     #[test]
     fn menu_levels_have_no_ceiling() {
         for name in MENU_LEVELS {
@@ -1443,7 +1443,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.3.2: the ground of the levels behind the menu screens is as low as possible
+    /// Tests R15.3.2: the ground of the levels behind the menu screens is as low as possible
     /// while still being visible, so that the enemies, when shown in debug mode,
     /// do not go through the text of the menu screens
     #[test]
@@ -1476,7 +1476,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R9.9.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs:
+    /// Tests R10.9.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs:
     /// it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door,
     /// rotated 45 degrees clockwise, so that the staircase is horizontal.
     /// The right half, `closed_door`, is the door, between the swing stairs and the ground
@@ -1525,7 +1525,7 @@ mod tests {
         assert_eq!(points.last().unwrap().0, 16.0, "{path}");
     }
 
-    /// Tests R9.9: A closed door marks a house, under the ground. It lies in the ground and is
+    /// Tests R10.9: A closed door marks a house, under the ground. It lies in the ground and is
     /// two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself
     /// (`closed_door`), both white, with a regular ground block at its left and at its right.
     /// It has no line at its top, so that it does not look as if there is ground on top of it.
@@ -1583,7 +1583,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.9.1: the first and the last level are in cities, and have at least 10 closed doors.
+    /// Tests R10.9.1: the first and the last level are in cities, and have at least 10 closed doors.
     /// The second and the one-but-last level have 5 closed doors
     #[test]
     fn city_levels_have_closed_doors() {
@@ -1598,7 +1598,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.12: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
+    /// Tests R15.12: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
     #[test]
     fn saved_levels_use_the_tileset_for_level_design() {
         assert!(
@@ -1619,7 +1619,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.2: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
+    /// Tests R15.2: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
     /// with only the features described in 'Tutorial level', and then a column of finish blocks
     #[test]
     fn there_is_a_tutorial_level() {
@@ -1663,7 +1663,7 @@ mod tests {
         );
     }
 
-    /// Tests R11.18: Besides the players, there are other nsana in the game: neutral mobs,
+    /// Tests R12.18: Besides the players, there are other nsana in the game: neutral mobs,
     /// that have the same outline as the player, as the player is an nsana too, but in blues.
     /// Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5.
     /// An nsana starts walking to the west
@@ -1690,7 +1690,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.10: It is not (yet) told to the player that these sprites indicate the entrance for houses
+    /// Tests R10.10: It is not (yet) told to the player that these sprites indicate the entrance for houses
     #[test]
     fn the_player_is_not_told_that_closed_doors_are_entrances_of_houses() {
         for path in [
@@ -1709,7 +1709,7 @@ mod tests {
         assert!(
             std::fs::read_to_string("docs/requirements.md")
                 .unwrap()
-                .contains("R9.10: It is not (yet) told")
+                .contains("R10.10: It is not (yet) told")
         );
     }
 

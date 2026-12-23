@@ -68,7 +68,7 @@ mod tests {
         assert_eq!(state(&app), AppState::Menu);
     }
 
-    /// Helps to test R4.2: Escape goes back to the main menu
+    /// Helps to test R5.2: Escape goes back to the main menu
     #[test]
     fn escape_returns_from_about_to_menu() {
         let mut app = test_app();

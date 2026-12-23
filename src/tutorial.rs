@@ -308,7 +308,7 @@ mod tests {
         app
     }
 
-    /// Tests R20.1: In both the tutorial level and the main game, text is displayed via a text balloon
+    /// Tests R16.1: In both the tutorial level and the main game, text is displayed via a text balloon
     /// from the main character, making it appear the main character is talking
     #[test]
     fn in_the_tutorial_the_main_character_talks_in_a_text_balloon() {
@@ -330,7 +330,7 @@ mod tests {
         assert_eq!(count::<TextBalloon>(&mut app), 1);
     }
 
-    /// Tests R20.2: At the start of the tutorial level, the main character says
+    /// Tests R16.2: At the start of the tutorial level, the main character says
     /// 'Press [→] to move right', with the symbol of the key to move right.
     /// The text balloon goes away when the player pressed the key to move right
     #[test]
@@ -378,7 +378,7 @@ mod tests {
         app.update();
     }
 
-    /// Tests R20.3: The tutorial level has a minimal set of features to introduce the player
+    /// Tests R16.3: The tutorial level has a minimal set of features to introduce the player
     /// to the most important game mechanics. These are: (1) 1 ground block that is higher than the main ground.
     /// It is placed to the right, 1.1 AD right from the player's starting position,
     /// (2) a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position
@@ -412,7 +412,7 @@ mod tests {
         assert!(((left - start) as f32 - 3.0 * ad).abs() <= 0.5);
     }
 
-    /// Tests R20.4: When the player has moved 0.5 AD to the right, the main character says
+    /// Tests R16.4: When the player has moved 0.5 AD to the right, the main character says
     /// 'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right
     #[test]
     fn after_10_blocks_the_main_character_wonders_what_that_is() {
@@ -435,7 +435,7 @@ mod tests {
         assert_eq!(balloon_text(&mut app), None);
     }
 
-    /// Tests R20.5: When the player has moved 1.0 AD to the right, the main character says
+    /// Tests R16.5: When the player has moved 1.0 AD to the right, the main character says
     /// 'Hold [Space] to use a flashbang', with the symbol of the action key.
     /// This text is visible until a flashbang has been used
     #[test]
@@ -455,7 +455,7 @@ mod tests {
         );
     }
 
-    /// Tests R20.6: When the player has used a flashbang, the main character says
+    /// Tests R16.6: When the player has used a flashbang, the main character says
     /// 'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD
     #[test]
     fn after_a_flashbang_the_main_character_tells_how_to_jump() {
@@ -509,7 +509,7 @@ mod tests {
         texts
     }
 
-    /// Tests R20.7: When the player has progressed to 1.3 AD, the main character says
+    /// Tests R16.7: When the player has progressed to 1.3 AD, the main character says
     /// 'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD
     #[test]
     fn the_main_character_tells_that_a_flashbang_fades_out() {
@@ -521,7 +521,7 @@ mod tests {
         );
     }
 
-    /// Tests R20.8: When the player has progressed to 2.0 AD, the main character says
+    /// Tests R16.8: When the player has progressed to 2.0 AD, the main character says
     /// 'The circle, called the Ardean View, shows how I see the world', until the player reaches 2.5 AD
     #[test]
     fn the_main_character_tells_what_the_ardean_view_is() {
@@ -530,7 +530,7 @@ mod tests {
         assert_eq!(texts_at(&[2.05, 2.45]), vec![text.clone(), text]);
     }
 
-    /// Tests R20.9: When the player has progressed to 2.5 AD, the main character says
+    /// Tests R16.9: When the player has progressed to 2.5 AD, the main character says
     /// 'We are approaching a pit with water. It is harmless. Try to jump over it using the Ardean View',
     /// until the player reaches 2.9 AD
     #[test]
@@ -545,7 +545,7 @@ mod tests {
         );
     }
 
-    /// Tests R20.10: When the player has progressed to 3.2 AD, the main character says
+    /// Tests R16.10: When the player has progressed to 3.2 AD, the main character says
     /// 'Well done! Understanding the Ardean View makes a beginner into an expert', until the player reaches 3.7 AD
     #[test]
     fn the_main_character_says_well_done() {
@@ -558,7 +558,7 @@ mod tests {
         );
     }
 
-    /// Tests R20.1.1: A long text is split over multiple lines, so that the text balloon fits on the screen
+    /// Tests R16.1.1: A long text is split over multiple lines, so that the text balloon fits on the screen
     #[test]
     fn a_long_text_is_split_over_lines() {
         let long = crate::journey::JOURNEY_TALKS[2].2;
@@ -588,7 +588,7 @@ mod tests {
         assert_eq!(balloon_lines(short.clone()), vec![short]);
     }
 
-    /// Tests R20.11: To introduce the other most important features of the game, the tutorial level also has
+    /// Tests R16.11: To introduce the other most important features of the game, the tutorial level also has
     /// (1) a crate with a cross in the ground, 4 AD right from the player's starting position,
     /// (2) a harmless walker, 5 AD right from the player's starting position, and
     /// (3) a pit with lava, 2 blocks wide and 1 block deep, 6 AD right from the player's starting position
@@ -616,7 +616,7 @@ mod tests {
         ));
     }
 
-    /// Tests R20.12: When the player has progressed to 3.8 AD, the main character says
+    /// Tests R16.12: When the player has progressed to 3.8 AD, the main character says
     /// 'A crate in the ground! Stand on it and press [Down] to open it', with the symbol of the down key,
     /// until the player reaches 4.4 AD
     #[test]
@@ -629,7 +629,7 @@ mod tests {
         );
     }
 
-    /// Tests R20.13: When the player has progressed to 4.5 AD, the main character says
+    /// Tests R16.13: When the player has progressed to 4.5 AD, the main character says
     /// 'A walker: harmless, without spikes. Jump on it to defeat it', until the player reaches 5.4 AD
     #[test]
     fn the_main_character_tells_how_to_defeat_a_walker() {
@@ -640,7 +640,7 @@ mod tests {
         );
     }
 
-    /// Tests R20.14: When the player has progressed to 5.6 AD, the main character says
+    /// Tests R16.14: When the player has progressed to 5.6 AD, the main character says
     /// 'Lava! It is deadly: jump over it', until the player reaches 6.3 AD
     #[test]
     fn the_main_character_warns_for_lava() {
@@ -651,7 +651,7 @@ mod tests {
         );
     }
 
-    /// Tests R20.15: When the player has progressed to 14 AD, the main character says
+    /// Tests R16.15: When the player has progressed to 14 AD, the main character says
     /// 'Touch the white finish blocks to end the tutorial'
     #[test]
     fn the_main_character_tells_how_to_end_the_tutorial() {

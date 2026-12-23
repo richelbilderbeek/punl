@@ -145,7 +145,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R14.3: every kind of enemy makes its own sound, continuously.
+    /// Tests R18.3: every kind of enemy makes its own sound, continuously.
     /// The sound of an enemy is different from the sounds of the other kinds of enemies
     #[test]
     fn every_kind_of_enemy_makes_its_own_sound() {
@@ -180,7 +180,7 @@ mod tests {
         }
     }
 
-    /// Tests R14.3.1: the sound of an enemy becomes audible when the player is within 10 blocks of it.
+    /// Tests R18.3.1: the sound of an enemy becomes audible when the player is within 10 blocks of it.
     /// The closer the enemy is, the louder its sound
     #[test]
     fn enemies_are_heard_within_10_blocks_and_louder_when_closer() {

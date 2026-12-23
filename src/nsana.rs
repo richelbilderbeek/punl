@@ -194,7 +194,7 @@ mod tests {
         );
     }
 
-    /// Tests R11.18.2: nsana walk forward until they reach an obstacle or the edge of a pit,
+    /// Tests R12.18.2: nsana walk forward until they reach an obstacle or the edge of a pit,
     /// after which they turn around
     #[test]
     fn an_nsana_turns_around_at_an_obstacle_or_the_edge_of_a_pit() {
@@ -239,7 +239,7 @@ mod tests {
         assert!(nsana(&mut app).1.position.x > leftmost + TILE_SIZE);
     }
 
-    /// Tests R11.18.1: When the player meets an nsana, they pass each other following the rules
+    /// Tests R12.18.1: When the player meets an nsana, they pass each other following the rules
     /// of nsana culture, as in Punizla in the book: the one traveling east walks over the one
     /// traveling west, who lies down. When the player walks east into an nsana, the nsana lies down,
     /// two blocks wide and one block high, and the player walks over it.
