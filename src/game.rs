@@ -1849,7 +1849,7 @@ mod tests {
         walker.direction = direction;
     }
 
-    /// Tests R11.13.2: a plant_enemy that comes out of the ground never overlaps with an enemy:
+    /// Tests R11.13.2: a `plant_enemy` that comes out of the ground never overlaps with an enemy:
     /// an enemy on top of it is pushed upwards by the plant
     #[test]
     fn a_plant_pushes_an_enemy_on_top_of_it_upwards() {
