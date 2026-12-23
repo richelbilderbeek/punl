@@ -217,52 +217,6 @@ mod tests {
         assert!(bounced);
     }
 
-    /// Tests R10.1: Power-ups (the cross and the extra life) never overlap with an enemy:
-    /// an enemy that bumps into a power-up bounces back
-    #[test]
-    fn an_enemy_bounces_back_from_power_ups() {
-        let mut level = flat_level();
-        level.set_tile(9, 12, Tile::WalkEnemy);
-        let mut app = test_app();
-        let path = temp_level_path("power_ups_and_walk_enemy");
-        level.save(&path).unwrap();
-        app.insert_resource(LevelPath(path));
-        go_to(&mut app, AppState::Playing);
-        let assets = app.world().resource::<crate::assets::GameAssets>().clone();
-        let cross_start = Vec2::new(6.5 * TILE_SIZE, 2.5 * TILE_SIZE);
-        let extra_life_start = Vec2::new(12.5 * TILE_SIZE, 2.5 * TILE_SIZE);
-        crate::game::spawn_cross(&mut app.world_mut().commands(), &assets, cross_start);
-        crate::game::spawn_extra_life(&mut app.world_mut().commands(), &assets, extra_life_start);
-        app.world_mut().flush();
-        // The player is near, but far enough not to take the power-ups
-        crate::game::tests_support::set_player(
-            &mut app,
-            Vec2::new(20.5 * TILE_SIZE, 2.5 * TILE_SIZE),
-            Vec2::ZERO,
-        );
-        let mut directions = std::collections::HashSet::new();
-        for _ in 0..300 {
-            app.update();
-            let cross = {
-                let mut query = app.world_mut().query_filtered::<&Body, With<Cross>>();
-                *query.single(app.world()).unwrap()
-            };
-            let extra_life = {
-                let mut query = app.world_mut().query_filtered::<&Body, With<ExtraLife>>();
-                *query.single(app.world()).unwrap()
-            };
-            let (enemy, direction) = walk_enemies(&mut app)[0];
-            assert!(!cross.overlaps(&enemy));
-            assert!(!extra_life.overlaps(&enemy));
-            // The power-ups stay where they are
-            assert_eq!(cross.position, cross_start);
-            assert_eq!(extra_life.position, extra_life_start);
-            directions.insert(direction > 0.0);
-        }
-        // The enemy bounced back from both
-        assert_eq!(directions.len(), 2);
-    }
-
     /// Tests R11.5.2: when a walker enemy bumps into a bouncing enemy, the walker enemy turns around.
     /// Their sprites do not overlap
     #[test]

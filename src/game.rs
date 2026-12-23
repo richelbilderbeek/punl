@@ -2053,6 +2053,34 @@ mod tests {
         app
     }
 
+    /// Tests R10.1: Power-ups are never shown on-screen.
+    /// There are three types of power-ups: crosses, flashbangs and extra lives
+    #[test]
+    fn power_ups_are_never_shown_on_screen() {
+        for tile in [
+            Tile::PowerUpBlockUp,
+            Tile::ExtraLifeBlockUp,
+            Tile::FlashbangBlockUp,
+        ] {
+            let mut app = stand_on(tile);
+            press(&mut app, KeyCode::ArrowDown);
+            let shown = |app: &mut App| {
+                let mut query = app.world_mut().query_filtered::<&Visibility, Or<(
+                    With<Cross>,
+                    With<ExtraLife>,
+                    With<crate::flashbang::Flashbang>,
+                )>>();
+                query
+                    .iter(app.world())
+                    .filter(|visibility| **visibility != Visibility::Hidden)
+                    .count()
+            };
+            assert_eq!(shown(&mut app), 0, "{tile:?}");
+            app.update();
+            assert_eq!(shown(&mut app), 0, "{tile:?}");
+        }
+    }
+
     /// Tests R9.2.1: turn into a ground block, without an item
     #[test]
     fn an_empty_crate_turns_into_a_ground_block() {

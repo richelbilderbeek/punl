@@ -226,8 +226,8 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 ## 10. Power-ups
 
-- [x] R10.1: Power-ups (the cross and the extra life) never overlap with an enemy:
-  an enemy that bumps into a power-up bounces back
+- [x] R10.1: Power-ups are never shown on-screen.
+  There are three types of power-ups: crosses, flashbangs and extra lives
 
 ### The cross
 
