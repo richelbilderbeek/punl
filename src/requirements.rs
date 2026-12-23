@@ -1227,4 +1227,22 @@ mod tests {
         // The game is built and tested at every push, so also to the main branch
         assert!(read(".github/workflows/build.yml").contains("on:\n  push:"));
     }
+
+    /// Tests R25.7: The website tells how to help: as a beta tester, as a developer,
+    /// as a graphical artist and as an audio artist
+    #[test]
+    fn the_website_tells_how_to_help() {
+        for page in [
+            "help_as_beta_tester",
+            "help_as_developer",
+            "help_as_graphical_artist",
+            "help_as_audio_artist",
+        ] {
+            assert!(contributing().contains(&format!("({page}.md)")), "{page}");
+            assert!(
+                read(&format!("docs/{page}.md")).starts_with("# How to help as"),
+                "{page}"
+            );
+        }
+    }
 }

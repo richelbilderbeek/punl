@@ -882,6 +882,6 @@ These requirements come from [the guidelines for humans to contribute](contribut
   or (3) an email to `richelbilderbeek`, who will make an Issue of it
 - [ ] R25.6: Someone that reported a bug that was good enough to reproduce,
   and that was not reported yet, is mentioned in the acknowledgements
-- [ ] R25.7: The website tells how to help: as a beta tester, as a developer,
+- [x] R25.7: The website tells how to help: as a beta tester, as a developer,
   as a graphical artist and as an audio artist
 - [x] R25.8: The `main` branch always builds successfully. The `develop` branch is for developers
