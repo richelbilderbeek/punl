@@ -558,6 +558,7 @@ mod tests {
         crate::physics::tile_center(&empty_level(), column, row)
     }
 
+    /// Helps to test R9.1: Different tiles have different colors, to distinguish them
     #[test]
     fn tiles_have_the_colors_of_the_tileset() {
         let ground = Color::from(Srgba::hex("#808080").unwrap());
@@ -865,6 +866,7 @@ mod tests {
         }
     }
 
+    /// Helps to test R6.6: The Ardean View sees the outlines of enemies as they are drawn, at any angle
     #[test]
     fn the_ardean_view_does_not_see_an_enemy_where_its_outline_is_not() {
         // The top corners of the walk_enemy are outside of its outline
@@ -963,6 +965,7 @@ mod tests {
         assert!(red.red > red.green && red.red > red.blue);
     }
 
+    /// Helps to test R6.6: The Ardean View sees the outlines of enemies as they are drawn, at any angle
     #[test]
     fn the_ardean_view_sees_the_outlines_of_items_at_any_angle() {
         for thing in [Thing::Cross, Thing::ExtraLife] {
@@ -970,6 +973,7 @@ mod tests {
         }
     }
 
+    /// Helps to test R6.7: The Ardean View sees enemies and power-ups too, with the same rules as tiles
     #[test]
     fn ardean_view_sees_crosses_while_playing() {
         let mut app = play_level_1();
@@ -1019,6 +1023,7 @@ mod tests {
         assert!(outline_colors(Thing::Cross).contains(&seen));
     }
 
+    /// Helps to test R6.7: The Ardean View sees enemies and power-ups too, with the same rules as tiles
     #[test]
     fn sees_walking_enemies_in_their_colors() {
         let mut colors = std::collections::HashSet::new();

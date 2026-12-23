@@ -178,6 +178,7 @@ mod tests {
         assert_eq!(plant.phase, PlantPhase::Rising);
     }
 
+    /// Helps to test R11.13: a `plant_enemy` lives in a `plant_enemy` block in the ground
     #[test]
     fn every_plant_block_has_a_plant_in_the_middle_of_its_top() {
         let mut level = Level::new(10, 15);

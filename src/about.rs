@@ -225,6 +225,7 @@ mod tests {
         assert!(ABOUT_TEXT.contains(&format!("Version {version}")));
     }
 
+    /// Helps to test R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it
     #[test]
     fn about_screen_shows_keys_as_images_of_keys() {
         let mut app = test_app();

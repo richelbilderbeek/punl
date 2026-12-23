@@ -1640,6 +1640,7 @@ mod tests {
         query.single(app.world()).unwrap().translation.truncate()
     }
 
+    /// Helps to test R11.3: The outline of an enemy that walks (not one that flies, floats or swims)
     #[test]
     fn a_walk_enemy_has_a_moving_outline() {
         let mut app = play(&small_level());
@@ -1714,6 +1715,7 @@ mod tests {
         assert!((main_camera_zoom(&mut app) - DEFAULT_ZOOM).abs() < 0.0001);
     }
 
+    /// Helps to test R26.2: The 2D view is shown at the zoom in which the screen is around 20 blocks wide
     #[test]
     fn the_regular_zoom_shows_about_20_blocks_wide() {
         let width = REGULAR_ZOOM * VIEW_HEIGHT * 768.0 / 720.0;
@@ -1746,6 +1748,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
     }
 
+    /// Helps to test R26.1: The 2D view shows the level as a regular 2D platform game would
     #[test]
     fn two_d_view_shows_the_regular_view() {
         let mut app = play(&small_level());
@@ -1755,6 +1758,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
     }
 
+    /// Helps to test R26.1: The 2D view shows the level as a regular 2D platform game would
     #[test]
     fn tiles_and_enemies_are_part_of_the_regular_view() {
         let mut app = play(&small_level());
@@ -1776,6 +1780,7 @@ mod tests {
         assert!(query.single(app.world()).unwrap().is_none());
     }
 
+    /// Helps to test R14.2: Every level has its own song, which plays when the level starts
     #[test]
     fn start_plays_level_1() {
         assert_eq!(LevelPath::default().0, PathBuf::from(level_path(1)));
@@ -1961,6 +1966,7 @@ mod tests {
         assert!(reds.len() >= 2);
     }
 
+    /// Helps to test R8.6: When the player touches a cross, the player gets thick skin, with a 1 second sound effect
     #[test]
     fn a_player_gets_thick_skin_only_once() {
         let mut app = play(&small_level());
@@ -2319,6 +2325,7 @@ mod tests {
         assert_eq!(player_body(&mut app).size, player.size);
     }
 
+    /// Helps to test R26.1: The 2D view shows the level as a regular 2D platform game would
     #[test]
     fn items_are_part_of_the_regular_view() {
         let mut app = play(&small_level());
@@ -2386,6 +2393,7 @@ mod tests {
         release(app, key);
     }
 
+    /// Helps to test R8.4: The outline of the player looks like the continuous track of a tank
     #[test]
     fn track_turns_clockwise_when_moving_right() {
         let mut app = play(&small_level());
@@ -2403,6 +2411,7 @@ mod tests {
         assert!((track(&mut app).distance - moved).abs() < 0.001);
     }
 
+    /// Helps to test R8.4: The outline of the player looks like the continuous track of a tank
     #[test]
     fn track_turns_counter_clockwise_when_moving_left() {
         let mut app = play(&small_level());
@@ -2699,6 +2708,7 @@ mod tests {
         assert!(died(&app));
     }
 
+    /// Helps to test R13.3: Every level ends with a vertical wall of white finish blocks, at the right
     #[test]
     fn touching_the_wall_of_finish_blocks_from_the_side_clears_the_level() {
         let mut level = small_level();
@@ -2713,6 +2723,7 @@ mod tests {
         assert!(app.world().get_resource::<LevelCleared>().is_some());
     }
 
+    /// Helps to test R2.4: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
     #[test]
     fn player_2_is_drawn_as_drabk() {
         let mut app = play(&small_level());
@@ -2794,6 +2805,7 @@ mod tests {
         assert!(outlines.contains("An nsana: 2 legs and 4 arms"));
     }
 
+    /// Helps to test R5.4: F2 zooms in and F3 zooms out
     #[test]
     fn zoom_has_limits() {
         assert_eq!(zoomed(1.0, true), 1.0 / ZOOM_STEP);
@@ -2835,6 +2847,7 @@ mod tests {
         assert_eq!(state(app), AppState::Playing);
     }
 
+    /// Helps to test R12.17: When a player without lives left dies, a 'Game Over' screen is shown
     #[test]
     fn dying_costs_a_life_and_without_lives_left_the_game_is_over() {
         let mut app = play(&small_level());
@@ -2944,6 +2957,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
     }
 
+    /// Helps to test R4.2: Escape goes back to the main menu
     #[test]
     fn escape_while_dead_goes_back_to_the_menu() {
         let mut app = play(&small_level());
@@ -3228,6 +3242,7 @@ mod tests {
     }
 
     /// Tests R4.2: Escape goes back to the main menu
+    /// Helps to test R4.2: Escape goes back to the main menu
     #[test]
     fn escape_goes_back_to_the_menu() {
         let mut app = play(&small_level());
@@ -3286,6 +3301,7 @@ mod tests {
     }
 
     /// The up key makes the player jump; the action key does not
+    /// Helps to test R4.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
     #[test]
     fn the_up_key_jumps_and_the_action_key_does_not() {
         let mut app = play(&small_level());

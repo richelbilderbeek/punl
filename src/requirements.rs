@@ -54,6 +54,7 @@ mod tests {
         files
     }
 
+    /// Helps to test R1.2: Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place
     #[test]
     fn requirements_are_read_with_their_numbers() {
         assert_eq!(
@@ -521,6 +522,7 @@ mod tests {
         }
     }
 
+    /// Helps to test R13.2: All levels are made by the script [`scripts/`create_levels`.py`](https://github.com/richelbilderbeek/`super_ardean_brothers`/blob/main/scripts/`create_levels`.py)
     #[test]
     fn all_levels_are_made_by_a_script() {
         let script = read("scripts/create_levels.py");
@@ -1433,6 +1435,34 @@ mod tests {
                     "{name}: `{mentioned}` is not a link"
                 );
             }
+        }
+    }
+
+    /// Tests that every requirement that a test helps to test exists
+    #[test]
+    fn every_requirement_that_a_test_helps_to_test_exists() {
+        let text = std::fs::read_to_string("docs/requirements.md").unwrap();
+        let requirements = requirements(&text);
+        let helped: Vec<String> = sources()
+            .iter()
+            .flat_map(|(_, source)| {
+                source
+                    .lines()
+                    .filter_map(|line| {
+                        let rest = line.trim_start().strip_prefix("/// Helps to test R")?;
+                        Some(format!("R{}", rest.split(':').next()?))
+                    })
+                    .collect::<Vec<String>>()
+            })
+            .collect();
+        assert!(helped.len() > 40);
+        for number in helped {
+            assert!(
+                requirements
+                    .iter()
+                    .any(|(requirement, _)| *requirement == number),
+                "{number} is not a requirement"
+            );
         }
     }
 }

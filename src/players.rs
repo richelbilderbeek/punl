@@ -127,6 +127,7 @@ mod tests {
         assert_eq!(Players::default(), Players::new(1));
     }
 
+    /// Helps to test R12.17: When a player without lives left dies, a 'Game Over' screen is shown
     #[test]
     fn a_player_without_lives_left_that_dies_is_out() {
         let mut players = Players::new(1);

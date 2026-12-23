@@ -68,6 +68,7 @@ mod tests {
         }
     }
 
+    /// Helps to test R6.8: The Ardean View updates when the character moves
     #[test]
     fn the_character_does_not_move() {
         let mut app = test_app();

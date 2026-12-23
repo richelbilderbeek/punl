@@ -584,6 +584,7 @@ mod tests {
         }
     }
 
+    /// Helps to test R7.2: Every sprite and tile is only an outline, without lines inside it
     #[test]
     fn sprites_have_thick_outlines() {
         // The player has a thin track instead
@@ -725,6 +726,7 @@ mod tests {
         }
     }
 
+    /// Helps to test R13.3: Every level ends with a vertical wall of white finish blocks, at the right
     #[test]
     fn finish_blocks_are_white() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -865,6 +867,7 @@ mod tests {
         assert!(width(-0.15, 0.15) > 0.8);
     }
 
+    /// Helps to test R8.4: The outline of the player looks like the continuous track of a tank
     #[test]
     fn the_players_and_the_cross_have_a_moving_outline() {
         for name in ["player_1", "player_2", "cross"] {
@@ -903,6 +906,7 @@ mod tests {
         }
     }
 
+    /// Helps to test R11.3: The outline of an enemy that walks (not one that flies, floats or swims)
     #[test]
     fn walking_enemies_have_a_moving_outline_that_moves_like_the_track_of_the_player() {
         for name in [
@@ -948,6 +952,7 @@ mod tests {
 
     /// The tiles of the tileset are in the same order as in `Tile::ALL`,
     /// so that every tile is drawn with its own image
+    /// Helps to test R13.5: In level design, with Tiled, the tiles show what they will be in the game
     #[test]
     fn the_tileset_has_the_tiles_in_the_order_of_the_game() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();

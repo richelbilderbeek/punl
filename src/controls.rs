@@ -313,6 +313,7 @@ mod tests {
         assert_eq!(key_name(KeyCode::Space), "Space");
     }
 
+    /// Helps to test R12.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
     #[test]
     fn the_controls_screen_shows_the_key_of_every_action() {
         let mut app = test_app();
@@ -343,6 +344,7 @@ mod tests {
         }
     }
 
+    /// Helps to test R12.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
     #[test]
     fn the_key_of_an_action_can_be_changed() {
         let mut app = test_app();

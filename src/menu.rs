@@ -857,6 +857,7 @@ mod tests {
         players
     }
 
+    /// Helps to test R12.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1
     #[test]
     fn the_menu_shows_the_sprites_of_the_players_above_the_title() {
         let mut app = test_app();
@@ -1088,6 +1089,7 @@ mod tests {
         assert_eq!(state(&app), AppState::Controls);
     }
 
+    /// Helps to test R12.1: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View
     #[test]
     fn about_shows_the_about_screen() {
         let mut app = test_app();
@@ -1113,6 +1115,7 @@ mod tests {
         assert_eq!(app.should_exit(), Some(AppExit::Success));
     }
 
+    /// Helps to test R12.7: 'Quit' quits the game
     #[test]
     fn escape_quits_the_game() {
         let mut app = test_app();

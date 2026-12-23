@@ -73,6 +73,7 @@ mod tests {
     use crate::svg::OutlinedText;
     use crate::test_utils::*;
 
+    /// Helps to test R12.20: Clearing the last level shows the 'Game Won' screen: it shows that the player
     #[test]
     fn game_won_screen_shows_that_the_game_is_beaten_and_plays_a_song() {
         let mut app = test_app();
@@ -111,6 +112,7 @@ mod tests {
         assert_eq!(map.image.path().unwrap().to_string(), "sprites/arde.svg");
     }
 
+    /// Helps to test R4.2: Escape goes back to the main menu
     #[test]
     fn enter_goes_back_to_the_menu() {
         let mut app = test_app();

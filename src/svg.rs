@@ -246,6 +246,7 @@ mod tests {
         assert_eq!(image.height(), 32);
     }
 
+    /// Helps to test R7.2: Every sprite and tile is only an outline, without lines inside it
     #[test]
     fn outline_is_drawn_and_inside_is_transparent() {
         let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">

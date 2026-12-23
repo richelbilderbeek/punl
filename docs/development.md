@@ -19,6 +19,10 @@ cargo run --release
 The game is developed with test-driven development:
 first a minimal test, then the code that makes it pass.
 
+Each requirement that is done is tested by exactly one test,
+whose documentation starts with `/// Tests Rx.y:` and the text of that requirement.
+Other tests that help to test a requirement start with `/// Helps to test Rx.y:`.
+
 Run the tests with:
 
 ```bash

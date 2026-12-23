@@ -164,6 +164,7 @@ mod tests {
         }
     }
 
+    /// Helps to test R14.2: Every level has its own song, which plays when the level starts
     #[test]
     fn the_songs_of_the_levels_exist_and_differ() {
         let mut songs = std::collections::HashSet::new();

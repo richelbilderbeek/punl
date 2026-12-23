@@ -697,6 +697,7 @@ mod tests {
         assert!(middle + 20.0 < highest(550.0, 740.0), "{path}");
     }
 
+    /// Helps to test R4.2: Escape goes back to the main menu
     #[test]
     fn escape_goes_back_to_the_menu() {
         let mut app = test_app();
