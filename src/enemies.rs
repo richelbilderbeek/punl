@@ -753,7 +753,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R11.14: a `balat_srar` is an animal in a shell that lives at the bottom of the sea,
+    /// Tests R11.14: A `balat_srar` is an animal in a shell that lives at the bottom of the sea,
     /// as in the book: it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf,
     /// lying down: two blocks wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
     /// As with nearly everything in a 2D world, the sprites of the player and a `balat_srar` never overlap

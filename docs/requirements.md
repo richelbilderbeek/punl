@@ -360,8 +360,8 @@ Table 1: which enemies are introduced at which level
 
 [![plant_enemy](sprites/plant_enemy.svg){ width="48" }](sprites/plant_enemy.svg)
 
-- [x] R11.12: a plant_enemy is always visible, also when it hides in the ground
-- [x] R11.13: a plant_enemy lives in a `plant_enemy` block in the ground,
+- [x] R11.12: A plant enemy is always visible, also when it hides in the ground
+- [x] R11.13: A plant enemy lives in a `plant_enemy` block in the ground,
   between two regular ground blocks. There are no pipes.
   It hides in the ground for 2 seconds, rises out of it in 1 second, stays up for 1 second,
   then goes back. It does not come out while the player is next to or on its block.
@@ -378,7 +378,7 @@ Table 1: which enemies are introduced at which level
 
 [![balat_srar](sprites/balat_srar.svg){ width="48" }](sprites/balat_srar.svg)
 
-- [x] R11.14: a Balat Srar is an animal in a shell that lives at the bottom of the sea, as in the book:
+- [x] R11.14: A Balat Srar is an animal in a shell that lives at the bottom of the sea, as in the book:
   it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf,
   lying down: two blocks wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
   As with nearly everything in a 2D world, the sprites of the player and a Balat Srar never overlap
@@ -433,7 +433,7 @@ Table 1: which enemies are introduced at which level
 
 [![bes_sallur](sprites/bes_sallur.svg){ width="192" }](sprites/bes_sallur.svg)
 
-- [x] R11.17: a Bes Sallur is a dangerous snake, with a head of one block and a body of five blocks,
+- [x] R11.17: A Bes Sallur is a dangerous snake, with a head of one block and a body of five blocks,
   that lives on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these.
   It hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep,
   under the ground, so that the player can walk over it without seeing it
@@ -465,7 +465,7 @@ Table 1: which enemies are introduced at which level
 
 [![bar_prala](sprites/bar_prala.svg){ width="48" }](sprites/bar_prala.svg)
 
-- [x] R11.19: a Bar Prala is a mushroom: a neutral mob that is stationary.
+- [x] R11.19: A Bar Prala is a mushroom: a neutral mob that is stationary.
   Players and enemies bounce off it
     - [x] R11.19.1: a Bar Prala is only found far away from the cities:
       level 5, the middle level, has 3 of these, the other levels have none
@@ -474,7 +474,7 @@ Table 1: which enemies are introduced at which level
 
 [![jirri_basla](sprites/jirri_basla.svg){ width="96" }](sprites/jirri_basla.svg)
 
-- [x] R11.20: a Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
+- [x] R11.20: A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
   Players and enemies bounce off it
     - [x] R11.20.1: Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7,
       in a crop field of 9 that are all on the same height. The other levels have none

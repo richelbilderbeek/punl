@@ -194,7 +194,7 @@ mod tests {
         assert!(!crate::game::tests_support::died(&app));
     }
 
-    /// Tests R11.19: a Bar Prala is a mushroom: a neutral mob that is stationary.
+    /// Tests R11.19: A Bar Prala is a mushroom: a neutral mob that is stationary.
     /// Players and enemies bounce off it
     #[test]
     fn players_and_enemies_bounce_off_a_bar_prala() {
@@ -241,7 +241,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.20: a Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
+    /// Tests R11.20: A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
     /// Players and enemies bounce off it
     #[test]
     fn players_and_enemies_bounce_off_a_jirri_basla() {
