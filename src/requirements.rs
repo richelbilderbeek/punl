@@ -453,9 +453,10 @@ mod tests {
     #[test]
     fn the_requirements_show_the_maps_of_the_special_levels() {
         assert!(read("docs/requirements.md").contains("](sprites/special_level_maps.svg)"));
-        assert!(read("scripts/copy_assets_to_website.py").contains(
-            r#"level_maps(["tutorial", "menu", "about", "controls"], labels=True)"#
-        ));
+        assert!(
+            read("scripts/copy_assets_to_website.py")
+                .contains(r#"level_maps(["tutorial", "menu", "about", "controls"], labels=True)"#)
+        );
     }
 
     /// Tests R17.15: The 'Editing levels' page has a table of the levels, and one of the levels
@@ -881,5 +882,32 @@ mod tests {
         let rules = communication_rules();
         assert!(rules.contains("does not conflict with the [requirements]"));
         assert!(rules.contains("`richelbilderbeek` is notified"));
+    }
+
+    /// Tests R19.10: Collaborators are properly acknowledged by GitHub username:
+    /// the 'AI collaboration' page lists every collaborator, linking to their GitHub profile
+    #[test]
+    fn collaborators_are_acknowledged_by_github_username() {
+        let rules = communication_rules();
+        let collaborators = rules.split("## Collaborators").nth(1).unwrap();
+        // The repo owner, and everyone that wrote in a communication file
+        let mut users = vec!["richelbilderbeek".to_string()];
+        for name in communication_files() {
+            for line in read(&format!("docs/communication/{name}")).lines() {
+                if let Some((user, _)) = line
+                    .splitn(3, ' ')
+                    .nth(2)
+                    .and_then(|rest| rest.split_once(": "))
+                {
+                    users.push(user.to_string());
+                }
+            }
+        }
+        for user in users {
+            assert!(
+                collaborators.contains(&format!("[`{user}`](https://github.com/{user})")),
+                "{user}"
+            );
+        }
     }
 }
