@@ -25,8 +25,8 @@ extra_javascript = ["javascripts/goatcounter.js", "javascripts/play_online.js"]
 [project.theme]
 language = "en"
 font = false
-logo = "images/logo.png"
-favicon = "images/logo.png"
+logo = "sprites/player_1.svg"
+favicon = "sprites/player_1.svg"
 features = [
   "content.code.copy",
   "navigation.footer",

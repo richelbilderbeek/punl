@@ -693,7 +693,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   A sprite and its level design sprite are in the same row.
   Clicking a sprite goes to its file in the GitHub repository
 - [x] R17.8: No image is stored in two places: the CI scripts copy files to the website
-- [ ] R17.9: The website has a logo, which is the player 1 sprite
+- [x] R17.9: The website has a logo, which is the player 1 sprite
 - [x] R17.10: The sprites of level design are part of the website's theme
 - [x] R17.11: A button on the website switches between the Ardean font and a readable font
 - [x] R17.12: The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
