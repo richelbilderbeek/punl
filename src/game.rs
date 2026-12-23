@@ -1869,7 +1869,7 @@ mod tests {
         assert!(walker.position.y > exposed.position.y);
     }
 
-    /// Tests R11.13.3: an enemy that walks into a plant_enemy turns around
+    /// Tests R11.13.3: an enemy that walks into a `plant_enemy` turns around
     #[test]
     fn an_enemy_that_walks_into_a_plant_turns_around() {
         let mut app = play(&level_with_a_plant());
