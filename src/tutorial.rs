@@ -540,7 +540,7 @@ mod tests {
     /// Tests R20.1.1: A long text is split over multiple lines, so that the text balloon fits on the screen
     #[test]
     fn a_long_text_is_split_over_lines() {
-        let long = crate::journey::JOURNEY_TALKS[2].1;
+        let long = crate::journey::JOURNEY_TALKS[2].2;
         let lines = balloon_lines(vec![Part::Text(long.to_string())]);
         assert!(lines.len() > 1);
         let line_text = |line: &Vec<Part>| -> String {

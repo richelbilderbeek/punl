@@ -4,15 +4,30 @@
 use crate::app_state::AppState;
 use bevy::prelude::*;
 
-/// What the main character tells about Arde during the journey: the level, and the text
-pub const JOURNEY_TALKS: [(usize, &str); 3] = [
-    (1, "Punl it is"),
+/// Where in a level the main character tells something
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Place {
+    /// At the start of the level, until the player moves right
+    Start,
+    /// Passing the bricks: the remains of a dam
+    Bricks,
+    /// Passing the stationary neutral mobs of a kind
+    Mobs(crate::mobs::MobKind),
+    /// Near the end of the level
+    End,
+}
+
+/// What the main character tells about Arde during the journey: the level, where, and the text
+pub const JOURNEY_TALKS: [(usize, Place, &str); 3] = [
+    (1, Place::Start, "Punl it is"),
     (
         4,
+        Place::Bricks,
         "Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants",
     ),
     (
         6,
+        Place::Bricks,
         "Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants",
     ),
 ];
@@ -57,9 +72,9 @@ fn start_journey_talks(
     level_number: Res<crate::game::LevelNumber>,
 ) {
     commands.remove_resource::<JourneyProgress>();
-    let Some(&(number, text)) = JOURNEY_TALKS
+    let Some(&(number, _, text)) = JOURNEY_TALKS
         .iter()
-        .find(|(number, _)| *number == level_number.0)
+        .find(|(number, _, _)| *number == level_number.0)
     else {
         return;
     };
@@ -251,5 +266,66 @@ mod tests {
         );
         put_player_at_column(&mut app, last + 20);
         assert_eq!(balloon_text(&mut app), None);
+    }
+
+    /// Tests R24.6: During the journey, the character also tells about Arde, as in Table 2.
+    /// A text at the start of a level is said until the player presses the right arrow key.
+    /// A text at a place is said while the character passes that place
+    #[test]
+    fn the_main_character_tells_about_arde_as_in_table_2() {
+        // Table 2 is what the game says
+        let requirements = std::fs::read_to_string("docs/requirements.md").unwrap();
+        for &(number, place, text) in &JOURNEY_TALKS {
+            let when = match place {
+                Place::Start => "At the start".to_string(),
+                Place::Bricks => continue,
+                Place::Mobs(crate::mobs::MobKind::BarPrala) => "Passing a Bar Prala".to_string(),
+                Place::Mobs(crate::mobs::MobKind::JirriBasla) => {
+                    "Passing the Jirri Basla".to_string()
+                }
+                Place::End => "Near the end".to_string(),
+            };
+            if number == 1 {
+                continue;
+            }
+            let row = format!("| {number} | {when} | '{text}' |");
+            assert!(requirements.contains(&row), "{row}");
+        }
+        // At the start of level 4
+        let mut app = start_level(4);
+        assert_eq!(
+            balloon_text(&mut app).as_deref(),
+            Some("It rains every day on the slopes of Dahl Radam")
+        );
+        press(&mut app, KeyCode::ArrowRight);
+        app.update();
+        assert_eq!(balloon_text(&mut app), None);
+        // Passing the Bar Prala of level 5
+        let mut app = start_level(5);
+        press(&mut app, KeyCode::ArrowRight);
+        app.update();
+        let mushroom = crate::level::Level::load(crate::level::level_path(5))
+            .unwrap()
+            .find(crate::level::Tile::BarPrala)[0]
+            .0;
+        put_player_at_column(&mut app, mushroom - 2);
+        assert_eq!(
+            balloon_text(&mut app).as_deref(),
+            Some("A Bar Prala: a mushroom that only grows far away from the cities")
+        );
+        // Near the end of level 9
+        let mut app = start_level(9);
+        let finish = crate::level::Level::load(crate::level::level_path(9))
+            .unwrap()
+            .find(crate::level::Tile::Finish)
+            .iter()
+            .map(|&(column, _)| column)
+            .min()
+            .unwrap();
+        put_player_at_column(&mut app, finish - 3);
+        assert_eq!(
+            balloon_text(&mut app).as_deref(),
+            Some("There is Vanizla! Our journey is almost over")
+        );
     }
 }

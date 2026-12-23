@@ -898,6 +898,20 @@ General requirements for the game.
 - [x] R24.5: When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says:
   'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans.
   Here are its remnants'
+- [ ] R24.6: During the journey, the character also tells about Arde, as in Table 2.
+  A text at the start of a level is said until the player presses the right arrow key.
+  A text at a place is said while the character passes that place
+
+Table 2: what the character tells about Arde during the journey
+
+| Level | When | What the character says |
+|-------|------|-------------------------|
+| 3 | Passing the Jirri Basla | 'These are Jirri Basla: a crop that we grow near our cities' |
+| 4 | At the start | 'It rains every day on the slopes of Dahl Radam' |
+| 5 | At the start | 'Dahl Radam: the highest part of Ajem Kollosh' |
+| 5 | Passing a Bar Prala | 'A Bar Prala: a mushroom that only grows far away from the cities' |
+| 7 | Passing the Jirri Basla | 'More Jirri Basla: Vanizla must be near' |
+| 9 | Near the end | 'There is Vanizla! Our journey is almost over' |
 
 ## 25. Collaboration
 
