@@ -287,10 +287,8 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
     - [x] R11.5.4: whenever a compartment with a spike is touched by the player, for 500 ms,
       a spike is drawn that extrudes from that compartment. This is one of the few exceptions
       where sprites may overlap: when the player and a spike overlap, it is clear that the player is hurt
-- [x] R11.6: Each level introduces one or more new types of enemy, as in Table 1.
-  Levels 1 to 3 introduce one new type, levels 4 to 6 introduce two new types
-  and levels 7 to 9 introduce three new types: a walker enemy, a floating enemy
-  and a bouncing enemy. Level 4, the first on Dahl Radam, introduces the bes_sallur.
+- [ ] R11.6: Each level introduces two or more new types of enemy, as in Table 1.
+  Level 4, the first on Dahl Radam, introduces the bes_sallur.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in its block in the ground
 - [x] R11.7: In each level, at least 1 in 4 enemies is of a newly introduced type

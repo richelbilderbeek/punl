@@ -778,27 +778,15 @@ mod tests {
     /// The types of enemies that each level introduces.
     /// A `plant_enemy` is in its block in the ground
     const NEW_ENEMIES: [&[Tile]; 9] = [
-        &[Tile::WalkEnemy],
-        &[Tile::PlantEnemy],
-        &[Tile::HarmlessFloater],
-        &[Tile::ForwardWalker, Tile::BesSallur],
-        &[Tile::BalatSrar, Tile::HarmlessBouncer],
-        &[Tile::ForwardFloater, Tile::ForwardBouncer],
-        &[
-            Tile::HorizontalWalker,
-            Tile::DownwardFloater,
-            Tile::DownwardBouncer,
-        ],
-        &[
-            Tile::UpwardsWalker,
-            Tile::UpwardsFloater,
-            Tile::UpwardsBouncer,
-        ],
-        &[
-            Tile::AggressiveWalker,
-            Tile::AggressiveFloater,
-            Tile::AggressiveBouncer,
-        ],
+        &[Tile::WalkEnemy, Tile::PlantEnemy],
+        &[Tile::HarmlessFloater, Tile::ForwardWalker],
+        &[Tile::HarmlessBouncer, Tile::ForwardFloater],
+        &[Tile::BesSallur, Tile::ForwardBouncer],
+        &[Tile::BalatSrar, Tile::HorizontalWalker],
+        &[Tile::DownwardFloater, Tile::DownwardBouncer],
+        &[Tile::UpwardsWalker, Tile::UpwardsFloater],
+        &[Tile::UpwardsBouncer, Tile::AggressiveWalker],
+        &[Tile::AggressiveFloater, Tile::AggressiveBouncer],
     ];
 
     /// The bouncing enemies
@@ -833,21 +821,14 @@ mod tests {
             .sum()
     }
 
-    /// Tests R11.6: Each level introduces one or more new types of enemy, as in Table 1.
-    /// Levels 1 to 3 introduce one new type, levels 4 to 6 introduce two new types
-    /// and levels 7 to 9 introduce three new types: a walker enemy, a floating enemy
-    /// and a bouncing enemy
+    /// Tests R11.6: Each level introduces two or more new types of enemy, as in Table 1.
+    /// Level 4, the first on Dahl Radam, introduces the `bes_sallur`
     #[test]
     fn each_level_introduces_new_types_of_enemy() {
         assert_eq!(NEW_ENEMIES.len(), LEVEL_COUNT);
         for number in 1..=LEVEL_COUNT {
             let new = NEW_ENEMIES[number - 1];
-            let expected = match number {
-                1..=3 => 1,
-                4..=6 => 2,
-                _ => 3,
-            };
-            assert_eq!(new.len(), expected, "level {number}");
+            assert!(new.len() >= 2, "level {number}");
             for tile in new {
                 assert!(enemy_count(number, *tile) > 0, "level {number}, {tile:?}");
             }
