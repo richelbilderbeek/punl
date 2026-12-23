@@ -1,9 +1,9 @@
-# Editing levels
+# Levels
 
 The game has no level editor.
 To edit a level, use the [Tiled map editor](https://www.mapeditor.org/).
 
-## Levels
+## The levels of the journey
 
 The game has 9 levels, stored in the folder `assets/levels`,
 from `level_1.tmx` to `level_9.tmx`.
@@ -27,7 +27,7 @@ Every level ends with a row of 10 finish blocks, that the player can reach.
 In Tiled, the levels use the tileset for level design, `tileset_design.svg`.
 Its tiles show what they will be in the game: blocks are filled in,
 and the kinds of crates have a letter: '?' for a crate,
-'P' for a power-up block and '+1' for an extra life block.
+'P' for a crate with a cross and '+1' for an extra life block.
 Crates with a 'v' are opened by standing on them and pressing Down.
 The game itself only shows the outlines of the tiles, from `tileset.svg`.
 
@@ -35,6 +35,7 @@ The tileset for level design:
 
 ![The tileset for level design](sprites/tileset_design.svg){ width="100%" }
 
+The tutorial has a level of its own, `tutorial.tmx`, made by the script `scripts/create_levels.py`.
 The menu screens have levels too: `menu.tmx`, `about.tmx` and `controls.tmx`,
 made by the script `scripts/create_menu_levels.py`.
 These are 20 by 18 tiles, to fit the screens, so these should probably not be resized.
@@ -42,6 +43,7 @@ The player start tile is where the invisible, flying character is.
 
 | Filename | Level |
 |---|---|
+| [`tutorial.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tutorial.tmx) | ![tutorial](sprites/levels/tutorial.svg) |
 | [`menu.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/menu.tmx) | ![menu](sprites/levels/menu.svg) |
 | [`about.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/about.tmx) | ![about](sprites/levels/about.svg) |
 | [`controls.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/controls.tmx) | ![controls](sprites/levels/controls.svg) |
@@ -63,9 +65,8 @@ The player start tile is where the invisible, flying character is.
 - The **harmless_walker** tile is where a walker enemy without spikes starts.
   The tiles of the other enemies, such as **forward_walker** and **harmless_floater**,
   are where those enemies start
-- Standing on a **finish** tile (white) clears the level
-- A **question** block turns into a ground block when bumped from below
-- A **power-up block** looks like a crate, and gives a Cross
+- Touching the (white) **finish** tiles clears the level
+- A **cross crate** looks like a crate, and gives a cross
 - A **plant_enemy** block is in the ground: a plant comes out of it
 - **Lava** is at the bottom of a lower area, **water** fills one,
   and a **pit_edge** block, marked '|', is a ground block at its edge

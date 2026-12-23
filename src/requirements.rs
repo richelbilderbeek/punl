@@ -992,11 +992,7 @@ mod tests {
     fn a_block_with_an_item_is_a_crate() {
         let requirements = read("docs/requirements.md");
         for (name, text) in prose() {
-            let text = if name.ends_with("requirements.md") {
-                text.replace("it is never called a power-up block", "")
-            } else {
-                text
-            };
+            let text = text.replace("it is never called a power-up block", "");
             assert!(!text.to_lowercase().contains("power-up block"), "{name}");
         }
         assert!(requirements.contains("R2.9"));

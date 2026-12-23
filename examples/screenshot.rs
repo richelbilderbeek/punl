@@ -13,7 +13,7 @@
 //! where `menu_2_players` is the menu after pressing the right arrow,
 //! `walking` is playing after walking to the right for a while,
 //! `dying` is what is shown just after the player died,
-//! `items` is a player with thick skin, next to a Cross and an extra life, in the 2D view,
+//! `items` is a player with thick skin, next to a cross and an extra life, in the 2D view,
 //! `menu_enter` is the first menu after pressing F1,
 //! `level_2` is level 2 near a `plant_enemy`, with its plant out, in the 2D view,
 //! `level_start` is the 'Start level' screen after starting a game,

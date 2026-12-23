@@ -63,9 +63,9 @@ def main():
     # The maps of the special levels, for the requirements
     with open("docs/sprites/special_level_maps.svg", "w") as file:
         file.write(level_maps(["tutorial", "menu", "about", "controls"], labels=True))
-    # The map of every level, for the 'Editing levels' page
+    # The map of every level, for the 'Levels' page
     os.makedirs("docs/sprites/levels", exist_ok=True)
-    names = [f"level_{number}" for number in range(1, 10)] + ["menu", "about", "controls"]
+    names = [f"level_{number}" for number in range(1, 10)] + ["tutorial", "menu", "about", "controls"]
     for name in names:
         with open(f"docs/sprites/levels/{name}.svg", "w") as file:
             file.write(level_maps([name], scale=4, labels=False))

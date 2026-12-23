@@ -40,7 +40,7 @@ pub enum Tile {
     HarmlessFloater,
     /// A crate that the player triggers by pressing Down on it: its item appears above it
     QuestionUp,
-    /// As a power-up block, but triggered by pressing Down on it
+    /// As a crate with a cross, but triggered by pressing Down on it
     PowerUpBlockUp,
     /// As an extra life block, but triggered by pressing Down on it
     ExtraLifeBlockUp,
@@ -173,7 +173,7 @@ impl Tile {
             Tile::PlayerStart => "player start",
             Tile::WalkEnemy => "harmless_walker",
             Tile::Finish => "finish",
-            Tile::PowerUpBlock => "power-up block",
+            Tile::PowerUpBlock => "cross crate",
             Tile::ExtraLifeBlock => "extra life block",
             Tile::HarmlessFloater => "harmless_floater",
             Tile::QuestionUp => "question_up",

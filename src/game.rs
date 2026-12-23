@@ -148,7 +148,7 @@ pub struct HitSound;
 #[derive(Component, Debug)]
 pub struct Invincible(pub Timer);
 
-/// A Cross: an item that comes out of a crate. It does not move.
+/// A cross: an item that comes out of a crate. It does not move.
 /// When the player touches it, the player gets thick skin
 #[derive(Component, Debug)]
 pub struct Cross;

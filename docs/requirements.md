@@ -36,8 +36,8 @@ The requirements of these requirements.
   that opens the game on a page of its own, in a new tab. There is no 'Play online' page
 - [x] R2.7: The game is a true 2D platform game, which means that there is no hidden
   third dimension that keeps (e.g. floating) blocks in place
-- [ ] R2.8: The cross is spelled 'cross', without a capital, as it is not a name
-- [ ] R2.9: A block that holds an item is a crate: it is never called a power-up block
+- [x] R2.8: The cross is spelled 'cross', without a capital, as it is not a name
+- [x] R2.9: A block that holds an item is a crate: it is never called a power-up block
 
 ## 3. Technical
 
@@ -228,7 +228,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 - [x] R10.1: Power-ups (the cross and the extra life) never overlap with an enemy:
   an enemy that bumps into a power-up bounces back
 
-### Cross
+### The cross
 
 ![cross](sprites/cross.svg){ width="48" }
 
@@ -704,7 +704,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R17.14: The requirements show the maps of all levels, drawn by a CI script
     - [x] R17.14.1: The requirements also show the maps of the special levels:
       the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
-- [ ] R17.15: The 'Levels' page has a table of the levels, with the columns 'Filename'
+- [x] R17.15: The 'Levels' page has a table of the levels, with the columns 'Filename'
   (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),
   and a table like it of the tutorial level and the levels of the menu screens
 - [x] R17.16: The order of the pages of the website is: 'Home', 'How to play', 'Screenshots', 'FAQ',
