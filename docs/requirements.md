@@ -652,12 +652,12 @@ The maps of all levels, from level 1 at the top:
 - [x] R17.20: A page called 'Run-time speed profile' shows where the game spends its time
   while it is played: a flame graph, and how long a frame takes.
   It is updated by the CI script that builds the website, so whenever the code changes
-- [ ] R17.21: The website has a page about Arde, the world of the game, that uses the images of the game.
+- [x] R17.21: The website has a page about Arde, the world of the game, that uses the images of the game.
   It shows the map of Arde of the 'Start level' screen and an image of the planet Arde,
   the sprites of the players (who are nsana), the sprite of a closed door (the swing stairs
   and the door together), and the sprite of every plant and animal that it describes.
   Plants and animals that are not in the game yet have a sprite too
-- [ ] R17.22: The 'Sprites' page has a section 'Unused sprites',
+- [x] R17.22: The 'Sprites' page has a section 'Unused sprites',
   with a table of the sprites that are not used in the game (yet)
 
 ## 18. Release

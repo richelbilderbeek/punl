@@ -28,6 +28,8 @@ Some things that are easy in three dimensions are impossible in two:
 
 ## Geography
 
+![The planet Arde](images/planet_arde.svg){ width="384" }
+
 Three quarters of Arde is ocean, called Fiddib Har.
 The other quarter is a single continent, Ajem Kollosh.
 
@@ -43,6 +45,11 @@ The landscape is flat and featureless: running water has worn the rocks of Dahl 
 down to pebbles and the pebbles down to fine soil, smoothing everything out.
 This is why, in the game, levels slope up towards Dahl Radam and down from it,
 and why level 5, high on the plateau, is flat.
+
+In the game, the 'Start level' screen shows this map of Ajem Kollosh,
+with the journey from Punizla in the west to Vanizla in the east:
+
+![The map of Arde, as on the 'Start level' screen](sprites/arde.svg){ width="512" }
 
 ## Day, night, weather and seasons
 
@@ -73,28 +80,34 @@ in two dimensions there is little room for life.
 Like Earth's insects, most animals have their skeleton on the outside,
 and there are no veins or arteries.
 
-Some of the plants and animals of Arde:
+Some of the plants and animals of Arde, as drawn in the game.
+Only the balat_srar is in the game yet.
 
-- **Jirri Basla**: the most common plant, with two long leaves flat on the ground
-  and a bulb in the middle that farmers harvest. Its fibers are used to make rope
-- **Ilma Kabosh**: a plant that grows on the sea, eaten by the Ardeans
-- **Balat Srar**: an animal in a shell that lives at the bottom of the sea, eaten by the Ardeans.
-  In the game, it floats submerged in the water of the lower areas
-- **Mil Dwili**: a giant carnivorous plant that floats on Fiddib Har and traps fish
-  between its two dangling arms
-- **Kobor Hoot** and **Ara Hoot**: fish of Fiddib Har
-- **Tahti Neml**: small burrowing creatures, which help to dry the soil by moving through it
-- **Ra Nifid**: an intelligent animal that walks on three limbs and may be related to the Ardeans
-- **Bes Sallur**: a dangerous predator that waits in pits on Dahl Radam
-- **Zar Hyet**, **Hadmsh Hab** and **Bar Prala**: tiny thread-like creatures,
-  algae and a mushroom-shaped plant
+| Sprite | Name | Description |
+|:-:|---|---|
+| [![jirri_basla](sprites/jirri_basla.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/jirri_basla.svg) | Jirri Basla | The most common plant, with two long leaves flat on the ground and a bulb in the middle that farmers harvest. Its fibers are used to make rope |
+| [![ilma_kabosh](sprites/ilma_kabosh.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ilma_kabosh.svg) | Ilma Kabosh | A plant that grows on the sea, eaten by the Ardeans |
+| [![balat_srar](sprites/balat_srar.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/balat_srar.svg) | Balat Srar | An animal in a shell that lives at the bottom of the sea, eaten by the Ardeans. In the game, it floats submerged in the water of the lower areas |
+| [![mil_dwili](sprites/mil_dwili.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/mil_dwili.svg) | Mil Dwili | A giant carnivorous plant that floats on Fiddib Har and traps fish between its two dangling arms |
+| [![kobor_hoot](sprites/kobor_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/kobor_hoot.svg) | Kobor Hoot | A fish of Fiddib Har |
+| [![ara_hoot](sprites/ara_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ara_hoot.svg) | Ara Hoot | Another fish of Fiddib Har |
+| [![tahti_neml](sprites/tahti_neml.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/tahti_neml.svg) | Tahti Neml | A small burrowing creature, which helps to dry the soil by moving through it |
+| [![ra_nifid](sprites/ra_nifid.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ra_nifid.svg) | Ra Nifid | An intelligent animal that walks on three limbs and may be related to the Ardeans |
+| [![bes_sallur](sprites/bes_sallur.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/bes_sallur.svg) | Bes Sallur | A dangerous predator that waits in pits on Dahl Radam |
+| [![zar_hyet](sprites/zar_hyet.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/zar_hyet.svg) | Zar Hyet | A tiny, thread-like creature |
+| [![hadmsh_hab](sprites/hadmsh_hab.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/hadmsh_hab.svg) | Hadmsh Hab | Algae |
+| [![bar_prala](sprites/bar_prala.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/bar_prala.svg) | Bar Prala | A plant shaped like a mushroom |
 
 Flat-lying plants compete for light by laying their leaves over those of their neighbors,
 which makes the ground shimmer.
 
 ## The Ardeans
 
+![Yendred, player 1](sprites/player_1.svg){ width="64" }
+![Drabk, player 2](sprites/player_2.svg){ width="64" }
+
 The Ardeans call themselves the nsana.
+The players of the game, Yendred (in reds) and Drabk (in greens), are nsana too.
 Only about 38,000 of them live on all of Arde.
 An Ardean has two legs and four arms, two on each side,
 and an eye on each side of its head, so that it can look east and west.
@@ -108,9 +121,12 @@ and the baby develops inside.
 
 ### Houses and cities
 
+![A closed door in the ground: the swing stairs and the door, between two ground blocks](sprites/tiles/closed_door_house.svg){ width="256" }
+
 Because every bit of the surface is needed for plants and animals,
 the Ardeans live underground. A house is reached by a staircase from the surface.
 Its entrance has a swing stair, so that travelers can walk over it.
+In the game, a closed door marks a house: the swing stairs at its left and the door at its right.
 Furniture folds away into the floor to make room for walking.
 Houses have batteries for light, a radio, and a bottle of compressed air ('hrabx'),
 for when the house has to be closed while a river passes overhead.

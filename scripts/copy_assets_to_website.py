@@ -24,15 +24,10 @@ def main():
     os.makedirs("docs/fonts", exist_ok=True)
     shutil.copy("assets/fonts/ArdeanFont.ttf", "docs/fonts/ArdeanFont.ttf")
     os.makedirs("docs/sprites/tiles", exist_ok=True)
-    for name in ["player_1", "player_2", "harmless_walker", "forward_walker",
-    "horizontal_walker", "upwards_walker", "aggressive_walker", "cross", "extra_life", "flashbang", "spike_up", "spike_down", "spike_left", "spike_right",
-    "plant_enemy",
-    "harmless_floater", "forward_floater", "downward_floater", "upwards_floater",
-    "aggressive_floater",
-    "harmless_bouncer", "forward_bouncer", "downward_bouncer", "upwards_bouncer",
-    "aggressive_bouncer",
-    "balat_srar"]:
-        shutil.copy(f"assets/sprites/{name}.svg", f"docs/sprites/{name}.svg")
+    # Every sprite, also the ones that are not used in the game (yet)
+    for name in sorted(os.listdir("assets/sprites")):
+        if name.endswith(".svg"):
+            shutil.copy(f"assets/sprites/{name}", f"docs/sprites/{name}")
     # The tileset for level design, as shown on the 'Editing levels' page
     shutil.copy("assets/levels/tileset_design.svg", "docs/sprites/tileset_design.svg")
     # Every tile in a file of its own: the tiles in the game in docs/sprites/tiles,
@@ -53,6 +48,10 @@ def main():
                     f'viewBox="0 0 {SIZE} {SIZE}">\n{tile}\n</svg>\n'
                 )
 
+    # A closed door, as it lies in the ground: ground, the swing stairs, the door and ground
+    with open("docs/sprites/tiles/closed_door_house.svg", "w") as file:
+        file.write(closed_door_house())
+
     # The maps of all levels, for the requirements
     with open("docs/sprites/level_maps.svg", "w") as file:
         file.write(level_maps())
@@ -62,6 +61,23 @@ def main():
     for name in names:
         with open(f"docs/sprites/levels/{name}.svg", "w") as file:
             file.write(level_maps([name], scale=4, labels=False))
+
+
+def closed_door_house():
+    """A closed door between two ground blocks, as one SVG image of four tiles wide"""
+    with open("assets/levels/tileset.svg") as file:
+        tileset = file.read()
+    groups = {
+        re.search(r'id="([^"]+)"', group).group(1): group
+        for group in re.findall(r'<g id="[^"]+".*?</g>', tileset, re.DOTALL)
+    }
+    tiles = []
+    for index, name in enumerate(["ground", "closed_door_stairs", "closed_door", "ground"]):
+        tiles.append(re.sub(r'transform="translate\([^)]*\)"',
+                            f'transform="translate({index * SIZE} 0)"', groups[name]).replace(
+            f'id="{name}"', f'id="{name}_{index}"'))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{4 * SIZE}" height="{SIZE}" '
+            f'viewBox="0 0 {4 * SIZE} {SIZE}">\n' + "\n".join(tiles) + "\n</svg>\n")
 
 
 def level_maps(names=None, scale=2, labels=True):

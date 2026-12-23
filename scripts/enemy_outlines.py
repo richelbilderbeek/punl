@@ -69,6 +69,51 @@ OUTLINES.update({
     # A balloon, two blocks high and one block wide, with a rope at the bottom.
     # It will hold blocks in the air
 })
+# The plants and animals of Arde, from the book 'The Planiverse', facing to the left.
+# Most are not in the game yet, and are shown on the 'Arde' page of the website
+OUTLINES.update({
+    # Jirri basla: the most common plant, with two long leaves flat on the ground
+    # and a bulb in the middle
+    "jirri_basla": ("#2a7a20", "#60c040", 48, 16,
+        "M1 15 Q12 12.5 20 13 Q20 9 24 6 Q28 9 28 13 Q36 12.5 47 15 Z", False),
+    # Ilma kabosh: a plant that floats on the sea, with roots that hang in the water
+    "ilma_kabosh": ("#1a7a5a", "#50c090", 32, 16,
+        "M1 4 Q16 1 31 4 L31 6 Q25 7 22 8 L21 15 L19 8 Q16 7 13 8 L12 14 L10 8 Q6 7 1 6 Z",
+        False),
+    # Mil dwili: a giant carnivorous plant that floats on the sea,
+    # and traps fish between its two dangling arms
+    "mil_dwili": ("#5a1a6a", "#a050b0", 32, 48,
+        "M4 6 Q16 0 28 6 Q30 9 26 10 L25 40 Q24 46 18 45 L20 42 Q22 41 22 38 L22 12 L10 12 "
+        "L10 38 Q10 41 12 42 L14 45 Q8 46 7 40 L6 10 Q2 9 4 6 Z", False),
+    # Kobor hoot: a fish of the sea
+    "kobor_hoot": ("#1a4aa0", "#5090e0", 32, 16,
+        "M1 8 Q8 2 18 4 Q24 5 26 7 L31 3 L30 8 L31 13 L26 9 Q24 11 18 12 Q8 14 1 8 Z", False),
+    # Ara hoot: a smaller fish of the sea
+    "ara_hoot": ("#108090", "#40c0d0", 16, 16,
+        "M1 8 L6 4 Q10 3 12 6 L15 3 L15 13 L12 10 Q10 13 6 12 Z", False),
+    # Tahti neml: a small creature that burrows through the soil
+    "tahti_neml": ("#6a4020", "#b08050", 16, 16,
+        "M1 9 Q3 6 6 6 Q11 4 14 8 Q15 11 12 12 L4 12 Q1 12 1 9 Z", False),
+    # Ra nifid: an intelligent animal that walks on three limbs
+    "ra_nifid": ("#b05010", "#f09040", 16, 32,
+        "M6 1 Q8 0 10 1 Q11 3 10 5 L11 6 Q13 9 12 16 L14 31 L12 31 L10 20 L8 31 L6 31 L6 20 "
+        "L4 31 L2 31 L4 16 Q3 9 5 6 L6 5 Q5 3 6 1 Z", False),
+    # Bes sallur: a dangerous snake, with a head of one block and a body of five blocks
+    "bes_sallur": ("#907010", "#e0c040", 96, 16,
+        "M1 8 Q2 2 8 2 Q14 2 16 6 Q24 3 32 6 Q40 9 48 6 Q56 3 64 6 Q72 9 80 6 Q88 3 95 8 "
+        "Q88 11 80 10 Q72 13 64 10 Q56 7 48 10 Q40 13 32 10 Q24 7 16 10 Q14 14 8 14 Q2 14 1 8 Z",
+        False),
+    # Zar hyet: a tiny, thread-like creature
+    "zar_hyet": ("#808070", "#d0d0b0", 16, 16,
+        "M1 9 Q4 6 7 9 Q10 12 13 9 L15 9 L15 10.5 L13 10.5 Q10 13.5 7 10.5 Q4 7.5 1 10.5 Z",
+        False),
+    # Hadmsh hab: algae, with wavy fronds
+    "hadmsh_hab": ("#307a10", "#70c030", 16, 16,
+        "M2 15 Q1 10 4 7 Q2 4 5 1 Q7 4 6 7 L8 9 Q10 5 13 3 Q14 7 11 10 Q14 12 14 15 Z", False),
+    # Bar prala: a plant shaped like a mushroom
+    "bar_prala": ("#8a6a3a", "#d0b080", 16, 16,
+        "M1 7 Q2 1 8 1 Q14 1 15 7 L10 7 L10 15 L6 15 L6 7 Z", False),
+})
 # The walker enemies: half a circle, with the flat side at its bottom, facing to the left.
 # Three compartments, like pie pieces: at the front (left), in the center and at the back (right).
 # Which compartments have a spike: (back, center, front)
