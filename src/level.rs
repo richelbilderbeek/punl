@@ -1332,6 +1332,46 @@ mod tests {
             .collect()
     }
 
+    /// Tests R9.9.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs:
+    /// it looks like a stairs of at least 3 steps, going up to the door.
+    /// The right half, `closed_door`, is the door, between the swing stairs and the ground
+    #[test]
+    fn the_left_half_of_a_closed_door_is_a_swing_stairs() {
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        let group = tileset
+            .lines()
+            .find(|line| line.contains(r#"id="closed_door_stairs""#))
+            .unwrap();
+        let path = group
+            .split(r#" d=""#)
+            .nth(1)
+            .unwrap()
+            .split('"')
+            .next()
+            .unwrap();
+        let numbers: Vec<f32> = path
+            .split(|c: char| c.is_ascii_alphabetic() || c.is_whitespace())
+            .filter(|part| !part.is_empty())
+            .map(|part| part.parse().unwrap())
+            .collect();
+        let points: Vec<(f32, f32)> = numbers.chunks(2).map(|xy| (xy[0], xy[1])).collect();
+        // One line from left to right, of treads and risers that take turns
+        assert_eq!(path.matches('M').count(), 1, "{path}");
+        let mut risers = 0;
+        for (index, pair) in points.windows(2).enumerate() {
+            let ((x1, y1), (x2, y2)) = (pair[0], pair[1]);
+            if index % 2 == 0 {
+                assert!(y1 == y2 && x2 > x1, "a tread goes right: {path}");
+            } else {
+                assert!(x1 == x2 && y2 < y1, "a riser goes up: {path}");
+                risers += 1;
+            }
+        }
+        assert!(risers >= 3, "{path}");
+        // The highest step reaches the door, at the right
+        assert_eq!(points.last().unwrap().0, 16.0, "{path}");
+    }
+
     /// Tests R9.9: A closed door marks a house, under the ground. It lies in the ground and is
     /// two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself
     /// (`closed_door`), both white, with a regular ground block at its left and at its right.
