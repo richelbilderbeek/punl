@@ -123,7 +123,7 @@ fn world_name(images: &mut Assets<Image>, name: &str, left: f32, top: f32) -> im
 /// The simplified view of the world of Arde, under the journey: the brothers travel
 /// from one side of the continent Ajem Kollosh to the other,
 /// from the city Vanizla to the city Kollosh. The continent is surrounded by water
-fn world_of_arde(images: &mut Assets<Image>, asset_server: &AssetServer) -> impl Bundle + use<> {
+pub fn world_of_arde(images: &mut Assets<Image>, asset_server: &AssetServer) -> impl Bundle + use<> {
     (
         WorldOfArde,
         ImageNode::new(asset_server.load("sprites/arde.svg")),
