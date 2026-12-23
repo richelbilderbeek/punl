@@ -115,8 +115,12 @@ TILES.extend(
 # A closed door, in the ground, that marks a house: two blocks wide, white.
 # Only its top shows: a horizontal stairs, folded flat, and the closed door itself
 # No line at its top, so that it does not look as if there is ground on top of it
-# A swing stairs, from the bottom left up to the door at its right
-CLOSED_DOOR_STAIRS = "M0 14 L4 14 L4 10 L8 10 L8 6 L12 6 L12 2 L16 2"
+# A swing stairs, swung flat: a stairs that goes up to the door at its right, rotated 45 degrees
+# clockwise, so that the staircase is horizontal. Its treads go down-right and its risers up-right
+STAIRS_STEP = 16 / 7
+CLOSED_DOOR_STAIRS = "M" + " L".join(
+    f"{index * STAIRS_STEP:.3f} {2 + (index % 2) * STAIRS_STEP:.3f}" for index in range(8)
+)
 CLOSED_DOOR = "M1 1 L1 3 L15 3 L15 1"
 TILES.extend([
     ("closed_door_stairs", "#f4f4f4",

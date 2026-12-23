@@ -213,7 +213,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
   The player can walk over it
     - [x] R9.9.1: the first and the last level are in cities, and have at least 10 closed doors.
       The second and the one-but-last level have 5 closed doors
-    - [ ] R9.9.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs:
+    - [x] R9.9.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs:
       it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door,
       rotated 45 degrees clockwise, so that the staircase is horizontal.
       The right half, `closed_door`, is the door, between the swing stairs and the ground
