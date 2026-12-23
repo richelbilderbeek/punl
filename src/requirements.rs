@@ -1179,7 +1179,7 @@ mod tests {
         read("docs/contributing.md")
     }
 
-    /// Tests R25.1: The project follows the Contributor Covenant Code of Conduct
+    /// Tests R25.1: The project follows [the Contributor Covenant Code of Conduct](code_of_conduct.md)
     #[test]
     fn the_project_follows_the_contributor_covenant() {
         assert!(
@@ -1189,7 +1189,7 @@ mod tests {
         assert!(read("zensical.toml").contains("code_of_conduct.md"));
     }
 
-    /// Tests R25.2: Questions can be asked by creating an Issue
+    /// Tests R25.2: Questions can be asked by [creating an Issue](https://github.com/richelbilderbeek/super_ardean_brothers/issues)
     #[test]
     fn questions_can_be_asked_in_an_issue() {
         assert!(contributing().contains("For questions, you can create an Issue"));

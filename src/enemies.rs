@@ -351,27 +351,27 @@ pub fn spawn_enemy(
     kind: EnemyKind,
     position: Vec2,
 ) -> Entity {
+    let mut enemy = Enemy::new(kind);
     // A walker has its own behavior: it walks, lies down and stabs with its spikes
-    if let EnemyKind::Walker(kind) = kind {
+    if let EnemyKind::Walker(walker) = kind {
         return commands
             .spawn((
                 DespawnOnExit(AppState::Playing),
                 crate::game::WalkEnemy {
                     direction: -1.0,
-                    kind,
+                    kind: walker,
                 },
                 MovingOutline::default(),
-                Body::new(position, Vec2::new(TILE_SIZE, TILE_SIZE / 2.0)),
+                Body::new(position, size(&enemy)),
                 Sprite {
-                    custom_size: Some(Vec2::new(TILE_SIZE, TILE_SIZE / 2.0)),
-                    image: assets.walkers[kind as usize].clone(),
+                    custom_size: Some(size(&enemy)),
+                    image: image(assets, &enemy),
                     ..default()
                 },
                 Transform::from_translation(position.extend(1.0)),
             ))
             .id();
     }
-    let mut enemy = Enemy::new(kind);
     enemy.start = position;
     commands
         .spawn((

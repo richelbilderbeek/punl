@@ -873,8 +873,8 @@ General requirements for the game.
 
 These requirements come from [the guidelines for humans to contribute](contributing.md).
 
-- [x] R25.1: The project follows the Contributor Covenant Code of Conduct
-- [x] R25.2: Questions can be asked by creating an Issue
+- [x] R25.1: The project follows [the Contributor Covenant Code of Conduct](code_of_conduct.md)
+- [x] R25.2: Questions can be asked by [creating an Issue](https://github.com/richelbilderbeek/super_ardean_brothers/issues)
 - [x] R25.3: Code changes go via Pull Requests. Emails with code are not accepted
 - [x] R25.4: Submitted code is useful, is tested 100%, and all other tests keep passing
 - [x] R25.5: A bug can be reported by (1) an Issue with the test that fails,
