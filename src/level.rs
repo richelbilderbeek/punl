@@ -1533,4 +1533,25 @@ mod tests {
             assert_ne!(level.find(tile), [] as [(usize, usize); 0], "{tile:?}");
         }
     }
+
+    /// Tests R13.14: There is a tutorial level, `tutorial.tmx`. For now, it is a random level,
+    /// made in the same way as the other levels
+    #[test]
+    fn there_is_a_tutorial_level() {
+        let tutorial = Level::load(TUTORIAL_PATH).unwrap();
+        assert_eq!(tutorial.find(Tile::PlayerStart).len(), 1);
+        assert!(!tutorial.find(Tile::Finish).is_empty());
+        // Not the same as any other level
+        for number in 1..=LEVEL_COUNT {
+            assert_ne!(
+                std::fs::read_to_string(TUTORIAL_PATH).unwrap(),
+                std::fs::read_to_string(level_path(number)).unwrap()
+            );
+        }
+        assert!(
+            std::fs::read_to_string("scripts/create_levels.py")
+                .unwrap()
+                .contains("tutorial.tmx")
+        );
+    }
 }

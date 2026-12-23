@@ -465,9 +465,10 @@ The rules for all screens, then the rules for each screen.
   With '2 players', it shows the sprites of both players.
   The sprites are in the center of the Ardean View, with the title above them
   and the buttons below them, so that these do not overlap
-- [x] R12.6: 'Start' starts a game at level 1: for one player with '1 player',
-  for two players with '2 players'. Until there is a tutorial,
-  'Tutorial' starts a game for one player
+- [ ] R12.6: 'Start' starts a game at level 1: for one player with '1 player',
+  for two players with '2 players'. With 'Tutorial', it starts the tutorial level, for one player
+    - [ ] R12.6.1: Finishing the tutorial level goes back to the main menu,
+      with '1 player' as the chosen type of game
 - [x] R12.7: 'Quit' quits the game
 - [x] R12.8: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
   'A' shows the 'About' screen and 'Q' or Escape quits the game
@@ -606,6 +607,8 @@ The maps of all levels, from level 1 at the top:
       while still being visible, so that the enemies, when shown in the 2D view,
       do not go through the text of the menu screens
 - [x] R13.12: Levels have no staircase at the end: the ground before the wall of finish blocks is flat
+- [ ] R13.14: There is a tutorial level, `tutorial.tmx`. For now, it is a random level,
+  made in the same way as the other levels
 - [x] R13.13: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
   in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
 

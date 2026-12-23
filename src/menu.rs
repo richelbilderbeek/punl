@@ -933,8 +933,7 @@ mod tests {
     }
 
     /// Tests R12.6: 'Start' starts a game at level 1: for one player with '1 player',
-    /// for two players with '2 players'. Until there is a tutorial,
-    /// 'Tutorial' starts a game for one player
+    /// for two players with '2 players'. With 'Tutorial', it starts the tutorial level, for one player
     #[test]
     fn start_shows_the_start_level_screen() {
         for (game_type, players) in [
@@ -954,7 +953,39 @@ mod tests {
                 app.world().resource::<crate::players::Players>().count,
                 players
             );
+            let path = app
+                .world()
+                .resource::<crate::game::LevelPath>()
+                .0
+                .to_string_lossy()
+                .to_string();
+            let expected = if game_type == KeyCode::KeyT {
+                crate::level::TUTORIAL_PATH.to_string()
+            } else {
+                crate::level::level_path(1)
+            };
+            assert_eq!(path, expected);
         }
+    }
+
+    /// Tests R12.6.1: Finishing the tutorial level goes back to the main menu,
+    /// with '1 player' as the chosen type of game
+    #[test]
+    fn finishing_the_tutorial_goes_back_to_the_menu_with_1_player() {
+        let mut app = test_app();
+        press(&mut app, KeyCode::KeyT);
+        press(&mut app, KeyCode::KeyS);
+        go_to(&mut app, AppState::Playing);
+        app.world_mut()
+            .insert_resource(crate::game::LevelCleared::new());
+        for _ in 0..((crate::game::LEVEL_CLEARED_SECONDS / 0.02) as usize + 5) {
+            app.update();
+        }
+        assert_eq!(state(&app), AppState::Menu);
+        assert_eq!(
+            app.world().resource::<Menu>().game_type(),
+            MenuItem::OnePlayer
+        );
     }
 
     /// Tests R12.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
