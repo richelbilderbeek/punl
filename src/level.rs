@@ -1543,7 +1543,7 @@ mod tests {
     fn there_is_a_tutorial_level() {
         let tutorial = Level::load(TUTORIAL_PATH).unwrap();
         assert_eq!(tutorial.find(Tile::PlayerStart).len(), 1);
-        assert!(!tutorial.find(Tile::Finish).is_empty());
+        assert_ne!(tutorial.find(Tile::Finish).len(), 0);
         // Not the same as any other level
         for number in 1..=LEVEL_COUNT {
             assert_ne!(
