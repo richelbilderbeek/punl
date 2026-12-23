@@ -213,7 +213,7 @@ fn follow_progress(
         progress.shown = false;
         progress.step += 1;
     } else if !progress.shown && reached(start) {
-        let jump = bindings.key(crate::controls::Action::Jump);
+        let jump = bindings.key(crate::controls::Action::Act);
         let mut parts = vec![];
         for (index, piece) in text.split("[Space]").enumerate() {
             if index > 0 {
@@ -379,7 +379,7 @@ mod tests {
     }
 
     /// Tests R20.5: When the player has moved 1.0 AD to the right, the main character says
-    /// 'Hold [Space] to use a flashbang', with the symbol of the jump key.
+    /// 'Hold [Space] to use a flashbang', with the symbol of the action key.
     /// This text is visible until a flashbang has been used
     #[test]
     fn after_20_blocks_the_main_character_tells_how_to_use_a_flashbang() {
@@ -399,7 +399,7 @@ mod tests {
     }
 
     /// Tests R20.6: When the player has used a flashbang, the main character says
-    /// 'Press [Space] to jump', with the symbol of the jump key, until the player has progressed to 1.2 AD
+    /// 'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD
     #[test]
     fn after_a_flashbang_the_main_character_tells_how_to_jump() {
         let mut app = start_tutorial();
@@ -415,7 +415,7 @@ mod tests {
         app.update();
         assert_eq!(
             balloon_text(&mut app).as_deref(),
-            Some("Press [Space] to jump")
+            Some("Press [Up] to jump")
         );
         move_right(&mut app, 1.25);
         assert_eq!(balloon_text(&mut app), None);

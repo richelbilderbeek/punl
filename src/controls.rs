@@ -21,7 +21,8 @@ pub enum Action {
     Right,
     Up,
     Down,
-    Jump,
+    /// The action key: holding it for 3 seconds triggers a flashbang
+    Act,
 }
 
 impl Action {
@@ -30,7 +31,7 @@ impl Action {
         Action::Right,
         Action::Up,
         Action::Down,
-        Action::Jump,
+        Action::Act,
     ];
 
     #[must_use]
@@ -40,7 +41,7 @@ impl Action {
             Action::Right => "Right",
             Action::Up => "Up",
             Action::Down => "Down",
-            Action::Jump => "Jump",
+            Action::Act => "Action",
         }
     }
 }
@@ -52,7 +53,7 @@ pub struct KeyBindings {
 }
 
 impl Default for KeyBindings {
-    /// The arrows to move and Space to jump
+    /// The arrows to move, the up arrow to jump and Space for an action
     fn default() -> Self {
         KeyBindings {
             keys: [
@@ -286,15 +287,16 @@ mod tests {
             .collect()
     }
 
-    /// Tests R4.1: By default, the arrow keys move and Space jumps
+    /// Tests R4.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
+    /// and the action key (Space) makes the player do an action
     #[test]
-    fn the_default_keys_are_the_arrows_and_space_to_jump() {
+    fn the_default_keys_are_the_arrows_up_to_jump_and_space_for_an_action() {
         let bindings = KeyBindings::default();
         assert_eq!(bindings.key(Action::Left), KeyCode::ArrowLeft);
         assert_eq!(bindings.key(Action::Right), KeyCode::ArrowRight);
         assert_eq!(bindings.key(Action::Up), KeyCode::ArrowUp);
         assert_eq!(bindings.key(Action::Down), KeyCode::ArrowDown);
-        assert_eq!(bindings.key(Action::Jump), KeyCode::Space);
+        assert_eq!(bindings.key(Action::Act), KeyCode::Space);
     }
 
     #[test]
@@ -323,7 +325,7 @@ mod tests {
                 "Right: [ArrowRight]",
                 "Up: [ArrowUp]",
                 "Down: [ArrowDown]",
-                "Jump: [Space]"
+                "Action: [Space]"
             ]
         );
         app.update();
@@ -353,11 +355,11 @@ mod tests {
         press(&mut app, KeyCode::ArrowDown);
         press(&mut app, KeyCode::Enter);
         app.update();
-        assert!(texts(&mut app).contains(&"Jump: press a key".to_string()));
+        assert!(texts(&mut app).contains(&"Action: press a key".to_string()));
         press(&mut app, KeyCode::KeyJ);
         app.update();
         assert_eq!(
-            app.world().resource::<KeyBindings>().key(Action::Jump),
+            app.world().resource::<KeyBindings>().key(Action::Act),
             KeyCode::KeyJ
         );
         assert!(texts(&mut app).contains(&"Jump: [KeyJ]".to_string()));
@@ -368,7 +370,7 @@ mod tests {
         press(&mut app, KeyCode::Enter);
         press(&mut app, KeyCode::Escape);
         assert_eq!(
-            app.world().resource::<KeyBindings>().key(Action::Jump),
+            app.world().resource::<KeyBindings>().key(Action::Act),
             KeyCode::KeyJ
         );
         assert_eq!(state(&app), AppState::Controls);

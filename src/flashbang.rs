@@ -392,7 +392,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.8: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
+    /// Tests R10.8: A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu.
     /// When a flashbang is triggered, the 2D view is shown for 5 seconds,
     /// after which it fades out gradually, in 5 seconds.
     /// Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang

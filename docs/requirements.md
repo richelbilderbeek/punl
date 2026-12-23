@@ -60,9 +60,9 @@ Requirements about the code of the game.
 
 ## 4. Controls
 
-- [x] R4.1: By default, the arrow keys move and Space jumps
-    - [x] R4.1.1: the player does not jump while Down is pressed,
-      so that a flashbang can be triggered without jumping
+- [ ] R4.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
+  and the action key (Space) makes the player do an action
+    - [ ] R4.1.1: Holding the action key for three seconds triggers a flashbang
 - [x] R4.2: Escape goes back to the main menu
 - [x] R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
@@ -263,7 +263,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
   A player in Beginner mode that touches a flashbang gets one more flashbang.
   Each level has 2 crates with a flashbang, of the second kind, in its ground
     - [x] R10.7.1: In Expert mode, crates with a flashbang are not opened
-- [x] R10.8: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
+- [x] R10.8: A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu.
   When a flashbang is triggered, the 2D view is shown for 5 seconds,
   after which it fades out gradually, in 5 seconds.
   Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
@@ -807,10 +807,10 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R20.4: When the player has moved 0.5 AD to the right, the main character says
   'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right
 - [x] R20.5: When the player has moved 1.0 AD to the right, the main character says
-  'Hold [Space] to use a flashbang', with the symbol of the jump key.
+  'Hold [Space] to use a flashbang', with the symbol of the action key.
   This text is visible until a flashbang has been used
-- [x] R20.6: When the player has used a flashbang, the main character says
-  'Press [Space] to jump', with the symbol of the jump key, until the player has progressed to 1.2 AD
+- [ ] R20.6: When the player has used a flashbang, the main character says
+  'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD
 - [x] R20.7: When the player has progressed to 1.3 AD, the main character says
   'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD
 - [x] R20.8: When the player has progressed to 2.0 AD, the main character says
