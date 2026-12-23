@@ -13,10 +13,11 @@
 - assets/music/level_cleared.ogg: a 5 second happy song for when a level is cleared
 - assets/music/game_won.ogg: a 10 second happy song for when the game is won
 
-
-The song is an original chiptune, made with the sounds of old game consoles:
-a pulse wave for the melody, a triangle wave for the bass and noise for the drums.
-It is 16 bars long and loops without a gap.
+All music fits the tranquil culture of Arde: it has a retro vibe, yet is
+smooth, mellow, synthy and ambient, without too many high notes.
+The instruments are in scripts/synth.py. The song of the menu loops without a gap,
+and is composed like the songs of the levels, see scripts/compose.py.
+The sounds are short retro beeps, made with the sounds of old game consoles.
 
 Usage, from the root of the repository:
 
@@ -28,14 +29,17 @@ This needs ffmpeg, to create the OGG files.
 
 import os
 import subprocess
+import sys
 import tempfile
 import wave
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import synth  # noqa: E402
+from compose import render  # noqa: E402
+
 SAMPLE_RATE = 32000
-BEATS_PER_MINUTE = 150
-EIGHTH = 60.0 / BEATS_PER_MINUTE / 2  # The duration of an eighth note, in seconds
 TARGET = "assets/music/theme.ogg"
 
 NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
@@ -46,33 +50,6 @@ def frequency(note):
     name, octave = note[:-1], int(note[-1])
     midi = 12 * (octave + 1) + NOTE_NAMES.index(name)
     return 440.0 * 2 ** ((midi - 69) / 12)
-
-
-# The melody: per bar, notes with their duration in eighth notes. 'R' is a rest
-MELODY = [
-    # A part
-    [("A4", 2), ("C5", 1), ("E5", 1), ("D5", 2), ("C5", 2)],
-    [("A4", 2), ("F4", 1), ("A4", 1), ("C5", 4)],
-    [("G4", 2), ("C5", 1), ("E5", 1), ("G5", 2), ("E5", 2)],
-    [("D5", 3), ("B4", 1), ("G4", 4)],
-    [("A4", 1), ("B4", 1), ("C5", 1), ("E5", 1), ("A5", 2), ("G5", 2)],
-    [("F5", 2), ("E5", 1), ("D5", 1), ("C5", 2), ("A4", 2)],
-    [("E5", 2), ("D5", 1), ("C5", 1), ("G4", 2), ("C5", 2)],
-    [("B4", 2), ("D5", 2), ("G5", 4)],
-    # B part
-    [("D5", 2), ("F5", 2), ("A5", 2), ("F5", 2)],
-    [("E5", 2), ("C5", 2), ("A4", 4)],
-    [("F4", 1), ("A4", 1), ("C5", 1), ("F5", 1), ("E5", 2), ("C5", 2)],
-    [("D5", 2), ("B4", 2), ("G4", 4)],
-    [("D5", 1), ("E5", 1), ("F5", 2), ("A5", 2), ("G5", 2)],
-    [("E5", 2), ("C5", 1), ("D5", 1), ("E5", 4)],
-    [("B4", 2), ("E5", 2), ("G#5", 2), ("B5", 2)],
-    [("A5", 4), ("R", 4)],
-]
-
-# The root note of the chord of each bar, for the bass
-BASS = ["A2", "F2", "C3", "G2", "A2", "F2", "C3", "G2",
-        "D3", "A2", "F2", "G2", "D3", "A2", "E2", "A2"]
 
 
 def envelope(length, attack=0.005, release=0.03):
@@ -113,62 +90,41 @@ def kick(duration):
 
 
 def song():
-    random = np.random.default_rng(seed=42)
-    bar_length = int(8 * EIGHTH * SAMPLE_RATE)
-    total = np.zeros(bar_length * len(MELODY))
-    eighth_length = int(EIGHTH * SAMPLE_RATE)
-
-    for bar, notes in enumerate(MELODY):
-        start = bar * bar_length
-        for note, eighths in notes:
-            duration = eighths * EIGHTH
-            if note != "R":
-                sound = 0.22 * pulse(frequency(note), duration * 0.92)
-                total[start:start + len(sound)] += sound
-            start += int(duration * SAMPLE_RATE)
-
-    for bar, root in enumerate(BASS):
-        for eighth in range(8):
-            # The bass jumps between the root and the octave above it
-            freq = frequency(root) * (2 if eighth % 2 else 1)
-            sound = 0.30 * triangle(freq, EIGHTH * 0.9)
-            start = bar * bar_length + eighth * eighth_length
-            total[start:start + len(sound)] += sound
-
-    for bar in range(len(MELODY)):
-        for eighth in range(8):
-            start = bar * bar_length + eighth * eighth_length
-            if eighth in (0, 4):
-                sound = 0.45 * kick(EIGHTH)
-            elif eighth in (2, 6):
-                sound = 0.25 * noise(EIGHTH, 0.06, random)
-            else:
-                sound = 0.08 * noise(EIGHTH / 2, 0.015, random)
-            total[start:start + len(sound)] += sound
-
-    return total / np.max(np.abs(total)) * 0.85
+    """The song of the menu: patient and warm, it loops without a gap"""
+    return render(42, "menu")
 
 
-# The death song: per note, the note and its duration in eighth notes.
-# It is slow, sad and goes down, and lasts exactly 5 seconds
-DEATH_EIGHTH = 5.0 / 25
-DEATH_MELODY = [("E5", 2), ("D#5", 2), ("D5", 2), ("C#5", 2), ("C5", 3), ("B4", 3), ("A4", 8), ("R", 3)]
-DEATH_BASS = [("A2", 8), ("F2", 8), ("E2", 4), ("A1", 5)]
+def calm_song(chords, melody, seconds, eighth):
+    """A short song that does not loop: soft pads that hold the chords, a round bass,
+    plucked strings that play the notes of the chords one by one, and a soft melody.
+    The chords are (notes, eighths), the melody is (note or None, eighths)"""
+    eighth_length = int(eighth * synth.SAMPLE_RATE)
+    total = np.zeros(int(seconds * synth.SAMPLE_RATE))
+    start = 0
+    for notes, eighths in chords:
+        synth.add(total, 0.30 * synth.pad(notes, eighths * eighth * 1.2), start, wrap=False)
+        synth.add(total, 0.45 * synth.bass(notes[0] - 12, eighths * eighth), start, wrap=False)
+        for step in range(eighths):
+            note = notes[step % len(notes)] + 12
+            synth.add(total, 0.20 * synth.pluck(note, eighth * 3), start + step * eighth_length, wrap=False)
+        start += eighths * eighth_length
+    start = 0
+    for note, eighths in melody:
+        if note is not None:
+            synth.add(total, 0.22 * synth.lead(note, eighths * eighth * 0.95), start, wrap=False)
+        start += eighths * eighth_length
+    total = synth.echo(total, 3 * eighth, feedback=0.3, loop=False)
+    return synth.normalize(synth.fade_out(total, 0.8))
+
+
+# The death song: slow and sad, it goes down and lasts exactly 5 seconds.
+# Notes are MIDI numbers: 57 is A3, 60 is the middle C
+DEATH_CHORDS = [([57, 60, 64], 6), ([53, 57, 60], 6), ([50, 53, 57], 6), ([45, 52, 57], 7)]
+DEATH_MELODY = [(64, 4), (62, 2), (60, 4), (59, 2), (57, 6), (None, 7)]
 
 
 def death_song():
-    total = np.zeros(int(5.0 * SAMPLE_RATE))
-    for notes, instrument, volume in [(DEATH_MELODY, pulse, 0.3), (DEATH_BASS, triangle, 0.4)]:
-        start = 0
-        for note, eighths in notes:
-            duration = eighths * DEATH_EIGHTH
-            if note != "R":
-                sound = volume * instrument(frequency(note), duration * 0.95)
-                total[start:start + len(sound)] += sound[: len(total) - start]
-            start += int(duration * SAMPLE_RATE)
-    fade = np.linspace(1, 0, int(0.3 * SAMPLE_RATE))
-    total[-len(fade):] *= fade
-    return total / np.max(np.abs(total)) * 0.85
+    return calm_song(DEATH_CHORDS, DEATH_MELODY, 5.0, 5.0 / 25)
 
 
 def hit_sound():
@@ -190,36 +146,25 @@ def grow_sound():
     return total * 0.6
 
 
-def happy_song(melody, bass, seconds):
-    """A happy song in C major, that lasts a number of seconds.
-    The melody and bass are notes with their duration in eighth notes"""
-    eighth = seconds / sum(eighths for _, eighths in melody)
-    total = np.zeros(int(seconds * SAMPLE_RATE))
-    for notes, instrument, volume in [(melody, pulse, 0.3), (bass, triangle, 0.4)]:
-        start = 0
-        for note, eighths in notes:
-            duration = eighths * eighth
-            if note != "R":
-                sound = volume * instrument(frequency(note), duration * 0.9)
-                total[start:start + len(sound)] += sound[: max(0, len(total) - start)]
-            start += int(duration * SAMPLE_RATE)
-    fade = np.linspace(1, 0, int(0.2 * SAMPLE_RATE))
-    total[-len(fade):] *= fade
-    return total / np.max(np.abs(total)) * 0.85
+def happy_song(chords, melody, seconds):
+    """A calm, happy song in C major, that lasts a number of seconds"""
+    eighths = sum(eighths for _, eighths in chords)
+    return calm_song(chords, melody, seconds, seconds / eighths)
 
 
-LEVEL_CLEARED_MELODY = [("C5", 1), ("E5", 1), ("G5", 1), ("C6", 3), ("G5", 1), ("C6", 5),
-                        ("A5", 1), ("B5", 1), ("C6", 2), ("D6", 2), ("E6", 6), ("R", 1)]
-LEVEL_CLEARED_BASS = [("C3", 6), ("C3", 6), ("F3", 4), ("G3", 4), ("C3", 5)]
+LEVEL_CLEARED_CHORDS = [([48, 52, 55], 6), ([53, 57, 60], 4), ([55, 59, 62], 4), ([48, 52, 55, 60], 8)]
+LEVEL_CLEARED_MELODY = [(60, 2), (64, 2), (67, 2), (69, 4), (67, 4), (72, 8)]
 
-GAME_WON_MELODY = [
-    ("C5", 1), ("E5", 1), ("G5", 1), ("C6", 2), ("G5", 1), ("E5", 2),
-    ("F5", 1), ("A5", 1), ("C6", 1), ("F6", 2), ("C6", 1), ("A5", 2),
-    ("G5", 1), ("B5", 1), ("D6", 1), ("G6", 2), ("F6", 1), ("D6", 2),
-    ("E6", 2), ("D6", 1), ("C6", 1), ("D6", 2), ("E6", 2),
-    ("C6", 1), ("E6", 1), ("G6", 1), ("C7", 4), ("G6", 1), ("C7", 6), ("R", 2),
+GAME_WON_CHORDS = [
+    ([48, 52, 55], 8), ([45, 48, 52], 8), ([53, 57, 60], 8), ([55, 59, 62], 8),
+    ([48, 52, 55, 60], 16),
 ]
-GAME_WON_BASS = [("C3", 8), ("F3", 8), ("G3", 8), ("C3", 4), ("G2", 4), ("C3", 16)]
+GAME_WON_MELODY = [
+    (64, 4), (67, 4), (69, 6), (67, 2),
+    (64, 4), (60, 4), (65, 6), (64, 2),
+    (62, 4), (64, 2), (65, 2), (67, 8),
+    (72, 12), (None, 4),
+]
 
 
 def stomp_sound():
@@ -262,23 +207,13 @@ def flashbang_sound():
     return (bang + ringing) * envelope(len(t)) * 0.7
 
 
-GAME_OVER_MELODY = [("C5", 3), ("G4", 3), ("E4", 2), ("A4", 2), ("B4", 2), ("A4", 2), ("G#4", 2), ("A#4", 2),
-                    ("G#4", 2), ("G4", 1), ("F4", 1), ("G4", 3), ("R", 2)]
-GAME_OVER_BASS = [("C3", 8), ("F2", 8), ("C3", 6), ("G2", 3), ("C2", 2)]
+# The 'Game Over' song: slow and sad, in C minor, it lasts exactly 5 seconds
+GAME_OVER_CHORDS = [([48, 51, 55], 7), ([44, 48, 51], 7), ([41, 44, 48], 7), ([48, 51, 55], 7)]
+GAME_OVER_MELODY = [(67, 4), (63, 3), (62, 4), (60, 3), (58, 4), (56, 3), (55, 4), (None, 3)]
 
 
 def game_over_song():
-    total = np.zeros(int(5.0 * SAMPLE_RATE))
-    eighth = 5.0 / 27
-    for notes, instrument, volume in [(GAME_OVER_MELODY, pulse, 0.3), (GAME_OVER_BASS, triangle, 0.4)]:
-        start = 0
-        for note, eighths in notes:
-            duration = eighths * eighth
-            if note != "R":
-                sound = volume * instrument(frequency(note), duration * 0.95)
-                total[start:start + len(sound)] += sound
-            start += int(duration * SAMPLE_RATE)
-    return total / np.max(np.abs(total)) * 0.85
+    return calm_song(GAME_OVER_CHORDS, GAME_OVER_MELODY, 5.0, 5.0 / 28)
 
 
 def enemy_sound(base, wave, notes, duration, wobble=0.0, slide=0.0):
@@ -357,8 +292,8 @@ def main():
     for name, (base, wave, notes, duration, wobble, slide) in ENEMY_SOUNDS.items():
         write_ogg(enemy_sound(base, wave, notes, duration, wobble, slide), f"assets/sounds/{name}.ogg")
     write_ogg(game_over_song(), "assets/music/game_over.ogg")
-    write_ogg(happy_song(LEVEL_CLEARED_MELODY, LEVEL_CLEARED_BASS, 5.0), "assets/music/level_cleared.ogg")
-    write_ogg(happy_song(GAME_WON_MELODY, GAME_WON_BASS, 10.0), "assets/music/game_won.ogg")
+    write_ogg(happy_song(LEVEL_CLEARED_CHORDS, LEVEL_CLEARED_MELODY, 5.0), "assets/music/level_cleared.ogg")
+    write_ogg(happy_song(GAME_WON_CHORDS, GAME_WON_MELODY, 10.0), "assets/music/game_won.ogg")
 
 
 if __name__ == "__main__":
