@@ -800,8 +800,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 ![The tutorial level](sprites/levels/tutorial.svg)
 
-- [x] R20.1: In the tutorial level, text is displayed via a text balloon from the main character,
-  making it appear the main character is talking
+- [ ] R20.1: In both the tutorial level and the main game, text is displayed via a text balloon
+  from the main character, making it appear the main character is talking
 - [x] R20.2: At the start of the tutorial level, the main character says
   'Press [→] to move right', with the symbol of the key to move right.
   The text balloon goes away when the player pressed the key to move right
@@ -855,3 +855,14 @@ General requirements for the game.
   and 'Commit message'. Both the 'Commit' and 'Commit message' must link to the commit
 - [x] R23.5: The 'Run-time speed profile' page is updated by the CI script that builds the website
   or whenever the code changes
+
+## 24. Journey
+
+- [ ] R24.1: The game is a journey from Punizla to Vanizla on the planet Arde
+- [ ] R24.2: The player character is eager to tell about the features of its planet
+- [ ] R24.3: At the start of level 1, the character says 'Punl it is' until the player presses the right arrow key
+- [ ] R24.4: When the character passes the remains of the dam at the Punizla side of Dahl Radam, it says:
+  'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants'
+- [ ] R24.5: When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says:
+  'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans.
+  Here are its remnants'

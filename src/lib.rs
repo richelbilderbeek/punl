@@ -21,6 +21,7 @@ pub mod floating;
 pub mod game;
 pub mod game_over;
 pub mod game_won;
+pub mod journey;
 pub mod key_text;
 pub mod level;
 pub mod level_start;
@@ -58,6 +59,7 @@ impl Plugin for GamePlugin {
             .add_plugins(rain::RainPlugin)
             .add_plugins(nsana::NsanaPlugin)
             .add_plugins(tutorial::TutorialPlugin)
+            .add_plugins(journey::JourneyPlugin)
             .add_plugins((
                 menu::MenuPlugin,
                 about::AboutPlugin,
