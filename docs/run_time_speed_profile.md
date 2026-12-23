@@ -23,3 +23,14 @@ A bar above another bar is a function that the function below it calls.
 Click a bar to zoom in.
 
 [![Flame graph](profile/flame_graph.svg)](profile/flame_graph.svg)
+
+## History
+
+How long a frame takes, for the current and past commits that changed the runtime speed:
+by at least 10 percent, compared to the commit before these. The newest commit is at the top.
+
+<!-- The history starts here -->
+
+The history is added when the website is built.
+
+<!-- The history ends here -->
