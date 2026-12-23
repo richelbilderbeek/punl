@@ -30,9 +30,12 @@ OUTLINES = {
         "M11 1 C14 7 14 15 11 22 Q10 25 12 27 Q14.5 28 14 30 Q12.5 31.5 10 30.5 "
         "Q7 29 7.5 25 C5 20 3 10 11 1 Z",
         False),
-    "plant_enemy": ("#a02040", "#d04060", 16, 21.25,
-        "M2 1.5 L6 5 L3 7 Q5 10 7 10 L7 13 Q4 12 1.5 13.5 Q4 15.5 7 15 L7 20.25 L9 20.25 L9 15 "
-        "Q12 15.5 14.5 13.5 Q12 12 9 13 L9 10 Q11 10 13 7 L10 5 L14 1.5 Q8 0 2 1.5 Z",
+    # The plant_enemy: a cactus of one block wide and two blocks high, that extends upwards,
+    # with an arm at each side
+    "plant_enemy": ("#a02040", "#d04060", 16, 32,
+        "M5.5 31 L5.5 21 L4 21 Q2 21 2 19 L2 9 Q2 7 3.5 7 Q5 7 5 9 L5 17 L5.5 17 L5.5 4 "
+        "Q5.5 1 8 1 Q10.5 1 10.5 4 L10.5 19 L11 19 L11 12 Q11 10 12.5 10 Q14 10 14 12 L14 21 "
+        "Q14 23 12 23 L10.5 23 L10.5 31 Z",
         False),
 }
 

@@ -13,7 +13,7 @@ use bevy::prelude::*;
 /// The width of the `plant_enemy`, in pixels, as in its image
 pub const PLANT_WIDTH: f32 = 16.0;
 /// The height of the `plant_enemy`, in pixels, as in its image
-pub const PLANT_HEIGHT: f32 = 21.25;
+pub const PLANT_HEIGHT: f32 = 32.0;
 /// How far the plant stays in its ground block when fully out, in pixels:
 /// the image of the plant and the top of the ground block both have a margin of 1 pixel,
 /// so that the stem of the plant then touches the top of its ground block
