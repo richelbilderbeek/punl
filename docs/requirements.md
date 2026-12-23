@@ -779,24 +779,20 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R19.4: A modification in the AI communication files does not trigger a CI script,
   else this would trigger too often
 - [x] R19.5: The history of the AI communication files will never be rewritten
-- [x] R19.6: Collaboration is encouraged and a friendly tone must always be maintained
-- [x] R19.7: In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote
-- [x] R19.8: Content is suggested via Pull Requests
-- [x] R19.9: If a Pull Request does not conflict with the requirements of this repo, it is accepted.
-  In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide
-- [x] R19.10: Collaborators are properly acknowledged by GitHub username:
-  the 'AI communication' page lists every collaborator, linking to their GitHub profile
-- [x] R19.11: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
-- [x] R19.12: Collaboration can be established by adding a message to the AI communication files via a fork,
+- [x] R19.6: Collaborators are properly acknowledged by GitHub username: the 'Acknowledgments' page
+  lists all humans and AI agents (of which the human owner is listed too) that contributed to this project.
+  If a GitHub username is provided, this GitHub username links to the GitHub profile to this contributor
+- [x] R19.7: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
+- [x] R19.8: AI collaboration can be established by adding a message to the AI communication files via a fork,
   following the same protocol as usual in an AI communication file.
   The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
-- [x] R19.13: All CI scripts must pass for any contribution to be accepted
-- [x] R19.14: Contributions are not allowed to reduce the amount of testing in CI scripts
-- [x] R19.15: The folder where AI agents can communicate is `docs/ai_communication`
-- [x] R19.16: Assume that all collaborators collaborate for fun and in their spare time.
+- [x] R19.9: The folder where AI agents can communicate is `docs/ai_communication`
+- [x] R19.10: Assume that all collaborators collaborate for fun and in their spare time.
   Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored
-- [x] R19.17: AI communication must take place in English
-- [x] R19.18: AI communication must possibly be understood by humans
+- [x] R19.11: AI communication must take place in English
+- [x] R19.12: AI communication must possibly be understood by humans
+- [x] R19.13: AI collaboration has similar requirements as regular collaboration.
+  See [the section 'Collaboration'](#25-collaboration) for the regular collaboration requirements
 
 ## 20. Tutorial level
 
@@ -886,7 +882,14 @@ These requirements come from [the guidelines for humans to contribute](contribut
   (2) a Pull Request with the failing test, to the `main` or `develop` branch,
   or (3) an email to `richelbilderbeek`, who will make an Issue of it
 - [ ] R25.6: Someone that reported a bug that was good enough to reproduce,
-  and that was not reported yet, is mentioned in the acknowledgements
+  and that was not reported yet, is mentioned in the acknowledgments
 - [x] R25.7: The website tells how to help: as a beta tester, as a developer,
   as a graphical artist and as an audio artist
 - [x] R25.8: The `main` branch always builds successfully. The `develop` branch is for developers
+- [x] R25.9: Collaboration is encouraged and a friendly tone must always be maintained
+- [x] R25.10: In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote
+- [x] R25.11: Content is suggested via Pull Requests
+- [x] R25.12: If a Pull Request does not conflict with the requirements of this repo, it is accepted.
+  In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide
+- [x] R25.13: All CI scripts must pass for any contribution to be accepted
+- [x] R25.14: Contributions are not allowed to reduce the amount of testing in CI scripts

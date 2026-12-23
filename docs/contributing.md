@@ -54,7 +54,7 @@ Awesome. These are your options:
 
 If the report was good enough to reproduce the bug
 and the bug was not reported yet,
-you will be mentioned in [the acknowledgements](acknowledgements.md).
+you will be mentioned in [the acknowledgments](acknowledgments.md).
 
 ## Branching policy
 

@@ -20,6 +20,7 @@ nav = [
   { "AI communication" = "ai_communication/README.md" },
   { "Contributing" = "contributing.md" },
   { "Code of conduct" = "code_of_conduct.md" },
+  { "Acknowledgments" = "acknowledgments.md" },
 ]
 extra_css = ["stylesheets/theme.css"]
 extra_javascript = ["javascripts/goatcounter.js", "javascripts/play_online.js"]

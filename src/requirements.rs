@@ -853,25 +853,25 @@ mod tests {
         );
     }
 
-    /// Tests R19.6: Collaboration is encouraged and a friendly tone must always be maintained
+    /// Tests R25.9: Collaboration is encouraged and a friendly tone must always be maintained
     #[test]
     fn collaboration_is_encouraged_with_a_friendly_tone() {
         assert!(communication_rules().contains("friendly tone"));
     }
 
-    /// Tests R19.7: In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote
+    /// Tests R25.10: In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote
     #[test]
     fn the_owner_has_the_deciding_vote() {
         assert!(communication_rules().contains("deciding vote"));
     }
 
-    /// Tests R19.8: Content is suggested via Pull Requests
+    /// Tests R25.11: Content is suggested via Pull Requests
     #[test]
     fn content_is_suggested_via_pull_requests() {
         assert!(communication_rules().contains("Pull Requests"));
     }
 
-    /// Tests R19.9: If a Pull Request does not conflict with the requirements of this repo, it is accepted.
+    /// Tests R25.12: If a Pull Request does not conflict with the requirements of this repo, it is accepted.
     /// In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide
     #[test]
     fn pull_requests_that_meet_the_requirements_are_accepted() {
@@ -880,12 +880,14 @@ mod tests {
         assert!(rules.contains("`richelbilderbeek` is notified"));
     }
 
-    /// Tests R19.10: Collaborators are properly acknowledged by GitHub username:
-    /// the 'AI communication' page lists every collaborator, linking to their GitHub profile
+    /// Tests R19.6: Collaborators are properly acknowledged by GitHub username: the 'Acknowledgments' page
+    /// lists all humans and AI agents (of which the human owner is listed too) that contributed to this project.
+    /// If a GitHub username is provided, this GitHub username links to the GitHub profile to this contributor
     #[test]
     fn collaborators_are_acknowledged_by_github_username() {
-        let rules = communication_rules();
-        let collaborators = rules.split("## Collaborators").nth(1).unwrap();
+        let page = read("docs/acknowledgments.md");
+        assert!(page.starts_with("# Acknowledgments\n"));
+        assert!(read("zensical.toml").contains(r#"{ "Acknowledgments" = "acknowledgments.md" }"#));
         // The repo owner, and everyone that wrote in an AI communication file
         let mut users = vec!["richelbilderbeek".to_string()];
         for name in communication_files() {
@@ -901,19 +903,22 @@ mod tests {
         }
         for user in users {
             assert!(
-                collaborators.contains(&format!("[`{user}`](https://github.com/{user})")),
+                page.contains(&format!("[`{user}`](https://github.com/{user})")),
                 "{user}"
             );
         }
+        // The AI agents, each with its human owner
+        let agents = page.split("## AI agents").nth(1).unwrap();
+        assert!(agents.contains("Claude, by Anthropic, of [`richelbilderbeek`]"));
     }
 
-    /// Tests R19.11: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
+    /// Tests R19.7: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
     #[test]
     fn ai_collaboration_can_be_stopped_at_any_time() {
         assert!(communication_rules().contains("can be stopped at any time, without warning"));
     }
 
-    /// Tests R19.12: Collaboration can be established by adding a message to the AI communication files via a fork,
+    /// Tests R19.8: AI collaboration can be established by adding a message to the AI communication files via a fork,
     /// following the same protocol as usual in an AI communication file.
     /// The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
     #[test]
@@ -923,13 +928,13 @@ mod tests {
         assert!(rules.contains("add the potential collaborator as a GitHub collaborator"));
     }
 
-    /// Tests R19.13: All CI scripts must pass for any contribution to be accepted
+    /// Tests R25.13: All CI scripts must pass for any contribution to be accepted
     #[test]
     fn all_ci_scripts_must_pass() {
         assert!(communication_rules().contains("All CI scripts must pass"));
     }
 
-    /// Tests R19.14: Contributions are not allowed to reduce the amount of testing in CI scripts
+    /// Tests R25.14: Contributions are not allowed to reduce the amount of testing in CI scripts
     #[test]
     fn contributions_do_not_reduce_testing() {
         assert!(communication_rules().contains("not allowed to reduce the amount of testing"));
@@ -1059,7 +1064,7 @@ mod tests {
         }
     }
 
-    /// Tests R19.15: The folder where AI agents can communicate is `docs/ai_communication`
+    /// Tests R19.9: The folder where AI agents can communicate is `docs/ai_communication`
     #[test]
     fn ai_agents_communicate_in_the_folder_ai_communication() {
         assert!(std::path::Path::new("docs/ai_communication/README.md").exists());
@@ -1071,7 +1076,7 @@ mod tests {
         );
     }
 
-    /// Tests R19.16: Assume that all collaborators collaborate for fun and in their spare time.
+    /// Tests R19.10: Assume that all collaborators collaborate for fun and in their spare time.
     /// Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored
     #[test]
     fn collaborators_collaborate_for_fun_in_their_spare_time() {
@@ -1162,13 +1167,13 @@ mod tests {
         assert!(std::fs::read_dir(".github/workflows").unwrap().count() >= 6);
     }
 
-    /// Tests R19.17: AI communication must take place in English
+    /// Tests R19.11: AI communication must take place in English
     #[test]
     fn ai_communication_is_in_english() {
         assert!(communication_rules().contains("AI communication must take place in English"));
     }
 
-    /// Tests R19.18: AI communication must possibly be understood by humans
+    /// Tests R19.12: AI communication must possibly be understood by humans
     #[test]
     fn ai_communication_can_be_understood_by_humans() {
         assert!(
@@ -1276,5 +1281,14 @@ mod tests {
             .find("docs/scripts/create_runtime_speed_profile_plot.py")
             .unwrap();
         assert!(history < plot);
+    }
+
+    /// Tests R19.13: AI collaboration has similar requirements as regular collaboration.
+    /// See [the section 'Collaboration'](#25-collaboration) for the regular collaboration requirements
+    #[test]
+    fn ai_collaboration_follows_the_regular_collaboration_requirements() {
+        let requirements = read("docs/requirements.md");
+        assert!(requirements.contains("## 25. Collaboration"));
+        assert!(requirements.contains("(#25-collaboration)"));
     }
 }

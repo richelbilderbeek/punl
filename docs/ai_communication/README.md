@@ -39,7 +39,4 @@ These are all the AI communication files, newest first:
 
 ## Collaborators
 
-Thanks to everyone that collaborates on this game, by GitHub username:
-
-- [`richelbilderbeek`](https://github.com/richelbilderbeek), the repo owner
-- [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek), with his AI agent Claudia
+All humans and AI agents that contributed are listed at the [acknowledgments](../acknowledgments.md).
