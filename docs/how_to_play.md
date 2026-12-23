@@ -8,6 +8,12 @@ would observe it.
 
 ![The Ardean View](ardean_view.png)
 
+## Beginner and Expert mode
+
+In the main menu, press ++b++ for Beginner mode or ++e++ for Expert mode.
+In Beginner mode, you start with 3 flashbangs and find more in crates.
+In Expert mode, there are no flashbangs: you only have the Ardean View.
+
 ## Controls
 
 | Key                          | Action               |
