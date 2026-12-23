@@ -212,9 +212,9 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
   For example, a ground block with ground at its left, right and below shows only a line at its top.
   The sides of the level and what is below the level count as ground
     - [x] R9.6.1: The horizontal lines of the ground are white, its vertical lines are grey
-- [ ] R9.7: There are ground blocks and brick blocks that serve as the main blocks for the player to walk on
-    - [ ] R9.7.1: A brick block is identical to a ground block, except that it is red
-    - [ ] R9.7.2: Brick blocks are only used in levels 4 and 6, where the player enters and leaves
+- [x] R9.7: There are ground blocks and brick blocks that serve as the main blocks for the player to walk on
+    - [x] R9.7.1: A brick block is identical to a ground block, except that it is red
+    - [x] R9.7.2: Brick blocks are only used in levels 4 and 6, where the player enters and leaves
       the flat part of the mountain. These are the remnants of a dam that the citizens of each side
       tried to build, which has been knocked over: there are many bricks that the player walks over
       where the slope goes over into the flat part

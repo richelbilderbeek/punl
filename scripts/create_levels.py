@@ -43,11 +43,12 @@ HARMLESS_BOUNCER, FORWARD_BOUNCER, DOWNWARD_BOUNCER, UPWARDS_BOUNCER, AGGRESSIVE
 FLASHBANG_BLOCK_UP = 32
 BES_SALLUR = 33
 NSANA = 34
-TILE_COUNT = 34
+BRICK = 35
+TILE_COUNT = 35
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
-BRICK, HARD_BLOCK = 100, 101
+OLD_BRICK, HARD_BLOCK = 100, 101
 
 # The kind of each level, which sets the mood of its song
 LEVELS = {
@@ -105,7 +106,7 @@ class Level:
         return self.tiles[row][column]
 
     def to_tmx(self):
-        assert not any(tile in (BRICK, HARD_BLOCK) for row in self.tiles for tile in row)
+        assert not any(tile in (OLD_BRICK, HARD_BLOCK) for row in self.tiles for tile in row)
         data = ",\n".join(",".join(str(tile) for tile in row) for row in self.tiles)
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -129,7 +130,7 @@ def without_bricks_and_hard_blocks(level):
     """There are no brick blocks and no hard blocks: these become ground blocks"""
     for row in range(level.height):
         for column in range(level.width):
-            if level.get(column, row) in (BRICK, HARD_BLOCK):
+            if level.get(column, row) in (OLD_BRICK, HARD_BLOCK):
                 level.set(column, row, GROUND)
 
 
@@ -366,7 +367,30 @@ def build(number, seed=None):
     for column in range(FINISH_COLUMN, WIDTH):
         for row in range(0, tops[column]):
             level.set(column, row, FINISH)
+    add_dam_remnants(level, number, tops, steps, rng)
     return level
+
+
+# The levels where the player enters (level 4) and leaves (level 6) the flat part of the mountain
+DAM_LEVELS = [4, 6]
+
+
+def add_dam_remnants(level, number, tops, steps, rng):
+    """In the levels where the player enters and leaves the flat part of the mountain,
+    the citizens of each side tried to build a dam, that has been knocked over:
+    many of the ground blocks where the slope goes over into the flat part are bricks"""
+    if number not in DAM_LEVELS:
+        return
+    # Level 4 becomes flat after its last step, level 6 is flat before its first step
+    edge = max(steps) if number == 4 else min(steps)
+    for column in range(edge - 12, edge + 13):
+        if not 0 <= column < FINISH_COLUMN or (number == 4) != (column > WIDTH // 2):
+            continue
+        for depth in range(3):
+            row = tops[column] + depth
+            # The top of the ground is mostly bricks, deeper down fewer
+            if row < HEIGHT and level.get(column, row) == GROUND and rng.random() < 0.8 - 0.25 * depth:
+                level.set(column, row, BRICK)
 
 
 def main():

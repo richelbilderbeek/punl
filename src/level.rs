@@ -150,6 +150,7 @@ impl Tile {
         matches!(
             self,
             Tile::Ground
+                | Tile::Brick
                 | Tile::Question
                 | Tile::Finish
                 | Tile::PowerUpBlock
@@ -712,9 +713,11 @@ mod tests {
                         !level.tile(column + offset, row).is_solid(),
                         "level {number}"
                     );
-                    assert_eq!(
-                        level.tile(column + offset, row - 1),
-                        Tile::Ground,
+                    assert!(
+                        matches!(
+                            level.tile(column + offset, row - 1),
+                            Tile::Ground | Tile::Brick
+                        ),
                         "level {number}"
                     );
                     assert!(
@@ -1079,8 +1082,12 @@ mod tests {
             ] {
                 for (column, row) in level.find(tile) {
                     let (column, row) = (column as i32, row as i32);
-                    assert_eq!(level.tile(column - 1, row), Tile::Ground, "{path}");
-                    assert_eq!(level.tile(column + 1, row), Tile::Ground, "{path}");
+                    for side in [column - 1, column + 1] {
+                        assert!(
+                            matches!(level.tile(side, row), Tile::Ground | Tile::Brick),
+                            "{path}"
+                        );
+                    }
                 }
             }
         }
