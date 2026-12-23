@@ -406,8 +406,8 @@ mod tests {
     #[test]
     fn starting_a_2_player_game_has_two_players() {
         let mut app = test_app();
-        press(&mut app, KeyCode::ArrowRight);
-        press(&mut app, KeyCode::Enter);
+        press(&mut app, KeyCode::Digit2);
+        press(&mut app, KeyCode::KeyS);
         app.update();
         assert_eq!(app.world().resource::<Players>().count, 2);
     }

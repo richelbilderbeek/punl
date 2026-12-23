@@ -481,7 +481,7 @@ The rules for all screens, then the rules for each screen.
       three times as small as the font of the buttons, so that the three types of game together
       are as high as one button. The modes use the same font size.
       The chosen option of a list is shown in bold
-    - [ ] R12.4.3: At startup, the game type is 'Tutorial' and the game mode is 'Beginner'
+    - [x] R12.4.3: At startup, the game type is 'Tutorial' and the game mode is 'Beginner'
 - [x] R12.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1.
   With '2 players', it shows the sprites of both players.
   The sprites are in the center of the Ardean View, with the title above them

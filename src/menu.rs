@@ -92,7 +92,7 @@ impl Default for Menu {
     fn default() -> Self {
         Menu {
             selected_index: 0,
-            game_type: MenuItem::OnePlayer,
+            game_type: MenuItem::Tutorial,
         }
     }
 }
@@ -816,8 +816,8 @@ mod tests {
     fn the_list_of_the_types_of_game_has_one_chosen_option() {
         let mut app = test_app();
         let game_type = |app: &App| app.world().resource::<Menu>().game_type();
-        assert_eq!(game_type(&app), MenuItem::OnePlayer);
         for (key, expected) in [
+            (KeyCode::ArrowRight, MenuItem::OnePlayer),
             (KeyCode::ArrowRight, MenuItem::TwoPlayers),
             (KeyCode::ArrowRight, MenuItem::TwoPlayers),
             (KeyCode::ArrowLeft, MenuItem::OnePlayer),
@@ -860,6 +860,8 @@ mod tests {
     #[test]
     fn the_menu_shows_the_sprites_of_the_players_above_the_title() {
         let mut app = test_app();
+        assert_eq!(shown_players(&mut app), vec![1]);
+        press(&mut app, KeyCode::ArrowRight);
         assert_eq!(shown_players(&mut app), vec![1]);
         press(&mut app, KeyCode::ArrowRight);
         assert_eq!(shown_players(&mut app), vec![1, 2]);
@@ -1225,13 +1227,10 @@ mod tests {
             items.sort_by_key(|&item| item as usize);
             items
         };
-        assert_eq!(
-            bold(&mut app),
-            vec![MenuItem::Beginner, MenuItem::OnePlayer]
-        );
+        assert_eq!(bold(&mut app), vec![MenuItem::Beginner, MenuItem::Tutorial]);
         press(&mut app, KeyCode::KeyE);
-        press(&mut app, KeyCode::KeyT);
-        assert_eq!(bold(&mut app), vec![MenuItem::Expert, MenuItem::Tutorial]);
+        press(&mut app, KeyCode::Digit1);
+        assert_eq!(bold(&mut app), vec![MenuItem::Expert, MenuItem::OnePlayer]);
     }
 
     /// Tests R12.4.3: At startup, the game type is 'Tutorial' and the game mode is 'Beginner'
