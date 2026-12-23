@@ -762,8 +762,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 ## 18. Release
 
-- [x] R18.1: A CI script that builds the game for Linux, Windows and macOS
-  when a version tag is pushed, and attaches it to a GitHub release
+- [x] R18.1: A new release is created when a version tag is pushed. This version tag triggers a CI script
+  that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release
 - [x] R18.2: Releases `v0.1` to `v0.21`
 - [x] R18.3: The version of the game in `Cargo.toml` matches the latest release,
   which the release workflow checks

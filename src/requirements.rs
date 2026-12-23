@@ -397,11 +397,13 @@ mod tests {
         assert!(read(".github/workflows/deploy_website.yml").contains("create_class_diagram.py"));
     }
 
-    /// Tests R18.1: A CI script that builds the game for Linux, Windows and macOS
-    /// when a version tag is pushed
+    /// Tests R18.1: A new release is created when a version tag is pushed. This version tag triggers a CI script
+    /// that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release
     #[test]
     fn a_release_is_built_for_three_platforms() {
         let release = read(".github/workflows/release.yml");
+        assert!(release.contains("tags:\n      - \"v*\""));
+        assert!(release.contains("release"));
         for os in ["ubuntu-latest", "windows-latest", "macos-latest"] {
             assert!(release.contains(os), "{os}");
         }
