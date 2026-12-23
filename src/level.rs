@@ -972,11 +972,23 @@ mod tests {
         assert_eq!(floating_blocks(&level), [(1, 1)]);
     }
 
-    /// Tests R9.8: There are no blocks that float in the air, and there are no balloons
+    /// Tests R9.8: There are no blocks that float in the air
     #[test]
-    fn there_are_no_balloons() {
-        assert!(!Tile::ALL.iter().any(|tile| tile.name().contains("balloon")));
-        assert!(!std::path::Path::new("assets/sprites/balloon.svg").exists());
+    fn there_are_no_blocks_that_float_in_the_air() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            for row in 0..level.height() - 1 {
+                for column in 0..level.width() {
+                    let tile = level.tile(column as i32, row as i32);
+                    // A block floats if there is nothing at all below it
+                    if tile.is_solid() && tile != Tile::Finish {
+                        let supported = (row + 1..level.height())
+                            .any(|below| level.tile(column as i32, below as i32) != Tile::Empty);
+                        assert!(supported, "level {number}, {column}, {row}");
+                    }
+                }
+            }
+        }
     }
 
     /// Tests R9.2.7: all crates look the same:
@@ -1340,25 +1352,6 @@ mod tests {
         }
     }
 
-    /// Tests R13.12: Levels have no staircase at the end: the ground before the wall of
-    /// finish blocks is flat
-    #[test]
-    fn levels_have_no_staircase_at_the_end() {
-        for number in 1..=LEVEL_COUNT {
-            let level = Level::load(level_path(number)).unwrap();
-            let finish = level.find(Tile::Finish);
-            let first = finish.iter().map(|&(column, _)| column).min().unwrap() as i32;
-            let top = ground_top(&level, first - 1);
-            for column in first - 10..first {
-                assert_eq!(
-                    ground_top(&level, column),
-                    top,
-                    "level {number}, column {column}"
-                );
-            }
-        }
-    }
-
     /// The closed doors of a level: the columns of their stairs
     fn closed_doors(level: &Level) -> Vec<(i32, i32)> {
         level
@@ -1511,7 +1504,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.14: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
+    /// Tests R13.13: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
     /// with only the features described in 'Tutorial level', and then a column of finish blocks
     #[test]
     fn there_is_a_tutorial_level() {

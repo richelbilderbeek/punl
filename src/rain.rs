@@ -83,7 +83,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R13.13: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
+    /// Tests R13.12: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
     /// in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
     #[test]
     fn it_rains_on_the_slopes_of_dahl_radam() {

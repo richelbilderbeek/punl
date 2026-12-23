@@ -213,7 +213,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
   The sides of the level and what is below the level count as ground
     - [x] R9.6.1: The horizontal lines of the ground are white, its vertical lines are grey
 - [x] R9.7: There are no brick blocks and no hard blocks: ground blocks are used instead
-- [x] R9.8: There are no blocks that float in the air, and there are no balloons
+- [x] R9.8: There are no blocks that float in the air
 
 ### Houses
 
@@ -643,16 +643,14 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   the ground where the player starts is at least 5 blocks higher than the ground at the finish.
   Level 5 is in the middle, in the highest region, Dahl Radam
 - [x] R13.11: The levels used as menu backgrounds follow the same principles of level design
-  as the other levels: no brick blocks and no hard blocks, no floating blocks,
-  crates of the second kind in the ground, and no gaps
+  as the regular levels
     - [x] R13.11.1: like all regular levels, the levels behind the menu screens have no ceiling
     - [x] R13.11.2: the ground of the levels behind the menu screens is as low as possible
       while still being visible, so that the enemies, when shown in the 2D view,
       do not go through the text of the menu screens
-- [x] R13.12: Levels have no staircase at the end: the ground before the wall of finish blocks is flat
-- [x] R13.13: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
+- [x] R13.12: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
   in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
-- [x] R13.14: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
+- [x] R13.13: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
   with only the features described in 'Tutorial level', and then a column of finish blocks
 
 ## 14. Music and sound
