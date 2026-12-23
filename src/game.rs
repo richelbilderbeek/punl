@@ -2395,14 +2395,22 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
-    /// Tests R4.4: In the game, the 5 control keys are always shown, only as the images of those keys:
+    /// Tests R4.4: In the menu screens and in the game, the 5 control keys are always shown, only as the images of those keys:
     /// the 4 directional keys at the bottom left, in the shape that W, A, S and D are on a keyboard,
     /// and the jump key (the space/action button) at the bottom right,
     /// so that the keys do not overlap with the Ardean View
     #[test]
     fn the_control_keys_are_shown_in_the_bottom_corners() {
+        // In the menu screens too
+        for state in [AppState::Menu, AppState::About, AppState::Controls] {
+            let mut app = test_app();
+            go_to(&mut app, state);
+            app.update();
+            assert_eq!(count::<ControlKey>(&mut app), 5, "{state:?}");
+        }
         let mut app = play(&small_level());
         app.update();
+        assert_eq!(count::<ControlKey>(&mut app), 5);
         let arrows = app
             .world_mut()
             .query_filtered::<&Node, With<ControlKeys>>()
