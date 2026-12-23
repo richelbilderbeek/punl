@@ -113,7 +113,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::Enemy(crate::enemies::EnemyKind::Bouncer(kind)) => bouncer_svg(kind),
         Thing::Enemy(crate::enemies::EnemyKind::BalatSrar) => BALAT_SRAR_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::BesSallur) => BES_SALLUR_SVG,
-        Thing::Nsana => crate::assets::PLAYER_SVG,
+        Thing::Nsana => NSANA_SVG,
     }
 }
 
@@ -189,6 +189,8 @@ fn bouncer_svg(kind: crate::bouncing::BouncerKind) -> &'static str {
 
 /// The `balat_srar`, from which its colors are read
 const BALAT_SRAR_SVG: &str = include_str!("../assets/sprites/balat_srar.svg");
+/// The nsana, a neutral mob, from which its colors are read
+const NSANA_SVG: &str = include_str!("../assets/sprites/nsana.svg");
 /// The `bes_sallur`, from which the colors of bes sallurs are read
 const BES_SALLUR_SVG: &str = include_str!("../assets/sprites/bes_sallur.svg");
 

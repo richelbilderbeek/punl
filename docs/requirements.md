@@ -429,7 +429,7 @@ Table 1: which enemies are introduced at which level
 
 ![nsana](sprites/nsana.svg){ width="24" }
 
-- [ ] R11.18: Besides the players, there are other nsana in the game: neutral mobs,
+- [x] R11.18: Besides the players, there are other nsana in the game: neutral mobs,
   that have the same outline as the player, as the player is an nsana too, but in blues.
   Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5.
   An nsana walks to the west, and stands still where it cannot walk on

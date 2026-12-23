@@ -1,7 +1,9 @@
 //! The nsana: the people of Arde, as neutral mobs.
 //!
-//! Besides the players, there are other nsana in the game, that use the same sprite as the player,
-//! as the player is an nsana too. An nsana walks to the west.
+//! Besides the players, there are other nsana in the game, that have the same outline as the player,
+//! as the player is an nsana too, but in blues.
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/nsana.svg" alt="nsana" width="24"> An nsana walks to the west.
 //! When the player meets an nsana, they pass each other following the rules of nsana culture,
 //! as in Punizla in the book: the one traveling east walks over the one traveling west, who lies down.
 
@@ -53,7 +55,7 @@ pub fn spawn_nsana(commands: &mut Commands, assets: &GameAssets, tile_center: Ve
             Nsana::default(),
             Body::new(position, PLAYER_SIZE),
             Sprite {
-                image: assets.player_frames[0].clone(),
+                image: assets.nsana.clone(),
                 custom_size: Some(PLAYER_SIZE),
                 ..default()
             },
