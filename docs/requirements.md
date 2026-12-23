@@ -803,3 +803,12 @@ General requirements for the game.
 
 - [x] R21.1: The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode
 - [x] R21.2: The game has three types of game: 'Tutorial', '1 player' and '2 players'
+
+## 22. Tutorial Start Screen
+
+- [ ] R22.1: The 'Tutorial Start Screen' is similar to the 'Start level' screen
+- [ ] R22.2: The 'Tutorial Start Screen' shows that the tutorial level will be started
+- [ ] R22.3: The 'Tutorial Start Screen' shows that the player has infinite lives:
+  in the tutorial, a player that dies does not lose a life
+- [ ] R22.4: The 'Tutorial Start Screen' does not show the journey progress bar
+- [ ] R22.5: The 'Tutorial Start Screen' does not show new enemies introduced in the level

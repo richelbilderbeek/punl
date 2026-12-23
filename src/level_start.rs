@@ -695,4 +695,77 @@ mod tests {
         press(&mut app, KeyCode::Escape);
         assert_eq!(state(&app), AppState::Menu);
     }
+
+    /// The 'Tutorial Start Screen', after choosing 'Tutorial' and 'Start' in the main menu
+    fn tutorial_start_screen() -> App {
+        let mut app = test_app();
+        press(&mut app, KeyCode::KeyT);
+        press(&mut app, KeyCode::KeyS);
+        app.update();
+        assert_eq!(state(&app), AppState::LevelStart);
+        app
+    }
+
+    fn texts_shown(app: &mut App) -> Vec<String> {
+        app.world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, With<LevelStartText>>()
+            .iter(app.world())
+            .map(|text| text.0.clone())
+            .collect()
+    }
+
+    /// Tests R22.1: The 'Tutorial Start Screen' is similar to the 'Start level' screen
+    #[test]
+    fn the_tutorial_start_screen_is_like_the_start_level_screen() {
+        let mut app = tutorial_start_screen();
+        assert_eq!(count::<LevelStartSprite>(&mut app), 1);
+        assert!(texts_shown(&mut app).contains(&"Player 1".to_string()));
+    }
+
+    /// Tests R22.2: The 'Tutorial Start Screen' shows that the tutorial level will be started
+    #[test]
+    fn the_tutorial_start_screen_shows_the_tutorial() {
+        let mut app = tutorial_start_screen();
+        assert!(texts_shown(&mut app).contains(&"Tutorial".to_string()));
+        assert!(
+            !texts_shown(&mut app)
+                .iter()
+                .any(|text| text.starts_with("Level"))
+        );
+    }
+
+    /// Tests R22.3: The 'Tutorial Start Screen' shows that the player has infinite lives:
+    /// in the tutorial, a player that dies does not lose a life
+    #[test]
+    fn in_the_tutorial_the_player_has_infinite_lives() {
+        let mut app = tutorial_start_screen();
+        assert!(texts_shown(&mut app).contains(&"Lives: infinite".to_string()));
+        go_to(&mut app, AppState::Playing);
+        let lives = app.world().resource::<Players>().lives();
+        app.world_mut().insert_resource(crate::game::Death::new());
+        for _ in 0..500 {
+            app.update();
+            if state(&app) == AppState::LevelStart {
+                break;
+            }
+        }
+        assert_eq!(state(&app), AppState::LevelStart);
+        assert_eq!(app.world().resource::<Players>().lives(), lives);
+        assert!(texts_shown(&mut app).contains(&"Tutorial".to_string()));
+    }
+
+    /// Tests R22.4: The 'Tutorial Start Screen' does not show the journey progress bar
+    #[test]
+    fn the_tutorial_start_screen_has_no_journey() {
+        let mut app = tutorial_start_screen();
+        assert_eq!(count::<JourneyLine>(&mut app), 0);
+        assert_eq!(count::<JourneyDot>(&mut app), 0);
+    }
+
+    /// Tests R22.5: The 'Tutorial Start Screen' does not show new enemies introduced in the level
+    #[test]
+    fn the_tutorial_start_screen_shows_no_new_enemies() {
+        let mut app = tutorial_start_screen();
+        assert_eq!(count::<NewEnemy>(&mut app), 0);
+    }
 }
