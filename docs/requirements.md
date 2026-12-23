@@ -146,7 +146,7 @@ Developer mode is for the developers of the game, to test it.
   This way, the player can push a walker enemy into a lower area. A walker enemy that falls into lava dies
 - [x] R8.11: When a player finishes a level with thick skin, the player starts the next level
   with thick skin too
-- [ ] R8.12: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
+- [x] R8.12: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
   2 arms at each side
 
 ## 9. Blocks

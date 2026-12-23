@@ -378,7 +378,7 @@ mod tests {
             .single(app.world())
             .unwrap();
         assert_eq!(item.position, start);
-        set_player(&mut app, start, Vec2::ZERO);
+        set_player(&mut app, start + Vec2::new(0.0, 8.0), Vec2::ZERO);
         app.update();
         assert_eq!(count_of_flashbangs(&app), START_FLASHBANGS + 2);
         // Each level has 2 crates with a flashbang

@@ -40,17 +40,29 @@ OUTLINES = {
 }
 
 # The players, items and the tile where the player starts, which are not enemies
+# An nsana: 2 legs and 4 arms, 2 arms at each side, and a head on a neck.
+# One block wide and two blocks high
 PLAYER_OUTLINE = (
-    "M6.5 1.5 Q8 0.5 9.5 1.5 Q10.5 3 9.5 4.5 L10 5.5 L13.5 8.5 L12.5 10 L10 8.3 L10 10.5 "
-    "L11.5 15 L9 15 L8 12 L7 15 L4.5 15 L6 10.5 L6 8.3 L3.5 10 L2.5 8.5 L6 5.5 L6.5 4.5 "
-    "Q5.5 3 6.5 1.5 Z"
+    "M8 1 Q11 1 11 4.5 Q11 7.5 9 8 L9 9.5 "
+    "L10.5 10 L14.5 14.5 L13.5 15.5 L10 12 "
+    "L10 14 L14 18.5 L13 19.5 L10 16.5 "
+    "L10 20 L11.5 31 L9.5 31 L8 22 L6.5 31 L4.5 31 L6 20 "
+    "L6 16.5 L3 19.5 L2 18.5 L6 14 "
+    "L6 12 L2.5 15.5 L1.5 14.5 L5.5 10 "
+    "L7 9.5 L7 8 Q5 7.5 5 4.5 Q5 1 8 1 Z"
+)
+# The tile that marks where the player starts: the player, at half its size, in one block
+PLAYER_START_OUTLINE = re.sub(
+    r"([\d.]+) ([\d.]+)",
+    lambda match: f"{4 + float(match.group(1)) / 2:g} {float(match.group(2)) / 2:g}",
+    PLAYER_OUTLINE,
 )
 OUTLINES.update({
     # Player 1 is Yendred, in reds. Player 2 is Drabk, in greens
-    "player_1": ("#d01818", "#ff4040", 16, 16, PLAYER_OUTLINE, True),
-    "player_2": ("#108a10", "#30d030", 16, 16, PLAYER_OUTLINE, True),
+    "player_1": ("#d01818", "#ff4040", 16, 32, PLAYER_OUTLINE, True),
+    "player_2": ("#108a10", "#30d030", 16, 32, PLAYER_OUTLINE, True),
     # The tile that marks where the player starts
-    "player_start": ("#c020c0", "#ff40ff", 16, 16, PLAYER_OUTLINE, False),
+    "player_start": ("#c020c0", "#ff40ff", 16, 16, PLAYER_START_OUTLINE, False),
     # A cross: a vertical and a horizontal bar that cross in the middle
     "cross": ("#d02020", "#ff3030", 16, 16,
         "M6.5 1 L9.5 1 L10 1.5 L10 6 L14.5 6 L15 6.5 L15 9.5 L14.5 10 L10 10 L10 14.5 L9.5 15 L6.5 15 "

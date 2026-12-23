@@ -249,7 +249,11 @@ mod tests {
         let (_, _, body) = walker(app);
         set_player(
             app,
-            body.position + Vec2::new(0.0, TILE_SIZE - 2.0),
+            body.position
+                + Vec2::new(
+                    0.0,
+                    f32::midpoint(body.size.y, crate::game::PLAYER_SIZE.y) + 2.0,
+                ),
             Vec2::new(0.0, -100.0),
         );
         app.update();
@@ -263,7 +267,11 @@ mod tests {
         let side = if front { direction } else { -direction };
         set_player(
             app,
-            body.position + Vec2::new(side * (TILE_SIZE - 2.0), 4.0),
+            body.position
+                + Vec2::new(
+                    side * (TILE_SIZE - 2.0),
+                    (crate::game::PLAYER_SIZE.y - body.size.y) / 2.0,
+                ),
             Vec2::ZERO,
         );
         app.update();

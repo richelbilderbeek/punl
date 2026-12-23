@@ -38,8 +38,10 @@ pub const ACTIVATION_DISTANCE: f32 = VIEW_WIDTH;
 pub const DEATH_HEIGHT: f32 = -2.0 * TILE_SIZE;
 /// The longest time step used, in seconds, to prevent moving through walls
 pub const MAX_DELTA_SECONDS: f32 = 1.0 / 30.0;
+/// The size of a player, an nsana: 1 block wide and 2 blocks high, in pixels
+pub const PLAYER_SIZE: Vec2 = Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE);
 /// The zoom at the start: the player fills half of the height of the screen
-pub const DEFAULT_ZOOM: f32 = 2.0 * TILE_SIZE / VIEW_HEIGHT;
+pub const DEFAULT_ZOOM: f32 = 2.0 * PLAYER_SIZE.y / VIEW_HEIGHT;
 /// The zoom in debug mode, as in a famous platform game:
 /// in a 768 x 720 window, the screen is about 20 blocks wide
 pub const REGULAR_ZOOM: f32 = 20.0 * TILE_SIZE * 720.0 / 768.0 / VIEW_HEIGHT;
@@ -517,14 +519,20 @@ pub fn spawn_level(
         ))
         .id();
     for (column, row) in level.find(Tile::PlayerStart) {
+        // The feet of the player are at the bottom of its start tile
+        let start =
+            tile_center(&level, column, row) + Vec2::new(0.0, (PLAYER_SIZE.y - TILE_SIZE) / 2.0);
         let player = commands
             .spawn((
                 DespawnOnExit(state),
                 Player::default(),
                 Track::default(),
-                Body::new(tile_center(&level, column, row), Vec2::splat(TILE_SIZE)),
-                sprite_of(&assets.player_frames[0]),
-                Transform::from_translation(tile_center(&level, column, row).extend(2.0)),
+                Body::new(start, PLAYER_SIZE),
+                Sprite {
+                    custom_size: Some(PLAYER_SIZE),
+                    ..sprite_of(&assets.player_frames[0])
+                },
+                Transform::from_translation(start.extend(2.0)),
             ))
             .id();
         if flying {
@@ -1345,7 +1353,7 @@ fn zoom_for_two_d_view(
                 orthographic.scale = if two_d_view.0 || flashbang.0 || dead {
                     REGULAR_ZOOM
                 } else {
-                    DEFAULT_ZOOM * player.size.y / TILE_SIZE
+                    DEFAULT_ZOOM * player.size.y / PLAYER_SIZE.y
                 };
             }
         }
@@ -2526,7 +2534,8 @@ mod tests {
             .single(app.world())
             .unwrap();
         let mut body = player_body(&mut app);
-        body.position = walk_enemy.position + Vec2::new(0.0, 12.0);
+        body.position =
+            walk_enemy.position + Vec2::new(0.0, f32::midpoint(walk_enemy.size.y, PLAYER_SIZE.y));
         body.velocity = Vec2::new(0.0, -100.0);
         set_player_body(&mut app, body);
         app.update();
@@ -2713,7 +2722,7 @@ mod tests {
         let mut app = hit_big_player();
         assert!(!died(&app));
         assert_eq!(count::<ThickSkin>(&mut app), 0);
-        assert_eq!(player_body(&mut app).size, Vec2::splat(TILE_SIZE));
+        assert_eq!(player_body(&mut app).size, PLAYER_SIZE);
         assert!(invincible(&mut app));
         assert_eq!(count::<HitSound>(&mut app), 1);
         // Touching the enemy again while invincible does nothing

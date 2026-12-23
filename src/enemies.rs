@@ -726,7 +726,7 @@ mod tests {
         let (_, body) = enemy(&mut app);
         set_player(
             &mut app,
-            body.position + Vec2::new(12.0, 11.0),
+            body.position + Vec2::new(12.0, 19.0),
             Vec2::new(0.0, -100.0),
         );
         app.update();

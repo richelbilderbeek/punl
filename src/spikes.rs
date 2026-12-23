@@ -171,7 +171,11 @@ mod tests {
             .unwrap();
         set_player(
             &mut app,
-            walker.position + Vec2::new(-(TILE_SIZE - 2.0), 4.0),
+            walker.position
+                + Vec2::new(
+                    -(TILE_SIZE - 2.0),
+                    (crate::game::PLAYER_SIZE.y - walker.size.y) / 2.0,
+                ),
             Vec2::ZERO,
         );
         app.update();
