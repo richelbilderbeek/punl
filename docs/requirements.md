@@ -898,7 +898,7 @@ General requirements for the game.
 - [x] R24.5: When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says:
   'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans.
   Here are its remnants'
-- [ ] R24.6: During the journey, the character also tells about Arde, as in Table 2.
+- [x] R24.6: During the journey, the character also tells about Arde, as in Table 2.
   A text at the start of a level is said until the player presses the right arrow key.
   A text at a place is said while the character passes that place
 

@@ -18,17 +18,47 @@ pub enum Place {
 }
 
 /// What the main character tells about Arde during the journey: the level, where, and the text
-pub const JOURNEY_TALKS: [(usize, Place, &str); 3] = [
+pub const JOURNEY_TALKS: [(usize, Place, &str); 9] = [
     (1, Place::Start, "Punl it is"),
+    (
+        3,
+        Place::Mobs(crate::mobs::MobKind::JirriBasla),
+        "These are Jirri Basla: a crop that we grow near our cities",
+    ),
+    (
+        4,
+        Place::Start,
+        "It rains every day on the slopes of Dahl Radam",
+    ),
     (
         4,
         Place::Bricks,
         "Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants",
     ),
     (
+        5,
+        Place::Start,
+        "Dahl Radam: the highest part of Ajem Kollosh",
+    ),
+    (
+        5,
+        Place::Mobs(crate::mobs::MobKind::BarPrala),
+        "A Bar Prala: a mushroom that only grows far away from the cities",
+    ),
+    (
         6,
         Place::Bricks,
         "Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants",
+    ),
+    (
+        7,
+        Place::Mobs(crate::mobs::MobKind::JirriBasla),
+        "More Jirri Basla: Vanizla must be near",
+    ),
+    (
+        9,
+        Place::End,
+        "There is Vanizla! Our journey is almost over",
     ),
 ];
 
@@ -48,59 +78,100 @@ impl Plugin for JourneyPlugin {
     }
 }
 
+/// A talk of the main character in this level
+#[derive(Debug, Clone, PartialEq)]
+pub struct Talk {
+    pub place: Place,
+    pub text: &'static str,
+    /// Where it is told: between these x coordinates, in pixels, if not at the start.
+    /// Not a number until the level is known
+    pub from_x: f32,
+    pub to_x: f32,
+    /// Has the talk at the start ended?
+    pub done: bool,
+}
+
 /// What the main character tells in a level of the main game
 #[derive(Resource, Debug, Default)]
 pub struct JourneyProgress {
-    /// The text that the main character tells in this level
-    pub text: &'static str,
-    /// Is it told at the start of the level, until the player moves right?
-    pub at_start: bool,
-    /// Where it is told: between these x coordinates, in pixels, if not at the start:
-    /// where the bricks are. Not a number until the level is known
-    pub from_x: f32,
-    pub to_x: f32,
-    /// Is it being told now?
-    pub shown: bool,
+    /// The talks in this level
+    pub talks: Vec<Talk>,
+    /// The text that is being told now, if any
+    pub shown: Option<&'static str>,
 }
 
-/// In the main game, the main character tells about Arde: at the start of level 1,
-/// and where the remains of the dams are, in levels 4 and 6
+/// In the main game, the main character tells about Arde, as in `JOURNEY_TALKS`
 fn start_journey_talks(
     mut commands: Commands,
-    mut images: ResMut<Assets<Image>>,
     tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
     level_number: Res<crate::game::LevelNumber>,
 ) {
     commands.remove_resource::<JourneyProgress>();
-    let Some(&(number, _, text)) = JOURNEY_TALKS
-        .iter()
-        .find(|(number, _, _)| *number == level_number.0)
-    else {
-        return;
-    };
     if tutorial.is_some() {
         return;
     }
-    let at_start = number == 1;
-    if at_start {
-        crate::tutorial::spawn_text_balloon(
-            &mut commands,
-            &mut images,
-            vec![crate::key_text::Part::Text(text.to_string())],
+    let talks: Vec<Talk> = JOURNEY_TALKS
+        .iter()
+        .filter(|(number, _, _)| *number == level_number.0)
+        .map(|&(_, place, text)| Talk {
+            place,
             text,
-        );
+            from_x: f32::NAN,
+            to_x: f32::NAN,
+            done: false,
+        })
+        .collect();
+    if !talks.is_empty() {
+        commands.insert_resource(JourneyProgress { talks, shown: None });
     }
-    commands.insert_resource(JourneyProgress {
-        text,
-        at_start,
-        from_x: f32::NAN,
-        to_x: f32::NAN,
-        shown: at_start,
-    });
+}
+
+/// Where a talk at a place is told: from the left to the right of that place, in pixels
+fn place_of(
+    place: Place,
+    level: &crate::level::Level,
+    mobs: &Query<(&crate::physics::Body, &crate::mobs::Mob)>,
+) -> (f32, f32) {
+    let tile = crate::level::TILE_SIZE;
+    let columns = |kind: crate::level::Tile| -> Vec<f32> {
+        level
+            .find(kind)
+            .into_iter()
+            .map(|(column, _)| column as f32 * tile)
+            .collect()
+    };
+    let (lefts, rights): (Vec<f32>, Vec<f32>) = match place {
+        Place::Start => (vec![], vec![]),
+        Place::Bricks => {
+            let bricks = columns(crate::level::Tile::Brick);
+            (bricks.clone(), bricks.iter().map(|x| x + tile).collect())
+        }
+        Place::Mobs(kind) => mobs
+            .iter()
+            .filter(|(_, mob)| mob.0 == kind)
+            .map(|(body, _)| {
+                (
+                    body.position.x - body.size.x / 2.0 - 3.0 * tile,
+                    body.position.x + body.size.x / 2.0 + tile,
+                )
+            })
+            .unzip(),
+        Place::End => {
+            let finish = columns(crate::level::Tile::Finish)
+                .into_iter()
+                .fold(f32::INFINITY, f32::min);
+            (vec![finish - 8.0 * tile], vec![finish])
+        }
+    };
+    (
+        lefts.into_iter().fold(f32::INFINITY, f32::min),
+        rights.into_iter().fold(f32::NEG_INFINITY, f32::max),
+    )
 }
 
 /// The main character tells about Arde: at the start until the player moves right,
-/// or while it passes the remains of a dam
+/// or while it passes a place
+#[allow(clippy::too_many_arguments)]
 fn tell_about_arde(
     mut commands: Commands,
     mut images: ResMut<Assets<Image>>,
@@ -109,26 +180,30 @@ fn tell_about_arde(
     mut progress: ResMut<JourneyProgress>,
     level: Res<crate::game::CurrentLevel>,
     players: Query<&crate::physics::Body, With<crate::game::Player>>,
+    mobs: Query<(&crate::physics::Body, &crate::mobs::Mob)>,
     balloons: Query<Entity, With<crate::tutorial::TextBalloon>>,
 ) {
-    if progress.from_x.is_nan() {
-        let tile = crate::level::TILE_SIZE;
-        let bricks: Vec<f32> = level
-            .0
-            .find(crate::level::Tile::Brick)
-            .into_iter()
-            .map(|(column, _)| column as f32 * tile)
-            .collect();
-        progress.from_x = bricks.iter().copied().fold(f32::INFINITY, f32::min);
-        progress.to_x = bricks.iter().copied().fold(f32::NEG_INFINITY, f32::max) + tile;
+    let moved_right = keys.just_pressed(bindings.key(crate::controls::Action::Right));
+    let x = players.iter().map(|player| player.position.x).next();
+    for talk in &mut progress.talks {
+        if talk.from_x.is_nan() {
+            (talk.from_x, talk.to_x) = place_of(talk.place, &level.0, &mobs);
+        }
+        if talk.place == Place::Start && moved_right {
+            talk.done = true;
+        }
     }
-    let wanted = if progress.at_start {
-        progress.shown && !keys.just_pressed(bindings.key(crate::controls::Action::Right))
-    } else {
-        players
-            .iter()
-            .any(|player| (progress.from_x..progress.to_x).contains(&player.position.x))
-    };
+    let wanted = progress
+        .talks
+        .iter()
+        .find(|talk| {
+            if talk.place == Place::Start {
+                !talk.done
+            } else {
+                x.is_some_and(|x| (talk.from_x..talk.to_x).contains(&x))
+            }
+        })
+        .map(|talk| talk.text);
     if wanted == progress.shown {
         return;
     }
@@ -136,8 +211,7 @@ fn tell_about_arde(
     balloons
         .iter()
         .for_each(|balloon| commands.entity(balloon).despawn());
-    if wanted {
-        let text = progress.text;
+    if let Some(text) = wanted {
         crate::tutorial::spawn_text_balloon(
             &mut commands,
             &mut images,
@@ -237,6 +311,9 @@ mod tests {
     fn at_the_dam_of_the_punizlans_the_main_character_tells_about_it() {
         let (first, last) = brick_columns(4);
         let mut app = start_level(4);
+        // After the talk at the start of the level
+        press(&mut app, KeyCode::ArrowRight);
+        app.update();
         put_player_at_column(&mut app, first - 20);
         assert_eq!(balloon_text(&mut app), None);
         put_player_at_column(&mut app, usize::midpoint(first, last));
