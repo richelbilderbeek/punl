@@ -161,9 +161,13 @@ pub struct LevelText;
 #[derive(Component)]
 pub struct LivesDisplay;
 
-/// The control keys, at the bottom right of the game screen
+/// The directional control keys, at the bottom left of the game screen
 #[derive(Component)]
 pub struct ControlKeys;
+
+/// The jump key, at the bottom right of the game screen
+#[derive(Component)]
+pub struct JumpKey;
 
 /// The image of a control key, for an action
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
@@ -2330,22 +2334,30 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
-    /// Tests R4.4: In the game, the 5 control keys are shown at the bottom right, only as the images of
-    /// those keys: the 4 directional keys in the shape that W, A, S and D are on a keyboard,
-    /// above the jump key, with some vertical space between these, so that the keys do not overlap with the Ardean View
+    /// Tests R4.4: In the game, the 5 control keys are always shown, only as the images of those keys:
+    /// the 4 directional keys at the bottom left, in the shape that W, A, S and D are on a keyboard,
+    /// and the jump key (the space/action button) at the bottom right,
+    /// so that the keys do not overlap with the Ardean View
     #[test]
-    fn the_control_keys_are_shown_at_the_bottom_right() {
+    fn the_control_keys_are_shown_in_the_bottom_corners() {
         let mut app = play(&small_level());
         app.update();
-        let display = app
+        let arrows = app
             .world_mut()
             .query_filtered::<&Node, With<ControlKeys>>()
             .single(app.world())
             .unwrap()
             .clone();
-        assert_ne!(display.bottom, Val::Auto);
-        assert_ne!(display.right, Val::Auto);
-        // Each key at its place: (column, row), with the up key above the down key
+        assert_ne!(arrows.bottom, Val::Auto);
+        assert_ne!(arrows.left, Val::Auto);
+        let jump = app
+            .world_mut()
+            .query_filtered::<&Node, With<JumpKey>>()
+            .single(app.world())
+            .unwrap()
+            .clone();
+        assert_ne!(jump.bottom, Val::Auto);
+        assert_ne!(jump.right, Val::Auto);
         let mut keys: Vec<(crate::controls::Action, Node)> = app
             .world_mut()
             .query::<(&ControlKey, &Node)>()
@@ -2361,12 +2373,11 @@ mod tests {
             };
             (left, top)
         };
-        let (left, right, up, down, jump) = (
+        let (left, right, up, down) = (
             place(Action::Left),
             place(Action::Right),
             place(Action::Up),
             place(Action::Down),
-            place(Action::Jump),
         );
         // A, S and D in a row, W above S
         assert_eq!(left.1, down.1);
@@ -2374,14 +2385,40 @@ mod tests {
         assert!(left.0 < down.0 && down.0 < right.0);
         assert_eq!(up.0, down.0);
         assert!(up.1 < down.1);
-        // The jump key below these, with some vertical space between these
-        assert!(jump.1 >= down.1 + CONTROL_KEY_ROOM + 4.0);
-        assert!(jump.0 >= left.0 && jump.0 <= right.0);
-        // Outside of the Ardean View: right of its circle, in the bottom-right corner of the screen
-        let Val::Px(width) = display.width else {
+        let Val::Px(width) = arrows.width else {
             panic!("The width of the control keys is in pixels");
         };
         assert!(width <= 3.0 * CONTROL_KEY_ROOM);
+    }
+
+    /// Tests R4.5: The controls provide for the game being played on either a regular desktop and a tablet:
+    /// the symbols of the control keys can be pressed/clicked at all times
+    /// and do exactly the same as pressing these keys on a keyboard
+    #[test]
+    fn pressing_the_symbol_of_a_control_key_presses_that_key() {
+        let mut app = play(&small_level());
+        app.update();
+        let right = app
+            .world_mut()
+            .query::<(Entity, &ControlKey)>()
+            .iter(app.world())
+            .find(|(_, key)| key.0 == Action::Right)
+            .unwrap()
+            .0;
+        let start = player_body(&mut app).position.x;
+        app.world_mut()
+            .entity_mut(right)
+            .insert(Interaction::Pressed);
+        for _ in 0..20 {
+            app.update();
+        }
+        let keys = app.world().resource::<ButtonInput<KeyCode>>();
+        assert!(keys.pressed(KeyCode::ArrowRight));
+        assert!(player_body(&mut app).position.x > start + 8.0);
+        app.world_mut().entity_mut(right).insert(Interaction::None);
+        app.update();
+        let keys = app.world().resource::<ButtonInput<KeyCode>>();
+        assert!(!keys.pressed(KeyCode::ArrowRight));
     }
 
     /// Tests R12.14: In Beginner mode, the number of flashbangs of the player is shown in the same corner

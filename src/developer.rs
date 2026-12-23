@@ -273,4 +273,20 @@ mod tests {
         press(&mut app, KeyCode::F1);
         assert_eq!(*app.world().resource::<TwoDView>(), TwoDView(true));
     }
+
+    /// Tests R5.9: Developer mode can only be triggered by users that have a keyboard
+    #[test]
+    fn developer_mode_needs_a_keyboard() {
+        // The keys that can be pressed on the screen are the control keys, of which none is a letter
+        let bindings = crate::controls::KeyBindings::default();
+        for action in crate::controls::Action::ALL {
+            let key = bindings.key(action);
+            assert!(!format!("{key:?}").starts_with("Key"), "{key:?}");
+        }
+        assert!(
+            DEVELOPER_CODE
+                .chars()
+                .all(|letter| letter.is_ascii_lowercase())
+        );
+    }
 }

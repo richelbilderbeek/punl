@@ -1071,4 +1071,12 @@ mod tests {
         assert!(rules.contains("collaborate for fun and in their spare time"));
         assert!(rules.contains("Requests to hurry up are pointed to this rule in a friendly way"));
     }
+
+    /// Tests R2.10: The game can be played on a regular desktop and a tablet
+    #[test]
+    fn the_game_can_be_played_on_a_desktop_and_a_tablet() {
+        // On a desktop with the keyboard, on a tablet with the control keys on the screen
+        assert!(read("src/game.rs").contains("fn press_control_keys("));
+        assert!(read("docs/requirements.md").contains("R4.5: The controls provide for the game"));
+    }
 }

@@ -38,6 +38,7 @@ The requirements of these requirements.
   third dimension that keeps (e.g. floating) blocks in place
 - [x] R2.8: The cross is spelled 'cross', without a capital, as it is not a name
 - [x] R2.9: A block that holds an item is a crate: it is never called a power-up block
+- [ ] R2.10: The game can be played on a regular desktop and a tablet
 
 ## 3. Technical
 
@@ -64,9 +65,13 @@ Requirements about the code of the game.
 - [x] R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
   and on the website
-- [x] R4.4: In the game, the 5 control keys are shown at the bottom right, only as the images of
-  those keys: the 4 directional keys in the shape that W, A, S and D are on a keyboard,
-  above the jump key, with some vertical space between these, so that the keys do not overlap with the Ardean View
+- [ ] R4.4: In the game, the 5 control keys are always shown, only as the images of those keys:
+  the 4 directional keys at the bottom left, in the shape that W, A, S and D are on a keyboard,
+  and the jump key (the space/action button) at the bottom right,
+  so that the keys do not overlap with the Ardean View
+- [ ] R4.5: The controls provide for the game being played on either a regular desktop and a tablet:
+  the symbols of the control keys can be pressed/clicked at all times
+  and do exactly the same as pressing these keys on a keyboard
 
 ## 5. Developer mode
 
@@ -86,6 +91,7 @@ Developer mode is for the developers of the game, to test it.
 - [x] R5.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
 - [x] R5.7: F5 gives the player an extra life
 - [x] R5.8: F6 gives the player an extra flashbang
+- [ ] R5.9: Developer mode can only be triggered by users that have a keyboard
 
 ## 6. Ardean View
 
