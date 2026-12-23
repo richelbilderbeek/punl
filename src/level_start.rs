@@ -609,6 +609,59 @@ mod tests {
         assert_eq!(svg.matches("class=\"city\"").count(), 2);
     }
 
+    /// Tests R12.14.7: the simplified view of the world of Arde names the ocean, 'Fiddib Har',
+    /// and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest
+    /// of the continent
+    #[test]
+    fn the_world_of_arde_shows_the_ocean_and_the_plateau() {
+        let mut app = test_app();
+        press(&mut app, KeyCode::Enter);
+        app.update();
+        let names: Vec<String> = app
+            .world_mut()
+            .query_filtered::<&OutlinedText, With<WorldName>>()
+            .iter(app.world())
+            .map(|text| text.0.clone())
+            .collect();
+        assert!(names.contains(&"Fiddib Har".to_string()), "{names:?}");
+        assert!(names.contains(&"Dahl Radam".to_string()), "{names:?}");
+        // The top of the continent, from west to east: the highest is in its middle third
+        let svg = std::fs::read_to_string("assets/sprites/arde.svg").unwrap();
+        let continent = svg
+            .lines()
+            .find(|line| line.contains("class=\"continent\""))
+            .unwrap();
+        let path = continent
+            .split(" d=\"")
+            .nth(1)
+            .unwrap()
+            .split('"')
+            .next()
+            .unwrap();
+        let points: Vec<(f32, f32)> = path
+            .split(['M', 'L', 'Z'])
+            .filter_map(|point| {
+                let (x, y) = point.trim().split_once(',')?;
+                Some((x.parse().unwrap(), y.parse().unwrap()))
+            })
+            .collect();
+        let top: Vec<(f32, f32)> = points
+            .iter()
+            .take_while(|(x, _)| *x < 740.0)
+            .copied()
+            .collect();
+        let highest = |from: f32, to: f32| {
+            top.iter()
+                .filter(|(x, _)| (from..to).contains(x))
+                .map(|(_, y)| *y)
+                .fold(f32::INFINITY, f32::min)
+        };
+        // In an image, a higher place has a lower y
+        let middle = highest(300.0, 500.0);
+        assert!(middle + 20.0 < highest(60.0, 250.0), "{path}");
+        assert!(middle + 20.0 < highest(550.0, 740.0), "{path}");
+    }
+
     #[test]
     fn escape_goes_back_to_the_menu() {
         let mut app = test_app();

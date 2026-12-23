@@ -1364,7 +1364,10 @@ mod tests {
         for (index, pair) in points.windows(2).enumerate() {
             let ((x1, y1), (x2, y2)) = (pair[0], pair[1]);
             assert!(x2 > x1, "{path}");
-            assert!(((y2 - y1).abs() - (x2 - x1)).abs() < 0.1, "45 degrees: {path}");
+            assert!(
+                ((y2 - y1).abs() - (x2 - x1)).abs() < 0.1,
+                "45 degrees: {path}"
+            );
             if index % 2 == 0 {
                 assert!(y2 > y1, "a tread goes down-right: {path}");
             } else {
