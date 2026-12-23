@@ -266,6 +266,24 @@ fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindi
     ));
 }
 
+/// A control key that is active, as it is pressed on the keyboard or clicked, is highlighted
+fn highlight_active_keys(
+    keys: Res<ButtonInput<KeyCode>>,
+    bindings: Res<KeyBindings>,
+    mut control_keys: Query<(&ControlKey, &mut ImageNode)>,
+) {
+    for (control_key, mut image) in &mut control_keys {
+        let color = if keys.pressed(bindings.key(control_key.0)) {
+            ACTIVE_KEY_COLOR
+        } else {
+            Color::WHITE
+        };
+        if image.color != color {
+            image.color = color;
+        }
+    }
+}
+
 /// Pressing the image of a control key, with a mouse or on a touch screen,
 /// does the same as pressing that key on a keyboard
 fn press_control_keys(
@@ -480,6 +498,10 @@ impl Plugin for GamePlayPlugin {
                 press_control_keys
                     .after(bevy::input::InputSystems)
                     .run_if(in_state(AppState::Playing)),
+            )
+            .add_systems(
+                Update,
+                highlight_active_keys.run_if(in_state(AppState::Playing)),
             )
             .add_systems(
                 Update,
