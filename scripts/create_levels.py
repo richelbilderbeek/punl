@@ -262,18 +262,18 @@ def build(number, seed=None):
         level.set(column + 1, top, PIT_EDGE)
         level.set(column, top + 1, BES_SALLUR)
         take(column - 2, column + 2)
-    # Lower areas: with lava, or holding water and a balat_srar. A lower area of 3 blocks wide
-    # can hold two balat_srars
+    # Lower areas: with lava, or holding water and a balat_srar
     areas = []
     balat_srars = wanted[BALAT_SRAR]
+    # A balat_srar is two blocks wide: one fits in a lower area of 3 blocks wide
     while balat_srars > 0:
-        areas.append((WATER, min(2, balat_srars)))
-        balat_srars -= 2
+        areas.append((WATER, 1))
+        balat_srars -= 1
     # Every level has lower areas with lava
     areas += [(LAVA, 0)] * max(3, 6 - len(areas))
     rng.shuffle(areas)
     for kind, count in areas:
-        width = 3 if count == 2 else rng.choice([2, 3])
+        width = 3 if count > 0 else rng.choice([2, 3])
         candidates = places(width, 2)
         if kind == WATER:
             # Room for three blocks of water, with ground below it
@@ -292,9 +292,9 @@ def build(number, seed=None):
         # The ground blocks at its edges
         level.set(column - 1, top, PIT_EDGE)
         level.set(column + width, top, PIT_EDGE)
-        for index in range(count):
-            # A balat_srar lies on the bottom of the water
-            level.set(column + 2 * index, top + 2, BALAT_SRAR)
+        for _ in range(count):
+            # A balat_srar lies on the bottom of the water, on two blocks
+            level.set(column, top + 2, BALAT_SRAR)
         take(column - 2, column + width + 1)
     # Crates in the ground, spread over the level: the only crates
     # Each level provides 2 flashbangs

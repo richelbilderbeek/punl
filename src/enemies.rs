@@ -259,13 +259,13 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
 }
 
 /// The size of an enemy: one block, apart from the `bes_sallur`,
-/// which has a head of one block and a body of five blocks
+/// which has a head of one block and a body of five blocks, and the `balat_srar`, two blocks wide
 #[must_use]
 pub fn size(enemy: &Enemy) -> Vec2 {
-    if enemy.kind == EnemyKind::BesSallur {
-        Vec2::new(TILE_SIZE, BES_SALLUR_LENGTH)
-    } else {
-        Vec2::splat(TILE_SIZE)
+    match enemy.kind {
+        EnemyKind::BesSallur => Vec2::new(TILE_SIZE, BES_SALLUR_LENGTH),
+        EnemyKind::BalatSrar => Vec2::new(2.0 * TILE_SIZE, TILE_SIZE),
+        _ => Vec2::splat(TILE_SIZE),
     }
 }
 
@@ -290,13 +290,16 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
                 .find(kind.tile())
                 .into_iter()
                 .map(move |(column, row)| {
-                    // A bes_sallur stands upright in its pit, with its head at its tile
-                    let below = if kind == EnemyKind::BesSallur {
-                        (BES_SALLUR_LENGTH - TILE_SIZE) / 2.0
-                    } else {
-                        0.0
+                    // A bes_sallur stands upright in its pit, with its head at its tile.
+                    // A balat_srar lies on its tile and the one at its right
+                    let offset = match kind {
+                        EnemyKind::BesSallur => {
+                            Vec2::new(0.0, -(BES_SALLUR_LENGTH - TILE_SIZE) / 2.0)
+                        }
+                        EnemyKind::BalatSrar => Vec2::new(TILE_SIZE / 2.0, 0.0),
+                        _ => Vec2::ZERO,
                     };
-                    (kind, tile_center(level, column, row) - Vec2::Y * below)
+                    (kind, tile_center(level, column, row) + offset)
                 })
         })
         .collect()
