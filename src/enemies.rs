@@ -20,7 +20,7 @@
 //! | 1 | [Harmless walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg" alt="harmless_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg) |
 //! | 2 | [Plant enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) |
 //! | 3 | [Harmless floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg" alt="harmless_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg) |
-//! | 4 | [Forward walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg" alt="forward_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) |
+//! | 4 | [Forward walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg), [Bes sallur](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bes_sallur.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg" alt="forward_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bes_sallur.svg" alt="bes_sallur" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bes_sallur.svg) |
 //! | 5 | [Balat srar](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg), [Harmless bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg) |
 //! | 6 | [Forward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg), [Forward bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg" alt="forward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg) |
 //! | 7 | [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg), [Downward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg), [Downward bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg" alt="downward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg) |
@@ -35,7 +35,7 @@ use crate::game::{
     ACTIVATION_DISTANCE, CurrentLevel, Hurt, MAX_DELTA_SECONDS, Player, StompSound, play_sound,
 };
 use crate::level::{Level, TILE_SIZE, Tile};
-use crate::physics::{BOUNCE_SPEED, Body, Contact, step, tile_center};
+use crate::physics::{BOUNCE_SPEED, Body, Contact, contact, step, tile_center};
 use crate::walkers::WalkerKind;
 use bevy::prelude::*;
 
@@ -47,10 +47,12 @@ pub enum EnemyKind {
     /// A bouncing enemy, of a type
     Bouncer(BouncerKind),
     BalatSrar,
+    /// A snake that lurks in a pit on Dahl Radam
+    BesSallur,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 11] = [
+    pub const ALL: [EnemyKind; 12] = [
         EnemyKind::Floater(FloaterKind::Harmless),
         EnemyKind::Floater(FloaterKind::Forward),
         EnemyKind::Floater(FloaterKind::Downward),
@@ -62,6 +64,7 @@ impl EnemyKind {
         EnemyKind::Bouncer(BouncerKind::Upwards),
         EnemyKind::Bouncer(BouncerKind::Aggressive),
         EnemyKind::BalatSrar,
+        EnemyKind::BesSallur,
     ];
 
     /// The tile that marks where an enemy of this kind starts
@@ -71,6 +74,7 @@ impl EnemyKind {
             EnemyKind::Floater(kind) => kind.tile(),
             EnemyKind::Bouncer(kind) => kind.tile(),
             EnemyKind::BalatSrar => Tile::BalatSrar,
+            EnemyKind::BesSallur => Tile::BesSallur,
         }
     }
 
@@ -81,13 +85,14 @@ impl EnemyKind {
             EnemyKind::Floater(kind) => kind.name(),
             EnemyKind::Bouncer(kind) => kind.name(),
             EnemyKind::BalatSrar => "balat_srar",
+            EnemyKind::BesSallur => "bes_sallur",
         }
     }
 
     /// Can this kind of enemy be jumped on?
     #[must_use]
     pub fn can_be_jumped_on(self) -> bool {
-        self != EnemyKind::BalatSrar
+        self != EnemyKind::BesSallur
     }
 }
 
@@ -249,14 +254,31 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
         (EnemyKind::Floater(kind), _) => assets.floaters[kind as usize].clone(),
         (EnemyKind::Bouncer(kind), _) => assets.bouncers[kind as usize].clone(),
         (EnemyKind::BalatSrar, _) => assets.balat_srar.clone(),
+        (EnemyKind::BesSallur, _) => assets.bes_sallur.clone(),
     }
 }
 
-/// The size of an enemy: one block
+/// The size of an enemy: one block, apart from the `bes_sallur`,
+/// which has a head of one block and a body of five blocks
 #[must_use]
-pub fn size(_enemy: &Enemy) -> Vec2 {
-    Vec2::splat(TILE_SIZE)
+pub fn size(enemy: &Enemy) -> Vec2 {
+    if enemy.kind == EnemyKind::BesSallur {
+        Vec2::new(TILE_SIZE, BES_SALLUR_LENGTH)
+    } else {
+        Vec2::splat(TILE_SIZE)
+    }
 }
+
+/// The length of a `bes_sallur`, in pixels
+pub const BES_SALLUR_LENGTH: f32 = 6.0 * TILE_SIZE;
+/// How far a `bes_sallur` strikes up, out of its pit, in pixels, and how fast it moves,
+/// in pixels per second, when striking and when going back
+pub const BES_SALLUR_STRIKE: f32 = 3.0 * TILE_SIZE;
+pub const BES_SALLUR_STRIKE_SPEED: f32 = 240.0;
+pub const BES_SALLUR_BACK_SPEED: f32 = 48.0;
+/// How close, horizontally, the player comes to the pit of a `bes_sallur` before it strikes,
+/// in pixels: within 2 blocks of its pit
+pub const BES_SALLUR_REACH: f32 = 2.5 * TILE_SIZE;
 
 /// The enemies of a level, with where they start
 #[must_use]
@@ -267,18 +289,26 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
             level
                 .find(kind.tile())
                 .into_iter()
-                .map(move |(column, row)| (kind, tile_center(level, column, row)))
+                .map(move |(column, row)| {
+                    // A bes_sallur stands upright in its pit, with its head at its tile
+                    let below = if kind == EnemyKind::BesSallur {
+                        (BES_SALLUR_LENGTH - TILE_SIZE) / 2.0
+                    } else {
+                        0.0
+                    };
+                    (kind, tile_center(level, column, row) - Vec2::Y * below)
+                })
         })
         .collect()
 }
 
 /// The names of the types of enemies that each level introduces: level 1 introduces the first,
-/// level 2 the second, and so on. Levels 5 to 9 introduce more than one
+/// level 2 the second, and so on. Levels 4 to 9 introduce more than one
 pub const INTRODUCED_ENEMIES: [&[&str]; 9] = [
     &["harmless_walker"],
     &["plant_enemy"],
     &["harmless_floater"],
-    &["forward_walker"],
+    &["forward_walker", "bes_sallur"],
     &["balat_srar", "harmless_bouncer"],
     &["forward_floater", "forward_bouncer"],
     &["horizontal_walker", "downward_floater", "downward_bouncer"],
@@ -413,6 +443,16 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         } else {
             enemy.seconds = 0.0;
         }
+    } else if enemy.kind == EnemyKind::BesSallur {
+        // It strikes up out of its pit when the player comes near, else it goes back down
+        let near = (player.position.x - enemy.start.x).abs() <= BES_SALLUR_REACH;
+        let (target, speed) = if near {
+            (enemy.start.y + BES_SALLUR_STRIKE, BES_SALLUR_STRIKE_SPEED)
+        } else {
+            (enemy.start.y, BES_SALLUR_BACK_SPEED)
+        };
+        let step = speed * seconds;
+        body.position.y += (target - body.position.y).clamp(-step, step);
     }
     // A balat_srar lies still on the bottom of the water
 }
@@ -438,6 +478,8 @@ fn enemy_contacts(
                 crate::floating::floater_contact(kind, &player, body, enemy.direction > 0.0)
             } else if let EnemyKind::Bouncer(kind) = enemy.kind {
                 crate::bouncing::bouncer_contact(kind, &player, body, enemy.direction > 0.0)
+            } else if enemy.kind == EnemyKind::BesSallur {
+                contact(&player, body)
             } else {
                 // A balat_srar is a neutral mob: touching it does nothing
                 Contact::None

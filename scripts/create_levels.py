@@ -41,7 +41,8 @@ CLOSED_DOOR_STAIRS, CLOSED_DOOR = 25, 26
 HARMLESS_BOUNCER, FORWARD_BOUNCER, DOWNWARD_BOUNCER, UPWARDS_BOUNCER, AGGRESSIVE_BOUNCER = (
     27, 28, 29, 30, 31)
 FLASHBANG_BLOCK_UP = 32
-TILE_COUNT = 32
+BES_SALLUR = 33
+TILE_COUNT = 33
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -59,11 +60,12 @@ LEVELS = {
     9: ("overground", WIDTH),
 }
 
-# The types of enemies that each level introduces: levels 1 to 4 introduce one,
-# levels 5 and 6 introduce two, levels 7 to 9 introduce three:
-# a walker enemy, a floating enemy and a bouncing enemy
+# The types of enemies that each level introduces: levels 1 to 3 introduce one,
+# levels 4 to 6 introduce two, levels 7 to 9 introduce three:
+# a walker enemy, a floating enemy and a bouncing enemy.
+# Level 4, the first on Dahl Radam, introduces the bes_sallur
 NEW_ENEMIES = [
-    [WALK_ENEMY], [PLANT_ENEMY], [HARMLESS_FLOATER], [FORWARD_WALKER],
+    [WALK_ENEMY], [PLANT_ENEMY], [HARMLESS_FLOATER], [FORWARD_WALKER, BES_SALLUR],
     [BALAT_SRAR, HARMLESS_BOUNCER], [FORWARD_FLOATER, FORWARD_BOUNCER],
     [HORIZONTAL_WALKER, DOWNWARD_FLOATER, DOWNWARD_BOUNCER],
     [UPWARDS_WALKER, UPWARDS_FLOATER, UPWARDS_BOUNCER],
@@ -126,6 +128,13 @@ def without_bricks_and_hard_blocks(level):
                 level.set(column, row, GROUND)
 
 
+# The levels on Dahl Radam, which each have pits in which a bes_sallur lurks, and how many
+DAHL_RADAM = [4, 5, 6]
+BES_SALLURS = 2
+# The depth of the pit of a bes_sallur, in blocks
+BES_SALLUR_PIT_DEPTH = 7
+
+
 def number_of_enemies(number):
     """Level 1 has 6 enemies, and every next level has 1 more"""
     return 6 + (number - 1)
@@ -166,6 +175,8 @@ def wanted_enemies(number, rng):
     There are never more walkers or floating enemies than fit in a level"""
     total = number_of_enemies(number)
     wanted = {kind: 0 for kind in ENEMY_ORDER}
+    # The bes_sallurs only lurk on Dahl Radam, in a fixed number of pits
+    wanted[BES_SALLUR] = BES_SALLURS if number in DAHL_RADAM else 0
 
     def room(kind):
         group = group_of(kind)
@@ -177,9 +188,10 @@ def wanted_enemies(number, rng):
         kind = rng.choice([kind for kind in kinds if room(kind)])
         wanted[kind] += 1
 
-    new = NEW_ENEMIES[number - 1]
-    known = [kind for kinds in NEW_ENEMIES[:number - 1] for kind in kinds]
-    for _ in range(total if not known else -(-total // 4)):
+    new = [kind for kind in NEW_ENEMIES[number - 1] if kind != BES_SALLUR]
+    known = [kind for kinds in NEW_ENEMIES[:number - 1] for kind in kinds if kind != BES_SALLUR]
+    new_bes_sallurs = wanted[BES_SALLUR] if BES_SALLUR in NEW_ENEMIES[number - 1] else 0
+    for _ in range(total if not known else max(1, -(-total // 4) - new_bes_sallurs)):
         # Each new type equally often
         add([min(new, key=lambda kind: wanted[kind])])
     while sum(wanted.values()) < total:
@@ -236,6 +248,20 @@ def build(number):
         used.update(range(first, last + 1))
 
     wanted = wanted_enemies(number, rng)
+    # First, as these need high ground: on Dahl Radam: pits, of one block wide, in which a bes_sallur lurks, upright,
+    # with its head one block below the ground
+    for _ in range(wanted[BES_SALLUR]):
+        candidates = [column for column in places(1, 2)
+                      if tops[column] + BES_SALLUR_PIT_DEPTH < HEIGHT]
+        assert candidates, f"No room for the pit of a bes_sallur in level {number}"
+        column = rng.choice(candidates)
+        top = tops[column]
+        for depth in range(BES_SALLUR_PIT_DEPTH):
+            level.set(column, top + depth, EMPTY)
+        level.set(column - 1, top, PIT_EDGE)
+        level.set(column + 1, top, PIT_EDGE)
+        level.set(column, top + 1, BES_SALLUR)
+        take(column - 2, column + 2)
     # Lower areas: with lava, or holding water and a balat_srar. A lower area of 3 blocks wide
     # can hold two balat_srars
     areas = []

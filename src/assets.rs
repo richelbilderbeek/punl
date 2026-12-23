@@ -26,6 +26,7 @@ pub struct GameAssets {
     /// The bouncing enemies, in the order of `BouncerKind::ALL`
     pub bouncers: Vec<Handle<Image>>,
     pub balat_srar: Handle<Image>,
+    pub bes_sallur: Handle<Image>,
     /// What enemies throw
     /// The sad music on the 'Game Over' screen
     pub game_over_music: Handle<AudioSource>,
@@ -227,6 +228,7 @@ pub fn load_assets(
             .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))
             .collect(),
         balat_srar: asset_server.load("sprites/balat_srar.svg"),
+        bes_sallur: asset_server.load("sprites/bes_sallur.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
         player_2_frames: track_frames(2, &mut images),

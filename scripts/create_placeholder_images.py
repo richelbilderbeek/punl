@@ -138,6 +138,8 @@ TILES.extend(
 TILES.append(
     ("flashbang_block_up", "#b08800",
      f'<path class="horizontal" stroke="#b08800" stroke-linecap="butt" d="{QUESTION_UP_HORIZONTAL}"/>'))
+# Where a bes_sallur lurks, with its head, in its pit
+TILES.append(("bes_sallur", OUTLINES["bes_sallur"][0], tile_shapes("bes_sallur")))
 
 
 # In level design, with Tiled, tiles show what they will be in the game:

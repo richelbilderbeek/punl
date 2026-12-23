@@ -70,11 +70,13 @@ pub enum Tile {
     AggressiveBouncer,
     /// A crate in the ground with a flashbang, triggered by pressing Down on it
     FlashbangBlockUp,
+    /// Where a `bes_sallur` lurks, with its head, in its pit
+    BesSallur,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 33] = [
+    pub const ALL: [Tile; 34] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -108,6 +110,7 @@ impl Tile {
         Tile::UpwardsBouncer,
         Tile::AggressiveBouncer,
         Tile::FlashbangBlockUp,
+        Tile::BesSallur,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -191,6 +194,7 @@ impl Tile {
             Tile::UpwardsBouncer => "upwards_bouncer",
             Tile::AggressiveBouncer => "aggressive_bouncer",
             Tile::FlashbangBlockUp => "flashbang_block_up",
+            Tile::BesSallur => "bes_sallur",
         }
     }
 }
@@ -425,7 +429,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 33);
+        assert_eq!(Tile::ALL.len(), 34);
     }
 
     #[test]

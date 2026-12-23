@@ -110,6 +110,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::Enemy(crate::enemies::EnemyKind::Floater(kind)) => floater_svg(kind),
         Thing::Enemy(crate::enemies::EnemyKind::Bouncer(kind)) => bouncer_svg(kind),
         Thing::Enemy(crate::enemies::EnemyKind::BalatSrar) => BALAT_SRAR_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::BesSallur) => BES_SALLUR_SVG,
     }
 }
 
@@ -185,6 +186,8 @@ fn bouncer_svg(kind: crate::bouncing::BouncerKind) -> &'static str {
 
 /// The `balat_srar`, from which its colors are read
 const BALAT_SRAR_SVG: &str = include_str!("../assets/sprites/balat_srar.svg");
+/// The `bes_sallur`, from which the colors of bes sallurs are read
+const BES_SALLUR_SVG: &str = include_str!("../assets/sprites/bes_sallur.svg");
 
 /// The `plant_enemy`, from which the colors of plants are read
 const PLANT_ENEMY_SVG: &str = include_str!("../assets/sprites/plant_enemy.svg");

@@ -78,6 +78,7 @@ The music of earlier versions of the game. 'Until' is the date that a song was c
 | `aggressive_floater` | <audio controls preload="none" src="sounds/aggressive_floater.ogg"></audio> |
 | `aggressive_walker` | <audio controls preload="none" src="sounds/aggressive_walker.ogg"></audio> |
 | `balat_srar` | <audio controls preload="none" src="sounds/balat_srar.ogg"></audio> |
+| `bes_sallur` | <audio controls preload="none" src="sounds/bes_sallur.ogg"></audio> |
 | `downward_bouncer` | <audio controls preload="none" src="sounds/downward_bouncer.ogg"></audio> |
 | `downward_floater` | <audio controls preload="none" src="sounds/downward_floater.ogg"></audio> |
 | `extra_life` | <audio controls preload="none" src="sounds/extra_life.ogg"></audio> |

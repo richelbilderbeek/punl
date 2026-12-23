@@ -260,6 +260,8 @@ ENEMY_SOUNDS = {
     "downward_bouncer": (210, "saw", [12, 7, 0], 0.25, 0.0, -0.5),
     "upwards_bouncer": (250, "saw", [0, 5, 12], 0.25, 0.0, 0.5),
     "aggressive_bouncer": (700, "square", [0, 12], 0.12, 0.0, 0.5),
+    # A low hiss, from deep in its pit
+    "bes_sallur": (110, "saw", [0, 1, 0, -1], 0.5, 0.08, 0.0),
 }
 
 
