@@ -687,7 +687,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 ## 15. Text
 
-- [ ] R15.1: All text in the game uses the solid Ardean font
+- [x] R15.1: All text in the game uses the solid Ardean font
 - [x] R15.2: The website can use the open Ardean font: a font that only shows
   the outer outline of letters. For a letter such as 'A', the triangle inside the 'A' is absent.
   Each letter is drawn as one line that is its outline

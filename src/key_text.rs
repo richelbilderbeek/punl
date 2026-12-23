@@ -142,7 +142,7 @@ pub fn key_svg(key: KeyCode, font_size: f32) -> String {
             (
                 width,
                 format!(
-                    r#"<text x="{x}" y="{y}" font-family="Ardean" font-size="{size}" text-anchor="middle" fill="{TEXT_COLOR}" stroke="none">{label}</text>"#,
+                    r#"<text x="{x}" y="{y}" font-family="Ardean Solid" font-size="{size}" text-anchor="middle" fill="{TEXT_COLOR}" stroke="none">{label}</text>"#,
                     x = width / 2.0,
                     y = height * 0.72,
                 ),

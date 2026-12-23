@@ -13,7 +13,7 @@ use std::sync::LazyLock;
 /// so that they stay sharp when the game is shown bigger
 pub const SVG_SCALE: f32 = 4.0;
 
-/// The font used for all text: the open Ardean font, which only has the outer outlines of letters.
+/// The open Ardean font, which only has the outer outlines of letters, as the website can use it.
 /// It is created by `scripts/create_ardean_font.py`
 const FONT: &[u8] = include_bytes!("../assets/fonts/ArdeanFont.ttf");
 
@@ -22,11 +22,16 @@ const READABLE_FONT: &[u8] = include_bytes!("../assets/fonts/DejaVuSans.ttf");
 /// The bold version of the font that is readable at small sizes
 const READABLE_BOLD_FONT: &[u8] = include_bytes!("../assets/fonts/DejaVuSans-Bold.ttf");
 
-/// The fonts available to SVG text: the font of the game, and a font for small text
+/// The solid Ardean font: a filled-in version of the open Ardean font, used for all text in the game.
+/// It is created by `scripts/create_ardean_font.py`
+const SOLID_FONT: &[u8] = include_bytes!("../assets/fonts/ArdeanFontSolid.ttf");
+
+/// The fonts available to SVG text: the fonts of the game, and a font for small text
 static FONTS: LazyLock<FontdbResolver> = LazyLock::new(|| {
     FontdbResolver::new(|| {
         let mut database = Database::new();
         database.load_font_data(FONT.to_vec());
+        database.load_font_data(SOLID_FONT.to_vec());
         database.load_font_data(READABLE_FONT.to_vec());
         database.load_font_data(READABLE_BOLD_FONT.to_vec());
         database
@@ -94,7 +99,7 @@ fn escape_xml(text: &str) -> String {
         .replace('>', "&gt;")
 }
 
-/// The SVG document of centered text in the open Ardean font, which only has outlines
+/// The SVG document of centered text in the solid Ardean font
 #[must_use]
 pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
     use std::fmt::Write;
@@ -118,7 +123,7 @@ pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
         );
     }
     format!(
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><g font-family="Ardean" font-size="{font_size}" text-anchor="middle" fill="{color}">{texts}</g></svg>"#,
+        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><g font-family="Ardean Solid" font-size="{font_size}" text-anchor="middle" fill="{color}">{texts}</g></svg>"#,
         width = width.max(1.0),
         height = height,
     )
@@ -325,6 +330,9 @@ mod tests {
         assert!(
             outlined_text_svg("Hello", 32.0, "white").contains(r#"font-family="Ardean Solid""#)
         );
+        // On the images of keys too
+        let key = crate::key_text::key_svg(KeyCode::KeyS, 32.0);
+        assert!(key.contains(r#"font-family="Ardean Solid""#), "{key}");
         // The letters are filled in, without holes
         for letter in ["I", "O"] {
             let image = outlined_text_image(letter, 200.0, "white");
