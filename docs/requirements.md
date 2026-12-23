@@ -461,6 +461,24 @@ Table 1: which enemies are introduced at which level
     - [x] R11.18.2: nsana walk forward until they reach an obstacle or the edge of a pit,
       after which they turn around
 
+### Bar Prala
+
+![bar_prala](sprites/bar_prala.svg){ width="48" }
+
+- [ ] R11.19: a Bar Prala is a mushroom: a neutral mob that is stationary.
+  Players and enemies bounce off it
+    - [ ] R11.19.1: a Bar Prala is only found far away from the cities:
+      level 5, the middle level, has 3 of these, the other levels have none
+
+### Jirri Basla
+
+![jirri_basla](sprites/jirri_basla.svg){ width="96" }
+
+- [ ] R11.20: a Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
+  Players and enemies bounce off it
+    - [ ] R11.20.1: Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7,
+      in a crop field of 9 that are all on the same height. The other levels have none
+
 ## 12. Screens
 
 The rules for all screens, then the rules for each screen.

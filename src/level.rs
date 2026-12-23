@@ -79,11 +79,15 @@ pub enum Tile {
     Nsana,
     /// A brick block: as a ground block, but red. The remnants of a dam
     Brick,
+    /// Where a Bar Prala, a mushroom, a stationary neutral mob, is
+    BarPrala,
+    /// Where a Jirri Basla, a crop, a stationary neutral mob, is, at its left
+    JirriBasla,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 36] = [
+    pub const ALL: [Tile; 38] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -120,6 +124,8 @@ impl Tile {
         Tile::BesSallur,
         Tile::Nsana,
         Tile::Brick,
+        Tile::BarPrala,
+        Tile::JirriBasla,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -207,6 +213,8 @@ impl Tile {
             Tile::BesSallur => "bes_sallur",
             Tile::Nsana => "nsana",
             Tile::Brick => "brick",
+            Tile::BarPrala => "bar_prala",
+            Tile::JirriBasla => "jirri_basla",
         }
     }
 }

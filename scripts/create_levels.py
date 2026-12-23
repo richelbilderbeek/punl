@@ -44,7 +44,8 @@ FLASHBANG_BLOCK_UP = 32
 BES_SALLUR = 33
 NSANA = 34
 BRICK = 35
-TILE_COUNT = 35
+BAR_PRALA, JIRRI_BASLA = 36, 37
+TILE_COUNT = 37
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks

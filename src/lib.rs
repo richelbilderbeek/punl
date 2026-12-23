@@ -26,6 +26,7 @@ pub mod key_text;
 pub mod level;
 pub mod level_start;
 pub mod menu;
+pub mod mobs;
 pub mod menu_view;
 pub mod music;
 pub mod nsana;
@@ -60,6 +61,7 @@ impl Plugin for GamePlugin {
             .add_plugins(nsana::NsanaPlugin)
             .add_plugins(tutorial::TutorialPlugin)
             .add_plugins(journey::JourneyPlugin)
+            .add_plugins(mobs::MobsPlugin)
             .add_plugins((
                 menu::MenuPlugin,
                 about::AboutPlugin,

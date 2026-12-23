@@ -145,6 +145,9 @@ TILES.append(("nsana", OUTLINES["nsana"][0], tile_shapes("nsana")))
 # A brick: identical to a ground block, except that it is red. The remnants of a dam
 BRICK_COLOR, BRICK_HORIZONTAL_COLOR = "#c02020", "#ff6060"
 TILES.append(("brick", BRICK_COLOR, outline(BRICK_COLOR, BLOCK_HORIZONTAL, BLOCK_VERTICAL, BRICK_HORIZONTAL_COLOR)))
+# Where a Bar Prala, a mushroom, and a Jirri Basla, a crop, are: stationary neutral mobs
+TILES.append(("bar_prala", OUTLINES["bar_prala"][0], tile_shapes("bar_prala")))
+TILES.append(("jirri_basla", OUTLINES["jirri_basla"][0], tile_shapes("jirri_basla")))
 
 
 # In level design, with Tiled, tiles show what they will be in the game:
