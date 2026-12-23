@@ -1599,4 +1599,27 @@ mod tests {
             }
         }
     }
+
+    /// Tests R9.10: It is not (yet) told to the player that these sprites indicate the entrance for houses
+    #[test]
+    fn the_player_is_not_told_that_closed_doors_are_entrances_of_houses() {
+        for path in [
+            "src/about.rs",
+            "src/tutorial.rs",
+            "src/controls.rs",
+            "src/level_start.rs",
+        ] {
+            let text = std::fs::read_to_string(path).unwrap();
+            let shown: String = text
+                .lines()
+                .filter(|line| !line.trim_start().starts_with("//"))
+                .collect();
+            assert!(!shown.to_lowercase().contains("house"), "{path}");
+        }
+        assert!(
+            std::fs::read_to_string("docs/requirements.md")
+                .unwrap()
+                .contains("R9.10: It is not (yet) told")
+        );
+    }
 }

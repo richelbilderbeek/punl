@@ -38,6 +38,7 @@ pub mod spikes;
 pub mod svg;
 #[cfg(test)]
 pub mod test_utils;
+pub mod tutorial;
 pub mod walkers;
 
 use bevy::camera::ScalingMode;
@@ -56,6 +57,7 @@ impl Plugin for GamePlugin {
             .insert_resource(ClearColor(Color::BLACK))
             .add_plugins(rain::RainPlugin)
             .add_plugins(nsana::NsanaPlugin)
+            .add_plugins(tutorial::TutorialPlugin)
             .add_plugins((
                 menu::MenuPlugin,
                 about::AboutPlugin,

@@ -221,6 +221,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
       it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door,
       rotated 45 degrees clockwise, so that the staircase is horizontal.
       The right half, `closed_door`, is the door, between the swing stairs and the ground
+- [x] R9.10: It is not (yet) told to the player that these sprites indicate the entrance for houses
 
 
 ## 10. Power-ups
@@ -772,3 +773,13 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R19.13: All CI scripts must pass for any contribution to be accepted
 - [x] R19.14: Contributions are not allowed to reduce the amount of testing in CI scripts
 - [x] R19.15: The page with the rules of AI collaboration has the title 'Communication'
+
+## 20. Tutorial level
+
+![The tutorial level](sprites/levels/tutorial.svg)
+
+- [ ] R20.1: In the tutorial level, text is displayed via a text balloon from the main character,
+  making it appear the main character is talking
+- [ ] R20.2: At the start of the tutorial level, the main character says
+  'Press [→] to move right', with the symbol of the key to move right.
+  The text balloon goes away when the player pressed the key to move right
