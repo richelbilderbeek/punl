@@ -116,3 +116,4 @@ nsana
 punl
 sharak
 vanl
+synthy
