@@ -369,6 +369,7 @@ fn lives_text(players: &Players) -> String {
 
 /// Show the level at the top right of the game screen,
 /// and the lives left at the bottom left
+#[allow(clippy::too_many_arguments)]
 fn spawn_hud(
     mut commands: Commands,
     mut images: ResMut<Assets<Image>>,
@@ -377,8 +378,11 @@ fn spawn_hud(
     level_number: Res<LevelNumber>,
     mode: Option<Res<crate::flashbang::GameMode>>,
     bindings: Res<KeyBindings>,
+    tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
 ) {
     spawn_control_keys(&mut commands, &mut images, &bindings, AppState::Playing);
+    // In the tutorial, a player has infinite lives: these are not shown
+    let rows_above_flashbangs = if tutorial.is_some() { 1.0 } else { 2.0 };
     // In Beginner mode, the flashbangs at the top right, below the lives.
     // In Expert mode, these are never shown
     if mode.is_none_or(|mode| *mode == crate::flashbang::GameMode::Beginner) {
@@ -389,7 +393,7 @@ fn spawn_hud(
                 FlashbangDisplay,
                 Node {
                     position_type: PositionType::Absolute,
-                    top: px(HUD_TOP + 2.0 * HUD_ROW),
+                    top: px(HUD_TOP + rows_above_flashbangs * HUD_ROW),
                     right: px(12),
                     flex_direction: FlexDirection::Row,
                     align_items: AlignItems::Center,
@@ -409,7 +413,11 @@ fn spawn_hud(
                 ));
             });
     }
-    let level = format!("Level {}", crate::players::level_name(level_number.0));
+    let level = if tutorial.is_some() {
+        "Tutorial".to_string()
+    } else {
+        format!("Level {}", crate::players::level_name(level_number.0))
+    };
     commands.spawn((
         DespawnOnExit(AppState::Playing),
         LevelText,
@@ -421,6 +429,9 @@ fn spawn_hud(
             ..default()
         },
     ));
+    if tutorial.is_some() {
+        return;
+    }
     let lives = outlined_text(&mut images, &lives_text(&players), 32.0);
     let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
     commands

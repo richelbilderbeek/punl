@@ -573,7 +573,7 @@ The screen while playing: the player in the Ardean View.
   as where the lives are shown in the game screen. The number of flashbangs is shown below the lives,
   in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang.
   In Expert mode, the number of flashbangs is never shown
-- [ ] R13.15: In the tutorial, the game screen displays 'Tutorial' instead of the level,
+- [x] R13.15: In the tutorial, the game screen displays 'Tutorial' instead of the level,
   and does not display the number of lives, as in the tutorial a player has infinite lives
 
 ### 'Start level' screen
