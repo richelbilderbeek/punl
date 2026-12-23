@@ -5,6 +5,27 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with `scripts/take_screenshots.sh`.
 
+## 2026-12-23: version 0.19: Punl: a 2D Journey, mellow music and a page about Arde
+
+Changes:
+
+- The game is renamed to 'Punl: a 2D Journey', after the Ardean word for east
+- All music is redesigned: mellow, synthy and ambient, fitting the tranquil culture of Arde
+- A flashbang bangs and flashes white. The 2D view then shows for 5 seconds and fades out in 5 seconds
+- When the player dies, the game zooms out to show what happened
+- The 'Game Won' screen shows the story of the game and the map of Arde
+- A spike extrudes for 500 ms from a compartment that stabs the player
+- Question blocks are now crates, left there by the inhabitants of Arde, and all look the same
+- A walker turns around when it bumps into a bouncer
+- The player does not jump while Down is pressed, and a flashbang can also be triggered in the 'About' screen
+- The website has a page about Arde, and the continent is spelled Ajem Kollosh, as in the book
+
+![The menu, with the new name](screenshots/2026-12-23_release_0_19/menu.png)
+![The 2D view fading out after a flashbang](screenshots/2026-12-23_release_0_19/flashbang_fading.png)
+![Dying zooms out](screenshots/2026-12-23_release_0_19/dying.png)
+![The 'Game Won' screen, with the story and the map of Arde](screenshots/2026-12-23_release_0_19/game_won.png)
+![The About screen, with the new name and version](screenshots/2026-12-23_release_0_19/about.png)
+
 ## 2026-12-22: version 0.18: flashbangs, floaters, bouncers, houses and developer mode
 
 Changes:
