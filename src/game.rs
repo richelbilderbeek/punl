@@ -675,30 +675,6 @@ pub fn spawn_level(
         }
         level.set_tile(column, row, Tile::Empty);
     }
-    for kind in crate::walkers::WalkerKind::ALL {
-        for (column, row) in level.find(kind.tile()) {
-            commands.spawn((
-                DespawnOnExit(state),
-                ChildOf(regular_view),
-                WalkEnemy {
-                    direction: -1.0,
-                    kind,
-                },
-                crate::enemies::MovingOutline::default(),
-                // Half a circle: as wide as a tile, half as high, on the bottom of its tile
-                Body::new(
-                    tile_center(&level, column, row) - Vec2::Y * TILE_SIZE / 4.0,
-                    Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
-                ),
-                Sprite {
-                    custom_size: Some(Vec2::new(TILE_SIZE, TILE_SIZE / 2.0)),
-                    ..sprite_of(&assets.walkers[kind as usize])
-                },
-                Transform::from_translation(tile_center(&level, column, row).extend(1.0)),
-            ));
-            level.set_tile(column, row, Tile::Empty);
-        }
-    }
     for (column, row) in level.find(Tile::Nsana) {
         let nsana = crate::nsana::spawn_nsana(commands, assets, tile_center(&level, column, row));
         commands
@@ -1774,9 +1750,10 @@ mod tests {
             .query_filtered::<&crate::svg::OutlinedText, Without<crate::developer::DeveloperText>>()
             .iter(app.world())
             .map(|text| text.0.clone())
+            .filter(|text| text != "Punl it is")
             .collect();
         texts.sort();
-        // Only the lives, the flashbangs and the level
+        // Only the lives, the flashbangs and the level, besides what the main character says
         assert_eq!(texts, vec!["3x", "3x", "Level 1"]);
     }
 

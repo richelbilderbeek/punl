@@ -107,7 +107,9 @@ pub fn thing_color(thing: Thing, side: Side) -> Option<Color> {
 /// The image of a thing
 fn thing_svg(thing: Thing) -> &'static str {
     match thing {
-        Thing::Walker(kind, _) => walker_svg(kind),
+        Thing::Walker(kind, _) | Thing::Enemy(crate::enemies::EnemyKind::Walker(kind)) => {
+            walker_svg(kind)
+        }
         Thing::Cross => CROSS_SVG,
         Thing::ExtraLife => EXTRA_LIFE_SVG,
         Thing::PlantEnemy => PLANT_ENEMY_SVG,
@@ -1007,7 +1009,11 @@ mod tests {
     #[test]
     fn sees_walking_enemies_in_their_colors() {
         let mut colors = std::collections::HashSet::new();
-        for kind in crate::enemies::EnemyKind::ALL {
+        // Walkers are seen with their spikes, as `Thing::Walker`
+        for kind in crate::enemies::EnemyKind::ALL
+            .into_iter()
+            .filter(|kind| !matches!(kind, crate::enemies::EnemyKind::Walker(_)))
+        {
             let vertical = thing_color(Thing::Enemy(kind), Side::Vertical).unwrap();
             let horizontal = thing_color(Thing::Enemy(kind), Side::Horizontal).unwrap();
             assert_ne!(vertical, horizontal);

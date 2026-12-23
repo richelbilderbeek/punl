@@ -142,12 +142,15 @@ TILES.append(
 TILES.append(("bes_sallur", OUTLINES["bes_sallur"][0], tile_shapes("bes_sallur")))
 # Where an nsana starts: a neutral mob, that looks like the player
 TILES.append(("nsana", OUTLINES["nsana"][0], tile_shapes("nsana")))
+# A brick: identical to a ground block, except that it is red. The remnants of a dam
+BRICK_COLOR, BRICK_HORIZONTAL_COLOR = "#c02020", "#ff6060"
+TILES.append(("brick", BRICK_COLOR, outline(BRICK_COLOR, BLOCK_HORIZONTAL, BLOCK_VERTICAL, BRICK_HORIZONTAL_COLOR)))
 
 
 # In level design, with Tiled, tiles show what they will be in the game:
 # blocks are filled in, and every kind of crate has its own letter.
 # The game itself only uses the outlines, of tileset.svg
-DESIGN_FILLED = ["ground", "finish", "lava", "water", "pit_edge", "plant_enemy"]
+DESIGN_FILLED = ["ground", "finish", "lava", "water", "pit_edge", "plant_enemy", "brick"]
 DESIGN_LETTERS = {
     "question": "?",
     "power_up_block": "P",
@@ -185,7 +188,7 @@ def write(path, text):
         file.write(text)
 
 
-def ground_edges(index):
+def ground_edges(index, horizontal_color="#ffffff", vertical_color="#808080"):
     """A ground block in the game, that shows the outline of the ground only:
     a line at each side where there is no ground next to it.
     The bits of the index are the sides with a line: 1 top, 2 right, 4 bottom, 8 left"""
@@ -204,15 +207,20 @@ def ground_edges(index):
     parts = []
     if horizontal:
         parts.append(
-            f'<path class="horizontal" stroke="#ffffff" stroke-linecap="butt" d="{horizontal}"/>'
+            f'<path class="horizontal" stroke="{horizontal_color}" stroke-linecap="butt" d="{horizontal}"/>'
         )
     if vertical:
-        parts.append(f'<path class="vertical" stroke="#808080" stroke-linecap="butt" d="{vertical}"/>')
+        parts.append(f'<path class="vertical" stroke="{vertical_color}" stroke-linecap="butt" d="{vertical}"/>')
     return "".join(parts)
 
 
 # The ground blocks of the game, after the tiles in the tileset of the game
 GROUND_EDGES = [(f"ground_edges_{index}", "#808080", ground_edges(index)) for index in range(16)]
+# The brick blocks of the game, after the ground blocks: the same, but red
+GROUND_EDGES += [
+    (f"brick_edges_{index}", BRICK_COLOR, ground_edges(index, BRICK_HORIZONTAL_COLOR, BRICK_COLOR))
+    for index in range(16)
+]
 
 
 def main():

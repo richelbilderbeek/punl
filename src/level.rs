@@ -77,11 +77,13 @@ pub enum Tile {
     BesSallur,
     /// Where an nsana starts: a neutral mob, the people of Arde
     Nsana,
+    /// A brick block: as a ground block, but red. The remnants of a dam
+    Brick,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 35] = [
+    pub const ALL: [Tile; 36] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -117,6 +119,7 @@ impl Tile {
         Tile::FlashbangBlockUp,
         Tile::BesSallur,
         Tile::Nsana,
+        Tile::Brick,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -147,6 +150,7 @@ impl Tile {
         matches!(
             self,
             Tile::Ground
+                | Tile::Brick
                 | Tile::Question
                 | Tile::Finish
                 | Tile::PowerUpBlock
@@ -202,6 +206,7 @@ impl Tile {
             Tile::FlashbangBlockUp => "flashbang_block_up",
             Tile::BesSallur => "bes_sallur",
             Tile::Nsana => "nsana",
+            Tile::Brick => "brick",
         }
     }
 }
@@ -708,9 +713,11 @@ mod tests {
                         !level.tile(column + offset, row).is_solid(),
                         "level {number}"
                     );
-                    assert_eq!(
-                        level.tile(column + offset, row - 1),
-                        Tile::Ground,
+                    assert!(
+                        matches!(
+                            level.tile(column + offset, row - 1),
+                            Tile::Ground | Tile::Brick
+                        ),
                         "level {number}"
                     );
                     assert!(
@@ -737,11 +744,6 @@ mod tests {
         let names: Vec<&str> = crate::enemies::EnemyKind::ALL
             .iter()
             .map(|kind| kind.name())
-            .chain(
-                crate::walkers::WalkerKind::ALL
-                    .iter()
-                    .map(|kind| kind.name()),
-            )
             .chain(std::iter::once("plant_enemy"))
             .collect();
         assert_eq!(names.len(), 18);
@@ -977,11 +979,23 @@ mod tests {
         assert_eq!(floating_blocks(&level), [(1, 1)]);
     }
 
-    /// Tests R9.8: There are no blocks that float in the air, and there are no balloons
+    /// Tests R9.8: There are no blocks that float in the air
     #[test]
-    fn there_are_no_balloons() {
-        assert!(!Tile::ALL.iter().any(|tile| tile.name().contains("balloon")));
-        assert!(!std::path::Path::new("assets/sprites/balloon.svg").exists());
+    fn there_are_no_blocks_that_float_in_the_air() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            for row in 0..level.height() - 1 {
+                for column in 0..level.width() {
+                    let tile = level.tile(column as i32, row as i32);
+                    // A block floats if there is nothing at all below it
+                    if tile.is_solid() && tile != Tile::Finish {
+                        let supported = (row + 1..level.height())
+                            .any(|below| level.tile(column as i32, below as i32) != Tile::Empty);
+                        assert!(supported, "level {number}, {column}, {row}");
+                    }
+                }
+            }
+        }
     }
 
     /// Tests R9.2.7: all crates look the same:
@@ -1068,8 +1082,12 @@ mod tests {
             ] {
                 for (column, row) in level.find(tile) {
                     let (column, row) = (column as i32, row as i32);
-                    assert_eq!(level.tile(column - 1, row), Tile::Ground, "{path}");
-                    assert_eq!(level.tile(column + 1, row), Tile::Ground, "{path}");
+                    for side in [column - 1, column + 1] {
+                        assert!(
+                            matches!(level.tile(side, row), Tile::Ground | Tile::Brick),
+                            "{path}"
+                        );
+                    }
                 }
             }
         }
@@ -1155,17 +1173,79 @@ mod tests {
         assert_eq!(vertical, 12);
     }
 
-    /// Tests R9.7: There are no brick blocks and no hard blocks: ground blocks are used instead
+    /// Tests R9.7: There are ground blocks and brick blocks that serve as the main blocks
+    /// for the player to walk on
     #[test]
-    fn there_are_no_brick_blocks_and_no_hard_blocks() {
-        assert!(
-            !Tile::ALL
-                .iter()
-                .any(|tile| matches!(tile.name(), "brick" | "hard block" | "hard_block"))
-        );
+    fn there_are_ground_blocks_and_brick_blocks() {
+        assert!(Tile::ALL.contains(&Tile::Ground));
+        assert!(Tile::ALL.contains(&Tile::Brick));
+        assert!(Tile::Brick.is_solid());
+        assert_eq!(Tile::Brick.name(), "brick");
+        // Bricks connect to the ground: a brick between ground blocks shows no line at its sides
+        let mut level = Level::new(3, 2);
+        for column in 0..3 {
+            level.set_tile(column, 1, Tile::Ground);
+        }
+        level.set_tile(1, 1, Tile::Brick);
+        let edges = crate::assets::ground_edges(&level, 1, 1);
+        assert!(edges.top && !edges.left && !edges.right);
+    }
+
+    /// Tests R9.7.1: A brick block is identical to a ground block, except that it is red
+    #[test]
+    fn a_brick_is_a_red_ground_block() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
-        assert!(!tileset.contains(r#"id="brick""#));
-        assert!(!tileset.contains(r#"id="hard_block""#));
+        let group = |name: &str| {
+            tileset
+                .split(&format!(r#"id="{name}""#))
+                .nth(1)
+                .unwrap()
+                .split("</g>")
+                .next()
+                .unwrap()
+                .to_string()
+        };
+        let paths = |text: &str| -> Vec<String> {
+            text.split(" d=\"")
+                .skip(1)
+                .map(|rest| rest.split('"').next().unwrap().to_string())
+                .collect()
+        };
+        assert_eq!(paths(&group("brick")), paths(&group("ground")));
+        assert_eq!(
+            paths(&group("brick_edges_5")),
+            paths(&group("ground_edges_5"))
+        );
+        let red = crate::ardean_view::tile_color(Tile::Brick, crate::ardean_view::Side::Vertical)
+            .unwrap()
+            .to_srgba();
+        assert!(
+            red.red > 2.0 * red.green && red.red > 2.0 * red.blue,
+            "{red:?}"
+        );
+    }
+
+    /// Tests R9.7.2: Brick blocks are only used in levels 4 and 6, where the player enters and leaves
+    /// the flat part of the mountain
+    #[test]
+    fn bricks_are_where_the_slope_meets_the_flat_part_in_levels_4_and_6() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let bricks = level.find(Tile::Brick);
+            if number == 4 || number == 6 {
+                assert!(bricks.len() >= 10, "level {number}");
+                // In level 4 the flat part is at the end, in level 6 at the start
+                let half = level.width() / 2;
+                assert!(
+                    bricks
+                        .iter()
+                        .all(|&(column, _)| (column > half) == (number == 4)),
+                    "level {number}"
+                );
+            } else {
+                assert_eq!(bricks.len(), 0, "level {number}");
+            }
+        }
     }
 
     /// Tests R13.9: There are no gaps: the ground is connected from the start to the end of a level
@@ -1345,25 +1425,6 @@ mod tests {
         }
     }
 
-    /// Tests R13.12: Levels have no staircase at the end: the ground before the wall of
-    /// finish blocks is flat
-    #[test]
-    fn levels_have_no_staircase_at_the_end() {
-        for number in 1..=LEVEL_COUNT {
-            let level = Level::load(level_path(number)).unwrap();
-            let finish = level.find(Tile::Finish);
-            let first = finish.iter().map(|&(column, _)| column).min().unwrap() as i32;
-            let top = ground_top(&level, first - 1);
-            for column in first - 10..first {
-                assert_eq!(
-                    ground_top(&level, column),
-                    top,
-                    "level {number}, column {column}"
-                );
-            }
-        }
-    }
-
     /// The closed doors of a level: the columns of their stairs
     fn closed_doors(level: &Level) -> Vec<(i32, i32)> {
         level
@@ -1516,7 +1577,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.14: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
+    /// Tests R13.13: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
     /// with only the features described in 'Tutorial level', and then a column of finish blocks
     #[test]
     fn there_is_a_tutorial_level() {

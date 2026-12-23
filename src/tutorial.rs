@@ -92,7 +92,7 @@ impl Plugin for TutorialPlugin {
 
 /// A text balloon above the main character, which is in the center of the screen,
 /// with a line from the balloon down to the main character
-fn spawn_text_balloon(
+pub fn spawn_text_balloon(
     commands: &mut Commands,
     images: &mut Assets<Image>,
     parts: Vec<crate::key_text::Part>,
@@ -260,8 +260,8 @@ mod tests {
         app
     }
 
-    /// Tests R20.1: In the tutorial level, text is displayed via a text balloon from the main character,
-    /// making it appear the main character is talking
+    /// Tests R20.1: In both the tutorial level and the main game, text is displayed via a text balloon
+    /// from the main character, making it appear the main character is talking
     #[test]
     fn in_the_tutorial_the_main_character_talks_in_a_text_balloon() {
         let mut app = start_tutorial();
@@ -277,8 +277,9 @@ mod tests {
             panic!("The bottom of a text balloon is a percentage");
         };
         assert!(bottom > 50.0);
+        // In the main game too
         let mut app = start_level_1();
-        assert_eq!(count::<TextBalloon>(&mut app), 0);
+        assert_eq!(count::<TextBalloon>(&mut app), 1);
     }
 
     /// Tests R20.2: At the start of the tutorial level, the main character says

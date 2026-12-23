@@ -42,6 +42,8 @@ use bevy::prelude::*;
 /// The kinds of walking enemies
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum EnemyKind {
+    /// A walking enemy, of a type
+    Walker(WalkerKind),
     /// A floating enemy, of a type
     Floater(FloaterKind),
     /// A bouncing enemy, of a type
@@ -52,7 +54,12 @@ pub enum EnemyKind {
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 12] = [
+    pub const ALL: [EnemyKind; 17] = [
+        EnemyKind::Walker(WalkerKind::Harmless),
+        EnemyKind::Walker(WalkerKind::Forward),
+        EnemyKind::Walker(WalkerKind::Horizontal),
+        EnemyKind::Walker(WalkerKind::Upwards),
+        EnemyKind::Walker(WalkerKind::Aggressive),
         EnemyKind::Floater(FloaterKind::Harmless),
         EnemyKind::Floater(FloaterKind::Forward),
         EnemyKind::Floater(FloaterKind::Downward),
@@ -71,6 +78,7 @@ impl EnemyKind {
     #[must_use]
     pub fn tile(self) -> Tile {
         match self {
+            EnemyKind::Walker(kind) => kind.tile(),
             EnemyKind::Floater(kind) => kind.tile(),
             EnemyKind::Bouncer(kind) => kind.tile(),
             EnemyKind::BalatSrar => Tile::BalatSrar,
@@ -82,6 +90,7 @@ impl EnemyKind {
     #[must_use]
     pub fn name(self) -> &'static str {
         match self {
+            EnemyKind::Walker(kind) => kind.name(),
             EnemyKind::Floater(kind) => kind.name(),
             EnemyKind::Bouncer(kind) => kind.name(),
             EnemyKind::BalatSrar => "balat_srar",
@@ -253,6 +262,7 @@ fn move_outlines(
 /// The image of an enemy in a state
 fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
     match (enemy.kind, enemy.state) {
+        (EnemyKind::Walker(kind), _) => assets.walkers[kind as usize].clone(),
         (EnemyKind::Floater(kind), _) => assets.floaters[kind as usize].clone(),
         (EnemyKind::Bouncer(kind), _) => assets.bouncers[kind as usize].clone(),
         (EnemyKind::BalatSrar, _) => assets.balat_srar.clone(),
@@ -267,6 +277,8 @@ pub fn size(enemy: &Enemy) -> Vec2 {
     match enemy.kind {
         EnemyKind::BesSallur => Vec2::new(BES_SALLUR_LENGTH, TILE_SIZE),
         EnemyKind::BalatSrar => Vec2::new(2.0 * TILE_SIZE, TILE_SIZE),
+        // Half a circle: as wide as a tile, half as high
+        EnemyKind::Walker(_) => Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
         _ => Vec2::splat(TILE_SIZE),
     }
 }
@@ -299,6 +311,8 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
                             Vec2::new((BES_SALLUR_LENGTH - TILE_SIZE) / 2.0, 0.0)
                         }
                         EnemyKind::BalatSrar => Vec2::new(TILE_SIZE / 2.0, 0.0),
+                        // A walker is on the bottom of its tile
+                        EnemyKind::Walker(_) => Vec2::new(0.0, -TILE_SIZE / 4.0),
                         _ => Vec2::ZERO,
                     };
                     (kind, tile_center(level, column, row) + offset)
@@ -337,6 +351,26 @@ pub fn spawn_enemy(
     kind: EnemyKind,
     position: Vec2,
 ) -> Entity {
+    // A walker has its own behavior: it walks, lies down and stabs with its spikes
+    if let EnemyKind::Walker(kind) = kind {
+        return commands
+            .spawn((
+                DespawnOnExit(AppState::Playing),
+                crate::game::WalkEnemy {
+                    direction: -1.0,
+                    kind,
+                },
+                MovingOutline::default(),
+                Body::new(position, Vec2::new(TILE_SIZE, TILE_SIZE / 2.0)),
+                Sprite {
+                    custom_size: Some(Vec2::new(TILE_SIZE, TILE_SIZE / 2.0)),
+                    image: assets.walkers[kind as usize].clone(),
+                    ..default()
+                },
+                Transform::from_translation(position.extend(1.0)),
+            ))
+            .id();
+    }
     let mut enemy = Enemy::new(kind);
     enemy.start = position;
     commands
@@ -594,7 +628,8 @@ mod tests {
         for kind in EnemyKind::ALL {
             let mut app = play_with(kind);
             app.update();
-            assert_eq!(count::<MovingOutline>(&mut app), 0, "{kind:?}");
+            let walks = usize::from(matches!(kind, EnemyKind::Walker(_)));
+            assert_eq!(count::<MovingOutline>(&mut app), walks, "{kind:?}");
         }
     }
 

@@ -212,8 +212,13 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
   For example, a ground block with ground at its left, right and below shows only a line at its top.
   The sides of the level and what is below the level count as ground
     - [x] R9.6.1: The horizontal lines of the ground are white, its vertical lines are grey
-- [x] R9.7: There are no brick blocks and no hard blocks: ground blocks are used instead
-- [x] R9.8: There are no blocks that float in the air, and there are no balloons
+- [x] R9.7: There are ground blocks and brick blocks that serve as the main blocks for the player to walk on
+    - [x] R9.7.1: A brick block is identical to a ground block, except that it is red
+    - [x] R9.7.2: Brick blocks are only used in levels 4 and 6, where the player enters and leaves
+      the flat part of the mountain. These are the remnants of a dam that the citizens of each side
+      tried to build, which has been knocked over: there are many bricks that the player walks over
+      where the slope goes over into the flat part
+- [x] R9.8: There are no blocks that float in the air
 
 ### Houses
 
@@ -643,16 +648,14 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   the ground where the player starts is at least 5 blocks higher than the ground at the finish.
   Level 5 is in the middle, in the highest region, Dahl Radam
 - [x] R13.11: The levels used as menu backgrounds follow the same principles of level design
-  as the other levels: no brick blocks and no hard blocks, no floating blocks,
-  crates of the second kind in the ground, and no gaps
+  as the regular levels
     - [x] R13.11.1: like all regular levels, the levels behind the menu screens have no ceiling
     - [x] R13.11.2: the ground of the levels behind the menu screens is as low as possible
       while still being visible, so that the enemies, when shown in the 2D view,
       do not go through the text of the menu screens
-- [x] R13.12: Levels have no staircase at the end: the ground before the wall of finish blocks is flat
-- [x] R13.13: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
+- [x] R13.12: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
   in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
-- [x] R13.14: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
+- [x] R13.13: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
   with only the features described in 'Tutorial level', and then a column of finish blocks
 
 ## 14. Music and sound
@@ -747,7 +750,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'.
   The past ones are the earlier versions of the music and sound effects, from the history of the repository
 - [x] R17.24: The 'How to play' page starts with an interesting image of the game
-  when a flashbang has been triggered, and does not describe developer mode nor its F keys
+  when a flashbang has been triggered, and does not describe developer mode nor its F keys.
+  Its second image is an interesting and current image of the game without a flashbang active
 - [x] R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
   and it always links to the underlying script
 
@@ -769,7 +773,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R19.3: In a communication file, an AI agent is only allowed to add new lines at the bottom.
   Each line must start with a timestamp of the time this was written down,
   then the GitHub username of the owner of the AI agent, then the text,
-  e.g. `20261223 11:26:12 richelbilderbeek: this is my first text`
+  e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text`
 - [x] R19.4: A modification in the communication files does not trigger a CI script,
   else this would trigger too often
 - [x] R19.5: The history of the communication files will never be rewritten
@@ -796,8 +800,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 ![The tutorial level](sprites/levels/tutorial.svg)
 
-- [x] R20.1: In the tutorial level, text is displayed via a text balloon from the main character,
-  making it appear the main character is talking
+- [x] R20.1: In both the tutorial level and the main game, text is displayed via a text balloon
+  from the main character, making it appear the main character is talking
 - [x] R20.2: At the start of the tutorial level, the main character says
   'Press [→] to move right', with the symbol of the key to move right.
   The text balloon goes away when the player pressed the key to move right
@@ -851,3 +855,14 @@ General requirements for the game.
   and 'Commit message'. Both the 'Commit' and 'Commit message' must link to the commit
 - [x] R23.5: The 'Run-time speed profile' page is updated by the CI script that builds the website
   or whenever the code changes
+
+## 24. Journey
+
+- [x] R24.1: The game is a journey from Punizla to Vanizla on the planet Arde
+- [x] R24.2: The player character is eager to tell about the features of its planet
+- [x] R24.3: At the start of level 1, the character says 'Punl it is' until the player presses the right arrow key
+- [x] R24.4: When the character passes the remains of the dam at the Punizla side of Dahl Radam, it says:
+  'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants'
+- [x] R24.5: When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says:
+  'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans.
+  Here are its remnants'

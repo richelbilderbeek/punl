@@ -11,8 +11,9 @@ here the player meets an nsana in the rain, next to a pit of lava.
 ![The game when a flashbang has been triggered](images/how_to_play_flashbang.png)
 
 Without a flashbang, there is only the Ardean View:
+here the player sees, in the rain, an nsana at each side (in blue) and a crate in the ground (in yellow).
 
-![The Ardean View](ardean_view.png)
+![The Ardean View](images/how_to_play_ardean_view.png)
 
 ## Beginner and Expert mode
 

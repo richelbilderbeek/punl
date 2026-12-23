@@ -265,7 +265,7 @@ pub struct GroundEdges {
 }
 
 /// The number of kinds of ground blocks in the game: one for every combination of sides
-pub const GROUND_EDGES_COUNT: usize = 16;
+pub const GROUND_EDGES_COUNT: usize = 2 * GROUND_EDGE_KINDS;
 
 impl GroundEdges {
     /// The index of the image of this kind of ground block, in the tileset of the game:
@@ -298,6 +298,7 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
         matches!(
             level.tile(column, row),
             Tile::Ground
+                | Tile::Brick
                 | Tile::QuestionUp
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
@@ -322,7 +323,7 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
 #[must_use]
 pub fn visibility_at(level: &Level, column: i32, row: i32) -> Visibility {
     let tile = level.tile(column, row);
-    if matches!(tile, Tile::Ground | Tile::PitEdge)
+    if matches!(tile, Tile::Ground | Tile::PitEdge | Tile::Brick)
         && ground_edges(level, column, row) == GroundEdges::default()
     {
         Visibility::Hidden
@@ -331,13 +332,19 @@ pub fn visibility_at(level: &Level, column: i32, row: i32) -> Visibility {
     }
 }
 
+/// The number of images of ground blocks, one for each combination of sides with a line
+pub const GROUND_EDGE_KINDS: usize = 16;
+
 /// The index in the tileset of the game of the image of a tile at a place in a level
 #[must_use]
 pub fn atlas_index_at(level: &Level, column: i32, row: i32) -> usize {
     let tile = level.tile(column, row);
-    // A pit_edge block looks the same as a regular ground block
+    // A pit_edge block looks the same as a regular ground block.
+    // A brick looks the same too, but red: its images are after those of the ground blocks
     if matches!(tile, Tile::Ground | Tile::PitEdge) {
         ground_edges(level, column, row).atlas_index()
+    } else if tile == Tile::Brick {
+        ground_edges(level, column, row).atlas_index() + GROUND_EDGE_KINDS
     } else {
         tile.atlas_index().unwrap_or(0)
     }
@@ -544,7 +551,10 @@ mod tests {
             .split("<g ")
             .skip(1)
             // The kinds of ground blocks are all ground
-            .filter(|group| !group.starts_with(r#"id="ground_edges_"#))
+            .filter(|group| {
+                !group.starts_with(r#"id="ground_edges_"#)
+                    && !group.starts_with(r#"id="brick_edges_"#)
+            })
             // The crates of the second kind look the same
             .filter(|group| !group.contains(r#"_up""#) || group.starts_with(r#"id="question_up""#))
             .map(|group| {
@@ -939,7 +949,7 @@ mod tests {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
         let ids: Vec<String> = tile_ids(&tileset)
             .into_iter()
-            .filter(|id| !id.starts_with("ground_edges_"))
+            .filter(|id| !id.starts_with("ground_edges_") && !id.starts_with("brick_edges_"))
             .collect();
         assert_eq!(ids.len(), Tile::ALL.len() - 1);
         // Some tiles have a name that differs from their id, such as 'crate' for 'question'
@@ -958,7 +968,7 @@ mod tests {
         // The game has kinds of ground blocks too, after the tiles
         let game_tiles: Vec<String> = tile_ids(&tileset)
             .into_iter()
-            .filter(|id| !id.starts_with("ground_edges_"))
+            .filter(|id| !id.starts_with("ground_edges_") && !id.starts_with("brick_edges_"))
             .collect();
         assert_eq!(tile_ids(&design), game_tiles);
         // Blocks are filled in
