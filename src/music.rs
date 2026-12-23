@@ -134,6 +134,32 @@ mod tests {
         assert_eq!(music_path(&mut app), MUSIC_PATH);
     }
 
+    /// The brightness of a song: the frequency, in Hz, of the sine wave
+    /// whose loudness changes as quickly as the song's. High notes, noise
+    /// and the sharp edges of beeps make a song bright
+    fn brightness(path: &std::path::Path) -> f64 {
+        let file = std::fs::File::open(path).unwrap();
+        let decoder = rodio::Decoder::try_from(file).unwrap();
+        let sample_rate = f64::from(rodio::Source::sample_rate(&decoder).get());
+        let channels = usize::from(rodio::Source::channels(&decoder).get());
+        let samples: Vec<f64> = decoder.step_by(channels).map(f64::from).collect();
+        let power: f64 = samples.iter().map(|x| x * x).sum();
+        let change: f64 = samples.windows(2).map(|w| (w[1] - w[0]).powi(2)).sum();
+        (change / power).sqrt() * sample_rate / (2.0 * std::f64::consts::PI)
+    }
+
+    /// Tests R14.4: All music fits the tranquil culture of Arde: it has a retro vibe,
+    /// yet is smooth, mellow, synthy and ambient instead of beeps and blips,
+    /// without too many high notes
+    #[test]
+    fn all_music_is_mellow() {
+        for entry in std::fs::read_dir("assets/music").unwrap() {
+            let path = entry.unwrap().path();
+            let brightness = brightness(&path);
+            assert!(brightness < 500.0, "{} is too bright: {brightness} Hz", path.display());
+        }
+    }
+
     #[test]
     fn the_songs_of_the_levels_exist_and_differ() {
         let mut songs = std::collections::HashSet::new();

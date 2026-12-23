@@ -578,6 +578,9 @@ The maps of all levels, from level 1 at the top:
   The sound of an enemy is different from the sounds of the other kinds of enemies
   - [x] R14.3.1: The sound of an enemy becomes audible when the player is within 10 blocks of it.
     The closer the enemy is, the louder its sound
+- [ ] R14.4: All music fits the tranquil culture of Arde: it has a retro vibe,
+  yet is smooth, mellow, synthy and ambient instead of beeps and blips,
+  without too many high notes
 
 ## 15. Text
 
