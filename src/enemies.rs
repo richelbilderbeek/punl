@@ -643,7 +643,7 @@ mod tests {
         for (offset, velocity) in [
             (
                 Vec2::new(
-                    -TILE_SIZE + 2.0,
+                    -1.5 * TILE_SIZE + 2.0,
                     crate::game::PLAYER_SIZE.y / 2.0 - TILE_SIZE / 2.0,
                 ),
                 Vec2::ZERO,
@@ -681,10 +681,13 @@ mod tests {
             let level = Level::load(crate::level::level_path(number)).unwrap();
             for (column, row) in level.find(Tile::BalatSrar) {
                 let (column, row) = (column as i32, row as i32);
-                // Two blocks of water above it, and the bottom under it
-                assert_eq!(level.tile(column, row - 1), Tile::Water, "level {number}");
-                assert_eq!(level.tile(column, row - 2), Tile::Water, "level {number}");
-                assert!(level.tile(column, row + 1).is_solid(), "level {number}");
+                // Two blocks wide: two blocks of water above it, and the bottom under it
+                for column in [column, column + 1] {
+                    assert!(!level.tile(column, row).is_solid(), "level {number}");
+                    assert_eq!(level.tile(column, row - 1), Tile::Water, "level {number}");
+                    assert_eq!(level.tile(column, row - 2), Tile::Water, "level {number}");
+                    assert!(level.tile(column, row + 1).is_solid(), "level {number}");
+                }
                 count += 1;
             }
         }
