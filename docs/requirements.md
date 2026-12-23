@@ -348,6 +348,9 @@ Table 1: which enemies are introduced at which level
   It cannot be jumped on
     - [x] R11.13.1: the outline of a plant_enemy never overlaps with its surroundings:
       the vertical lines of its block in the ground are at the sides of that block
+    - [ ] R11.13.2: a plant_enemy that comes out of the ground never overlaps with an enemy:
+      an enemy on top of it is pushed upwards by the plant
+    - [ ] R11.13.3: an enemy that walks into a plant_enemy turns around
 
 ### balat_srar
 

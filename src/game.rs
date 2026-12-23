@@ -1832,6 +1832,60 @@ mod tests {
         assert_eq!(plant(&mut app).out, 0.0);
     }
 
+    fn walker_body(app: &mut App) -> (Body, f32) {
+        let (body, walker) = app
+            .world_mut()
+            .query::<(&Body, &WalkEnemy)>()
+            .single(app.world())
+            .unwrap();
+        (*body, walker.direction)
+    }
+
+    fn set_walker(app: &mut App, position: Vec2, direction: f32) {
+        let mut query = app.world_mut().query::<(&mut Body, &mut WalkEnemy)>();
+        let (mut body, mut walker) = query.single_mut(app.world_mut()).unwrap();
+        body.position = position;
+        body.velocity = Vec2::ZERO;
+        walker.direction = direction;
+    }
+
+    /// Tests R11.13.2: a plant_enemy that comes out of the ground never overlaps with an enemy:
+    /// an enemy on top of it is pushed upwards by the plant
+    #[test]
+    fn a_plant_pushes_an_enemy_on_top_of_it_upwards() {
+        let mut app = play(&level_with_a_plant());
+        let (walker, _) = walker_body(&mut app);
+        // The walker stands on the block of the plant
+        set_walker(
+            &mut app,
+            Vec2::new(10.5 * TILE_SIZE, 2.0 * TILE_SIZE + walker.size.y / 2.0),
+            1.0,
+        );
+        raise_plant(&mut app);
+        app.update();
+        let (walker, _) = walker_body(&mut app);
+        let exposed = plant(&mut app).exposed(10.5 * TILE_SIZE).unwrap();
+        assert!(!walker.overlaps(&exposed), "{walker:?} {exposed:?}");
+        assert!(walker.position.y > exposed.position.y);
+    }
+
+    /// Tests R11.13.3: an enemy that walks into a plant_enemy turns around
+    #[test]
+    fn an_enemy_that_walks_into_a_plant_turns_around() {
+        let mut app = play(&level_with_a_plant());
+        raise_plant(&mut app);
+        app.update();
+        let (walker, _) = walker_body(&mut app);
+        // The walker walks to the left, into the plant, from its right
+        let x = 10.5 * TILE_SIZE + PLANT_WIDTH / 2.0 + walker.size.x / 2.0 - 1.0;
+        set_walker(&mut app, Vec2::new(x, 2.0 * TILE_SIZE + walker.size.y / 2.0), -1.0);
+        app.update();
+        let (walker, direction) = walker_body(&mut app);
+        assert_eq!(direction, 1.0);
+        let exposed = plant(&mut app).exposed(10.5 * TILE_SIZE).unwrap();
+        assert!(!walker.overlaps(&exposed), "{walker:?} {exposed:?}");
+    }
+
     #[test]
     fn jumping_on_a_plant_hurts_the_player() {
         let mut app = play(&level_with_a_plant());
