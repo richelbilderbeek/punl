@@ -1637,7 +1637,14 @@ mod tests {
             .filter(|&(column, row)| {
                 !matches!(
                     tutorial.tile(column as i32, row as i32),
-                    Tile::Empty | Tile::Ground | Tile::Finish | Tile::PlayerStart | Tile::Water
+                    Tile::Empty
+                        | Tile::Ground
+                        | Tile::Finish
+                        | Tile::PlayerStart
+                        | Tile::Water
+                        | Tile::Lava
+                        | Tile::PowerUpBlockUp
+                        | Tile::WalkEnemy
                 )
             })
             .count();

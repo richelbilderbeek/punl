@@ -38,8 +38,9 @@ pub enum Moment {
 }
 
 /// What the main character says in the tutorial, from when to when.
-/// `[Space]` is shown as the symbol of the action key, `[Up]` as that of the up key
-pub const TALKS: [(&str, Moment, Moment); 8] = [
+/// `[Space]` is shown as the symbol of the action key, `[Up]` as that of the up key,
+/// `[Down]` as that of the down key
+pub const TALKS: [(&str, Moment, Moment); 11] = [
     (
         "Hey, what is that? Keep moving to the right",
         Moment::At(0.5),
@@ -71,7 +72,26 @@ pub const TALKS: [(&str, Moment, Moment); 8] = [
         Moment::At(3.2),
         Moment::At(3.7),
     ),
-    ("", Moment::At(f32::INFINITY), Moment::At(f32::INFINITY)),
+    (
+        "A crate in the ground! Stand on it and press [Down] to open it",
+        Moment::At(3.8),
+        Moment::At(4.4),
+    ),
+    (
+        "A walker: harmless, without spikes. Jump on it to defeat it",
+        Moment::At(4.5),
+        Moment::At(5.4),
+    ),
+    (
+        "Lava! It is deadly: jump over it",
+        Moment::At(5.6),
+        Moment::At(6.3),
+    ),
+    (
+        "Touch the white finish blocks to end the tutorial",
+        Moment::At(14.0),
+        Moment::At(f32::INFINITY),
+    ),
 ];
 
 /// The text balloons of the tutorial
@@ -247,10 +267,10 @@ fn follow_progress(
             let end = rest[start..]
                 .find(']')
                 .map_or(rest.len(), |end| start + end);
-            let action = if &rest[start..=end] == "[Up]" {
-                crate::controls::Action::Up
-            } else {
-                crate::controls::Action::Act
+            let action = match &rest[start..=end] {
+                "[Up]" => crate::controls::Action::Up,
+                "[Down]" => crate::controls::Action::Down,
+                _ => crate::controls::Action::Act,
             };
             parts.push(Part::Text(rest[..start].to_string()));
             parts.push(Part::Key(bindings.key(action)));
@@ -343,11 +363,12 @@ mod tests {
             .map(|balloon| balloon.0.clone())
     }
 
-    /// Move the player this many Ardean Distances right of where it started, on the ground
+    /// Move the player this many Ardean Distances right of where it started, high above the ground
     fn move_right(app: &mut App, distances: f32) {
         let blocks = distances * crate::ardean_view::ARDEAN_DISTANCE / crate::level::TILE_SIZE;
         let start = app.world().resource::<TutorialProgress>().start_x.unwrap();
-        let y = crate::game::tests_support::player_body(app).position.y;
+        // Above the ground, so that the player never touches the lava nor the walker
+        let y = 12.0 * crate::level::TILE_SIZE;
         crate::game::tests_support::set_player(
             app,
             Vec2::new(start + blocks * crate::level::TILE_SIZE, y),

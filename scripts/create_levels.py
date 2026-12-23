@@ -452,6 +452,14 @@ def build_tutorial():
     for column in range(pit, pit + 2):
         for row in range(surface, surface + 3):
             level.set(column, row, WATER)
+    # A crate with a cross in the ground, 4 Ardean Distances right of the start
+    level.set(START_COLUMN + 4 * ardean_distance, surface, POWER_UP_BLOCK_UP)
+    # A harmless walker, 5 Ardean Distances right of the start
+    level.set(START_COLUMN + 5 * ardean_distance, surface - 1, WALK_ENEMY)
+    # A pit with lava, 2 blocks wide and 1 block deep, 6 Ardean Distances right of the start
+    lava = START_COLUMN + 6 * ardean_distance
+    for column in range(lava, lava + 2):
+        level.set(column, surface, LAVA)
     return level
 
 if __name__ == "__main__":
