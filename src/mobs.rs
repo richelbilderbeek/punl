@@ -203,6 +203,29 @@ mod tests {
         assert_eq!(mob(&mut app).size, Vec2::splat(TILE_SIZE));
     }
 
+    /// A floating or bouncing enemy that bumps into a mob bounces back
+    #[test]
+    fn a_flying_enemy_bounces_off_a_mob() {
+        let mut app = play_with(Tile::BarPrala);
+        app.update();
+        let mushroom = mob(&mut app);
+        let assets = app.world().resource::<crate::assets::GameAssets>().clone();
+        let kind = crate::enemies::EnemyKind::Floater(crate::floating::FloaterKind::Harmless);
+        let position = mushroom.position + Vec2::new(TILE_SIZE / 2.0, 0.0);
+        crate::enemies::spawn_enemy(&mut app.world_mut().commands(), &assets, kind, position);
+        app.world_mut().flush();
+        app.update();
+        let (body, enemy) = app
+            .world_mut()
+            .query::<(&Body, &crate::enemies::Enemy)>()
+            .iter(app.world())
+            .map(|(body, enemy)| (*body, enemy.direction))
+            .next()
+            .unwrap();
+        assert!(!body.overlaps(&mob(&mut app)));
+        assert!(enemy > 0.0);
+    }
+
     /// The number of a tile in a level
     fn count_in(number: usize, tile: Tile) -> usize {
         Level::load(level_path(number)).unwrap().find(tile).len()
