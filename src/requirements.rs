@@ -616,4 +616,75 @@ mod tests {
         assert!(read(".github/workflows/deploy_website.yml").contains("--example profile"));
         assert!(read("examples/profile.rs").contains("pprof"));
     }
+
+    /// The plants and animals of Arde, as described on the page about Arde
+    const LIFE_ON_ARDE: [&str; 12] = [
+        "jirri_basla",
+        "ilma_kabosh",
+        "balat_srar",
+        "mil_dwili",
+        "kobor_hoot",
+        "ara_hoot",
+        "tahti_neml",
+        "ra_nifid",
+        "bes_sallur",
+        "zar_hyet",
+        "hadmsh_hab",
+        "bar_prala",
+    ];
+
+    /// Tests R17.21: The website has a page about Arde, the world of the game, that uses the images of the game.
+    /// It shows the map of Arde of the 'Start level' screen and an image of the planet Arde,
+    /// the sprites of the players (who are nsana), the sprite of a closed door (the swing stairs
+    /// and the door together), and the sprite of every plant and animal that it describes.
+    /// Plants and animals that are not in the game yet have a sprite too
+    #[test]
+    fn the_page_about_arde_shows_the_images_of_the_game() {
+        assert!(read("zensical.toml").contains("{ \"Arde\" = \"arde.md\" }"));
+        let page = read("docs/arde.md");
+        for image in [
+            "sprites/arde.svg",
+            "images/planet_arde.svg",
+            "sprites/player_1.svg",
+            "sprites/player_2.svg",
+            "sprites/tiles/closed_door_house.svg",
+        ] {
+            assert!(page.contains(&format!("({image})")), "{image}");
+        }
+        for name in LIFE_ON_ARDE {
+            assert!(page.contains(&format!("(sprites/{name}.svg)")), "{name}");
+            assert!(
+                std::path::Path::new(&format!("assets/sprites/{name}.svg")).exists(),
+                "{name}"
+            );
+        }
+        let copy = read("scripts/copy_assets_to_website.py");
+        assert!(copy.contains("closed_door_house"));
+    }
+
+    /// Is a sprite used by the code of the game? The tests of the requirements do not count
+    fn is_used_in_the_game(name: &str) -> bool {
+        std::fs::read_dir("src").unwrap().any(|entry| {
+            let path = entry.unwrap().path();
+            path.file_name().unwrap() != "requirements.rs"
+                && std::fs::read_to_string(&path).is_ok_and(|code| {
+                    code.contains(&format!("\"{name}\""))
+                        || code.contains(&format!("sprites/{name}.svg"))
+                })
+        })
+    }
+
+    /// Tests R17.22: The 'Sprites' page has a section 'Unused sprites',
+    /// with a table of the sprites that are not used in the game (yet)
+    #[test]
+    fn the_sprites_page_lists_the_unused_sprites() {
+        let page = read("docs/sprites.md");
+        let unused_section = page.split("## Unused sprites").nth(1).unwrap();
+        for entry in std::fs::read_dir("assets/sprites").unwrap() {
+            let path = entry.unwrap().path();
+            let name = path.file_stem().unwrap().to_str().unwrap().to_string();
+            let listed = unused_section.contains(&format!("(sprites/{name}.svg)"));
+            assert_eq!(listed, !is_used_in_the_game(&name), "{name}");
+        }
+    }
 }
