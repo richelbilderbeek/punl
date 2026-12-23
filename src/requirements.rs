@@ -687,4 +687,42 @@ mod tests {
             assert_eq!(listed, !is_used_in_the_game(&name), "{name}");
         }
     }
+
+    /// Tests R17.23: The website has a page 'Sound', on which a visitor can play all music and sound effects:
+    /// in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'.
+    /// The past ones are the earlier versions of the music and sound effects, from the history of the repository
+    #[test]
+    fn the_sound_page_plays_all_music_and_sound_effects() {
+        assert!(read("zensical.toml").contains("{ \"Sound\" = \"sound.md\" }"));
+        let page = read("docs/sound.md");
+        let section = |title: &str| {
+            page.split(&format!("\n## {title}\n"))
+                .nth(1)
+                .unwrap()
+                .split("\n## ")
+                .next()
+                .unwrap()
+                .to_string()
+        };
+        for (folder, now, past) in [
+            ("music", "Music", "Past music"),
+            ("sounds", "Sound effects", "Past sound effects"),
+        ] {
+            let now = section(now);
+            for entry in std::fs::read_dir(format!("assets/{folder}")).unwrap() {
+                let name = entry.unwrap().file_name().into_string().unwrap();
+                assert!(
+                    now.contains(&format!(
+                        "<audio controls preload=\"none\" src=\"{folder}/{name}\">"
+                    )),
+                    "{name}"
+                );
+            }
+            assert!(section(past).contains("src=\"https://cdn.jsdelivr.net/gh/"));
+        }
+        assert!(
+            read("scripts/copy_assets_to_website.py")
+                .contains("for folder in [\"music\", \"sounds\"]")
+        );
+    }
 }

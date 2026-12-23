@@ -24,6 +24,11 @@ def main():
     os.makedirs("docs/fonts", exist_ok=True)
     shutil.copy("assets/fonts/ArdeanFont.ttf", "docs/fonts/ArdeanFont.ttf")
     os.makedirs("docs/sprites/tiles", exist_ok=True)
+    # The music and sound effects, for the 'Sound' page
+    for folder in ["music", "sounds"]:
+        os.makedirs(f"docs/{folder}", exist_ok=True)
+        for name in sorted(os.listdir(f"assets/{folder}")):
+            shutil.copy(f"assets/{folder}/{name}", f"docs/{folder}/{name}")
     # Every sprite, also the ones that are not used in the game (yet)
     for name in sorted(os.listdir("assets/sprites")):
         if name.endswith(".svg"):
