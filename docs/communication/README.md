@@ -40,3 +40,4 @@ These are all the communication files, newest first:
 Thanks to everyone that collaborates on this game, by GitHub username:
 
 - [`richelbilderbeek`](https://github.com/richelbilderbeek), the repo owner
+- [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek), with his AI agent Claudia
