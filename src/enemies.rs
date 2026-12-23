@@ -100,6 +100,8 @@ impl EnemyKind {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum EnemyState {
     Walking,
+    /// A `bes_sallur` that bursts up out of the ground, to trap the player
+    Striking,
 }
 
 /// The walking speed of these enemies, in pixels per second
@@ -263,7 +265,7 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
 #[must_use]
 pub fn size(enemy: &Enemy) -> Vec2 {
     match enemy.kind {
-        EnemyKind::BesSallur => Vec2::new(TILE_SIZE, BES_SALLUR_LENGTH),
+        EnemyKind::BesSallur => Vec2::new(BES_SALLUR_LENGTH, TILE_SIZE),
         EnemyKind::BalatSrar => Vec2::new(2.0 * TILE_SIZE, TILE_SIZE),
         _ => Vec2::splat(TILE_SIZE),
     }
@@ -271,14 +273,14 @@ pub fn size(enemy: &Enemy) -> Vec2 {
 
 /// The length of a `bes_sallur`, in pixels
 pub const BES_SALLUR_LENGTH: f32 = 6.0 * TILE_SIZE;
-/// How far a `bes_sallur` strikes up, out of its pit, in pixels, and how fast it moves,
-/// in pixels per second, when striking and when going back
-pub const BES_SALLUR_STRIKE: f32 = 3.0 * TILE_SIZE;
+/// How far a `bes_sallur` bursts up, from under the ground onto the ground, in pixels,
+/// and how fast it moves, in pixels per second, when bursting up and when sliding back
+pub const BES_SALLUR_STRIKE: f32 = 2.0 * TILE_SIZE;
 pub const BES_SALLUR_STRIKE_SPEED: f32 = 240.0;
-pub const BES_SALLUR_BACK_SPEED: f32 = 48.0;
-/// How close, horizontally, the player comes to the pit of a `bes_sallur` before it strikes,
-/// in pixels: within 2 blocks of its pit
-pub const BES_SALLUR_REACH: f32 = 2.5 * TILE_SIZE;
+pub const BES_SALLUR_BACK_SPEED: f32 = 32.0;
+/// How long a `bes_sallur` waits before it bursts up, and how long it stays up, in seconds
+pub const BES_SALLUR_WAIT_SECONDS: f32 = 0.3;
+pub const BES_SALLUR_UP_SECONDS: f32 = 3.0;
 
 /// The enemies of a level, with where they start
 #[must_use]
@@ -294,7 +296,7 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
                     // A balat_srar lies on its tile and the one at its right
                     let offset = match kind {
                         EnemyKind::BesSallur => {
-                            Vec2::new(0.0, -(BES_SALLUR_LENGTH - TILE_SIZE) / 2.0)
+                            Vec2::new((BES_SALLUR_LENGTH - TILE_SIZE) / 2.0, 0.0)
                         }
                         EnemyKind::BalatSrar => Vec2::new(TILE_SIZE / 2.0, 0.0),
                         _ => Vec2::ZERO,
@@ -447,17 +449,40 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
             enemy.seconds = 0.0;
         }
     } else if enemy.kind == EnemyKind::BesSallur {
-        // It strikes up out of its pit when the player comes near, else it goes back down
-        let near = (player.position.x - enemy.start.x).abs() <= BES_SALLUR_REACH;
-        let (target, speed) = if near {
-            (enemy.start.y + BES_SALLUR_STRIKE, BES_SALLUR_STRIKE_SPEED)
-        } else {
-            (enemy.start.y, BES_SALLUR_BACK_SPEED)
-        };
-        let step = speed * seconds;
-        body.position.y += (target - body.position.y).clamp(-step, step);
+        move_bes_sallur(enemy, body, player, seconds);
     }
     // A balat_srar lies still on the bottom of the water
+}
+
+/// A `bes_sallur` hides under the ground. When the player walks over it, it bursts up,
+/// onto the ground, to trap the player between its head and its tail.
+/// After a while, it slides back under the ground
+fn move_bes_sallur(enemy: &mut Enemy, body: &mut Body, player: &Body, seconds: f32) {
+    let surface = enemy.start.y + 1.5 * TILE_SIZE;
+    let on_it = (player.position.x - enemy.start.x).abs() <= BES_SALLUR_LENGTH / 2.0
+        && player.position.y - player.size.y / 2.0 <= surface + 4.0;
+    if enemy.state == EnemyState::Walking {
+        if on_it {
+            enemy.state = EnemyState::Striking;
+            enemy.jump_seconds = 0.0;
+        }
+        return;
+    }
+    enemy.jump_seconds += seconds;
+    let (target, speed) = if enemy.jump_seconds < BES_SALLUR_WAIT_SECONDS {
+        (enemy.start.y, 0.0)
+    } else if enemy.jump_seconds < BES_SALLUR_WAIT_SECONDS + BES_SALLUR_UP_SECONDS {
+        (enemy.start.y + BES_SALLUR_STRIKE, BES_SALLUR_STRIKE_SPEED)
+    } else {
+        (enemy.start.y, BES_SALLUR_BACK_SPEED)
+    };
+    let step = speed * seconds;
+    body.position.y += (target - body.position.y).clamp(-step, step);
+    // Back under the ground, it hides again
+    if speed == BES_SALLUR_BACK_SPEED && (body.position.y - enemy.start.y).abs() < f32::EPSILON {
+        body.position.y = enemy.start.y;
+        enemy.state = EnemyState::Walking;
+    }
 }
 
 /// After jumping on an enemy, the player bounces up from the top of the enemy

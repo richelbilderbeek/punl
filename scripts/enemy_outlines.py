@@ -113,10 +113,11 @@ OUTLINES.update({
     "ra_nifid": ("#b05010", "#f09040", 16, 32,
         "M6 1 Q8 0 10 1 Q11 3 10 5 L11 6 Q13 9 12 16 L14 31 L12 31 L10 20 L8 31 L6 31 L6 20 "
         "L4 31 L2 31 L4 16 Q3 9 5 6 L6 5 Q5 3 6 1 Z", False),
-    # Bes sallur: a dangerous snake, that lurks upright in a pit on Dahl Radam:
-    # a head of one block, at its top, and a body of five blocks
-    "bes_sallur": ("#907010", "#e0c040", 16, 96,
-        "M8 1 Q2 2 2 8 Q2 14 6 16 Q3 24 6 32 Q9 40 6 48 Q3 56 6 64 Q9 72 6 80 Q3 88 8 95 Q11 88 10 80 Q13 72 10 64 Q7 56 10 48 Q13 40 10 32 Q7 24 10 16 Q14 14 14 8 Q14 2 8 1 Z",
+    # Bes sallur: a dangerous snake, that hides horizontally under the ground on Dahl Radam:
+    # a head of one block, at its left, and a body of five blocks
+    "bes_sallur": ("#907010", "#e0c040", 96, 16,
+        "M1 8 Q2 2 8 2 Q14 2 16 6 Q24 3 32 6 Q40 9 48 6 Q56 3 64 6 Q72 9 80 6 Q88 3 95 8 "
+        "Q88 11 80 10 Q72 13 64 10 Q56 7 48 10 Q40 13 32 10 Q24 7 16 10 Q14 14 8 14 Q2 14 1 8 Z",
         False),
     # Zar hyet: a tiny, thread-like creature
     "zar_hyet": ("#808070", "#d0d0b0", 16, 16,

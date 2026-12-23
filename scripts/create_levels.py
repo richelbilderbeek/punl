@@ -131,8 +131,8 @@ def without_bricks_and_hard_blocks(level):
 # The levels on Dahl Radam, which each have pits in which a bes_sallur lurks, and how many
 DAHL_RADAM = [4, 5, 6]
 BES_SALLURS = 2
-# The depth of the pit of a bes_sallur, in blocks
-BES_SALLUR_PIT_DEPTH = 7
+# The length of a bes_sallur, and so of its pit, in blocks
+BES_SALLUR_LENGTH = 6
 
 
 def number_of_enemies(number):
@@ -248,20 +248,19 @@ def build(number, seed=None):
         used.update(range(first, last + 1))
 
     wanted = wanted_enemies(number, rng)
-    # First, as these need high ground: on Dahl Radam: pits, of one block wide, in which a bes_sallur lurks, upright,
-    # with its head one block below the ground
+    # On Dahl Radam: bes_sallurs, that hide horizontally under the ground,
+    # in a pit of 6 blocks wide and 1 block deep, just below the surface.
+    # The head of a bes_sallur is at the left of its pit
     for _ in range(wanted[BES_SALLUR]):
-        candidates = [column for column in places(1, 2)
-                      if tops[column] + BES_SALLUR_PIT_DEPTH < HEIGHT]
-        assert candidates, f"No room for the pit of a bes_sallur in level {number}"
+        candidates = [column for column in places(BES_SALLUR_LENGTH, 1)
+                      if tops[column] + 2 < HEIGHT]
+        assert candidates, f"No room for a bes_sallur in level {number}"
         column = rng.choice(candidates)
         top = tops[column]
-        for depth in range(BES_SALLUR_PIT_DEPTH):
-            level.set(column, top + depth, EMPTY)
-        level.set(column - 1, top, PIT_EDGE)
-        level.set(column + 1, top, PIT_EDGE)
+        for offset in range(BES_SALLUR_LENGTH):
+            level.set(column + offset, top + 1, EMPTY)
         level.set(column, top + 1, BES_SALLUR)
-        take(column - 2, column + 2)
+        take(column - 1, column + BES_SALLUR_LENGTH)
     # Lower areas: with lava, or holding water and a balat_srar
     areas = []
     balat_srars = wanted[BALAT_SRAR]
