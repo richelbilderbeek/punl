@@ -225,7 +225,7 @@ mod tests {
     }
 
     /// Tests R11.13.4: a `plant_enemy` is 1 block wide and 2 blocks high,
-    /// and looks like a cactus that extends upwards, with an arm at each side
+    /// and looks like a cactus on a short stem, that is mostly spiky
     #[test]
     fn a_plant_is_a_cactus_of_one_by_two_blocks() {
         use crate::level::TILE_SIZE;
@@ -235,5 +235,10 @@ mod tests {
         assert!(svg.contains("width=\"16\" height=\"32\""), "{svg}");
         let outlines = std::fs::read_to_string("scripts/enemy_outlines.py").unwrap();
         assert!(outlines.contains("plant_enemy: a cactus"));
+        // Mostly spiky: straight lines only, with many spikes
+        let line = outlines.lines().find(|line| line.contains("\"plant_enemy\"")).unwrap();
+        let path = outlines.split(line).nth(1).unwrap().split("False").next().unwrap();
+        assert!(!path.contains('Q') && !path.contains('C'), "{path}");
+        assert!(path.matches('L').count() >= 16, "{path}");
     }
 }
