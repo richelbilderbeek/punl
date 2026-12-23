@@ -516,9 +516,9 @@ The rules for all screens, then the rules for each screen.
   The information about the game is 'Punl: a 2D Journey is a true 2D platformer,
   that shows the 1D world view of a 2D character'
     - [x] R12.11.1: 'About' shows the version of the game, as in `Cargo.toml`
-    - [ ] R12.11.2: The URL of the game must look clickable,
+    - [x] R12.11.2: The URL of the game must look clickable,
       similar to how other HTML elements indicate that they are clickable
-    - [ ] R12.11.3: When the user clicks on the URL of the game's Zensical homepage,
+    - [x] R12.11.3: When the user clicks on the URL of the game's Zensical homepage,
       the game opens a web browser at that page
 
 ### Game screen
