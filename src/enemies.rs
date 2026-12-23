@@ -2,7 +2,7 @@
 //!
 //! - the floating enemies: sink slowly, then dart up towards the player
 //! - the bouncing enemies: stay where they are, and jump up 3 blocks high, again and again
-//! - `balat_srar`: floats in the water of a lower area, bobbing up and down.
+//! - `balat_srar`: a neutral animal in a shell, that lies on the bottom of the water of a lower area.
 //!   It cannot be jumped on
 //!
 //! An enemy starts moving when the player comes near.
@@ -105,9 +105,6 @@ pub const FLOATING_DART_SECONDS: f32 = 0.5;
 /// The speed of a sinking floating enemy, and of a darting floating enemy, in pixels per second
 pub const FLOATING_SINK: Vec2 = Vec2::new(0.0, -30.0);
 pub const FLOATING_DART: Vec2 = Vec2::new(60.0, 90.0);
-/// How far a `balat_srar` bobs up and down, in pixels, and how fast, in radians per second
-pub const BALAT_SRAR_BOB: f32 = 4.0;
-pub const BALAT_SRAR_BOB_SPEED: f32 = 2.0;
 /// A walking enemy
 #[derive(Component, Debug, Clone, PartialEq)]
 pub struct Enemy {
@@ -255,14 +252,10 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
     }
 }
 
-/// The size of an enemy: one block, apart from the `balat_srar`, which is two blocks high
+/// The size of an enemy: one block
 #[must_use]
-pub fn size(enemy: &Enemy) -> Vec2 {
-    if enemy.kind == EnemyKind::BalatSrar {
-        Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE)
-    } else {
-        Vec2::splat(TILE_SIZE)
-    }
+pub fn size(_enemy: &Enemy) -> Vec2 {
+    Vec2::splat(TILE_SIZE)
 }
 
 /// The enemies of a level, with where they start
@@ -420,11 +413,8 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         } else {
             enemy.seconds = 0.0;
         }
-    } else {
-        // A balat_srar floats in the water, bobbing up and down
-        body.position.y =
-            enemy.start.y + BALAT_SRAR_BOB * (BALAT_SRAR_BOB_SPEED * enemy.seconds).sin();
     }
+    // A balat_srar lies still on the bottom of the water
 }
 
 /// After jumping on an enemy, the player bounces up from the top of the enemy
@@ -448,6 +438,9 @@ fn enemy_contacts(
                 crate::floating::floater_contact(kind, &player, body, enemy.direction > 0.0)
             } else if let EnemyKind::Bouncer(kind) = enemy.kind {
                 crate::bouncing::bouncer_contact(kind, &player, body, enemy.direction > 0.0)
+            } else if enemy.kind == EnemyKind::BalatSrar {
+                // A neutral mob: touching it does nothing
+                Contact::None
             } else {
                 enemy
                     .parts(body)

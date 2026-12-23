@@ -362,11 +362,11 @@ Table 1: which enemies are introduced at which level
 
 ![balat_srar](sprites/balat_srar.svg){ width="48" }
 
-- [ ] R11.14: a balat_srar is an animal in a shell that lives at the bottom of the sea, as in the book:
+- [x] R11.14: a balat_srar is an animal in a shell that lives at the bottom of the sea, as in the book:
   it lies still on the bottom of the water of a lower area. It looks like a shell,
   one block wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
   As with nearly everything in a 2D world, the sprites of the player and a balat_srar never overlap
-    - [ ] R11.14.1: a balat_srar is completely submerged in water: it lies on the bottom of
+    - [x] R11.14.1: a balat_srar is completely submerged in water: it lies on the bottom of
       a lower area with water, which is three blocks deep
 
 ### Floating enemies

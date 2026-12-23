@@ -26,9 +26,8 @@ TRACK_DASH = 6
 # name: (darker color, lighter color, width, height, outline, walks)
 OUTLINES = {
     # A balat_srar: a long leaf, with a curl at its bottom
-    "balat_srar": ("#107070", "#30b0b0", 16, 32,
-        "M11 1 C14 7 14 15 11 22 Q10 25 12 27 Q14.5 28 14 30 Q12.5 31.5 10 30.5 "
-        "Q7 29 7.5 25 C5 20 3 10 11 1 Z",
+    "balat_srar": ("#107070", "#30b0b0", 16, 16,
+        "M1.5 14.5 Q1.5 6 6 3.5 Q9 2 11.5 3.5 Q15 6 14.5 11 L15 13 Q15 14.5 13.5 14.5 Z",
         False),
     # The plant_enemy: a cactus of one block wide and two blocks high, that extends upwards,
     # with an arm at each side

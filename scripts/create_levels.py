@@ -267,8 +267,8 @@ def build(number):
         level.set(column - 1, top, PIT_EDGE)
         level.set(column + width, top, PIT_EDGE)
         for index in range(count):
-            # A balat_srar is in the middle of the water
-            level.set(column + 2 * index, top + 1, BALAT_SRAR)
+            # A balat_srar lies on the bottom of the water
+            level.set(column + 2 * index, top + 2, BALAT_SRAR)
         take(column - 2, column + width + 1)
     # Crates in the ground, spread over the level: the only crates
     # Each level provides 2 flashbangs
