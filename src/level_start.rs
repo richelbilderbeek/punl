@@ -486,22 +486,12 @@ mod tests {
     /// Tests R12.14.8: if the level introduces new types of enemy, their sprites at the top-right corner
     #[test]
     fn the_new_types_of_enemy_are_shown_at_the_top_right() {
-        for (level, sprites) in [
-            (1, vec!["sprites/harmless_walker.svg"]),
-            (2, vec!["sprites/plant_enemy.svg"]),
-            (
-                5,
-                vec!["sprites/balat_srar.svg", "sprites/harmless_bouncer.svg"],
-            ),
-            (
-                9,
-                vec![
-                    "sprites/aggressive_walker.svg",
-                    "sprites/aggressive_floater.svg",
-                    "sprites/aggressive_bouncer.svg",
-                ],
-            ),
-        ] {
+        for level in [1, 2, 5, 9] {
+            let sprites: Vec<String> = crate::enemies::introduced_enemies(level)
+                .iter()
+                .map(|name| format!("sprites/{name}.svg"))
+                .collect();
+            assert_eq!(sprites.len(), 2);
             let mut app = start_level(level);
             let mut shown: Vec<(String, Node)> = app
                 .world_mut()
@@ -510,7 +500,7 @@ mod tests {
                 .map(|(image, node)| (image.image.path().unwrap().to_string(), node.clone()))
                 .collect();
             shown.sort_by_key(|(name, _)| sprites.iter().position(|sprite| sprite == name));
-            let names: Vec<&str> = shown.iter().map(|(name, _)| name.as_str()).collect();
+            let names: Vec<String> = shown.iter().map(|(name, _)| name.clone()).collect();
             assert_eq!(names, sprites, "level {level}");
             for (_, node) in &shown {
                 assert_eq!(node.position_type, PositionType::Absolute);

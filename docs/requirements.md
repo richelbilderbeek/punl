@@ -287,7 +287,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
     - [x] R11.5.4: whenever a compartment with a spike is touched by the player, for 500 ms,
       a spike is drawn that extrudes from that compartment. This is one of the few exceptions
       where sprites may overlap: when the player and a spike overlap, it is clear that the player is hurt
-- [ ] R11.6: Each level introduces two or more new types of enemy, as in Table 1.
+- [x] R11.6: Each level introduces two or more new types of enemy, as in Table 1.
   Level 4, the first on Dahl Radam, introduces the bes_sallur.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in its block in the ground
@@ -305,15 +305,15 @@ Table 1: which enemies are introduced at which level
 
 | Level | Enemy name | Enemy sprite |
 |-------|------------|--------------|
-| 1 | [Harmless walker](sprites/harmless_walker.svg) | [<img src="sprites/harmless_walker.svg" alt="harmless_walker" width="48">](sprites/harmless_walker.svg) |
-| 2 | [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
-| 3 | [Harmless floater](sprites/harmless_floater.svg) | [<img src="sprites/harmless_floater.svg" alt="harmless_floater" width="48">](sprites/harmless_floater.svg) |
-| 4 | [Forward walker](sprites/forward_walker.svg), [Bes sallur](sprites/bes_sallur.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) [<img src="sprites/bes_sallur.svg" alt="bes_sallur" width="48">](sprites/bes_sallur.svg) |
-| 5 | [Balat srar](sprites/balat_srar.svg), [Harmless bouncer](sprites/harmless_bouncer.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) [<img src="sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">](sprites/harmless_bouncer.svg) |
-| 6 | [Forward floater](sprites/forward_floater.svg), [Forward bouncer](sprites/forward_bouncer.svg) | [<img src="sprites/forward_floater.svg" alt="forward_floater" width="48">](sprites/forward_floater.svg) [<img src="sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">](sprites/forward_bouncer.svg) |
-| 7 | [Horizontal walker](sprites/horizontal_walker.svg), [Downward floater](sprites/downward_floater.svg), [Downward bouncer](sprites/downward_bouncer.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) [<img src="sprites/downward_floater.svg" alt="downward_floater" width="48">](sprites/downward_floater.svg) [<img src="sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">](sprites/downward_bouncer.svg) |
-| 8 | [Upwards walker](sprites/upwards_walker.svg), [Upwards floater](sprites/upwards_floater.svg), [Upwards bouncer](sprites/upwards_bouncer.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) [<img src="sprites/upwards_floater.svg" alt="upwards_floater" width="48">](sprites/upwards_floater.svg) [<img src="sprites/upwards_bouncer.svg" alt="upwards_bouncer" width="48">](sprites/upwards_bouncer.svg) |
-| 9 | [Aggressive walker](sprites/aggressive_walker.svg), [Aggressive floater](sprites/aggressive_floater.svg), [Aggressive bouncer](sprites/aggressive_bouncer.svg) | [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) [<img src="sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">](sprites/aggressive_floater.svg) [<img src="sprites/aggressive_bouncer.svg" alt="aggressive_bouncer" width="48">](sprites/aggressive_bouncer.svg) |
+| 1 | [Harmless walker](sprites/harmless_walker.svg), [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/harmless_walker.svg" alt="harmless_walker" width="48">](sprites/harmless_walker.svg) [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
+| 2 | [Harmless floater](sprites/harmless_floater.svg), [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/harmless_floater.svg" alt="harmless_floater" width="48">](sprites/harmless_floater.svg) [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
+| 3 | [Harmless bouncer](sprites/harmless_bouncer.svg), [Forward floater](sprites/forward_floater.svg) | [<img src="sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">](sprites/harmless_bouncer.svg) [<img src="sprites/forward_floater.svg" alt="forward_floater" width="48">](sprites/forward_floater.svg) |
+| 4 | [Bes sallur](sprites/bes_sallur.svg), [Forward bouncer](sprites/forward_bouncer.svg) | [<img src="sprites/bes_sallur.svg" alt="bes_sallur" width="48">](sprites/bes_sallur.svg) [<img src="sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">](sprites/forward_bouncer.svg) |
+| 5 | [Balat srar](sprites/balat_srar.svg), [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
+| 6 | [Downward floater](sprites/downward_floater.svg), [Downward bouncer](sprites/downward_bouncer.svg) | [<img src="sprites/downward_floater.svg" alt="downward_floater" width="48">](sprites/downward_floater.svg) [<img src="sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">](sprites/downward_bouncer.svg) |
+| 7 | [Upwards walker](sprites/upwards_walker.svg), [Upwards floater](sprites/upwards_floater.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) [<img src="sprites/upwards_floater.svg" alt="upwards_floater" width="48">](sprites/upwards_floater.svg) |
+| 8 | [Upwards bouncer](sprites/upwards_bouncer.svg), [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/upwards_bouncer.svg" alt="upwards_bouncer" width="48">](sprites/upwards_bouncer.svg) [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
+| 9 | [Aggressive floater](sprites/aggressive_floater.svg), [Aggressive bouncer](sprites/aggressive_bouncer.svg) | [<img src="sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">](sprites/aggressive_floater.svg) [<img src="sprites/aggressive_bouncer.svg" alt="aggressive_bouncer" width="48">](sprites/aggressive_bouncer.svg) |
 
 ### Walker enemies
 
