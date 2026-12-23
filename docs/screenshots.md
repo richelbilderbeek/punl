@@ -5,6 +5,27 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-23: version 0.22: the journey, bricks of old dams, and controls for tablets
+
+Changes:
+
+- The main character talks during the journey: 'Punl it is' at the start of level 1,
+  and about the remains of the dams of the Punizlans and the Vanizlans on Dahl Radam
+- Bricks: red ground blocks, the remnants of those dams, where the slope meets the flat part of the mountain
+- The tutorial level has a pit with water, and the main character tells about flashbangs and the Ardean View
+- The up key jumps, and the action key (Space) is for actions: holding it triggers a flashbang
+- The control keys on the screen can be pressed or clicked, for playing on a tablet, and an active key is highlighted
+- The level, the lives and the flashbangs are at the top right of the game screen
+- The About screen links to the website
+- Every level introduces two new types of enemy
+- The website has pages on how to contribute, and acknowledgments
+
+![The start of level 1: 'Punl it is'](screenshots/2026-12-23_release_0_22/start.png)
+![The remains of the dam of the Punizlans, in bricks](screenshots/2026-12-23_release_0_22/dam.png)
+![The remains of the counter-dam of the Vanizlans](screenshots/2026-12-23_release_0_22/counter_dam.png)
+![The main menu](screenshots/2026-12-23_release_0_22/menu.png)
+![The About screen, with a link to the website](screenshots/2026-12-23_release_0_22/about.png)
+
 ## 2026-12-23: version 0.21: a tutorial, a calmer main menu and clearing levels in 2D
 
 Changes:

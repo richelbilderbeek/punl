@@ -520,7 +520,7 @@ The rules for all screens, then the rules for each screen.
 
 ### About screen
 
-![About screen](screenshots/2026-12-23_release_0_21/about.png){ width="384" }
+![About screen](screenshots/2026-12-23_release_0_22/about.png){ width="384" }
 
 - [x] R12.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game,
   (3) the software license and (4) how to return to the main menu screen.
@@ -764,7 +764,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 - [x] R18.1: A new release is created when a version tag is pushed. This version tag triggers a CI script
   that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release
-- [x] R18.2: Releases `v0.1` to `v0.21`
+- [x] R18.2: Releases `v0.1` to `v0.22`
 - [x] R18.3: The version of the game in `Cargo.toml` matches the latest release,
   which the release workflow checks
 
@@ -861,7 +861,8 @@ General requirements for the game.
   where each commit is a timepoint. The commit numbers are not visible.
   On the y-axis it shows the time in milliseconds.
   Each of the three times (average, median and slowest) are shown by a differently colored line.
-  The script to create this plot can be found at `docs/scripts/create_runtime_speed_profile_plot.py`
+  The script to create this plot can be found at
+  [`docs/scripts/create_runtime_speed_profile_plot.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/scripts/create_runtime_speed_profile_plot.py)
 
 ## 24. Journey
 
