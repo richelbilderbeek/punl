@@ -424,6 +424,12 @@ pub fn level_path(number: usize) -> String {
 /// The path of the tutorial level
 pub const TUTORIAL_PATH: &str = "assets/levels/tutorial.tmx";
 
+/// The text of a level that is part of the game, for a web browser, which has no files
+#[must_use]
+pub fn embedded_level(_path: &Path) -> Option<&'static str> {
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1662,5 +1668,25 @@ mod tests {
                 .unwrap()
                 .contains("R9.10: It is not (yet) told")
         );
+    }
+
+    /// Tests R2.6.1: In the online game, every level can be played: the levels of the journey,
+    /// the tutorial level and the levels of the menu screens. As a web browser has no files,
+    /// these levels are part of the game
+    #[test]
+    fn every_level_is_part_of_the_game() {
+        let paths = (1..=LEVEL_COUNT)
+            .map(level_path)
+            .chain(MENU_LEVELS.iter().map(|name| menu_level_path(name)))
+            .chain(std::iter::once(TUTORIAL_PATH.to_string()));
+        for path in paths {
+            let embedded = embedded_level(Path::new(&path));
+            assert_eq!(
+                embedded,
+                Some(std::fs::read_to_string(&path).unwrap().as_str()),
+                "{path}"
+            );
+        }
+        assert_eq!(embedded_level(Path::new("does_not_exist.tmx")), None);
     }
 }

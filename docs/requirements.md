@@ -34,6 +34,9 @@ The requirements of these requirements.
   A script converts the game to WebAssembly, which Bevy supports.
   The home page of the website has the link 'Play online', right after the description of the game,
   that opens the game on a page of its own, in a new tab. There is no 'Play online' page
+    - [ ] R2.6.1: In the online game, every level can be played: the levels of the journey,
+      the tutorial level and the levels of the menu screens. As a web browser has no files,
+      these levels are part of the game
 - [x] R2.7: The game is a true 2D platform game, which means that there is no hidden
   third dimension that keeps (e.g. floating) blocks in place
 - [x] R2.8: The cross is spelled 'cross', without a capital, as it is not a name
