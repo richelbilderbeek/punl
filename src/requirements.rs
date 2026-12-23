@@ -1386,8 +1386,8 @@ mod tests {
                 let target = rest
                     .split_once("](")
                     .and_then(|(_, after)| after.split_once(')'))
-                    .map(|(target, _)| target)
-                    .unwrap_or_default();
+                    .unwrap_or_default()
+                    .0;
                 assert!(
                     before == '[' && rest.contains(&format!("]({target})")),
                     "{name}: {}",
