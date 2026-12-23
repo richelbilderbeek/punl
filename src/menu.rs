@@ -1243,4 +1243,11 @@ mod tests {
         );
         assert_eq!(mode(&app), GameMode::Beginner);
     }
+
+    /// Tests R21.2: The game has three types of game: 'Tutorial', '1 player' and '2 players'
+    #[test]
+    fn there_are_three_types_of_game() {
+        let labels: Vec<_> = GAME_TYPES.iter().map(|item| item.label()).collect();
+        assert_eq!(labels, vec!["Tutorial", "1 player", "2 players"]);
+    }
 }

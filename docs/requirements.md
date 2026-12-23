@@ -248,21 +248,20 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 ![flashbang](sprites/flashbang.svg){ width="48" }
 
-- [x] R10.6: The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode
-- [x] R10.7: In Beginner mode, a player starts with 3 flashbangs.
+- [x] R10.6: In Beginner mode, a player starts with 3 flashbangs.
   In Expert mode, the player has no flashbangs and cannot pick up flashbangs
-- [x] R10.8: A crate with a flashbang creates a flashbang.
+- [x] R10.7: A crate with a flashbang creates a flashbang.
   A player in Beginner mode that touches a flashbang gets one more flashbang.
   Each level has 2 crates with a flashbang, of the second kind, in its ground
-    - [x] R10.8.1: In Expert mode, crates with a flashbang are not opened
-- [x] R10.9: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
+    - [x] R10.7.1: In Expert mode, crates with a flashbang are not opened
+- [x] R10.8: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
   When a flashbang is triggered, the 2D view is shown for 5 seconds,
   after which it fades out gradually, in 5 seconds.
   Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
-    - [x] R10.9.1: when a flashbang is triggered, a sound is played and the screen flashes white,
+    - [x] R10.8.1: when a flashbang is triggered, a sound is played and the screen flashes white,
       after which the 2D view is shown
-    - [x] R10.9.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
-- [x] R10.10: In Beginner mode, the number of flashbangs of the player is shown
+    - [x] R10.8.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
+- [x] R10.9: In Beginner mode, the number of flashbangs of the player is shown
   at the bottom left of the game screen, above the lives, as the lives are: their number, an 'x'
   and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown
 
@@ -787,3 +786,10 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R20.2: At the start of the tutorial level, the main character says
   'Press [→] to move right', with the symbol of the key to move right.
   The text balloon goes away when the player pressed the key to move right
+
+## 21. Game
+
+General requirements for the game.
+
+- [x] R21.1: The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode
+- [x] R21.2: The game has three types of game: 'Tutorial', '1 player' and '2 players'

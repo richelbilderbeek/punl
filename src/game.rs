@@ -2145,7 +2145,7 @@ mod tests {
         assert_eq!(tile(&app, 13), Tile::Ground);
     }
 
-    /// Tests R10.8.1: In Expert mode, crates with a flashbang are not opened
+    /// Tests R10.7.1: In Expert mode, crates with a flashbang are not opened
     #[test]
     fn in_expert_mode_a_flashbang_crate_is_not_opened() {
         use crate::flashbang::GameMode;
@@ -2352,7 +2352,7 @@ mod tests {
         assert!(width <= 3.0 * CONTROL_KEY_ROOM);
     }
 
-    /// Tests R10.10: In Beginner mode, the number of flashbangs of the player is shown
+    /// Tests R10.9: In Beginner mode, the number of flashbangs of the player is shown
     /// at the bottom left of the game screen, above the lives, as the lives are: their number, an 'x'
     /// and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown
     #[test]

@@ -301,7 +301,7 @@ mod tests {
         app.update();
     }
 
-    /// Tests R10.6: The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode
+    /// Tests R21.1: The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode
     #[test]
     fn the_game_starts_in_beginner_mode() {
         let app = test_app();
@@ -309,7 +309,7 @@ mod tests {
         assert_ne!(GameMode::Beginner, GameMode::Expert);
     }
 
-    /// Tests R10.7: In Beginner mode, a player starts with 3 flashbangs.
+    /// Tests R10.6: In Beginner mode, a player starts with 3 flashbangs.
     /// In Expert mode, the player has no flashbangs and cannot pick up flashbangs
     #[test]
     fn a_player_starts_with_3_flashbangs_in_beginner_mode_and_none_in_expert_mode() {
@@ -342,7 +342,7 @@ mod tests {
             .position
     }
 
-    /// Tests R10.8: A crate with a flashbang creates a flashbang.
+    /// Tests R10.7: A crate with a flashbang creates a flashbang.
     /// A player in Beginner mode that touches a flashbang gets one more flashbang.
     /// Each level has 2 crates with a flashbang, of the second kind, in its ground
     #[test]
@@ -392,7 +392,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.9: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
+    /// Tests R10.8: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
     /// When a flashbang is triggered, the 2D view is shown for 5 seconds,
     /// after which it fades out gradually, in 5 seconds.
     /// Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
@@ -461,7 +461,7 @@ mod tests {
         assert!(shown(&app));
     }
 
-    /// Tests R10.9.1: when a flashbang is triggered, a sound is played and the screen flashes white,
+    /// Tests R10.8.1: when a flashbang is triggered, a sound is played and the screen flashes white,
     /// after which the 2D view is shown
     #[test]
     fn a_flashbang_flashes_white_and_the_two_d_view_fades_away() {
@@ -493,7 +493,7 @@ mod tests {
         assert!(shown(&app));
     }
 
-    /// Tests R10.9.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
+    /// Tests R10.8.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
     #[test]
     fn a_flashbang_can_be_triggered_in_the_about_screen() {
         let mut app = test_app();
