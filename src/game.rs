@@ -208,7 +208,8 @@ fn spawn_hud(
     level_number: Res<LevelNumber>,
     mode: Option<Res<crate::flashbang::GameMode>>,
 ) {
-    // In Beginner mode, the flashbangs at the bottom right. In Expert mode, these are never shown
+    // In Beginner mode, the flashbangs at the bottom left, above the lives.
+    // In Expert mode, these are never shown
     if mode.is_none_or(|mode| *mode == crate::flashbang::GameMode::Beginner) {
         let text = outlined_text(&mut images, &flashbang_text(&players), 32.0);
         commands
@@ -217,8 +218,8 @@ fn spawn_hud(
                 FlashbangDisplay,
                 Node {
                     position_type: PositionType::Absolute,
-                    bottom: px(12),
-                    right: px(12),
+                    bottom: px(12.0 + 48.0),
+                    left: px(12),
                     flex_direction: FlexDirection::Row,
                     align_items: AlignItems::Center,
                     column_gap: px(8),
@@ -2201,6 +2202,56 @@ mod tests {
         let expected = app.world().resource::<GameAssets>().player_frames[frame].clone();
         let mut query = app.world_mut().query_filtered::<&Sprite, With<Player>>();
         assert_eq!(query.single(app.world()).unwrap().image, expected);
+    }
+
+    /// Tests R4.4: In the game, the 5 control keys are shown at the bottom right, only as the images of
+    /// those keys: the 4 directional keys in the shape that W, A, S and D are on a keyboard,
+    /// and the jump key a bit to the right of these
+    #[test]
+    fn the_control_keys_are_shown_at_the_bottom_right() {
+        let mut app = play(&small_level());
+        app.update();
+        let display = app
+            .world_mut()
+            .query_filtered::<&Node, With<ControlKeys>>()
+            .single(app.world())
+            .unwrap()
+            .clone();
+        assert_ne!(display.bottom, Val::Auto);
+        assert_ne!(display.right, Val::Auto);
+        // Each key at its place: (column, row), with the up key above the down key
+        let mut keys: Vec<(crate::controls::Action, Node)> = app
+            .world_mut()
+            .query::<(&ControlKey, &Node)>()
+            .iter(app.world())
+            .map(|(key, node)| (key.0, node.clone()))
+            .collect();
+        keys.sort_by_key(|(action, _)| *action as usize);
+        assert_eq!(keys.len(), 5);
+        let place = |action: crate::controls::Action| {
+            let node = &keys.iter().find(|(a, _)| *a == action).unwrap().1;
+            let (Val::Px(left), Val::Px(top)) = (node.left, node.top) else {
+                panic!("A key is placed in pixels");
+            };
+            (left, top)
+        };
+        use crate::controls::Action;
+        let (left, right, up, down, jump) = (
+            place(Action::Left),
+            place(Action::Right),
+            place(Action::Up),
+            place(Action::Down),
+            place(Action::Jump),
+        );
+        // A, S and D in a row, W above S
+        assert_eq!(left.1, down.1);
+        assert_eq!(right.1, down.1);
+        assert!(left.0 < down.0 && down.0 < right.0);
+        assert_eq!(up.0, down.0);
+        assert!(up.1 < down.1);
+        // The jump key a bit to the right of these, at the height of the other row
+        assert!(jump.0 > right.0 + 40.0);
+        assert_eq!(jump.1, down.1);
     }
 
     /// Tests R10.10: In Beginner mode, the number of flashbangs of the player is shown

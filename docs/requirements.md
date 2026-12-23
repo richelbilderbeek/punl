@@ -62,6 +62,9 @@ Requirements about the code of the game.
 - [x] R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
   and on the website
+- [ ] R4.4: In the game, the 5 control keys are shown at the bottom right, only as the images of
+  those keys: the 4 directional keys in the shape that W, A, S and D are on a keyboard,
+  and the jump key a bit to the right of these
 
 ## 5. Developer mode
 
@@ -255,7 +258,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
     - [x] R10.9.1: when a flashbang is triggered, a sound is played and the screen flashes white,
       after which the 2D view is shown
     - [x] R10.9.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
-- [ ] R10.10: In Beginner mode, the number of flashbangs of the player is shown
+- [x] R10.10: In Beginner mode, the number of flashbangs of the player is shown
   at the bottom left of the game screen, above the lives, as the lives are: their number, an 'x'
   and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown
 
