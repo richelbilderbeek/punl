@@ -108,7 +108,7 @@ pub fn level_name(number: usize) -> String {
 mod tests {
     use super::*;
 
-    /// Tests R12.14.3: which level, by its number, e.g. 'Level 5' for the fifth level
+    /// Tests R12.15.3: which level, by its number, e.g. 'Level 5' for the fifth level
     #[test]
     fn levels_are_named_by_their_number() {
         assert_eq!(level_name(1), "1");

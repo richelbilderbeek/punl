@@ -1712,7 +1712,8 @@ mod tests {
         assert_eq!(texts, vec!["3x", "3x", "Level 1"]);
     }
 
-    /// Tests R12.12: At the top right of the game screen is the level, e.g. 'Level 1'
+    /// Tests R12.12: The level is displayed in the top-right corner of the game screen, above the number of lives.
+    /// The level is displayed as 'Level [level number]', e.g. 'Level 1'
     #[test]
     fn the_level_is_shown_at_the_top_right() {
         let mut app = play(&small_level());
@@ -1731,10 +1732,11 @@ mod tests {
         assert_ne!(node.right, Val::Auto);
     }
 
-    /// Tests R12.13: At the bottom left of the game screen are the lives left:
-    /// their number, an 'x' and a smaller image of the player
+    /// Tests R12.13: In the same corner where the level is displayed, under it, the number of lives is displayed.
+    /// The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player,
+    /// e.g. '1x' and an image of Yendred if player 1 has 1 life left
     #[test]
-    fn the_lives_are_shown_at_the_bottom_left() {
+    fn the_lives_are_shown_under_the_level() {
         let mut app = play(&small_level());
         app.update();
         let lives_text = |app: &mut App| {
@@ -1753,8 +1755,17 @@ mod tests {
             .unwrap()
             .clone();
         assert_eq!(node.position_type, PositionType::Absolute);
-        assert_ne!(node.bottom, Val::Auto);
-        assert_ne!(node.left, Val::Auto);
+        let level = app
+            .world_mut()
+            .query_filtered::<&Node, With<LevelText>>()
+            .single(app.world())
+            .unwrap()
+            .clone();
+        assert_eq!(node.right, level.right);
+        let (Val::Px(top), Val::Px(level_top)) = (node.top, level.top) else {
+            panic!("The tops are in pixels");
+        };
+        assert!(top >= level_top + 32.0);
         let image = app
             .world_mut()
             .query_filtered::<&ImageNode, With<LivesImage>>()
@@ -2368,11 +2379,12 @@ mod tests {
         assert!(width <= 3.0 * CONTROL_KEY_ROOM);
     }
 
-    /// Tests R10.9: In Beginner mode, the number of flashbangs of the player is shown
-    /// at the bottom left of the game screen, above the lives, as the lives are: their number, an 'x'
-    /// and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown
+    /// Tests R12.14: In Beginner mode, the number of flashbangs of the player is shown in the same corner
+    /// as where the lives are shown in the game screen. The number of flashbangs is shown below the lives,
+    /// in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang.
+    /// In Expert mode, the number of flashbangs is never shown
     #[test]
-    fn the_flashbangs_are_shown_at_the_bottom_right_in_beginner_mode() {
+    fn the_flashbangs_are_shown_below_the_lives_in_beginner_mode() {
         let mut app = play(&small_level());
         app.update();
         let flashbang_text = |app: &mut App| {
@@ -2395,12 +2407,12 @@ mod tests {
             .single(app.world())
             .unwrap()
             .clone();
-        assert_eq!(node.left, lives.left);
-        assert_eq!(node.right, Val::Auto);
-        let (Val::Px(bottom), Val::Px(lives_bottom)) = (node.bottom, lives.bottom) else {
-            panic!("The bottoms are in pixels");
+        assert_eq!(node.right, lives.right);
+        assert_eq!(node.left, Val::Auto);
+        let (Val::Px(top), Val::Px(lives_top)) = (node.top, lives.top) else {
+            panic!("The tops are in pixels");
         };
-        assert!(bottom >= lives_bottom + 32.0);
+        assert!(top >= lives_top + 32.0);
         // It is updated
         press(&mut app, KeyCode::F6);
         app.update();
@@ -2735,7 +2747,7 @@ mod tests {
         assert!(player_body(&mut app).position.x < 10.0 * TILE_SIZE);
     }
 
-    /// Tests R12.15: When the player dies, the 2D view is shown for 5 seconds,
+    /// Tests R12.16: When the player dies, the 2D view is shown for 5 seconds,
     #[test]
     fn dying_shows_the_regular_view_and_you_died_and_plays_the_death_song() {
         let mut app = play(&small_level());
@@ -2754,7 +2766,7 @@ mod tests {
         assert_eq!(count::<DeathMusic>(&mut app), 1);
     }
 
-    /// Tests R12.15.1: when the player dies, the game zooms out to the zoom of the 2D view,
+    /// Tests R12.16.1: when the player dies, the game zooms out to the zoom of the 2D view,
     /// so that the player can see what happened to the character
     #[test]
     fn dying_zooms_out() {
@@ -2893,7 +2905,7 @@ mod tests {
         app.world().get_resource::<LevelCleared>().is_some()
     }
 
-    /// Tests R12.18: When the player touches a finish block, the level is cleared
+    /// Tests R12.19: When the player touches a finish block, the level is cleared
     #[test]
     fn standing_on_a_finish_block_clears_the_level() {
         let mut app = play(&level_with_finish());
@@ -2945,7 +2957,7 @@ mod tests {
         assert_eq!(count::<Player>(&mut app), 1);
     }
 
-    /// Tests R12.18.1: To indicate that the level is cleared, a 5 second happy song is played,
+    /// Tests R12.19.1: To indicate that the level is cleared, a 5 second happy song is played,
     /// as well as the 2D view is shown for these 5 seconds
     #[test]
     fn clearing_a_level_plays_a_happy_song_and_shows_the_2d_view() {
@@ -2960,7 +2972,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
     }
 
-    /// Tests R12.18.2: After the song, the 'Start level' screen is shown for the next level.
+    /// Tests R12.19.2: After the song, the 'Start level' screen is shown for the next level.
     /// With two players, it is shown for the other player, if that player has lives left
     #[test]
     fn clearing_a_level_starts_the_next_level() {
@@ -3006,7 +3018,7 @@ mod tests {
         );
     }
 
-    /// Tests R12.19: Clearing the last level shows the 'Game Won' screen: it shows that the player
+    /// Tests R12.20: Clearing the last level shows the 'Game Won' screen: it shows that the player
     #[test]
     fn clearing_the_last_level_wins_the_game() {
         let mut app = play(&level_with_finish());

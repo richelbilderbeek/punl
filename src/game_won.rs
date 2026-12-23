@@ -88,7 +88,7 @@ mod tests {
         assert_eq!(keys_shown(&mut app), vec![KeyCode::Enter]);
     }
 
-    /// Tests R12.19.1: the 'Game Won' screen shows the story of the game: the brothers travelled
+    /// Tests R12.20.1: the 'Game Won' screen shows the story of the game: the brothers travelled
     /// over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh
     #[test]
     fn game_won_screen_shows_the_story() {
@@ -99,7 +99,7 @@ mod tests {
         ));
     }
 
-    /// Tests R12.19.2: the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen
+    /// Tests R12.20.2: the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen
     #[test]
     fn game_won_screen_shows_the_map_of_arde() {
         let mut app = test_app();
