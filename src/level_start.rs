@@ -139,10 +139,13 @@ pub fn world_of_arde(
             ..default()
         },
         Children::spawn((
-            Spawn(world_name(images, "Ajem Kollosh", 50.0, 10.0)),
+            Spawn(world_name(images, "Ajem Kollosh", 50.0, 0.0)),
+            Spawn(world_name(images, "Dahl Radam", 50.0, 30.0)),
             Spawn(world_name(images, "Arde", 50.0, 72.0)),
-            Spawn(world_name(images, "Punizla", 12.0, 62.0)),
-            Spawn(world_name(images, "Vanizla", 88.0, 66.0)),
+            Spawn(world_name(images, "Punizla", 12.0, 38.0)),
+            Spawn(world_name(images, "Vanizla", 88.0, 38.0)),
+            Spawn(world_name(images, "Fiddib Har", 11.0, 66.0)),
+            Spawn(world_name(images, "Fiddib Har", 89.0, 66.0)),
         )),
     )
 }
@@ -602,7 +605,18 @@ mod tests {
             .map(|text| text.0.clone())
             .collect();
         names.sort();
-        assert_eq!(names, ["Ajem Kollosh", "Arde", "Punizla", "Vanizla"]);
+        assert_eq!(
+            names,
+            [
+                "Ajem Kollosh",
+                "Arde",
+                "Dahl Radam",
+                "Fiddib Har",
+                "Fiddib Har",
+                "Punizla",
+                "Vanizla"
+            ]
+        );
         let svg = std::fs::read_to_string("assets/sprites/arde.svg").unwrap();
         assert_eq!(svg.matches("class=\"water\"").count(), 2);
         assert_eq!(svg.matches("class=\"continent\"").count(), 1);

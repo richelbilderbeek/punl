@@ -490,7 +490,7 @@ The screen while playing: the player in the Ardean View.
     - [x] R12.14.6: under the journey, a simplified view of the world of Arde: the brothers
       travel from one side of the continent Ajem Kollosh to the other, from Punizla
       to Vanizla. The continent is surrounded by water at its outer edges.
-    - [ ] R12.14.7: the simplified view of the world of Arde names the ocean, 'Fiddib Har',
+    - [x] R12.14.7: the simplified view of the world of Arde names the ocean, 'Fiddib Har',
       and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest
       of the continent
       The names of the world, the continent and the two cities are shown
