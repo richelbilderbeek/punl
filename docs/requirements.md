@@ -39,6 +39,9 @@ The requirements of these requirements.
 - [x] R2.8: The cross is spelled 'cross', without a capital, as it is not a name
 - [x] R2.9: A block that holds an item is a crate: it is never called a power-up block
 - [x] R2.10: The game can be played on a regular desktop and a tablet
+- [ ] R2.11: In English text, the names of species are written with a capital at each word,
+  e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur' and 'Bar Prala'. Filenames stay in lowercase.
+  The nsana are written in lowercase, as humans write 'human'
 
 ## 3. Technical
 
