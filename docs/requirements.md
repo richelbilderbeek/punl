@@ -635,8 +635,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R13.12: Levels have no staircase at the end: the ground before the wall of finish blocks is flat
 - [x] R13.13: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
   in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
-- [x] R13.14: There is a tutorial level, `tutorial.tmx`. For now, it is a random level,
-  made in the same way as the other levels
+- [ ] R13.14: There is a tutorial level, `tutorial.tmx`. It is flat,
+  with only 200 horizontal ground blocks and then a column of finish blocks
 
 ## 14. Music and sound
 

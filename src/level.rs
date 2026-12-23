@@ -1535,13 +1535,30 @@ mod tests {
         }
     }
 
-    /// Tests R13.14: There is a tutorial level, `tutorial.tmx`. For now, it is a random level,
-    /// made in the same way as the other levels
+    /// Tests R13.14: There is a tutorial level, `tutorial.tmx`. It is flat,
+    /// with only 200 horizontal ground blocks and then a column of finish blocks
     #[test]
     fn there_is_a_tutorial_level() {
         let tutorial = Level::load(TUTORIAL_PATH).unwrap();
         assert_eq!(tutorial.find(Tile::PlayerStart).len(), 1);
-        assert_ne!(tutorial.find(Tile::Finish).len(), 0);
+        let ground = tutorial.find(Tile::Ground);
+        assert_eq!(ground.len(), 200);
+        let row = ground[0].1;
+        assert!(ground.iter().all(|&(_, r)| r == row));
+        let finish = tutorial.find(Tile::Finish);
+        assert_eq!(finish.len(), tutorial.height());
+        assert!(finish.iter().all(|&(column, _)| column == 200));
+        assert_eq!(tutorial.width(), 201);
+        let others = (0..tutorial.height())
+            .flat_map(|row| (0..tutorial.width()).map(move |column| (column, row)))
+            .filter(|&(column, row)| {
+                !matches!(
+                    tutorial.tile(column as i32, row as i32),
+                    Tile::Empty | Tile::Ground | Tile::Finish | Tile::PlayerStart
+                )
+            })
+            .count();
+        assert_eq!(others, 0);
         // Not the same as any other level
         for number in 1..=LEVEL_COUNT {
             assert_ne!(
