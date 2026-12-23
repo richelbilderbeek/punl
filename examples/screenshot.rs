@@ -9,7 +9,7 @@
 //! The screen is one of `menu`, `menu_2_players`, `about`, `playing`, `walking`,
 //! `dying`, `items`, `menu_enter`, `level_2`, `level_start`, `controls`,
 //! `level:<number>:<column>`, `ardean:<number>:<column>`, `flashbang:<number>:<column>`
-//! or `game_over`,
+//! `tutorial` or `game_over`,
 //! where `menu_2_players` is the menu after pressing the right arrow,
 //! `walking` is playing after walking to the right for a while,
 //! `dying` is what is shown just after the player died,
@@ -20,6 +20,7 @@
 //! `controls` is the 'Controls' screen,
 //! `ardean:<number>:<column>` is that place in a level in the Ardean View only,
 //! `flashbang:<number>:<column>` is that place while a flashbang is active,
+//! `tutorial` is the start of the tutorial level,
 //! and `game_over` is the 'Game Over' screen.
 
 use bevy::prelude::*;
@@ -89,37 +90,43 @@ fn main() {
         other if place_of(other).is_some() => AppState::Playing,
         "about" => AppState::About,
         "playing" | "ardean_view" | "walking" | "dying" | "items" | "level_2"
-        | "flashbang_fading" => AppState::Playing,
+        | "flashbang_fading" | "tutorial" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
     };
     // In developer mode only when the F keys are needed, to show the 2D view
     let developer_mode = matches!(arguments[1].as_str(), "menu_enter" | "items" | "level_2")
         || arguments[1].starts_with("level:");
-    App::new()
-        .add_plugins(
-            DefaultPlugins
-                .set(ImagePlugin::default_nearest())
-                .set(WindowPlugin {
-                    primary_window: Some(Window {
-                        title: "Punl: a 2D Journey".to_string(),
-                        resolution: (768, 720).into(),
-                        ..default()
-                    }),
+    let mut app = App::new();
+    app.add_plugins(
+        DefaultPlugins
+            .set(ImagePlugin::default_nearest())
+            .set(WindowPlugin {
+                primary_window: Some(Window {
+                    title: "Punl: a 2D Journey".to_string(),
+                    resolution: (768, 720).into(),
                     ..default()
                 }),
-        )
-        .add_plugins(super_ardean_brothers::GamePlugin)
-        .insert_resource(super_ardean_brothers::developer::DeveloperMode(
-            developer_mode,
-        ))
-        .insert_resource(Target {
-            state,
-            path: arguments[2].clone(),
-            name: arguments[1].clone(),
-        })
-        .add_systems(PreUpdate, take_screenshot.after(bevy::input::InputSystems))
-        .add_systems(Update, (keep_invincible, hide_player))
-        .run();
+                ..default()
+            }),
+    )
+    .add_plugins(super_ardean_brothers::GamePlugin)
+    .insert_resource(super_ardean_brothers::developer::DeveloperMode(
+        developer_mode,
+    ))
+    .insert_resource(Target {
+        state,
+        path: arguments[2].clone(),
+        name: arguments[1].clone(),
+    })
+    .add_systems(PreUpdate, take_screenshot.after(bevy::input::InputSystems))
+    .add_systems(Update, (keep_invincible, hide_player));
+    if arguments[1] == "tutorial" {
+        app.insert_resource(super_ardean_brothers::level_start::TutorialPlaying)
+            .insert_resource(super_ardean_brothers::game::LevelPath(
+                super_ardean_brothers::level::TUTORIAL_PATH.into(),
+            ));
+    }
+    app.run();
 }
 
 /// Press the keys of a screen: F1 for the 2D view, Enter to start a game

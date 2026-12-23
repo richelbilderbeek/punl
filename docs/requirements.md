@@ -778,8 +778,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 ![The tutorial level](sprites/levels/tutorial.svg)
 
-- [ ] R20.1: In the tutorial level, text is displayed via a text balloon from the main character,
+- [x] R20.1: In the tutorial level, text is displayed via a text balloon from the main character,
   making it appear the main character is talking
-- [ ] R20.2: At the start of the tutorial level, the main character says
+- [x] R20.2: At the start of the tutorial level, the main character says
   'Press [→] to move right', with the symbol of the key to move right.
   The text balloon goes away when the player pressed the key to move right
