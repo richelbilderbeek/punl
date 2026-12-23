@@ -27,6 +27,6 @@ In Expert mode, there are no flashbangs: you only have the Ardean View.
 | ++arrow-left++               | Walk left            |
 | ++arrow-right++              | Walk right           |
 | ++arrow-down++               | On a crate with a peak: open it |
-| ++space++                    | Jump                 |
+| ++arrow-up++                 | Jump                 |
 | Hold ++space++ for 3 seconds | Use a flashbang: see the 2D view for 5 seconds, after which it fades out in 5 seconds (Beginner mode only) |
 | ++escape++                   | Back to the main menu |

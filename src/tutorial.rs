@@ -38,7 +38,7 @@ pub enum Moment {
 }
 
 /// What the main character says in the tutorial, from when to when.
-/// `[Space]` is shown as the symbol of the jump key
+/// `[Space]` is shown as the symbol of the action key, `[Up]` as that of the up key
 pub const TALKS: [(&str, Moment, Moment); 8] = [
     (
         "Hey, what is that? Keep moving to the right",
@@ -50,7 +50,7 @@ pub const TALKS: [(&str, Moment, Moment); 8] = [
         Moment::At(1.0),
         Moment::Flashbang,
     ),
-    ("Press [Space] to jump", Moment::Flashbang, Moment::At(1.2)),
+    ("Press [Up] to jump", Moment::Flashbang, Moment::At(1.2)),
     (
         "A flashbang only lasts a couple of seconds, before it fades out",
         Moment::At(1.3),
@@ -213,16 +213,23 @@ fn follow_progress(
         progress.shown = false;
         progress.step += 1;
     } else if !progress.shown && reached(start) {
-        let jump = bindings.key(crate::controls::Action::Act);
         let mut parts = vec![];
-        for (index, piece) in text.split("[Space]").enumerate() {
-            if index > 0 {
-                parts.push(Part::Key(jump));
-            }
-            if !piece.is_empty() {
-                parts.push(Part::Text(piece.to_string()));
-            }
+        let mut rest = text;
+        while let Some(start) = rest.find('[') {
+            let end = rest[start..]
+                .find(']')
+                .map_or(rest.len(), |end| start + end);
+            let action = if &rest[start..=end] == "[Up]" {
+                crate::controls::Action::Up
+            } else {
+                crate::controls::Action::Act
+            };
+            parts.push(Part::Text(rest[..start].to_string()));
+            parts.push(Part::Key(bindings.key(action)));
+            rest = &rest[end + 1..];
         }
+        parts.push(Part::Text(rest.to_string()));
+        parts.retain(|part| *part != Part::Text(String::new()));
         spawn_text_balloon(&mut commands, &mut images, parts, text);
         progress.shown = true;
     }

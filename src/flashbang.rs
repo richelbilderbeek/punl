@@ -1,6 +1,6 @@
 //! The flashbang: a power-up that, when triggered, shows the 2D view for 5 seconds,
 //! after which it fades out gradually, in 5 seconds.
-//! A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
+//! A flashbang is triggered by holding the action key (Space by default) for 3 seconds, in the game and in any menu.
 //! In Beginner mode, a player starts with 3 flashbangs.
 //! In Expert mode, the player has no flashbangs and cannot pick up flashbangs.
 //!
@@ -12,7 +12,7 @@ use crate::physics::Body;
 use crate::players::Players;
 use bevy::prelude::*;
 
-/// How long Space must be held to trigger a flashbang, in seconds
+/// How long the action key must be held to trigger a flashbang, in seconds
 pub const FLASHBANG_HOLD_SECONDS: f32 = 3.0;
 
 /// How long the 2D view is fully shown after triggering a flashbang, in seconds
@@ -50,7 +50,7 @@ pub fn flashbangs(players: &Players, mode: GameMode) -> usize {
 #[derive(Component, Debug)]
 pub struct Flashbang;
 
-/// How long Space is held, and whether this holding already triggered a flashbang
+/// How long the action key is held, and whether this holding already triggered a flashbang
 #[derive(Resource, Debug, Default)]
 pub struct FlashbangHold {
     pub seconds: f32,
@@ -104,18 +104,22 @@ impl Plugin for FlashbangPlugin {
     }
 }
 
-/// Holding Space for 3 seconds triggers a flashbang, if the player has one
+/// Holding the action key for 3 seconds triggers a flashbang, if the player has one
 fn hold_space_for_flashbang(
     mut commands: Commands,
     asset_server: Option<Res<AssetServer>>,
     time: Res<Time>,
     keys: Res<ButtonInput<KeyCode>>,
+    bindings: Option<Res<crate::controls::KeyBindings>>,
     mode: Res<GameMode>,
     mut players: ResMut<Players>,
     mut hold: ResMut<FlashbangHold>,
     mut flashbang_time: ResMut<FlashbangTime>,
 ) {
-    if !keys.pressed(KeyCode::Space) {
+    let action = bindings.map_or(KeyCode::Space, |bindings| {
+        bindings.key(crate::controls::Action::Act)
+    });
+    if !keys.pressed(action) {
         hold.seconds = 0.0;
         hold.triggered = false;
         return;

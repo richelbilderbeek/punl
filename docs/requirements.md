@@ -60,9 +60,9 @@ Requirements about the code of the game.
 
 ## 4. Controls
 
-- [ ] R4.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
+- [x] R4.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
   and the action key (Space) makes the player do an action
-    - [ ] R4.1.1: Holding the action key for three seconds triggers a flashbang
+    - [x] R4.1.1: Holding the action key for three seconds triggers a flashbang
 - [x] R4.2: Escape goes back to the main menu
 - [x] R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
@@ -809,7 +809,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R20.5: When the player has moved 1.0 AD to the right, the main character says
   'Hold [Space] to use a flashbang', with the symbol of the action key.
   This text is visible until a flashbang has been used
-- [ ] R20.6: When the player has used a flashbang, the main character says
+- [x] R20.6: When the player has used a flashbang, the main character says
   'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD
 - [x] R20.7: When the player has progressed to 1.3 AD, the main character says
   'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD

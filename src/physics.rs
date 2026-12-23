@@ -166,8 +166,7 @@ pub fn apply_controls(velocity: &mut Vec2, controls: Controls, on_ground: bool) 
         (false, true) => speed,
         _ => 0.0,
     };
-    // The player does not jump while Down is pressed, so that a flashbang can be triggered
-    if controls.jump && on_ground && !controls.down {
+    if controls.jump && on_ground {
         velocity.y = JUMP_SPEED;
     }
 }

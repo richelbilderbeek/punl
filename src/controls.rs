@@ -362,7 +362,7 @@ mod tests {
             app.world().resource::<KeyBindings>().key(Action::Act),
             KeyCode::KeyJ
         );
-        assert!(texts(&mut app).contains(&"Jump: [KeyJ]".to_string()));
+        assert!(texts(&mut app).contains(&"Action: [KeyJ]".to_string()));
         app.update();
         assert!(keys_shown(&mut app).contains(&KeyCode::KeyJ));
         assert!(!keys_shown(&mut app).contains(&KeyCode::Space));
