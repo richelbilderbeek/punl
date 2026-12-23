@@ -1395,4 +1395,43 @@ mod tests {
             }
         }
     }
+
+    /// Tests R17.27: Every mention of a file of the repository, in `monospace`, links to that file
+    #[test]
+    fn every_mention_of_a_file_links_to_that_file() {
+        let output = std::process::Command::new("git")
+            .args(["ls-files"])
+            .output()
+            .unwrap();
+        let files: Vec<String> = String::from_utf8(output.stdout)
+            .unwrap()
+            .lines()
+            .map(ToString::to_string)
+            .collect();
+        let is_file = |name: &str| {
+            files.iter().any(|file| {
+                file == name || (!name.contains('/') && file.rsplit('/').next() == Some(name))
+            })
+        };
+        for (name, text) in prose().into_iter().filter(|(name, _)| {
+            std::path::Path::new(name)
+                .extension()
+                .is_some_and(|extension| extension == "md")
+        }) {
+            let parts: Vec<&str> = text.split('`').collect();
+            // Every other part is in monospace
+            for index in (1..parts.len()).step_by(2) {
+                let mentioned = parts[index];
+                if mentioned.contains(char::is_whitespace) || !is_file(mentioned) {
+                    continue;
+                }
+                let before = parts[index - 1].chars().next_back().unwrap_or(' ');
+                let after = parts.get(index + 1).map_or("", |part| part);
+                assert!(
+                    before == '[' && after.starts_with("]("),
+                    "{name}: `{mentioned}` is not a link"
+                );
+            }
+        }
+    }
 }

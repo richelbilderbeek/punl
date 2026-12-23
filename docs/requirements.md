@@ -784,6 +784,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
   and it always links to the underlying script
 - [x] R17.26: Every image on the website is a clickable link to that image
+- [ ] R17.27: Every mention of a file of the repository, in `monospace`, links to that file
 
 ## 18. Release
 
