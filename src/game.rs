@@ -201,7 +201,12 @@ pub fn control_key_place(action: Action) -> Vec2 {
 
 /// Show the control keys, only as the images of those keys: the directional keys at the bottom left,
 /// the jump key at the bottom right. Pressing these does the same as pressing the keys
-fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindings: &KeyBindings) {
+fn spawn_control_keys(
+    commands: &mut Commands,
+    images: &mut Assets<Image>,
+    bindings: &KeyBindings,
+    state: AppState,
+) {
     let mut key = |action: Action, node: Node| {
         let image = crate::key_text::key_image(bindings.key(action), CONTROL_KEY_SIZE);
         // As big as the image of the key
@@ -237,7 +242,7 @@ fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindi
     let jump = key(Action::Act, Node::default());
     commands
         .spawn((
-            DespawnOnExit(AppState::Playing),
+            DespawnOnExit(state),
             ControlKeys,
             Node {
                 position_type: PositionType::Absolute,
@@ -254,7 +259,7 @@ fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindi
             }
         });
     commands.spawn((
-        DespawnOnExit(AppState::Playing),
+        DespawnOnExit(state),
         JumpKey,
         Node {
             position_type: PositionType::Absolute,
@@ -264,6 +269,24 @@ fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindi
         },
         children![jump],
     ));
+}
+
+/// The control keys are shown in the game and in the menu screens
+fn shows_control_keys(state: Res<State<AppState>>) -> bool {
+    matches!(
+        state.get(),
+        AppState::Playing | AppState::Menu | AppState::About | AppState::Controls
+    )
+}
+
+/// In the menu screens, the control keys are shown as in the game
+fn spawn_menu_control_keys(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    bindings: Res<KeyBindings>,
+    state: Res<State<AppState>>,
+) {
+    spawn_control_keys(&mut commands, &mut images, &bindings, *state.get());
 }
 
 /// A control key that is active, as it is pressed on the keyboard or clicked, is highlighted
@@ -354,7 +377,7 @@ fn spawn_hud(
     mode: Option<Res<crate::flashbang::GameMode>>,
     bindings: Res<KeyBindings>,
 ) {
-    spawn_control_keys(&mut commands, &mut images, &bindings);
+    spawn_control_keys(&mut commands, &mut images, &bindings, AppState::Playing);
     // In Beginner mode, the flashbangs at the top right, below the lives.
     // In Expert mode, these are never shown
     if mode.is_none_or(|mode| *mode == crate::flashbang::GameMode::Beginner) {
@@ -493,16 +516,16 @@ impl Plugin for GamePlayPlugin {
             .init_resource::<LevelNumber>()
             .add_systems(OnEnter(AppState::Menu), start_again_at_level_1)
             .add_systems(OnEnter(AppState::Playing), (setup_level, spawn_hud))
+            .add_systems(OnEnter(AppState::Menu), spawn_menu_control_keys)
+            .add_systems(OnEnter(AppState::About), spawn_menu_control_keys)
+            .add_systems(OnEnter(AppState::Controls), spawn_menu_control_keys)
             .add_systems(
                 PreUpdate,
                 press_control_keys
                     .after(bevy::input::InputSystems)
-                    .run_if(in_state(AppState::Playing)),
+                    .run_if(shows_control_keys),
             )
-            .add_systems(
-                Update,
-                highlight_active_keys.run_if(in_state(AppState::Playing)),
-            )
+            .add_systems(Update, highlight_active_keys.run_if(shows_control_keys))
             .add_systems(
                 Update,
                 (
