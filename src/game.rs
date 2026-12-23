@@ -4,6 +4,7 @@
 //!
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/game.png" alt="Game screen" width="384">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/dying.png" alt="Dying" width="384">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/images/two_d_view.png" alt="The 2D view" width="384">
 //!
 //! The sprites:
 //!
@@ -1665,7 +1666,7 @@ mod tests {
         assert_eq!(image, frames[track_frame(outline.distance)]);
     }
 
-    /// Tests R5.4: In debug mode, the 2D view is shown at the zoom in which the screen is around
+    /// Tests R26.2: In debug mode, the 2D view is shown at the zoom in which the screen is around
     /// 20 blocks wide. When debug mode is turned off, the zoom is set back,
     /// so that the player is half the screen tall
     #[test]
@@ -2755,7 +2756,7 @@ mod tests {
         assert!((with_shift - walked).abs() < 0.001, "{with_shift} {walked}");
     }
 
-    /// Tests R5.5: F2 zooms in and F3 zooms out
+    /// Tests R5.4: F2 zooms in and F3 zooms out
     #[test]
     fn f2_zooms_in_and_f3_zooms_out() {
         let mut app = play(&small_level());
@@ -3053,7 +3054,7 @@ mod tests {
         assert_eq!(player_body(&mut app).position, start);
     }
 
-    /// Tests R5.7: F5 gives the player an extra life
+    /// Tests R5.6: F5 gives the player an extra life
     #[test]
     fn f5_gives_an_extra_life() {
         let mut app = play(&small_level());
@@ -3074,7 +3075,7 @@ mod tests {
         assert_eq!(shown, "4x");
     }
 
-    /// Tests R5.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
+    /// Tests R5.5: F4 skips to the next level directly, without delay: without the 'Start level' screen
     #[test]
     fn pressing_f4_skips_to_the_next_level_directly() {
         let mut app = play(&small_level());
@@ -3328,5 +3329,33 @@ mod tests {
         release(&mut app, KeyCode::Space);
         app.update();
         assert_eq!(color_of(&mut app, Action::Act), Color::WHITE);
+    }
+
+    /// Tests R26.1: The 2D view shows the level as a regular 2D platform game would:
+    /// its blocks, the players, the enemies and the items as their sprites.
+    /// It is shown in developer mode (with F1), after triggering a flashbang, after dying,
+    /// and while a level is cleared. Otherwise, only the Ardean View is shown
+    #[test]
+    fn the_2d_view_is_shown_only_at_some_moments() {
+        let mut app = play(&small_level());
+        app.update();
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
+        assert!(count::<TileCell>(&mut app) > 0);
+        assert_eq!(count::<Player>(&mut app), 1);
+        app.world_mut().insert_resource(TwoDView(true));
+        app.update();
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
+        app.world_mut().insert_resource(TwoDView(false));
+        app.world_mut()
+            .insert_resource(crate::flashbang::FlashbangTime(5.0));
+        app.update();
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
+        app.world_mut()
+            .insert_resource(crate::flashbang::FlashbangTime(0.0));
+        app.update();
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
+        app.world_mut().insert_resource(Death::new());
+        app.update();
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
     }
 }

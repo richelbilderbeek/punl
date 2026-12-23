@@ -507,7 +507,7 @@ mod tests {
         assert_eq!(state(&app), AppState::About);
     }
 
-    /// Tests R5.8: F6 gives the player an extra flashbang
+    /// Tests R5.7: F6 gives the player an extra flashbang
     #[test]
     fn f6_gives_an_extra_flashbang() {
         let mut app = play();

@@ -94,14 +94,11 @@ Developer mode is for the developers of the game, to test it.
 - [x] R5.2: All F keys (F1, F2, etc.) are part of developer mode:
   when the game is not in developer mode, the F keys have no effect
 - [x] R5.3: F1 shows the 2D view: pressing it shows the 2D view, pressing it again hides it
-- [x] R5.4: The 2D view is shown at the zoom in which the screen is around 20 blocks wide.
-  When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall.
-  This is so wherever the 2D view is shown: in the menu, in the game or elsewhere
-- [x] R5.5: F2 zooms in and F3 zooms out
-- [x] R5.6: F4 skips to the next level directly, without delay: without the 'Start level' screen
-- [x] R5.7: F5 gives the player an extra life
-- [x] R5.8: F6 gives the player an extra flashbang
-- [x] R5.9: Developer mode can only be triggered by users that have a keyboard
+- [x] R5.4: F2 zooms in and F3 zooms out
+- [x] R5.5: F4 skips to the next level directly, without delay: without the 'Start level' screen
+- [x] R5.6: F5 gives the player an extra life
+- [x] R5.7: F6 gives the player an extra flashbang
+- [x] R5.8: Developer mode can only be triggered by users that have a keyboard
 
 ## 6. Ardean View
 
@@ -907,3 +904,17 @@ These requirements come from [the guidelines for humans to contribute](contribut
   In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide
 - [x] R25.13: All CI scripts must pass for any contribution to be accepted
 - [x] R25.14: Contributions are not allowed to reduce the amount of testing in CI scripts
+
+## 26. The 2D View
+
+The 2D view shows the level as it is: the view of a regular 2D platform game.
+
+![The 2D view](images/two_d_view.png){ width="384" }
+
+- [x] R26.1: The 2D view shows the level as a regular 2D platform game would:
+  its blocks, the players, the enemies and the items as their sprites.
+  It is shown in developer mode (with F1), after triggering a flashbang, after dying,
+  and while a level is cleared. Otherwise, only the Ardean View is shown
+- [x] R26.2: The 2D view is shown at the zoom in which the screen is around 20 blocks wide.
+  When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall.
+  This is so wherever the 2D view is shown: in the menu, in the game or elsewhere
