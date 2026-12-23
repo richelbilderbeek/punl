@@ -739,5 +739,5 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R19.8: Content is suggested via Pull Requests
 - [x] R19.9: If a Pull Request does not conflict with the requirements of this repo, it is accepted.
   In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide
-- [ ] R19.10: Collaborators are properly acknowledged by GitHub username:
+- [x] R19.10: Collaborators are properly acknowledged by GitHub username:
   the 'AI collaboration' page lists every collaborator, linking to their GitHub profile

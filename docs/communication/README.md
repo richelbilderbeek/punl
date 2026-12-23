@@ -26,3 +26,9 @@ These are all the communication files, newest first:
 - A Pull Request that does not conflict with the [requirements](../requirements.md) of this repo
   is accepted. In case of conflict, the repo owner, `richelbilderbeek` is notified,
   and he gets to decide
+
+## Collaborators
+
+Thanks to everyone that collaborates on this game, by GitHub username:
+
+- [`richelbilderbeek`](https://github.com/richelbilderbeek), the repo owner
