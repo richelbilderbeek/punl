@@ -90,6 +90,15 @@ impl Plugin for TutorialPlugin {
     }
 }
 
+/// The most characters on a line of a text balloon
+pub const BALLOON_LINE_LENGTH: usize = 40;
+
+/// The lines of a text balloon: a long text is split over multiple lines, at spaces
+#[must_use]
+pub fn balloon_lines(parts: Vec<crate::key_text::Part>) -> Vec<Vec<crate::key_text::Part>> {
+    vec![parts]
+}
+
 /// A text balloon above the main character, which is in the center of the screen,
 /// with a line from the balloon down to the main character
 pub fn spawn_text_balloon(
@@ -505,5 +514,35 @@ mod tests {
             texts_at(&[3.25, 3.65, 3.75]),
             vec![text.clone(), text, None]
         );
+    }
+
+    /// Tests R20.1.1: A long text is split over multiple lines, so that the text balloon fits on the screen
+    #[test]
+    fn a_long_text_is_split_over_lines() {
+        let long = crate::journey::JOURNEY_TALKS[2].1;
+        let lines = balloon_lines(vec![Part::Text(long.to_string())]);
+        assert!(lines.len() > 1);
+        let line_text = |line: &Vec<Part>| -> String {
+            line.iter()
+                .map(|part| match part {
+                    Part::Text(text) => text.clone(),
+                    Part::Key(_) => "[]".to_string(),
+                })
+                .collect()
+        };
+        assert!(
+            lines
+                .iter()
+                .all(|line| line_text(line).len() <= BALLOON_LINE_LENGTH)
+        );
+        let joined: Vec<String> = lines.iter().map(line_text).collect();
+        assert_eq!(joined.join(" "), long);
+        // A short text with a key stays on one line
+        let short = vec![
+            Part::Text("Press ".to_string()),
+            Part::Key(KeyCode::ArrowUp),
+            Part::Text(" to jump".to_string()),
+        ];
+        assert_eq!(balloon_lines(short.clone()), vec![short]);
     }
 }
