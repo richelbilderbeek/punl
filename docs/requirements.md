@@ -28,7 +28,7 @@ The requirements of these requirements.
 - [x] R2.4: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
 - [x] R2.5: The game makes clear what the story is, on the screen at the start of a level:
   the player travels over the land of Arde, eastwards,
-  from Vanizla to Kollosh, on the continent of Ajem Kollosh.
+  from Punizla to Vanizla, on the continent of Ajem Kollosh.
   The levels scroll from left to right: from west to east
 - [x] R2.6: The game can be played online, on the website.
   A script converts the game to WebAssembly, which Bevy supports.
@@ -478,11 +478,11 @@ The screen while playing: the player in the Ardean View.
     - [x] R12.14.5: at the bottom, the journey of the brothers: a thick white line from left to right,
       with on it a bigger white dot for every level of the game (not the levels of the menus),
       equally spaced. The dot of the level that is about to be played is red, bigger,
-      and vibrates in color. Under the left-most dot is the start of the journey, 'Vanizla',
-      under the right-most dot its destination, 'Kollosh': the brothers travel eastwards
+      and vibrates in color. Under the left-most dot is the start of the journey, 'Punizla',
+      under the right-most dot its destination, 'Vanizla': the brothers travel eastwards
     - [x] R12.14.6: under the journey, a simplified view of the world of Arde: the brothers
-      travel from one side of the continent Ajem Kollosh to the other, from the city Vanizla
-      to the city Kollosh. The continent is surrounded by water at its outer edges.
+      travel from one side of the continent Ajem Kollosh to the other, from Punizla
+      to Vanizla. The continent is surrounded by water at its outer edges.
       The names of the world, the continent and the two cities are shown
     - [x] R12.14.7: if the level introduces new types of enemy, their sprites at the top-right corner
 
@@ -522,7 +522,7 @@ The screen while playing: the player in the Ardean View.
 - [x] R12.19: Clearing the last level shows the 'Game Won' screen: it shows that the player
   has beaten the game, and plays a 10 second happy song
     - [x] R12.19.1: the 'Game Won' screen shows the story of the game: the brothers travelled
-      over the land of Arde, eastwards, from Vanizla to Kollosh, on the continent of Ajem Kollosh
+      over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh
     - [x] R12.19.2: the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen
 
 ## 13. Levels

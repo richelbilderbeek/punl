@@ -89,12 +89,12 @@ mod tests {
     }
 
     /// Tests R12.19.1: the 'Game Won' screen shows the story of the game: the brothers travelled
-    /// over the land of Arde, eastwards, from Vanizla to Kollosh, on the continent of Ajem Kollosh
+    /// over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh
     #[test]
     fn game_won_screen_shows_the_story() {
         let text = GAME_WON_TEXT.replace('\n', " ");
         assert!(text.contains(
-            "The brothers travelled over the land of Arde, eastwards, from Vanizla to Kollosh, \
+            "The brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, \
              on the continent of Ajem Kollosh"
         ));
     }

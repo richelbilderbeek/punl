@@ -540,9 +540,9 @@ mod tests {
     }
 
     /// Tests R2.5: The game makes clear what the story is, on the screen at the start of a level:
-    /// the player travels over the land of Arde, eastwards, from Vanizla to Kollosh
+    /// the player travels over the land of Arde, eastwards, from Punizla to Vanizla
     #[test]
-    fn the_journey_goes_eastwards_from_vanizla_to_kollosh() {
+    fn the_journey_goes_eastwards_from_punizla_to_vanizla() {
         let mut app = start_level(1);
         let mut query = app
             .world_mut()
@@ -556,18 +556,18 @@ mod tests {
             .map(|(name, parent)| (app.world().get::<Node>(parent).unwrap().left, name))
             .collect();
         lefts.sort_by_key(|(_, name)| name.clone());
-        // The journey starts at the left, in Vanizla, and ends at the right, in Kollosh
+        // The journey starts at the left, in Punizla, and ends at the right, in Vanizla
         assert_eq!(
             lefts,
             vec![
-                (percent(100), "Kollosh".to_string()),
-                (percent(0), "Vanizla".to_string())
+                (percent(100), "Vanizla".to_string()),
+                (percent(0), "Punizla".to_string())
             ]
         );
     }
 
     /// Tests R12.14.6: under the journey, a simplified view of the world of Arde:
-    /// the continent Ajem Kollosh, surrounded by water, with the cities Vanizla and Kollosh
+    /// the continent Ajem Kollosh, surrounded by water, with the cities Punizla and Vanizla
     #[test]
     fn under_the_journey_is_the_world_of_arde() {
         let mut app = start_level(1);
@@ -599,7 +599,7 @@ mod tests {
             .map(|text| text.0.clone())
             .collect();
         names.sort();
-        assert_eq!(names, ["Ajem Kollosh", "Arde", "Kollosh", "Vanizla"]);
+        assert_eq!(names, ["Ajem Kollosh", "Arde", "Vanizla", "Punizla"]);
         let svg = std::fs::read_to_string("assets/sprites/arde.svg").unwrap();
         assert_eq!(svg.matches("class=\"water\"").count(), 2);
         assert_eq!(svg.matches("class=\"continent\"").count(), 1);
