@@ -572,6 +572,11 @@ The maps of all levels, from level 1 at the top:
 
 ![The maps of all levels](sprites/level_maps.svg){ width="100%" }
 
+The maps of the special levels: the tutorial level, and the levels
+of the main menu, the 'About' screen and the 'Controls' screen:
+
+![The maps of the special levels](sprites/special_level_maps.svg){ width="100%" }
+
 - [x] R13.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
 - [x] R13.2: All levels are made by the script `scripts/create_levels.py`.
   All levels are 200 blocks wide
@@ -680,6 +685,8 @@ The maps of all levels, from level 1 at the top:
   There is one class diagram for every group of types that are related.
   These are updated by the CI script that builds the website
 - [x] R17.14: The requirements show the maps of all levels, drawn by a CI script
+    - [ ] R17.14.1: The requirements also show the maps of the special levels:
+      the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
 - [x] R17.15: The 'Editing levels' page has a table of the levels, with the columns 'Filename'
   (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),
   and a table like it of the levels of the menu screens

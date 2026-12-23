@@ -448,6 +448,16 @@ mod tests {
         assert!(read("scripts/copy_assets_to_website.py").contains("def level_maps"));
     }
 
+    /// Tests R17.14.1: The requirements also show the maps of the special levels:
+    /// the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
+    #[test]
+    fn the_requirements_show_the_maps_of_the_special_levels() {
+        assert!(read("docs/requirements.md").contains("](sprites/special_level_maps.svg)"));
+        assert!(read("scripts/copy_assets_to_website.py").contains(
+            r#"level_maps(["tutorial", "menu", "about", "controls"], labels=True)"#
+        ));
+    }
+
     /// Tests R17.15: The 'Editing levels' page has a table of the levels, and one of the levels
     /// of the menu screens
     #[test]
