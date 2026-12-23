@@ -309,7 +309,7 @@ mod tests {
     #[test]
     fn the_website_tells_how_to_edit_levels_with_tiled() {
         assert!(
-            read("docs/editing_levels.md")
+            read("docs/levels.md")
                 .contains("[Tiled map editor](https://www.mapeditor.org/)")
         );
     }
@@ -459,18 +459,21 @@ mod tests {
         );
     }
 
-    /// Tests R17.15: The 'Editing levels' page has a table of the levels, and one of the levels
-    /// of the menu screens
+    /// Tests R17.15: The 'Levels' page has a table of the levels, with the columns 'Filename'
+    /// (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),
+    /// and a table like it of the tutorial level and the levels of the menu screens
     #[test]
-    fn the_editing_levels_page_shows_every_level() {
-        let text = read("docs/editing_levels.md");
+    fn the_levels_page_shows_every_level() {
+        let text = read("docs/levels.md");
+        assert!(text.starts_with("# Levels\n"));
+        assert!(read("zensical.toml").contains(r#"{ "Levels" = "levels.md" }"#));
         assert!(text.contains("| Filename | Level |"));
         let names = (1..=crate::level::LEVEL_COUNT)
             .map(|number| format!("level_{number}"))
             .chain(
-                crate::level::MENU_LEVELS
-                    .iter()
-                    .map(|name| (*name).to_string()),
+                std::iter::once("tutorial")
+                    .chain(crate::level::MENU_LEVELS)
+                    .map(ToString::to_string),
             );
         for name in names {
             let row = format!(
@@ -492,7 +495,7 @@ mod tests {
             "How to play",
             "Screenshots",
             "FAQ",
-            "Editing levels",
+            "Levels",
         ];
         for pair in pages.windows(2) {
             assert!(position(pair[0]) < position(pair[1]), "{pair:?}");
@@ -507,7 +510,7 @@ mod tests {
         assert!(!script.contains("1-1"));
         assert!(!read("docs/requirements.md").contains("Level 1 is similar to level 1-1"));
         assert!(script.contains("for number in range(1, len(LEVELS) + 2)"));
-        assert!(!read("docs/editing_levels.md").contains("made by hand"));
+        assert!(!read("docs/levels.md").contains("made by hand"));
     }
 
     /// Tests R6.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney

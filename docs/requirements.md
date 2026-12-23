@@ -702,9 +702,9 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R17.14: The requirements show the maps of all levels, drawn by a CI script
     - [x] R17.14.1: The requirements also show the maps of the special levels:
       the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
-- [x] R17.15: The 'Editing levels' page has a table of the levels, with the columns 'Filename'
+- [ ] R17.15: The 'Levels' page has a table of the levels, with the columns 'Filename'
   (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),
-  and a table like it of the levels of the menu screens
+  and a table like it of the tutorial level and the levels of the menu screens
 - [x] R17.16: The order of the pages of the website is: 'Home', 'How to play', 'Screenshots', 'FAQ',
   then the other pages
 - [x] R17.17: Like the requirements, the documentation of the code shows the images
