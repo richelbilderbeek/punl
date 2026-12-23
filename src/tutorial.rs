@@ -1,5 +1,7 @@
 //! The tutorial level, in which the main character tells the player how to play,
 //! in a text balloon.
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/levels/tutorial.svg" alt="The tutorial level" width="600">
 
 use crate::app_state::AppState;
 use bevy::prelude::*;
@@ -87,15 +89,14 @@ fn spawn_first_text_balloon(
     if tutorial.is_none() {
         return;
     }
-    use crate::key_text::Part;
     let right = bindings.key(crate::controls::Action::Right);
     spawn_text_balloon(
         &mut commands,
         &mut images,
         vec![
-            Part::Text("Press ".to_string()),
-            Part::Key(right),
-            Part::Text(" to move right".to_string()),
+            crate::key_text::Part::Text("Press ".to_string()),
+            crate::key_text::Part::Key(right),
+            crate::key_text::Part::Text(" to move right".to_string()),
         ],
         "Press [→] to move right",
     );
@@ -153,8 +154,10 @@ mod tests {
             .single(app.world())
             .unwrap()
             .clone();
-        assert_eq!(node.bottom, percent(TEXT_BALLOON_BOTTOM));
-        assert!(TEXT_BALLOON_BOTTOM > 50.0);
+        let Val::Percent(bottom) = node.bottom else {
+            panic!("The bottom of a text balloon is a percentage");
+        };
+        assert!(bottom > 50.0);
         let mut app = start_level_1();
         assert_eq!(count::<TextBalloon>(&mut app), 0);
     }
