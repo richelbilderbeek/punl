@@ -638,7 +638,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R13.13: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
   in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
 - [x] R13.14: There is a tutorial level, `tutorial.tmx`. It is flat,
-  with only 200 horizontal ground blocks and then a column of finish blocks
+  with only 200 horizontal ground blocks and then a column of finish blocks.
+  On the ground is one higher ground block, see the tutorial level
 
 ## 14. Music and sound
 
@@ -786,6 +787,15 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R20.2: At the start of the tutorial level, the main character says
   'Press [→] to move right', with the symbol of the key to move right.
   The text balloon goes away when the player pressed the key to move right
+- [ ] R20.3: The tutorial level has 1 ground block that is higher than the main ground.
+  It is placed to the right, to be just outside of the Ardean View distance from where the player starts
+- [ ] R20.4: When the player has moved 10 blocks to the right, the main character says
+  'Hey, what is that? Keep moving to the right', until the player has moved 20 blocks to the right
+- [ ] R20.5: When the player has moved 20 blocks to the right, the main character says
+  'Hold [Space] to use a flashbang', with the symbol of the jump key.
+  This text is visible until a flashbang has been used
+- [ ] R20.6: When the player has used a flashbang, the main character says
+  'Press [Space] to jump', with the symbol of the jump key
 
 ## 21. Game
 

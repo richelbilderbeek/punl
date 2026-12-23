@@ -1475,6 +1475,12 @@ pub mod tests_support {
         body.velocity = velocity;
     }
 
+    /// The body of the player
+    pub fn player_body(app: &mut App) -> Body {
+        let mut query = app.world_mut().query_filtered::<&Body, With<Player>>();
+        *query.single(app.world()).unwrap()
+    }
+
     /// Has the player died?
     pub fn died(app: &App) -> bool {
         app.world().get_resource::<Death>().is_some()

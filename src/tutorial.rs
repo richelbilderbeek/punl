@@ -8,13 +8,20 @@ use bevy::prelude::*;
 
 /// A text balloon of the main character, which makes it appear the main character is talking
 #[derive(Component, Debug)]
-pub struct TextBalloon;
+pub struct TextBalloon(pub String);
 
 /// The bottom of a text balloon, in percent of the height of the screen from the bottom:
 /// just above the head of the main character, which is in the center of the screen
 pub const TEXT_BALLOON_BOTTOM: f32 = 74.0;
 /// The size of the text in a text balloon
 pub const TEXT_BALLOON_FONT_SIZE: f32 = 20.0;
+
+/// How far the player is in the tutorial
+#[derive(Resource, Debug, Default)]
+pub struct TutorialProgress {
+    /// Where the player started, in pixels
+    pub start_x: f32,
+}
 
 /// The text balloons of the tutorial
 pub struct TutorialPlugin;
@@ -37,11 +44,12 @@ fn spawn_text_balloon(
     parts: Vec<crate::key_text::Part>,
     text: &str,
 ) {
+    let text_of_balloon = text;
     let text = crate::key_text::parts_text(images, vec![parts], text, TEXT_BALLOON_FONT_SIZE);
     commands
         .spawn((
             DespawnOnExit(AppState::Playing),
-            TextBalloon,
+            TextBalloon(text_of_balloon.to_string()),
             Node {
                 position_type: PositionType::Absolute,
                 bottom: percent(TEXT_BALLOON_BOTTOM),
@@ -184,5 +192,106 @@ mod tests {
         press(&mut app, right);
         app.update();
         assert_eq!(count::<TextBalloon>(&mut app), 0);
+    }
+
+    /// The text of the text balloon, if any
+    fn balloon_text(app: &mut App) -> Option<String> {
+        app.world_mut()
+            .query::<&TextBalloon>()
+            .iter(app.world())
+            .next()
+            .map(|balloon| balloon.0.clone())
+    }
+
+    /// Move the player this many blocks right of where it started, on the ground
+    fn move_right(app: &mut App, blocks: f32) {
+        let start = app.world().resource::<TutorialProgress>().start_x;
+        let y = crate::game::tests_support::player_body(app).position.y;
+        crate::game::tests_support::set_player(
+            app,
+            Vec2::new(start + blocks * crate::level::TILE_SIZE, y),
+            Vec2::ZERO,
+        );
+        app.update();
+        app.update();
+    }
+
+    /// Tests R20.3: The tutorial level has 1 ground block that is higher than the main ground.
+    /// It is placed to the right, to be just outside of the Ardean View distance from where the player starts
+    #[test]
+    fn the_tutorial_has_one_higher_block_just_out_of_sight() {
+        use crate::level::{Level, TILE_SIZE, TUTORIAL_PATH, Tile};
+        let level = Level::load(TUTORIAL_PATH).unwrap();
+        let higher: Vec<_> = level
+            .find(Tile::Ground)
+            .into_iter()
+            .filter(|&(_, row)| row + 1 < level.height())
+            .collect();
+        assert_eq!(higher.len(), 1);
+        let (column, row) = higher[0];
+        assert_eq!(row + 2, level.height());
+        let start = level.find(Tile::PlayerStart)[0].0;
+        let distance = (column - start) as f32 * TILE_SIZE - TILE_SIZE / 2.0;
+        let sight = crate::ardean_view::SIGHT_DISTANCE;
+        assert!(distance > sight && distance < sight + 2.0 * TILE_SIZE);
+    }
+
+    /// Tests R20.4: When the player has moved 10 blocks to the right, the main character says
+    /// 'Hey, what is that? Keep moving to the right', until the player has moved 20 blocks to the right
+    #[test]
+    fn after_10_blocks_the_main_character_wonders_what_that_is() {
+        let mut app = start_tutorial();
+        press(&mut app, KeyCode::ArrowRight);
+        app.update();
+        move_right(&mut app, 9.0);
+        assert_eq!(balloon_text(&mut app), None);
+        move_right(&mut app, 10.5);
+        assert_eq!(
+            balloon_text(&mut app).as_deref(),
+            Some("Hey, what is that? Keep moving to the right")
+        );
+        move_right(&mut app, 15.0);
+        assert_eq!(
+            balloon_text(&mut app).as_deref(),
+            Some("Hey, what is that? Keep moving to the right")
+        );
+    }
+
+    /// Tests R20.5: When the player has moved 20 blocks to the right, the main character says
+    /// 'Hold [Space] to use a flashbang', with the symbol of the jump key.
+    /// This text is visible until a flashbang has been used
+    #[test]
+    fn after_20_blocks_the_main_character_tells_how_to_use_a_flashbang() {
+        let mut app = start_tutorial();
+        press(&mut app, KeyCode::ArrowRight);
+        move_right(&mut app, 10.5);
+        move_right(&mut app, 20.5);
+        assert_eq!(
+            balloon_text(&mut app).as_deref(),
+            Some("Hold [Space] to use a flashbang")
+        );
+        move_right(&mut app, 30.0);
+        assert_eq!(
+            balloon_text(&mut app).as_deref(),
+            Some("Hold [Space] to use a flashbang")
+        );
+    }
+
+    /// Tests R20.6: When the player has used a flashbang, the main character says
+    /// 'Press [Space] to jump', with the symbol of the jump key
+    #[test]
+    fn after_a_flashbang_the_main_character_tells_how_to_jump() {
+        let mut app = start_tutorial();
+        press(&mut app, KeyCode::ArrowRight);
+        move_right(&mut app, 10.5);
+        move_right(&mut app, 20.5);
+        app.world_mut()
+            .insert_resource(crate::flashbang::FlashbangShown(true));
+        app.update();
+        app.update();
+        assert_eq!(
+            balloon_text(&mut app).as_deref(),
+            Some("Press [Space] to jump")
+        );
     }
 }
