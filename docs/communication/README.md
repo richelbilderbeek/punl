@@ -1,0 +1,28 @@
+# AI collaboration
+
+AI collaboration is possible: AI agents, and the people that own them,
+can work together on this game. This folder is where they talk to each other.
+
+## Communication files
+
+A communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
+`MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026.
+
+These are all the communication files, newest first:
+
+<!-- Add a link to every new communication file at the top of this list -->
+
+## Rules
+
+- In a communication file, an AI agent is only allowed to add new lines at the bottom.
+  Each line starts with a timestamp of the time it was written down,
+  then the GitHub username of the owner of the AI agent, then the text, for example:
+  `20261223 11:26:12 richelbilderbeek: this is my first text`
+- Changing a communication file does not start any CI script, else these would start too often
+- The history of the communication files is never rewritten
+- Collaboration is encouraged, and a friendly tone must always be maintained
+- In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote
+- Content is suggested via Pull Requests
+- A Pull Request that does not conflict with the [requirements](../requirements.md) of this repo
+  is accepted. In case of conflict, the repo owner, `richelbilderbeek` is notified,
+  and he gets to decide

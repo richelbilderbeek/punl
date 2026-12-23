@@ -3,7 +3,11 @@ name: Check links
 
 on:
   push:
+    paths-ignore:
+      - "docs/communication/**"
   pull_request:
+    paths-ignore:
+      - "docs/communication/**"
   schedule:
     - cron: "0 3 * * 1"
 
@@ -18,5 +22,5 @@ jobs:
         with:
           # The web version of the game and the documentation of the code
           # are built when the website is deployed
-          args: --verbose --no-progress --exclude 'docs/web/index.html' --exclude 'code/super_ardean_brothers' --exclude 'profile/flame_graph.svg' './*.md' './docs/**/*.md'
+          args: --verbose --no-progress --exclude 'docs/web/index.html' --exclude 'code/super_ardean_brothers' --exclude 'profile/flame_graph.svg' --exclude-path 'docs/communication' './*.md' './docs/**/*.md'
           fail: true

@@ -17,6 +17,7 @@ nav = [
   { "Documentation" = "documentation.md" },
   { "Run-time speed profile" = "run_time_speed_profile.md" },
   { "Requirements" = "requirements.md" },
+  { "AI collaboration" = "communication/README.md" },
 ]
 extra_css = ["stylesheets/theme.css"]
 extra_javascript = ["javascripts/goatcounter.js", "javascripts/play_online.js"]

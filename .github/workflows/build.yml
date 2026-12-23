@@ -3,7 +3,11 @@ name: Build
 
 on:
   push:
+    paths-ignore:
+      - "docs/communication/**"
   pull_request:
+    paths-ignore:
+      - "docs/communication/**"
 
 # Faster builds: no incremental compilation and no debug information,
 # which are not needed for tests and code coverage

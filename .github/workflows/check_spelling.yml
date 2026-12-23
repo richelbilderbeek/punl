@@ -4,7 +4,11 @@ name: Check spelling
 
 on:
   push:
+    paths-ignore:
+      - "docs/communication/**"
   pull_request:
+    paths-ignore:
+      - "docs/communication/**"
 
 jobs:
   check_spelling:
