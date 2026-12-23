@@ -29,7 +29,7 @@ Click a bar to zoom in.
 How long a frame takes, for the commits that changed the runtime speed:
 by at least 10 percent, compared to the commit before these. The oldest commit is at the left.
 
-![How long a frame takes, per commit](profile/runtime_speed_profile.svg)
+[![How long a frame takes, per commit](profile/runtime_speed_profile.svg)](profile/runtime_speed_profile.svg)
 
 The commits are in [this table](runtime_speed_profiles.csv),
 which is updated when the website is built.

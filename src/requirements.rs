@@ -502,7 +502,7 @@ mod tests {
             );
         for name in names {
             let row = format!(
-                "| [`{name}.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/{name}.tmx) | ![{name}](sprites/levels/{name}.svg) |"
+                "| [`{name}.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/{name}.tmx) | [![{name}](sprites/levels/{name}.svg)](sprites/levels/{name}.svg) |"
             );
             assert!(text.contains(&row), "{row}");
         }

@@ -1,6 +1,6 @@
 # Punl: a 2D Journey
 
-![The Ardean View: how an nsana sees the world, in the rain on the slopes of Dahl Radam](images/home_ardean_view.png){ width="384" }
+[![The Ardean View: how an nsana sees the world, in the rain on the slopes of Dahl Radam](images/home_ardean_view.png){ width="384" }](images/home_ardean_view.png)
 
 Punl: a 2D Journey is a true 2D platformer,
 that shows the 1D world view of a 2D character.

@@ -20,11 +20,11 @@ Changes:
 - Every level introduces two new types of enemy
 - The website has pages on how to contribute, and acknowledgments
 
-![The start of level 1: 'Punl it is'](screenshots/2026-12-23_release_0_22/start.png)
-![The remains of the dam of the Punizlans, in bricks](screenshots/2026-12-23_release_0_22/dam.png)
-![The remains of the counter-dam of the Vanizlans](screenshots/2026-12-23_release_0_22/counter_dam.png)
-![The main menu](screenshots/2026-12-23_release_0_22/menu.png)
-![The About screen, with a link to the website](screenshots/2026-12-23_release_0_22/about.png)
+[![The start of level 1: 'Punl it is'](screenshots/2026-12-23_release_0_22/start.png)](screenshots/2026-12-23_release_0_22/start.png)
+[![The remains of the dam of the Punizlans, in bricks](screenshots/2026-12-23_release_0_22/dam.png)](screenshots/2026-12-23_release_0_22/dam.png)
+[![The remains of the counter-dam of the Vanizlans](screenshots/2026-12-23_release_0_22/counter_dam.png)](screenshots/2026-12-23_release_0_22/counter_dam.png)
+[![The main menu](screenshots/2026-12-23_release_0_22/menu.png)](screenshots/2026-12-23_release_0_22/menu.png)
+[![The About screen, with a link to the website](screenshots/2026-12-23_release_0_22/about.png)](screenshots/2026-12-23_release_0_22/about.png)
 
 ## 2026-12-23: version 0.21: a tutorial, a calmer main menu and clearing levels in 2D
 
@@ -40,11 +40,11 @@ Changes:
 - Power-ups are never shown on-screen: opening a crate gives its power-up at once
 - The website has a page 'Levels' with all levels, and the logo is the sprite of player 1
 
-![The tutorial: the main character talks](screenshots/2026-12-23_release_0_21/tutorial.png)
-![The main menu, with small lists](screenshots/2026-12-23_release_0_21/menu.png)
-![A cleared level shows the 2D view](screenshots/2026-12-23_release_0_21/cleared.png)
-![A flashbang in the rain, with a blue nsana](screenshots/2026-12-23_release_0_21/flashbang.png)
-![The 'About' screen](screenshots/2026-12-23_release_0_21/about.png)
+[![The tutorial: the main character talks](screenshots/2026-12-23_release_0_21/tutorial.png)](screenshots/2026-12-23_release_0_21/tutorial.png)
+[![The main menu, with small lists](screenshots/2026-12-23_release_0_21/menu.png)](screenshots/2026-12-23_release_0_21/menu.png)
+[![A cleared level shows the 2D view](screenshots/2026-12-23_release_0_21/cleared.png)](screenshots/2026-12-23_release_0_21/cleared.png)
+[![A flashbang in the rain, with a blue nsana](screenshots/2026-12-23_release_0_21/flashbang.png)](screenshots/2026-12-23_release_0_21/flashbang.png)
+[![The 'About' screen](screenshots/2026-12-23_release_0_21/about.png)](screenshots/2026-12-23_release_0_21/about.png)
 
 ## 2026-12-23: version 0.20: the players are nsana, and the journey goes east
 
@@ -61,12 +61,12 @@ Changes:
 - A crate with a flashbang is drawn with its own image, instead of that of an enemy
 - The website has a richer page about Arde, and lists the unused sprites
 
-![A player is an nsana](screenshots/2026-12-23_release_0_20/nsana.png)
-![The menu, with Beginner or Expert mode](screenshots/2026-12-23_release_0_20/menu.png)
-![The map of Arde, with Fiddib Har and Dahl Radam](screenshots/2026-12-23_release_0_20/level_start.png)
-![A plant_enemy is a cactus](screenshots/2026-12-23_release_0_20/cactus.png)
-![Two balat_srars on the bottom of the water](screenshots/2026-12-23_release_0_20/balat_srar.png)
-![The nsana in level 1](screenshots/2026-12-23_release_0_20/closed_doors.png)
+[![A player is an nsana](screenshots/2026-12-23_release_0_20/nsana.png)](screenshots/2026-12-23_release_0_20/nsana.png)
+[![The menu, with Beginner or Expert mode](screenshots/2026-12-23_release_0_20/menu.png)](screenshots/2026-12-23_release_0_20/menu.png)
+[![The map of Arde, with Fiddib Har and Dahl Radam](screenshots/2026-12-23_release_0_20/level_start.png)](screenshots/2026-12-23_release_0_20/level_start.png)
+[![A plant_enemy is a cactus](screenshots/2026-12-23_release_0_20/cactus.png)](screenshots/2026-12-23_release_0_20/cactus.png)
+[![Two balat_srars on the bottom of the water](screenshots/2026-12-23_release_0_20/balat_srar.png)](screenshots/2026-12-23_release_0_20/balat_srar.png)
+[![The nsana in level 1](screenshots/2026-12-23_release_0_20/closed_doors.png)](screenshots/2026-12-23_release_0_20/closed_doors.png)
 
 ## 2026-12-23: version 0.19: Punl: a 2D Journey, mellow music and a page about Arde
 
@@ -83,11 +83,11 @@ Changes:
 - The player does not jump while Down is pressed, and a flashbang can also be triggered in the 'About' screen
 - The website has a page about Arde, and the continent is spelled Ajem Kollosh, as in the book
 
-![The menu, with the new name](screenshots/2026-12-23_release_0_19/menu.png)
-![The 2D view fading out after a flashbang](screenshots/2026-12-23_release_0_19/flashbang_fading.png)
-![Dying zooms out](screenshots/2026-12-23_release_0_19/dying.png)
-![The 'Game Won' screen, with the story and the map of Arde](screenshots/2026-12-23_release_0_19/game_won.png)
-![The About screen, with the new name and version](screenshots/2026-12-23_release_0_19/about.png)
+[![The menu, with the new name](screenshots/2026-12-23_release_0_19/menu.png)](screenshots/2026-12-23_release_0_19/menu.png)
+[![The 2D view fading out after a flashbang](screenshots/2026-12-23_release_0_19/flashbang_fading.png)](screenshots/2026-12-23_release_0_19/flashbang_fading.png)
+[![Dying zooms out](screenshots/2026-12-23_release_0_19/dying.png)](screenshots/2026-12-23_release_0_19/dying.png)
+[![The 'Game Won' screen, with the story and the map of Arde](screenshots/2026-12-23_release_0_19/game_won.png)](screenshots/2026-12-23_release_0_19/game_won.png)
+[![The About screen, with the new name and version](screenshots/2026-12-23_release_0_19/about.png)](screenshots/2026-12-23_release_0_19/about.png)
 
 ## 2026-12-22: version 0.18: flashbangs, floaters, bouncers, houses and developer mode
 
@@ -105,13 +105,13 @@ Changes:
 - Developer mode: type `iloverichel` to use the F keys; F1 shows the 2D view
 - The player cannot run anymore, and the lava ball enemy is gone
 
-![The menu, with a tip how to use a flashbang](screenshots/2026-12-22_release_0_18/menu.png)
-![Playing, with the lives at the bottom left and the flashbangs at the bottom right](screenshots/2026-12-22_release_0_18/playing.png)
-![Floating and bouncing enemies in level 9](screenshots/2026-12-22_release_0_18/level_9_column_143.png)
-![A harmless floater and bouncers in level 5](screenshots/2026-12-22_release_0_18/level_5_column_20.png)
-![Closed doors of houses in level 1](screenshots/2026-12-22_release_0_18/level_1_column_80.png)
-![The menu in developer mode, with the 2D view](screenshots/2026-12-22_release_0_18/menu_enter.png)
-![The About screen, with the version](screenshots/2026-12-22_release_0_18/about.png)
+[![The menu, with a tip how to use a flashbang](screenshots/2026-12-22_release_0_18/menu.png)](screenshots/2026-12-22_release_0_18/menu.png)
+[![Playing, with the lives at the bottom left and the flashbangs at the bottom right](screenshots/2026-12-22_release_0_18/playing.png)](screenshots/2026-12-22_release_0_18/playing.png)
+[![Floating and bouncing enemies in level 9](screenshots/2026-12-22_release_0_18/level_9_column_143.png)](screenshots/2026-12-22_release_0_18/level_9_column_143.png)
+[![A harmless floater and bouncers in level 5](screenshots/2026-12-22_release_0_18/level_5_column_20.png)](screenshots/2026-12-22_release_0_18/level_5_column_20.png)
+[![Closed doors of houses in level 1](screenshots/2026-12-22_release_0_18/level_1_column_80.png)](screenshots/2026-12-22_release_0_18/level_1_column_80.png)
+[![The menu in developer mode, with the 2D view](screenshots/2026-12-22_release_0_18/menu_enter.png)](screenshots/2026-12-22_release_0_18/menu_enter.png)
+[![The About screen, with the version](screenshots/2026-12-22_release_0_18/about.png)](screenshots/2026-12-22_release_0_18/about.png)
 
 ## 2026-12-22: version 0.17: water for the balat_srar, a one-block finish wall, bouncing off enemies
 
@@ -128,12 +128,12 @@ Changes:
 - The menu levels have their ground at the bottom of the screen; the character sees 13 blocks far
 - The About screen shows the version of the game, without the story
 
-![Two balat_srars submerged in water in level 4](screenshots/2026-12-22_release_0_17/level_4_column_131.png)
-![The wall of finish blocks at the end of level 1](screenshots/2026-12-22_release_0_17/level_1_column_192.png)
-![A plant_enemy in the ground and a lava area in level 2](screenshots/2026-12-22_release_0_17/level_2_column_60.png)
-![A player with thick skin, next to a Cross and an extra life](screenshots/2026-12-22_release_0_17/items.png)
-![The menu in debug mode](screenshots/2026-12-22_release_0_17/menu_enter.png)
-![The About screen](screenshots/2026-12-22_release_0_17/about.png)
+[![Two balat_srars submerged in water in level 4](screenshots/2026-12-22_release_0_17/level_4_column_131.png)](screenshots/2026-12-22_release_0_17/level_4_column_131.png)
+[![The wall of finish blocks at the end of level 1](screenshots/2026-12-22_release_0_17/level_1_column_192.png)](screenshots/2026-12-22_release_0_17/level_1_column_192.png)
+[![A plant_enemy in the ground and a lava area in level 2](screenshots/2026-12-22_release_0_17/level_2_column_60.png)](screenshots/2026-12-22_release_0_17/level_2_column_60.png)
+[![A player with thick skin, next to a Cross and an extra life](screenshots/2026-12-22_release_0_17/items.png)](screenshots/2026-12-22_release_0_17/items.png)
+[![The menu in debug mode](screenshots/2026-12-22_release_0_17/menu_enter.png)](screenshots/2026-12-22_release_0_17/menu_enter.png)
+[![The About screen](screenshots/2026-12-22_release_0_17/about.png)](screenshots/2026-12-22_release_0_17/about.png)
 
 ## 2026-12-22: walker enemies with spikes, the floating enemy and the Cross
 
@@ -148,11 +148,11 @@ Changes:
 - Removed: shell, beetle, flying shell, hammer, bullet (and cannons), fire bar, spike, fish and cloud enemies
 - Enemies make their own sound continuously, audible within 10 blocks
 
-![Walker enemies with spikes in level 9](screenshots/2026-12-22_release_0_16/level_9_column_30.png)
-![Walker enemies in level 6](screenshots/2026-12-22_release_0_16/level_6_column_88.png)
-![A floating enemy in level 7](screenshots/2026-12-22_release_0_16/level_7_column_45.png)
-![A player with thick skin, next to a Cross and an extra life](screenshots/2026-12-22_release_0_16/items.png)
-![The menu](screenshots/2026-12-22_release_0_16/menu.png)
+[![Walker enemies with spikes in level 9](screenshots/2026-12-22_release_0_16/level_9_column_30.png)](screenshots/2026-12-22_release_0_16/level_9_column_30.png)
+[![Walker enemies in level 6](screenshots/2026-12-22_release_0_16/level_6_column_88.png)](screenshots/2026-12-22_release_0_16/level_6_column_88.png)
+[![A floating enemy in level 7](screenshots/2026-12-22_release_0_16/level_7_column_45.png)](screenshots/2026-12-22_release_0_16/level_7_column_45.png)
+[![A player with thick skin, next to a Cross and an extra life](screenshots/2026-12-22_release_0_16/items.png)](screenshots/2026-12-22_release_0_16/items.png)
+[![The menu](screenshots/2026-12-22_release_0_16/menu.png)](screenshots/2026-12-22_release_0_16/menu.png)
 
 ## 2026-12-22: question blocks that open upwards, no bricks, no star, enemy sounds
 
@@ -164,9 +164,9 @@ Changes:
 - Bullets break on blocks and on other sprites, and clouds bounce into each other
 - Every kind of enemy makes its own sound: the closer, the louder
 
-![Question blocks that open upwards, in level 1](screenshots/2026-12-22_release_0_15/level_1_column_66.png)
-![A cannon block that points to the left, in level 11](screenshots/2026-12-22_release_0_15/level_11_column_32.png)
-![A big player next to a Magic Mushroom and an extra life](screenshots/2026-12-22_release_0_15/items.png)
+[![Question blocks that open upwards, in level 1](screenshots/2026-12-22_release_0_15/level_1_column_66.png)](screenshots/2026-12-22_release_0_15/level_1_column_66.png)
+[![A cannon block that points to the left, in level 11](screenshots/2026-12-22_release_0_15/level_11_column_32.png)](screenshots/2026-12-22_release_0_15/level_11_column_32.png)
+[![A big player next to a Magic Mushroom and an extra life](screenshots/2026-12-22_release_0_15/items.png)](screenshots/2026-12-22_release_0_15/items.png)
 
 ## 2026-12-22: ground outlines, cannon blocks, swinging fire bars and more
 
@@ -182,12 +182,12 @@ Changes:
 - Level 1 is an original level, and pits are never higher at their left side
 - In debug mode, F4 goes to the next level at once and F5 gives an extra life
 
-![The 'Start level' screen](screenshots/2026-12-22_release_0_14/level_start.png)
-![The ground as an outline, in level 1](screenshots/2026-12-22_release_0_14/level_1_28.png)
-![Swinging fire bars in level 11](screenshots/2026-12-22_release_0_14/level_11_20.png)
-![Cannon blocks in level 9](screenshots/2026-12-22_release_0_14/level_9_30.png)
-![Lava balls waiting in level 10](screenshots/2026-12-22_release_0_14/level_10_26.png)
-![Fire balls](screenshots/2026-12-22_release_0_14/fire_balls.png)
+[![The 'Start level' screen](screenshots/2026-12-22_release_0_14/level_start.png)](screenshots/2026-12-22_release_0_14/level_start.png)
+[![The ground as an outline, in level 1](screenshots/2026-12-22_release_0_14/level_1_28.png)](screenshots/2026-12-22_release_0_14/level_1_28.png)
+[![Swinging fire bars in level 11](screenshots/2026-12-22_release_0_14/level_11_20.png)](screenshots/2026-12-22_release_0_14/level_11_20.png)
+[![Cannon blocks in level 9](screenshots/2026-12-22_release_0_14/level_9_30.png)](screenshots/2026-12-22_release_0_14/level_9_30.png)
+[![Lava balls waiting in level 10](screenshots/2026-12-22_release_0_14/level_10_26.png)](screenshots/2026-12-22_release_0_14/level_10_26.png)
+[![Fire balls](screenshots/2026-12-22_release_0_14/fire_balls.png)](screenshots/2026-12-22_release_0_14/fire_balls.png)
 
 ## 2026-12-21: fire balls, balloons and new enemies in every level
 
@@ -198,10 +198,10 @@ Changes:
 - Each level introduces a new type of enemy, and has 5 more enemies than the level before
 - The 'About' screen tells the story
 
-![Fire balls](screenshots/2026-12-21_release_0_13/fire_balls.png)
-![Balloons in level 2](screenshots/2026-12-21_release_0_13/level_2_14.png)
-![Fish in level 7](screenshots/2026-12-21_release_0_13/level_7_60.png)
-![The 'About' screen](screenshots/2026-12-21_release_0_13/about.png)
+[![Fire balls](screenshots/2026-12-21_release_0_13/fire_balls.png)](screenshots/2026-12-21_release_0_13/fire_balls.png)
+[![Balloons in level 2](screenshots/2026-12-21_release_0_13/level_2_14.png)](screenshots/2026-12-21_release_0_13/level_2_14.png)
+[![Fish in level 7](screenshots/2026-12-21_release_0_13/level_7_60.png)](screenshots/2026-12-21_release_0_13/level_7_60.png)
+[![The 'About' screen](screenshots/2026-12-21_release_0_13/about.png)](screenshots/2026-12-21_release_0_13/about.png)
 
 ## 2026-12-21: the level and lives while playing, and the world of Arde
 
@@ -214,9 +214,9 @@ Changes:
   and has the theme of the website
 - There is a class diagram for every group of related types
 
-![The 'Start level' screen](screenshots/2026-12-21_release_0_12/level_start.png)
-![Playing](screenshots/2026-12-21_release_0_12/playing.png)
-![Walking](screenshots/2026-12-21_release_0_12/walking.png)
+[![The 'Start level' screen](screenshots/2026-12-21_release_0_12/level_start.png)](screenshots/2026-12-21_release_0_12/level_start.png)
+[![Playing](screenshots/2026-12-21_release_0_12/playing.png)](screenshots/2026-12-21_release_0_12/playing.png)
+[![Walking](screenshots/2026-12-21_release_0_12/walking.png)](screenshots/2026-12-21_release_0_12/walking.png)
 
 ## 2026-12-21: the About screen, power-ups and 16 levels
 
@@ -229,7 +229,7 @@ Changes:
 
 The 'About' screen:
 
-![The 'About' screen](screenshots/2026-12-21_about/about.png)
+[![The 'About' screen](screenshots/2026-12-21_about/about.png)](screenshots/2026-12-21_about/about.png)
 
 ## 2026-12-21: the screens of the game
 
@@ -241,19 +241,19 @@ Changes:
 
 The 'Start level' screen:
 
-![The 'Start level' screen](screenshots/2026-12-21_screens/level_start.png)
+[![The 'Start level' screen](screenshots/2026-12-21_screens/level_start.png)](screenshots/2026-12-21_screens/level_start.png)
 
 Dying:
 
-![Dying](screenshots/2026-12-21_screens/dying.png)
+[![Dying](screenshots/2026-12-21_screens/dying.png)](screenshots/2026-12-21_screens/dying.png)
 
 The 'Game Over' screen:
 
-![The 'Game Over' screen](screenshots/2026-12-21_screens/game_over.png)
+[![The 'Game Over' screen](screenshots/2026-12-21_screens/game_over.png)](screenshots/2026-12-21_screens/game_over.png)
 
 The 'Game Won' screen:
 
-![The 'Game Won' screen](screenshots/2026-12-21_screens/game_won.png)
+[![The 'Game Won' screen](screenshots/2026-12-21_screens/game_won.png)](screenshots/2026-12-21_screens/game_won.png)
 
 ## 2026-12-21: outlines at any angle, and numbered requirements
 
@@ -269,23 +269,23 @@ Changes:
 
 The main menu:
 
-![The main menu](screenshots/2026-12-21_outlines_and_requirements/menu.png)
+[![The main menu](screenshots/2026-12-21_outlines_and_requirements/menu.png)](screenshots/2026-12-21_outlines_and_requirements/menu.png)
 
 The 'Start level' screen:
 
-![The 'Start level' screen](screenshots/2026-12-21_outlines_and_requirements/level_start.png)
+[![The 'Start level' screen](screenshots/2026-12-21_outlines_and_requirements/level_start.png)](screenshots/2026-12-21_outlines_and_requirements/level_start.png)
 
 The 'About' screen:
 
-![The 'About' screen](screenshots/2026-12-21_outlines_and_requirements/about.png)
+[![The 'About' screen](screenshots/2026-12-21_outlines_and_requirements/about.png)](screenshots/2026-12-21_outlines_and_requirements/about.png)
 
 Items, in debug mode:
 
-![Items](screenshots/2026-12-21_outlines_and_requirements/items.png)
+[![Items](screenshots/2026-12-21_outlines_and_requirements/items.png)](screenshots/2026-12-21_outlines_and_requirements/items.png)
 
 Enemies, in debug mode:
 
-![Enemies](screenshots/2026-12-21_outlines_and_requirements/enemies.png)
+[![Enemies](screenshots/2026-12-21_outlines_and_requirements/enemies.png)](screenshots/2026-12-21_outlines_and_requirements/enemies.png)
 
 ## 2026-12-21: the journey from Vanizla to Kollosh
 
@@ -298,7 +298,7 @@ Changes:
 
 The 'Start level' screen of the first level:
 
-![The 'Start level' screen](screenshots/2026-12-21_journey/level_start.png)
+[![The 'Start level' screen](screenshots/2026-12-21_journey/level_start.png)](screenshots/2026-12-21_journey/level_start.png)
 
 ## 2026-12-21: keys as images, and a space for the plant
 
@@ -311,15 +311,15 @@ Changes:
 
 The 'Controls' screen:
 
-![The 'Controls' screen](screenshots/2026-12-21_keys_and_pipes/controls.png)
+[![The 'Controls' screen](screenshots/2026-12-21_keys_and_pipes/controls.png)](screenshots/2026-12-21_keys_and_pipes/controls.png)
 
 The 'About' screen:
 
-![The 'About' screen](screenshots/2026-12-21_keys_and_pipes/about.png)
+[![The 'About' screen](screenshots/2026-12-21_keys_and_pipes/about.png)](screenshots/2026-12-21_keys_and_pipes/about.png)
 
 Pipes with a plant_enemy, in debug mode:
 
-![Pipes with a plant_enemy](screenshots/2026-12-21_keys_and_pipes/plant_in_pipe.png)
+[![Pipes with a plant_enemy](screenshots/2026-12-21_keys_and_pipes/plant_in_pipe.png)](screenshots/2026-12-21_keys_and_pipes/plant_in_pipe.png)
 
 ## 2026-12-21: a level for every menu screen
 
@@ -336,23 +336,23 @@ Changes:
 
 The main menu:
 
-![The main menu](screenshots/2026-12-21_menu_levels/menu.png)
+[![The main menu](screenshots/2026-12-21_menu_levels/menu.png)](screenshots/2026-12-21_menu_levels/menu.png)
 
 The main menu, for a 2 player game:
 
-![The main menu for a 2 player game](screenshots/2026-12-21_menu_levels/menu_2_players.png)
+[![The main menu for a 2 player game](screenshots/2026-12-21_menu_levels/menu_2_players.png)](screenshots/2026-12-21_menu_levels/menu_2_players.png)
 
 The main menu in debug mode, showing its level:
 
-![The main menu in debug mode](screenshots/2026-12-21_menu_levels/menu_enter.png)
+[![The main menu in debug mode](screenshots/2026-12-21_menu_levels/menu_enter.png)](screenshots/2026-12-21_menu_levels/menu_enter.png)
 
 The 'About' screen:
 
-![The 'About' screen](screenshots/2026-12-21_menu_levels/about.png)
+[![The 'About' screen](screenshots/2026-12-21_menu_levels/about.png)](screenshots/2026-12-21_menu_levels/about.png)
 
 The 'Controls' screen, with a pipe with a plant_enemy at the bottom right:
 
-![The 'Controls' screen](screenshots/2026-12-21_menu_levels/controls.png)
+[![The 'Controls' screen](screenshots/2026-12-21_menu_levels/controls.png)](screenshots/2026-12-21_menu_levels/controls.png)
 
 ## 2026-12-21: the enemies in the levels
 
@@ -365,27 +365,27 @@ These screenshots are in debug mode, so that the enemies are shown as images too
 
 Level 4-1, with a hammer_enemy, and pipes with a plant_enemy:
 
-![A hammer_enemy and plant_enemies](screenshots/2026-12-21_enemies/level_13_186.png)
+[![A hammer_enemy and plant_enemies](screenshots/2026-12-21_enemies/level_13_186.png)](screenshots/2026-12-21_enemies/level_13_186.png)
 
 Level 4-1, near its start, with a cloud_enemy at the top:
 
-![A cloud_enemy](screenshots/2026-12-21_enemies/level_13_30.png)
+[![A cloud_enemy](screenshots/2026-12-21_enemies/level_13_30.png)](screenshots/2026-12-21_enemies/level_13_30.png)
 
 Level 1-4, a castle, with the boss_enemy breathing fire:
 
-![The boss_enemy](screenshots/2026-12-21_enemies/level_4_118.png)
+[![The boss_enemy](screenshots/2026-12-21_enemies/level_4_118.png)](screenshots/2026-12-21_enemies/level_4_118.png)
 
 Level 1-4, a castle, with a fire_bar_enemy:
 
-![A fire_bar_enemy](screenshots/2026-12-21_enemies/level_4_28.png)
+[![A fire_bar_enemy](screenshots/2026-12-21_enemies/level_4_28.png)](screenshots/2026-12-21_enemies/level_4_28.png)
 
 Level 2-2, with a squid_enemy:
 
-![A squid_enemy](screenshots/2026-12-21_enemies/level_6_48.png)
+[![A squid_enemy](screenshots/2026-12-21_enemies/level_6_48.png)](screenshots/2026-12-21_enemies/level_6_48.png)
 
 Level 2-3, with fish_enemies leaping up next to the bridge:
 
-![fish_enemies](screenshots/2026-12-21_enemies/level_7_34.png)
+[![fish_enemies](screenshots/2026-12-21_enemies/level_7_34.png)](screenshots/2026-12-21_enemies/level_7_34.png)
 
 ## 2026-12-21: all enemies, and the Ardean View in the menus
 
@@ -398,11 +398,11 @@ Changes:
 
 The main menu, with its Ardean View:
 
-![The main menu with an Ardean View](screenshots/2026-12-21_menu_ardean_view/menu.png)
+[![The main menu with an Ardean View](screenshots/2026-12-21_menu_ardean_view/menu.png)](screenshots/2026-12-21_menu_ardean_view/menu.png)
 
 The 'Controls' screen, with a pipe with a plant_enemy at the bottom right:
 
-![The 'Controls' screen with an Ardean View](screenshots/2026-12-21_menu_ardean_view/controls.png)
+[![The 'Controls' screen with an Ardean View](screenshots/2026-12-21_menu_ardean_view/controls.png)](screenshots/2026-12-21_menu_ardean_view/controls.png)
 
 ## 2026-12-21: controls, plants, running and zoom keys
 
@@ -417,15 +417,15 @@ Changes:
 
 The 'Controls' screen:
 
-![The 'Controls' screen](screenshots/2026-12-21_controls_and_plants/controls.png)
+[![The 'Controls' screen](screenshots/2026-12-21_controls_and_plants/controls.png)](screenshots/2026-12-21_controls_and_plants/controls.png)
 
 Level 2, with a plant out of its pipe at the right, in debug mode:
 
-![A plant out of its pipe](screenshots/2026-12-21_controls_and_plants/level_2.png)
+[![A plant out of its pipe](screenshots/2026-12-21_controls_and_plants/level_2.png)](screenshots/2026-12-21_controls_and_plants/level_2.png)
 
 The menu, with the 'Controls' item:
 
-![The menu with 'Controls'](screenshots/2026-12-21_controls_and_plants/menu.png)
+[![The menu with 'Controls'](screenshots/2026-12-21_controls_and_plants/menu.png)](screenshots/2026-12-21_controls_and_plants/menu.png)
 
 ## 2026-12-21: the 'Start level' and 'Game Over' screens
 
@@ -438,11 +438,11 @@ Changes:
 
 The 'Start level' screen, after starting a game:
 
-![The 'Start level' screen](screenshots/2026-12-21_start_level_and_game_over/level_start.png)
+[![The 'Start level' screen](screenshots/2026-12-21_start_level_and_game_over/level_start.png)](screenshots/2026-12-21_start_level_and_game_over/level_start.png)
 
 The 'Game Over' screen:
 
-![The 'Game Over' screen](screenshots/2026-12-21_start_level_and_game_over/game_over.png)
+[![The 'Game Over' screen](screenshots/2026-12-21_start_level_and_game_over/game_over.png)](screenshots/2026-12-21_start_level_and_game_over/game_over.png)
 
 ## 2026-12-21: star power, extra lives, pipes with an enemy and level songs
 
@@ -457,15 +457,15 @@ Changes:
 
 The first menu, after pressing F1:
 
-![The first menu after pressing F1](screenshots/2026-12-21_star_power_and_level_2/menu_enter.png)
+[![The first menu after pressing F1](screenshots/2026-12-21_star_power_and_level_2/menu_enter.png)](screenshots/2026-12-21_star_power_and_level_2/menu_enter.png)
 
 A player that touched a star, flickering bright, next to an extra life, in debug mode:
 
-![A player invincible by a star, next to an extra life](screenshots/2026-12-21_star_power_and_level_2/star_power.png)
+[![A player invincible by a star, next to an extra life](screenshots/2026-12-21_star_power_and_level_2/star_power.png)](screenshots/2026-12-21_star_power_and_level_2/star_power.png)
 
 Level 2, under the ground, with pipes with an enemy at the right, in debug mode:
 
-![Level 2 with pipes with an enemy](screenshots/2026-12-21_star_power_and_level_2/level_2.png)
+[![Level 2 with pipes with an enemy](screenshots/2026-12-21_star_power_and_level_2/level_2.png)](screenshots/2026-12-21_star_power_and_level_2/level_2.png)
 
 ## 2026-12-21: a solid player and the debug zoom
 
@@ -478,7 +478,7 @@ Changes:
 
 A solid player, between a fire flower and a jumping star, in debug mode:
 
-![A solid player, in debug mode](screenshots/2026-12-21_solid_player/items.png)
+[![A solid player, in debug mode](screenshots/2026-12-21_solid_player/items.png)](screenshots/2026-12-21_solid_player/items.png)
 
 ## 2026-12-21: a hint in the first menu
 
@@ -489,7 +489,7 @@ Changes:
 
 The first menu, with the hint flying from right to left:
 
-![The first menu, with a hint](screenshots/2026-12-21_menu_hint/menu.png)
+[![The first menu, with a hint](screenshots/2026-12-21_menu_hint/menu.png)](screenshots/2026-12-21_menu_hint/menu.png)
 
 ## 2026-12-21: the players in the menu
 
@@ -501,9 +501,9 @@ Changes:
 
 The menu, for a 1 player game and for a 2 player game:
 
-![The menu for a 1 player game](screenshots/2026-12-21_menu_players/menu.png)
+[![The menu for a 1 player game](screenshots/2026-12-21_menu_players/menu.png)](screenshots/2026-12-21_menu_players/menu.png)
 
-![The menu for a 2 player game](screenshots/2026-12-21_menu_players/menu_2_players.png)
+[![The menu for a 2 player game](screenshots/2026-12-21_menu_players/menu_2_players.png)](screenshots/2026-12-21_menu_players/menu_2_players.png)
 
 ## 2026-12-21: question blocks, new items and a 2 player option
 
@@ -521,11 +521,11 @@ Changes:
 
 A player with an inner player, between a fire flower and a jumping star, in debug mode:
 
-![A player with an inner player, a fire flower and a star](screenshots/2026-12-21_blocks_items_and_two_players/items.png)
+[![A player with an inner player, a fire flower and a star](screenshots/2026-12-21_blocks_items_and_two_players/items.png)](screenshots/2026-12-21_blocks_items_and_two_players/items.png)
 
 The menu, after pressing the right arrow:
 
-![The menu with 'Start 2 player game'](screenshots/2026-12-21_blocks_items_and_two_players/menu_2_players.png)
+[![The menu with 'Start 2 player game'](screenshots/2026-12-21_blocks_items_and_two_players/menu_2_players.png)](screenshots/2026-12-21_blocks_items_and_two_players/menu_2_players.png)
 
 ## 2026-12-20: items, dying and zooming in
 
@@ -539,15 +539,15 @@ Changes:
 
 The start of level 1:
 
-![The start of level 1](screenshots/2026-12-20_items_and_dying/playing.png)
+[![The start of level 1](screenshots/2026-12-20_items_and_dying/playing.png)](screenshots/2026-12-20_items_and_dying/playing.png)
 
 Level 1, after walking to the right:
 
-![Level 1 after walking to the right](screenshots/2026-12-20_items_and_dying/walking.png)
+[![Level 1 after walking to the right](screenshots/2026-12-20_items_and_dying/walking.png)](screenshots/2026-12-20_items_and_dying/walking.png)
 
 Just after the player died:
 
-![Just after the player died](screenshots/2026-12-20_items_and_dying/dying.png)
+[![Just after the player died](screenshots/2026-12-20_items_and_dying/dying.png)](screenshots/2026-12-20_items_and_dying/dying.png)
 
 ## 2026-12-20: the Ardean View is the only view
 
@@ -559,7 +559,7 @@ Changes:
 
 Level 1, after walking to the right, as the character sees it:
 
-![Only the Ardean View](screenshots/2026-12-20_only_ardean_view/walking.png)
+[![Only the Ardean View](screenshots/2026-12-20_only_ardean_view/walking.png)](screenshots/2026-12-20_only_ardean_view/walking.png)
 
 ## 2026-12-20: the Ardean View
 
@@ -573,7 +573,7 @@ Changes:
 
 Level 1, after walking to the right, with the Ardean View:
 
-![The Ardean View](screenshots/2026-12-20_ardean_view/walking.png)
+[![The Ardean View](screenshots/2026-12-20_ardean_view/walking.png)](screenshots/2026-12-20_ardean_view/walking.png)
 
 ## 2026-12-20: tiles are one outline, menu letter keys
 
@@ -585,19 +585,19 @@ Changes:
 
 The menu, with Start selected:
 
-![The menu](screenshots/2026-12-20_outline_tiles/menu.png)
+[![The menu](screenshots/2026-12-20_outline_tiles/menu.png)](screenshots/2026-12-20_outline_tiles/menu.png)
 
 The About screen:
 
-![The About screen](screenshots/2026-12-20_outline_tiles/about.png)
+[![The About screen](screenshots/2026-12-20_outline_tiles/about.png)](screenshots/2026-12-20_outline_tiles/about.png)
 
 The start of level 1:
 
-![The start of level 1](screenshots/2026-12-20_outline_tiles/playing.png)
+[![The start of level 1](screenshots/2026-12-20_outline_tiles/playing.png)](screenshots/2026-12-20_outline_tiles/playing.png)
 
 Level 1, after walking to the right, with the first blocks and a walk_enemy:
 
-![Level 1 after walking to the right](screenshots/2026-12-20_outline_tiles/walking.png)
+[![Level 1 after walking to the right](screenshots/2026-12-20_outline_tiles/walking.png)](screenshots/2026-12-20_outline_tiles/walking.png)
 
 ## 2026-12-20: Ardean font and simpler sprites
 
@@ -610,19 +610,19 @@ Changes:
 
 The menu, with Start selected:
 
-![The menu](screenshots/2026-12-20_outlines/menu.png)
+[![The menu](screenshots/2026-12-20_outlines/menu.png)](screenshots/2026-12-20_outlines/menu.png)
 
 The About screen:
 
-![The About screen](screenshots/2026-12-20_outlines/about.png)
+[![The About screen](screenshots/2026-12-20_outlines/about.png)](screenshots/2026-12-20_outlines/about.png)
 
 The start of level 1:
 
-![The start of level 1](screenshots/2026-12-20_outlines/playing.png)
+[![The start of level 1](screenshots/2026-12-20_outlines/playing.png)](screenshots/2026-12-20_outlines/playing.png)
 
 Level 1, after walking to the right, with the first blocks and a walk_enemy:
 
-![Level 1 after walking to the right](screenshots/2026-12-20_outlines/walking.png)
+[![Level 1 after walking to the right](screenshots/2026-12-20_outlines/walking.png)](screenshots/2026-12-20_outlines/walking.png)
 
 ## 2026-12-20: first playable version
 
@@ -636,16 +636,16 @@ Changes:
 
 The menu, with Start selected:
 
-![The menu](screenshots/2026-12-20_first_version/menu.png)
+[![The menu](screenshots/2026-12-20_first_version/menu.png)](screenshots/2026-12-20_first_version/menu.png)
 
 The About screen:
 
-![The About screen](screenshots/2026-12-20_first_version/about.png)
+[![The About screen](screenshots/2026-12-20_first_version/about.png)](screenshots/2026-12-20_first_version/about.png)
 
 The start of level 1:
 
-![The start of level 1](screenshots/2026-12-20_first_version/playing.png)
+[![The start of level 1](screenshots/2026-12-20_first_version/playing.png)](screenshots/2026-12-20_first_version/playing.png)
 
 Level 1, after walking to the right, with the first question block:
 
-![Level 1 after walking to the right](screenshots/2026-12-20_first_version/walking.png)
+[![Level 1 after walking to the right](screenshots/2026-12-20_first_version/walking.png)](screenshots/2026-12-20_first_version/walking.png)

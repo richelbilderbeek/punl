@@ -8,12 +8,12 @@ would observe it.
 A flashbang shows the 2D view for a while:
 here the player meets an nsana in the rain, next to a pit of lava.
 
-![The game when a flashbang has been triggered](images/how_to_play_flashbang.png)
+[![The game when a flashbang has been triggered](images/how_to_play_flashbang.png)](images/how_to_play_flashbang.png)
 
 Without a flashbang, there is only the Ardean View:
 here the player sees, in the rain, an nsana at each side (in blue) and a crate in the ground (in yellow).
 
-![The Ardean View](images/how_to_play_ardean_view.png)
+[![The Ardean View](images/how_to_play_ardean_view.png)](images/how_to_play_ardean_view.png)
 
 ## Beginner and Expert mode
 

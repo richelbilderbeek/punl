@@ -12,15 +12,15 @@ All levels are made by the script [`scripts/create_levels.py`](https://github.co
 
 | Filename | Level |
 |---|---|
-| [`level_1.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_1.tmx) | ![level_1](sprites/levels/level_1.svg) |
-| [`level_2.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_2.tmx) | ![level_2](sprites/levels/level_2.svg) |
-| [`level_3.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_3.tmx) | ![level_3](sprites/levels/level_3.svg) |
-| [`level_4.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_4.tmx) | ![level_4](sprites/levels/level_4.svg) |
-| [`level_5.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_5.tmx) | ![level_5](sprites/levels/level_5.svg) |
-| [`level_6.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_6.tmx) | ![level_6](sprites/levels/level_6.svg) |
-| [`level_7.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_7.tmx) | ![level_7](sprites/levels/level_7.svg) |
-| [`level_8.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_8.tmx) | ![level_8](sprites/levels/level_8.svg) |
-| [`level_9.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_9.tmx) | ![level_9](sprites/levels/level_9.svg) |
+| [`level_1.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_1.tmx) | [![level_1](sprites/levels/level_1.svg)](sprites/levels/level_1.svg) |
+| [`level_2.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_2.tmx) | [![level_2](sprites/levels/level_2.svg)](sprites/levels/level_2.svg) |
+| [`level_3.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_3.tmx) | [![level_3](sprites/levels/level_3.svg)](sprites/levels/level_3.svg) |
+| [`level_4.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_4.tmx) | [![level_4](sprites/levels/level_4.svg)](sprites/levels/level_4.svg) |
+| [`level_5.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_5.tmx) | [![level_5](sprites/levels/level_5.svg)](sprites/levels/level_5.svg) |
+| [`level_6.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_6.tmx) | [![level_6](sprites/levels/level_6.svg)](sprites/levels/level_6.svg) |
+| [`level_7.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_7.tmx) | [![level_7](sprites/levels/level_7.svg)](sprites/levels/level_7.svg) |
+| [`level_8.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_8.tmx) | [![level_8](sprites/levels/level_8.svg)](sprites/levels/level_8.svg) |
+| [`level_9.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_9.tmx) | [![level_9](sprites/levels/level_9.svg)](sprites/levels/level_9.svg) |
 
 Every level ends with a row of 10 finish blocks, that the player can reach.
 
@@ -33,7 +33,7 @@ The game itself only shows the outlines of the tiles, from `tileset.svg`.
 
 The tileset for level design:
 
-![The tileset for level design](sprites/tileset_design.svg){ width="100%" }
+[![The tileset for level design](sprites/tileset_design.svg){ width="100%" }](sprites/tileset_design.svg)
 
 The tutorial has a level of its own, `tutorial.tmx`, made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
 The menu screens have levels too: `menu.tmx`, `about.tmx` and `controls.tmx`,
@@ -43,10 +43,10 @@ The player start tile is where the invisible, flying character is.
 
 | Filename | Level |
 |---|---|
-| [`tutorial.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tutorial.tmx) | ![tutorial](sprites/levels/tutorial.svg) |
-| [`menu.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/menu.tmx) | ![menu](sprites/levels/menu.svg) |
-| [`about.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/about.tmx) | ![about](sprites/levels/about.svg) |
-| [`controls.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/controls.tmx) | ![controls](sprites/levels/controls.svg) |
+| [`tutorial.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tutorial.tmx) | [![tutorial](sprites/levels/tutorial.svg)](sprites/levels/tutorial.svg) |
+| [`menu.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/menu.tmx) | [![menu](sprites/levels/menu.svg)](sprites/levels/menu.svg) |
+| [`about.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/about.tmx) | [![about](sprites/levels/about.svg)](sprites/levels/about.svg) |
+| [`controls.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/controls.tmx) | [![controls](sprites/levels/controls.svg)](sprites/levels/controls.svg) |
 
 ## How to edit a level
 

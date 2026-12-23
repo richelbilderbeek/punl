@@ -45,7 +45,7 @@ Each letter is drawn as one outline.
 Characters that consist of separate parts,
 such as the dot on an 'i' or a 'j', have one outline per part:
 
-![The open Ardean font](screenshots/ardean_font.png)
+[![The open Ardean font](screenshots/ardean_font.png)](screenshots/ardean_font.png)
 
 These are all the characters of the open Ardean font:
 

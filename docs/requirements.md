@@ -102,7 +102,7 @@ Developer mode is for the developers of the game, to test it.
 
 ## 6. Ardean View
 
-![The Ardean View](screenshots/2026-12-21_screens/ardean_view.png){ width="384" }
+[![The Ardean View](screenshots/2026-12-21_screens/ardean_view.png){ width="384" }](screenshots/2026-12-21_screens/ardean_view.png)
 
 - [x] R6.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
 - [x] R6.2: The Ardean View is the only view, unless (1) the player uses a flashbang,
@@ -141,7 +141,7 @@ Developer mode is for the developers of the game, to test it.
 
 ## 8. The player
 
-![player_1](sprites/player_1.svg){ width="48" } ![player_2](sprites/player_2.svg){ width="48" }
+[![player_1](sprites/player_1.svg){ width="48" }](sprites/player_1.svg) [![player_2](sprites/player_2.svg){ width="48" }](sprites/player_2.svg)
 
 - [x] R8.1: The game is zoomed in so that the player fills half of the screen's height
 - [x] R8.2: The player is always in the center of the screen, and can move left and right
@@ -178,7 +178,7 @@ Developer mode is for the developers of the game, to test it.
 
 A crate is left there by the inhabitants of Arde. What is inside is a surprise until it is opened.
 
-![question_up](sprites/tiles/question_up.svg){ width="48" } ![question_up](sprites/design_tiles/question_up.svg){ width="48" } ![power_up_block_up](sprites/design_tiles/power_up_block_up.svg){ width="48" } ![extra_life_block_up](sprites/design_tiles/extra_life_block_up.svg){ width="48" } ![flashbang_block_up](sprites/design_tiles/flashbang_block_up.svg){ width="48" }
+[![question_up](sprites/tiles/question_up.svg){ width="48" }](sprites/tiles/question_up.svg) [![question_up](sprites/design_tiles/question_up.svg){ width="48" }](sprites/design_tiles/question_up.svg) [![power_up_block_up](sprites/design_tiles/power_up_block_up.svg){ width="48" }](sprites/design_tiles/power_up_block_up.svg) [![extra_life_block_up](sprites/design_tiles/extra_life_block_up.svg){ width="48" }](sprites/design_tiles/extra_life_block_up.svg) [![flashbang_block_up](sprites/design_tiles/flashbang_block_up.svg){ width="48" }](sprites/design_tiles/flashbang_block_up.svg)
 
 - [x] R9.2: A crate is in the ground. The player opens it by standing on it and pressing Down,
   after which it turns into a ground block, and its item appears above it.
@@ -200,7 +200,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 ### Lower areas: lava, water and their edges
 
-![lava](sprites/tiles/lava.svg){ width="48" } ![lava](sprites/design_tiles/lava.svg){ width="48" } ![water](sprites/tiles/water.svg){ width="48" } ![water](sprites/design_tiles/water.svg){ width="48" } ![pit_edge](sprites/tiles/pit_edge.svg){ width="48" } ![pit_edge](sprites/design_tiles/pit_edge.svg){ width="48" }
+[![lava](sprites/tiles/lava.svg){ width="48" }](sprites/tiles/lava.svg) [![lava](sprites/design_tiles/lava.svg){ width="48" }](sprites/design_tiles/lava.svg) [![water](sprites/tiles/water.svg){ width="48" }](sprites/tiles/water.svg) [![water](sprites/design_tiles/water.svg){ width="48" }](sprites/design_tiles/water.svg) [![pit_edge](sprites/tiles/pit_edge.svg){ width="48" }](sprites/tiles/pit_edge.svg) [![pit_edge](sprites/design_tiles/pit_edge.svg){ width="48" }](sprites/design_tiles/pit_edge.svg)
 
 - [x] R9.3: Instead of pits, a level has lower areas: two blocks deeper than the ground around it,
   with lava at their bottom. The player that touches lava dies
@@ -227,7 +227,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 ### Houses
 
-![closed_door_stairs](sprites/tiles/closed_door_stairs.svg){ width="48" } ![closed_door](sprites/tiles/closed_door.svg){ width="48" }
+[![closed_door_stairs](sprites/tiles/closed_door_stairs.svg){ width="48" }](sprites/tiles/closed_door_stairs.svg) [![closed_door](sprites/tiles/closed_door.svg){ width="48" }](sprites/tiles/closed_door.svg)
 
 - [x] R9.9: A closed door marks a house, under the ground. It lies in the ground and is two blocks wide:
   a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`),
@@ -250,7 +250,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 ### The cross
 
-![cross](sprites/cross.svg){ width="48" }
+[![cross](sprites/cross.svg){ width="48" }](sprites/cross.svg)
 
 - [x] R10.2: Like the player, the cross is colored in alternating reds. The cross does not move
 - [x] R10.3: The cross, `cross.svg`, is the outline of a cross:
@@ -258,14 +258,14 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 ### Extra life
 
-![extra_life](sprites/extra_life.svg){ width="48" }
+[![extra_life](sprites/extra_life.svg){ width="48" }](sprites/extra_life.svg)
 
 - [x] R10.4: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
 - [x] R10.5: There are three power-ups: the cross, the flashbang and the extra life
 
 ### Flashbang
 
-![flashbang](sprites/flashbang.svg){ width="48" }
+[![flashbang](sprites/flashbang.svg){ width="48" }](sprites/flashbang.svg)
 
 - [x] R10.6: In Beginner mode, a player starts with 3 flashbangs.
   In Expert mode, the player has no flashbangs and cannot pick up flashbangs
@@ -333,7 +333,7 @@ Table 1: which enemies are introduced at which level
 
 ### Walker enemies
 
-![harmless_walker](sprites/harmless_walker.svg){ width="48" } ![forward_walker](sprites/forward_walker.svg){ width="48" } ![horizontal_walker](sprites/horizontal_walker.svg){ width="48" } ![upwards_walker](sprites/upwards_walker.svg){ width="48" } ![aggressive_walker](sprites/aggressive_walker.svg){ width="48" }
+[![harmless_walker](sprites/harmless_walker.svg){ width="48" }](sprites/harmless_walker.svg) [![forward_walker](sprites/forward_walker.svg){ width="48" }](sprites/forward_walker.svg) [![horizontal_walker](sprites/horizontal_walker.svg){ width="48" }](sprites/horizontal_walker.svg) [![upwards_walker](sprites/upwards_walker.svg){ width="48" }](sprites/upwards_walker.svg) [![aggressive_walker](sprites/aggressive_walker.svg){ width="48" }](sprites/aggressive_walker.svg)
 
 - [x] R11.10: There are 5 types of walker enemies. A walker enemy walks
     - [x] R11.10.1: all walker enemies look like half a circle, half a block high
@@ -358,7 +358,7 @@ Table 1: which enemies are introduced at which level
 
 ### plant_enemy
 
-![plant_enemy](sprites/plant_enemy.svg){ width="48" }
+[![plant_enemy](sprites/plant_enemy.svg){ width="48" }](sprites/plant_enemy.svg)
 
 - [x] R11.12: a plant_enemy is always visible, also when it hides in the ground
 - [x] R11.13: a plant_enemy lives in a `plant_enemy` block in the ground,
@@ -376,7 +376,7 @@ Table 1: which enemies are introduced at which level
 
 ### Balat Srar
 
-![balat_srar](sprites/balat_srar.svg){ width="48" }
+[![balat_srar](sprites/balat_srar.svg){ width="48" }](sprites/balat_srar.svg)
 
 - [x] R11.14: a Balat Srar is an animal in a shell that lives at the bottom of the sea, as in the book:
   it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf,
@@ -387,7 +387,7 @@ Table 1: which enemies are introduced at which level
 
 ### Floating enemies
 
-![harmless_floater](sprites/harmless_floater.svg){ width="48" } ![forward_floater](sprites/forward_floater.svg){ width="48" } ![downward_floater](sprites/downward_floater.svg){ width="48" } ![upwards_floater](sprites/upwards_floater.svg){ width="48" } ![aggressive_floater](sprites/aggressive_floater.svg){ width="48" }
+[![harmless_floater](sprites/harmless_floater.svg){ width="48" }](sprites/harmless_floater.svg) [![forward_floater](sprites/forward_floater.svg){ width="48" }](sprites/forward_floater.svg) [![downward_floater](sprites/downward_floater.svg){ width="48" }](sprites/downward_floater.svg) [![upwards_floater](sprites/upwards_floater.svg){ width="48" }](sprites/upwards_floater.svg) [![aggressive_floater](sprites/aggressive_floater.svg){ width="48" }](sprites/aggressive_floater.svg)
 
 - [x] R11.15: There are 5 types of floating enemies. A floating enemy floats through the air,
   as a squid swims: it sinks slowly, then darts up towards the player.
@@ -410,7 +410,7 @@ Table 1: which enemies are introduced at which level
 
 ### Bouncing enemies
 
-![harmless_bouncer](sprites/harmless_bouncer.svg){ width="48" } ![forward_bouncer](sprites/forward_bouncer.svg){ width="48" } ![downward_bouncer](sprites/downward_bouncer.svg){ width="48" } ![upwards_bouncer](sprites/upwards_bouncer.svg){ width="48" } ![aggressive_bouncer](sprites/aggressive_bouncer.svg){ width="48" }
+[![harmless_bouncer](sprites/harmless_bouncer.svg){ width="48" }](sprites/harmless_bouncer.svg) [![forward_bouncer](sprites/forward_bouncer.svg){ width="48" }](sprites/forward_bouncer.svg) [![downward_bouncer](sprites/downward_bouncer.svg){ width="48" }](sprites/downward_bouncer.svg) [![upwards_bouncer](sprites/upwards_bouncer.svg){ width="48" }](sprites/upwards_bouncer.svg) [![aggressive_bouncer](sprites/aggressive_bouncer.svg){ width="48" }](sprites/aggressive_bouncer.svg)
 
 - [x] R11.16: There are 5 types of bouncing enemies. A bouncing enemy does not walk:
   it stays where it is, and jumps up 3 blocks high, again and again.
@@ -431,7 +431,7 @@ Table 1: which enemies are introduced at which level
 
 ### Bes Sallur
 
-![bes_sallur](sprites/bes_sallur.svg){ width="192" }
+[![bes_sallur](sprites/bes_sallur.svg){ width="192" }](sprites/bes_sallur.svg)
 
 - [x] R11.17: a Bes Sallur is a dangerous snake, with a head of one block and a body of five blocks,
   that lives on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these.
@@ -446,7 +446,7 @@ Table 1: which enemies are introduced at which level
 
 ### nsana
 
-![nsana](sprites/nsana.svg){ width="24" }
+[![nsana](sprites/nsana.svg){ width="24" }](sprites/nsana.svg)
 
 - [x] R11.18: Besides the players, there are other nsana in the game: neutral mobs,
   that have the same outline as the player, as the player is an nsana too, but in blues.
@@ -463,7 +463,7 @@ Table 1: which enemies are introduced at which level
 
 ### Bar Prala
 
-![bar_prala](sprites/bar_prala.svg){ width="48" }
+[![bar_prala](sprites/bar_prala.svg){ width="48" }](sprites/bar_prala.svg)
 
 - [x] R11.19: a Bar Prala is a mushroom: a neutral mob that is stationary.
   Players and enemies bounce off it
@@ -472,7 +472,7 @@ Table 1: which enemies are introduced at which level
 
 ### Jirri Basla
 
-![jirri_basla](sprites/jirri_basla.svg){ width="96" }
+[![jirri_basla](sprites/jirri_basla.svg){ width="96" }](sprites/jirri_basla.svg)
 
 - [x] R11.20: a Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
   Players and enemies bounce off it
@@ -497,7 +497,7 @@ The rules for all screens, then the rules for each screen.
 
 ### Main menu
 
-![Main menu](screenshots/2026-12-21_screens/main_menu.png){ width="384" }
+[![Main menu](screenshots/2026-12-21_screens/main_menu.png){ width="384" }](screenshots/2026-12-21_screens/main_menu.png)
 
 - [x] R12.2: The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'),
   a list of the modes ('Beginner' and 'Expert'), 'Controls', 'About' and 'Quit'
@@ -535,14 +535,14 @@ The rules for all screens, then the rules for each screen.
 
 ### Controls screen
 
-![Controls screen](screenshots/2026-12-21_screens/controls.png){ width="384" }
+[![Controls screen](screenshots/2026-12-21_screens/controls.png){ width="384" }](screenshots/2026-12-21_screens/controls.png)
 
 - [x] R12.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
   for left, right, up, down and jump
 
 ### About screen
 
-![About screen](screenshots/2026-12-23_release_0_22/about.png){ width="384" }
+[![About screen](screenshots/2026-12-23_release_0_22/about.png){ width="384" }](screenshots/2026-12-23_release_0_22/about.png)
 
 - [x] R12.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game,
   (3) the software license and (4) how to return to the main menu screen.
@@ -558,7 +558,7 @@ The rules for all screens, then the rules for each screen.
 
 The screen while playing: the player in the Ardean View.
 
-![Game screen](screenshots/2026-12-21_screens/game.png){ width="384" }
+[![Game screen](screenshots/2026-12-21_screens/game.png){ width="384" }](screenshots/2026-12-21_screens/game.png)
 
 - [x] R12.12: The level is displayed in the top-right corner of the game screen, above the number of lives.
   The level is displayed as 'Level [level number]', e.g. 'Level 1'
@@ -572,7 +572,7 @@ The screen while playing: the player in the Ardean View.
 
 ### 'Start level' screen
 
-!['Start level' screen](screenshots/2026-12-21_screens/level_start.png){ width="384" }
+[!['Start level' screen](screenshots/2026-12-21_screens/level_start.png){ width="384" }](screenshots/2026-12-21_screens/level_start.png)
 
 - [x] R12.15: Before every level, the 'Start level' screen is shown for 2 seconds.
   It is mostly black, without music, and shows:
@@ -596,7 +596,7 @@ The screen while playing: the player in the Ardean View.
 
 ### Dying
 
-![Dying](screenshots/2026-12-21_screens/dying.png){ width="384" }
+[![Dying](screenshots/2026-12-21_screens/dying.png){ width="384" }](screenshots/2026-12-21_screens/dying.png)
 
 - [x] R12.16: When the player dies, the 2D view is shown for 5 seconds,
   with the text 'You died', and a 5 second song that fits the situation.
@@ -607,7 +607,7 @@ The screen while playing: the player in the Ardean View.
 
 ### 'Game Over' screen
 
-!['Game Over' screen](screenshots/2026-12-21_screens/game_over.png){ width="384" }
+[!['Game Over' screen](screenshots/2026-12-21_screens/game_over.png){ width="384" }](screenshots/2026-12-21_screens/game_over.png)
 
 - [x] R12.17: When a player without lives left dies, a 'Game Over' screen is shown.
   It shows which player died, that for this player the game is over,
@@ -627,7 +627,7 @@ The screen while playing: the player in the Ardean View.
 
 ### 'Game Won' screen
 
-!['Game Won' screen](screenshots/2026-12-21_screens/game_won.png){ width="384" }
+[!['Game Won' screen](screenshots/2026-12-21_screens/game_won.png){ width="384" }](screenshots/2026-12-21_screens/game_won.png)
 
 - [x] R12.20: Clearing the last level shows the 'Game Won' screen: it shows that the player
   has beaten the game, and plays a 10 second happy song
@@ -639,12 +639,12 @@ The screen while playing: the player in the Ardean View.
 
 The maps of all levels, from level 1 at the top:
 
-![The maps of all levels](sprites/level_maps.svg){ width="100%" }
+[![The maps of all levels](sprites/level_maps.svg){ width="100%" }](sprites/level_maps.svg)
 
 The maps of the special levels: the tutorial level, and the levels
 of the main menu, the 'About' screen and the 'Controls' screen:
 
-![The maps of the special levels](sprites/special_level_maps.svg){ width="100%" }
+[![The maps of the special levels](sprites/special_level_maps.svg){ width="100%" }](sprites/special_level_maps.svg)
 
 - [x] R13.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
 - [x] R13.2: All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
@@ -783,7 +783,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   Its second image is an interesting and current image of the game without a flashbang active
 - [x] R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
   and it always links to the underlying script
-- [ ] R17.26: Every image on the website is a clickable link to that image
+- [x] R17.26: Every image on the website is a clickable link to that image
 
 ## 18. Release
 
@@ -824,7 +824,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 ## 20. Tutorial level
 
-![The tutorial level](sprites/levels/tutorial.svg)
+[![The tutorial level](sprites/levels/tutorial.svg)](sprites/levels/tutorial.svg)
 
 - [x] R20.1: In both the tutorial level and the main game, text is displayed via a text balloon
   from the main character, making it appear the main character is talking
@@ -955,7 +955,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 
 The 2D view shows the level as it is: the view of a regular 2D platform game.
 
-![The 2D view](images/two_d_view.png){ width="384" }
+[![The 2D view](images/two_d_view.png){ width="384" }](images/two_d_view.png)
 
 - [x] R26.1: The 2D view shows the level as a regular 2D platform game would:
   its blocks, the players, the enemies and the items as their sprites.

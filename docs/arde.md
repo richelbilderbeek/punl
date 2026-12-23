@@ -28,7 +28,7 @@ Some things that are easy in three dimensions are impossible in two:
 
 ## Geography
 
-![The planet Arde](images/planet_arde.svg){ width="384" }
+[![The planet Arde](images/planet_arde.svg){ width="384" }](images/planet_arde.svg)
 
 Three quarters of Arde is ocean, called Fiddib Har.
 The other quarter is a single continent, Ajem Kollosh.
@@ -49,7 +49,7 @@ and why level 5, high on the plateau, is flat.
 In the game, the 'Start level' screen shows this map of Ajem Kollosh,
 with the journey from Punizla in the west to Vanizla in the east:
 
-![The map of Arde, as on the 'Start level' screen](sprites/arde.svg){ width="512" }
+[![The map of Arde, as on the 'Start level' screen](sprites/arde.svg){ width="512" }](sprites/arde.svg)
 
 ## Day, night, weather and seasons
 
@@ -103,8 +103,8 @@ which makes the ground shimmer.
 
 ## The Ardeans
 
-![Yendred, player 1](sprites/player_1.svg){ width="64" }
-![Drabk, player 2](sprites/player_2.svg){ width="64" }
+[![Yendred, player 1](sprites/player_1.svg){ width="64" }](sprites/player_1.svg)
+[![Drabk, player 2](sprites/player_2.svg){ width="64" }](sprites/player_2.svg)
 
 The Ardeans call themselves the nsana.
 The players of the game, Yendred (in reds) and Drabk (in greens), are nsana too.
@@ -121,7 +121,7 @@ and the baby develops inside.
 
 ### Houses and cities
 
-![A closed door in the ground: the swing stairs and the door, between two ground blocks](sprites/tiles/closed_door_house.svg){ width="256" }
+[![A closed door in the ground: the swing stairs and the door, between two ground blocks](sprites/tiles/closed_door_house.svg){ width="256" }](sprites/tiles/closed_door_house.svg)
 
 Because every bit of the surface is needed for plants and animals,
 the Ardeans live underground. A house is reached by a staircase from the surface.
