@@ -268,8 +268,9 @@ mod tests {
             .map(|balloon| balloon.0.clone())
     }
 
-    /// Move the player this many blocks right of where it started, on the ground
-    fn move_right(app: &mut App, blocks: f32) {
+    /// Move the player this many Ardean Distances right of where it started, on the ground
+    fn move_right(app: &mut App, distances: f32) {
+        let blocks = distances * crate::ardean_view::ARDEAN_DISTANCE / crate::level::TILE_SIZE;
         let start = app.world().resource::<TutorialProgress>().start_x.unwrap();
         let y = crate::game::tests_support::player_body(app).position.y;
         crate::game::tests_support::set_player(
@@ -282,7 +283,7 @@ mod tests {
     }
 
     /// Tests R20.3: The tutorial level has 1 ground block that is higher than the main ground.
-    /// It is placed to the right, to be just outside of the Ardean View distance from where the player starts
+    /// It is placed to the right, 1.1 AD right from the player's starting position
     #[test]
     fn the_tutorial_has_one_higher_block_just_out_of_sight() {
         use crate::level::{Level, TILE_SIZE, TUTORIAL_PATH, Tile};
@@ -296,46 +297,51 @@ mod tests {
         let (column, row) = higher[0];
         assert_eq!(row + 2, level.height());
         let start = level.find(Tile::PlayerStart)[0].0;
-        let distance = (column - start) as f32 * TILE_SIZE - TILE_SIZE / 2.0;
-        let sight = crate::ardean_view::SIGHT_DISTANCE;
-        assert!(distance > sight && distance < sight + 2.0 * TILE_SIZE);
+        let distance = (column - start) as f32 * TILE_SIZE;
+        let wanted = 1.1 * crate::ardean_view::ARDEAN_DISTANCE;
+        assert!(
+            (distance - wanted).abs() <= TILE_SIZE / 2.0,
+            "{distance} {wanted}"
+        );
     }
 
-    /// Tests R20.4: When the player has moved 10 blocks to the right, the main character says
-    /// 'Hey, what is that? Keep moving to the right', until the player has moved 20 blocks to the right
+    /// Tests R20.4: When the player has moved 0.5 AD to the right, the main character says
+    /// 'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right
     #[test]
     fn after_10_blocks_the_main_character_wonders_what_that_is() {
         let mut app = start_tutorial();
         press(&mut app, KeyCode::ArrowRight);
         app.update();
-        move_right(&mut app, 9.0);
+        move_right(&mut app, 0.45);
         assert_eq!(balloon_text(&mut app), None);
-        move_right(&mut app, 10.5);
+        move_right(&mut app, 0.55);
         assert_eq!(
             balloon_text(&mut app).as_deref(),
             Some("Hey, what is that? Keep moving to the right")
         );
-        move_right(&mut app, 15.0);
+        move_right(&mut app, 0.85);
         assert_eq!(
             balloon_text(&mut app).as_deref(),
             Some("Hey, what is that? Keep moving to the right")
         );
+        move_right(&mut app, 0.95);
+        assert_eq!(balloon_text(&mut app), None);
     }
 
-    /// Tests R20.5: When the player has moved 20 blocks to the right, the main character says
+    /// Tests R20.5: When the player has moved 1.0 AD to the right, the main character says
     /// 'Hold [Space] to use a flashbang', with the symbol of the jump key.
     /// This text is visible until a flashbang has been used
     #[test]
     fn after_20_blocks_the_main_character_tells_how_to_use_a_flashbang() {
         let mut app = start_tutorial();
         press(&mut app, KeyCode::ArrowRight);
-        move_right(&mut app, 10.5);
-        move_right(&mut app, 20.5);
+        move_right(&mut app, 0.55);
+        move_right(&mut app, 1.05);
         assert_eq!(
             balloon_text(&mut app).as_deref(),
             Some("Hold [Space] to use a flashbang")
         );
-        move_right(&mut app, 30.0);
+        move_right(&mut app, 1.5);
         assert_eq!(
             balloon_text(&mut app).as_deref(),
             Some("Hold [Space] to use a flashbang")
@@ -348,8 +354,8 @@ mod tests {
     fn after_a_flashbang_the_main_character_tells_how_to_jump() {
         let mut app = start_tutorial();
         press(&mut app, KeyCode::ArrowRight);
-        move_right(&mut app, 10.5);
-        move_right(&mut app, 20.5);
+        move_right(&mut app, 0.55);
+        move_right(&mut app, 1.05);
         app.world_mut()
             .insert_resource(crate::flashbang::FlashbangTime(
                 crate::flashbang::FLASHBANG_SECONDS,

@@ -117,6 +117,7 @@ Developer mode is for the developers of the game, to test it.
 - [x] R6.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
   the player has thick skin: the view of a player with thick skin is twice as thick
 - [x] R6.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
+- [x] R6.12: How far the player can see is called 1 Ardean Distance, or 1 AD for short
 
 ## 7. Sprites
 
@@ -794,11 +795,11 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R20.2: At the start of the tutorial level, the main character says
   'Press [→] to move right', with the symbol of the key to move right.
   The text balloon goes away when the player pressed the key to move right
-- [x] R20.3: The tutorial level has 1 ground block that is higher than the main ground.
-  It is placed to the right, to be just outside of the Ardean View distance from where the player starts
-- [x] R20.4: When the player has moved 10 blocks to the right, the main character says
-  'Hey, what is that? Keep moving to the right', until the player has moved 20 blocks to the right
-- [x] R20.5: When the player has moved 20 blocks to the right, the main character says
+- [ ] R20.3: The tutorial level has 1 ground block that is higher than the main ground.
+  It is placed to the right, 1.1 AD right from the player's starting position
+- [ ] R20.4: When the player has moved 0.5 AD to the right, the main character says
+  'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right
+- [ ] R20.5: When the player has moved 1.0 AD to the right, the main character says
   'Hold [Space] to use a flashbang', with the symbol of the jump key.
   This text is visible until a flashbang has been used
 - [x] R20.6: When the player has used a flashbang, the main character says

@@ -29,6 +29,8 @@ pub const WINDOW_HEIGHT_PIXELS: f32 = 720.0;
 pub const NOTHING_COLOR: Color = Color::srgb(0.15, 0.15, 0.15);
 /// How far the character can see, in pixels, whatever the zoom: 13 blocks
 pub const SIGHT_DISTANCE: f32 = 13.0 * TILE_SIZE;
+/// How far the player can see is called 1 Ardean Distance, or 1 AD for short, in pixels
+pub const ARDEAN_DISTANCE: f32 = SIGHT_DISTANCE;
 /// The Ardean View is drawn over everything else
 pub const ARDEAN_VIEW_Z: f32 = 10.0;
 
@@ -1041,5 +1043,16 @@ mod tests {
                 assert!((color.blue - question.blue).abs() < 0.05);
             }
         }
+    }
+
+    /// Tests R6.12: How far the player can see is called 1 Ardean Distance, or 1 AD for short
+    #[test]
+    fn how_far_the_player_sees_is_one_ardean_distance() {
+        assert!((ARDEAN_DISTANCE - SIGHT_DISTANCE).abs() < f32::EPSILON);
+        assert!(read_requirements().contains("1 Ardean Distance, or 1 AD"));
+    }
+
+    fn read_requirements() -> String {
+        std::fs::read_to_string("docs/requirements.md").unwrap()
     }
 }
