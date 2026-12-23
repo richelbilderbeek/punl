@@ -8,7 +8,7 @@
 //!
 //! The screen is one of `menu`, `menu_2_players`, `about`, `playing`, `walking`,
 //! `dying`, `items`, `menu_enter`, `level_2`, `level_start`, `controls`,
-//! `level:<number>:<column>`
+//! `level:<number>:<column>`, `ardean:<number>:<column>`, `flashbang:<number>:<column>`
 //! or `game_over`,
 //! where `menu_2_players` is the menu after pressing the right arrow,
 //! `walking` is playing after walking to the right for a while,
@@ -18,6 +18,8 @@
 //! `level_2` is level 2 near a `plant_enemy`, with its plant out, in the 2D view,
 //! `level_start` is the 'Start level' screen after starting a game,
 //! `controls` is the 'Controls' screen,
+//! `ardean:<number>:<column>` is that place in a level in the Ardean View only,
+//! `flashbang:<number>:<column>` is that place while a flashbang is active,
 //! and `game_over` is the 'Game Over' screen.
 
 use bevy::prelude::*;
@@ -66,6 +68,15 @@ struct Target {
     name: String,
 }
 
+/// The place of a screen of a level, such as 'level:4:180': its level number and column
+fn place_of(name: &str) -> Option<(usize, f32)> {
+    let place = ["level:", "ardean:", "flashbang:"]
+        .iter()
+        .find_map(|prefix| name.strip_prefix(prefix))?;
+    let (number, column) = place.split_once(':').expect("Use 'level:number:column'");
+    Some((number.parse().unwrap(), column.parse().unwrap()))
+}
+
 fn main() {
     let arguments: Vec<String> = std::env::args().collect();
     assert_eq!(arguments.len(), 3, "Usage: screenshot [screen] [file.png]");
@@ -75,7 +86,7 @@ fn main() {
         "game_won" => AppState::GameWon,
         "controls" => AppState::Controls,
         // 'level:4:180' is level 4, around column 180, in the 2D view, with an invincible player
-        other if other.starts_with("level:") => AppState::Playing,
+        other if place_of(other).is_some() => AppState::Playing,
         "about" => AppState::About,
         "playing" | "ardean_view" | "walking" | "dying" | "items" | "level_2"
         | "flashbang_fading" => AppState::Playing,
@@ -143,10 +154,7 @@ fn take_screenshot(
         players.game_over[0] = true;
         commands.insert_resource(players);
     }
-    if let Some(place) = name.strip_prefix("level:") {
-        let (number, column) = place.split_once(':').expect("Use 'level:number:column'");
-        let number: usize = number.parse().unwrap();
-        let column: f32 = column.parse().unwrap();
+    if let Some((number, column)) = place_of(name) {
         if *frame == 5 {
             commands.insert_resource(LevelNumber(number));
             commands.insert_resource(LevelPath(level_path(number).into()));
@@ -161,10 +169,17 @@ fn take_screenshot(
         if *frame == 16 {
             commands.insert_resource(PlayerInvincible);
         }
-        if *frame == 60 {
+        // The 2D view, in developer mode
+        if name.starts_with("level:") && *frame == 60 {
             keys.press(KeyCode::F1);
         } else if *frame == 61 {
             keys.release(KeyCode::F1);
+        }
+        // A flashbang, fully shown
+        if name.starts_with("flashbang:") && *frame == 240 {
+            commands.insert_resource(super_ardean_brothers::flashbang::FlashbangTime(
+                super_ardean_brothers::flashbang::FLASHBANG_SECONDS - 1.0,
+            ));
         }
     }
     if name == "level_2" && *frame == 5 {
@@ -213,7 +228,7 @@ fn take_screenshot(
         commands.insert_resource(super_ardean_brothers::game::Death::new());
     }
     // In level 2, wait until the plant has come out of its pipe
-    let screenshot_frame = if name == "level_2" || name.starts_with("level:") {
+    let screenshot_frame = if name == "level_2" || place_of(name).is_some() {
         250
     } else if name == "level_start" {
         // Soon after starting the game, while the 'Start level' screen is shown
