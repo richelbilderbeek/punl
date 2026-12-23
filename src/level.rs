@@ -430,18 +430,6 @@ mod tests {
         ))
     }
 
-    /// Tests R7.5: There are no flag and castle sprites: they are not used in this game
-    #[test]
-    fn there_are_no_flag_and_castle_tiles() {
-        let names: Vec<_> = Tile::ALL.iter().map(|tile| tile.name()).collect();
-        assert!(
-            !names
-                .iter()
-                .any(|name| name.contains("flag") || name.contains("castle"))
-        );
-        assert_eq!(Tile::ALL.len(), 35);
-    }
-
     #[test]
     fn empty_tile_has_gid_zero() {
         assert_eq!(Tile::Empty.gid(), 0);

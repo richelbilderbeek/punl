@@ -120,7 +120,8 @@ Developer mode is for the developers of the game, to test it.
 - [x] R7.4: The players and the power-ups (the cross and the extra life)
   are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
   The Ardean View sees the outlines of power-ups as they are drawn
-- [x] R7.5: There are no flag and castle sprites: they are not used in this game
+- [x] R7.5: As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension.
+  The exception to this rule is when this rule hurts gameplay too much
 
 ## 8. The player
 

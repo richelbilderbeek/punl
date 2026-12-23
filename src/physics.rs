@@ -540,4 +540,23 @@ mod tests {
         assert!(!stands_on(&level, &player_at(40.0, 40.0), Tile::Ground));
         assert!(!stands_on(&level, &player_at(40.0, 24.0), Tile::Finish));
     }
+
+    /// Tests R7.5: As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension.
+    /// The exception to this rule is when this rule hurts gameplay too much
+    #[test]
+    fn bodies_that_meet_bounce_off_instead_of_overlapping() {
+        let enemy = Body::new(Vec2::ZERO, Vec2::splat(16.0));
+        for position in [
+            Vec2::new(-12.0, 0.0),
+            Vec2::new(12.0, 0.0),
+            Vec2::new(0.0, 12.0),
+            Vec2::new(0.0, -12.0),
+            Vec2::new(10.0, 14.0),
+        ] {
+            let mut player = Body::new(position, Vec2::new(16.0, 32.0));
+            assert!(player.overlaps(&enemy));
+            bounce_off(&mut player, &enemy);
+            assert!(!player.overlaps(&enemy), "{position}");
+        }
+    }
 }
