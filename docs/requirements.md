@@ -757,8 +757,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R19.10: Collaborators are properly acknowledged by GitHub username:
   the 'AI collaboration' page lists every collaborator, linking to their GitHub profile
 - [x] R19.11: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
-- [ ] R19.12: Collaboration can be established by adding a message to the communication files via a fork,
+- [x] R19.12: Collaboration can be established by adding a message to the communication files via a fork,
   following the same protocol as usual in a communication file.
   The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
-- [ ] R19.13: All CI scripts must pass for any contribution to be accepted
-- [ ] R19.14: Contributions are not allowed to reduce the amount of testing in CI scripts
+- [x] R19.13: All CI scripts must pass for any contribution to be accepted
+- [x] R19.14: Contributions are not allowed to reduce the amount of testing in CI scripts
