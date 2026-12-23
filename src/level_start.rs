@@ -121,7 +121,7 @@ fn world_name(images: &mut Assets<Image>, name: &str, left: f32, top: f32) -> im
 }
 
 /// The simplified view of the world of Arde, under the journey: the brothers travel
-/// from one side of the continent Ajam Kollosh to the other,
+/// from one side of the continent Ajem Kollosh to the other,
 /// from the city Vanizla to the city Kollosh. The continent is surrounded by water
 fn world_of_arde(images: &mut Assets<Image>, asset_server: &AssetServer) -> impl Bundle + use<> {
     (
@@ -136,7 +136,7 @@ fn world_of_arde(images: &mut Assets<Image>, asset_server: &AssetServer) -> impl
             ..default()
         },
         Children::spawn((
-            Spawn(world_name(images, "Ajam Kollosh", 50.0, 10.0)),
+            Spawn(world_name(images, "Ajem Kollosh", 50.0, 10.0)),
             Spawn(world_name(images, "Arde", 50.0, 72.0)),
             Spawn(world_name(images, "Vanizla", 12.0, 62.0)),
             Spawn(world_name(images, "Kollosh", 88.0, 66.0)),
@@ -567,7 +567,7 @@ mod tests {
     }
 
     /// Tests R12.14.6: under the journey, a simplified view of the world of Arde:
-    /// the continent Ajam Kollosh, surrounded by water, with the cities Vanizla and Kollosh
+    /// the continent Ajem Kollosh, surrounded by water, with the cities Vanizla and Kollosh
     #[test]
     fn under_the_journey_is_the_world_of_arde() {
         let mut app = start_level(1);
@@ -599,7 +599,7 @@ mod tests {
             .map(|text| text.0.clone())
             .collect();
         names.sort();
-        assert_eq!(names, ["Ajam Kollosh", "Arde", "Kollosh", "Vanizla"]);
+        assert_eq!(names, ["Ajem Kollosh", "Arde", "Kollosh", "Vanizla"]);
         let svg = std::fs::read_to_string("assets/sprites/arde.svg").unwrap();
         assert_eq!(svg.matches("class=\"water\"").count(), 2);
         assert_eq!(svg.matches("class=\"continent\"").count(), 1);

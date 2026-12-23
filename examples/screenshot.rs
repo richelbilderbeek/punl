@@ -90,7 +90,7 @@ fn main() {
                 .set(ImagePlugin::default_nearest())
                 .set(WindowPlugin {
                     primary_window: Some(Window {
-                        title: "Super Ardean Brothers".to_string(),
+                        title: "Punl: a 2D Journey".to_string(),
                         resolution: (768, 720).into(),
                         ..default()
                     }),

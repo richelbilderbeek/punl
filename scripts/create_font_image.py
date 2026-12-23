@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 FONT_PATH = "assets/fonts/ArdeanFont.ttf"
 TARGET = "docs/screenshots/ardean_font.png"
-LINES = ["Super Ardean Brothers", "e a t i j % B 8"]
+LINES = ["Punl: a 2D Journey", "e a t i j % B 8"]
 
 
 def main():

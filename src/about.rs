@@ -10,13 +10,13 @@ use bevy::prelude::*;
 
 /// The text on the About screen, with the version of the game
 pub const ABOUT_TEXT: &str = concat!(
-    "Super Ardean Brothers
+    "Punl: a 2D Journey
 
 Version ",
     env!("CARGO_PKG_VERSION"),
     "
 
-Super Ardean Brothers is a true 2D platformer,
+Punl: a 2D Journey is a true 2D platformer,
 that shows the 1D world view of a 2D character.
 
 https://richelbilderbeek.github.io/super_ardean_brothers
@@ -71,7 +71,7 @@ mod tests {
     fn about_shows_the_game_its_website_its_license_and_how_to_go_back() {
         let text = ABOUT_TEXT.replace('\n', " ");
         assert!(text.contains(
-            "Super Ardean Brothers is a true 2D platformer, that shows the 1D world view of a 2D character"
+            "Punl: a 2D Journey is a true 2D platformer, that shows the 1D world view of a 2D character"
         ));
         assert!(text.contains("https://richelbilderbeek.github.io/super_ardean_brothers"));
         assert!(text.contains("GPL-3.0"));

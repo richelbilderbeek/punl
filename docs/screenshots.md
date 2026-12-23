@@ -124,7 +124,7 @@ Changes:
 Changes:
 
 - While playing, the level is shown at the top right and the lives at the bottom left
-- The 'Start level' screen shows the world of Arde: the continent Ajam Kollosh,
+- The 'Start level' screen shows the world of Arde: the continent Ajem Kollosh,
   with the cities Vanizla and Kollosh
 - The documentation of the code shows the images of the screens, sprites and levels,
   and has the theme of the website

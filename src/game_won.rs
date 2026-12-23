@@ -13,11 +13,11 @@ use bevy::prelude::*;
 /// The text on the 'Game Won' screen
 pub const GAME_WON_TEXT: &str = "Game Won!
 
-You have beaten Super Ardean Brothers!
+You have beaten Punl: a 2D Journey!
 
 The brothers travelled over the land of Arde,
 eastwards, from Vanizla to Kollosh,
-on the continent of Ajam Kollosh.
+on the continent of Ajem Kollosh.
 
 Press [Enter] to go back to the menu";
 
@@ -79,20 +79,20 @@ mod tests {
             .query_filtered::<&OutlinedText, With<GameWonText>>();
         assert_eq!(query.single(app.world()).unwrap().0, GAME_WON_TEXT);
         assert!(GAME_WON_TEXT.contains("beaten"));
-        assert!(GAME_WON_TEXT.contains("Super Ardean Brothers"));
+        assert!(GAME_WON_TEXT.contains("Punl: a 2D Journey"));
         assert_eq!(count::<GameWonMusic>(&mut app), 1);
         app.update();
         assert_eq!(keys_shown(&mut app), vec![KeyCode::Enter]);
     }
 
     /// Tests R12.19.1: the 'Game Won' screen shows the story of the game: the brothers travelled
-    /// over the land of Arde, eastwards, from Vanizla to Kollosh, on the continent of Ajam Kollosh
+    /// over the land of Arde, eastwards, from Vanizla to Kollosh, on the continent of Ajem Kollosh
     #[test]
     fn game_won_screen_shows_the_story() {
         let text = GAME_WON_TEXT.replace('\n', " ");
         assert!(text.contains(
             "The brothers travelled over the land of Arde, eastwards, from Vanizla to Kollosh, \
-             on the continent of Ajam Kollosh"
+             on the continent of Ajem Kollosh"
         ));
     }
 

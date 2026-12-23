@@ -203,7 +203,7 @@ mod tests {
         assert!(config.contains("javascripts/play_online.js"));
         let home = read("docs/index.md");
         assert!(home.contains(
-            "Super Ardean Brothers is a true 2D platformer,\nthat shows the 1D world view of a 2D character.\n\n[Play online](web/index.html)"
+            "Punl: a 2D Journey is a true 2D platformer,\nthat shows the 1D world view of a 2D character.\n\n[Play online](web/index.html)"
         ));
         assert!(
             read("docs/javascripts/play_online.js").contains("window.open(link.href, \"_blank\")")

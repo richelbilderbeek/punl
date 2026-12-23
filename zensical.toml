@@ -1,5 +1,5 @@
 [project]
-site_name = "Super Ardean Brothers"
+site_name = "Punl: a 2D Journey"
 site_description = "A platformer inspired by a famous platform game, made with Rust and Bevy"
 site_url = "https://richelbilderbeek.github.io/super_ardean_brothers/"
 repo_url = "https://github.com/richelbilderbeek/super_ardean_brothers"

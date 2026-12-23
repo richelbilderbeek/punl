@@ -8,7 +8,7 @@ Because it shows the world from a true 2D character: 1D.
 
 The brothers Yendred and Drabk travels over the land of Arde,
 eastwards, from Vanizla to Kollosh,
-on the continent of Ajam Kollosh.
+on the continent of Ajem Kollosh.
 
 ## What is the game inspired on?
 

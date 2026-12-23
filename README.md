@@ -1,4 +1,4 @@
-# Super Ardean Brothers
+# Punl: a 2D Journey
 
 [![Build](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/build.yml/badge.svg)](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/build.yml)
 [![Check code coverage](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_code_coverage.yml/badge.svg)](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_code_coverage.yml)

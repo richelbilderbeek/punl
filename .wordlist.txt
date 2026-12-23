@@ -1,4 +1,4 @@
-Ajam
+Ajem
 Arde
 Ardean
 Ardeans
@@ -117,3 +117,4 @@ punl
 sharak
 vanl
 synthy
+Punl

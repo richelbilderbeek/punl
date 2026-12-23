@@ -1,4 +1,4 @@
-//! Super Ardean Brothers is a true 2D platformer,
+//! Punl: a 2D Journey is a true 2D platformer,
 //! that shows the 1D world how a 2D character would see it.
 //!
 //! See [the website of the game](https://richelbilderbeek.github.io/super_ardean_brothers/).

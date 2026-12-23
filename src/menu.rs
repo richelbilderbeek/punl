@@ -177,7 +177,7 @@ fn spawn_menu(
         *hint_shown = true;
         spawn_hint(&mut commands, &mut images);
     }
-    let title = outlined_text(&mut images, "Super Ardean Brothers", 48.0);
+    let title = outlined_text(&mut images, "Punl: a 2D Journey", 48.0);
     let mut labels = Vec::new();
     for item in MenuItem::ALL {
         labels.push(button_label(&mut images, &menu, item));
@@ -580,9 +580,9 @@ mod tests {
             vec![
                 "About",
                 "Controls",
+                "Punl: a 2D Journey",
                 "Quit",
-                "Start 1 player game",
-                "Super Ardean Brothers"
+                "Start 1 player game"
             ]
         );
     }

@@ -1,6 +1,6 @@
 # Requirements
 
-These are the requirements of Super Ardean Brothers.
+These are the requirements of Punl: a 2D Journey.
 A checked box means the requirement is done.
 This file is used to communicate about the game:
 add, change or remove requirements here.
@@ -22,13 +22,13 @@ The requirements of these requirements.
 
 ## 2. General
 
-- [ ] R2.1: The game is called 'Punl: a 2D Journey'
+- [x] R2.1: The game is called 'Punl: a 2D Journey'
 - [x] R2.2: It is a game inspired by the book 'The Planiverse' by A.K. Dewdney
 - [x] R2.3: The website properly attributes the book as its source of inspiration
 - [x] R2.4: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
 - [x] R2.5: The game makes clear what the story is, on the screen at the start of a level:
   the player travels over the land of Arde, eastwards,
-  from Vanizla to Kollosh, on the continent of Ajam Kollosh.
+  from Vanizla to Kollosh, on the continent of Ajem Kollosh.
   The levels scroll from left to right: from west to east
 - [x] R2.6: The game can be played online, on the website.
   A script converts the game to WebAssembly, which Bevy supports.
@@ -451,7 +451,7 @@ The rules for all screens, then the rules for each screen.
 
 - [x] R12.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game,
   (3) the software license and (4) how to return to the main menu screen.
-  The information about the game is 'Super Ardean Brothers is a true 2D platformer,
+  The information about the game is 'Punl: a 2D Journey is a true 2D platformer,
   that shows the 1D world view of a 2D character'
     - [x] R12.11.1: 'About' shows the version of the game, as in `Cargo.toml`
 
@@ -481,7 +481,7 @@ The screen while playing: the player in the Ardean View.
       and vibrates in color. Under the left-most dot is the start of the journey, 'Vanizla',
       under the right-most dot its destination, 'Kollosh': the brothers travel eastwards
     - [x] R12.14.6: under the journey, a simplified view of the world of Arde: the brothers
-      travel from one side of the continent Ajam Kollosh to the other, from the city Vanizla
+      travel from one side of the continent Ajem Kollosh to the other, from the city Vanizla
       to the city Kollosh. The continent is surrounded by water at its outer edges.
       The names of the world, the continent and the two cities are shown
     - [x] R12.14.7: if the level introduces new types of enemy, their sprites at the top-right corner
@@ -522,7 +522,7 @@ The screen while playing: the player in the Ardean View.
 - [x] R12.19: Clearing the last level shows the 'Game Won' screen: it shows that the player
   has beaten the game, and plays a 10 second happy song
     - [x] R12.19.1: the 'Game Won' screen shows the story of the game: the brothers travelled
-      over the land of Arde, eastwards, from Vanizla to Kollosh, on the continent of Ajam Kollosh
+      over the land of Arde, eastwards, from Vanizla to Kollosh, on the continent of Ajem Kollosh
 
 ## 13. Levels
 

@@ -1,4 +1,4 @@
-"""The instruments of the music of Super Ardean Brothers.
+"""The instruments of the music of Punl: a 2D Journey.
 
 The music of Arde is calm and patient, like the Ardeans themselves.
 Like Vanizlan art, it is made of patterns that repeat, or that almost repeat,

@@ -1,6 +1,6 @@
 # Arde
 
-Super Ardean Brothers takes place on Arde, the two-dimensional planet
+Punl: a 2D Journey takes place on Arde, the two-dimensional planet
 described by A.K. Dewdney in his book 'The Planiverse' (1984),
 building on his earlier work that Martin Gardner wrote about in the essay
 'The Wonders of a Planiverse'.
@@ -29,9 +29,9 @@ Some things that are easy in three dimensions are impossible in two:
 ## Geography
 
 Three quarters of Arde is ocean, called Fiddib Har.
-The other quarter is a single continent, Ajam Kollosh.
+The other quarter is a single continent, Ajem Kollosh.
 
-Ajam Kollosh has three regions, from west to east:
+Ajem Kollosh has three regions, from west to east:
 
 - **Punizla**: low-lying, almost level land, which slopes gently upward from the shore
   of Fiddib Har for about a thousand kilometers
