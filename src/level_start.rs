@@ -122,7 +122,7 @@ fn world_name(images: &mut Assets<Image>, name: &str, left: f32, top: f32) -> im
 
 /// The simplified view of the world of Arde, under the journey: the brothers travel
 /// from one side of the continent Ajem Kollosh to the other,
-/// from the city Vanizla to the city Kollosh. The continent is surrounded by water
+/// from Punizla to Vanizla. The continent is surrounded by water
 pub fn world_of_arde(images: &mut Assets<Image>, asset_server: &AssetServer) -> impl Bundle + use<> {
     (
         WorldOfArde,
@@ -138,8 +138,8 @@ pub fn world_of_arde(images: &mut Assets<Image>, asset_server: &AssetServer) -> 
         Children::spawn((
             Spawn(world_name(images, "Ajem Kollosh", 50.0, 10.0)),
             Spawn(world_name(images, "Arde", 50.0, 72.0)),
-            Spawn(world_name(images, "Vanizla", 12.0, 62.0)),
-            Spawn(world_name(images, "Kollosh", 88.0, 66.0)),
+            Spawn(world_name(images, "Punizla", 12.0, 62.0)),
+            Spawn(world_name(images, "Vanizla", 88.0, 66.0)),
         )),
     )
 }
@@ -161,7 +161,7 @@ fn journey_place(images: &mut Assets<Image>, name: &str, at_right: bool) -> impl
     )
 }
 
-/// The journey of the brothers, eastwards from Vanizla to Kollosh, at the bottom of the screen:
+/// The journey of the brothers, eastwards from Punizla to Vanizla, at the bottom of the screen:
 /// a thick line with a dot for every level
 fn journey(images: &mut Assets<Image>, level_number: usize) -> impl Bundle + use<> {
     let dots: Vec<_> = (1..=crate::level::LEVEL_COUNT)
@@ -191,8 +191,8 @@ fn journey(images: &mut Assets<Image>, level_number: usize) -> impl Bundle + use
                 BackgroundColor(Color::WHITE),
             )),
             bevy::ecs::spawn::SpawnIter(dots.into_iter()),
-            Spawn(journey_place(images, "Vanizla", false)),
-            Spawn(journey_place(images, "Kollosh", true)),
+            Spawn(journey_place(images, "Punizla", false)),
+            Spawn(journey_place(images, "Vanizla", true)),
         )),
     )
 }
@@ -560,8 +560,8 @@ mod tests {
         assert_eq!(
             lefts,
             vec![
-                (percent(100), "Vanizla".to_string()),
-                (percent(0), "Punizla".to_string())
+                (percent(0), "Punizla".to_string()),
+                (percent(100), "Vanizla".to_string())
             ]
         );
     }
@@ -599,7 +599,7 @@ mod tests {
             .map(|text| text.0.clone())
             .collect();
         names.sort();
-        assert_eq!(names, ["Ajem Kollosh", "Arde", "Vanizla", "Punizla"]);
+        assert_eq!(names, ["Ajem Kollosh", "Arde", "Punizla", "Vanizla"]);
         let svg = std::fs::read_to_string("assets/sprites/arde.svg").unwrap();
         assert_eq!(svg.matches("class=\"water\"").count(), 2);
         assert_eq!(svg.matches("class=\"continent\"").count(), 1);

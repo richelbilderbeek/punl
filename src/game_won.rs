@@ -16,7 +16,7 @@ pub const GAME_WON_TEXT: &str = "Game Won!
 You have beaten Punl: a 2D Journey!
 
 The brothers travelled over the land of Arde,
-eastwards, from Vanizla to Kollosh,
+eastwards, from Punizla to Vanizla,
 on the continent of Ajem Kollosh.
 
 Press [Enter] to go back to the menu";

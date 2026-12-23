@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Create all 9 levels: assets/levels/level_1.tmx to level_9.tmx.
 
-Every level is 200 blocks wide. Level 1 is an easy walk out of the city of Vanizla.
+Every level is 200 blocks wide. Level 1 is an easy walk out of Punizla.
 The rules for every level:
 
 - the ground is connected from the start to the end: there are no gaps.
