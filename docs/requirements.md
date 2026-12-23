@@ -469,7 +469,7 @@ The rules for all screens, then the rules for each screen.
 
 - [x] R12.2: The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'),
   a list of the modes ('Beginner' and 'Expert'), 'Controls', 'About' and 'Quit'
-- [ ] R12.3: In the main menu, the first letter of every button is an image of its key,
+- [x] R12.3: In the main menu, the first letter of every button is an image of its key,
   such as the 'S' key for 'Start' and the 'Q' key for 'Quit'.
   These images of keys are twice as big as elsewhere.
   The space between the image of a key and the text after it is 1 pixel horizontally.
