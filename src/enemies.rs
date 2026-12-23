@@ -697,21 +697,20 @@ mod tests {
         assert!(count > 0);
     }
 
-    /// A level with high ground, at the top of row 6, with a pit of a `bes_sallur` at column 20
+    /// A flat level, with the top of the ground at row 13, and a `bes_sallur` under it,
+    /// in row 14, from column 20 to 25
     fn play_with_a_bes_sallur() -> App {
-        let mut level = Level::new(40, 15);
+        let mut level = Level::new(40, 16);
         for column in 0..40 {
-            for row in 6..15 {
+            for row in 13..16 {
                 level.set_tile(column, row, Tile::Ground);
             }
         }
-        level.set_tile(2, 5, Tile::PlayerStart);
-        for row in 6..13 {
-            level.set_tile(20, row, Tile::Empty);
+        level.set_tile(2, 12, Tile::PlayerStart);
+        for column in 20..26 {
+            level.set_tile(column, 14, Tile::Empty);
         }
-        level.set_tile(19, 6, Tile::PitEdge);
-        level.set_tile(21, 6, Tile::PitEdge);
-        level.set_tile(20, 7, Tile::BesSallur);
+        level.set_tile(20, 14, Tile::BesSallur);
         let mut app = test_app();
         let path = temp_level_path("bes_sallur");
         level.save(&path).unwrap();
@@ -720,56 +719,48 @@ mod tests {
         app
     }
 
-    /// The top of the head of the `bes_sallur`, relative to the ground, in blocks
-    fn head_above_ground(app: &mut App) -> f32 {
-        let (_, body) = enemy(app);
-        let ground = 9.0 * TILE_SIZE;
-        (body.position.y + body.size.y / 2.0 - ground) / TILE_SIZE
-    }
-
-    /// Tests R11.17.1: when the player comes within 2 blocks of its pit, a `bes_sallur` strikes upwards,
-    /// until its head is 2 blocks above the ground. When the player is further away, it goes back down.
-    /// It cannot be jumped on: touching it hurts the player
+    /// Tests R11.17.1: when the player walks over its pit, a `bes_sallur` bursts up out of the ground,
+    /// to trap the player between its head and its tail, as in the book:
+    /// after 0.3 seconds, it rises until it lies on top of the ground. Touching it hurts the player.
+    /// After 3 seconds, it slides back under the ground
     #[test]
-    fn a_bes_sallur_strikes_when_the_player_comes_near() {
+    fn a_bes_sallur_bursts_up_when_the_player_walks_over_it() {
         let mut app = play_with_a_bes_sallur();
-        let (_, body) = enemy(&mut app);
-        assert_eq!(body.size, Vec2::new(TILE_SIZE, 6.0 * TILE_SIZE));
-        let on_the_ground = |column: f32| {
-            Vec2::new(
-                column * TILE_SIZE,
-                9.0 * TILE_SIZE + crate::game::PLAYER_SIZE.y / 2.0,
-            )
-        };
-        let wait = |app: &mut App| {
-            for _ in 0..60 {
-                app.update();
-            }
-        };
-        // Lurking, with its head one block below the ground
-        assert!((head_above_ground(&mut app) + 1.0).abs() < 0.01);
-        // The player 3 blocks away: it keeps lurking
-        set_player(&mut app, on_the_ground(20.5 - 3.0), Vec2::ZERO);
-        wait(&mut app);
-        assert!((head_above_ground(&mut app) + 1.0).abs() < 0.01);
-        // The player 2 blocks away: it strikes
-        set_player(&mut app, on_the_ground(20.5 - 2.0), Vec2::ZERO);
-        wait(&mut app);
-        assert!((head_above_ground(&mut app) - 2.0).abs() < 0.01);
+        let (_, hidden) = enemy(&mut app);
+        assert_eq!(hidden.size, Vec2::new(6.0 * TILE_SIZE, TILE_SIZE));
+        // Hidden under the ground: its top is one block below the surface
+        let surface = 3.0 * TILE_SIZE;
+        assert_eq!(hidden.position.y + TILE_SIZE / 2.0, surface - TILE_SIZE);
+        assert_eq!(hidden.position.x, 23.0 * TILE_SIZE);
+        let on_the_ground = |x: f32| Vec2::new(x, surface + crate::game::PLAYER_SIZE.y / 2.0);
+        // The player next to its pit: it stays hidden
+        set_player(&mut app, on_the_ground(18.0 * TILE_SIZE), Vec2::ZERO);
+        for _ in 0..50 {
+            app.update();
+        }
+        assert_eq!(enemy(&mut app).1.position, hidden.position);
+        // The player walks over it, and away again: it bursts up, onto the ground
+        set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
+        app.update();
+        assert_eq!(enemy(&mut app).1.position, hidden.position);
+        set_player(&mut app, on_the_ground(12.0 * TILE_SIZE), Vec2::ZERO);
+        for _ in 0..40 {
+            app.update();
+        }
+        let (_, risen) = enemy(&mut app);
+        assert!((risen.position.y - (surface + TILE_SIZE / 2.0)).abs() < 0.01);
         assert!(!died(&app));
-        // The player further away again: it goes back down
-        set_player(&mut app, on_the_ground(20.5 - 5.0), Vec2::ZERO);
-        wait(&mut app);
-        assert!((head_above_ground(&mut app) + 1.0).abs() < 0.01);
-        // Jumping on it hurts
-        let (_, body) = enemy(&mut app);
-        set_player(
-            &mut app,
-            body.position + Vec2::new(0.0, f32::midpoint(body.size.y, crate::game::PLAYER_SIZE.y)),
-            Vec2::new(0.0, -100.0),
-        );
-        app.update();
-        app.update();
+        // After 3 seconds, it slides back under the ground
+        for _ in 0..250 {
+            app.update();
+        }
+        assert_eq!(enemy(&mut app).1.position, hidden.position);
+        // A player that stays on it is hurt
+        let mut app = play_with_a_bes_sallur();
+        set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
+        for _ in 0..40 {
+            app.update();
+        }
         assert!(died(&app));
     }
 

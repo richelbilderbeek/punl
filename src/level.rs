@@ -692,11 +692,11 @@ mod tests {
     }
 
     /// Tests R11.17: a `bes_sallur` is a dangerous snake, with a head of one block and a body of five blocks,
-    /// that lurks in a pit on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these pits,
-    /// one block wide and 7 blocks deep, with `pit_edge` blocks at their sides.
-    /// In its pit, it stands upright, with its head one block below the ground
+    /// that lives on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these.
+    /// It hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep,
+    /// under the ground, so that the player can walk over it without seeing it
     #[test]
-    fn a_bes_sallur_lurks_in_a_pit_on_dahl_radam() {
+    fn a_bes_sallur_hides_under_the_ground_on_dahl_radam() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             let snakes = level.find(Tile::BesSallur);
@@ -707,29 +707,33 @@ mod tests {
             assert_eq!(snakes.len(), 2, "level {number}");
             for (column, row) in snakes {
                 let (column, row) = (column as i32, row as i32);
-                // The top of the pit is one block above its head, at the height of the ground
-                let top = row - 1;
-                assert_eq!(level.tile(column - 1, top), Tile::PitEdge, "level {number}");
-                assert_eq!(level.tile(column + 1, top), Tile::PitEdge, "level {number}");
-                for depth in 0..7 {
+                // Its head is at the left of its pit, which has ground above and below it
+                for offset in 0..6 {
                     assert!(
-                        !level.tile(column, top + depth).is_solid(),
+                        !level.tile(column + offset, row).is_solid(),
+                        "level {number}"
+                    );
+                    assert_eq!(
+                        level.tile(column + offset, row - 1),
+                        Tile::Ground,
                         "level {number}"
                     );
                     assert!(
-                        level.tile(column - 1, top + depth).is_solid(),
+                        level.tile(column + offset, row + 1).is_solid(),
                         "level {number}"
                     );
+                    // The ground above it is the surface
                     assert!(
-                        level.tile(column + 1, top + depth).is_solid(),
+                        !level.tile(column + offset, row - 2).is_solid(),
                         "level {number}"
                     );
                 }
-                assert!(level.tile(column, top + 7).is_solid(), "level {number}");
+                assert!(level.tile(column - 1, row).is_solid(), "level {number}");
+                assert!(level.tile(column + 6, row).is_solid(), "level {number}");
             }
         }
         let svg = std::fs::read_to_string("assets/sprites/bes_sallur.svg").unwrap();
-        assert!(svg.contains(r#"width="16" height="96""#));
+        assert!(svg.contains(r#"width="96" height="16""#));
     }
 
     /// Tests R11.4: There are 18 enemies each with a unique combination of features

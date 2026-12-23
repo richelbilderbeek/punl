@@ -417,13 +417,14 @@ Table 1: which enemies are introduced at which level
 
 ![bes_sallur](sprites/bes_sallur.svg){ width="16" }
 
-- [x] R11.17: a bes_sallur is a dangerous snake, with a head of one block and a body of five blocks,
-  that lurks in a pit on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these pits,
-  one block wide and 7 blocks deep, with `pit_edge` blocks at their sides.
-  In its pit, it stands upright, with its head one block below the ground
-    - [x] R11.17.1: when the player comes within 2 blocks of its pit, a bes_sallur strikes upwards,
-      until its head is 2 blocks above the ground. When the player is further away, it goes back down.
-      It cannot be jumped on: touching it hurts the player
+- [ ] R11.17: a bes_sallur is a dangerous snake, with a head of one block and a body of five blocks,
+  that lives on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these.
+  It hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep,
+  under the ground, so that the player can walk over it without seeing it
+    - [ ] R11.17.1: when the player walks over its pit, a bes_sallur bursts up out of the ground,
+      to trap the player between its head and its tail, as in the book:
+      after 0.3 seconds, it rises until it lies on top of the ground. Touching it hurts the player.
+      After 3 seconds, it slides back under the ground
 
 ## 12. Screens
 
