@@ -9,6 +9,3 @@ that shows the 1D world view of a 2D character.
 
 The game is inspired on the book [The Planiverse](https://en.wikipedia.org/wiki/The_Planiverse)
 by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).
-
-![With a flashbang, the 2D view shows the world: nsana, enemies and a closed door in a city](images/home_flashbang.png){ width="384" }
-
