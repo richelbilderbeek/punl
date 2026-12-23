@@ -1476,6 +1476,10 @@ pub mod tests_support {
     }
 
     /// The body of the player
+    ///
+    /// # Panics
+    ///
+    /// When there is not exactly one player
     pub fn player_body(app: &mut App) -> Body {
         let mut query = app.world_mut().query_filtered::<&Body, With<Player>>();
         *query.single(app.world()).unwrap()

@@ -21,7 +21,15 @@ pub const TEXT_BALLOON_FONT_SIZE: f32 = 20.0;
 pub struct TutorialProgress {
     /// Where the player started, in pixels
     pub start_x: f32,
+    /// The text balloon shown last: 0 for how to move right, 1 for none, 2 for 'what is that',
+    /// 3 for how to use a flashbang, 4 for how to jump
+    pub step: usize,
 }
+
+/// The number of blocks the player moves right before wondering what it sees
+pub const WONDER_BLOCKS: f32 = 10.0;
+/// The number of blocks the player moves right before being told how to use a flashbang
+pub const FLASHBANG_BLOCKS: f32 = 20.0;
 
 /// The text balloons of the tutorial
 pub struct TutorialPlugin;
@@ -31,7 +39,10 @@ impl Plugin for TutorialPlugin {
         app.add_systems(OnEnter(AppState::Playing), spawn_first_text_balloon)
             .add_systems(
                 Update,
-                remove_balloon_after_moving_right.run_if(in_state(AppState::Playing)),
+                (remove_balloon_after_moving_right, follow_progress)
+                    .chain()
+                    .run_if(in_state(AppState::Playing))
+                    .run_if(resource_exists::<TutorialProgress>),
             );
     }
 }
@@ -93,10 +104,22 @@ fn spawn_first_text_balloon(
     mut images: ResMut<Assets<Image>>,
     tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
     bindings: Res<crate::controls::KeyBindings>,
+    level: Option<Res<crate::game::CurrentLevel>>,
 ) {
     if tutorial.is_none() {
+        commands.remove_resource::<TutorialProgress>();
         return;
     }
+    let start_x = level
+        .and_then(|level| {
+            level
+                .0
+                .find(crate::level::Tile::PlayerStart)
+                .first()
+                .map(|&(column, _)| (column as f32 + 0.5) * crate::level::TILE_SIZE)
+        })
+        .unwrap_or(0.0);
+    commands.insert_resource(TutorialProgress { start_x, step: 0 });
     let right = bindings.key(crate::controls::Action::Right);
     spawn_text_balloon(
         &mut commands,
@@ -115,12 +138,65 @@ fn remove_balloon_after_moving_right(
     mut commands: Commands,
     keys: Res<ButtonInput<KeyCode>>,
     bindings: Res<crate::controls::KeyBindings>,
+    mut progress: ResMut<TutorialProgress>,
     balloons: Query<Entity, With<TextBalloon>>,
 ) {
-    if keys.just_pressed(bindings.key(crate::controls::Action::Right)) {
+    if progress.step == 0 && keys.just_pressed(bindings.key(crate::controls::Action::Right)) {
         balloons
             .iter()
             .for_each(|balloon| commands.entity(balloon).despawn());
+        progress.step = 1;
+    }
+}
+
+/// Further in the tutorial, the main character says what to do next,
+/// in a text balloon that replaces the one before
+fn follow_progress(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    bindings: Res<crate::controls::KeyBindings>,
+    flashbang: Option<Res<crate::flashbang::FlashbangShown>>,
+    mut progress: ResMut<TutorialProgress>,
+    players: Query<&crate::physics::Body, With<crate::game::Player>>,
+    balloons: Query<Entity, With<TextBalloon>>,
+) {
+    use crate::key_text::Part;
+    let Some(player) = players.iter().next() else {
+        return;
+    };
+    let moved = (player.position.x - progress.start_x) / crate::level::TILE_SIZE;
+    let jump = bindings.key(crate::controls::Action::Jump);
+    let next = match progress.step {
+        1 if moved >= WONDER_BLOCKS => Some((
+            vec![Part::Text(
+                "Hey, what is that? Keep moving to the right".to_string(),
+            )],
+            "Hey, what is that? Keep moving to the right",
+        )),
+        2 if moved >= FLASHBANG_BLOCKS => Some((
+            vec![
+                Part::Text("Hold ".to_string()),
+                Part::Key(jump),
+                Part::Text(" to use a flashbang".to_string()),
+            ],
+            "Hold [Space] to use a flashbang",
+        )),
+        3 if flashbang.is_some_and(|shown| shown.0) => Some((
+            vec![
+                Part::Text("Press ".to_string()),
+                Part::Key(jump),
+                Part::Text(" to jump".to_string()),
+            ],
+            "Press [Space] to jump",
+        )),
+        _ => None,
+    };
+    if let Some((parts, text)) = next {
+        balloons
+            .iter()
+            .for_each(|balloon| commands.entity(balloon).despawn());
+        spawn_text_balloon(&mut commands, &mut images, parts, text);
+        progress.step += 1;
     }
 }
 
@@ -286,7 +362,9 @@ mod tests {
         move_right(&mut app, 10.5);
         move_right(&mut app, 20.5);
         app.world_mut()
-            .insert_resource(crate::flashbang::FlashbangShown(true));
+            .insert_resource(crate::flashbang::FlashbangTime(
+                crate::flashbang::FLASHBANG_SECONDS,
+            ));
         app.update();
         app.update();
         assert_eq!(
