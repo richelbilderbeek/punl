@@ -702,14 +702,12 @@ fn trigger_question_blocks_up(
 }
 
 pub fn move_player(
-    mut commands: Commands,
     time: Res<Time>,
-    assets: Res<GameAssets>,
-    mut level: ResMut<CurrentLevel>,
-    mut players: Query<(&mut Body, &mut Player, Has<ThickSkin>)>,
+    level: Res<CurrentLevel>,
+    mut players: Query<(&mut Body, &mut Player)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (mut body, mut player, thick_skin) in &mut players {
+    for (mut body, mut player) in &mut players {
         let result = step(&mut body, &level.0, delta_seconds);
         player.on_ground = result.on_ground;
         // An invisible wall at the left of the level
@@ -718,23 +716,6 @@ pub fn move_player(
             body.position.x = left;
             body.velocity.x = body.velocity.x.max(0.0);
         }
-        let Some((column, row)) = result.bumped else {
-            continue;
-        };
-        let bumped_tile = level.0.tile(column, row);
-        if !matches!(
-            bumped_tile,
-            Tile::Question | Tile::PowerUpBlock | Tile::ExtraLifeBlock
-        ) || (thick_skin && bumped_tile == Tile::PowerUpBlock)
-        {
-            continue;
-        }
-        level
-            .0
-            .set_tile(column as usize, row as usize, Tile::Ground);
-        // The item appears under the block, so that the player can reach it
-        let under = tile_center(&level.0, column as usize, row as usize) - Vec2::Y * TILE_SIZE;
-        spawn_item(&mut commands, &assets, bumped_tile, under);
     }
 }
 
@@ -1770,25 +1751,6 @@ mod tests {
             .unwrap()
     }
 
-    #[test]
-    fn bumping_a_power_up_block_makes_a_cross() {
-        let mut level = small_level();
-        level.set_tile(2, 9, Tile::PowerUpBlock);
-        let mut app = play(&level);
-        hold(&mut app, KeyCode::Space);
-        for _ in 0..15 {
-            app.update();
-        }
-        release(&mut app, KeyCode::Space);
-        app.update();
-        // The cross appears under the block, where the player takes it at once
-        assert_eq!(count::<ThickSkin>(&mut app), 1);
-        assert_eq!(
-            app.world().resource::<CurrentLevel>().0.tile(2, 9),
-            Tile::Ground
-        );
-    }
-
     /// Tests R10.2: Like the player, the cross is colored in alternating reds. The cross does not move
     #[test]
     fn a_cross_does_not_move() {
@@ -1823,28 +1785,6 @@ mod tests {
         assert_eq!(player_body(&mut app).size, big.size);
         assert_eq!(count::<Cross>(&mut app), 1);
         assert_eq!(count::<GrowSound>(&mut app), 1);
-    }
-
-    /// Let the player jump into the block at column 2, row 8 or 9, as a player with thick skin if `big`
-    fn bump(tile: Tile, row: usize, big: bool) -> App {
-        let mut level = small_level();
-        level.set_tile(2, row, tile);
-        let mut app = play(&level);
-        if big {
-            let player = player_body(&mut app);
-            add_cross(&mut app, player.position + Vec2::new(4.0, 0.0));
-            app.update();
-        }
-        hold(&mut app, KeyCode::Space);
-        for _ in 0..15 {
-            app.update();
-        }
-        release(&mut app, KeyCode::Space);
-        assert_eq!(
-            app.world().resource::<CurrentLevel>().0.tile(2, row as i32),
-            Tile::Ground
-        );
-        app
     }
 
     /// A small level with a `plant_enemy` block at column 10
@@ -1984,31 +1924,6 @@ mod tests {
         assert_eq!(count::<PlantEnemy>(&mut app), 1);
     }
 
-    /// Tests R9.2.1: turn into a ground block
-    #[test]
-    fn bumping_a_question_block_only_makes_it_a_ground_block() {
-        let mut app = bump(Tile::Question, 9, false);
-        assert_eq!(count::<Cross>(&mut app), 0);
-        // Bumping a ground block does nothing
-        let mut app = bump(Tile::Ground, 9, false);
-        assert_eq!(count::<Cross>(&mut app), 0);
-        assert_eq!(count::<ExtraLife>(&mut app), 0);
-    }
-
-    /// Tests R9.2.4: the item that a crate creates appears under the block,
-    /// so that the player can reach it
-    #[test]
-    fn the_item_of_a_question_block_appears_under_it() {
-        // The block is right above where the player stands: the player gets the extra life
-        let mut app = bump(Tile::ExtraLifeBlock, 9, false);
-        for _ in 0..30 {
-            app.update();
-        }
-        assert_eq!(app.world().resource::<Players>().lives(), 4);
-        // Before, the extra life appeared on top of the block, out of reach
-        assert_eq!(count::<ExtraLife>(&mut app), 0);
-    }
-
     /// A small level where the player stands on a tile, at the top of the ground
     fn stand_on(tile: Tile) -> App {
         let mut level = small_level();
@@ -2016,8 +1931,9 @@ mod tests {
         play(&level)
     }
 
-    /// Tests R9.2.5: there is a second kind of each crate: the player triggers it
-    /// by standing on it and pressing Down, and its item appears above it
+    /// Tests R9.2: A crate is in the ground. The player opens it by standing on it and pressing Down,
+    /// after which it turns into a ground block, and its item appears above it.
+    /// Jumping does not open it
     #[test]
     fn a_question_block_up_is_triggered_by_pressing_down_on_it() {
         // Jumping does not trigger it
@@ -2054,19 +1970,55 @@ mod tests {
             app.world().resource::<CurrentLevel>().0.tile(2, 13),
             Tile::Ground
         );
-        // The items appear above it, where the player takes them at once
-        let mut app = stand_on(Tile::PowerUpBlockUp);
-        press(&mut app, KeyCode::ArrowDown);
-        app.update();
-        assert_eq!(count::<ThickSkin>(&mut app), 1);
-        let mut app = stand_on(Tile::ExtraLifeBlockUp);
-        press(&mut app, KeyCode::ArrowDown);
-        app.update();
-        assert_eq!(app.world().resource::<Players>().lives(), 4);
         // Pressing Down elsewhere does nothing
         let mut app = play(&small_level());
         press(&mut app, KeyCode::ArrowDown);
         assert_eq!(count::<ThickSkin>(&mut app), 0);
+    }
+
+    /// Open the crate under the player, and let the player take its item
+    fn open_crate(tile: Tile) -> App {
+        let mut app = stand_on(tile);
+        press(&mut app, KeyCode::ArrowDown);
+        app.update();
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(2, 13),
+            Tile::Ground
+        );
+        app
+    }
+
+    /// Tests R9.2.1: turn into a ground block, without an item
+    #[test]
+    fn an_empty_crate_turns_into_a_ground_block() {
+        let mut app = open_crate(Tile::QuestionUp);
+        assert_eq!(count::<ThickSkin>(&mut app), 0);
+        assert_eq!(app.world().resource::<Players>().lives(), 3);
+    }
+
+    /// Tests R9.2.2: create a cross
+    #[test]
+    fn a_crate_creates_a_cross() {
+        // The cross appears above it, where the player takes it at once
+        let mut app = open_crate(Tile::PowerUpBlockUp);
+        assert_eq!(count::<ThickSkin>(&mut app), 1);
+    }
+
+    /// Tests R9.2.3: create an extra life
+    #[test]
+    fn a_crate_creates_an_extra_life() {
+        let app = open_crate(Tile::ExtraLifeBlockUp);
+        assert_eq!(app.world().resource::<Players>().lives(), 4);
+    }
+
+    /// Tests R9.2.4: create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang'
+    #[test]
+    fn a_crate_creates_a_flashbang() {
+        let app = open_crate(Tile::FlashbangBlockUp);
+        assert_eq!(
+            app.world().resource::<Players>().flashbangs[0],
+            crate::flashbang::START_FLASHBANGS + 1
+        );
     }
 
     /// Give the player thick skin, or take it away
@@ -2083,7 +2035,7 @@ mod tests {
         }
     }
 
-    /// Tests R9.2.9: a crate that creates a cross is not opened when the player
+    /// Tests R9.2.8: a crate that creates a cross is not opened when the player
     /// already has thick skin. It can be opened once the player has lost its thick skin
     #[test]
     fn a_cross_block_is_not_opened_by_a_player_with_thick_skin() {
@@ -2096,17 +2048,6 @@ mod tests {
         set_thick_skin(&mut app, false);
         press(&mut app, KeyCode::ArrowDown);
         assert_eq!(tile(&app, 13), Tile::Ground);
-        // The first kind, bumped from below
-        let mut level = small_level();
-        level.set_tile(2, 9, Tile::PowerUpBlock);
-        let mut app = play(&level);
-        set_thick_skin(&mut app, true);
-        hold(&mut app, KeyCode::Space);
-        for _ in 0..15 {
-            app.update();
-        }
-        release(&mut app, KeyCode::Space);
-        assert_eq!(tile(&app, 9), Tile::PowerUpBlock);
     }
 
     /// Tests R10.8.1: In Expert mode, crates with a flashbang are not opened
@@ -2121,26 +2062,6 @@ mod tests {
         app.insert_resource(GameMode::Beginner);
         press(&mut app, KeyCode::ArrowDown);
         assert_eq!(tile(&app), Tile::Ground);
-    }
-
-    /// Tests R9.2.2: create a cross
-    #[test]
-    fn a_small_player_bumping_a_power_up_block_makes_a_cross() {
-        // The item appears under the block, where the player takes it at once
-        let mut app = bump(Tile::PowerUpBlock, 9, false);
-        app.update();
-        assert_eq!(count::<ThickSkin>(&mut app), 1);
-    }
-
-    /// Tests R9.2.3: create an extra life
-    #[test]
-    fn bumping_an_extra_life_block_makes_an_extra_life() {
-        for big in [false, true] {
-            let mut app = bump(Tile::ExtraLifeBlock, if big { 8 } else { 9 }, big);
-            app.update();
-            // It appears under the block, where the player takes it at once
-            assert_eq!(app.world().resource::<Players>().lives(), 4);
-        }
     }
 
     fn add_extra_life(app: &mut App, position: Vec2) {

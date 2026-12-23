@@ -2,12 +2,11 @@
 //!
 //! The map of all levels, and the sprites:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/question.svg" alt="question" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/question.svg" alt="question" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/power_up_block.svg" alt="power_up_block" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/power_up_block.svg" alt="power_up_block" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/extra_life_block.svg" alt="extra_life_block" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/extra_life_block.svg" alt="extra_life_block" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/question_up.svg" alt="question_up" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/question_up.svg" alt="question_up" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/power_up_block_up.svg" alt="power_up_block_up" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/extra_life_block_up.svg" alt="extra_life_block_up" width="48">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/flashbang_block_up.svg" alt="flashbang_block_up" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/lava.svg" alt="lava" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/lava.svg" alt="lava" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/water.svg" alt="water" width="48">
@@ -1016,7 +1015,7 @@ mod tests {
         assert!(!std::path::Path::new("assets/sprites/balloon.svg").exists());
     }
 
-    /// Tests R9.2.8: all crates of the second kind look the same:
+    /// Tests R9.2.7: all crates look the same:
     /// what is inside a crate is a surprise to the player until opening it
     #[test]
     fn all_question_blocks_of_the_second_kind_look_the_same() {
@@ -1041,7 +1040,7 @@ mod tests {
         assert_eq!(looks.len(), 1, "{looks:?}");
     }
 
-    /// Tests R9.2.7: a crate of the second kind only shows a line at its top:
+    /// Tests R9.2.6: a crate only shows a line at its top:
     /// a simple horizontal dark-yellow line, one block wide.
     /// The rest of it is in the ground, hidden from the 2D view.
     /// It always has a regular ground block at its left and at its right
@@ -1118,12 +1117,25 @@ mod tests {
         assert!(!edges(2, 2).top);
     }
 
-    /// Tests R9.2.6: every level has crates of the second kind, in its ground
+    /// Tests R9.2.5: every level has crates in its ground, among which crates that do each of these things.
+    /// Their tiles are `question_up`, `power_up_block_up`, `extra_life_block_up` and `flashbang_block_up`
     #[test]
     fn every_level_has_question_blocks_up_in_its_ground() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             check_question_blocks_up(&level, &format!("level {number}"));
+            for tile in [
+                Tile::QuestionUp,
+                Tile::PowerUpBlockUp,
+                Tile::ExtraLifeBlockUp,
+                Tile::FlashbangBlockUp,
+            ] {
+                assert_ne!(level.find(tile).len(), 0, "level {number}, {tile:?}");
+            }
+            // No crates of the first kind, that were bumped from below
+            for tile in [Tile::Question, Tile::PowerUpBlock, Tile::ExtraLifeBlock] {
+                assert_eq!(level.find(tile).len(), 0, "level {number}, {tile:?}");
+            }
         }
     }
 
@@ -1532,20 +1544,6 @@ mod tests {
         for name in MENU_LEVELS {
             let text = std::fs::read_to_string(menu_level_path(name)).unwrap();
             assert!(text.contains(r#"source="tileset_design.svg""#), "{name}");
-        }
-    }
-
-    /// Tests R9.2: A crate, when bumped from below, does one of three things.
-    /// Level 1 has blocks that do each of these, all of the second kind, in the ground
-    #[test]
-    fn level_1_has_blocks_that_do_each_of_the_three_things() {
-        let level = Level::load(level_path(1)).unwrap();
-        for tile in [
-            Tile::QuestionUp,
-            Tile::PowerUpBlockUp,
-            Tile::ExtraLifeBlockUp,
-        ] {
-            assert_ne!(level.find(tile), [] as [(usize, usize); 0], "{tile:?}");
         }
     }
 

@@ -158,28 +158,24 @@ Developer mode is for the developers of the game, to test it.
 
 A crate is left there by the inhabitants of Arde. What is inside is a surprise until it is opened.
 
-![question](sprites/tiles/question.svg){ width="48" } ![question](sprites/design_tiles/question.svg){ width="48" } ![power_up_block](sprites/tiles/power_up_block.svg){ width="48" } ![power_up_block](sprites/design_tiles/power_up_block.svg){ width="48" } ![extra_life_block](sprites/tiles/extra_life_block.svg){ width="48" } ![extra_life_block](sprites/design_tiles/extra_life_block.svg){ width="48" }
+![question_up](sprites/tiles/question_up.svg){ width="48" } ![question_up](sprites/design_tiles/question_up.svg){ width="48" } ![power_up_block_up](sprites/design_tiles/power_up_block_up.svg){ width="48" } ![extra_life_block_up](sprites/design_tiles/extra_life_block_up.svg){ width="48" } ![flashbang_block_up](sprites/design_tiles/flashbang_block_up.svg){ width="48" }
 
-- [x] R9.2: A crate, when bumped from below, does one of three things.
-  Level 1 has blocks that do each of these, all of the second kind, in the ground:
-    - [x] R9.2.1: turn into a ground block
+- [x] R9.2: A crate is in the ground. The player opens it by standing on it and pressing Down,
+  after which it turns into a ground block, and its item appears above it.
+  Jumping does not open it. A crate does one of these things:
+    - [x] R9.2.1: turn into a ground block, without an item
     - [x] R9.2.2: create a cross
     - [x] R9.2.3: create an extra life
-    - [x] R9.2.4: the item that a crate creates appears under the block,
-      so that the player can reach it
-    - [x] R9.2.5: there is a second kind of each crate: the player triggers it
-      by standing on it and pressing Down, and its item appears above it.
-      Except for that, it behaves the same. Its tiles are `question_up`, `power_up_block_up`
-      and `extra_life_block_up`
-    - [x] R9.2.6: every level has crates of this second kind, in its ground.
-      These are the only crates in the levels
-    - [x] R9.2.7: a crate of the second kind only shows a line at its top:
+    - [x] R9.2.4: create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang'
+    - [x] R9.2.5: every level has crates in its ground, among which crates that do each of these things.
+      Their tiles are `question_up`, `power_up_block_up`, `extra_life_block_up` and `flashbang_block_up`
+    - [x] R9.2.6: a crate only shows a line at its top:
       a simple horizontal dark-yellow line, one block wide.
       The rest of it is in the ground, hidden from the 2D view.
       It always has a regular ground block at its left and at its right
-    - [x] R9.2.8: all crates of the second kind look the same:
+    - [x] R9.2.7: all crates look the same:
       what is inside a crate is a surprise to the player until opening it
-    - [x] R9.2.9: a crate that creates a cross is not opened when the player
+    - [x] R9.2.8: a crate that creates a cross is not opened when the player
       already has thick skin. It can be opened once the player has lost its thick skin
 
 ### Lower areas: lava, water and their edges
