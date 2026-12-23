@@ -546,7 +546,7 @@ The rules for all screens, then the rules for each screen.
 
 ### About screen
 
-[![About screen](screenshots/2026-12-23_release_0_22/about.png){ width="384" }](screenshots/2026-12-23_release_0_22/about.png)
+[![About screen](screenshots/2026-12-23_release_0_23/about.png){ width="384" }](screenshots/2026-12-23_release_0_23/about.png)
 
 - [x] R13.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game,
   (3) the software license and (4) how to return to the main menu screen.
@@ -911,7 +911,7 @@ Developer mode is for the developers of the game, to test it.
 
 - [x] R24.1: A new release is created when a version tag is pushed. This version tag triggers a CI script
   that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release
-- [x] R24.2: Releases `v0.1` to `v0.22`
+- [x] R24.2: Releases `v0.1` to `v0.23`
 - [x] R24.3: The version of the game in [`Cargo.toml`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/Cargo.toml) matches the latest release,
   which the release workflow checks
 

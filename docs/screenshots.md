@@ -5,6 +5,30 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-23: version 0.23: crops, mushrooms and a fuller tutorial
+
+Changes:
+
+- Two new neutral mobs: the Jirri Basla, a crop that grows in fields near the cities,
+  and the Bar Prala, a mushroom far away from the cities. Players and enemies bounce off them
+- The main character tells about the places and the mobs of the journey
+- The tutorial introduces the most important features of the game: jumping, a pit with water,
+  a crate, an enemy and lava
+- In the tutorial, the game screen shows 'Tutorial' and no lives, as these are infinite
+- The game uses the solid Ardean font, and the website can show the open and the solid Ardean font
+- The nsana turn around at an obstacle or the edge of a pit
+- The Bes Sallur no longer goes through the ground: the gravel above its pit opens
+- The control keys are shown in all menu screens
+- The tutorial can be played online
+- The requirements are in a more natural order, every image links to that image,
+  and every mentioned file links to that file
+
+[![A field of Jirri Basla, a crop near the cities](screenshots/2026-12-23_release_0_23/jirri_basla.png)](screenshots/2026-12-23_release_0_23/jirri_basla.png)
+[![A Bar Prala, a mushroom far away from the cities, on Dahl Radam](screenshots/2026-12-23_release_0_23/bar_prala.png)](screenshots/2026-12-23_release_0_23/bar_prala.png)
+[![The tutorial: 'Press [right] to move right'](screenshots/2026-12-23_release_0_23/tutorial.png)](screenshots/2026-12-23_release_0_23/tutorial.png)
+[![The main menu, in the solid Ardean font](screenshots/2026-12-23_release_0_23/menu.png)](screenshots/2026-12-23_release_0_23/menu.png)
+[![The About screen](screenshots/2026-12-23_release_0_23/about.png)](screenshots/2026-12-23_release_0_23/about.png)
+
 ## 2026-12-23: version 0.22: the journey, bricks of old dams, and controls for tablets
 
 Changes:
