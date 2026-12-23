@@ -568,8 +568,20 @@ mod tests {
                 let names: Vec<String> = enemies[level - 1]
                     .iter()
                     .map(|enemy| {
-                        let name = enemy.replace('_', " ");
-                        let name = name[..1].to_uppercase() + &name[1..];
+                        // The name of a species has a capital at each word
+                        let species = matches!(*enemy, "balat_srar" | "bes_sallur");
+                        let name: Vec<String> = enemy
+                            .split('_')
+                            .enumerate()
+                            .map(|(index, word)| {
+                                if index == 0 || species {
+                                    word[..1].to_uppercase() + &word[1..]
+                                } else {
+                                    word.to_string()
+                                }
+                            })
+                            .collect();
+                        let name = name.join(" ");
                         format!("[{name}]({site}sprites/{enemy}.svg)")
                     })
                     .collect();
@@ -1290,5 +1302,44 @@ mod tests {
         let requirements = read("docs/requirements.md");
         assert!(requirements.contains("## 25. Collaboration"));
         assert!(requirements.contains("(#25-collaboration)"));
+    }
+
+    /// Tests R2.11: In English text, the names of species are written with a capital at each word,
+    /// e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur' and 'Bar Prala'. Filenames stay in lowercase.
+    /// The nsana are written in lowercase, as humans write 'human'
+    #[test]
+    fn names_of_species_have_a_capital_at_each_word() {
+        let species = ["Jirri Basla", "Balat Srar", "Bes Sallur", "Bar Prala"];
+        for (name, text) in prose().into_iter().filter(|(name, _)| {
+            std::path::Path::new(name)
+                .extension()
+                .is_some_and(|extension| extension == "md")
+        }) {
+            for words in species {
+                let lower = words.to_lowercase();
+                let underscored = lower.replace(' ', "_");
+                // In English, never in lowercase, nor with an underscore unless it is a filename or code
+                for (index, _) in text.to_lowercase().match_indices(&lower) {
+                    assert_eq!(&text[index..index + words.len()], words, "{name}");
+                }
+                for (index, _) in text.match_indices(&underscored) {
+                    let before = text[..index].chars().next_back().unwrap_or(' ');
+                    let two_before: String = text[..index].chars().rev().take(2).collect();
+                    let after = text[index + underscored.len()..]
+                        .chars()
+                        .next()
+                        .unwrap_or(' ');
+                    let is_code = matches!(before, '`' | '/' | '"' | '(' | '_')
+                        || two_before == "[!"
+                        || matches!(after, '.' | '`' | '_' | '"');
+                    assert!(
+                        is_code,
+                        "{name}: {}",
+                        &text[index.saturating_sub(30)..index + underscored.len()]
+                    );
+                }
+            }
+            assert!(!text.contains("Nsana"), "{name}");
+        }
     }
 }

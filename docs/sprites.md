@@ -64,7 +64,7 @@ These are plants and animals of Arde, as shown on the [Arde](arde.md) page.
 
 | Sprite | Filename | Description |
 |:-:|---|---|
-| [![jirri_basla](sprites/jirri_basla.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/jirri_basla.svg) | [`jirri_basla.svg`](sprites/jirri_basla.svg) | The plant jirri basla: two long leaves flat on the ground and a bulb in the middle |
+| [![jirri_basla](sprites/jirri_basla.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/jirri_basla.svg) | [`jirri_basla.svg`](sprites/jirri_basla.svg) | The plant Jirri Basla: two long leaves flat on the ground and a bulb in the middle |
 | [![ilma_kabosh](sprites/ilma_kabosh.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ilma_kabosh.svg) | [`ilma_kabosh.svg`](sprites/ilma_kabosh.svg) | The plant ilma kabosh, that floats on the sea, with roots that hang in the water |
 | [![mil_dwili](sprites/mil_dwili.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/mil_dwili.svg) | [`mil_dwili.svg`](sprites/mil_dwili.svg) | The giant carnivorous plant mil dwili, that floats on the sea, with two dangling arms |
 | [![kobor_hoot](sprites/kobor_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/kobor_hoot.svg) | [`kobor_hoot.svg`](sprites/kobor_hoot.svg) | The fish kobor hoot |
@@ -73,6 +73,6 @@ These are plants and animals of Arde, as shown on the [Arde](arde.md) page.
 | [![ra_nifid](sprites/ra_nifid.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ra_nifid.svg) | [`ra_nifid.svg`](sprites/ra_nifid.svg) | The ra nifid, an intelligent animal that walks on three limbs |
 | [![zar_hyet](sprites/zar_hyet.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/zar_hyet.svg) | [`zar_hyet.svg`](sprites/zar_hyet.svg) | The zar hyet, a tiny, thread-like creature |
 | [![hadmsh_hab](sprites/hadmsh_hab.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/hadmsh_hab.svg) | [`hadmsh_hab.svg`](sprites/hadmsh_hab.svg) | The algae hadmsh hab |
-| [![bar_prala](sprites/bar_prala.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/bar_prala.svg) | [`bar_prala.svg`](sprites/bar_prala.svg) | The plant bar prala, shaped like a mushroom |
+| [![bar_prala](sprites/bar_prala.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/bar_prala.svg) | [`bar_prala.svg`](sprites/bar_prala.svg) | The plant Bar Prala, shaped like a mushroom |
 
 </div>

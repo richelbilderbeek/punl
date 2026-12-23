@@ -39,6 +39,9 @@ The requirements of these requirements.
 - [x] R2.8: The cross is spelled 'cross', without a capital, as it is not a name
 - [x] R2.9: A block that holds an item is a crate: it is never called a power-up block
 - [x] R2.10: The game can be played on a regular desktop and a tablet
+- [x] R2.11: In English text, the names of species are written with a capital at each word,
+  e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur' and 'Bar Prala'. Filenames stay in lowercase.
+  The nsana are written in lowercase, as humans write 'human'
 
 ## 3. Technical
 
@@ -321,8 +324,8 @@ Table 1: which enemies are introduced at which level
 | 1 | [Harmless walker](sprites/harmless_walker.svg), [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/harmless_walker.svg" alt="harmless_walker" width="48">](sprites/harmless_walker.svg) [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
 | 2 | [Harmless floater](sprites/harmless_floater.svg), [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/harmless_floater.svg" alt="harmless_floater" width="48">](sprites/harmless_floater.svg) [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
 | 3 | [Harmless bouncer](sprites/harmless_bouncer.svg), [Forward floater](sprites/forward_floater.svg) | [<img src="sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">](sprites/harmless_bouncer.svg) [<img src="sprites/forward_floater.svg" alt="forward_floater" width="48">](sprites/forward_floater.svg) |
-| 4 | [Bes sallur](sprites/bes_sallur.svg), [Forward bouncer](sprites/forward_bouncer.svg) | [<img src="sprites/bes_sallur.svg" alt="bes_sallur" width="48">](sprites/bes_sallur.svg) [<img src="sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">](sprites/forward_bouncer.svg) |
-| 5 | [Balat srar](sprites/balat_srar.svg), [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
+| 4 | [Bes Sallur](sprites/bes_sallur.svg), [Forward bouncer](sprites/forward_bouncer.svg) | [<img src="sprites/bes_sallur.svg" alt="bes_sallur" width="48">](sprites/bes_sallur.svg) [<img src="sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">](sprites/forward_bouncer.svg) |
+| 5 | [Balat Srar](sprites/balat_srar.svg), [Horizontal walker](sprites/horizontal_walker.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) |
 | 6 | [Downward floater](sprites/downward_floater.svg), [Downward bouncer](sprites/downward_bouncer.svg) | [<img src="sprites/downward_floater.svg" alt="downward_floater" width="48">](sprites/downward_floater.svg) [<img src="sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">](sprites/downward_bouncer.svg) |
 | 7 | [Upwards walker](sprites/upwards_walker.svg), [Upwards floater](sprites/upwards_floater.svg) | [<img src="sprites/upwards_walker.svg" alt="upwards_walker" width="48">](sprites/upwards_walker.svg) [<img src="sprites/upwards_floater.svg" alt="upwards_floater" width="48">](sprites/upwards_floater.svg) |
 | 8 | [Upwards bouncer](sprites/upwards_bouncer.svg), [Aggressive walker](sprites/aggressive_walker.svg) | [<img src="sprites/upwards_bouncer.svg" alt="upwards_bouncer" width="48">](sprites/upwards_bouncer.svg) [<img src="sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](sprites/aggressive_walker.svg) |
@@ -371,15 +374,15 @@ Table 1: which enemies are introduced at which level
     - [x] R11.13.4: a plant_enemy is 1 block wide and 2 blocks high,
       and looks like a cactus on a short stem, that is mostly spiky
 
-### balat_srar
+### Balat Srar
 
 ![balat_srar](sprites/balat_srar.svg){ width="48" }
 
-- [x] R11.14: a balat_srar is an animal in a shell that lives at the bottom of the sea, as in the book:
+- [x] R11.14: a Balat Srar is an animal in a shell that lives at the bottom of the sea, as in the book:
   it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf,
   lying down: two blocks wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
-  As with nearly everything in a 2D world, the sprites of the player and a balat_srar never overlap
-    - [x] R11.14.1: a balat_srar is completely submerged in water: it lies on the bottom of
+  As with nearly everything in a 2D world, the sprites of the player and a Balat Srar never overlap
+    - [x] R11.14.1: a Balat Srar is completely submerged in water: it lies on the bottom of
       a lower area with water, which is three blocks deep
 
 ### Floating enemies
@@ -426,15 +429,15 @@ Table 1: which enemies are introduced at which level
     - [x] R11.16.7: the aggressive_bouncer has all four spikes,
       and stabs in all horizontal and vertical directions
 
-### bes_sallur
+### Bes Sallur
 
 ![bes_sallur](sprites/bes_sallur.svg){ width="192" }
 
-- [x] R11.17: a bes_sallur is a dangerous snake, with a head of one block and a body of five blocks,
+- [x] R11.17: a Bes Sallur is a dangerous snake, with a head of one block and a body of five blocks,
   that lives on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these.
   It hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep,
   under the ground, so that the player can walk over it without seeing it
-    - [x] R11.17.1: when the player walks over its pit, a bes_sallur bursts up out of the ground,
+    - [x] R11.17.1: when the player walks over its pit, a Bes Sallur bursts up out of the ground,
       to trap the player between its head and its tail, as in the book:
       after 0.3 seconds, it rises until it lies on top of the ground. Touching it hurts the player.
       After 3 seconds, it slides back under the ground
