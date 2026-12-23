@@ -729,9 +729,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   with the readable font
 - [x] R17.19: On the 'Documentation' page, every class, in the class diagrams and in the list
   below these, and every module, links to its documentation in the documentation of the code
-- [x] R17.20: A page called 'Run-time speed profile' shows where the game spends its time
-  while it is played: a flame graph, and how long a frame takes.
-  It is updated by the CI script that builds the website, so whenever the code changes
+- [x] R17.20: A page called 'Run-time speed profile', with the requirements specified at that section
 - [x] R17.21: The website has a page about Arde, the world of the game, that uses the images of the game.
   It shows the map of Arde of the 'Start level' screen and an image of the planet Arde,
   the sprites of the players (who are nsana), the sprite of a closed door (the swing stairs
@@ -820,3 +818,17 @@ General requirements for the game.
   as in the tutorial, a player has infinite lives
 - [x] R22.4: The 'Tutorial Start Screen' does not show the journey progress bar
 - [x] R22.5: The 'Tutorial Start Screen' does not show new enemies introduced in the level
+
+## 23. Runtime speed profile
+
+- [ ] R23.1: The 'Run-time speed profile' page shows where the game spends its time while it is played
+- [ ] R23.2: The 'Run-time speed profile' page shows this by showing (1) how long a frame takes
+  of the current version, (2) a flame graph for the current version,
+  (3) a per-commit history of how long a frame takes
+- [ ] R23.3: How long a frame takes is shown for the current version:
+  the time for the average, median and slowest frame
+- [ ] R23.4: It displays a table of current and past commits that changed the runtime speed.
+  The column names are 'Commit', 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)'
+  and 'Commit message'. Both the 'Commit' and 'Commit message' must link to the commit
+- [ ] R23.5: The 'Run-time speed profile' page is updated by the CI script that builds the website
+  or whenever the code changes

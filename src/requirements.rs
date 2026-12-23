@@ -607,8 +607,7 @@ mod tests {
         assert!(page.contains(&format!("[`about`]({code}about/index.html)")));
     }
 
-    /// Tests R17.20: A page called 'Run-time speed profile' shows where the game spends its time
-    /// while it is played: a flame graph, and how long a frame takes
+    /// Tests R17.20: A page called 'Run-time speed profile', with the requirements specified at that section
     #[test]
     fn the_website_shows_a_run_time_speed_profile() {
         assert!(
@@ -1078,5 +1077,69 @@ mod tests {
         // On a desktop with the keyboard, on a tablet with the control keys on the screen
         assert!(read("src/game.rs").contains("fn press_control_keys("));
         assert!(read("docs/requirements.md").contains("R4.5: The controls provide for the game"));
+    }
+
+    /// Tests R23.1: The 'Run-time speed profile' page shows where the game spends its time while it is played
+    #[test]
+    fn the_speed_profile_shows_where_the_game_spends_its_time() {
+        let page = read("docs/run_time_speed_profile.md");
+        assert!(page.starts_with("# Run-time speed profile\n"));
+        assert!(page.contains("Where the game spends its time while it is played"));
+    }
+
+    /// Tests R23.2: The 'Run-time speed profile' page shows this by showing (1) how long a frame takes
+    /// of the current version, (2) a flame graph for the current version,
+    /// (3) a per-commit history of how long a frame takes
+    #[test]
+    fn the_speed_profile_has_frame_times_a_flame_graph_and_a_history() {
+        let page = read("docs/run_time_speed_profile.md");
+        let sections = ["## How long a frame takes", "## Flame graph", "## History"];
+        let places: Vec<usize> = sections
+            .iter()
+            .map(|section| page.find(section).unwrap())
+            .collect();
+        assert!(places.windows(2).all(|pair| pair[0] < pair[1]));
+    }
+
+    /// Tests R23.3: How long a frame takes is shown for the current version:
+    /// the time for the average, median and slowest frame
+    #[test]
+    fn the_speed_profile_shows_the_average_median_and_slowest_frame() {
+        let profile = read("examples/profile.rs");
+        for measure in [
+            "Average time per frame",
+            "Median time per frame",
+            "Slowest frame",
+        ] {
+            assert!(profile.contains(measure), "{measure}");
+        }
+        assert!(profile.contains("frame_times.json"));
+    }
+
+    /// Tests R23.4: It displays a table of current and past commits that changed the runtime speed.
+    /// The column names are 'Commit', 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)'
+    /// and 'Commit message'. Both the 'Commit' and 'Commit message' must link to the commit
+    #[test]
+    fn the_speed_profile_has_a_history_of_commits() {
+        let script = read("scripts/update_profile_history.py");
+        assert!(script.contains(
+            "| Commit | Average frame (ms) | Median frame (ms) | Slowest frame (ms) | Commit message |"
+        ));
+        let output = std::process::Command::new("python3")
+            .args(["scripts/update_profile_history.py", "--self-test"])
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{output:?}");
+    }
+
+    /// Tests R23.5: The 'Run-time speed profile' page is updated by the CI script that builds the website
+    /// or whenever the code changes
+    #[test]
+    fn the_speed_profile_is_updated_when_the_website_is_built() {
+        let workflow = read(".github/workflows/deploy_website.yml");
+        let profile = workflow.find("--example profile").unwrap();
+        let history = workflow.find("scripts/update_profile_history.py").unwrap();
+        let build = workflow.find("zensical build").unwrap();
+        assert!(profile < history && history < build);
     }
 }
