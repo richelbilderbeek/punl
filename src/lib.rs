@@ -31,6 +31,7 @@ pub mod outline;
 pub mod physics;
 pub mod plant_enemy;
 pub mod players;
+pub mod rain;
 pub mod requirements;
 pub mod spikes;
 pub mod svg;

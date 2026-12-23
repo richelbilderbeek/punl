@@ -588,6 +588,8 @@ The maps of all levels, from level 1 at the top:
       while still being visible, so that the enemies, when shown in the 2D view,
       do not go through the text of the menu screens
 - [x] R13.12: Levels have no staircase at the end: the ground before the wall of finish blocks is flat
+- [ ] R13.13: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
+  in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
 
 ## 14. Music and sound
 
