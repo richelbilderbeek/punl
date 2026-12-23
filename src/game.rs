@@ -1373,16 +1373,17 @@ fn put_items_in_regular_view(
 }
 
 /// The regular view is shown in developer mode, after triggering a flashbang,
-/// and after the player died
+/// after the player died, and while the level is cleared
 fn show_regular_view(
     two_d_view: Res<TwoDView>,
     flashbang: Option<Res<crate::flashbang::FlashbangShown>>,
     death: Option<Res<Death>>,
+    cleared: Option<Res<LevelCleared>>,
     mut views: Query<&mut Visibility, With<RegularView>>,
 ) {
     let flashbang = flashbang.is_some_and(|shown| shown.0);
     for mut visibility in &mut views {
-        *visibility = if two_d_view.0 || flashbang || death.is_some() {
+        *visibility = if two_d_view.0 || flashbang || death.is_some() || cleared.is_some() {
             Visibility::Inherited
         } else {
             Visibility::Hidden
@@ -1398,12 +1399,13 @@ fn zoom_for_two_d_view(
     two_d_view: Res<TwoDView>,
     flashbang: Res<crate::flashbang::FlashbangShown>,
     death: Option<Res<Death>>,
+    cleared: Option<Res<LevelCleared>>,
     mut was_dead: Local<bool>,
     players: Query<(&Body, Ref<Player>)>,
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
-    // When the player dies, zoom out, so that the player can see what happened
-    let dead = death.is_some();
+    // When the player dies or clears the level, zoom out, so that the player can see the 2D view
+    let dead = death.is_some() || cleared.is_some();
     let death_changed = dead != *was_dead;
     *was_dead = dead;
     for (player, added) in &players {
