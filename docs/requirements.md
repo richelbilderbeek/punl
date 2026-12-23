@@ -25,23 +25,23 @@ The requirements of these requirements.
 - [x] R2.1: The game is called 'Punl: a 2D Journey'
 - [x] R2.2: It is a game inspired by the book 'The Planiverse' by A.K. Dewdney
 - [x] R2.3: The website properly attributes the book as its source of inspiration
-- [x] R2.4: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
-- [x] R2.5: The game makes clear what the story is, on the screen at the start of a level:
+- [x] R2.4: The game is a true 2D platform game, which means that there is no hidden
+  third dimension that keeps (e.g. floating) blocks in place
+- [x] R2.5: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
+- [x] R2.6: The game makes clear what the story is, on the screen at the start of a level:
   the player travels over the land of Arde, eastwards,
   from Punizla to Vanizla, on the continent of Ajem Kollosh.
   The levels scroll from left to right: from west to east
-- [x] R2.6: The game can be played online, on the website.
+- [x] R2.7: The game can be played online, on the website.
   A script converts the game to WebAssembly, which Bevy supports.
   The home page of the website has the link 'Play online', right after the description of the game,
   that opens the game on a page of its own, in a new tab. There is no 'Play online' page
-    - [x] R2.6.1: In the online game, every level can be played: the levels of the journey,
+    - [x] R2.7.1: In the online game, every level can be played: the levels of the journey,
       the tutorial level and the levels of the menu screens. As a web browser has no files,
       these levels are part of the game
-- [x] R2.7: The game is a true 2D platform game, which means that there is no hidden
-  third dimension that keeps (e.g. floating) blocks in place
-- [x] R2.8: The cross is spelled 'cross', without a capital, as it is not a name
-- [x] R2.9: A block that holds an item is a crate: it is never called a power-up block
-- [x] R2.10: The game can be played on a regular desktop and a tablet
+- [x] R2.8: The game can be played on a regular desktop and a tablet
+- [x] R2.9: The cross is spelled 'cross', without a capital, as it is not a name
+- [x] R2.10: A block that holds an item is a crate: it is never called a power-up block
 - [x] R2.11: In English text, the names of species are written with a capital at each word,
   e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur' and 'Bar Prala'. Filenames stay in lowercase.
   The nsana are written in lowercase, as humans write 'human'
@@ -143,31 +143,31 @@ Developer mode is for the developers of the game, to test it.
 
 [![player_1](sprites/player_1.svg){ width="48" }](sprites/player_1.svg) [![player_2](sprites/player_2.svg){ width="48" }](sprites/player_2.svg)
 
-- [x] R8.1: The game is zoomed in so that the player fills half of the screen's height
-- [x] R8.2: The player is always in the center of the screen, and can move left and right
-- [x] R8.3: At the start of a level there is an invisible wall, so that neither the player nor enemies
+- [x] R8.1: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
+  2 arms at each side
+- [x] R8.2: The game is zoomed in so that the player fills half of the screen's height
+- [x] R8.3: The player is always in the center of the screen, and can move left and right
+- [x] R8.4: At the start of a level there is an invisible wall, so that neither the player nor enemies
   can fall off the level at its left side
-- [x] R8.4: The outline of the player looks like the continuous track of a tank,
+- [x] R8.5: The outline of the player looks like the continuous track of a tank,
   with long parts of alternating colors. When the player moves to the right,
   the track rotates clockwise; to the left, counter-clockwise,
   so that the player seems to drive itself. When the player moves 10 pixels to the right,
   its outline moves 10 pixels clockwise
-- [x] R8.5: A player starts with 3 lives
-- [x] R8.6: When the player touches a cross, the player gets thick skin, with a 1 second sound effect:
+- [x] R8.6: The player sprite never overlaps with an enemy sprite: the player bounces off an enemy.
+  The only exception is when an enemy stabs the player with a spike
+- [x] R8.7: The player can push a walker enemy, by walking against a side of it without a spike.
+  This way, the player can push a walker enemy into a lower area. A walker enemy that falls into lava dies
+- [x] R8.8: A player starts with 3 lives
+- [x] R8.9: When the player touches an extra life, the player gets one more life, with a sound
+- [x] R8.10: When the player touches a cross, the player gets thick skin, with a 1 second sound effect:
   its sprite keeps the same size, but its outline is twice as thick.
   A player can only get thick skin once
-- [x] R8.7: When a player with thick skin is hit, the player loses its thick skin
+- [x] R8.11: When a player with thick skin is hit, the player loses its thick skin
   and is invincible for 5 seconds, with a 1 second sound effect.
   The player sprite flickers while invincible
-- [x] R8.8: When the player touches an extra life, the player gets one more life, with a sound
-- [x] R8.9: The player sprite never overlaps with an enemy sprite: the player bounces off an enemy.
-  The only exception is when an enemy stabs the player with a spike
-- [x] R8.10: The player can push a walker enemy, by walking against a side of it without a spike.
-  This way, the player can push a walker enemy into a lower area. A walker enemy that falls into lava dies
-- [x] R8.11: When a player finishes a level with thick skin, the player starts the next level
+- [x] R8.12: When a player finishes a level with thick skin, the player starts the next level
   with thick skin too
-- [x] R8.12: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
-  2 arms at each side
 
 ## 9. Blocks
 
@@ -247,21 +247,21 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 - [x] R10.1: Power-ups are never shown on-screen.
   There are three types of power-ups: crosses, flashbangs and extra lives
+- [x] R10.2: There are three power-ups: the cross, the flashbang and the extra life
 
 ### The cross
 
 [![cross](sprites/cross.svg){ width="48" }](sprites/cross.svg)
 
-- [x] R10.2: Like the player, the cross is colored in alternating reds. The cross does not move
-- [x] R10.3: The cross, [`cross.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/cross.svg), is the outline of a cross:
+- [x] R10.3: Like the player, the cross is colored in alternating reds. The cross does not move
+- [x] R10.4: The cross, [`cross.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/cross.svg), is the outline of a cross:
   a vertical and a horizontal bar that cross in the middle, of the same size as a block
 
 ### Extra life
 
 [![extra_life](sprites/extra_life.svg){ width="48" }](sprites/extra_life.svg)
 
-- [x] R10.4: The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary
-- [x] R10.5: There are three power-ups: the cross, the flashbang and the extra life
+- [x] R10.5: The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary
 
 ### Flashbang
 

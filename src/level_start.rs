@@ -566,7 +566,7 @@ mod tests {
         assert!(colors.len() > 2);
     }
 
-    /// Tests R2.5: The game makes clear what the story is, on the screen at the start of a level:
+    /// Tests R2.6: The game makes clear what the story is, on the screen at the start of a level:
     /// the player travels over the land of Arde, eastwards, from Punizla to Vanizla
     #[test]
     fn the_journey_goes_eastwards_from_punizla_to_vanizla() {

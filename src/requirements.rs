@@ -194,7 +194,7 @@ mod tests {
         }
     }
 
-    /// Tests R2.6: The game can be played online, on the website
+    /// Tests R2.7: The game can be played online, on the website
     #[test]
     fn the_game_is_built_for_the_website() {
         assert!(read("scripts/build_web.sh").contains("wasm32"));
@@ -1016,7 +1016,7 @@ mod tests {
         texts
     }
 
-    /// Tests R2.8: The cross is spelled 'cross', without a capital, as it is not a name
+    /// Tests R2.9: The cross is spelled 'cross', without a capital, as it is not a name
     #[test]
     fn the_cross_is_spelled_without_a_capital() {
         for (name, text) in prose() {
@@ -1037,7 +1037,7 @@ mod tests {
         }
     }
 
-    /// Tests R2.9: A block that holds an item is a crate: it is never called a power-up block
+    /// Tests R2.10: A block that holds an item is a crate: it is never called a power-up block
     #[test]
     fn a_block_with_an_item_is_a_crate() {
         let requirements = read("docs/requirements.md");
@@ -1045,7 +1045,7 @@ mod tests {
             let text = text.replace("it is never called a power-up block", "");
             assert!(!text.to_lowercase().contains("power-up block"), "{name}");
         }
-        assert!(requirements.contains("R2.9"));
+        assert!(requirements.contains("R2.10"));
         assert!(
             !crate::level::Tile::ALL
                 .iter()
@@ -1128,7 +1128,7 @@ mod tests {
         assert!(rules.contains("Requests to hurry up are pointed to this rule in a friendly way"));
     }
 
-    /// Tests R2.10: The game can be played on a regular desktop and a tablet
+    /// Tests R2.8: The game can be played on a regular desktop and a tablet
     #[test]
     fn the_game_can_be_played_on_a_desktop_and_a_tablet() {
         // On a desktop with the keyboard, on a tablet with the control keys on the screen

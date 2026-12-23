@@ -1945,7 +1945,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R10.2: Like the player, the cross is colored in alternating reds. The cross does not move
+    /// Tests R10.3: Like the player, the cross is colored in alternating reds. The cross does not move
     #[test]
     fn a_cross_does_not_move() {
         let mut app = play(&small_level());
@@ -1966,7 +1966,7 @@ mod tests {
         assert!(reds.len() >= 2);
     }
 
-    /// Helps to test R8.6: When the player touches a cross, the player gets thick skin, with a 1 second sound effect
+    /// Helps to test R8.10: When the player touches a cross, the player gets thick skin, with a 1 second sound effect
     #[test]
     fn a_player_gets_thick_skin_only_once() {
         let mut app = play(&small_level());
@@ -2293,7 +2293,7 @@ mod tests {
         app.world_mut().flush();
     }
 
-    /// Tests R10.4: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
+    /// Tests R10.5: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
     #[test]
     fn an_extra_life_is_stationary() {
         let mut app = play(&small_level());
@@ -2310,7 +2310,7 @@ mod tests {
         }
     }
 
-    /// Tests R8.8: When the player touches an extra life, the player gets one more life, with a sound
+    /// Tests R8.9: When the player touches an extra life, the player gets one more life, with a sound
     #[test]
     fn touching_an_extra_life_gives_one_more_life() {
         let mut app = play(&small_level());
@@ -2351,7 +2351,7 @@ mod tests {
         assert_eq!(parents, vec![root, root, root]);
     }
 
-    /// Tests R8.6: When the player touches a cross, the player gets thick skin:
+    /// Tests R8.10: When the player touches a cross, the player gets thick skin:
     /// its sprite keeps the same size, but its outline is twice as thick
     #[test]
     fn touching_a_cross_gives_the_player_thick_skin() {
@@ -2393,7 +2393,7 @@ mod tests {
         release(app, key);
     }
 
-    /// Helps to test R8.4: The outline of the player looks like the continuous track of a tank
+    /// Helps to test R8.5: The outline of the player looks like the continuous track of a tank
     #[test]
     fn track_turns_clockwise_when_moving_right() {
         let mut app = play(&small_level());
@@ -2401,7 +2401,7 @@ mod tests {
         assert!(track(&mut app).distance > 0.0);
     }
 
-    /// Tests R8.4: The outline of the player looks like the continuous track of a tank,
+    /// Tests R8.5: The outline of the player looks like the continuous track of a tank,
     #[test]
     fn track_moves_as_far_as_the_player() {
         let mut app = play(&small_level());
@@ -2411,7 +2411,7 @@ mod tests {
         assert!((track(&mut app).distance - moved).abs() < 0.001);
     }
 
-    /// Helps to test R8.4: The outline of the player looks like the continuous track of a tank
+    /// Helps to test R8.5: The outline of the player looks like the continuous track of a tank
     #[test]
     fn track_turns_counter_clockwise_when_moving_left() {
         let mut app = play(&small_level());
@@ -2573,7 +2573,7 @@ mod tests {
         assert_eq!(count::<FlashbangDisplay>(&mut app), 0);
     }
 
-    /// Tests R8.11: When a player finishes a level with thick skin, the player starts the next level
+    /// Tests R8.12: When a player finishes a level with thick skin, the player starts the next level
     /// with thick skin too
     #[test]
     fn thick_skin_stays_into_the_next_level() {
@@ -2601,7 +2601,7 @@ mod tests {
         assert!(!players.thick_skin[players.current]);
     }
 
-    /// Tests R8.10: The player can push a walker enemy, by walking against a side of it without
+    /// Tests R8.7: The player can push a walker enemy, by walking against a side of it without
     /// a spike. This way, the player can push a walker enemy into a lower area.
     /// A walker enemy that falls into lava dies
     #[test]
@@ -2647,7 +2647,7 @@ mod tests {
         assert!(!player_body(&mut app).overlaps(&walker));
     }
 
-    /// Tests R8.3: At the start of a level there is an invisible wall, so that neither the player
+    /// Tests R8.4: At the start of a level there is an invisible wall, so that neither the player
     /// nor enemies can fall off the level at its left side
     #[test]
     fn the_player_cannot_walk_off_the_left_side_of_the_level() {
@@ -2683,7 +2683,7 @@ mod tests {
         assert!(turned);
     }
 
-    /// Tests R8.2: The player is always in the center of the screen, and can move left and right
+    /// Tests R8.3: The player is always in the center of the screen, and can move left and right
     #[test]
     fn player_is_always_in_the_center_of_the_screen() {
         let mut app = play(&small_level());
@@ -2723,7 +2723,7 @@ mod tests {
         assert!(app.world().get_resource::<LevelCleared>().is_some());
     }
 
-    /// Helps to test R2.4: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
+    /// Helps to test R2.5: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
     #[test]
     fn player_2_is_drawn_as_drabk() {
         let mut app = play(&small_level());
@@ -2780,7 +2780,7 @@ mod tests {
         assert!(main_camera_zoom(&mut app) > start);
     }
 
-    /// Tests R8.1: The game is zoomed in so that the player fills half of the screen's height
+    /// Tests R8.2: The game is zoomed in so that the player fills half of the screen's height
     #[test]
     fn player_fills_half_of_the_screen_height() {
         let mut app = play(&small_level());
@@ -2788,7 +2788,7 @@ mod tests {
         assert!((player_body(&mut app).size.y / visible_height - 0.5).abs() < 0.001);
     }
 
-    /// Tests R8.12: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
+    /// Tests R8.1: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
     /// 2 arms at each side
     #[test]
     fn a_player_is_one_block_wide_and_two_blocks_high() {
@@ -3008,7 +3008,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R8.7: When a player with thick skin is hit, the player loses its thick skin
+    /// Tests R8.11: When a player with thick skin is hit, the player loses its thick skin
     #[test]
     fn hit_player_with_thick_skin_loses_it_and_is_invincible() {
         let mut app = hit_big_player();

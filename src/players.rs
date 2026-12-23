@@ -117,7 +117,7 @@ mod tests {
         assert_eq!(level_name(32), "32");
     }
 
-    /// Tests R8.5: A player starts with 3 lives
+    /// Tests R8.8: A player starts with 3 lives
     #[test]
     fn players_start_with_3_lives_at_level_1() {
         let players = Players::new(2);

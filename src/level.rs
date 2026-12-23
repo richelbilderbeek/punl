@@ -996,7 +996,7 @@ mod tests {
         assert_eq!(floating_blocks(level), [] as [(i32, i32); 0], "{name}");
     }
 
-    /// Tests R2.7: The game is a true 2D platform game, which means that there is no hidden
+    /// Tests R2.4: The game is a true 2D platform game, which means that there is no hidden
     /// third dimension that keeps (e.g. floating) blocks in place
     #[test]
     fn there_is_no_hidden_third_dimension() {
@@ -1713,7 +1713,7 @@ mod tests {
         );
     }
 
-    /// Tests R2.6.1: In the online game, every level can be played: the levels of the journey,
+    /// Tests R2.7.1: In the online game, every level can be played: the levels of the journey,
     /// the tutorial level and the levels of the menu screens. As a web browser has no files,
     /// these levels are part of the game
     #[test]

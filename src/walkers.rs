@@ -537,7 +537,7 @@ mod tests {
         );
     }
 
-    /// Tests R8.9: The player sprite never overlaps with an enemy sprite:
+    /// Tests R8.6: The player sprite never overlaps with an enemy sprite:
     /// the player bounces off an enemy. The only exception is when an enemy stabs the player with a spike
     #[test]
     fn the_player_bounces_off_an_enemy() {

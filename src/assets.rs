@@ -478,7 +478,7 @@ mod tests {
         assert!(a >= Tile::ALL.len() - 1);
     }
 
-    /// Tests R10.5: There are three power-ups: the cross, the flashbang and the extra life
+    /// Tests R10.2: There are three power-ups: the cross, the flashbang and the extra life
     #[test]
     fn there_are_three_power_ups() {
         for path in [
@@ -737,7 +737,7 @@ mod tests {
         );
     }
 
-    /// Tests R2.4: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
+    /// Tests R2.5: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
     #[test]
     fn player_2_drabk_is_green_and_player_1_yendred_is_red() {
         let colors = |path: &str| -> Vec<Srgba> {
@@ -841,7 +841,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.3: The cross is the outline of a cross:
+    /// Tests R10.4: The cross is the outline of a cross:
     /// a vertical and a horizontal bar that cross in the middle
     #[test]
     fn the_cross_is_two_bars_that_cross_in_the_middle() {
@@ -867,7 +867,7 @@ mod tests {
         assert!(width(-0.15, 0.15) > 0.8);
     }
 
-    /// Helps to test R8.4: The outline of the player looks like the continuous track of a tank
+    /// Helps to test R8.5: The outline of the player looks like the continuous track of a tank
     #[test]
     fn the_players_and_the_cross_have_a_moving_outline() {
         for name in ["player_1", "player_2", "cross"] {
