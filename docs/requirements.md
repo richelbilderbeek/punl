@@ -449,13 +449,15 @@ Table 1: which enemies are introduced at which level
 - [x] R11.18: Besides the players, there are other nsana in the game: neutral mobs,
   that have the same outline as the player, as the player is an nsana too, but in blues.
   Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5.
-  An nsana walks to the west, and stands still where it cannot walk on
+  An nsana starts walking to the west
     - [x] R11.18.1: When the player meets an nsana, they pass each other following the rules
       of nsana culture, as in Punizla in the book: the one traveling east walks over the one
       traveling west, who lies down. When the player walks east into an nsana, the nsana lies down,
       two blocks wide and one block high, and the player walks over it.
       When the player has passed, the nsana stands up again.
       When the player walks west into an nsana, nothing happens: the player cannot walk through it
+    - [ ] R11.18.2: nsana walk forward until they reach an obstacle or the edge of a pit,
+      after which they turn around
 
 ## 12. Screens
 

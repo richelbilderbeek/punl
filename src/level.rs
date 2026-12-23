@@ -1617,7 +1617,7 @@ mod tests {
     /// Tests R11.18: Besides the players, there are other nsana in the game: neutral mobs,
     /// that have the same outline as the player, as the player is an nsana too, but in blues.
     /// Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5.
-    /// An nsana walks to the west, and stands still where it cannot walk on
+    /// An nsana starts walking to the west
     #[test]
     fn every_level_has_nsana() {
         // In blues

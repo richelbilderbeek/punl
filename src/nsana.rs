@@ -189,8 +189,10 @@ mod tests {
         );
     }
 
+    /// Tests R11.18.2: nsana walk forward until they reach an obstacle or the edge of a pit,
+    /// after which they turn around
     #[test]
-    fn an_nsana_walks_to_the_west_and_stands_still_at_the_end() {
+    fn an_nsana_turns_around_at_an_obstacle_or_the_edge_of_a_pit() {
         let mut app = play_with_an_nsana();
         let (_, start) = nsana(&mut app);
         assert_eq!(start.size, PLAYER_SIZE);
@@ -200,14 +202,36 @@ mod tests {
             app.update();
         }
         assert!(nsana(&mut app).1.position.x < start.position.x);
-        // At the invisible wall at the left of the level, it stands still
+        // At the invisible wall at the left of the level, it turns around, and walks east
+        let mut leftmost = f32::INFINITY;
         for _ in 0..1000 {
             walk(&mut app, 30.0, 0.0);
             app.update();
+            leftmost = leftmost.min(nsana(&mut app).1.position.x);
         }
         let (_, end) = nsana(&mut app);
-        assert!((end.position.x - end.size.x / 2.0).abs() < 1.0);
+        assert!((leftmost - end.size.x / 2.0).abs() < 2.0, "{leftmost}");
+        assert!(end.position.x > leftmost + TILE_SIZE);
         assert!(!died(&app));
+        // At the edge of a pit, it turns around too
+        let mut level = flat_level();
+        level.set_tile(10, 12, Tile::Nsana);
+        for row in 13..level.height() {
+            level.set_tile(6, row, Tile::Empty);
+        }
+        let mut app = test_app();
+        let path = temp_level_path("nsana_and_pit");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        let mut leftmost = f32::INFINITY;
+        for _ in 0..1000 {
+            walk(&mut app, 30.0, 0.0);
+            app.update();
+            leftmost = leftmost.min(nsana(&mut app).1.position.x);
+        }
+        assert!(leftmost > 7.0 * TILE_SIZE - 1.0, "{leftmost}");
+        assert!(nsana(&mut app).1.position.x > leftmost + TILE_SIZE);
     }
 
     /// Tests R11.18.1: When the player meets an nsana, they pass each other following the rules
