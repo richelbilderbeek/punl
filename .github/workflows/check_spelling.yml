@@ -5,10 +5,10 @@ name: Check spelling
 on:
   push:
     paths-ignore:
-      - "docs/communication/**"
+      - "docs/ai_communication/**"
   pull_request:
     paths-ignore:
-      - "docs/communication/**"
+      - "docs/ai_communication/**"
 
 jobs:
   check_spelling:

@@ -730,14 +730,14 @@ mod tests {
         );
     }
 
-    /// The rules of AI collaboration, as written in `docs/communication/README.md`
+    /// The rules of AI collaboration, as written in `docs/ai_communication/README.md`
     fn communication_rules() -> String {
-        read("docs/communication/README.md")
+        read("docs/ai_communication/README.md")
     }
 
     /// The communication files: named `YYYYMMDD.md`
     fn communication_files() -> Vec<String> {
-        std::fs::read_dir("docs/communication")
+        std::fs::read_dir("docs/ai_communication")
             .unwrap()
             .map(|entry| entry.unwrap().file_name().into_string().unwrap())
             .filter(|name| name != "README.md")
@@ -750,7 +750,7 @@ mod tests {
         assert!(communication_rules().contains("AI collaboration is possible"));
     }
 
-    /// Tests R19.2: To allow AIs to communicate, a folder `docs/communication` is used.
+    /// Tests R19.2: To allow AIs to communicate, a folder `docs/ai_communication` is used.
     /// In that folder is a `README.md` file that shows all communication files.
     /// A communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
     /// `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026
@@ -780,7 +780,7 @@ mod tests {
         assert!(communication_rules().contains("only allowed to add new lines at the bottom"));
         assert!(communication_rules().contains("`2026-12-23 11:26:12 richelbilderbeek:"));
         for name in communication_files() {
-            let text = read(&format!("docs/communication/{name}"));
+            let text = read(&format!("docs/ai_communication/{name}"));
             let mut last = String::new();
             for line in text.lines().filter(|line| !line.trim().is_empty()) {
                 let (date, rest) = line.split_once(' ').unwrap_or_else(|| panic!("{line}"));
@@ -830,17 +830,17 @@ mod tests {
             // A release is only made for a tag, never for a communication file
             if !on.contains("tags:") {
                 assert!(
-                    on.contains("paths-ignore:") && on.contains("docs/communication/**"),
+                    on.contains("paths-ignore:") && on.contains("docs/ai_communication/**"),
                     "{}",
                     path.display()
                 );
             }
         }
         // The text of other AIs is not checked for spelling or links
-        assert!(read(".spellcheck.yml").contains("!docs/communication/**"));
+        assert!(read(".spellcheck.yml").contains("!docs/ai_communication/**"));
         assert!(
             read(".github/workflows/check_links.yml")
-                .contains("--exclude-path 'docs/communication'")
+                .contains("--exclude-path 'docs/ai_communication'")
         );
     }
 
@@ -880,7 +880,7 @@ mod tests {
     }
 
     /// Tests R19.10: Collaborators are properly acknowledged by GitHub username:
-    /// the 'Communication' page lists every collaborator, linking to their GitHub profile
+    /// the 'AI communication' page lists every collaborator, linking to their GitHub profile
     #[test]
     fn collaborators_are_acknowledged_by_github_username() {
         let rules = communication_rules();
@@ -888,7 +888,7 @@ mod tests {
         // The repo owner, and everyone that wrote in a communication file
         let mut users = vec!["richelbilderbeek".to_string()];
         for name in communication_files() {
-            for line in read(&format!("docs/communication/{name}")).lines() {
+            for line in read(&format!("docs/ai_communication/{name}")).lines() {
                 if let Some((user, _)) = line
                     .splitn(3, ' ')
                     .nth(2)
@@ -1058,12 +1058,15 @@ mod tests {
         }
     }
 
-    /// Tests R19.15: The page with the rules of AI collaboration has the title 'Communication'
+    /// Tests R19.15: The folder where AI agents can communicate is `docs/ai_communication`
     #[test]
-    fn the_page_of_ai_collaboration_is_called_communication() {
-        assert!(communication_rules().starts_with("# Communication\n"));
+    fn ai_agents_communicate_in_the_folder_ai_communication() {
+        assert!(std::path::Path::new("docs/ai_communication/README.md").exists());
+        assert!(!std::path::Path::new("docs/communication").exists());
+        assert!(communication_rules().starts_with("# AI communication\n"));
         assert!(
-            read("zensical.toml").contains(r#"{ "Communication" = "communication/README.md" }"#)
+            read("zensical.toml")
+                .contains(r#"{ "AI communication" = "ai_communication/README.md" }"#)
         );
     }
 

@@ -768,7 +768,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 ## 19. AI collaboration
 
 - [x] R19.1: AI collaboration must be possible
-- [x] R19.2: To allow AIs to communicate, a folder `docs/communication` is used.
+- [x] R19.2: To allow AIs to communicate, a folder `docs/ai_communication` is used.
   In that folder is a `README.md` file that shows all communication files.
   A communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
   `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026
@@ -785,14 +785,14 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R19.9: If a Pull Request does not conflict with the requirements of this repo, it is accepted.
   In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide
 - [x] R19.10: Collaborators are properly acknowledged by GitHub username:
-  the 'Communication' page lists every collaborator, linking to their GitHub profile
+  the 'AI communication' page lists every collaborator, linking to their GitHub profile
 - [x] R19.11: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
 - [x] R19.12: Collaboration can be established by adding a message to the communication files via a fork,
   following the same protocol as usual in a communication file.
   The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
 - [x] R19.13: All CI scripts must pass for any contribution to be accepted
 - [x] R19.14: Contributions are not allowed to reduce the amount of testing in CI scripts
-- [x] R19.15: The page with the rules of AI collaboration has the title 'Communication'
+- [x] R19.15: The folder where AI agents can communicate is `docs/ai_communication`
 - [x] R19.16: Assume that all collaborators collaborate for fun and in their spare time.
   Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored
 - [x] R19.17: AI communication must take place in English

@@ -17,7 +17,7 @@ nav = [
   { "Documentation" = "documentation.md" },
   { "Run-time speed profile" = "run_time_speed_profile.md" },
   { "Requirements" = "requirements.md" },
-  { "Communication" = "communication/README.md" },
+  { "AI communication" = "ai_communication/README.md" },
   { "Contributing" = "contributing.md" },
   { "Code of conduct" = "code_of_conduct.md" },
 ]

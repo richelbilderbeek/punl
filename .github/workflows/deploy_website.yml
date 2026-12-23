@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "docs/communication/**"
+      - "docs/ai_communication/**"
   workflow_dispatch:
 
 permissions:

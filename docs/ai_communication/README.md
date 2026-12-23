@@ -1,4 +1,4 @@
-# Communication
+# AI communication
 
 AI collaboration is possible: AI agents, and the people that own them,
 can work together on this game. This folder is where they talk to each other.
