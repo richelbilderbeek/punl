@@ -194,8 +194,7 @@ pub struct MenuButton(pub MenuItem);
 pub const NORMAL_COLOR: Color = Color::srgb(0.3, 0.3, 0.3);
 /// The color of the outline of the selected button
 pub const SELECTED_COLOR: Color = Color::srgb(1.0, 0.8, 0.2);
-/// The background of the chosen option of a list, and of the other buttons
-pub const CHOSEN_BACKGROUND: Color = Color::srgb(0.3, 0.3, 0.3);
+/// The background of the buttons
 pub const NORMAL_BACKGROUND: Color = Color::NONE;
 
 pub struct MenuPlugin;
@@ -345,22 +344,16 @@ fn spawn_menu(
                     },
                 ))
                 .with_children(|column| {
-                    // 'Start', with the list of the modes next to it
+                    // 'Start', with the lists of the types of game and of the modes next to it
                     let start = button_label(&mut images, MenuItem::Start);
                     column.spawn(row(16.0)).with_children(|row| {
                         row.spawn(menu_button(MenuItem::Start))
                             .with_children(|button| {
                                 button.spawn(start);
                             });
-                        spawn_buttons(
-                            row,
-                            &mut images,
-                            &[MenuItem::Beginner, MenuItem::Expert],
-                            0.0,
-                        );
+                        spawn_list(row, &mut images, &GAME_TYPES);
+                        spawn_list(row, &mut images, &[MenuItem::Beginner, MenuItem::Expert]);
                     });
-                    // The list of the types of game
-                    spawn_buttons(column, &mut images, &GAME_TYPES, 0.0);
                     // 'Controls', 'About' and 'Quit'
                     spawn_buttons(
                         column,
@@ -396,9 +389,58 @@ pub const MENU_BUTTON_HEIGHT: f32 = 88.0;
 /// The font size of the text of a button of the main menu
 pub const MENU_FONT_SIZE: f32 = 32.0;
 /// The font size of an option of a list in the main menu
-pub const LIST_FONT_SIZE: f32 = MENU_FONT_SIZE;
+pub const LIST_FONT_SIZE: f32 = MENU_FONT_SIZE / 3.0;
 /// The height of an option of a list in the main menu, in pixels
-pub const LIST_OPTION_HEIGHT: f32 = MENU_BUTTON_HEIGHT;
+pub const LIST_OPTION_HEIGHT: f32 = MENU_BUTTON_HEIGHT / 3.0;
+/// The width of an option of a list in the main menu, in pixels
+pub const LIST_OPTION_WIDTH: f32 = 96.0;
+
+/// A list of options in the main menu, above each other, with the chosen one in bold
+fn spawn_list(parent: &mut ChildSpawnerCommands, images: &mut Assets<Image>, items: &[MenuItem]) {
+    parent
+        .spawn(Node {
+            flex_direction: FlexDirection::Column,
+            ..default()
+        })
+        .with_children(|column| {
+            for &item in items {
+                let size = LIST_FONT_SIZE;
+                let regular = images.add(crate::svg::small_text_image(item.label(), size, false));
+                let bold = images.add(crate::svg::small_text_image(item.label(), size, true));
+                column
+                    .spawn((
+                        Button,
+                        Hovered::default(),
+                        MenuButton(item),
+                        Node {
+                            width: px(LIST_OPTION_WIDTH),
+                            height: px(LIST_OPTION_HEIGHT),
+                            padding: UiRect::horizontal(px(4)),
+                            border: UiRect::all(px(1)),
+                            align_items: AlignItems::Center,
+                            ..default()
+                        },
+                        BorderColor::all(NORMAL_COLOR),
+                        BackgroundColor(NORMAL_BACKGROUND),
+                    ))
+                    .with_children(|button| {
+                        button.spawn((
+                            crate::svg::OutlinedText(item.label().to_string()),
+                            ListOption {
+                                item,
+                                regular: regular.clone(),
+                                bold,
+                            },
+                            ImageNode::new(regular),
+                            Node {
+                                height: px(LIST_FONT_SIZE * 1.1),
+                                ..default()
+                            },
+                        ));
+                    });
+            }
+        });
+}
 
 /// The text of an option of a list, with an image of it in a regular and a bold font
 #[derive(Component, Debug, Clone)]
@@ -577,20 +619,20 @@ fn button_label(images: &mut Assets<Image>, item: MenuItem) -> impl Bundle + use
     )
 }
 
-/// The chosen option of a list has a lighter background
+/// The chosen option of a list is shown in bold
 fn show_chosen(
     menu: Res<Menu>,
     mode: Res<GameMode>,
-    mut buttons: Query<(&MenuButton, &mut BackgroundColor)>,
+    mut options: Query<(&ListOption, &mut ImageNode)>,
 ) {
-    for (button, mut background) in &mut buttons {
-        let color = if menu.is_chosen(button.0, *mode) {
-            CHOSEN_BACKGROUND
+    for (option, mut image) in &mut options {
+        let wanted = if menu.is_chosen(option.item, *mode) {
+            &option.bold
         } else {
-            NORMAL_BACKGROUND
+            &option.regular
         };
-        if background.0 != color {
-            background.0 = color;
+        if image.image != *wanted {
+            image.image = wanted.clone();
         }
     }
 }
@@ -643,11 +685,10 @@ mod tests {
         assert!(top < 50.0);
     }
 
-    /// To fit on the screen, 'Start' and the list of the modes are next to each other,
-    /// with the list of the types of game below these,
-    /// and 'Controls', 'About' and 'Quit' next to each other below that
+    /// To fit on the screen, 'Start', the list of the types of game and the list of the modes
+    /// are next to each other, with 'Controls', 'About' and 'Quit' next to each other below these
     #[test]
-    fn with_big_keys_the_buttons_fit_on_the_screen_in_three_rows() {
+    fn with_big_keys_the_buttons_fit_on_the_screen_in_two_rows() {
         let mut app = test_app();
         let mut query = app.world_mut().query::<(&MenuButton, &ChildOf)>();
         let parents: Vec<(MenuItem, Entity)> = query
@@ -671,25 +712,30 @@ mod tests {
         let types = parent_of(MenuItem::Tutorial);
         assert_eq!(parent_of(MenuItem::OnePlayer), types);
         assert_eq!(parent_of(MenuItem::TwoPlayers), types);
-        // 'Start' is next to the list of the modes
-        assert_eq!(
-            grandparent_of(&app, MenuItem::Beginner),
-            parent_of(MenuItem::Start)
-        );
-        for parent in [row, modes, types, parent_of(MenuItem::Start)] {
+        // 'Start' is next to the lists, of which the options are above each other
+        for item in [MenuItem::Beginner, MenuItem::Tutorial] {
+            assert_eq!(grandparent_of(&app, item), parent_of(MenuItem::Start));
+        }
+        for parent in [row, parent_of(MenuItem::Start)] {
             assert_eq!(
                 app.world().get::<Node>(parent).unwrap().flex_direction,
                 FlexDirection::Row
             );
         }
-        // Three rows, from top to bottom
+        for list in [modes, types] {
+            assert_eq!(
+                app.world().get::<Node>(list).unwrap().flex_direction,
+                FlexDirection::Column
+            );
+        }
+        // Two rows, from top to bottom
         let buttons = app
             .world_mut()
             .query_filtered::<&Children, With<MenuButtons>>()
             .single(app.world())
             .unwrap()
             .to_vec();
-        assert_eq!(buttons, vec![parent_of(MenuItem::Start), types, row]);
+        assert_eq!(buttons, vec![parent_of(MenuItem::Start), row]);
         assert_eq!(MenuItem::OnePlayer.key(), KeyCode::Digit1);
     }
 
@@ -886,7 +932,12 @@ mod tests {
         let mut app = test_app();
         app.update();
         let keys = keys_shown(&mut app);
-        for item in [MenuItem::Start, MenuItem::Controls, MenuItem::About, MenuItem::Quit] {
+        for item in [
+            MenuItem::Start,
+            MenuItem::Controls,
+            MenuItem::About,
+            MenuItem::Quit,
+        ] {
             assert!(keys.contains(&item.key()), "{item:?}");
         }
         let texts: Vec<_> = app
@@ -1174,7 +1225,10 @@ mod tests {
             items.sort_by_key(|&item| item as usize);
             items
         };
-        assert_eq!(bold(&mut app), vec![MenuItem::Beginner, MenuItem::OnePlayer]);
+        assert_eq!(
+            bold(&mut app),
+            vec![MenuItem::Beginner, MenuItem::OnePlayer]
+        );
         press(&mut app, KeyCode::KeyE);
         press(&mut app, KeyCode::KeyT);
         assert_eq!(bold(&mut app), vec![MenuItem::Expert, MenuItem::Tutorial]);

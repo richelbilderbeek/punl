@@ -465,7 +465,7 @@ The rules for all screens, then the rules for each screen.
 
 - [x] R12.2: The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'),
   a list of the modes ('Beginner' and 'Expert'), 'Controls', 'About' and 'Quit'
-- [ ] R12.3: In the main menu, the first letter of every button is an image of its key,
+- [x] R12.3: In the main menu, the first letter of every button is an image of its key,
   such as the 'S' key for 'Start' and the 'Q' key for 'Quit'.
   These images of keys are twice as big as elsewhere.
   To fit on the screen, 'Start', the list of the types of game and the list of the modes
@@ -477,7 +477,7 @@ The rules for all screens, then the rules for each screen.
     - [x] R12.4.1: The list of the modes always shows 'Beginner' and 'Expert',
       of which one is chosen: at the start, 'Beginner'. Pressing 'B' or 'E' chooses that mode.
       Activating an option chooses it. A game is played in the mode that the menu shows
-    - [ ] R12.4.2: The options of a list are above each other, in a font that is readable at small sizes,
+    - [x] R12.4.2: The options of a list are above each other, in a font that is readable at small sizes,
       three times as small as the font of the buttons, so that the three types of game together
       are as high as one button. The modes use the same font size.
       The chosen option of a list is shown in bold
