@@ -741,3 +741,4 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide
 - [x] R19.10: Collaborators are properly acknowledged by GitHub username:
   the 'AI collaboration' page lists every collaborator, linking to their GitHub profile
+- [ ] R19.11: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning

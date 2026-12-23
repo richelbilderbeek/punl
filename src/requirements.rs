@@ -910,4 +910,10 @@ mod tests {
             );
         }
     }
+
+    /// Tests R19.11: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
+    #[test]
+    fn ai_collaboration_can_be_stopped_at_any_time() {
+        assert!(communication_rules().contains("can be stopped at any time, without warning"));
+    }
 }
