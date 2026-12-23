@@ -255,8 +255,8 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
     - [x] R10.9.1: when a flashbang is triggered, a sound is played and the screen flashes white,
       after which the 2D view is shown
     - [x] R10.9.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
-- [x] R10.10: In Beginner mode, the number of flashbangs of the player is shown
-  at the bottom right of the game screen, as the lives are: their number, an 'x'
+- [ ] R10.10: In Beginner mode, the number of flashbangs of the player is shown
+  at the bottom left of the game screen, above the lives, as the lives are: their number, an 'x'
   and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown
 
 ## 11. Enemies

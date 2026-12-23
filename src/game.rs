@@ -2204,7 +2204,7 @@ mod tests {
     }
 
     /// Tests R10.10: In Beginner mode, the number of flashbangs of the player is shown
-    /// at the bottom right of the game screen, as the lives are: their number, an 'x'
+    /// at the bottom left of the game screen, above the lives, as the lives are: their number, an 'x'
     /// and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown
     #[test]
     fn the_flashbangs_are_shown_at_the_bottom_right_in_beginner_mode() {
@@ -2224,8 +2224,18 @@ mod tests {
             .single(app.world())
             .unwrap()
             .clone();
-        assert_ne!(node.bottom, Val::Auto);
-        assert_ne!(node.right, Val::Auto);
+        let lives = app
+            .world_mut()
+            .query_filtered::<&Node, With<LivesDisplay>>()
+            .single(app.world())
+            .unwrap()
+            .clone();
+        assert_eq!(node.left, lives.left);
+        assert_eq!(node.right, Val::Auto);
+        let (Val::Px(bottom), Val::Px(lives_bottom)) = (node.bottom, lives.bottom) else {
+            panic!("The bottoms are in pixels");
+        };
+        assert!(bottom >= lives_bottom + 32.0);
         // It is updated
         press(&mut app, KeyCode::F6);
         app.update();
