@@ -1015,4 +1015,28 @@ mod tests {
         assert!(!text.contains("++f1++"));
         assert!(!text.to_lowercase().contains("developer mode"));
     }
+
+    /// Tests R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
+    /// and it always links to the underlying script
+    #[test]
+    fn scripts_are_mentioned_in_monospace_with_a_link() {
+        let docs: Vec<_> = std::fs::read_dir("docs")
+            .unwrap()
+            .map(|entry| entry.unwrap().path())
+            .filter(|path| path.extension().is_some_and(|e| e == "md"))
+            .filter(|path| !path.ends_with("documentation.md"))
+            .map(|path| (path.display().to_string(), std::fs::read_to_string(path).unwrap()))
+            .collect();
+        for entry in std::fs::read_dir("scripts").unwrap() {
+            let name = entry.unwrap().file_name().to_string_lossy().to_string();
+            let link = format!(
+                "[`scripts/{name}`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/{name})"
+            );
+            for (path, text) in &docs {
+                let mentions = text.matches(name.as_str()).count();
+                let links = text.matches(link.as_str()).count();
+                assert_eq!(mentions, 2 * links, "{path}: {name}");
+            }
+        }
+    }
 }
