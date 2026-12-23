@@ -251,6 +251,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 - [x] R10.8: A crate with a flashbang creates a flashbang.
   A player in Beginner mode that touches a flashbang gets one more flashbang.
   Each level has 2 crates with a flashbang, of the second kind, in its ground
+    - [ ] R10.8.1: In Expert mode, crates with a flashbang are not opened
 - [x] R10.9: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
   When a flashbang is triggered, the 2D view is shown for 5 seconds,
   after which it fades out gradually, in 5 seconds.

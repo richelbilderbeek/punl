@@ -2089,6 +2089,20 @@ mod tests {
         assert_eq!(tile(&app, 9), Tile::PowerUpBlock);
     }
 
+    /// Tests R10.8.1: In Expert mode, crates with a flashbang are not opened
+    #[test]
+    fn in_expert_mode_a_flashbang_crate_is_not_opened() {
+        use crate::flashbang::GameMode;
+        let tile = |app: &App| app.world().resource::<CurrentLevel>().0.tile(2, 13);
+        let mut app = stand_on(Tile::FlashbangBlockUp);
+        app.insert_resource(GameMode::Expert);
+        press(&mut app, KeyCode::ArrowDown);
+        assert_eq!(tile(&app), Tile::FlashbangBlockUp);
+        app.insert_resource(GameMode::Beginner);
+        press(&mut app, KeyCode::ArrowDown);
+        assert_eq!(tile(&app), Tile::Ground);
+    }
+
     /// Tests R9.2.2: create a cross
     #[test]
     fn a_small_player_bumping_a_power_up_block_makes_a_cross() {
