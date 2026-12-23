@@ -747,7 +747,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'.
   The past ones are the earlier versions of the music and sound effects, from the history of the repository
 - [x] R17.24: The 'How to play' page starts with an interesting image of the game
-  when a flashbang has been triggered, and does not describe developer mode nor its F keys
+  when a flashbang has been triggered, and does not describe developer mode nor its F keys.
+  Its second image is an interesting and current image of the game without a flashbang active
 - [x] R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
   and it always links to the underlying script
 
