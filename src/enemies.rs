@@ -625,20 +625,20 @@ mod tests {
     }
 
     /// Tests R11.14: a `balat_srar` is an animal in a shell that lives at the bottom of the sea,
-    /// as in the book: it lies still on the bottom of the water of a lower area. It looks like a shell,
-    /// one block wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
+    /// as in the book: it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf,
+    /// lying down: two blocks wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
     /// As with nearly everything in a 2D world, the sprites of the player and a `balat_srar` never overlap
     #[test]
     fn a_balat_srar_lies_still_and_is_a_neutral_mob() {
         let mut app = play_with(EnemyKind::BalatSrar);
         let (_, start) = enemy(&mut app);
-        assert_eq!(start.size, Vec2::splat(TILE_SIZE));
+        assert_eq!(start.size, Vec2::new(2.0 * TILE_SIZE, TILE_SIZE));
         for _ in 0..100 {
             app.update();
         }
         assert_eq!(enemy(&mut app).1.position, start.position);
         let svg = std::fs::read_to_string("assets/sprites/balat_srar.svg").unwrap();
-        assert!(svg.contains(r#"width="16" height="16""#));
+        assert!(svg.contains(r#"width="32" height="16""#));
         // Walking into it from the side, and jumping on it: nothing happens, and no overlap
         for (offset, velocity) in [
             (
