@@ -140,10 +140,10 @@ mod tests {
         std::fs::read_to_string(path).unwrap()
     }
 
-    /// Tests R2.1: The game is called 'Super Ardean Brothers'
+    /// Tests R2.1: The game is called 'Punl: a 2D Journey'
     #[test]
-    fn the_game_is_called_super_ardean_brothers() {
-        assert!(read("src/main.rs").contains("\"Super Ardean Brothers\""));
+    fn the_game_is_called_punl() {
+        assert!(read("src/main.rs").contains("\"Punl: a 2D Journey\""));
         assert!(read("Cargo.toml").contains("name = \"super_ardean_brothers\""));
     }
 

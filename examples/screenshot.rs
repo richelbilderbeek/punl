@@ -77,7 +77,8 @@ fn main() {
         // 'level:4:180' is level 4, around column 180, in the 2D view, with an invincible player
         other if other.starts_with("level:") => AppState::Playing,
         "about" => AppState::About,
-        "playing" | "ardean_view" | "walking" | "dying" | "items" | "level_2" => AppState::Playing,
+        "playing" | "ardean_view" | "walking" | "dying" | "items" | "level_2"
+        | "flashbang_fading" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
     };
     // In developer mode only when the F keys are needed, to show the 2D view
@@ -201,6 +202,12 @@ fn take_screenshot(
     }
     if *frame == 10 && target.state != AppState::Menu {
         next_state.set(target.state);
+    }
+    // A flashbang whose 2D view is halfway fading out
+    if name == "flashbang_fading" && *frame == 90 {
+        commands.insert_resource(super_ardean_brothers::flashbang::FlashbangTime(
+            super_ardean_brothers::flashbang::FLASHBANG_FADE_SECONDS / 2.0,
+        ));
     }
     if name == "dying" && *frame == 60 {
         commands.insert_resource(super_ardean_brothers::game::Death::new());

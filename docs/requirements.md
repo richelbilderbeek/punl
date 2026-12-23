@@ -22,7 +22,7 @@ The requirements of these requirements.
 
 ## 2. General
 
-- [x] R2.1: The game is called 'Super Ardean Brothers'
+- [ ] R2.1: The game is called 'Punl: a 2D Journey'
 - [x] R2.2: It is a game inspired by the book 'The Planiverse' by A.K. Dewdney
 - [x] R2.3: The website properly attributes the book as its source of inspiration
 - [x] R2.4: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)

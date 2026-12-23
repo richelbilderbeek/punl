@@ -156,7 +156,11 @@ mod tests {
         for entry in std::fs::read_dir("assets/music").unwrap() {
             let path = entry.unwrap().path();
             let brightness = brightness(&path);
-            assert!(brightness < 500.0, "{} is too bright: {brightness} Hz", path.display());
+            assert!(
+                brightness < 500.0,
+                "{} is too bright: {brightness} Hz",
+                path.display()
+            );
         }
     }
 
