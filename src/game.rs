@@ -189,9 +189,9 @@ pub fn control_key_place(action: Action) -> Vec2 {
     let (column, row) = match action {
         Action::Up => (1.0, 0.0),
         Action::Left => (0.0, 1.0),
-        Action::Down => (1.0, 1.0),
         Action::Right => (2.0, 1.0),
-        Action::Jump => (0.0, 0.0),
+        // The jump key is on its own, so it is not placed here
+        Action::Down | Action::Jump => (1.0, 1.0),
     };
     Vec2::new(column, row) * CONTROL_KEY_ROOM
 }
