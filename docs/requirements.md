@@ -851,6 +851,19 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   until the player reaches 2.9 AD
 - [x] R20.10: When the player has progressed to 3.2 AD, the main character says
   'Well done! Understanding the Ardean View makes a beginner into an expert', until the player reaches 3.7 AD
+- [ ] R20.11: To introduce the other most important features of the game, the tutorial level also has
+  (1) a crate with a cross in the ground, 4 AD right from the player's starting position,
+  (2) a harmless walker, 5 AD right from the player's starting position, and
+  (3) a pit with lava, 2 blocks wide and 1 block deep, 6 AD right from the player's starting position
+- [ ] R20.12: When the player has progressed to 3.8 AD, the main character says
+  'A crate in the ground! Stand on it and press [Down] to open it', with the symbol of the down key,
+  until the player reaches 4.4 AD
+- [ ] R20.13: When the player has progressed to 4.5 AD, the main character says
+  'A walker: harmless, without spikes. Jump on it to defeat it', until the player reaches 5.4 AD
+- [ ] R20.14: When the player has progressed to 5.6 AD, the main character says
+  'Lava! It is deadly: jump over it', until the player reaches 6.3 AD
+- [ ] R20.15: When the player has progressed to 14 AD, the main character says
+  'Touch the white finish blocks to end the tutorial'
 
 ## 21. Game
 

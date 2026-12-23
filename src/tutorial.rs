@@ -566,4 +566,75 @@ mod tests {
         ];
         assert_eq!(balloon_lines(short.clone()), vec![short]);
     }
+
+    /// Tests R20.11: To introduce the other most important features of the game, the tutorial level also has
+    /// (1) a crate with a cross in the ground, 4 AD right from the player's starting position,
+    /// (2) a harmless walker, 5 AD right from the player's starting position, and
+    /// (3) a pit with lava, 2 blocks wide and 1 block deep, 6 AD right from the player's starting position
+    #[test]
+    fn the_tutorial_has_a_crate_a_walker_and_lava() {
+        use crate::level::{Level, TILE_SIZE, TUTORIAL_PATH, Tile};
+        let level = Level::load(TUTORIAL_PATH).unwrap();
+        let (start, start_row) = level.find(Tile::PlayerStart)[0];
+        let surface = start_row + 1;
+        let ad = crate::ardean_view::ARDEAN_DISTANCE / TILE_SIZE;
+        let at =
+            |column: usize, distance: f32| ((column - start) as f32 - distance * ad).abs() <= 0.5;
+        let crates = level.find(Tile::PowerUpBlockUp);
+        assert_eq!(crates.len(), 1);
+        assert!(at(crates[0].0, 4.0) && crates[0].1 == surface);
+        let walkers = level.find(Tile::WalkEnemy);
+        assert_eq!(walkers.len(), 1);
+        assert!(at(walkers[0].0, 5.0) && walkers[0].1 + 1 == surface);
+        let lava = level.find(Tile::Lava);
+        assert_eq!(lava.len(), 2);
+        assert!(lava.iter().all(|&(_, row)| row == surface));
+        assert!(at(
+            lava.iter().map(|&(column, _)| column).min().unwrap(),
+            6.0
+        ));
+    }
+
+    /// Tests R20.12: When the player has progressed to 3.8 AD, the main character says
+    /// 'A crate in the ground! Stand on it and press [Down] to open it', with the symbol of the down key,
+    /// until the player reaches 4.4 AD
+    #[test]
+    fn the_main_character_tells_how_to_open_a_crate() {
+        let text =
+            Some("A crate in the ground! Stand on it and press [Down] to open it".to_string());
+        assert_eq!(
+            texts_at(&[3.85, 4.35, 4.45]),
+            vec![text.clone(), text, None]
+        );
+    }
+
+    /// Tests R20.13: When the player has progressed to 4.5 AD, the main character says
+    /// 'A walker: harmless, without spikes. Jump on it to defeat it', until the player reaches 5.4 AD
+    #[test]
+    fn the_main_character_tells_how_to_defeat_a_walker() {
+        let text = Some("A walker: harmless, without spikes. Jump on it to defeat it".to_string());
+        assert_eq!(
+            texts_at(&[4.55, 5.35, 5.45]),
+            vec![text.clone(), text, None]
+        );
+    }
+
+    /// Tests R20.14: When the player has progressed to 5.6 AD, the main character says
+    /// 'Lava! It is deadly: jump over it', until the player reaches 6.3 AD
+    #[test]
+    fn the_main_character_warns_for_lava() {
+        let text = Some("Lava! It is deadly: jump over it".to_string());
+        assert_eq!(
+            texts_at(&[5.65, 6.25, 6.35]),
+            vec![text.clone(), text, None]
+        );
+    }
+
+    /// Tests R20.15: When the player has progressed to 14 AD, the main character says
+    /// 'Touch the white finish blocks to end the tutorial'
+    #[test]
+    fn the_main_character_tells_how_to_end_the_tutorial() {
+        let text = Some("Touch the white finish blocks to end the tutorial".to_string());
+        assert_eq!(texts_at(&[14.05]), vec![text]);
+    }
 }
