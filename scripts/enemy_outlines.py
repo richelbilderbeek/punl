@@ -30,12 +30,12 @@ OUTLINES = {
     "balat_srar": ("#107070", "#30b0b0", 32, 16,
         "M1 7 C7 4 15 4 22 7 Q25 8 27 6 Q28 3.5 30 4 Q31.5 5.5 30.5 8 Q29 11 25 10.5 C20 13 10 15 1 7 Z",
         False),
-    # The plant_enemy: a cactus of one block wide and two blocks high, that extends upwards,
-    # with an arm at each side
+    # The plant_enemy: a cactus of one block wide and two blocks high, on a short stem,
+    # that is mostly spiky
     "plant_enemy": ("#a02040", "#d04060", 16, 32,
-        "M5.5 31 L5.5 21 L4 21 Q2 21 2 19 L2 9 Q2 7 3.5 7 Q5 7 5 9 L5 17 L5.5 17 L5.5 4 "
-        "Q5.5 1 8 1 Q10.5 1 10.5 4 L10.5 19 L11 19 L11 12 Q11 10 12.5 10 Q14 10 14 12 L14 21 "
-        "Q14 23 12 23 L10.5 23 L10.5 31 Z",
+        "M6.5 31 L6.5 25 L1.5 22.5 L5 20 L1.5 16.5 L4.5 14 L1.5 10.5 L4.5 8.5 L2.5 3 "
+        "L6.5 5.5 L8 1 L9.5 5.5 L13.5 3 L11.5 8.5 L14.5 10.5 L11.5 13 L14.5 16.5 "
+        "L11.5 18.5 L14.5 23 L9.5 25 L9.5 31 Z",
         False),
 }
 
