@@ -10,6 +10,7 @@ nav = [
   { "Screenshots" = "screenshots.md" },
   { "FAQ" = "faq.md" },
   { "Arde" = "arde.md" },
+  { "Sound" = "sound.md" },
   { "Editing levels" = "editing_levels.md" },
   { "Sprites" = "sprites.md" },
   { "Development" = "development.md" },

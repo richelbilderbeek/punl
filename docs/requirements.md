@@ -677,7 +677,7 @@ The maps of all levels, from level 1 at the top:
   Plants and animals that are not in the game yet have a sprite too
 - [x] R17.22: The 'Sprites' page has a section 'Unused sprites',
   with a table of the sprites that are not used in the game (yet)
-- [ ] R17.23: The website has a page 'Sound', on which a visitor can play all music and sound effects:
+- [x] R17.23: The website has a page 'Sound', on which a visitor can play all music and sound effects:
   in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'.
   The past ones are the earlier versions of the music and sound effects, from the history of the repository
 
