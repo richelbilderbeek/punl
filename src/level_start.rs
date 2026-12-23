@@ -451,7 +451,7 @@ mod tests {
         app
     }
 
-    /// Tests R12.14.7: if the level introduces new types of enemy, their sprites at the top-right corner
+    /// Tests R12.14.8: if the level introduces new types of enemy, their sprites at the top-right corner
     #[test]
     fn the_new_types_of_enemy_are_shown_at_the_top_right() {
         for (level, sprites) in [

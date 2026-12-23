@@ -494,7 +494,7 @@ The screen while playing: the player in the Ardean View.
       and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest
       of the continent
       The names of the world, the continent and the two cities are shown
-    - [x] R12.14.7: if the level introduces new types of enemy, their sprites at the top-right corner
+    - [x] R12.14.8: if the level introduces new types of enemy, their sprites at the top-right corner
 
 ### Dying
 
