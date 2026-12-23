@@ -928,6 +928,24 @@ mod tests {
         attribute_values(svg, "id")
     }
 
+    /// The tiles of the tileset are in the same order as in `Tile::ALL`,
+    /// so that every tile is drawn with its own image
+    #[test]
+    fn the_tileset_has_the_tiles_in_the_order_of_the_game() {
+        let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
+        let ids: Vec<String> = tile_ids(&tileset)
+            .into_iter()
+            .filter(|id| !id.starts_with("ground_edges_"))
+            .collect();
+        assert_eq!(ids.len(), Tile::ALL.len() - 1);
+        // Some tiles have a name that differs from their id, such as 'crate' for 'question'
+        for tile in &Tile::ALL[1..] {
+            if let Some(index) = ids.iter().position(|id| id == tile.name()) {
+                assert_eq!(Some(index), tile.atlas_index(), "{tile:?}");
+            }
+        }
+    }
+
     /// Tests R13.5: In level design, with Tiled, the tiles show what they will be in the game
     #[test]
     fn the_tileset_for_level_design_has_the_same_tiles_with_information_inside() {
