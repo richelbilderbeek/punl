@@ -362,11 +362,12 @@ Table 1: which enemies are introduced at which level
 
 ![balat_srar](sprites/balat_srar.svg){ width="48" }
 
-- [x] R11.14: a balat_srar floats in the water of a lower area, bobbing up and down.
-  It looks like a long leaf, two blocks high and one block wide, with a curl at its bottom.
-  It cannot be jumped on
-    - [x] R11.14.1: a balat_srar is completely submerged in water: it never sticks out of the water.
-      A lower area with water is three blocks deep, so that a balat_srar fits in it
+- [ ] R11.14: a balat_srar is an animal in a shell that lives at the bottom of the sea, as in the book:
+  it lies still on the bottom of the water of a lower area. It looks like a shell,
+  one block wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
+  As with nearly everything in a 2D world, the sprites of the player and a balat_srar never overlap
+    - [ ] R11.14.1: a balat_srar is completely submerged in water: it lies on the bottom of
+      a lower area with water, which is three blocks deep
 
 ### Floating enemies
 

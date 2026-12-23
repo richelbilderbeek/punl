@@ -596,34 +596,56 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R11.14: a `balat_srar` floats in the water of a lower area, bobbing up and down.
-    /// It looks like a long leaf, two blocks high and one block wide. It cannot be jumped on
+    /// Tests R11.14: a `balat_srar` is an animal in a shell that lives at the bottom of the sea,
+    /// as in the book: it lies still on the bottom of the water of a lower area. It looks like a shell,
+    /// one block wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
+    /// As with nearly everything in a 2D world, the sprites of the player and a `balat_srar` never overlap
     #[test]
-    fn a_balat_srar_bobs_up_and_down_and_cannot_be_jumped_on() {
+    fn a_balat_srar_lies_still_and_is_a_neutral_mob() {
         let mut app = play_with(EnemyKind::BalatSrar);
         let (_, start) = enemy(&mut app);
-        assert_eq!(start.size, Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE));
-        let (mut lowest, mut highest) = (start.position.y, start.position.y);
+        assert_eq!(start.size, Vec2::splat(TILE_SIZE));
         for _ in 0..100 {
             app.update();
-            let y = enemy(&mut app).1.position.y;
-            lowest = lowest.min(y);
-            highest = highest.max(y);
         }
-        assert!(highest - lowest > BALAT_SRAR_BOB);
-        // It stays where it is
-        assert_eq!(enemy(&mut app).1.position.x, start.position.x);
-        // The tile where it starts is water
-        let level = app.world().resource::<CurrentLevel>().0.clone();
-        assert_eq!(level.tile(6, 12), Tile::Water);
-        jump_on_enemy(&mut app);
-        assert!(died(&app));
+        assert_eq!(enemy(&mut app).1.position, start.position);
         let svg = std::fs::read_to_string("assets/sprites/balat_srar.svg").unwrap();
-        assert!(svg.contains(r#"width="16" height="32""#));
+        assert!(svg.contains(r#"width="16" height="16""#));
+        // Walking into it from the side, and jumping on it: nothing happens, and no overlap
+        for (offset, velocity) in [
+            (
+                Vec2::new(
+                    -TILE_SIZE + 2.0,
+                    crate::game::PLAYER_SIZE.y / 2.0 - TILE_SIZE / 2.0,
+                ),
+                Vec2::ZERO,
+            ),
+            (
+                Vec2::new(
+                    0.0,
+                    f32::midpoint(TILE_SIZE, crate::game::PLAYER_SIZE.y) - 2.0,
+                ),
+                Vec2::new(0.0, -100.0),
+            ),
+        ] {
+            let mut app = play_with(EnemyKind::BalatSrar);
+            let (_, body) = enemy(&mut app);
+            set_player(&mut app, body.position + offset, velocity);
+            app.update();
+            app.update();
+            assert!(!died(&app));
+            assert_eq!(count::<Enemy>(&mut app), 1);
+            let player = *app
+                .world_mut()
+                .query_filtered::<&Body, With<Player>>()
+                .single(app.world())
+                .unwrap();
+            assert!(!player.overlaps(&enemy(&mut app).1), "{offset}");
+        }
     }
 
-    /// Tests R11.14.1: a `balat_srar` is completely submerged in water: it never sticks out of
-    /// the water. A lower area with water is three blocks deep, so that a `balat_srar` fits in it
+    /// Tests R11.14.1: a `balat_srar` is completely submerged in water: it lies on the bottom of
+    /// a lower area with water, which is three blocks deep
     #[test]
     fn a_balat_srar_is_completely_submerged_in_water() {
         let mut count = 0;
@@ -631,22 +653,14 @@ mod tests {
             let level = Level::load(crate::level::level_path(number)).unwrap();
             for (column, row) in level.find(Tile::BalatSrar) {
                 let (column, row) = (column as i32, row as i32);
-                // Its center is in the middle of three blocks of water
+                // Two blocks of water above it, and the bottom under it
                 assert_eq!(level.tile(column, row - 1), Tile::Water, "level {number}");
-                assert_eq!(level.tile(column, row + 1), Tile::Water, "level {number}");
-                assert!(level.tile(column, row + 2).is_solid(), "level {number}");
+                assert_eq!(level.tile(column, row - 2), Tile::Water, "level {number}");
+                assert!(level.tile(column, row + 1).is_solid(), "level {number}");
                 count += 1;
             }
         }
         assert!(count > 0);
-        // Bobbing, it stays within the three blocks of water around its center
-        let mut app = play_with(EnemyKind::BalatSrar);
-        let (_, start) = enemy(&mut app);
-        for _ in 0..100 {
-            app.update();
-            let (_, body) = enemy(&mut app);
-            assert!((body.position.y - start.position.y).abs() + TILE_SIZE <= 1.5 * TILE_SIZE);
-        }
     }
 
     #[test]
