@@ -128,16 +128,16 @@ TILES.extend([
     ("closed_door", "#ffffff",
      f'<path class="horizontal" stroke="#ffffff" stroke-linecap="butt" d="{CLOSED_DOOR}"/>'),
 ])
-# A crate in the ground with a flashbang, triggered by pressing Down on it
-TILES.append(
-    ("flashbang_block_up", "#b08800",
-     f'<path class="horizontal" stroke="#b08800" stroke-linecap="butt" d="{QUESTION_UP_HORIZONTAL}"/>'))
 # The bouncing enemies
 TILES.extend(
     (name, OUTLINES[name][0], tile_shapes(name))
     for name in ["harmless_bouncer", "forward_bouncer", "downward_bouncer", "upwards_bouncer",
                  "aggressive_bouncer"]
 )
+# After the bouncers, as in Tile::ALL: a crate in the ground with a flashbang, triggered by pressing Down on it
+TILES.append(
+    ("flashbang_block_up", "#b08800",
+     f'<path class="horizontal" stroke="#b08800" stroke-linecap="butt" d="{QUESTION_UP_HORIZONTAL}"/>'))
 
 
 # In level design, with Tiled, tiles show what they will be in the game:
