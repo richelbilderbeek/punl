@@ -19,8 +19,8 @@ pub const TEXT_BALLOON_FONT_SIZE: f32 = 20.0;
 /// How far the player is in the tutorial
 #[derive(Resource, Debug, Default)]
 pub struct TutorialProgress {
-    /// Where the player started, in pixels
-    pub start_x: f32,
+    /// Where the player started, in pixels, once the player is there
+    pub start_x: Option<f32>,
     /// The text balloon shown last: 0 for how to move right, 1 for none, 2 for 'what is that',
     /// 3 for how to use a flashbang, 4 for how to jump
     pub step: usize,
@@ -104,22 +104,12 @@ fn spawn_first_text_balloon(
     mut images: ResMut<Assets<Image>>,
     tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
     bindings: Res<crate::controls::KeyBindings>,
-    level: Option<Res<crate::game::CurrentLevel>>,
 ) {
     if tutorial.is_none() {
         commands.remove_resource::<TutorialProgress>();
         return;
     }
-    let start_x = level
-        .and_then(|level| {
-            level
-                .0
-                .find(crate::level::Tile::PlayerStart)
-                .first()
-                .map(|&(column, _)| (column as f32 + 0.5) * crate::level::TILE_SIZE)
-        })
-        .unwrap_or(0.0);
-    commands.insert_resource(TutorialProgress { start_x, step: 0 });
+    commands.insert_resource(TutorialProgress::default());
     let right = bindings.key(crate::controls::Action::Right);
     spawn_text_balloon(
         &mut commands,
@@ -161,10 +151,9 @@ fn follow_progress(
     balloons: Query<Entity, With<TextBalloon>>,
 ) {
     use crate::key_text::Part;
-    let Some(player) = players.iter().next() else {
-        return;
-    };
-    let moved = (player.position.x - progress.start_x) / crate::level::TILE_SIZE;
+    let x = players.iter().map(|player| player.position.x).next();
+    let start_x = *progress.start_x.get_or_insert(x.unwrap_or_default());
+    let moved = (x.unwrap_or(start_x) - start_x) / crate::level::TILE_SIZE;
     let jump = bindings.key(crate::controls::Action::Jump);
     let next = match progress.step {
         1 if moved >= WONDER_BLOCKS => Some((
@@ -281,7 +270,7 @@ mod tests {
 
     /// Move the player this many blocks right of where it started, on the ground
     fn move_right(app: &mut App, blocks: f32) {
-        let start = app.world().resource::<TutorialProgress>().start_x;
+        let start = app.world().resource::<TutorialProgress>().start_x.unwrap();
         let y = crate::game::tests_support::player_body(app).position.y;
         crate::game::tests_support::set_player(
             app,

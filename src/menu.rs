@@ -1206,6 +1206,9 @@ mod tests {
     #[test]
     fn the_options_of_the_lists_are_small_and_the_chosen_ones_bold() {
         assert!((LIST_FONT_SIZE * 3.0 - MENU_FONT_SIZE).abs() < 0.01);
+        assert!(!Menu::default().is_chosen(MenuItem::Start, GameMode::Beginner));
+        let empty = crate::svg::small_text_image(" ", LIST_FONT_SIZE, true);
+        assert_eq!(empty.width(), 1);
         assert!((LIST_OPTION_HEIGHT * 3.0 - MENU_BUTTON_HEIGHT).abs() < 0.01);
         let mut app = test_app();
         app.update();

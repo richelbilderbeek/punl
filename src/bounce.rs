@@ -248,4 +248,13 @@ mod tests {
         }
         assert!(turned);
     }
+
+    #[test]
+    fn a_body_is_pushed_away_from_the_other_side() {
+        let other = Body::new(Vec2::ZERO, Vec2::splat(16.0));
+        let left = Body::new(Vec2::new(-4.0, 0.0), Vec2::splat(16.0));
+        let right = Body::new(Vec2::new(4.0, 0.0), Vec2::splat(16.0));
+        assert_eq!(push(&left, &other).unwrap().0, -1.0);
+        assert_eq!(push(&right, &other).unwrap().0, 1.0);
+    }
 }
