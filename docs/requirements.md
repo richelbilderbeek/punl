@@ -270,7 +270,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 - [x] R11.3: The outline of an enemy that walks (not one that flies, floats or swims)
   moves like the player's track: clockwise when it goes right,
   counter-clockwise when it goes left
-- [x] R11.4: There are 17 enemies each with a unique combination of features
+- [x] R11.4: There are 18 enemies each with a unique combination of features
 - [x] R11.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
   When an enemy walks into a block, it turns around:
     - [x] R11.5.1: an enemy that bumps into a power-up bounces back
@@ -286,9 +286,9 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
       a spike is drawn that extrudes from that compartment. This is one of the few exceptions
       where sprites may overlap: when the player and a spike overlap, it is clear that the player is hurt
 - [x] R11.6: Each level introduces one or more new types of enemy, as in Table 1.
-  Levels 1 to 4 introduce one new type, levels 5 and 6 introduce two new types
+  Levels 1 to 3 introduce one new type, levels 4 to 6 introduce two new types
   and levels 7 to 9 introduce three new types: a walker enemy, a floating enemy
-  and a bouncing enemy.
+  and a bouncing enemy. Level 4, the first on Dahl Radam, introduces the bes_sallur.
   A level has no enemies of a type that a later level introduces.
   A plant_enemy is in its block in the ground
 - [x] R11.7: In each level, at least 1 in 4 enemies is of a newly introduced type
@@ -308,7 +308,7 @@ Table 1: which enemies are introduced at which level
 | 1 | [Harmless walker](sprites/harmless_walker.svg) | [<img src="sprites/harmless_walker.svg" alt="harmless_walker" width="48">](sprites/harmless_walker.svg) |
 | 2 | [Plant enemy](sprites/plant_enemy.svg) | [<img src="sprites/plant_enemy.svg" alt="plant_enemy" width="48">](sprites/plant_enemy.svg) |
 | 3 | [Harmless floater](sprites/harmless_floater.svg) | [<img src="sprites/harmless_floater.svg" alt="harmless_floater" width="48">](sprites/harmless_floater.svg) |
-| 4 | [Forward walker](sprites/forward_walker.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) |
+| 4 | [Forward walker](sprites/forward_walker.svg), [Bes sallur](sprites/bes_sallur.svg) | [<img src="sprites/forward_walker.svg" alt="forward_walker" width="48">](sprites/forward_walker.svg) [<img src="sprites/bes_sallur.svg" alt="bes_sallur" width="48">](sprites/bes_sallur.svg) |
 | 5 | [Balat srar](sprites/balat_srar.svg), [Harmless bouncer](sprites/harmless_bouncer.svg) | [<img src="sprites/balat_srar.svg" alt="balat_srar" width="48">](sprites/balat_srar.svg) [<img src="sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">](sprites/harmless_bouncer.svg) |
 | 6 | [Forward floater](sprites/forward_floater.svg), [Forward bouncer](sprites/forward_bouncer.svg) | [<img src="sprites/forward_floater.svg" alt="forward_floater" width="48">](sprites/forward_floater.svg) [<img src="sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">](sprites/forward_bouncer.svg) |
 | 7 | [Horizontal walker](sprites/horizontal_walker.svg), [Downward floater](sprites/downward_floater.svg), [Downward bouncer](sprites/downward_bouncer.svg) | [<img src="sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](sprites/horizontal_walker.svg) [<img src="sprites/downward_floater.svg" alt="downward_floater" width="48">](sprites/downward_floater.svg) [<img src="sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">](sprites/downward_bouncer.svg) |
@@ -412,6 +412,18 @@ Table 1: which enemies are introduced at which level
     - [x] R11.16.6: the upwards_bouncer only has a spike at its top, that stabs upwards
     - [x] R11.16.7: the aggressive_bouncer has all four spikes,
       and stabs in all horizontal and vertical directions
+
+### bes_sallur
+
+![bes_sallur](sprites/bes_sallur.svg){ width="16" }
+
+- [ ] R11.17: a bes_sallur is a dangerous snake, with a head of one block and a body of five blocks,
+  that lurks in a pit on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these pits,
+  one block wide and 7 blocks deep, with `pit_edge` blocks at their sides.
+  In its pit, it stands upright, with its head one block below the ground
+    - [ ] R11.17.1: when the player comes within 2 blocks of its pit, a bes_sallur strikes upwards,
+      until its head is 2 blocks above the ground. When the player is further away, it goes back down.
+      It cannot be jumped on: touching it hurts the player
 
 ## 12. Screens
 

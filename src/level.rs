@@ -684,9 +684,50 @@ mod tests {
         }
     }
 
-    /// Tests R11.4: There are 17 enemies each with a unique combination of features
+    /// Tests R11.17: a `bes_sallur` is a dangerous snake, with a head of one block and a body of five blocks,
+    /// that lurks in a pit on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these pits,
+    /// one block wide and 7 blocks deep, with `pit_edge` blocks at their sides.
+    /// In its pit, it stands upright, with its head one block below the ground
     #[test]
-    fn there_are_17_enemies_each_unique() {
+    fn a_bes_sallur_lurks_in_a_pit_on_dahl_radam() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let snakes = level.find(Tile::BesSallur);
+            if !(4..=6).contains(&number) {
+                assert_eq!(snakes.len(), 0, "level {number}");
+                continue;
+            }
+            assert_eq!(snakes.len(), 2, "level {number}");
+            for (column, row) in snakes {
+                let (column, row) = (column as i32, row as i32);
+                // The top of the pit is one block above its head, at the height of the ground
+                let top = row - 1;
+                assert_eq!(level.tile(column - 1, top), Tile::PitEdge, "level {number}");
+                assert_eq!(level.tile(column + 1, top), Tile::PitEdge, "level {number}");
+                for depth in 0..7 {
+                    assert!(
+                        !level.tile(column, top + depth).is_solid(),
+                        "level {number}"
+                    );
+                    assert!(
+                        level.tile(column - 1, top + depth).is_solid(),
+                        "level {number}"
+                    );
+                    assert!(
+                        level.tile(column + 1, top + depth).is_solid(),
+                        "level {number}"
+                    );
+                }
+                assert!(level.tile(column, top + 7).is_solid(), "level {number}");
+            }
+        }
+        let svg = std::fs::read_to_string("assets/sprites/bes_sallur.svg").unwrap();
+        assert!(svg.contains(r#"width="16" height="96""#));
+    }
+
+    /// Tests R11.4: There are 18 enemies each with a unique combination of features
+    #[test]
+    fn there_are_18_enemies_each_unique() {
         let names: Vec<&str> = crate::enemies::EnemyKind::ALL
             .iter()
             .map(|kind| kind.name())
@@ -697,15 +738,15 @@ mod tests {
             )
             .chain(std::iter::once("plant_enemy"))
             .collect();
-        assert_eq!(names.len(), 17);
+        assert_eq!(names.len(), 18);
         // Each looks different: a unique image, with a unique tile
         let images: std::collections::HashSet<String> = names
             .iter()
             .map(|name| std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap())
             .collect();
-        assert_eq!(images.len(), 17);
+        assert_eq!(images.len(), 18);
         let tiles: std::collections::HashSet<&str> = names.iter().copied().collect();
-        assert_eq!(tiles.len(), 17);
+        assert_eq!(tiles.len(), 18);
         for name in names {
             assert!(Tile::ALL.iter().any(|tile| tile.name() == name), "{name}");
         }
@@ -734,7 +775,7 @@ mod tests {
         &[Tile::WalkEnemy],
         &[Tile::PlantEnemy],
         &[Tile::HarmlessFloater],
-        &[Tile::ForwardWalker],
+        &[Tile::ForwardWalker, Tile::BesSallur],
         &[Tile::BalatSrar, Tile::HarmlessBouncer],
         &[Tile::ForwardFloater, Tile::ForwardBouncer],
         &[
@@ -787,7 +828,7 @@ mod tests {
     }
 
     /// Tests R11.6: Each level introduces one or more new types of enemy, as in Table 1.
-    /// Levels 1 to 4 introduce one new type, levels 5 and 6 introduce two new types
+    /// Levels 1 to 3 introduce one new type, levels 4 to 6 introduce two new types
     /// and levels 7 to 9 introduce three new types: a walker enemy, a floating enemy
     /// and a bouncing enemy
     #[test]
@@ -796,8 +837,8 @@ mod tests {
         for number in 1..=LEVEL_COUNT {
             let new = NEW_ENEMIES[number - 1];
             let expected = match number {
-                1..=4 => 1,
-                5 | 6 => 2,
+                1..=3 => 1,
+                4..=6 => 2,
                 _ => 3,
             };
             assert_eq!(new.len(), expected, "level {number}");
