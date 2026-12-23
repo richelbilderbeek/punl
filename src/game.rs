@@ -182,8 +182,8 @@ pub const HUD_TOP: f32 = 12.0;
 /// The height of a row of the level, the lives and the flashbangs at the top right, in pixels
 pub const HUD_ROW: f32 = 44.0;
 
-/// Where the image of a control key is, in pixels from the top left of the control keys:
-/// the directional keys as W, A, S and D on a keyboard, above the jump key
+/// Where the image of a directional key is, in pixels from the top left of the directional keys:
+/// as W, A, S and D on a keyboard. The jump key is on its own
 #[must_use]
 pub fn control_key_place(action: Action) -> Vec2 {
     let (column, row) = match action {
@@ -191,13 +191,47 @@ pub fn control_key_place(action: Action) -> Vec2 {
         Action::Left => (0.0, 1.0),
         Action::Down => (1.0, 1.0),
         Action::Right => (2.0, 1.0),
-        Action::Jump => (0.0, 2.25),
+        Action::Jump => (0.0, 0.0),
     };
     Vec2::new(column, row) * CONTROL_KEY_ROOM
 }
 
-/// Show the control keys at the bottom right, only as the images of those keys
+/// Show the control keys, only as the images of those keys: the directional keys at the bottom left,
+/// the jump key at the bottom right. Pressing these does the same as pressing the keys
 fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindings: &KeyBindings) {
+    let mut key = |action: Action, node: Node| {
+        let image = crate::key_text::key_image(bindings.key(action), CONTROL_KEY_SIZE);
+        // As big as the image of the key
+        let size = image.size_f32();
+        let node = Node {
+            width: px(size.x),
+            height: px(size.y),
+            ..node
+        };
+        let image = images.add(image);
+        (
+            ControlKey(action),
+            bevy::ui_widgets::Button,
+            ImageNode::new(image),
+            node,
+        )
+    };
+    let arrows: Vec<_> = [Action::Up, Action::Left, Action::Down, Action::Right]
+        .into_iter()
+        .map(|action| {
+            let place = control_key_place(action);
+            key(
+                action,
+                Node {
+                    position_type: PositionType::Absolute,
+                    left: px(place.x),
+                    top: px(place.y),
+                    ..default()
+                },
+            )
+        })
+        .collect();
+    let jump = key(Action::Jump, Node::default());
     commands
         .spawn((
             DespawnOnExit(AppState::Playing),
@@ -205,31 +239,50 @@ fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindi
             Node {
                 position_type: PositionType::Absolute,
                 bottom: px(4),
-                right: px(4),
+                left: px(4),
                 width: px(3.0 * CONTROL_KEY_ROOM),
-                height: px(3.25 * CONTROL_KEY_ROOM),
+                height: px(2.0 * CONTROL_KEY_ROOM),
                 ..default()
             },
         ))
         .with_children(|keys| {
-            for action in Action::ALL {
-                let image = images.add(crate::key_text::key_image(
-                    bindings.key(action),
-                    CONTROL_KEY_SIZE,
-                ));
-                let place = control_key_place(action);
-                keys.spawn((
-                    ControlKey(action),
-                    ImageNode::new(image),
-                    Node {
-                        position_type: PositionType::Absolute,
-                        left: px(place.x),
-                        top: px(place.y),
-                        ..default()
-                    },
-                ));
+            for arrow in arrows {
+                keys.spawn(arrow);
             }
         });
+    commands.spawn((
+        DespawnOnExit(AppState::Playing),
+        JumpKey,
+        Node {
+            position_type: PositionType::Absolute,
+            bottom: px(4),
+            right: px(4),
+            ..default()
+        },
+        children![jump],
+    ));
+}
+
+/// Pressing the image of a control key, with a mouse or on a touch screen,
+/// does the same as pressing that key on a keyboard
+fn press_control_keys(
+    mut keys: ResMut<ButtonInput<KeyCode>>,
+    bindings: Res<KeyBindings>,
+    control_keys: Query<(&ControlKey, Has<bevy::ui::Pressed>)>,
+    mut held: Local<Vec<Action>>,
+) {
+    for (control_key, pressed) in &control_keys {
+        let action = control_key.0;
+        let key = bindings.key(action);
+        let was_held = held.contains(&action);
+        if pressed && !was_held {
+            keys.press(key);
+            held.push(action);
+        } else if !pressed && was_held {
+            keys.release(key);
+            held.retain(|other| *other != action);
+        }
+    }
 }
 
 /// The number of lives left, followed by an 'x'
@@ -419,6 +472,12 @@ impl Plugin for GamePlayPlugin {
             .init_resource::<LevelNumber>()
             .add_systems(OnEnter(AppState::Menu), start_again_at_level_1)
             .add_systems(OnEnter(AppState::Playing), (setup_level, spawn_hud))
+            .add_systems(
+                PreUpdate,
+                press_control_keys
+                    .after(bevy::input::InputSystems)
+                    .run_if(in_state(AppState::Playing)),
+            )
             .add_systems(
                 Update,
                 (
@@ -2406,16 +2465,16 @@ mod tests {
             .unwrap()
             .0;
         let start = player_body(&mut app).position.x;
-        app.world_mut()
-            .entity_mut(right)
-            .insert(Interaction::Pressed);
+        app.world_mut().entity_mut(right).insert(bevy::ui::Pressed);
         for _ in 0..20 {
             app.update();
         }
         let keys = app.world().resource::<ButtonInput<KeyCode>>();
         assert!(keys.pressed(KeyCode::ArrowRight));
         assert!(player_body(&mut app).position.x > start + 8.0);
-        app.world_mut().entity_mut(right).insert(Interaction::None);
+        app.world_mut()
+            .entity_mut(right)
+            .remove::<bevy::ui::Pressed>();
         app.update();
         let keys = app.world().resource::<ButtonInput<KeyCode>>();
         assert!(!keys.pressed(KeyCode::ArrowRight));
