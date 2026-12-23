@@ -62,9 +62,9 @@ Requirements about the code of the game.
 - [x] R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
   and on the website
-- [x] R4.4: In the game, the 5 control keys are shown at the bottom right, only as the images of
+- [ ] R4.4: In the game, the 5 control keys are shown at the bottom right, only as the images of
   those keys: the 4 directional keys in the shape that W, A, S and D are on a keyboard,
-  and the jump key a bit to the right of these
+  above the jump key, so that the keys do not overlap with the Ardean View
 
 ## 5. Developer mode
 

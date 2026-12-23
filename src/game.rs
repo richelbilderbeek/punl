@@ -2270,7 +2270,7 @@ mod tests {
 
     /// Tests R4.4: In the game, the 5 control keys are shown at the bottom right, only as the images of
     /// those keys: the 4 directional keys in the shape that W, A, S and D are on a keyboard,
-    /// and the jump key a bit to the right of these
+    /// above the jump key, so that the keys do not overlap with the Ardean View
     #[test]
     fn the_control_keys_are_shown_at_the_bottom_right() {
         let mut app = play(&small_level());
@@ -2312,9 +2312,14 @@ mod tests {
         assert!(left.0 < down.0 && down.0 < right.0);
         assert_eq!(up.0, down.0);
         assert!(up.1 < down.1);
-        // The jump key a bit to the right of these, at the height of the other row
-        assert!(jump.0 > right.0 + 40.0);
-        assert_eq!(jump.1, down.1);
+        // The jump key below these
+        assert!(jump.1 > down.1);
+        assert!(jump.0 >= left.0 && jump.0 <= right.0);
+        // Outside of the Ardean View: right of its circle, in the bottom-right corner of the screen
+        let Val::Px(width) = display.width else {
+            panic!("The width of the control keys is in pixels");
+        };
+        assert!(width <= 3.0 * CONTROL_KEY_ROOM);
     }
 
     /// Tests R10.10: In Beginner mode, the number of flashbangs of the player is shown
