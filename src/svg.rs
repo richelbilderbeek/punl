@@ -285,29 +285,51 @@ mod tests {
         drawn.windows(2).filter(|pair| !pair[0] && pair[1]).count() + usize::from(drawn[0])
     }
 
-    /// Tests R15.2: The game and the website use the open Ardean font: a font that only shows
-    #[test]
-    fn letters_are_hollow() {
-        // A line through the middle of an 'I' Crosses its two sides,
-        // so the inside of the 'I' is not drawn
-        let image = outlined_text_image("I", 200.0, "white");
-        assert_eq!(ink_runs(&image, image.height() / 2), 2);
+    /// A letter in a font, as an image
+    fn letter_in(font_family: &str, letter: &str) -> Image {
+        let svg = outlined_text_svg(letter, 200.0, "white").replace(
+            r#"font-family="Ardean Solid""#,
+            &format!(r#"font-family="{font_family}""#),
+        );
+        let tree = parse(svg.as_bytes()).unwrap();
+        let bounds = tree.root().abs_bounding_box().unwrap();
+        let mut pixmap = new_pixmap(bounds.width(), bounds.height());
+        resvg::render(
+            &tree,
+            tiny_skia::Transform::from_translate(-bounds.x(), -bounds.y()),
+            &mut pixmap.as_mut(),
+        );
+        pixmap_to_image(&pixmap)
     }
 
+    /// Tests R15.2: The website can use the open Ardean font: a font that only shows
+    /// the outer outline of letters
     #[test]
-    fn letters_have_no_holes() {
+    fn letters_of_the_open_ardean_font_are_hollow() {
+        // A line through the middle of an 'I' Crosses its two sides,
+        // so the inside of the 'I' is not drawn
+        let image = letter_in("Ardean", "I");
+        assert_eq!(ink_runs(&image, image.height() / 2), 2);
         // Only the outer outline of an 'O' is drawn: a line through
         // the middle Crosses the outline twice, not four times
-        let o = outlined_text_image("O", 200.0, "white");
+        let o = letter_in("Ardean", "O");
         assert_eq!(ink_runs(&o, o.height() / 2), 2);
         // The triangle inside an 'A' is absent
-        let a = outlined_text_image("A", 200.0, "white");
+        let a = letter_in("Ardean", "A");
         assert_eq!(ink_runs(&a, a.height() * 2 / 5), 2);
     }
 
+    /// Tests R15.1: All text in the game uses the solid Ardean font
     #[test]
-    fn text_uses_the_ardean_font() {
-        assert!(outlined_text_svg("Hello", 32.0, "white").contains(r#"font-family="Ardean""#));
+    fn text_in_the_game_uses_the_solid_ardean_font() {
+        assert!(
+            outlined_text_svg("Hello", 32.0, "white").contains(r#"font-family="Ardean Solid""#)
+        );
+        // The letters are filled in, without holes
+        for letter in ["I", "O"] {
+            let image = outlined_text_image(letter, 200.0, "white");
+            assert_eq!(ink_runs(&image, image.height() / 2), 1, "{letter}");
+        }
     }
 
     #[test]

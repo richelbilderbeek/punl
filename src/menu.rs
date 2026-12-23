@@ -782,7 +782,7 @@ mod tests {
         assert_eq!(count::<MenuButton>(&mut app), 9);
     }
 
-    /// Tests R15.1: All text in the game is only outlines of the letters
+    /// All text in the menu is outlined text
     #[test]
     fn menu_text_is_outlined() {
         let mut app = test_app();
