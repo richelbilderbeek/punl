@@ -253,11 +253,22 @@ pub fn go_to_level_of(players: &Players, commands: &mut Commands) {
     commands.insert_resource(LevelPath(PathBuf::from(level_path(players.level()))));
 }
 
-/// Start a game for as many players as the menu says, at level 1
+/// The tutorial level is played, instead of the levels of the game
+#[derive(Resource, Debug, Default)]
+pub struct TutorialPlaying;
+
+/// Start a game for as many players as the menu says, at level 1,
+/// or the tutorial level, for one player
 fn start_new_game(mut commands: Commands, menu: Res<Menu>) {
     let players = Players::new(menu.player_count());
     go_to_level_of(&players, &mut commands);
     commands.insert_resource(players);
+    if menu.game_type() == crate::menu::MenuItem::Tutorial {
+        commands.insert_resource(LevelPath(PathBuf::from(crate::level::TUTORIAL_PATH)));
+        commands.insert_resource(TutorialPlaying);
+    } else {
+        commands.remove_resource::<TutorialPlaying>();
+    }
 }
 
 /// Show which player plays, with how many lives, at which level. There is no music

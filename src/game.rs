@@ -1106,6 +1106,7 @@ fn start_level_cleared(
 
 /// After the happy song, show the 'Start level' screen for the next level,
 /// or win the game after the last level
+#[allow(clippy::too_many_arguments)]
 fn wait_after_level_cleared(
     mut commands: Commands,
     time: Res<Time>,
@@ -1114,9 +1115,18 @@ fn wait_after_level_cleared(
     mut players: ResMut<Players>,
     mut next_state: ResMut<NextState<AppState>>,
     thick_skins: Query<(), (With<Player>, With<ThickSkin>)>,
+    tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
+    mut menu: ResMut<crate::menu::Menu>,
 ) {
     if cleared.0.tick(time.delta()).just_finished() {
         commands.remove_resource::<LevelCleared>();
+        // After the tutorial, back to the menu, ready for a game for one player
+        if tutorial.is_some() {
+            commands.remove_resource::<crate::level_start::TutorialPlaying>();
+            menu.choose_game_type(crate::menu::MenuItem::OnePlayer);
+            next_state.set(AppState::Menu);
+            return;
+        }
         // A player that finished the level with thick skin keeps it in the next level
         let current = players.current;
         players.thick_skin[current] = !thick_skins.is_empty();

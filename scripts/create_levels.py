@@ -221,9 +221,9 @@ def heights(number, rng):
     return result, set(step_columns)
 
 
-def build(number):
-    """Create a level"""
-    rng = random.Random(1000 + number)
+def build(number, seed=None):
+    """Create a level, with the features of a level number. The seed makes it random"""
+    rng = random.Random(1000 + number if seed is None else seed)
     level = Level(WIDTH)
     tops, steps = heights(number, rng)
     for column, top in enumerate(tops):
@@ -360,6 +360,9 @@ def main():
     for number in range(1, len(LEVELS) + 2):
         with open(f"assets/levels/level_{number}.tmx", "w") as file:
             file.write(build(number).to_tmx())
+    # The tutorial level: for now, a random level, with the features of level 1
+    with open("assets/levels/tutorial.tmx", "w") as file:
+        file.write(build(1, seed=2026).to_tmx())
 
 
 if __name__ == "__main__":

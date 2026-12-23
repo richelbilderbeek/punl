@@ -409,6 +409,9 @@ pub fn level_path(number: usize) -> String {
     format!("assets/levels/level_{number}.tmx")
 }
 
+/// The path of the tutorial level
+pub const TUTORIAL_PATH: &str = "assets/levels/tutorial.tmx";
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -128,6 +128,11 @@ impl Menu {
         }
     }
 
+    /// Choose a type of game: 'Tutorial', '1 player' or '2 players'
+    pub fn choose_game_type(&mut self, game_type: MenuItem) {
+        self.game_type = game_type;
+    }
+
     /// Choose the next (1) or previous (-1) type of game, staying at the ends of the list
     pub fn choose_next_game_type(&mut self, step: isize) {
         let index = GAME_TYPES
@@ -459,7 +464,9 @@ fn activate_item(
         MenuItem::Start => next_state.set(AppState::LevelStart),
         MenuItem::Beginner => *mode = GameMode::Beginner,
         MenuItem::Expert => *mode = GameMode::Expert,
-        MenuItem::Tutorial | MenuItem::OnePlayer | MenuItem::TwoPlayers => menu.game_type = item,
+        MenuItem::Tutorial | MenuItem::OnePlayer | MenuItem::TwoPlayers => {
+            menu.choose_game_type(item);
+        }
         MenuItem::Controls => next_state.set(AppState::Controls),
         MenuItem::About => next_state.set(AppState::About),
         MenuItem::Quit => {
