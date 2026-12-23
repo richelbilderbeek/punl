@@ -2491,6 +2491,23 @@ mod tests {
         assert!((player_body(&mut app).size.y / visible_height - 0.5).abs() < 0.001);
     }
 
+    /// Tests R8.12: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
+    /// 2 arms at each side
+    #[test]
+    fn a_player_is_one_block_wide_and_two_blocks_high() {
+        let mut app = play(&small_level());
+        assert_eq!(
+            player_body(&mut app).size,
+            Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE)
+        );
+        for path in ["assets/sprites/player_1.svg", "assets/sprites/player_2.svg"] {
+            let svg = std::fs::read_to_string(path).unwrap();
+            assert!(svg.contains("width=\"16\" height=\"32\""), "{path}");
+        }
+        let outlines = std::fs::read_to_string("scripts/enemy_outlines.py").unwrap();
+        assert!(outlines.contains("An nsana: 2 legs and 4 arms"));
+    }
+
     #[test]
     fn zoom_has_limits() {
         assert_eq!(zoomed(1.0, true), 1.0 / ZOOM_STEP);
