@@ -1124,15 +1124,17 @@ mod tests {
         assert!(profile.contains("frame_times.json"));
     }
 
-    /// Tests R23.4: It displays a table of current and past commits that changed the runtime speed.
-    /// The column names are 'Commit', 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)'
-    /// and 'Commit message'. Both the 'Commit' and 'Commit message' must link to the commit
+    /// Tests R23.4: It links to a table that is stored as a CSV called `docs/runtime_speed_profiles.csv`.
+    /// The table shows the commits that changed the runtime speed. The column names are 'Commit',
+    /// 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)' and 'Commit message'
     #[test]
-    fn the_speed_profile_has_a_history_of_commits() {
-        let script = read("scripts/update_profile_history.py");
-        assert!(script.contains(
-            "| Commit | Average frame (ms) | Median frame (ms) | Slowest frame (ms) | Commit message |"
-        ));
+    fn the_speed_profile_links_to_a_table_of_commits() {
+        let header =
+            "Commit,Average frame (ms),Median frame (ms),Slowest frame (ms),Commit message";
+        let table = read("docs/runtime_speed_profiles.csv");
+        assert_eq!(table.lines().next(), Some(header));
+        assert!(read("docs/run_time_speed_profile.md").contains("(runtime_speed_profiles.csv)"));
+        assert!(read("scripts/update_profile_history.py").contains("runtime_speed_profiles.csv"));
         let output = std::process::Command::new("python3")
             .args(["scripts/update_profile_history.py", "--self-test"])
             .output()
@@ -1247,5 +1249,31 @@ mod tests {
                 "{page}"
             );
         }
+    }
+
+    /// Tests R23.6: The table that contains the commits that changed the runtime speed is displayed as a timeplot,
+    /// where each commit is a timepoint. The commit numbers are not visible.
+    /// On the y-axis it shows the time in milliseconds.
+    /// Each of the three times (average, median and slowest) are shown by a differently colored line.
+    /// The script to create this plot can be found at `docs/scripts/create_runtime_speed_profile_plot.py`
+    #[test]
+    fn the_speed_profile_shows_a_timeplot() {
+        let output = std::process::Command::new("python3")
+            .args([
+                "docs/scripts/create_runtime_speed_profile_plot.py",
+                "--self-test",
+            ])
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{output:?}");
+        assert!(
+            read("docs/run_time_speed_profile.md").contains("(profile/runtime_speed_profile.svg)")
+        );
+        let workflow = read(".github/workflows/deploy_website.yml");
+        let history = workflow.find("scripts/update_profile_history.py").unwrap();
+        let plot = workflow
+            .find("docs/scripts/create_runtime_speed_profile_plot.py")
+            .unwrap();
+        assert!(history < plot);
     }
 }

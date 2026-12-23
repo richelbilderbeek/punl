@@ -852,11 +852,16 @@ General requirements for the game.
   (3) a per-commit history of how long a frame takes
 - [x] R23.3: How long a frame takes is shown for the current version:
   the time for the average, median and slowest frame
-- [x] R23.4: It displays a table of current and past commits that changed the runtime speed.
-  The column names are 'Commit', 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)'
-  and 'Commit message'. Both the 'Commit' and 'Commit message' must link to the commit
+- [ ] R23.4: It links to a table that is stored as a CSV called `docs/runtime_speed_profiles.csv`.
+  The table shows the commits that changed the runtime speed. The column names are 'Commit',
+  'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)' and 'Commit message'
 - [x] R23.5: The 'Run-time speed profile' page is updated by the CI script that builds the website
   or whenever the code changes
+- [ ] R23.6: The table that contains the commits that changed the runtime speed is displayed as a timeplot,
+  where each commit is a timepoint. The commit numbers are not visible.
+  On the y-axis it shows the time in milliseconds.
+  Each of the three times (average, median and slowest) are shown by a differently colored line.
+  The script to create this plot can be found at `docs/scripts/create_runtime_speed_profile_plot.py`
 
 ## 24. Journey
 
