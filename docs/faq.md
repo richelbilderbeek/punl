@@ -32,7 +32,9 @@ only the outline of the font can be observed.
 
 The open Ardean font only shows the outer outlines of letters:
 for a letter such as 'A', the triangle inside the 'A' is absent.
-The open Ardean font is used in the game and on this website.
+The open Ardean font is used in the game, and can be chosen on this website.
+The solid Ardean font is a filled-in version of it, that can be chosen on this website too.
+By default, this website uses a readable font.
 
 It is made from [DejaVu Sans Bold](https://dejavu-fonts.github.io/)
 by the script [`scripts/create_ardean_font.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_ardean_font.py):

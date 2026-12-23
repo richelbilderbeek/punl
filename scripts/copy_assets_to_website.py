@@ -23,6 +23,7 @@ SIZE = 16
 def main():
     os.makedirs("docs/fonts", exist_ok=True)
     shutil.copy("assets/fonts/ArdeanFont.ttf", "docs/fonts/ArdeanFont.ttf")
+    shutil.copy("assets/fonts/ArdeanFontSolid.ttf", "docs/fonts/ArdeanFontSolid.ttf")
     os.makedirs("docs/sprites/tiles", exist_ok=True)
     # The music and sound effects, for the 'Sound' page
     for folder in ["music", "sounds"]:

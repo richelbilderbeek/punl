@@ -40,21 +40,29 @@ features = [
   "search.highlight",
 ]
 
-# The open Ardean font, which only shows outlines, and a readable font.
-# The button at the top of the page switches between these
-[[project.theme.palette]]
-scheme = "slate"
-primary = "black"
-accent = "red"
-toggle.icon = "lucide/book-open"
-toggle.name = "Use a readable font"
-
+# A readable font (the default), the open Ardean font, which only shows outlines,
+# and the solid Ardean font, which is filled in.
+# The button at the top of the page switches to the next of these
 [[project.theme.palette]]
 scheme = "slate"
 primary = "black"
 accent = "deep-orange"
 toggle.icon = "lucide/gamepad-2"
 toggle.name = "Use the open Ardean font"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "black"
+accent = "red"
+toggle.icon = "lucide/square"
+toggle.name = "Use the solid Ardean font"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "black"
+accent = "amber"
+toggle.icon = "lucide/book-open"
+toggle.name = "Use a readable font"
 
 [project.markdown_extensions]
 admonition = {}

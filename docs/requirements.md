@@ -685,7 +685,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   the outer outline of letters. For a letter such as 'A', the triangle inside the 'A' is absent.
   Each letter is drawn as one line that is its outline
   (characters with separate parts, such as 'i', have one outline per part)
-- [ ] R15.3: There is the solid Ardean font: a filled-in version of the open Ardean font
+- [x] R15.3: There is the solid Ardean font: a filled-in version of the open Ardean font
 
 ## 16. Continuous integration
 
@@ -724,7 +724,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R17.8: No image is stored in two places: the CI scripts copy files to the website
 - [x] R17.9: The website has a logo, which is the player 1 sprite
 - [x] R17.10: The sprites of level design are part of the website's theme
-- [ ] R17.11: The website can choose between a readable font (the default), the open Ardean font
+- [x] R17.11: The website can choose between a readable font (the default), the open Ardean font
   and the solid Ardean font
 - [x] R17.12: The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
 - [x] R17.13: The 'Documentation' page shows class diagrams of the structs and enums, per module,

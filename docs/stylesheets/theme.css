@@ -1,9 +1,33 @@
-/* All text uses the open Ardean font, which only shows the outer outlines of letters.
-   The button at the top of the page switches to a readable font:
-   the two palettes only differ in their accent color */
+/* The website uses a readable font by default. The button at the top of the page switches
+   to the open Ardean font, which only shows the outer outlines of letters,
+   and to the solid Ardean font, which is filled in.
+   The three palettes only differ in their accent color */
 @font-face {
   font-family: "Ardean";
   src: url("../fonts/ArdeanFont.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Ardean Solid";
+  src: url("../fonts/ArdeanFontSolid.ttf") format("truetype");
+}
+
+/* The solid Ardean font, chosen with the button at the top of the page */
+[data-md-color-accent="amber"] {
+  --md-text-font-family: "Ardean Solid", sans-serif;
+  --md-code-font-family: "Ardean Solid", sans-serif;
+}
+
+[data-md-color-accent="amber"],
+[data-md-color-accent="amber"] input,
+[data-md-color-accent="amber"] code,
+[data-md-color-accent="amber"] kbd,
+[data-md-color-accent="amber"] pre {
+  font-family: "Ardean Solid", sans-serif;
+}
+
+[data-md-color-accent="amber"] * {
+  font-synthesis: none;
 }
 
 [data-md-color-accent="red"] {
