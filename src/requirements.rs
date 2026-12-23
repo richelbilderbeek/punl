@@ -356,11 +356,11 @@ mod tests {
         assert!(read(".github/workflows/deploy_website.yml").contains("copy_assets_to_website.py"));
     }
 
-    /// Tests R17.9: The website has a logo: the player in the Ardean View
+    /// Tests R17.9: The website has a logo, which is the player 1 sprite
     #[test]
     fn the_website_has_a_logo() {
-        assert!(read("zensical.toml").contains("logo = \"images/logo.png\""));
-        assert!(std::path::Path::new("docs/images/logo.png").exists());
+        assert!(read("zensical.toml").contains("logo = \"sprites/player_1.svg\""));
+        assert!(read("scripts/copy_assets_to_website.py").contains("assets/sprites"));
     }
 
     /// Tests R17.10: The sprites of level design are part of the website's theme
