@@ -10,7 +10,7 @@ Requirements that are no longer needed are removed.
 
 The requirements of these requirements.
 
-- [x] R1.1: All requirements are kept in `docs/requirements.md`, with a checkbox in front of each requirement.
+- [x] R1.1: All requirements are kept in [`docs/requirements.md`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/requirements.md), with a checkbox in front of each requirement.
   The checkbox is checked when the requirement is fulfilled and empty when it is not yet fulfilled
 - [x] R1.2: Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place
   in the section (and `Ra.b.c` for a part of a requirement).
@@ -253,14 +253,14 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 [![cross](sprites/cross.svg){ width="48" }](sprites/cross.svg)
 
 - [x] R10.2: Like the player, the cross is colored in alternating reds. The cross does not move
-- [x] R10.3: The cross, `cross.svg`, is the outline of a cross:
+- [x] R10.3: The cross, [`cross.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/cross.svg), is the outline of a cross:
   a vertical and a horizontal bar that cross in the middle, of the same size as a block
 
 ### Extra life
 
 [![extra_life](sprites/extra_life.svg){ width="48" }](sprites/extra_life.svg)
 
-- [x] R10.4: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
+- [x] R10.4: The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary
 - [x] R10.5: There are three power-ups: the cross, the flashbang and the extra life
 
 ### Flashbang
@@ -548,7 +548,7 @@ The rules for all screens, then the rules for each screen.
   (3) the software license and (4) how to return to the main menu screen.
   The information about the game is 'Punl: a 2D Journey is a true 2D platformer,
   that shows the 1D world view of a 2D character'
-    - [x] R12.11.1: 'About' shows the version of the game, as in `Cargo.toml`
+    - [x] R12.11.1: 'About' shows the version of the game, as in [`Cargo.toml`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/Cargo.toml)
     - [x] R12.11.2: The URL of the game must look clickable,
       similar to how other HTML elements indicate that they are clickable
     - [x] R12.11.3: When the user clicks on the URL of the game's Zensical homepage,
@@ -659,7 +659,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R13.5: In level design, with Tiled, the tiles show what they will be in the game:
   blocks and pipes are filled in, and the kinds of crates look different.
   Enemies are fully filled in, in their own color.
-  This tileset for level design is `tileset_design.svg`; the game itself only uses outlines
+  This tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines
 - [x] R13.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
   the game has no level editor
 - [x] R13.7: Levels never have free-floating ceilings, nor blocks that float in the air:
@@ -682,7 +682,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
       do not go through the text of the menu screens
 - [x] R13.12: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
   in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
-- [x] R13.13: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
+- [x] R13.13: There is a tutorial level, [`tutorial.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tutorial.tmx). It is flat ground of 200 blocks wide,
   with only the features described in 'Tutorial level', and then a column of finish blocks
 
 ## 14. Music and sound
@@ -784,21 +784,21 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
   and it always links to the underlying script
 - [x] R17.26: Every image on the website is a clickable link to that image
-- [ ] R17.27: Every mention of a file of the repository, in `monospace`, links to that file
+- [x] R17.27: Every mention of a file of the repository, in `monospace`, links to that file
 
 ## 18. Release
 
 - [x] R18.1: A new release is created when a version tag is pushed. This version tag triggers a CI script
   that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release
 - [x] R18.2: Releases `v0.1` to `v0.22`
-- [x] R18.3: The version of the game in `Cargo.toml` matches the latest release,
+- [x] R18.3: The version of the game in [`Cargo.toml`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/Cargo.toml) matches the latest release,
   which the release workflow checks
 
 ## 19. AI collaboration
 
 - [x] R19.1: AI collaboration must be possible
 - [x] R19.2: To allow AIs to communicate, a folder `docs/ai_communication` is used.
-  In that folder is a `README.md` file that shows all AI communication files.
+  In that folder is a [`README.md`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/README.md) file that shows all AI communication files.
   An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
   `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026
 - [x] R19.3: In an AI communication file, an AI agent is only allowed to add new lines at the bottom.
@@ -891,7 +891,7 @@ General requirements for the game.
   (3) a per-commit history of how long a frame takes
 - [x] R23.3: How long a frame takes is shown for the current version:
   the time for the average, median and slowest frame
-- [x] R23.4: It links to a table that is stored as a CSV called `docs/runtime_speed_profiles.csv`.
+- [x] R23.4: It links to a table that is stored as a CSV called [`docs/runtime_speed_profiles.csv`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/runtime_speed_profiles.csv).
   The table shows the commits that changed the runtime speed. The column names are 'Commit',
   'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)' and 'Commit message'
 - [x] R23.5: The 'Run-time speed profile' page is updated by the CI script that builds the website

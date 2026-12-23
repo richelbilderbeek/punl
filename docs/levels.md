@@ -6,7 +6,7 @@ To edit a level, use the [Tiled map editor](https://www.mapeditor.org/).
 ## The levels of the journey
 
 The game has 9 levels, stored in the folder `assets/levels`,
-from `level_1.tmx` to `level_9.tmx`.
+from [`level_1.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_1.tmx) to [`level_9.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_9.tmx).
 
 All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
 
@@ -24,19 +24,19 @@ All levels are made by the script [`scripts/create_levels.py`](https://github.co
 
 Every level ends with a row of 10 finish blocks, that the player can reach.
 
-In Tiled, the levels use the tileset for level design, `tileset_design.svg`.
+In Tiled, the levels use the tileset for level design, [`tileset_design.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset_design.svg).
 Its tiles show what they will be in the game: blocks are filled in,
 and the kinds of crates have a letter: '?' for a crate,
 'P' for a crate with a cross and '+1' for an extra life block.
 Crates with a 'v' are opened by standing on them and pressing Down.
-The game itself only shows the outlines of the tiles, from `tileset.svg`.
+The game itself only shows the outlines of the tiles, from [`tileset.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset.svg).
 
 The tileset for level design:
 
 [![The tileset for level design](sprites/tileset_design.svg){ width="100%" }](sprites/tileset_design.svg)
 
-The tutorial has a level of its own, `tutorial.tmx`, made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
-The menu screens have levels too: `menu.tmx`, `about.tmx` and `controls.tmx`,
+The tutorial has a level of its own, [`tutorial.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tutorial.tmx), made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
+The menu screens have levels too: [`menu.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/menu.tmx), [`about.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/about.tmx) and [`controls.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/controls.tmx),
 made by the script [`scripts/create_menu_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_menu_levels.py).
 These are 20 by 18 tiles, to fit the screens, so these should probably not be resized.
 The player start tile is where the invisible, flying character is.
@@ -51,7 +51,7 @@ The player start tile is where the invisible, flying character is.
 ## How to edit a level
 
 1. Install [Tiled](https://www.mapeditor.org/)
-2. In Tiled, open a level, for example `assets/levels/level_1.tmx`
+2. In Tiled, open a level, for example [`assets/levels/level_1.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/level_1.tmx)
 3. Pick a tile from the tileset and draw it on the map
 4. Save the level
 5. Run the game to play the changed level
@@ -59,7 +59,7 @@ The player start tile is where the invisible, flying character is.
 ## Rules for levels
 
 - A level has one tile layer
-- A level uses the tileset `tileset_design.svg`, in the same folder as the level
+- A level uses the tileset [`tileset_design.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset_design.svg), in the same folder as the level
 - Each tile is 16 by 16 pixels
 - The **player start** tile (a person) is where the player starts
 - The **harmless_walker** tile is where a walker enemy without spikes starts.

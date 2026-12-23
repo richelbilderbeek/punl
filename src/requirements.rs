@@ -552,9 +552,10 @@ mod tests {
             .skip(1)
             .map(|rest| rest.split(')').next().unwrap())
             .filter(|path| {
-                std::path::Path::new(path)
-                    .extension()
-                    .is_some_and(|extension| extension == "png" || extension == "svg")
+                !path.starts_with("https://")
+                    && std::path::Path::new(path)
+                        .extension()
+                        .is_some_and(|extension| extension == "png" || extension == "svg")
             })
             .collect();
         assert!(images.len() > 30);

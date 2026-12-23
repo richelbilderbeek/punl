@@ -25,9 +25,9 @@ Run the tests with:
 cargo test
 ```
 
-All game code is in the library (`src/lib.rs` and its modules),
+All game code is in the library ([`src/lib.rs`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/lib.rs) and its modules),
 where Bevy systems are tested with an `App` without a window.
-`src/main.rs` only starts the game in a window.
+[`src/main.rs`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/main.rs) only starts the game in a window.
 
 ## Continuous integration
 
@@ -51,7 +51,7 @@ cargo tarpaulin --engine llvm --exclude-files src/main.rs 'examples/*' --fail-un
 ```
 
 Correctly spelled words that the spellchecker does not know
-go in `.wordlist.txt`.
+go in [`.wordlist.txt`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/.wordlist.txt).
 
 ## Placeholder images
 
@@ -62,8 +62,8 @@ They are created by a Python script:
 python3 scripts/create_placeholder_images.py
 ```
 
-The order of the tiles in `assets/levels/tileset.svg`
-must match the order of `Tile::ALL` in `src/level.rs`.
+The order of the tiles in [`assets/levels/tileset.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset.svg)
+must match the order of `Tile::ALL` in [`src/level.rs`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs).
 
 ## Releases
 
@@ -87,7 +87,7 @@ The [screenshots](screenshots.md) are taken with:
 
 This puts the screenshots in a new folder, `docs/screenshots/2026-12-20_my_change`.
 
-This uses the example `examples/screenshot.rs`.
+This uses the example [`examples/screenshot.rs`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/examples/screenshot.rs).
 Without a display, it needs a virtual display and software rendering,
 which on Ubuntu are installed with:
 
@@ -96,7 +96,7 @@ sudo apt install xvfb mesa-vulkan-drivers
 ```
 
 When adding new screenshots, describe the changes that caused them
-in `docs/screenshots.md`, at the top of the page.
+in [`docs/screenshots.md`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/screenshots.md), at the top of the page.
 
 ## Music
 
