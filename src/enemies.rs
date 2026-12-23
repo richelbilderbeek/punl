@@ -35,7 +35,7 @@ use crate::game::{
     ACTIVATION_DISTANCE, CurrentLevel, Hurt, MAX_DELTA_SECONDS, Player, StompSound, play_sound,
 };
 use crate::level::{Level, TILE_SIZE, Tile};
-use crate::physics::{BOUNCE_SPEED, Body, Contact, contact, step, tile_center};
+use crate::physics::{BOUNCE_SPEED, Body, Contact, step, tile_center};
 use crate::walkers::WalkerKind;
 use bevy::prelude::*;
 
@@ -438,16 +438,9 @@ fn enemy_contacts(
                 crate::floating::floater_contact(kind, &player, body, enemy.direction > 0.0)
             } else if let EnemyKind::Bouncer(kind) = enemy.kind {
                 crate::bouncing::bouncer_contact(kind, &player, body, enemy.direction > 0.0)
-            } else if enemy.kind == EnemyKind::BalatSrar {
-                // A neutral mob: touching it does nothing
-                Contact::None
             } else {
-                enemy
-                    .parts(body)
-                    .iter()
-                    .map(|part| contact(&player, part))
-                    .find(|&touch| touch != Contact::None)
-                    .unwrap_or(Contact::None)
+                // A balat_srar is a neutral mob: touching it does nothing
+                Contact::None
             };
             if touch == Contact::None {
                 // The player bounces off the enemy
