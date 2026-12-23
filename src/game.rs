@@ -406,9 +406,13 @@ impl Plugin for GamePlayPlugin {
                 Update,
                 (
                     (
-                        (move_walk_enemies, crate::walkers::walk_over_each_other).chain(),
-                        move_plants,
+                        (
+                            (move_walk_enemies, crate::walkers::walk_over_each_other).chain(),
+                            move_plants,
+                        ),
+                        plants_push_enemies,
                     )
+                        .chain()
                         .run_if(not(resource_exists::<Death>))
                         .run_if(not(resource_exists::<LevelCleared>)),
                     update_tile_sprites.run_if(resource_exists_and_changed::<CurrentLevel>),
@@ -762,6 +766,52 @@ fn move_plants(
         plant.update(delta_seconds, player_is_near);
         body.position = plant.center(x);
         transform.translation.y = body.position.y;
+    }
+}
+
+/// A plant never overlaps with an enemy: it pushes an enemy on top of it upwards,
+/// and an enemy that walks into it turns around
+#[allow(clippy::type_complexity)]
+fn plants_push_enemies(
+    plants: Query<(&Body, &PlantEnemy)>,
+    mut enemies: Query<
+        (&mut Body, Option<&mut WalkEnemy>),
+        (
+            Or<(With<WalkEnemy>, With<crate::enemies::Enemy>)>,
+            Without<PlantEnemy>,
+            Without<Player>,
+        ),
+    >,
+) {
+    for (plant_body, plant) in &plants {
+        let Some(exposed) = plant.exposed(plant_body.position.x) else {
+            continue;
+        };
+        for (mut body, walker) in &mut enemies {
+            if !body.overlaps(&exposed) {
+                continue;
+            }
+            let reach = (body.size + exposed.size) / 2.0;
+            let distance = body.position - exposed.position;
+            let overlap = reach - distance.abs();
+            // An enemy above the block of the plant: the plant rises under it,
+            // or it lands on the plant
+            let above_the_block = body.position.y - body.size.y / 2.0
+                >= exposed.position.y - exposed.size.y / 2.0 - 1.0;
+            let landed = distance.y > 0.0 && overlap.y <= overlap.x;
+            if landed || (above_the_block && overlap.x >= body.size.x / 2.0) {
+                // On top of the plant: pushed upwards
+                body.position.y = exposed.position.y + reach.y;
+                body.velocity.y = body.velocity.y.max(0.0);
+            } else {
+                // Walked into the plant: back out, and turn around
+                let side = if distance.x >= 0.0 { 1.0 } else { -1.0 };
+                body.position.x = exposed.position.x + side * reach.x;
+                if let Some(mut walker) = walker {
+                    walker.direction = side;
+                }
+            }
+        }
     }
 }
 
@@ -1878,7 +1928,11 @@ mod tests {
         let (walker, _) = walker_body(&mut app);
         // The walker walks to the left, into the plant, from its right
         let x = 10.5 * TILE_SIZE + PLANT_WIDTH / 2.0 + walker.size.x / 2.0 - 1.0;
-        set_walker(&mut app, Vec2::new(x, 2.0 * TILE_SIZE + walker.size.y / 2.0), -1.0);
+        set_walker(
+            &mut app,
+            Vec2::new(x, 2.0 * TILE_SIZE + walker.size.y / 2.0),
+            -1.0,
+        );
         app.update();
         let (walker, direction) = walker_body(&mut app);
         assert_eq!(direction, 1.0);
