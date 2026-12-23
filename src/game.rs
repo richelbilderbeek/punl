@@ -173,6 +173,11 @@ pub struct ControlKey(pub Action);
 pub const CONTROL_KEY_SIZE: f32 = 24.0;
 pub const CONTROL_KEY_ROOM: f32 = 32.0;
 
+/// The top of the level text at the top right of the game screen, in pixels
+pub const HUD_TOP: f32 = 12.0;
+/// The height of a row of the level, the lives and the flashbangs at the top right, in pixels
+pub const HUD_ROW: f32 = 44.0;
+
 /// Where the image of a control key is, in pixels from the top left of the control keys:
 /// the directional keys as W, A, S and D on a keyboard, above the jump key
 #[must_use]
@@ -272,7 +277,7 @@ fn spawn_hud(
     bindings: Res<KeyBindings>,
 ) {
     spawn_control_keys(&mut commands, &mut images, &bindings);
-    // In Beginner mode, the flashbangs at the bottom left, above the lives.
+    // In Beginner mode, the flashbangs at the top right, below the lives.
     // In Expert mode, these are never shown
     if mode.is_none_or(|mode| *mode == crate::flashbang::GameMode::Beginner) {
         let text = outlined_text(&mut images, &flashbang_text(&players), 32.0);
@@ -282,8 +287,8 @@ fn spawn_hud(
                 FlashbangDisplay,
                 Node {
                     position_type: PositionType::Absolute,
-                    bottom: px(12.0 + 48.0),
-                    left: px(12),
+                    top: px(HUD_TOP + 2.0 * HUD_ROW),
+                    right: px(12),
                     flex_direction: FlexDirection::Row,
                     align_items: AlignItems::Center,
                     column_gap: px(8),
@@ -309,7 +314,7 @@ fn spawn_hud(
         outlined_text(&mut images, &level, 32.0),
         Node {
             position_type: PositionType::Absolute,
-            top: px(12),
+            top: px(HUD_TOP),
             right: px(12),
             ..default()
         },
@@ -322,8 +327,8 @@ fn spawn_hud(
             LivesDisplay,
             Node {
                 position_type: PositionType::Absolute,
-                bottom: px(12),
-                left: px(12),
+                top: px(HUD_TOP + HUD_ROW),
+                right: px(12),
                 flex_direction: FlexDirection::Row,
                 align_items: AlignItems::Center,
                 column_gap: px(8),

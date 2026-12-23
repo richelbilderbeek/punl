@@ -516,10 +516,10 @@ The screen while playing: the player in the Ardean View.
 
 - [x] R12.12: The level is displayed in the top-right corner of the game screen, above the number of lives.
   The level is displayed as 'Level [level number]', e.g. 'Level 1'
-- [ ] R12.13: In the same corner where the level is displayed, under it, the number of lives is displayed.
+- [x] R12.13: In the same corner where the level is displayed, under it, the number of lives is displayed.
   The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player,
   e.g. '1x' and an image of Yendred if player 1 has 1 life left
-- [ ] R12.14: In Beginner mode, the number of flashbangs of the player is shown in the same corner
+- [x] R12.14: In Beginner mode, the number of flashbangs of the player is shown in the same corner
   as where the lives are shown in the game screen. The number of flashbangs is shown below the lives,
   in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang.
   In Expert mode, the number of flashbangs is never shown
