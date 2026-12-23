@@ -929,10 +929,22 @@ mod tests {
     }
 
     /// Tests R12.3: In the main menu, the first letter of every button is an image of its key,
+    /// with 1 pixel horizontally between the image of a key and the text after it
     #[test]
     fn the_first_letter_of_every_menu_item_is_an_image_of_its_key() {
         let mut app = test_app();
         app.update();
+        let gaps: Vec<Val> = app
+            .world_mut()
+            .query::<(&crate::key_text::Part, &ChildOf)>()
+            .iter(app.world())
+            .filter(|(part, _)| matches!(part, crate::key_text::Part::Key(KeyCode::KeyS)))
+            .map(|(_, child_of)| child_of.parent())
+            .collect::<Vec<_>>()
+            .into_iter()
+            .map(|row| app.world().get::<Node>(row).unwrap().column_gap)
+            .collect();
+        assert_eq!(gaps, vec![px(1)]);
         let keys = keys_shown(&mut app);
         for item in [
             MenuItem::Start,

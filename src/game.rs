@@ -191,7 +191,7 @@ pub fn control_key_place(action: Action) -> Vec2 {
         Action::Left => (0.0, 1.0),
         Action::Right => (2.0, 1.0),
         // The jump key is on its own, so it is not placed here
-        Action::Down | Action::Jump => (1.0, 1.0),
+        Action::Down | Action::Act => (1.0, 1.0),
     };
     Vec2::new(column, row) * CONTROL_KEY_ROOM
 }
@@ -231,7 +231,7 @@ fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindi
             )
         })
         .collect();
-    let jump = key(Action::Jump, Node::default());
+    let jump = key(Action::Act, Node::default());
     commands
         .spawn((
             DespawnOnExit(AppState::Playing),
@@ -759,7 +759,7 @@ pub fn read_controls(keys: &ButtonInput<KeyCode>, bindings: &KeyBindings) -> Con
     Controls {
         left: keys.pressed(bindings.key(Action::Left)),
         right: keys.pressed(bindings.key(Action::Right)),
-        jump: keys.pressed(bindings.key(Action::Jump)),
+        jump: keys.pressed(bindings.key(Action::Up)),
         down: keys.pressed(bindings.key(Action::Down)),
     }
 }
@@ -2100,11 +2100,11 @@ mod tests {
     fn a_question_block_up_is_triggered_by_pressing_down_on_it() {
         // Jumping does not trigger it
         let mut app = stand_on(Tile::QuestionUp);
-        hold(&mut app, KeyCode::Space);
+        hold(&mut app, KeyCode::ArrowUp);
         for _ in 0..40 {
             app.update();
         }
-        release(&mut app, KeyCode::Space);
+        release(&mut app, KeyCode::ArrowUp);
         for _ in 0..40 {
             app.update();
         }
@@ -2113,12 +2113,12 @@ mod tests {
             Tile::QuestionUp
         );
         // Pressing Down while jumping above it does not trigger it
-        hold(&mut app, KeyCode::Space);
+        hold(&mut app, KeyCode::ArrowUp);
         for _ in 0..3 {
             app.update();
         }
         press(&mut app, KeyCode::ArrowDown);
-        release(&mut app, KeyCode::Space);
+        release(&mut app, KeyCode::ArrowUp);
         assert_eq!(
             app.world().resource::<CurrentLevel>().0.tile(2, 13),
             Tile::QuestionUp
@@ -3213,7 +3213,7 @@ mod tests {
     fn controls_follow_the_keys() {
         let mut keys = ButtonInput::<KeyCode>::default();
         keys.press(KeyCode::ArrowRight);
-        keys.press(KeyCode::Space);
+        keys.press(KeyCode::ArrowUp);
         keys.press(KeyCode::ShiftLeft);
         let bindings = KeyBindings::default();
         assert_eq!(
@@ -3231,5 +3231,44 @@ mod tests {
         let mut keys = ButtonInput::<KeyCode>::default();
         keys.press(KeyCode::KeyJ);
         assert!(read_controls(&keys, &bindings).left);
+    }
+
+    /// Tests R4.1.1: Holding the action key for three seconds triggers a flashbang
+    #[test]
+    fn holding_the_action_key_triggers_a_flashbang() {
+        let mut app = play(&small_level());
+        app.update();
+        app.world_mut()
+            .resource_mut::<KeyBindings>()
+            .set(Action::Act, KeyCode::KeyX);
+        let before = app.world().resource::<Players>().flashbangs[0];
+        hold(&mut app, KeyCode::KeyX);
+        for _ in 0..((3.0 / 0.02) as usize + 5) {
+            app.update();
+        }
+        release(&mut app, KeyCode::KeyX);
+        assert_eq!(app.world().resource::<Players>().flashbangs[0], before - 1);
+    }
+
+    /// The up key makes the player jump; the action key does not
+    #[test]
+    fn the_up_key_jumps_and_the_action_key_does_not() {
+        let mut app = play(&small_level());
+        for _ in 0..30 {
+            app.update();
+        }
+        let ground = player_body(&mut app).position.y;
+        hold(&mut app, KeyCode::Space);
+        for _ in 0..10 {
+            app.update();
+        }
+        release(&mut app, KeyCode::Space);
+        assert!((player_body(&mut app).position.y - ground).abs() < 1.0);
+        hold(&mut app, KeyCode::ArrowUp);
+        for _ in 0..10 {
+            app.update();
+        }
+        release(&mut app, KeyCode::ArrowUp);
+        assert!(player_body(&mut app).position.y > ground + 8.0);
     }
 }

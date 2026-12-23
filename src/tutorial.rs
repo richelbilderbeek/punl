@@ -21,17 +21,58 @@ pub const TEXT_BALLOON_FONT_SIZE: f32 = 20.0;
 pub struct TutorialProgress {
     /// Where the player started, in pixels, once the player is there
     pub start_x: Option<f32>,
-    /// The text balloon shown last: 0 for how to move right, 1 for none, 2 for 'what is that',
-    /// 3 for none, 4 for how to use a flashbang, 5 for how to jump
+    /// 0 while the main character tells how to move right, after that 1 + the index in `TALKS`
+    /// of the next talk
     pub step: usize,
+    /// Is the text balloon of the current talk shown?
+    pub shown: bool,
 }
 
-/// How far the player moves right, in Ardean Distances, before wondering what it sees
-pub const WONDER_START: f32 = 0.5;
-/// How far the player moves right, in Ardean Distances, before it stops wondering
-pub const WONDER_END: f32 = 0.9;
-/// How far the player moves right, in Ardean Distances, before being told how to use a flashbang
-pub const FLASHBANG_START: f32 = 1.0;
+/// When a talk of the main character starts or ends
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Moment {
+    /// When the player has moved this many Ardean Distances to the right
+    At(f32),
+    /// When a flashbang has been used
+    Flashbang,
+}
+
+/// What the main character says in the tutorial, from when to when.
+/// `[Space]` is shown as the symbol of the action key, `[Up]` as that of the up key
+pub const TALKS: [(&str, Moment, Moment); 8] = [
+    (
+        "Hey, what is that? Keep moving to the right",
+        Moment::At(0.5),
+        Moment::At(0.9),
+    ),
+    (
+        "Hold [Space] to use a flashbang",
+        Moment::At(1.0),
+        Moment::Flashbang,
+    ),
+    ("Press [Up] to jump", Moment::Flashbang, Moment::At(1.2)),
+    (
+        "A flashbang only lasts a couple of seconds, before it fades out",
+        Moment::At(1.3),
+        Moment::At(1.9),
+    ),
+    (
+        "The circle, called the Ardean View, shows how I see the world",
+        Moment::At(2.0),
+        Moment::At(2.5),
+    ),
+    (
+        "We are approaching a pit with water. It is harmless. Try to jump over it using the Ardean View",
+        Moment::At(2.5),
+        Moment::At(2.9),
+    ),
+    (
+        "Well done! Understanding the Ardean View makes a beginner into an expert",
+        Moment::At(3.2),
+        Moment::At(3.7),
+    ),
+    ("", Moment::At(f32::INFINITY), Moment::At(f32::INFINITY)),
+];
 
 /// The text balloons of the tutorial
 pub struct TutorialPlugin;
@@ -156,41 +197,41 @@ fn follow_progress(
     let x = players.iter().map(|player| player.position.x).next();
     let start_x = *progress.start_x.get_or_insert(x.unwrap_or_default());
     let moved = (x.unwrap_or(start_x) - start_x) / crate::ardean_view::ARDEAN_DISTANCE;
-    let jump = bindings.key(crate::controls::Action::Jump);
-    let next = match progress.step {
-        1 if moved >= WONDER_START => Some((
-            vec![Part::Text(
-                "Hey, what is that? Keep moving to the right".to_string(),
-            )],
-            "Hey, what is that? Keep moving to the right",
-        )),
-        2 if moved >= WONDER_END => Some((vec![], "")),
-        3 if moved >= FLASHBANG_START => Some((
-            vec![
-                Part::Text("Hold ".to_string()),
-                Part::Key(jump),
-                Part::Text(" to use a flashbang".to_string()),
-            ],
-            "Hold [Space] to use a flashbang",
-        )),
-        4 if flashbang.is_some_and(|shown| shown.0) => Some((
-            vec![
-                Part::Text("Press ".to_string()),
-                Part::Key(jump),
-                Part::Text(" to jump".to_string()),
-            ],
-            "Press [Space] to jump",
-        )),
-        _ => None,
+    let flashbang_used = flashbang.is_some_and(|shown| shown.0);
+    let reached = |moment: Moment| match moment {
+        Moment::At(distance) => moved >= distance,
+        Moment::Flashbang => flashbang_used,
     };
-    if let Some((parts, text)) = next {
+    if progress.step == 0 {
+        return;
+    }
+    let (text, start, end) = TALKS[progress.step - 1];
+    if progress.shown && reached(end) {
         balloons
             .iter()
             .for_each(|balloon| commands.entity(balloon).despawn());
-        if !parts.is_empty() {
-            spawn_text_balloon(&mut commands, &mut images, parts, text);
-        }
+        progress.shown = false;
         progress.step += 1;
+    } else if !progress.shown && reached(start) {
+        let mut parts = vec![];
+        let mut rest = text;
+        while let Some(start) = rest.find('[') {
+            let end = rest[start..]
+                .find(']')
+                .map_or(rest.len(), |end| start + end);
+            let action = if &rest[start..=end] == "[Up]" {
+                crate::controls::Action::Up
+            } else {
+                crate::controls::Action::Act
+            };
+            parts.push(Part::Text(rest[..start].to_string()));
+            parts.push(Part::Key(bindings.key(action)));
+            rest = &rest[end + 1..];
+        }
+        parts.push(Part::Text(rest.to_string()));
+        parts.retain(|part| *part != Part::Text(String::new()));
+        spawn_text_balloon(&mut commands, &mut images, parts, text);
+        progress.shown = true;
     }
 }
 
@@ -287,27 +328,38 @@ mod tests {
         app.update();
     }
 
-    /// Tests R20.3: The tutorial level has 1 ground block that is higher than the main ground.
-    /// It is placed to the right, 1.1 AD right from the player's starting position
+    /// Tests R20.3: The tutorial level has a minimal set of features to introduce the player
+    /// to the most important game mechanics. These are: (1) 1 ground block that is higher than the main ground.
+    /// It is placed to the right, 1.1 AD right from the player's starting position,
+    /// (2) a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position
     #[test]
-    fn the_tutorial_has_one_higher_block_just_out_of_sight() {
+    fn the_tutorial_has_a_higher_block_and_a_pit_with_water() {
         use crate::level::{Level, TILE_SIZE, TUTORIAL_PATH, Tile};
         let level = Level::load(TUTORIAL_PATH).unwrap();
+        let (start, start_row) = level.find(Tile::PlayerStart)[0];
+        let surface = start_row + 1;
+        let ad = crate::ardean_view::ARDEAN_DISTANCE / TILE_SIZE;
+        // (1) One higher ground block
         let higher: Vec<_> = level
             .find(Tile::Ground)
             .into_iter()
-            .filter(|&(_, row)| row + 1 < level.height())
+            .filter(|&(_, row)| row < surface)
             .collect();
         assert_eq!(higher.len(), 1);
         let (column, row) = higher[0];
-        assert_eq!(row + 2, level.height());
-        let start = level.find(Tile::PlayerStart)[0].0;
-        let distance = (column - start) as f32 * TILE_SIZE;
-        let wanted = 1.1 * crate::ardean_view::ARDEAN_DISTANCE;
-        assert!(
-            (distance - wanted).abs() <= TILE_SIZE / 2.0,
-            "{distance} {wanted}"
-        );
+        assert_eq!(row + 1, surface);
+        assert!(((column - start) as f32 - 1.1 * ad).abs() <= 0.5);
+        // (2) A pit with water, 2 blocks wide and 3 blocks deep
+        let water = level.find(Tile::Water);
+        assert_eq!(water.len(), 6);
+        let left = water.iter().map(|&(column, _)| column).min().unwrap();
+        let right = water.iter().map(|&(column, _)| column).max().unwrap();
+        assert_eq!(right - left + 1, 2);
+        let top = water.iter().map(|&(_, row)| row).min().unwrap();
+        let bottom = water.iter().map(|&(_, row)| row).max().unwrap();
+        assert_eq!((top, bottom - top + 1), (surface, 3));
+        assert_eq!(level.tile(left as i32, bottom as i32 + 1), Tile::Ground);
+        assert!(((left - start) as f32 - 3.0 * ad).abs() <= 0.5);
     }
 
     /// Tests R20.4: When the player has moved 0.5 AD to the right, the main character says
@@ -334,7 +386,7 @@ mod tests {
     }
 
     /// Tests R20.5: When the player has moved 1.0 AD to the right, the main character says
-    /// 'Hold [Space] to use a flashbang', with the symbol of the jump key.
+    /// 'Hold [Space] to use a flashbang', with the symbol of the action key.
     /// This text is visible until a flashbang has been used
     #[test]
     fn after_20_blocks_the_main_character_tells_how_to_use_a_flashbang() {
@@ -354,12 +406,13 @@ mod tests {
     }
 
     /// Tests R20.6: When the player has used a flashbang, the main character says
-    /// 'Press [Space] to jump', with the symbol of the jump key
+    /// 'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD
     #[test]
     fn after_a_flashbang_the_main_character_tells_how_to_jump() {
         let mut app = start_tutorial();
         press(&mut app, KeyCode::ArrowRight);
         move_right(&mut app, 0.55);
+        move_right(&mut app, 0.95);
         move_right(&mut app, 1.05);
         app.world_mut()
             .insert_resource(crate::flashbang::FlashbangTime(
@@ -369,7 +422,87 @@ mod tests {
         app.update();
         assert_eq!(
             balloon_text(&mut app).as_deref(),
-            Some("Press [Space] to jump")
+            Some("Press [Up] to jump")
+        );
+        move_right(&mut app, 1.25);
+        assert_eq!(balloon_text(&mut app), None);
+    }
+
+    /// Walk through the tutorial, using a flashbang on the way, to this many Ardean Distances
+    fn walk_to(app: &mut App, distance: f32) {
+        press(app, KeyCode::ArrowRight);
+        for step in [0.55, 0.95, 1.05] {
+            move_right(app, step);
+        }
+        app.world_mut()
+            .insert_resource(crate::flashbang::FlashbangTime(
+                crate::flashbang::FLASHBANG_SECONDS,
+            ));
+        app.update();
+        let mut at = 1.05;
+        while at < distance {
+            at = (at + 0.05_f32).min(distance);
+            move_right(app, at);
+        }
+    }
+
+    /// The text balloon at these Ardean Distances in the tutorial
+    fn texts_at(distances: &[f32]) -> Vec<Option<String>> {
+        let mut app = start_tutorial();
+        let mut texts = vec![];
+        for &distance in distances {
+            walk_to(&mut app, distance);
+            texts.push(balloon_text(&mut app));
+        }
+        texts
+    }
+
+    /// Tests R20.7: When the player has progressed to 1.3 AD, the main character says
+    /// 'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD
+    #[test]
+    fn the_main_character_tells_that_a_flashbang_fades_out() {
+        let text =
+            Some("A flashbang only lasts a couple of seconds, before it fades out".to_string());
+        assert_eq!(
+            texts_at(&[1.35, 1.85, 1.95]),
+            vec![text.clone(), text, None]
+        );
+    }
+
+    /// Tests R20.8: When the player has progressed to 2.0 AD, the main character says
+    /// 'The circle, called the Ardean View, shows how I see the world', until the player reaches 2.5 AD
+    #[test]
+    fn the_main_character_tells_what_the_ardean_view_is() {
+        let text =
+            Some("The circle, called the Ardean View, shows how I see the world".to_string());
+        assert_eq!(texts_at(&[2.05, 2.45]), vec![text.clone(), text]);
+    }
+
+    /// Tests R20.9: When the player has progressed to 2.5 AD, the main character says
+    /// 'We are approaching a pit with water. It is harmless. Try to jump over it using the Ardean View',
+    /// until the player reaches 2.9 AD
+    #[test]
+    fn the_main_character_warns_for_the_pit_with_water() {
+        let text = Some(
+            "We are approaching a pit with water. It is harmless. Try to jump over it using the Ardean View"
+                .to_string(),
+        );
+        assert_eq!(
+            texts_at(&[2.55, 2.85, 2.95]),
+            vec![text.clone(), text, None]
+        );
+    }
+
+    /// Tests R20.10: When the player has progressed to 3.2 AD, the main character says
+    /// 'Well done! Understanding the Ardean View makes a beginner into an expert', until the player reaches 3.7 AD
+    #[test]
+    fn the_main_character_says_well_done() {
+        let text = Some(
+            "Well done! Understanding the Ardean View makes a beginner into an expert".to_string(),
+        );
+        assert_eq!(
+            texts_at(&[3.25, 3.65, 3.75]),
+            vec![text.clone(), text, None]
         );
     }
 }

@@ -239,7 +239,12 @@ fn parts_text_in(
                     flex_direction: FlexDirection::Row,
                     align_items: AlignItems::Center,
                     justify_content: JustifyContent::Center,
-                    column_gap: px(font_size * 0.3),
+                    // Big keys, as in the main menu, are 1 pixel from the text after these
+                    column_gap: if key_scale > 1.0 {
+                        px(1)
+                    } else {
+                        px(font_size * 0.3)
+                    },
                     min_height: px(font_size * 1.3),
                     ..default()
                 },

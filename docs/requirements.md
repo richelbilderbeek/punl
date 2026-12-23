@@ -60,9 +60,9 @@ Requirements about the code of the game.
 
 ## 4. Controls
 
-- [x] R4.1: By default, the arrow keys move and Space jumps
-    - [x] R4.1.1: the player does not jump while Down is pressed,
-      so that a flashbang can be triggered without jumping
+- [x] R4.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
+  and the action key (Space) makes the player do an action
+    - [x] R4.1.1: Holding the action key for three seconds triggers a flashbang
 - [x] R4.2: Escape goes back to the main menu
 - [x] R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
@@ -263,7 +263,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
   A player in Beginner mode that touches a flashbang gets one more flashbang.
   Each level has 2 crates with a flashbang, of the second kind, in its ground
     - [x] R10.7.1: In Expert mode, crates with a flashbang are not opened
-- [x] R10.8: A flashbang is triggered by holding Space for 3 seconds, in the game and in any menu.
+- [x] R10.8: A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu.
   When a flashbang is triggered, the 2D view is shown for 5 seconds,
   after which it fades out gradually, in 5 seconds.
   Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
@@ -472,6 +472,7 @@ The rules for all screens, then the rules for each screen.
 - [x] R12.3: In the main menu, the first letter of every button is an image of its key,
   such as the 'S' key for 'Start' and the 'Q' key for 'Quit'.
   These images of keys are twice as big as elsewhere.
+  The space between the image of a key and the text after it is 1 pixel horizontally.
   To fit on the screen, 'Start', the list of the types of game and the list of the modes
   are next to each other, with 'Controls', 'About' and 'Quit' next to each other below these
 - [x] R12.4: The list of the types of game always shows 'Tutorial', '1 player' and '2 players',
@@ -516,6 +517,10 @@ The rules for all screens, then the rules for each screen.
   The information about the game is 'Punl: a 2D Journey is a true 2D platformer,
   that shows the 1D world view of a 2D character'
     - [x] R12.11.1: 'About' shows the version of the game, as in `Cargo.toml`
+    - [x] R12.11.2: The URL of the game must look clickable,
+      similar to how other HTML elements indicate that they are clickable
+    - [x] R12.11.3: When the user clicks on the URL of the game's Zensical homepage,
+      the game opens a web browser at that page
 
 ### Game screen
 
@@ -647,9 +652,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R13.12: Levels have no staircase at the end: the ground before the wall of finish blocks is flat
 - [x] R13.13: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
   in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
-- [x] R13.14: There is a tutorial level, `tutorial.tmx`. It is flat,
-  with only 200 horizontal ground blocks and then a column of finish blocks.
-  On the ground is one higher ground block, see the tutorial level
+- [x] R13.14: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
+  with only the features described in 'Tutorial level', and then a column of finish blocks
 
 ## 14. Music and sound
 
@@ -797,15 +801,26 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R20.2: At the start of the tutorial level, the main character says
   'Press [→] to move right', with the symbol of the key to move right.
   The text balloon goes away when the player pressed the key to move right
-- [x] R20.3: The tutorial level has 1 ground block that is higher than the main ground.
-  It is placed to the right, 1.1 AD right from the player's starting position
+- [x] R20.3: The tutorial level has a minimal set of features to introduce the player
+  to the most important game mechanics. These are: (1) 1 ground block that is higher than the main ground.
+  It is placed to the right, 1.1 AD right from the player's starting position,
+  (2) a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position
 - [x] R20.4: When the player has moved 0.5 AD to the right, the main character says
   'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right
 - [x] R20.5: When the player has moved 1.0 AD to the right, the main character says
-  'Hold [Space] to use a flashbang', with the symbol of the jump key.
+  'Hold [Space] to use a flashbang', with the symbol of the action key.
   This text is visible until a flashbang has been used
 - [x] R20.6: When the player has used a flashbang, the main character says
-  'Press [Space] to jump', with the symbol of the jump key
+  'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD
+- [x] R20.7: When the player has progressed to 1.3 AD, the main character says
+  'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD
+- [x] R20.8: When the player has progressed to 2.0 AD, the main character says
+  'The circle, called the Ardean View, shows how I see the world', until the player reaches 2.5 AD
+- [x] R20.9: When the player has progressed to 2.5 AD, the main character says
+  'We are approaching a pit with water. It is harmless. Try to jump over it using the Ardean View',
+  until the player reaches 2.9 AD
+- [x] R20.10: When the player has progressed to 3.2 AD, the main character says
+  'Well done! Understanding the Ardean View makes a beginner into an expert', until the player reaches 3.7 AD
 
 ## 21. Game
 

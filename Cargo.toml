@@ -11,9 +11,14 @@ bevy = { version = "0.20.1", default-features = false, features = ["2d", "ui", "
 tiled = "0.16.1"
 resvg = { version = "0.51.0", default-features = false, features = ["text", "fontdb"] }
 
+# Opening a web page in a web browser, on a desktop
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+open = "5"
+
 # In a web browser, random numbers come from the browser
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 getrandom = { version = "0.4", features = ["wasm_js"] }
+web-sys = { version = "0.3", features = ["Window"] }
 
 # Drawing SVG images is slow without optimization, also in tests.
 # Only these small crates are optimized, to keep compiling fast

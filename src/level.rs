@@ -1516,9 +1516,8 @@ mod tests {
         }
     }
 
-    /// Tests R13.14: There is a tutorial level, `tutorial.tmx`. It is flat,
-    /// with only 200 horizontal ground blocks and then a column of finish blocks.
-    /// On the ground is one higher ground block, see the tutorial level
+    /// Tests R13.14: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
+    /// with only the features described in 'Tutorial level', and then a column of finish blocks
     #[test]
     fn there_is_a_tutorial_level() {
         let tutorial = Level::load(TUTORIAL_PATH).unwrap();
@@ -1526,7 +1525,6 @@ mod tests {
         let ground = tutorial.find(Tile::Ground);
         let bottom = tutorial.height() - 1;
         assert_eq!(ground.iter().filter(|&&(_, r)| r == bottom).count(), 200);
-        assert_eq!(ground.len(), 201);
         let finish = tutorial.find(Tile::Finish);
         assert_eq!(finish.len(), tutorial.height());
         assert!(finish.iter().all(|&(column, _)| column == 200));
@@ -1536,7 +1534,7 @@ mod tests {
             .filter(|&(column, row)| {
                 !matches!(
                     tutorial.tile(column as i32, row as i32),
-                    Tile::Empty | Tile::Ground | Tile::Finish | Tile::PlayerStart
+                    Tile::Empty | Tile::Ground | Tile::Finish | Tile::PlayerStart | Tile::Water
                 )
             })
             .count();

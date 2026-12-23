@@ -166,8 +166,7 @@ pub fn apply_controls(velocity: &mut Vec2, controls: Controls, on_ground: bool) 
         (false, true) => speed,
         _ => 0.0,
     };
-    // The player does not jump while Down is pressed, so that a flashbang can be triggered
-    if controls.jump && on_ground && !controls.down {
+    if controls.jump && on_ground {
         velocity.y = JUMP_SPEED;
     }
 }
@@ -431,32 +430,6 @@ mod tests {
             true,
         );
         assert_eq!(velocity.x, 0.0);
-    }
-
-    /// Tests R4.1.1: the player does not jump while Down is pressed,
-    /// so that a flashbang can be triggered without jumping
-    #[test]
-    fn the_player_does_not_jump_while_down_is_pressed() {
-        let mut velocity = Vec2::ZERO;
-        apply_controls(
-            &mut velocity,
-            Controls {
-                jump: true,
-                down: true,
-                ..default_controls()
-            },
-            true,
-        );
-        assert_eq!(velocity.y, 0.0);
-        apply_controls(
-            &mut velocity,
-            Controls {
-                jump: true,
-                ..default_controls()
-            },
-            true,
-        );
-        assert_eq!(velocity.y, JUMP_SPEED);
     }
 
     fn default_controls() -> Controls {
