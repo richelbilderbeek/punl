@@ -456,7 +456,7 @@ Table 1: which enemies are introduced at which level
       two blocks wide and one block high, and the player walks over it.
       When the player has passed, the nsana stands up again.
       When the player walks west into an nsana, nothing happens: the player cannot walk through it
-    - [ ] R11.18.2: nsana walk forward until they reach an obstacle or the edge of a pit,
+    - [x] R11.18.2: nsana walk forward until they reach an obstacle or the edge of a pit,
       after which they turn around
 
 ## 12. Screens

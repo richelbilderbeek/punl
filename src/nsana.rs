@@ -28,6 +28,8 @@ pub const LYING_SIZE: Vec2 = Vec2::new(2.0 * TILE_SIZE, TILE_SIZE);
 pub struct Nsana {
     /// Is it lying down, for the player to walk over it?
     pub lying: bool,
+    /// Is it walking to the east? At the start, it walks to the west
+    pub east: bool,
     /// How long the player has passed it, while it lies down, in seconds
     pub seconds: f32,
 }
@@ -66,30 +68,33 @@ pub fn spawn_nsana(commands: &mut Commands, assets: &GameAssets, tile_center: Ve
         .id()
 }
 
-/// An nsana walks to the west, and stands still where it cannot walk on
+/// An nsana walks forward, at the start to the west,
+/// until it reaches an obstacle or the edge of a pit, after which it turns around
 fn walk_west(
     time: Res<Time>,
     level: Res<CurrentLevel>,
-    mut nsana: Query<(&mut Body, &Nsana), Without<Player>>,
+    mut nsana: Query<(&mut Body, &mut Nsana), Without<Player>>,
 ) {
     let seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for (mut body, nsana) in &mut nsana {
+    for (mut body, mut nsana) in &mut nsana {
         if nsana.lying {
             continue;
         }
         let before = *body;
-        let mut direction = -1.0;
+        let forward = if nsana.east { 1.0 } else { -1.0 };
+        let mut direction = forward;
         walk_step_at(&mut body, &mut direction, NSANA_SPEED, &level.0, seconds);
         // In front of its feet, there must be ground to walk on
         let front = crate::physics::tile_below(
             &level.0,
-            body.position.x - body.size.x / 2.0,
+            body.position.x + forward * body.size.x / 2.0,
             body.position.y - body.size.y / 2.0,
         );
         let left = body.size.x / 2.0;
-        if direction > 0.0 || !front.is_solid() || body.position.x < left {
+        if direction != forward || !front.is_solid() || body.position.x < left {
             body.position.x = before.position.x.max(left);
             body.velocity.x = 0.0;
+            nsana.east = !nsana.east;
         }
     }
 }
