@@ -441,6 +441,8 @@ Table 1: which enemies are introduced at which level
       to trap the player between its head and its tail, as in the book:
       after 0.3 seconds, it rises until it lies on top of the ground. Touching it hurts the player.
       After 3 seconds, it slides back under the ground
+    - [ ] R11.17.2: The Bes Sallur hunting animation does not pass/teleport through ground blocks:
+      the loose gravel above its pit opens while it is up, and closes when it is back under the ground
 
 ### nsana
 

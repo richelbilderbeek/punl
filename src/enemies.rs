@@ -774,6 +774,47 @@ mod tests {
         app
     }
 
+    /// Tests R11.17.2: The Bes Sallur hunting animation does not pass/teleport through ground blocks:
+    /// the loose gravel above its pit opens while it is up, and closes when it is back under the ground
+    #[test]
+    fn a_bes_sallur_never_passes_through_ground_blocks() {
+        let mut app = play_with_a_bes_sallur();
+        let surface = 3.0 * TILE_SIZE;
+        let player_at = |x: f32| Vec2::new(x, surface + crate::game::PLAYER_SIZE.y / 2.0);
+        set_player(&mut app, player_at(23.0 * TILE_SIZE), Vec2::ZERO);
+        app.update();
+        set_player(&mut app, player_at(12.0 * TILE_SIZE), Vec2::ZERO);
+        let gravel = |app: &App| {
+            let level = &app.world().resource::<CurrentLevel>().0;
+            (20..26)
+                .map(|column| level.tile(column, 13))
+                .collect::<Vec<_>>()
+        };
+        let mut opened = false;
+        for _ in 0..400 {
+            app.update();
+            set_player(&mut app, player_at(12.0 * TILE_SIZE), Vec2::ZERO);
+            let (_, body) = enemy(&mut app);
+            let level = &app.world().resource::<CurrentLevel>().0;
+            // No part of it is ever in a solid block
+            let inside = Body::new(body.position, body.size - Vec2::splat(1.0));
+            for column in 0..level.width() as i32 {
+                for row in 0..level.height() as i32 {
+                    if level.tile(column, row).is_solid() {
+                        let center =
+                            crate::physics::tile_center(level, column as usize, row as usize);
+                        let block = Body::new(center, Vec2::splat(TILE_SIZE));
+                        assert!(!inside.overlaps(&block), "{column}, {row}");
+                    }
+                }
+            }
+            opened |= gravel(&app).iter().all(|tile| *tile == Tile::Empty);
+        }
+        assert!(opened);
+        // Back under the ground, the gravel is closed again
+        assert!(gravel(&app).iter().all(|tile| *tile == Tile::Ground));
+    }
+
     /// Tests R11.17.1: when the player walks over its pit, a `bes_sallur` bursts up out of the ground,
     /// to trap the player between its head and its tail, as in the book:
     /// after 0.3 seconds, it rises until it lies on top of the ground. Touching it hurts the player.
