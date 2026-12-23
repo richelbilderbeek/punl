@@ -2875,7 +2875,7 @@ mod tests {
         app.world().get_resource::<LevelCleared>().is_some()
     }
 
-    /// Tests R12.18: When the player stands on a finish block, a 5 second happy song plays
+    /// Tests R12.18: When the player touches a finish block, the level is cleared
     #[test]
     fn standing_on_a_finish_block_clears_the_level() {
         let mut app = play(&level_with_finish());
@@ -2927,6 +2927,23 @@ mod tests {
         assert_eq!(count::<Player>(&mut app), 1);
     }
 
+    /// Tests R12.18.1: To indicate that the level is cleared, a 5 second happy song is played,
+    /// as well as the 2D view is shown for these 5 seconds
+    #[test]
+    fn clearing_a_level_plays_a_happy_song_and_shows_the_2d_view() {
+        let mut app = play(&level_with_finish());
+        app.update();
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Hidden);
+        walk(&mut app, KeyCode::ArrowRight, 30);
+        assert!(cleared(&app));
+        assert_eq!(count::<LevelClearedMusic>(&mut app), 1);
+        assert!((LEVEL_CLEARED_SECONDS - 5.0).abs() < f32::EPSILON);
+        app.update();
+        assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
+    }
+
+    /// Tests R12.18.2: After the song, the 'Start level' screen is shown for the next level.
+    /// With two players, it is shown for the other player, if that player has lives left
     #[test]
     fn clearing_a_level_starts_the_next_level() {
         let mut app = play(&level_with_finish());

@@ -573,9 +573,11 @@ The screen while playing: the player in the Ardean View.
 
 ### Level cleared
 
-- [x] R12.18: When the player stands on a finish block, a 5 second happy song plays:
-  the level has been cleared. Then the 'Start level' screen is shown for the next level.
-  With two players, it is shown for the other player, if that player has lives left
+- [x] R12.18: When the player touches a finish block, the level is cleared
+    - [ ] R12.18.1: To indicate that the level is cleared, a 5 second happy song is played,
+      as well as the 2D view is shown for these 5 seconds
+    - [x] R12.18.2: After the song, the 'Start level' screen is shown for the next level.
+      With two players, it is shown for the other player, if that player has lives left
 
 ### 'Game Won' screen
 
