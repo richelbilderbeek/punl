@@ -726,7 +726,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R13.3: Every level ends with a vertical wall of white finish blocks, at the right
+    /// Helps to test R13.4: Every level ends with a vertical wall of white finish blocks, at the right
     #[test]
     fn finish_blocks_are_white() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -952,7 +952,7 @@ mod tests {
 
     /// The tiles of the tileset are in the same order as in `Tile::ALL`,
     /// so that every tile is drawn with its own image
-    /// Helps to test R13.5: In level design, with Tiled, the tiles show what they will be in the game
+    /// Helps to test R13.13: In level design, with Tiled, the tiles show what they will be in the game
     #[test]
     fn the_tileset_has_the_tiles_in_the_order_of_the_game() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -969,7 +969,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.5: In level design, with Tiled, the tiles show what they will be in the game
+    /// Tests R13.13: In level design, with Tiled, the tiles show what they will be in the game
     #[test]
     fn the_tileset_for_level_design_has_the_same_tiles_with_information_inside() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();

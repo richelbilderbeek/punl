@@ -248,7 +248,7 @@ mod tests {
         assert!(read("zensical.toml").contains("\"Requirements\" = \"requirements.md\""));
     }
 
-    /// Tests R17.2: The website tells the story, and that the game is inspired by the book
+    /// Tests R17.7: The website tells the story, and that the game is inspired by the book
     /// 'The Planiverse' by A. K. Dewdney
     #[test]
     fn the_website_tells_the_story_and_the_inspiration() {
@@ -266,39 +266,39 @@ mod tests {
             .collect()
     }
 
-    /// Tests R17.3: The website has an FAQ page, with the questions:
+    /// Tests R17.9: The website has an FAQ page, with the questions:
     #[test]
     fn the_website_has_an_faq() {
         assert!(read("zensical.toml").contains("\"FAQ\" = \"faq.md\""));
         assert_eq!(questions().len(), 5);
     }
 
-    /// Tests R17.3.1: 'Why is the game 'a true 2D platformer'?'
+    /// Tests R17.9.1: 'Why is the game 'a true 2D platformer'?'
     #[test]
     fn the_faq_tells_why_the_game_is_a_true_2d_platformer() {
         assert!(questions().contains(&"Why is the game 'a true 2D platformer'?".to_string()));
     }
 
-    /// Tests R17.3.2: 'What is the story?'
+    /// Tests R17.9.2: 'What is the story?'
     #[test]
     fn the_faq_tells_the_story() {
         assert!(questions().contains(&"What is the story?".to_string()));
     }
 
-    /// Tests R17.3.3: 'What is the game inspired on?', answered with the book
+    /// Tests R17.9.3: 'What is the game inspired on?', answered with the book
     #[test]
     fn the_faq_tells_the_inspiration() {
         assert!(questions().contains(&"What is the game inspired on?".to_string()));
         assert!(read("docs/faq.md").contains("The Planiverse"));
     }
 
-    /// Tests R17.3.4: 'How do I change the font of this website?'
+    /// Tests R17.9.4: 'How do I change the font of this website?'
     #[test]
     fn the_faq_tells_how_to_change_the_font() {
         assert!(questions().contains(&"How do I change the font of this website?".to_string()));
     }
 
-    /// Tests R17.3.5: 'What is that weird second font?', answered with the name of the font
+    /// Tests R17.9.5: 'What is that weird second font?', answered with the name of the font
     #[test]
     fn the_faq_tells_about_the_ardean_font() {
         assert!(questions().contains(&"What is that weird second font?".to_string()));
@@ -306,13 +306,13 @@ mod tests {
         assert!(faq.contains("Ardean font") && faq.contains("font-table"));
     }
 
-    /// Tests R17.4: The website documents that levels are edited with Tiled
+    /// Tests R17.18: The website documents that levels are edited with Tiled
     #[test]
     fn the_website_tells_how_to_edit_levels_with_tiled() {
         assert!(read("docs/levels.md").contains("[Tiled map editor](https://www.mapeditor.org/)"));
     }
 
-    /// Tests R17.5: A 'Documentation' page shows the documentation generated from the code
+    /// Tests R17.19: A 'Documentation' page shows the documentation generated from the code
     #[test]
     fn the_website_shows_the_documentation_of_the_code() {
         assert!(read("docs/documentation.md").contains("code/super_ardean_brothers/index.html"));
@@ -322,7 +322,7 @@ mod tests {
         assert!(read("scripts/build_code_documentation.sh").contains("--document-private-items"));
     }
 
-    /// Tests R17.6: Screenshots of the game in development, with the most recent at the top
+    /// Tests R17.11: Screenshots of the game in development, with the most recent at the top
     #[test]
     fn the_screenshots_exist_with_the_most_recent_at_the_top() {
         let text = read("docs/screenshots.md");
@@ -338,7 +338,7 @@ mod tests {
         }
     }
 
-    /// Tests R17.7: A 'Sprites' page with a table with the columns 'In-game sprite',
+    /// Tests R17.12: A 'Sprites' page with a table with the columns 'In-game sprite',
     /// 'Level design sprite' and 'Description'
     #[test]
     fn the_sprites_page_shows_both_kinds_of_sprites_linking_to_github() {
@@ -350,21 +350,21 @@ mod tests {
         ));
     }
 
-    /// Tests R17.8: No image is stored in two places: the CI scripts copy files to the website
+    /// Tests R17.24: No image is stored in two places: the CI scripts copy files to the website
     #[test]
     fn the_sprites_of_the_website_are_copied_by_ci() {
         assert!(read(".gitignore").contains("/docs/sprites/"));
         assert!(read(".github/workflows/deploy_website.yml").contains("copy_assets_to_website.py"));
     }
 
-    /// Tests R17.9: The website has a logo, which is the player 1 sprite
+    /// Tests R17.2: The website has a logo, which is the player 1 sprite
     #[test]
     fn the_website_has_a_logo() {
         assert!(read("zensical.toml").contains("logo = \"sprites/player_1.svg\""));
         assert!(read("scripts/copy_assets_to_website.py").contains("assets/sprites"));
     }
 
-    /// Tests R17.10: The sprites of level design are part of the website's theme
+    /// Tests R17.5: The sprites of level design are part of the website's theme
     #[test]
     fn the_theme_uses_the_sprites_of_level_design() {
         let theme = read("docs/stylesheets/theme.css");
@@ -372,7 +372,7 @@ mod tests {
         assert!(!theme.contains("../sprites/tiles/"));
     }
 
-    /// Tests R17.11: The website can choose between a readable font (the default), the open Ardean font
+    /// Tests R17.4: The website can choose between a readable font (the default), the open Ardean font
     /// and the solid Ardean font
     #[test]
     fn a_button_switches_the_font() {
@@ -406,7 +406,7 @@ mod tests {
         assert!(read("scripts/create_ardean_font.py").contains("ArdeanFontSolid.ttf"));
     }
 
-    /// Tests R17.12: The website counts its visitors with `GoatCounter`
+    /// Tests R17.6: The website counts its visitors with `GoatCounter`
     #[test]
     fn the_website_counts_its_visitors() {
         assert!(
@@ -415,7 +415,7 @@ mod tests {
         assert!(read("zensical.toml").contains("javascripts/goatcounter.js"));
     }
 
-    /// Tests R17.13: The 'Documentation' page shows class diagrams of the structs and enums,
+    /// Tests R17.20: The 'Documentation' page shows class diagrams of the structs and enums,
     /// one for every group of types that are related
     #[test]
     fn the_documentation_page_shows_a_class_diagram_per_group_of_related_types() {
@@ -467,14 +467,14 @@ mod tests {
         assert!(read("Cargo.toml").contains("pedantic = { level = \"warn\""));
     }
 
-    /// Tests R17.14: The requirements show the maps of all levels, drawn by a CI script
+    /// Tests R17.15: The requirements show the maps of all levels, drawn by a CI script
     #[test]
     fn the_requirements_show_the_maps_of_all_levels() {
         assert!(read("docs/requirements.md").contains("](sprites/level_maps.svg)"));
         assert!(read("scripts/copy_assets_to_website.py").contains("def level_maps"));
     }
 
-    /// Tests R17.14.1: The requirements also show the maps of the special levels:
+    /// Tests R17.15.1: The requirements also show the maps of the special levels:
     /// the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
     #[test]
     fn the_requirements_show_the_maps_of_the_special_levels() {
@@ -485,7 +485,7 @@ mod tests {
         );
     }
 
-    /// Tests R17.15: The 'Levels' page has a table of the levels, with the columns 'Filename'
+    /// Tests R17.14: The 'Levels' page has a table of the levels, with the columns 'Filename'
     /// (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),
     /// and a table like it of the tutorial level and the levels of the menu screens
     #[test]
@@ -510,7 +510,7 @@ mod tests {
         assert!(read("scripts/copy_assets_to_website.py").contains("docs/sprites/levels"));
     }
 
-    /// Tests R17.16: The order of the pages of the website is: 'Home', 'How to play',
+    /// Tests R17.3: The order of the pages of the website is: 'Home', 'How to play',
     /// 'Screenshots', 'FAQ', then the other pages
     #[test]
     fn the_pages_of_the_website_are_in_order() {
@@ -522,7 +522,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R13.2: All levels are made by the script [`scripts/`create_levels`.py`](https://github.com/richelbilderbeek/`super_ardean_brothers`/blob/main/scripts/`create_levels`.py)
+    /// Helps to test R13.10: All levels are made by the script [`scripts/`create_levels`.py`](https://github.com/richelbilderbeek/`super_ardean_brothers`/blob/main/scripts/`create_levels`.py)
     #[test]
     fn all_levels_are_made_by_a_script() {
         let script = read("scripts/create_levels.py");
@@ -534,13 +534,13 @@ mod tests {
         assert!(!read("docs/levels.md").contains("made by hand"));
     }
 
-    /// Tests R6.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
+    /// Tests R6.2: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
     #[test]
     fn the_ardean_view_is_inspired_by_the_planiverse() {
         assert!(read("src/ardean_view.rs").contains("inspired by the book 'The Planiverse'"));
     }
 
-    /// Tests R17.17: Like the requirements, the documentation of the code shows the images
+    /// Tests R17.21: Like the requirements, the documentation of the code shows the images
     /// of the screens, the sprites and the maps of the levels
     #[test]
     fn the_code_documentation_shows_the_images_of_the_requirements() {
@@ -570,7 +570,7 @@ mod tests {
         }
     }
 
-    /// Tests R17.18: The documentation of the code has the same theme as the website,
+    /// Tests R17.22: The documentation of the code has the same theme as the website,
     /// with the readable font
     #[test]
     fn the_code_documentation_has_the_theme_of_the_website() {
@@ -633,7 +633,7 @@ mod tests {
         }
     }
 
-    /// Tests R17.19: On the 'Documentation' page, every class, in the class diagrams and in the list
+    /// Tests R17.23: On the 'Documentation' page, every class, in the class diagrams and in the list
     /// below these, and every module, links to its documentation in the documentation of the code
     #[test]
     fn classes_and_modules_on_the_documentation_page_link_to_their_documentation() {
@@ -650,7 +650,7 @@ mod tests {
         assert!(page.contains(&format!("[`about`]({code}about/index.html)")));
     }
 
-    /// Tests R17.20: A page called 'Run-time speed profile', with the requirements specified at that section
+    /// Tests R17.17: A page called 'Run-time speed profile', with the requirements specified at that section
     #[test]
     fn the_website_shows_a_run_time_speed_profile() {
         assert!(
@@ -680,7 +680,7 @@ mod tests {
         "bar_prala",
     ];
 
-    /// Tests R17.21: The website has a page about Arde, the world of the game, that uses the images of the game.
+    /// Tests R17.8: The website has a page about Arde, the world of the game, that uses the images of the game.
     /// It shows the map of Arde of the 'Start level' screen and an image of the planet Arde,
     /// the sprites of the players (who are nsana), the sprite of a closed door (the swing stairs
     /// and the door together), and the sprite of every plant and animal that it describes.
@@ -721,7 +721,7 @@ mod tests {
         })
     }
 
-    /// Tests R17.22: The 'Sprites' page has a section 'Unused sprites',
+    /// Tests R17.13: The 'Sprites' page has a section 'Unused sprites',
     /// with a table of the sprites that are not used in the game (yet)
     #[test]
     fn the_sprites_page_lists_the_unused_sprites() {
@@ -735,7 +735,7 @@ mod tests {
         }
     }
 
-    /// Tests R17.23: The website has a page 'Sound', on which a visitor can play all music and sound effects:
+    /// Tests R17.16: The website has a page 'Sound', on which a visitor can play all music and sound effects:
     /// in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'.
     /// The past ones are the earlier versions of the music and sound effects, from the history of the repository
     #[test]
@@ -1053,7 +1053,7 @@ mod tests {
         );
     }
 
-    /// Tests R17.24: The 'How to play' page starts with an interesting image of the game
+    /// Tests R17.10: The 'How to play' page starts with an interesting image of the game
     /// when a flashbang has been triggered, and does not describe developer mode nor its F keys.
     /// Its second image is an interesting and current image of the game without a flashbang active
     #[test]

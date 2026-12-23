@@ -602,7 +602,7 @@ mod tests {
         );
     }
 
-    /// Tests R6.4: At each angle, the circle shows the color of the outline of the first block
+    /// Tests R6.6: At each angle, the circle shows the color of the outline of the first block
     #[test]
     fn cannot_look_behind_anything() {
         let mut level = empty_level();
@@ -655,7 +655,7 @@ mod tests {
         assert_eq!(colors[90], NOTHING_COLOR);
     }
 
-    /// Tests R6.3: The Ardean View is a circle around the character, as big as fits on the screen,
+    /// Tests R6.4: The Ardean View is a circle around the character, as big as fits on the screen,
     #[test]
     fn view_fits_on_the_screen_and_is_20_pixels_thick() {
         assert_eq!(THICKNESS_PIXELS, 20.0);
@@ -667,7 +667,7 @@ mod tests {
         assert!((zoomed_outer - zoomed_inner - 2.0 * (outer - inner)).abs() < 0.001);
     }
 
-    /// Tests R6.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
+    /// Tests R6.5: The circle is 20 pixels thick. In the Ardean View, it is visible whether
     #[test]
     fn the_view_of_a_player_with_thick_skin_is_twice_as_thick() {
         let (inner, outer) = view_radii(1.0);
@@ -725,7 +725,7 @@ mod tests {
         assert_eq!(transform.translation.z, ARDEAN_VIEW_Z);
     }
 
-    /// Tests R6.8: The Ardean View updates when the character moves
+    /// Tests R6.10: The Ardean View updates when the character moves
     #[test]
     fn ardean_view_updates_when_the_player_moves() {
         let mut app = play_level_1();
@@ -764,7 +764,7 @@ mod tests {
         );
     }
 
-    /// Tests R6.5: The Ardean View shows the lighter color when it sees a horizontal outline,
+    /// Tests R6.7: The Ardean View shows the lighter color when it sees a horizontal outline,
     #[test]
     fn sees_a_box_and_its_side() {
         let half = Vec2::splat(8.0);
@@ -783,7 +783,7 @@ mod tests {
         assert_eq!(box_hit(Vec2::ZERO, Vec2::Y, center, half), None);
     }
 
-    /// Tests R6.7: The Ardean View sees enemies and items too, with the same rules as tiles
+    /// Tests R6.9: The Ardean View sees enemies and items too, with the same rules as tiles
     #[test]
     fn sees_enemies_before_tiles_behind_them() {
         let mut level = empty_level();
@@ -836,7 +836,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R6.6: The Ardean View sees the outlines of enemies as they are drawn, at any angle
+    /// Tests R6.8: The Ardean View sees the outlines of enemies as they are drawn, at any angle
     #[test]
     fn the_ardean_view_sees_the_outlines_of_enemies_at_any_angle() {
         let level = empty_level();
@@ -866,7 +866,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R6.6: The Ardean View sees the outlines of enemies as they are drawn, at any angle
+    /// Helps to test R6.8: The Ardean View sees the outlines of enemies as they are drawn, at any angle
     #[test]
     fn the_ardean_view_does_not_see_an_enemy_where_its_outline_is_not() {
         // The top corners of the walk_enemy are outside of its outline
@@ -931,7 +931,7 @@ mod tests {
         );
     }
 
-    /// Tests R6.9: Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View,
+    /// Tests R6.11: Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View,
     /// so that, in the menu screens, it also sees the enemies in the corners of the room
     #[test]
     fn character_sees_13_blocks_far() {
@@ -965,7 +965,7 @@ mod tests {
         assert!(red.red > red.green && red.red > red.blue);
     }
 
-    /// Helps to test R6.6: The Ardean View sees the outlines of enemies as they are drawn, at any angle
+    /// Helps to test R6.8: The Ardean View sees the outlines of enemies as they are drawn, at any angle
     #[test]
     fn the_ardean_view_sees_the_outlines_of_items_at_any_angle() {
         for thing in [Thing::Cross, Thing::ExtraLife] {
@@ -973,7 +973,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R6.7: The Ardean View sees enemies and power-ups too, with the same rules as tiles
+    /// Helps to test R6.9: The Ardean View sees enemies and power-ups too, with the same rules as tiles
     #[test]
     fn ardean_view_sees_crosses_while_playing() {
         let mut app = play_level_1();
@@ -1023,7 +1023,7 @@ mod tests {
         assert!(outline_colors(Thing::Cross).contains(&seen));
     }
 
-    /// Helps to test R6.7: The Ardean View sees enemies and power-ups too, with the same rules as tiles
+    /// Helps to test R6.9: The Ardean View sees enemies and power-ups too, with the same rules as tiles
     #[test]
     fn sees_walking_enemies_in_their_colors() {
         let mut colors = std::collections::HashSet::new();

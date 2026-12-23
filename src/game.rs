@@ -1729,7 +1729,7 @@ mod tests {
         *query.single(app.world()).unwrap()
     }
 
-    /// Tests R6.2: The Ardean View is the only view, unless (1) the player uses a flashbang,
+    /// Tests R6.3: The Ardean View is the only view, unless (1) the player uses a flashbang,
     /// or (2) the 2D view is shown in developer mode
     #[test]
     fn regular_view_is_hidden_in_normal_mode() {
@@ -2708,7 +2708,7 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Helps to test R13.3: Every level ends with a vertical wall of white finish blocks, at the right
+    /// Helps to test R13.4: Every level ends with a vertical wall of white finish blocks, at the right
     #[test]
     fn touching_the_wall_of_finish_blocks_from_the_side_clears_the_level() {
         let mut level = small_level();

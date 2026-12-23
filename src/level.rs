@@ -572,7 +572,7 @@ mod tests {
         assert!(Level::load(&path).is_err());
     }
 
-    /// Tests R13.4: The levels are stored in Tiled maps, read with the
+    /// Tests R13.11: The levels are stored in Tiled maps, read with the
     #[test]
     fn saved_level_loads_the_same() {
         let mut level = Level::new(4, 3);
@@ -677,7 +677,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R13.2: All levels are made by the script `scripts/create_levels.py`.
+    /// Tests R13.10: All levels are made by the script `scripts/create_levels.py`.
     /// All levels are 200 blocks wide
     #[test]
     fn all_levels_are_200_blocks_wide() {
@@ -687,7 +687,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.3: Every level ends with a vertical wall of white finish blocks, at the right,
+    /// Tests R13.4: Every level ends with a vertical wall of white finish blocks, at the right,
     /// one block wide. A finish block is only a white vertical line at its left side, not a square.
     /// The wall goes from the top of the level down to the ground. The top line of the ground
     /// stops where the line of the finish blocks starts: the ground under the wall shows no lines
@@ -802,7 +802,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.8: Each level has at least 6 cross power-ups and 1 extra life,
+    /// Tests R13.7: Each level has at least 6 cross power-ups and 1 extra life,
     /// in crates of the second kind, in its ground
     #[test]
     fn every_level_has_enough_power_ups() {
@@ -1008,7 +1008,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.7: Levels never have free-floating ceilings, nor blocks that float in the air
+    /// Tests R13.6: Levels never have free-floating ceilings, nor blocks that float in the air
     #[test]
     fn there_are_no_floating_blocks() {
         for number in 1..=LEVEL_COUNT {
@@ -1290,7 +1290,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.9: There are no gaps: the ground is connected from the start to the end of a level
+    /// Tests R13.5: There are no gaps: the ground is connected from the start to the end of a level
     #[test]
     fn there_are_no_gaps() {
         for number in 1..=LEVEL_COUNT {
@@ -1303,7 +1303,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.10: The levels show that the center of the continent is higher than its edges
+    /// Tests R13.8: The levels show that the center of the continent is higher than its edges
     #[test]
     fn levels_go_up_to_the_center_of_the_continent_and_down_from_it() {
         for number in 1..=LEVEL_COUNT {
@@ -1420,7 +1420,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.11: The levels used as menu backgrounds follow the same principles
+    /// Tests R13.3: The levels used as menu backgrounds follow the same principles
     /// of level design as the other levels
     #[test]
     fn menu_levels_follow_the_principles_of_level_design() {
@@ -1432,7 +1432,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.11.1: like all regular levels, the levels behind the menu screens have no ceiling
+    /// Tests R13.3.1: like all regular levels, the levels behind the menu screens have no ceiling
     #[test]
     fn menu_levels_have_no_ceiling() {
         for name in MENU_LEVELS {
@@ -1443,7 +1443,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.11.2: the ground of the levels behind the menu screens is as low as possible
+    /// Tests R13.3.2: the ground of the levels behind the menu screens is as low as possible
     /// while still being visible, so that the enemies, when shown in debug mode,
     /// do not go through the text of the menu screens
     #[test]
@@ -1598,7 +1598,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
+    /// Tests R13.12: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
     #[test]
     fn saved_levels_use_the_tileset_for_level_design() {
         assert!(
@@ -1619,7 +1619,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.13: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
+    /// Tests R13.2: There is a tutorial level, `tutorial.tmx`. It is flat ground of 200 blocks wide,
     /// with only the features described in 'Tutorial level', and then a column of finish blocks
     #[test]
     fn there_is_a_tutorial_level() {

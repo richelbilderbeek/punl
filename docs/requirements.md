@@ -105,25 +105,25 @@ Developer mode is for the developers of the game, to test it.
 [![The Ardean View](screenshots/2026-12-21_screens/ardean_view.png){ width="384" }](screenshots/2026-12-21_screens/ardean_view.png)
 
 - [x] R6.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
-- [x] R6.2: The Ardean View is the only view, unless (1) the player uses a flashbang,
+- [x] R6.2: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
+- [x] R6.3: The Ardean View is the only view, unless (1) the player uses a flashbang,
   or (2) the 2D view is shown in developer mode
-- [x] R6.3: The Ardean View is a circle around the character, as big as fits on the screen,
+- [x] R6.4: The Ardean View is a circle around the character, as big as fits on the screen,
   drawn over the 2D view
-- [x] R6.4: At each angle, the circle shows the color of the outline of the first block
+- [x] R6.5: The circle is 20 pixels thick. In the Ardean View, it is visible whether
+  the player has thick skin: the view of a player with thick skin is twice as thick
+- [x] R6.6: At each angle, the circle shows the color of the outline of the first block
   that the character sees in that direction. The character cannot look behind anything
-- [x] R6.5: The Ardean View shows the lighter color when it sees a horizontal outline,
+- [x] R6.7: The Ardean View shows the lighter color when it sees a horizontal outline,
   and the darker color when it sees a vertical outline
-- [x] R6.6: The Ardean View sees the outlines of enemies as they are drawn, at any angle.
+- [x] R6.8: The Ardean View sees the outlines of enemies as they are drawn, at any angle.
   A slanted line has a color between the lighter and the darker color:
   the steeper the line, the darker
-- [x] R6.7: The Ardean View sees enemies and power-ups too, with the same rules as tiles.
+- [x] R6.9: The Ardean View sees enemies and power-ups too, with the same rules as tiles.
   Enemies and power-ups are only shown as images in the 2D view
-- [x] R6.8: The Ardean View updates when the character moves
-- [x] R6.9: Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View,
+- [x] R6.10: The Ardean View updates when the character moves
+- [x] R6.11: Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View,
   so that, in the menu screens, it also sees the enemies in the corners of the room
-- [x] R6.10: The circle is 20 pixels thick. In the Ardean View, it is visible whether
-  the player has thick skin: the view of a player with thick skin is twice as thick
-- [x] R6.11: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
 - [x] R6.12: How far the player can see is called 1 Ardean Distance, or 1 AD for short
 
 ## 7. Sprites
@@ -647,43 +647,43 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 [![The maps of the special levels](sprites/special_level_maps.svg){ width="100%" }](sprites/special_level_maps.svg)
 
 - [x] R13.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
-- [x] R13.2: All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
-  All levels are 200 blocks wide
-- [x] R13.3: Every level ends with a vertical wall of white finish blocks, at the right,
+- [x] R13.2: There is a tutorial level, [`tutorial.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tutorial.tmx). It is flat ground of 200 blocks wide,
+  with only the features described in 'Tutorial level', and then a column of finish blocks
+- [x] R13.3: The levels used as menu backgrounds follow the same principles of level design
+  as the regular levels
+    - [x] R13.3.1: like all regular levels, the levels behind the menu screens have no ceiling
+    - [x] R13.3.2: the ground of the levels behind the menu screens is as low as possible
+      while still being visible, so that the enemies, when shown in the 2D view,
+      do not go through the text of the menu screens
+- [x] R13.4: Every level ends with a vertical wall of white finish blocks, at the right,
   one block wide. A finish block is only a white vertical line at its left side, not a square.
   The wall goes from the top of the level down to the ground. The top line of the ground
   stops where the line of the finish blocks starts: the ground under the wall shows no lines
   The player that touches the wall from the side clears the level
-- [x] R13.4: The levels are stored in Tiled maps, read with the
-  [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
-- [x] R13.5: In level design, with Tiled, the tiles show what they will be in the game:
-  blocks and pipes are filled in, and the kinds of crates look different.
-  Enemies are fully filled in, in their own color.
-  This tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines
-- [x] R13.6: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
-  the game has no level editor
-- [x] R13.7: Levels never have free-floating ceilings, nor blocks that float in the air:
-  every block is connected to the bottom of the level by other blocks
-- [x] R13.8: Each level has at least 6 cross power-ups and 1 extra life,
-  in crates of the second kind, in its ground
-- [x] R13.9: There are no gaps: the ground is connected from the start to the end of a level.
+- [x] R13.5: There are no gaps: the ground is connected from the start to the end of a level.
   Instead of pits, there are lower areas
-- [x] R13.10: The levels show that the center of the continent is higher than its edges.
+- [x] R13.6: Levels never have free-floating ceilings, nor blocks that float in the air:
+  every block is connected to the bottom of the level by other blocks
+- [x] R13.7: Each level has at least 6 cross power-ups and 1 extra life,
+  in crates of the second kind, in its ground
+- [x] R13.8: The levels show that the center of the continent is higher than its edges.
   In the first half of the levels (levels 1 to 4), a level goes up:
   the ground where the player starts is at least 5 blocks lower than the ground at the finish.
   In the last half of the levels (levels 6 to 9), a level goes down:
   the ground where the player starts is at least 5 blocks higher than the ground at the finish.
   Level 5 is in the middle, in the highest region, Dahl Radam
-- [x] R13.11: The levels used as menu backgrounds follow the same principles of level design
-  as the regular levels
-    - [x] R13.11.1: like all regular levels, the levels behind the menu screens have no ceiling
-    - [x] R13.11.2: the ground of the levels behind the menu screens is as low as possible
-      while still being visible, so that the enemies, when shown in the 2D view,
-      do not go through the text of the menu screens
-- [x] R13.12: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
+- [x] R13.9: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
   in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
-- [x] R13.13: There is a tutorial level, [`tutorial.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tutorial.tmx). It is flat ground of 200 blocks wide,
-  with only the features described in 'Tutorial level', and then a column of finish blocks
+- [x] R13.10: All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
+  All levels are 200 blocks wide
+- [x] R13.11: The levels are stored in Tiled maps, read with the
+  [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
+- [x] R13.12: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
+  the game has no level editor
+- [x] R13.13: In level design, with Tiled, the tiles show what they will be in the game:
+  blocks and pipes are filled in, and the kinds of crates look different.
+  Enemies are fully filled in, in their own color.
+  This tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines
 
 ## 14. Music and sound
 
@@ -720,67 +720,67 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 ## 17. Website
 
 - [x] R17.1: A Zensical website that tells about the game, and shows these requirements
-- [x] R17.2: The website tells the story, and that the game is inspired by the book
-  'The Planiverse' by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney)
-- [x] R17.3: The website has an FAQ page, with the questions:
-    - [x] R17.3.1: 'Why is the game 'a true 2D platformer'?'
-    - [x] R17.3.2: 'What is the story?'
-    - [x] R17.3.3: 'What is the game inspired on?', answered with the book
-      'The Planiverse' by A. K. Dewdney
-    - [x] R17.3.4: 'How do I change the font of this website?'
-    - [x] R17.3.5: 'What is that weird second font?', answered with the name of the font
-      and a table with all characters of the font
-- [x] R17.4: The website documents that levels are edited with Tiled
-- [x] R17.5: A 'Documentation' page shows the documentation generated from the code, with rustdoc:
-  all types, free functions and member functions, also the private ones.
-  It is updated by the CI script that builds the website, which runs at every change,
-  so also when the code (the `.rs` files) changes
-- [x] R17.6: Screenshots of the game in development, including the menu,
-  in `docs/screenshots`, each with the changes that caused it,
-  with the most recent at the top
-- [x] R17.7: A 'Sprites' page with a table with the columns 'In-game sprite',
-  'Filename' (the name of the in-game sprite, in code markup, linking to the sprite on the website),
-  'Level design sprite' (the tile in Tiled, if any) and 'Description'.
-  A sprite and its level design sprite are in the same row.
-  Clicking a sprite goes to its file in the GitHub repository
-- [x] R17.8: No image is stored in two places: the CI scripts copy files to the website
-- [x] R17.9: The website has a logo, which is the player 1 sprite
-- [x] R17.10: The sprites of level design are part of the website's theme
-- [x] R17.11: The website can choose between a readable font (the default), the open Ardean font
-  and the solid Ardean font
-- [x] R17.12: The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
-- [x] R17.13: The 'Documentation' page shows class diagrams of the structs and enums, per module,
-  with how these relate: a type that has another type in it, and a type that implements a trait.
-  There is one class diagram for every group of types that are related.
-  These are updated by the CI script that builds the website
-- [x] R17.14: The requirements show the maps of all levels, drawn by a CI script
-    - [x] R17.14.1: The requirements also show the maps of the special levels:
-      the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
-- [x] R17.15: The 'Levels' page has a table of the levels, with the columns 'Filename'
-  (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),
-  and a table like it of the tutorial level and the levels of the menu screens
-- [x] R17.16: The order of the pages of the website is: 'Home', 'How to play', 'Screenshots', 'FAQ',
+- [x] R17.2: The website has a logo, which is the player 1 sprite
+- [x] R17.3: The order of the pages of the website is: 'Home', 'How to play', 'Screenshots', 'FAQ',
   then the other pages
-- [x] R17.17: Like the requirements, the documentation of the code shows the images
-  of the screens, the sprites and the maps of the levels
-- [x] R17.18: The documentation of the code has the same theme as the website,
-  with the readable font
-- [x] R17.19: On the 'Documentation' page, every class, in the class diagrams and in the list
-  below these, and every module, links to its documentation in the documentation of the code
-- [x] R17.20: A page called 'Run-time speed profile', with the requirements specified at that section
-- [x] R17.21: The website has a page about Arde, the world of the game, that uses the images of the game.
+- [x] R17.4: The website can choose between a readable font (the default), the open Ardean font
+  and the solid Ardean font
+- [x] R17.5: The sprites of level design are part of the website's theme
+- [x] R17.6: The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
+- [x] R17.7: The website tells the story, and that the game is inspired by the book
+  'The Planiverse' by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney)
+- [x] R17.8: The website has a page about Arde, the world of the game, that uses the images of the game.
   It shows the map of Arde of the 'Start level' screen and an image of the planet Arde,
   the sprites of the players (who are nsana), the sprite of a closed door (the swing stairs
   and the door together), and the sprite of every plant and animal that it describes.
   Plants and animals that are not in the game yet have a sprite too
-- [x] R17.22: The 'Sprites' page has a section 'Unused sprites',
-  with a table of the sprites that are not used in the game (yet)
-- [x] R17.23: The website has a page 'Sound', on which a visitor can play all music and sound effects:
-  in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'.
-  The past ones are the earlier versions of the music and sound effects, from the history of the repository
-- [x] R17.24: The 'How to play' page starts with an interesting image of the game
+- [x] R17.9: The website has an FAQ page, with the questions:
+    - [x] R17.9.1: 'Why is the game 'a true 2D platformer'?'
+    - [x] R17.9.2: 'What is the story?'
+    - [x] R17.9.3: 'What is the game inspired on?', answered with the book
+      'The Planiverse' by A. K. Dewdney
+    - [x] R17.9.4: 'How do I change the font of this website?'
+    - [x] R17.9.5: 'What is that weird second font?', answered with the name of the font
+      and a table with all characters of the font
+- [x] R17.10: The 'How to play' page starts with an interesting image of the game
   when a flashbang has been triggered, and does not describe developer mode nor its F keys.
   Its second image is an interesting and current image of the game without a flashbang active
+- [x] R17.11: Screenshots of the game in development, including the menu,
+  in `docs/screenshots`, each with the changes that caused it,
+  with the most recent at the top
+- [x] R17.12: A 'Sprites' page with a table with the columns 'In-game sprite',
+  'Filename' (the name of the in-game sprite, in code markup, linking to the sprite on the website),
+  'Level design sprite' (the tile in Tiled, if any) and 'Description'.
+  A sprite and its level design sprite are in the same row.
+  Clicking a sprite goes to its file in the GitHub repository
+- [x] R17.13: The 'Sprites' page has a section 'Unused sprites',
+  with a table of the sprites that are not used in the game (yet)
+- [x] R17.14: The 'Levels' page has a table of the levels, with the columns 'Filename'
+  (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),
+  and a table like it of the tutorial level and the levels of the menu screens
+- [x] R17.15: The requirements show the maps of all levels, drawn by a CI script
+    - [x] R17.15.1: The requirements also show the maps of the special levels:
+      the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
+- [x] R17.16: The website has a page 'Sound', on which a visitor can play all music and sound effects:
+  in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'.
+  The past ones are the earlier versions of the music and sound effects, from the history of the repository
+- [x] R17.17: A page called 'Run-time speed profile', with the requirements specified at that section
+- [x] R17.18: The website documents that levels are edited with Tiled
+- [x] R17.19: A 'Documentation' page shows the documentation generated from the code, with rustdoc:
+  all types, free functions and member functions, also the private ones.
+  It is updated by the CI script that builds the website, which runs at every change,
+  so also when the code (the `.rs` files) changes
+- [x] R17.20: The 'Documentation' page shows class diagrams of the structs and enums, per module,
+  with how these relate: a type that has another type in it, and a type that implements a trait.
+  There is one class diagram for every group of types that are related.
+  These are updated by the CI script that builds the website
+- [x] R17.21: Like the requirements, the documentation of the code shows the images
+  of the screens, the sprites and the maps of the levels
+- [x] R17.22: The documentation of the code has the same theme as the website,
+  with the readable font
+- [x] R17.23: On the 'Documentation' page, every class, in the class diagrams and in the list
+  below these, and every module, links to its documentation in the documentation of the code
+- [x] R17.24: No image is stored in two places: the CI scripts copy files to the website
 - [x] R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
   and it always links to the underlying script
 - [x] R17.26: Every image on the website is a clickable link to that image
