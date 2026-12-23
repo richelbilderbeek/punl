@@ -407,12 +407,12 @@ mod tests {
         }
     }
 
-    /// Tests R18.2: Releases `v0.1` to `v0.20`
+    /// Tests R18.2: Releases `v0.1` to `v0.21`
     #[test]
     fn the_version_is_at_least_that_of_the_latest_release() {
         let version = env!("CARGO_PKG_VERSION");
         let minor: u32 = version.split('.').nth(1).unwrap().parse().unwrap();
-        assert!(version.starts_with("0.") && minor >= 20, "{version}");
+        assert!(version.starts_with("0.") && minor >= 21, "{version}");
     }
 
     /// Tests R18.3: The version of the game in `Cargo.toml` matches the latest release,
@@ -745,7 +745,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R19.1: AI collaboration is possible
+    /// Tests R19.1: AI collaboration must be possible
     #[test]
     fn ai_collaboration_is_possible() {
         assert!(communication_rules().contains("AI collaboration is possible"));
@@ -1061,5 +1061,14 @@ mod tests {
         assert!(
             read("zensical.toml").contains(r#"{ "Communication" = "communication/README.md" }"#)
         );
+    }
+
+    /// Tests R19.16: Assume that all collaborators collaborate for fun and in their spare time.
+    /// Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored
+    #[test]
+    fn collaborators_collaborate_for_fun_in_their_spare_time() {
+        let rules = communication_rules();
+        assert!(rules.contains("collaborate for fun and in their spare time"));
+        assert!(rules.contains("Requests to hurry up are pointed to this rule in a friendly way"));
     }
 }

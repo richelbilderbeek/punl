@@ -21,6 +21,7 @@
 //! `ardean:<number>:<column>` is that place in a level in the Ardean View only,
 //! `flashbang:<number>:<column>` is that place while a flashbang is active,
 //! `tutorial` is the start of the tutorial level,
+//! `cleared:<number>:<column>` is a player that clears the level by touching the finish blocks there,
 //! and `game_over` is the 'Game Over' screen.
 
 use bevy::prelude::*;
@@ -71,7 +72,7 @@ struct Target {
 
 /// The place of a screen of a level, such as 'level:4:180': its level number and column
 fn place_of(name: &str) -> Option<(usize, f32)> {
-    let place = ["level:", "ardean:", "flashbang:"]
+    let place = ["level:", "ardean:", "flashbang:", "cleared:"]
         .iter()
         .find_map(|prefix| name.strip_prefix(prefix))?;
     let (number, column) = place.split_once(':').expect("Use 'level:number:column'");
@@ -235,7 +236,10 @@ fn take_screenshot(
         commands.insert_resource(super_ardean_brothers::game::Death::new());
     }
     // In level 2, wait until the plant has come out of its pipe
-    let screenshot_frame = if name == "level_2" || place_of(name).is_some() {
+    let screenshot_frame = if name.starts_with("cleared:") {
+        // Soon after clearing the level, while the 2D view is shown
+        60
+    } else if name == "level_2" || place_of(name).is_some() {
         250
     } else if name == "level_start" {
         // Soon after starting the game, while the 'Start level' screen is shown

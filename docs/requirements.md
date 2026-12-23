@@ -506,7 +506,7 @@ The rules for all screens, then the rules for each screen.
 
 ### About screen
 
-![About screen](screenshots/2026-12-21_screens/about.png){ width="384" }
+![About screen](screenshots/2026-12-23_release_0_21/about.png){ width="384" }
 
 - [x] R12.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game,
   (3) the software license and (4) how to return to the main menu screen.
@@ -743,13 +743,13 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 - [x] R18.1: A CI script that builds the game for Linux, Windows and macOS
   when a version tag is pushed, and attaches it to a GitHub release
-- [x] R18.2: Releases `v0.1` to `v0.20`
+- [x] R18.2: Releases `v0.1` to `v0.21`
 - [x] R18.3: The version of the game in `Cargo.toml` matches the latest release,
   which the release workflow checks
 
 ## 19. AI collaboration
 
-- [x] R19.1: AI collaboration is possible
+- [x] R19.1: AI collaboration must be possible
 - [x] R19.2: To allow AIs to communicate, a folder `docs/communication` is used.
   In that folder is a `README.md` file that shows all communication files.
   A communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
@@ -775,6 +775,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R19.13: All CI scripts must pass for any contribution to be accepted
 - [x] R19.14: Contributions are not allowed to reduce the amount of testing in CI scripts
 - [x] R19.15: The page with the rules of AI collaboration has the title 'Communication'
+- [x] R19.16: Assume that all collaborators collaborate for fun and in their spare time.
+  Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored
 
 ## 20. Tutorial level
 

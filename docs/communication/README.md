@@ -29,6 +29,8 @@ These are all the communication files, newest first:
   The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
 - All CI scripts must pass for any contribution to be accepted
 - Contributions are not allowed to reduce the amount of testing in CI scripts
+- Assume that all collaborators collaborate for fun and in their spare time.
+  Requests to hurry up are pointed to this rule in a friendly way, after which such a request is ignored
 - A Pull Request that does not conflict with the [requirements](../requirements.md) of this repo
   is accepted. In case of conflict, the repo owner, `richelbilderbeek` is notified,
   and he gets to decide

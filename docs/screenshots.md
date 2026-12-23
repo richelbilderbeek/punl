@@ -5,6 +5,26 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-23: version 0.21: a tutorial, a calmer main menu and clearing levels in 2D
+
+Changes:
+
+- A tutorial level: flat, in which the main character talks in a text balloon
+- The main menu shows the types of game and the modes as small lists, with the chosen option in bold.
+  At startup, the tutorial is chosen, in Beginner mode
+- When a level is cleared, the 2D view is shown while the happy song plays
+- The control keys are shown at the bottom right of the game screen, the flashbangs above the lives
+- The nsana that are not players are blue, and walk past the player
+- The cactus is mostly spiky
+- Power-ups are never shown on-screen: opening a crate gives its power-up at once
+- The website has a page 'Levels' with all levels, and the logo is the sprite of player 1
+
+![The tutorial: the main character talks](screenshots/2026-12-23_release_0_21/tutorial.png)
+![The main menu, with small lists](screenshots/2026-12-23_release_0_21/menu.png)
+![A cleared level shows the 2D view](screenshots/2026-12-23_release_0_21/cleared.png)
+![A flashbang in the rain, with a blue nsana](screenshots/2026-12-23_release_0_21/flashbang.png)
+![The 'About' screen](screenshots/2026-12-23_release_0_21/about.png)
+
 ## 2026-12-23: version 0.20: the players are nsana, and the journey goes east
 
 Changes:
