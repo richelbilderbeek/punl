@@ -4,6 +4,9 @@
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bar_prala.svg" alt="bar_prala" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/jirri_basla.svg" alt="jirri_basla" width="96">
 
+use crate::app_state::AppState;
+use crate::level::{Level, TILE_SIZE, Tile};
+use crate::physics::Body;
 use bevy::prelude::*;
 
 /// The kinds of stationary neutral mobs
@@ -15,25 +18,135 @@ pub enum MobKind {
     JirriBasla,
 }
 
+impl MobKind {
+    /// The tile that marks where a mob is, at its left
+    #[must_use]
+    pub fn tile(self) -> Tile {
+        match self {
+            MobKind::BarPrala => Tile::BarPrala,
+            MobKind::JirriBasla => Tile::JirriBasla,
+        }
+    }
+
+    /// The size of a mob: a Bar Prala is one block, a Jirri Basla three blocks wide
+    #[must_use]
+    pub fn size(self) -> Vec2 {
+        match self {
+            MobKind::BarPrala => Vec2::splat(TILE_SIZE),
+            MobKind::JirriBasla => Vec2::new(3.0 * TILE_SIZE, TILE_SIZE),
+        }
+    }
+
+    /// The SVG image of a mob
+    #[must_use]
+    pub fn svg(self) -> &'static str {
+        match self {
+            MobKind::BarPrala => include_str!("../assets/sprites/bar_prala.svg"),
+            MobKind::JirriBasla => include_str!("../assets/sprites/jirri_basla.svg"),
+        }
+    }
+
+    /// All kinds of stationary neutral mobs
+    pub const ALL: [MobKind; 2] = [MobKind::BarPrala, MobKind::JirriBasla];
+}
+
 /// A stationary neutral mob
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct Mob(pub MobKind);
+
+/// Spawn the stationary neutral mobs of a level, as children of the view of the level,
+/// and take their tiles out of the level
+pub fn spawn_mobs(
+    commands: &mut Commands,
+    assets: &crate::assets::GameAssets,
+    level: &mut Level,
+    parent: Entity,
+    state: AppState,
+) {
+    for kind in MobKind::ALL {
+        for (column, row) in level.find(kind.tile()) {
+            let size = kind.size();
+            // A mob stands on the bottom of its tile, which is at its left
+            let position = crate::physics::tile_center(level, column, row)
+                + Vec2::new((size.x - TILE_SIZE) / 2.0, (size.y - TILE_SIZE) / 2.0);
+            let image = match kind {
+                MobKind::BarPrala => assets.bar_prala.clone(),
+                MobKind::JirriBasla => assets.jirri_basla.clone(),
+            };
+            commands.spawn((
+                DespawnOnExit(state),
+                ChildOf(parent),
+                Mob(kind),
+                Body::new(position, size),
+                Sprite {
+                    image,
+                    custom_size: Some(size),
+                    ..default()
+                },
+                Transform::from_translation(position.extend(0.9)),
+            ));
+            level.set_tile(column, row, Tile::Empty);
+        }
+    }
+}
+
+/// Players and enemies bounce off the stationary neutral mobs, which do not move.
+/// A walking or flying enemy turns around
+fn bounce_off_mobs(
+    mobs: Query<&Body, With<Mob>>,
+    mut players: Query<&mut Body, (With<crate::game::Player>, Without<Mob>)>,
+    mut walkers: Query<
+        (&mut Body, &mut crate::game::WalkEnemy),
+        (Without<Mob>, Without<crate::game::Player>),
+    >,
+    mut enemies: Query<
+        (&mut Body, &mut crate::enemies::Enemy),
+        (
+            Without<Mob>,
+            Without<crate::game::Player>,
+            Without<crate::game::WalkEnemy>,
+        ),
+    >,
+) {
+    for mob in &mobs {
+        for mut player in &mut players {
+            crate::physics::bounce_off(&mut player, mob);
+        }
+        for (mut body, mut walker) in &mut walkers {
+            let away = crate::physics::bounce_off(&mut body, mob);
+            if away != 0.0 {
+                walker.direction = away;
+            }
+        }
+        for (mut body, mut enemy) in &mut enemies {
+            let away = crate::physics::bounce_off(&mut body, mob);
+            if away != 0.0 {
+                enemy.direction = away;
+            }
+        }
+    }
+}
 
 /// Players and enemies bounce off the stationary neutral mobs
 pub struct MobsPlugin;
 
 impl Plugin for MobsPlugin {
-    fn build(&self, _app: &mut App) {}
+    fn build(&self, app: &mut App) {
+        app.add_systems(
+            Update,
+            bounce_off_mobs
+                .after(crate::game::move_player)
+                .run_if(in_state(AppState::Playing)),
+        );
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app_state::AppState;
     use crate::game::LevelPath;
     use crate::game::tests_support::{flat_level, player_body, set_player};
-    use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path};
-    use crate::physics::Body;
+    use crate::level::{LEVEL_COUNT, level_path};
     use crate::test_utils::*;
 
     fn play_with(tile: Tile) -> App {
@@ -123,7 +236,10 @@ mod tests {
             let crops = level.find(Tile::JirriBasla);
             if number == 3 || number == 7 {
                 assert_eq!(crops.len(), 9, "level {number}");
-                assert!(crops.iter().all(|&(_, row)| row == crops[0].1), "level {number}");
+                assert!(
+                    crops.iter().all(|&(_, row)| row == crops[0].1),
+                    "level {number}"
+                );
             } else {
                 assert_eq!(crops.len(), 0, "level {number}");
             }

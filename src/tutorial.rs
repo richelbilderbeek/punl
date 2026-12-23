@@ -447,8 +447,10 @@ mod tests {
             .insert_resource(crate::flashbang::FlashbangTime(
                 crate::flashbang::FLASHBANG_SECONDS,
             ));
-        app.update();
-        app.update();
+        // One update ends a talk, the next starts the following one
+        for _ in 0..3 {
+            app.update();
+        }
         assert_eq!(
             balloon_text(&mut app).as_deref(),
             Some("Press [Up] to jump")

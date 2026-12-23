@@ -220,7 +220,11 @@ def heights(number, rng):
     steps = abs(end - start)
     direction = -1 if end < start else 1
     # The steps of one block are spread over the level
-    step_columns = sorted(rng.sample(range(25, FINISH_COLUMN - 15, 6), steps)) if steps else []
+    # In a level with a field of Jirri Basla, the field is flat
+    field = range(JIRRI_BASLA_FIELD - 1, JIRRI_BASLA_FIELD + JIRRI_BASLAS * JIRRI_BASLA_WIDTH + 2)
+    options = [column for column in range(25, FINISH_COLUMN - 15, 6)
+               if number not in JIRRI_BASLA_LEVELS or column not in field]
+    step_columns = sorted(rng.sample(options, steps)) if steps else []
     result = []
     top = start
     for column in range(WIDTH):
@@ -256,6 +260,7 @@ def build(number, seed=None):
     def take(first, last):
         used.update(range(first, last + 1))
 
+    add_neutral_mobs(level, number, places, take, tops, rng)
     wanted = wanted_enemies(number, rng)
     # On Dahl Radam: bes_sallurs, that hide horizontally under the ground,
     # in a pit of 6 blocks wide and 1 block deep, just below the surface.
@@ -370,6 +375,31 @@ def build(number, seed=None):
             level.set(column, row, FINISH)
     add_dam_remnants(level, number, tops, steps, rng)
     return level
+
+
+# The Bar Prala, a mushroom, is only far away from the cities, in the middle level
+BAR_PRALA_LEVELS, BAR_PRALAS = [5], 3
+# The Jirri Basla, a crop of three blocks wide, grows in the levels next to the cities, in a field
+JIRRI_BASLA_LEVELS, JIRRI_BASLAS, JIRRI_BASLA_WIDTH = [3, 7], 9, 3
+# Where the field of Jirri Basla starts
+JIRRI_BASLA_FIELD = 40
+
+
+def add_neutral_mobs(level, number, places, take, tops, rng):
+    """The stationary neutral mobs: Bar Prala far from the cities, a field of Jirri Basla near these"""
+    if number in BAR_PRALA_LEVELS:
+        for _ in range(BAR_PRALAS):
+            candidates = [column for column in places(1, 2) if 20 < column < FINISH_COLUMN - 10]
+            assert candidates, f"No room for a Bar Prala in level {number}"
+            column = rng.choice(candidates)
+            level.set(column, tops[column] - 1, BAR_PRALA)
+            take(column - 2, column + 2)
+    if number in JIRRI_BASLA_LEVELS:
+        width = JIRRI_BASLAS * JIRRI_BASLA_WIDTH
+        first = JIRRI_BASLA_FIELD
+        for index in range(JIRRI_BASLAS):
+            level.set(first + index * JIRRI_BASLA_WIDTH, tops[first] - 1, JIRRI_BASLA)
+        take(first - 1, first + width)
 
 
 # The levels where the player enters (level 4) and leaves (level 6) the flat part of the mountain

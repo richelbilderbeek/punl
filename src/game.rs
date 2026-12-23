@@ -724,6 +724,7 @@ pub fn spawn_level(
         }
         level.set_tile(column, row, Tile::Empty);
     }
+    crate::mobs::spawn_mobs(commands, assets, &mut level, regular_view, state);
     for (column, row) in level.find(Tile::Nsana) {
         let nsana = crate::nsana::spawn_nsana(commands, assets, tile_center(&level, column, row));
         commands

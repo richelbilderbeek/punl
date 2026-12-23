@@ -28,6 +28,8 @@ pub struct GameAssets {
     pub balat_srar: Handle<Image>,
     pub bes_sallur: Handle<Image>,
     pub nsana: Handle<Image>,
+    pub bar_prala: Handle<Image>,
+    pub jirri_basla: Handle<Image>,
     /// What enemies throw
     /// The sad music on the 'Game Over' screen
     pub game_over_music: Handle<AudioSource>,
@@ -231,6 +233,8 @@ pub fn load_assets(
         balat_srar: asset_server.load("sprites/balat_srar.svg"),
         bes_sallur: asset_server.load("sprites/bes_sallur.svg"),
         nsana: asset_server.load("sprites/nsana.svg"),
+        bar_prala: asset_server.load("sprites/bar_prala.svg"),
+        jirri_basla: asset_server.load("sprites/jirri_basla.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
         player_2_frames: track_frames(2, &mut images),
