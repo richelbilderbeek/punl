@@ -387,8 +387,8 @@ def build_tutorial():
     for row in range(HEIGHT):
         level.set(WIDTH, row, FINISH)
     level.set(START_COLUMN, HEIGHT - 2, PLAYER_START)
-    # One higher ground block, just outside of the Ardean View distance (13 blocks)
-    level.set(START_COLUMN + 14, HEIGHT - 2, GROUND)
+    # One higher ground block, 1.1 Ardean Distance (of 13 blocks) right of the player's start
+    level.set(START_COLUMN + round(1.1 * 13), HEIGHT - 2, GROUND)
     return level
 
 

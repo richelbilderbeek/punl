@@ -22,14 +22,16 @@ pub struct TutorialProgress {
     /// Where the player started, in pixels, once the player is there
     pub start_x: Option<f32>,
     /// The text balloon shown last: 0 for how to move right, 1 for none, 2 for 'what is that',
-    /// 3 for how to use a flashbang, 4 for how to jump
+    /// 3 for none, 4 for how to use a flashbang, 5 for how to jump
     pub step: usize,
 }
 
-/// The number of blocks the player moves right before wondering what it sees
-pub const WONDER_BLOCKS: f32 = 10.0;
-/// The number of blocks the player moves right before being told how to use a flashbang
-pub const FLASHBANG_BLOCKS: f32 = 20.0;
+/// How far the player moves right, in Ardean Distances, before wondering what it sees
+pub const WONDER_START: f32 = 0.5;
+/// How far the player moves right, in Ardean Distances, before it stops wondering
+pub const WONDER_END: f32 = 0.9;
+/// How far the player moves right, in Ardean Distances, before being told how to use a flashbang
+pub const FLASHBANG_START: f32 = 1.0;
 
 /// The text balloons of the tutorial
 pub struct TutorialPlugin;
@@ -153,16 +155,17 @@ fn follow_progress(
     use crate::key_text::Part;
     let x = players.iter().map(|player| player.position.x).next();
     let start_x = *progress.start_x.get_or_insert(x.unwrap_or_default());
-    let moved = (x.unwrap_or(start_x) - start_x) / crate::level::TILE_SIZE;
+    let moved = (x.unwrap_or(start_x) - start_x) / crate::ardean_view::ARDEAN_DISTANCE;
     let jump = bindings.key(crate::controls::Action::Jump);
     let next = match progress.step {
-        1 if moved >= WONDER_BLOCKS => Some((
+        1 if moved >= WONDER_START => Some((
             vec![Part::Text(
                 "Hey, what is that? Keep moving to the right".to_string(),
             )],
             "Hey, what is that? Keep moving to the right",
         )),
-        2 if moved >= FLASHBANG_BLOCKS => Some((
+        2 if moved >= WONDER_END => Some((vec![], "")),
+        3 if moved >= FLASHBANG_START => Some((
             vec![
                 Part::Text("Hold ".to_string()),
                 Part::Key(jump),
@@ -170,7 +173,7 @@ fn follow_progress(
             ],
             "Hold [Space] to use a flashbang",
         )),
-        3 if flashbang.is_some_and(|shown| shown.0) => Some((
+        4 if flashbang.is_some_and(|shown| shown.0) => Some((
             vec![
                 Part::Text("Press ".to_string()),
                 Part::Key(jump),
@@ -184,7 +187,9 @@ fn follow_progress(
         balloons
             .iter()
             .for_each(|balloon| commands.entity(balloon).despawn());
-        spawn_text_balloon(&mut commands, &mut images, parts, text);
+        if !parts.is_empty() {
+            spawn_text_balloon(&mut commands, &mut images, parts, text);
+        }
         progress.step += 1;
     }
 }
