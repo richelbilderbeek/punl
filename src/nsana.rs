@@ -91,7 +91,7 @@ fn walk_west(
             body.position.y - body.size.y / 2.0,
         );
         let left = body.size.x / 2.0;
-        if direction != forward || !front.is_solid() || body.position.x < left {
+        if direction * forward < 0.0 || !front.is_solid() || body.position.x < left {
             body.position.x = before.position.x.max(left);
             body.velocity.x = 0.0;
             nsana.east = !nsana.east;
