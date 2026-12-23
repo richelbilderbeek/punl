@@ -1,4 +1,4 @@
-/* All text uses the Ardean font, which only shows the outer outlines of letters.
+/* All text uses the open Ardean font, which only shows the outer outlines of letters.
    The button at the top of the page switches to a readable font:
    the two palettes only differ in their accent color */
 @font-face {
@@ -19,13 +19,13 @@
   font-family: "Ardean", sans-serif;
 }
 
-/* The table with all characters of the Ardean font */
+/* The table with all characters of the open Ardean font */
 .font-table td {
   font-size: 1.3em;
   text-align: center;
 }
 
-/* The Ardean font has no bold or italic: do not let the browser fake these */
+/* The open Ardean font has no bold or italic: do not let the browser fake these */
 [data-md-color-accent="red"] * {
   font-synthesis: none;
 }

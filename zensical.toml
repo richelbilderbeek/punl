@@ -40,7 +40,7 @@ features = [
   "search.highlight",
 ]
 
-# The Ardean font, which only shows outlines, and a readable font.
+# The open Ardean font, which only shows outlines, and a readable font.
 # The button at the top of the page switches between these
 [[project.theme.palette]]
 scheme = "slate"
@@ -54,7 +54,7 @@ scheme = "slate"
 primary = "black"
 accent = "deep-orange"
 toggle.icon = "lucide/gamepad-2"
-toggle.name = "Use the Ardean font"
+toggle.name = "Use the open Ardean font"
 
 [project.markdown_extensions]
 admonition = {}

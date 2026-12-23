@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the image that shows the Ardean font on the FAQ page: docs/screenshots/ardean_font.png
+"""Create the image that shows the open Ardean font on the FAQ page: docs/screenshots/ardean_font.png
 
 Usage, from the root of the repository:
 

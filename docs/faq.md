@@ -21,18 +21,18 @@ It took me 20 years of waiting for the right moment to finally build it.
 ## How do I change the font of this website?
 
 Click the game controller at the top of the page, next to the search box:
-the website then uses the Ardean font.
+the website then uses the open Ardean font.
 
 Click the book icon to use the readable font again.
 
 ## What is that weird second font?
 
-The Ardean font is suitable for Ardeans. Therefore,
+The open Ardean font is suitable for Ardeans. Therefore,
 only the outline of the font can be observed.
 
-The Ardean font only shows the outer outlines of letters:
+The open Ardean font only shows the outer outlines of letters:
 for a letter such as 'A', the triangle inside the 'A' is absent.
-The Ardean font is used in the game and on this website.
+The open Ardean font is used in the game and on this website.
 
 It is made from [DejaVu Sans Bold](https://dejavu-fonts.github.io/)
 by the script [`scripts/create_ardean_font.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_ardean_font.py):
@@ -43,9 +43,9 @@ Each letter is drawn as one outline.
 Characters that consist of separate parts,
 such as the dot on an 'i' or a 'j', have one outline per part:
 
-![The Ardean font](screenshots/ardean_font.png)
+![The open Ardean font](screenshots/ardean_font.png)
 
-These are all the characters of the Ardean font:
+These are all the characters of the open Ardean font:
 
 <div class="font-table" markdown>
 

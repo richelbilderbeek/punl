@@ -116,7 +116,7 @@ python3 scripts/create_level_music.py
 
 ## The font image
 
-The image of the Ardean font on the FAQ page is created by a Python script, which needs Pillow:
+The image of the open Ardean font on the FAQ page is created by a Python script, which needs Pillow:
 
 ```bash
 python3 scripts/create_font_image.py
@@ -134,5 +134,5 @@ zensical serve
 ```
 
 The script copies the sprites to `docs/sprites`, for the [sprites](sprites.md) page,
-and the Ardean font to `docs/fonts`.
+and the open Ardean font to `docs/fonts`.
 This is also done by the CI scripts, so that no file is stored twice.

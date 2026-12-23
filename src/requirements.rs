@@ -371,12 +371,38 @@ mod tests {
         assert!(!theme.contains("../sprites/tiles/"));
     }
 
-    /// Tests R17.11: A button on the website switches between the Ardean font and a readable font
+    /// Tests R17.11: The website can choose between a readable font (the default), the open Ardean font
+    /// and the solid Ardean font
     #[test]
     fn a_button_switches_the_font() {
         let config = read("zensical.toml");
-        assert!(config.contains("toggle.name = \"Use a readable font\""));
-        assert!(config.contains("toggle.name = \"Use the Ardean font\""));
+        // The first palette is the default: the readable font, which switches to the open Ardean font
+        let names: Vec<&str> = config
+            .split("toggle.name = \"")
+            .skip(1)
+            .map(|rest| rest.split('"').next().unwrap())
+            .collect();
+        assert_eq!(
+            names,
+            vec![
+                "Use the open Ardean font",
+                "Use the solid Ardean font",
+                "Use a readable font"
+            ]
+        );
+        let theme = read("docs/stylesheets/theme.css");
+        assert!(theme.contains("fonts/ArdeanFont.ttf"));
+        assert!(theme.contains("fonts/ArdeanFontSolid.ttf"));
+        assert!(read("scripts/copy_assets_to_website.py").contains("ArdeanFontSolid.ttf"));
+    }
+
+    /// Tests R15.3: There is the solid Ardean font: a filled-in version of the open Ardean font
+    #[test]
+    fn there_is_a_solid_ardean_font() {
+        let open = std::fs::read("assets/fonts/ArdeanFont.ttf").unwrap();
+        let solid = std::fs::read("assets/fonts/ArdeanFontSolid.ttf").unwrap();
+        assert_ne!(open, solid);
+        assert!(read("scripts/create_ardean_font.py").contains("ArdeanFontSolid.ttf"));
     }
 
     /// Tests R17.12: The website counts its visitors with `GoatCounter`

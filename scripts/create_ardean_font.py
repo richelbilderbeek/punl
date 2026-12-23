@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Create the Ardean font: a font that only shows the outer outline of letters.
+"""Create the open Ardean font: a font that only shows the outer outline of letters.
 
-The Ardean font is made from DejaVu Sans Bold:
+The open Ardean font is made from DejaVu Sans Bold:
 
 1. For each character, only the outer contours are kept.
    Holes, such as the triangle inside an 'A', are removed

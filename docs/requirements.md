@@ -681,10 +681,11 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 ## 15. Text
 
 - [x] R15.1: All text in the game is only outlines of the letters
-- [x] R15.2: The game and the website use the Ardean font: a font that only shows
+- [x] R15.2: The game and the website use the open Ardean font: a font that only shows
   the outer outline of letters. For a letter such as 'A', the triangle inside the 'A' is absent.
   Each letter is drawn as one line that is its outline
   (characters with separate parts, such as 'i', have one outline per part)
+- [ ] R15.3: There is the solid Ardean font: a filled-in version of the open Ardean font
 
 ## 16. Continuous integration
 
@@ -723,7 +724,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R17.8: No image is stored in two places: the CI scripts copy files to the website
 - [x] R17.9: The website has a logo, which is the player 1 sprite
 - [x] R17.10: The sprites of level design are part of the website's theme
-- [x] R17.11: A button on the website switches between the Ardean font and a readable font
+- [ ] R17.11: The website can choose between a readable font (the default), the open Ardean font
+  and the solid Ardean font
 - [x] R17.12: The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
 - [x] R17.13: The 'Documentation' page shows class diagrams of the structs and enums, per module,
   with how these relate: a type that has another type in it, and a type that implements a trait.

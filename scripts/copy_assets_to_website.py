@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Copy the sprites and the Ardean font to the website.
+"""Copy the sprites and the open Ardean font to the website.
 
 The sprites are copied to docs/sprites, for the 'Sprites' page of the website.
-The Ardean font is copied to docs/fonts, so that the website uses it.
+The open Ardean font is copied to docs/fonts, so that the website uses it.
 
 The tiles in assets/levels/tileset.svg are each put in a file of their own,
 named after the id of the tile in the tileset.

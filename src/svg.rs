@@ -13,7 +13,7 @@ use std::sync::LazyLock;
 /// so that they stay sharp when the game is shown bigger
 pub const SVG_SCALE: f32 = 4.0;
 
-/// The font used for all text: the Ardean font, which only has the outer outlines of letters.
+/// The font used for all text: the open Ardean font, which only has the outer outlines of letters.
 /// It is created by `scripts/create_ardean_font.py`
 const FONT: &[u8] = include_bytes!("../assets/fonts/ArdeanFont.ttf");
 
@@ -94,7 +94,7 @@ fn escape_xml(text: &str) -> String {
         .replace('>', "&gt;")
 }
 
-/// The SVG document of centered text in the Ardean font, which only has outlines
+/// The SVG document of centered text in the open Ardean font, which only has outlines
 #[must_use]
 pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
     use std::fmt::Write;
@@ -285,7 +285,7 @@ mod tests {
         drawn.windows(2).filter(|pair| !pair[0] && pair[1]).count() + usize::from(drawn[0])
     }
 
-    /// Tests R15.2: The game and the website use the Ardean font: a font that only shows
+    /// Tests R15.2: The game and the website use the open Ardean font: a font that only shows
     #[test]
     fn letters_are_hollow() {
         // A line through the middle of an 'I' Crosses its two sides,
