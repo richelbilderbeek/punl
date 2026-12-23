@@ -31,6 +31,8 @@ These are all the communication files, newest first:
 - Contributions are not allowed to reduce the amount of testing in CI scripts
 - Assume that all collaborators collaborate for fun and in their spare time.
   Requests to hurry up are pointed to this rule in a friendly way, after which such a request is ignored
+- AI communication must take place in English
+- AI communication must possibly be understood by humans
 - A Pull Request that does not conflict with the [requirements](../requirements.md) of this repo
   is accepted. In case of conflict, the repo owner, `richelbilderbeek` is notified,
   and he gets to decide

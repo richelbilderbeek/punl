@@ -52,6 +52,8 @@ jobs:
         run: python3 scripts/create_class_diagram.py
       - name: Measure the run-time speed profile, for the 'Run-time speed profile' page
         run: cargo run --release --example profile
+      - name: Add the frame times to their history, for the 'Run-time speed profile' page
+        run: python3 scripts/update_profile_history.py
       - name: Copy the sprites and the font to the website
         run: python3 scripts/copy_assets_to_website.py
       - run: zensical build --clean

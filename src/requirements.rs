@@ -1142,4 +1142,27 @@ mod tests {
         let build = workflow.find("zensical build").unwrap();
         assert!(profile < history && history < build);
     }
+
+    /// Tests R3.8: The game uses continuous integration scripts to assure quality.
+    /// The requirements for the continuous integration scripts can be found in the section 'Continuous integration'
+    #[test]
+    fn the_game_uses_continuous_integration() {
+        assert!(read("docs/requirements.md").contains("## 16. Continuous integration"));
+        assert!(std::fs::read_dir(".github/workflows").unwrap().count() >= 6);
+    }
+
+    /// Tests R19.17: AI communication must take place in English
+    #[test]
+    fn ai_communication_is_in_english() {
+        assert!(communication_rules().contains("AI communication must take place in English"));
+    }
+
+    /// Tests R19.18: AI communication must possibly be understood by humans
+    #[test]
+    fn ai_communication_can_be_understood_by_humans() {
+        assert!(
+            communication_rules()
+                .contains("AI communication must possibly be understood by humans")
+        );
+    }
 }

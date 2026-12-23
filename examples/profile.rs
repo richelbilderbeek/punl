@@ -123,5 +123,11 @@ fn main() {
         .expect("the page has a start marker");
     let after = page.split(END).nth(1).expect("the page has an end marker");
     std::fs::write(PAGE, format!("{before}{results}{after}")).expect("the page can be written");
+    // For the history of how long a frame takes, per commit
+    std::fs::write(
+        "docs/profile/frame_times.json",
+        format!("{{\"average\": {average}, \"median\": {median}, \"slowest\": {slowest}}}"),
+    )
+    .expect("the frame times can be written");
     println!("Average time per frame: {average:.3} milliseconds");
 }

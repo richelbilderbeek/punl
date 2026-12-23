@@ -55,6 +55,8 @@ Requirements about the code of the game.
 - [x] R3.6: The game runs without warnings
 - [x] R3.7: The code follows the style of the Clippy linter, in the pedantic setting.
   A CI script checks this
+- [x] R3.8: The game uses continuous integration scripts to assure quality.
+  The requirements for the continuous integration scripts can be found in the section 'Continuous integration'
 
 ## 4. Controls
 
@@ -783,6 +785,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R19.15: The page with the rules of AI collaboration has the title 'Communication'
 - [x] R19.16: Assume that all collaborators collaborate for fun and in their spare time.
   Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored
+- [x] R19.17: AI communication must take place in English
+- [x] R19.18: AI communication must possibly be understood by humans
 
 ## 20. Tutorial level
 
@@ -821,14 +825,14 @@ General requirements for the game.
 
 ## 23. Runtime speed profile
 
-- [ ] R23.1: The 'Run-time speed profile' page shows where the game spends its time while it is played
-- [ ] R23.2: The 'Run-time speed profile' page shows this by showing (1) how long a frame takes
+- [x] R23.1: The 'Run-time speed profile' page shows where the game spends its time while it is played
+- [x] R23.2: The 'Run-time speed profile' page shows this by showing (1) how long a frame takes
   of the current version, (2) a flame graph for the current version,
   (3) a per-commit history of how long a frame takes
-- [ ] R23.3: How long a frame takes is shown for the current version:
+- [x] R23.3: How long a frame takes is shown for the current version:
   the time for the average, median and slowest frame
-- [ ] R23.4: It displays a table of current and past commits that changed the runtime speed.
+- [x] R23.4: It displays a table of current and past commits that changed the runtime speed.
   The column names are 'Commit', 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)'
   and 'Commit message'. Both the 'Commit' and 'Commit message' must link to the commit
-- [ ] R23.5: The 'Run-time speed profile' page is updated by the CI script that builds the website
+- [x] R23.5: The 'Run-time speed profile' page is updated by the CI script that builds the website
   or whenever the code changes
