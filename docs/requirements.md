@@ -352,6 +352,8 @@ Table 1: which enemies are introduced at which level
     - [x] R11.13.2: a plant_enemy that comes out of the ground never overlaps with an enemy:
       an enemy on top of it is pushed upwards by the plant
     - [x] R11.13.3: an enemy that walks into a plant_enemy turns around
+    - [ ] R11.13.4: a plant_enemy is 1 block wide and 2 blocks high,
+      and looks like a cactus that extends upwards, with an arm at each side
 
 ### balat_srar
 

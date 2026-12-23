@@ -223,4 +223,17 @@ mod tests {
             }
         }
     }
+
+    /// Tests R11.13.4: a `plant_enemy` is 1 block wide and 2 blocks high,
+    /// and looks like a cactus that extends upwards, with an arm at each side
+    #[test]
+    fn a_plant_is_a_cactus_of_one_by_two_blocks() {
+        use crate::level::TILE_SIZE;
+        assert_eq!(PLANT_WIDTH, TILE_SIZE);
+        assert_eq!(PLANT_HEIGHT, 2.0 * TILE_SIZE);
+        let svg = std::fs::read_to_string("assets/sprites/plant_enemy.svg").unwrap();
+        assert!(svg.contains("width=\"16\" height=\"32\""), "{svg}");
+        let outlines = std::fs::read_to_string("scripts/enemy_outlines.py").unwrap();
+        assert!(outlines.contains("plant_enemy: a cactus"));
+    }
 }
