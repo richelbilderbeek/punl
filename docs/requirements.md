@@ -251,39 +251,38 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 - [x] R11.1: Power-ups are never shown on-screen.
   There are three types of power-ups: crosses, flashbangs and extra lives
-- [x] R11.2: There are three power-ups: the cross, the flashbang and the extra life
 
 ### The cross
 
 [![cross](sprites/cross.svg){ width="48" }](sprites/cross.svg)
 
-- [x] R11.3: Like the player, the cross is colored in alternating reds. The cross does not move
-- [x] R11.4: The cross, [`cross.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/cross.svg), is the outline of a cross:
+- [x] R11.2: Like the player, the cross is colored in alternating reds. The cross does not move
+- [x] R11.3: The cross, [`cross.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/cross.svg), is the outline of a cross:
   a vertical and a horizontal bar that cross in the middle, of the same size as a block
 
 ### Extra life
 
 [![extra_life](sprites/extra_life.svg){ width="48" }](sprites/extra_life.svg)
 
-- [x] R11.5: The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary
+- [x] R11.4: The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary
 
 ### Flashbang
 
 [![flashbang](sprites/flashbang.svg){ width="48" }](sprites/flashbang.svg)
 
-- [x] R11.6: In Beginner mode, a player starts with 3 flashbangs.
+- [x] R11.5: In Beginner mode, a player starts with 3 flashbangs.
   In Expert mode, the player has no flashbangs and cannot pick up flashbangs
-- [x] R11.7: A crate with a flashbang creates a flashbang.
+- [x] R11.6: A crate with a flashbang creates a flashbang.
   A player in Beginner mode that touches a flashbang gets one more flashbang.
   Each level has 2 crates with a flashbang, of the second kind, in its ground
-    - [x] R11.7.1: In Expert mode, crates with a flashbang are not opened
-- [x] R11.8: A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu.
+    - [x] R11.6.1: In Expert mode, crates with a flashbang are not opened
+- [x] R11.7: A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu.
   When a flashbang is triggered, the 2D view is shown for 5 seconds,
   after which it fades out gradually, in 5 seconds.
   Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
-    - [x] R11.8.1: when a flashbang is triggered, a sound is played and the screen flashes white,
+    - [x] R11.7.1: when a flashbang is triggered, a sound is played and the screen flashes white,
       after which the 2D view is shown
-    - [x] R11.8.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
+    - [x] R11.7.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
 
 ## 12. Enemies
 

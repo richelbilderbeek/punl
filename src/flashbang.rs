@@ -313,7 +313,7 @@ mod tests {
         assert_ne!(GameMode::Beginner, GameMode::Expert);
     }
 
-    /// Tests R11.6: In Beginner mode, a player starts with 3 flashbangs.
+    /// Tests R11.5: In Beginner mode, a player starts with 3 flashbangs.
     /// In Expert mode, the player has no flashbangs and cannot pick up flashbangs
     #[test]
     fn a_player_starts_with_3_flashbangs_in_beginner_mode_and_none_in_expert_mode() {
@@ -346,7 +346,7 @@ mod tests {
             .position
     }
 
-    /// Tests R11.7: A crate with a flashbang creates a flashbang.
+    /// Tests R11.6: A crate with a flashbang creates a flashbang.
     /// A player in Beginner mode that touches a flashbang gets one more flashbang.
     /// Each level has 2 crates with a flashbang, of the second kind, in its ground
     #[test]
@@ -396,7 +396,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.8: A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu.
+    /// Tests R11.7: A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu.
     /// When a flashbang is triggered, the 2D view is shown for 5 seconds,
     /// after which it fades out gradually, in 5 seconds.
     /// Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
@@ -465,7 +465,7 @@ mod tests {
         assert!(shown(&app));
     }
 
-    /// Tests R11.8.1: when a flashbang is triggered, a sound is played and the screen flashes white,
+    /// Tests R11.7.1: when a flashbang is triggered, a sound is played and the screen flashes white,
     /// after which the 2D view is shown
     #[test]
     fn a_flashbang_flashes_white_and_the_two_d_view_fades_away() {
@@ -497,7 +497,7 @@ mod tests {
         assert!(shown(&app));
     }
 
-    /// Tests R11.8.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
+    /// Tests R11.7.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
     #[test]
     fn a_flashbang_can_be_triggered_in_the_about_screen() {
         let mut app = test_app();

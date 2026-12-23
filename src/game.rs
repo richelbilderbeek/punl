@@ -1978,7 +1978,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R11.3: Like the player, the cross is colored in alternating reds. The cross does not move
+    /// Tests R11.2: Like the player, the cross is colored in alternating reds. The cross does not move
     #[test]
     fn a_cross_does_not_move() {
         let mut app = play(&small_level());
@@ -2306,7 +2306,7 @@ mod tests {
         assert_eq!(tile(&app, 13), Tile::Ground);
     }
 
-    /// Tests R11.7.1: In Expert mode, crates with a flashbang are not opened
+    /// Tests R11.6.1: In Expert mode, crates with a flashbang are not opened
     #[test]
     fn in_expert_mode_a_flashbang_crate_is_not_opened() {
         use crate::flashbang::GameMode;
@@ -2326,7 +2326,7 @@ mod tests {
         app.world_mut().flush();
     }
 
-    /// Tests R11.5: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
+    /// Tests R11.4: The extra life, `extra_life.svg`, is a heart in greens, that is stationary
     #[test]
     fn an_extra_life_is_stationary() {
         let mut app = play(&small_level());

@@ -478,7 +478,7 @@ mod tests {
         assert!(a >= Tile::ALL.len() - 1);
     }
 
-    /// Tests R11.2: There are three power-ups: the cross, the flashbang and the extra life
+    /// Helps to test R11.1: There are three types of power-ups: crosses, flashbangs and extra lives
     #[test]
     fn there_are_three_power_ups() {
         for path in [
@@ -841,7 +841,7 @@ mod tests {
         }
     }
 
-    /// Tests R11.4: The cross is the outline of a cross:
+    /// Tests R11.3: The cross is the outline of a cross:
     /// a vertical and a horizontal bar that cross in the middle
     #[test]
     fn the_cross_is_two_bars_that_cross_in_the_middle() {
