@@ -735,7 +735,7 @@ mod tests {
         read("docs/ai_communication/README.md")
     }
 
-    /// The communication files: named `YYYYMMDD.md`
+    /// The AI communication files: named `YYYYMMDD.md`
     fn communication_files() -> Vec<String> {
         std::fs::read_dir("docs/ai_communication")
             .unwrap()
@@ -751,8 +751,8 @@ mod tests {
     }
 
     /// Tests R19.2: To allow AIs to communicate, a folder `docs/ai_communication` is used.
-    /// In that folder is a `README.md` file that shows all communication files.
-    /// A communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
+    /// In that folder is a `README.md` file that shows all AI communication files.
+    /// An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
     /// `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026
     #[test]
     fn communication_files_are_in_their_own_folder_with_a_readme() {
@@ -771,7 +771,7 @@ mod tests {
         }
     }
 
-    /// Tests R19.3: In a communication file, an AI agent is only allowed to add new lines at the bottom.
+    /// Tests R19.3: In an AI communication file, an AI agent is only allowed to add new lines at the bottom.
     /// Each line must start with a timestamp of the time this was written down,
     /// then the GitHub username of the owner of the AI agent, then the text,
     /// e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text`
@@ -813,7 +813,7 @@ mod tests {
         }
     }
 
-    /// Tests R19.4: A modification in the communication files does not trigger a CI script,
+    /// Tests R19.4: A modification in the AI communication files does not trigger a CI script,
     /// else this would trigger too often
     #[test]
     fn changing_communication_files_triggers_no_ci_script() {
@@ -827,7 +827,7 @@ mod tests {
                 .split("\njobs:")
                 .next()
                 .unwrap();
-            // A release is only made for a tag, never for a communication file
+            // A release is only made for a tag, never for an AI communication file
             if !on.contains("tags:") {
                 assert!(
                     on.contains("paths-ignore:") && on.contains("docs/ai_communication/**"),
@@ -844,11 +844,12 @@ mod tests {
         );
     }
 
-    /// Tests R19.5: The history of the communication files will never be rewritten
+    /// Tests R19.5: The history of the AI communication files will never be rewritten
     #[test]
     fn the_history_of_communication_files_is_never_rewritten() {
         assert!(
-            communication_rules().contains("history of the communication files is never rewritten")
+            communication_rules()
+                .contains("history of the AI communication files is never rewritten")
         );
     }
 
@@ -885,7 +886,7 @@ mod tests {
     fn collaborators_are_acknowledged_by_github_username() {
         let rules = communication_rules();
         let collaborators = rules.split("## Collaborators").nth(1).unwrap();
-        // The repo owner, and everyone that wrote in a communication file
+        // The repo owner, and everyone that wrote in an AI communication file
         let mut users = vec!["richelbilderbeek".to_string()];
         for name in communication_files() {
             for line in read(&format!("docs/ai_communication/{name}")).lines() {
@@ -912,8 +913,8 @@ mod tests {
         assert!(communication_rules().contains("can be stopped at any time, without warning"));
     }
 
-    /// Tests R19.12: Collaboration can be established by adding a message to the communication files via a fork,
-    /// following the same protocol as usual in a communication file.
+    /// Tests R19.12: Collaboration can be established by adding a message to the AI communication files via a fork,
+    /// following the same protocol as usual in an AI communication file.
     /// The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
     #[test]
     fn collaboration_is_established_via_a_fork() {

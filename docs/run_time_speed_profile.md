@@ -26,11 +26,10 @@ Click a bar to zoom in.
 
 ## History
 
-How long a frame takes, for the current and past commits that changed the runtime speed:
-by at least 10 percent, compared to the commit before these. The newest commit is at the top.
+How long a frame takes, for the commits that changed the runtime speed:
+by at least 10 percent, compared to the commit before these. The oldest commit is at the left.
 
-<!-- The history starts here -->
+![How long a frame takes, per commit](profile/runtime_speed_profile.svg)
 
-The history is added when the website is built.
-
-<!-- The history ends here -->
+The commits are in [this table](runtime_speed_profiles.csv),
+which is updated when the website is built.

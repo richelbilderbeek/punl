@@ -1,35 +1,31 @@
-"""Update the per-commit history of how long a frame takes, on the 'Run-time speed profile' page.
+"""Update the table of the commits that changed the runtime speed, docs/runtime_speed_profiles.csv,
+for the 'Run-time speed profile' page.
 
 Run after `cargo run --release --example profile`, which writes docs/profile/frame_times.json,
 and before the website is built:
 
     python3 scripts/update_profile_history.py
 
-The history of earlier commits is read from the website as it is now,
-so that it does not need to be kept in the repository.
-A commit is added to the history when it changed the runtime speed:
+The table as it is on the website now is the history of the earlier commits,
+so that a CI script, which cannot push, can still extend it.
+A commit is added to the table when it changed the runtime speed:
 when one of its frame times differs by at least 10 percent from those of the newest commit in it.
 Use `--self-test` to test this script without touching any files.
 """
 
+import csv
+import io
 import json
 import os
 import subprocess
 import sys
 import urllib.request
 
-REPO = "https://github.com/richelbilderbeek/super_ardean_brothers"
 WEBSITE = "https://richelbilderbeek.github.io/super_ardean_brothers"
-PAGE = "docs/run_time_speed_profile.md"
 FRAME_TIMES = "docs/profile/frame_times.json"
-HISTORY = "docs/profile/history.json"
-START = "<!-- The history starts here -->"
-END = "<!-- The history ends here -->"
-HEADER = (
-    "| Commit | Average frame (ms) | Median frame (ms) | Slowest frame (ms) | Commit message |\n"
-    "|--------|--------------------|-------------------|--------------------|----------------|\n"
-)
-MEASURES = ["average", "median", "slowest"]
+TABLE = "docs/runtime_speed_profiles.csv"
+COLUMNS = ["Commit", "Average frame (ms)", "Median frame (ms)", "Slowest frame (ms)", "Commit message"]
+MEASURES = COLUMNS[1:4]
 
 
 def changed_speed(previous, current):
@@ -37,37 +33,31 @@ def changed_speed(previous, current):
     if previous is None:
         return True
     return any(
-        abs(current[measure] - previous[measure]) >= 0.1 * max(previous[measure], 1e-9)
+        abs(float(current[measure]) - float(previous[measure])) >= 0.1 * max(float(previous[measure]), 1e-9)
         for measure in MEASURES
     )
 
 
 def add_to_history(history, current):
-    """The history, newest first, with the current commit if it changed the runtime speed"""
-    history = [entry for entry in history if entry["commit"] != current["commit"]]
-    if changed_speed(history[0] if history else None, current):
-        history = [current] + history
+    """The history, oldest first, with the current commit if it changed the runtime speed"""
+    history = [row for row in history if row["Commit"] != current["Commit"]]
+    if changed_speed(history[-1] if history else None, current):
+        history = history + [current]
     return history
 
 
-def table(history):
-    """The history as a Markdown table, in which the commit and its message link to the commit"""
-    rows = []
-    for entry in history:
-        url = f"{REPO}/commit/{entry['commit']}"
-        message = entry["message"].replace("|", "/").replace("[", "(").replace("]", ")")
-        rows.append(
-            f"| [`{entry['commit'][:7]}`]({url}) | {entry['average']:.3f} | {entry['median']:.3f} "
-            f"| {entry['slowest']:.3f} | [{message}]({url}) |\n"
-        )
-    return HEADER + "".join(rows)
+def to_csv(history):
+    """The history as a CSV table"""
+    text = io.StringIO()
+    writer = csv.DictWriter(text, fieldnames=COLUMNS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(history)
+    return text.getvalue()
 
 
-def write_table(page, history):
-    """The page, with the history between its markers"""
-    before = page.split(START)[0]
-    after = page.split(END)[1]
-    return f"{before}{START}\n\n{table(history)}\n{END}{after}"
+def from_csv(text):
+    """The history from a CSV table"""
+    return list(csv.DictReader(io.StringIO(text)))
 
 
 def git(*arguments):
@@ -75,42 +65,46 @@ def git(*arguments):
 
 
 def read_old_history():
-    """The history as it is on the website now, or an empty history if it cannot be read"""
+    """The table as it is on the website now, or an empty table if it cannot be read"""
     try:
-        with urllib.request.urlopen(f"{WEBSITE}/profile/history.json", timeout=30) as response:
-            return json.loads(response.read())
-    except Exception as error:  # noqa: BLE001: a missing history starts a new one
-        print(f"No earlier history: {error}")
+        with urllib.request.urlopen(f"{WEBSITE}/runtime_speed_profiles.csv", timeout=30) as response:
+            return from_csv(response.read().decode())
+    except Exception as error:  # noqa: BLE001: a missing table starts a new one
+        print(f"No earlier table: {error}")
         return []
 
 
 def main():
     with open(FRAME_TIMES) as file:
-        current = json.load(file)
-    current["commit"] = os.environ.get("GITHUB_SHA") or git("rev-parse", "HEAD")
-    current["message"] = git("log", "-1", "--format=%s", current["commit"])
+        times = json.load(file)
+    commit = os.environ.get("GITHUB_SHA") or git("rev-parse", "HEAD")
+    current = {
+        "Commit": commit,
+        "Average frame (ms)": f"{times['average']:.3f}",
+        "Median frame (ms)": f"{times['median']:.3f}",
+        "Slowest frame (ms)": f"{times['slowest']:.3f}",
+        "Commit message": git("log", "-1", "--format=%s", commit),
+    }
     history = add_to_history(read_old_history(), current)
-    with open(HISTORY, "w") as file:
-        json.dump(history, file, indent=1)
-    with open(PAGE) as file:
-        page = file.read()
-    with open(PAGE, "w") as file:
-        file.write(write_table(page, history))
-    print(f"The history has {len(history)} commits")
+    with open(TABLE, "w") as file:
+        file.write(to_csv(history))
+    print(f"The table has {len(history)} commits")
 
 
 def self_test():
-    old = {"commit": "a" * 40, "message": "Old", "average": 1.0, "median": 1.0, "slowest": 2.0}
-    same = {"commit": "b" * 40, "message": "Same speed", "average": 1.05, "median": 1.0, "slowest": 2.0}
-    slower = {"commit": "c" * 40, "message": "Slower | [x]", "average": 2.0, "median": 1.5, "slowest": 3.0}
+    def row(commit, average, median, slowest, message):
+        return dict(zip(COLUMNS, [commit, average, median, slowest, message]))
+
+    old = row("a" * 40, "1.000", "1.000", "2.000", "Old")
+    same = row("b" * 40, "1.050", "1.000", "2.000", "Same speed")
+    slower = row("c" * 40, "2.000", "1.500", "3.000", "Slower, with a comma")
     history = add_to_history([old], same)
     assert history == [old], history
     history = add_to_history(history, slower)
-    assert [entry["commit"] for entry in history] == ["c" * 40, "a" * 40], history
-    page = write_table(f"# Page\n\n{START}\n{END}\n", history)
-    assert HEADER in page
-    url = f"{REPO}/commit/{'c' * 40}"
-    assert f"| [`ccccccc`]({url}) | 2.000 | 1.500 | 3.000 | [Slower / (x)]({url}) |" in page, page
+    assert [entry["Commit"] for entry in history] == ["a" * 40, "c" * 40], history
+    text = to_csv(history)
+    assert text.splitlines()[0] == ",".join(COLUMNS), text
+    assert from_csv(text) == history
     print("Self-test passed")
 
 

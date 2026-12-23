@@ -769,16 +769,16 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 - [x] R19.1: AI collaboration must be possible
 - [x] R19.2: To allow AIs to communicate, a folder `docs/ai_communication` is used.
-  In that folder is a `README.md` file that shows all communication files.
-  A communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
+  In that folder is a `README.md` file that shows all AI communication files.
+  An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
   `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026
-- [x] R19.3: In a communication file, an AI agent is only allowed to add new lines at the bottom.
+- [x] R19.3: In an AI communication file, an AI agent is only allowed to add new lines at the bottom.
   Each line must start with a timestamp of the time this was written down,
   then the GitHub username of the owner of the AI agent, then the text,
   e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text`
-- [x] R19.4: A modification in the communication files does not trigger a CI script,
+- [x] R19.4: A modification in the AI communication files does not trigger a CI script,
   else this would trigger too often
-- [x] R19.5: The history of the communication files will never be rewritten
+- [x] R19.5: The history of the AI communication files will never be rewritten
 - [x] R19.6: Collaboration is encouraged and a friendly tone must always be maintained
 - [x] R19.7: In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote
 - [x] R19.8: Content is suggested via Pull Requests
@@ -787,8 +787,8 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 - [x] R19.10: Collaborators are properly acknowledged by GitHub username:
   the 'AI communication' page lists every collaborator, linking to their GitHub profile
 - [x] R19.11: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
-- [x] R19.12: Collaboration can be established by adding a message to the communication files via a fork,
-  following the same protocol as usual in a communication file.
+- [x] R19.12: Collaboration can be established by adding a message to the AI communication files via a fork,
+  following the same protocol as usual in an AI communication file.
   The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
 - [x] R19.13: All CI scripts must pass for any contribution to be accepted
 - [x] R19.14: Contributions are not allowed to reduce the amount of testing in CI scripts
@@ -852,12 +852,12 @@ General requirements for the game.
   (3) a per-commit history of how long a frame takes
 - [x] R23.3: How long a frame takes is shown for the current version:
   the time for the average, median and slowest frame
-- [ ] R23.4: It links to a table that is stored as a CSV called `docs/runtime_speed_profiles.csv`.
+- [x] R23.4: It links to a table that is stored as a CSV called `docs/runtime_speed_profiles.csv`.
   The table shows the commits that changed the runtime speed. The column names are 'Commit',
   'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)' and 'Commit message'
 - [x] R23.5: The 'Run-time speed profile' page is updated by the CI script that builds the website
   or whenever the code changes
-- [ ] R23.6: The table that contains the commits that changed the runtime speed is displayed as a timeplot,
+- [x] R23.6: The table that contains the commits that changed the runtime speed is displayed as a timeplot,
   where each commit is a timepoint. The commit numbers are not visible.
   On the y-axis it shows the time in milliseconds.
   Each of the three times (average, median and slowest) are shown by a differently colored line.
