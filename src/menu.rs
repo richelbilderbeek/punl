@@ -809,7 +809,7 @@ mod tests {
     }
 
     /// Tests R12.4: The list of the types of game always shows 'Tutorial', '1 player' and '2 players',
-    /// of which one is chosen: at the start, '1 player'. Pressing 'T', '1' or '2' chooses that type of game.
+    /// of which one is chosen. Pressing 'T', '1' or '2' chooses that type of game.
     /// The right arrow chooses the next type of game, the left arrow the previous one.
     /// Activating an option chooses it
     #[test]
@@ -1168,7 +1168,7 @@ mod tests {
     }
 
     /// Tests R12.4.1: The list of the modes always shows 'Beginner' and 'Expert',
-    /// of which one is chosen: at the start, 'Beginner'. Pressing 'B' or 'E' chooses that mode.
+    /// of which one is chosen. Pressing 'B' or 'E' chooses that mode.
     /// Activating an option chooses it. A game is played in the mode that the menu shows
     #[test]
     fn the_menu_chooses_beginner_or_expert_mode() {
@@ -1232,5 +1232,16 @@ mod tests {
         press(&mut app, KeyCode::KeyE);
         press(&mut app, KeyCode::KeyT);
         assert_eq!(bold(&mut app), vec![MenuItem::Expert, MenuItem::Tutorial]);
+    }
+
+    /// Tests R12.4.3: At startup, the game type is 'Tutorial' and the game mode is 'Beginner'
+    #[test]
+    fn at_startup_the_tutorial_is_chosen_in_beginner_mode() {
+        let app = test_app();
+        assert_eq!(
+            app.world().resource::<Menu>().game_type(),
+            MenuItem::Tutorial
+        );
+        assert_eq!(mode(&app), GameMode::Beginner);
     }
 }

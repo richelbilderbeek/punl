@@ -471,16 +471,17 @@ The rules for all screens, then the rules for each screen.
   To fit on the screen, 'Start', the list of the types of game and the list of the modes
   are next to each other, with 'Controls', 'About' and 'Quit' next to each other below these
 - [x] R12.4: The list of the types of game always shows 'Tutorial', '1 player' and '2 players',
-  of which one is chosen: at the start, '1 player'. Pressing 'T', '1' or '2' chooses that type of game.
+  of which one is chosen. Pressing 'T', '1' or '2' chooses that type of game.
   The right arrow chooses the next type of game, the left arrow the previous one.
   Activating an option chooses it
     - [x] R12.4.1: The list of the modes always shows 'Beginner' and 'Expert',
-      of which one is chosen: at the start, 'Beginner'. Pressing 'B' or 'E' chooses that mode.
+      of which one is chosen. Pressing 'B' or 'E' chooses that mode.
       Activating an option chooses it. A game is played in the mode that the menu shows
     - [x] R12.4.2: The options of a list are above each other, in a font that is readable at small sizes,
       three times as small as the font of the buttons, so that the three types of game together
       are as high as one button. The modes use the same font size.
       The chosen option of a list is shown in bold
+    - [ ] R12.4.3: At startup, the game type is 'Tutorial' and the game mode is 'Beginner'
 - [x] R12.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1.
   With '2 players', it shows the sprites of both players.
   The sprites are in the center of the Ardean View, with the title above them
