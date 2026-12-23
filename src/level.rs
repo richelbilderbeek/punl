@@ -17,6 +17,10 @@
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/closed_door.svg" alt="closed_door" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pit_edge.svg" alt="pit_edge" width="48">
 //! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/level_maps.svg" alt="The maps of all levels" width="100%">
+//!
+//! The maps of the special levels: the tutorial level, and the levels of the menu screens:
+//!
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/special_level_maps.svg" alt="The maps of the special levels" width="100%">
 
 use std::path::Path;
 

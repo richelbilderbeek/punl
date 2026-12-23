@@ -685,7 +685,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   There is one class diagram for every group of types that are related.
   These are updated by the CI script that builds the website
 - [x] R17.14: The requirements show the maps of all levels, drawn by a CI script
-    - [ ] R17.14.1: The requirements also show the maps of the special levels:
+    - [x] R17.14.1: The requirements also show the maps of the special levels:
       the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
 - [x] R17.15: The 'Editing levels' page has a table of the levels, with the columns 'Filename'
   (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),

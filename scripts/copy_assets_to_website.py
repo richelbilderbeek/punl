@@ -60,6 +60,9 @@ def main():
     # The maps of all levels, for the requirements
     with open("docs/sprites/level_maps.svg", "w") as file:
         file.write(level_maps())
+    # The maps of the special levels, for the requirements
+    with open("docs/sprites/special_level_maps.svg", "w") as file:
+        file.write(level_maps(["tutorial", "menu", "about", "controls"], labels=True))
     # The map of every level, for the 'Editing levels' page
     os.makedirs("docs/sprites/levels", exist_ok=True)
     names = [f"level_{number}" for number in range(1, 10)] + ["menu", "about", "controls"]
@@ -98,15 +101,18 @@ def level_maps(names=None, scale=2, labels=True):
     rows_svg = []
     y = 0
     width = 0
+    # Numbered levels are labeled by their number, other levels by their name
+    numbered = names is None
     names = names or [f"level_{number}" for number in range(1, 10)]
-    margin = 12 if labels else 0
+    margin = (12 if numbered else 32) if labels else 0
     for number, name in enumerate(names, start=1):
         with open(f"assets/levels/{name}.tmx") as file:
             text = file.read()
         data = re.search(r'<data encoding="csv">(.*?)</data>', text, re.DOTALL).group(1)
         rows = [[int(tile) for tile in line.strip().strip(",").split(",")] for line in data.strip().split("\n")]
         if labels:
-            rows_svg.append(f'<text x="0" y="{y + 7 * scale}" fill="white" font-size="{6 * scale}">{number}</text>')
+            label = number if numbered else name
+            rows_svg.append(f'<text x="0" y="{y + 7 * scale}" fill="white" font-size="{6 * scale}">{label}</text>')
         for row_index, row in enumerate(rows):
             for column, tile in enumerate(row):
                 if tile:
