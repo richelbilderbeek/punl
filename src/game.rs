@@ -653,10 +653,12 @@ fn spawn_item(commands: &mut Commands, assets: &GameAssets, block: Tile, positio
 
 /// A crate of the second kind is triggered by standing on it and pressing Down:
 /// it turns into a regular solid block, and its item appears above it.
-/// A block with a cross is not opened by a player that already has thick skin
+/// A block with a cross is not opened by a player that already has thick skin.
+/// In Expert mode, a crate with a flashbang is not opened
 fn trigger_question_blocks_up(
     mut commands: Commands,
     keys: Res<ButtonInput<KeyCode>>,
+    mode: Res<crate::flashbang::GameMode>,
     bindings: Res<KeyBindings>,
     assets: Res<GameAssets>,
     mut level: ResMut<CurrentLevel>,
@@ -680,6 +682,7 @@ fn trigger_question_blocks_up(
                 | Tile::ExtraLifeBlockUp
                 | Tile::FlashbangBlockUp
         ) || (thick_skin && block == Tile::PowerUpBlockUp)
+            || (*mode == crate::flashbang::GameMode::Expert && block == Tile::FlashbangBlockUp)
         {
             continue;
         }
