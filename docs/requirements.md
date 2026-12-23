@@ -430,11 +430,11 @@ Table 1: which enemies are introduced at which level
 
 ![nsana](sprites/player_1.svg){ width="24" }
 
-- [ ] R11.18: Besides the players, there are other nsana in the game: neutral mobs,
+- [x] R11.18: Besides the players, there are other nsana in the game: neutral mobs,
   that use the same sprite as the player, as the player is an nsana too.
   Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5.
   An nsana walks to the west, and stands still where it cannot walk on
-    - [ ] R11.18.1: When the player meets an nsana, they pass each other following the rules
+    - [x] R11.18.1: When the player meets an nsana, they pass each other following the rules
       of nsana culture, as in Punizla in the book: the one traveling east walks over the one
       traveling west, who lies down. When the player walks east into an nsana, the nsana lies down,
       two blocks wide and one block high, and the player walks over it.

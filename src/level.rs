@@ -76,11 +76,13 @@ pub enum Tile {
     FlashbangBlockUp,
     /// Where a `bes_sallur` lurks, with its head, in its pit
     BesSallur,
+    /// Where an nsana starts: a neutral mob, the people of Arde
+    Nsana,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 34] = [
+    pub const ALL: [Tile; 35] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -115,6 +117,7 @@ impl Tile {
         Tile::AggressiveBouncer,
         Tile::FlashbangBlockUp,
         Tile::BesSallur,
+        Tile::Nsana,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -199,6 +202,7 @@ impl Tile {
             Tile::AggressiveBouncer => "aggressive_bouncer",
             Tile::FlashbangBlockUp => "flashbang_block_up",
             Tile::BesSallur => "bes_sallur",
+            Tile::Nsana => "nsana",
         }
     }
 }
@@ -436,7 +440,7 @@ mod tests {
                 .iter()
                 .any(|name| name.contains("flag") || name.contains("castle"))
         );
-        assert_eq!(Tile::ALL.len(), 34);
+        assert_eq!(Tile::ALL.len(), 35);
     }
 
     #[test]

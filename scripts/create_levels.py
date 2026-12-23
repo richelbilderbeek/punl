@@ -42,7 +42,8 @@ HARMLESS_BOUNCER, FORWARD_BOUNCER, DOWNWARD_BOUNCER, UPWARDS_BOUNCER, AGGRESSIVE
     27, 28, 29, 30, 31)
 FLASHBANG_BLOCK_UP = 32
 BES_SALLUR = 33
-TILE_COUNT = 33
+NSANA = 34
+TILE_COUNT = 34
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -131,6 +132,8 @@ def without_bricks_and_hard_blocks(level):
 # The levels on Dahl Radam, which each have pits in which a bes_sallur lurks, and how many
 DAHL_RADAM = [4, 5, 6]
 BES_SALLURS = 2
+# The number of nsana in a city level. Other levels have one
+NSANA_IN_CITIES = 5
 # The length of a bes_sallur, and so of its pit, in blocks
 BES_SALLUR_LENGTH = 6
 
@@ -345,6 +348,13 @@ def build(number, seed=None):
             if kind not in FLOATERS:
                 used.add(column)
             placed[group].append(column)
+    # The nsana: neutral mobs, on the ground. The city levels have more of them
+    for _ in range(NSANA_IN_CITIES if LEVELS.get(number, ("",))[0] == "city" else 1):
+        candidates = [column for column in places(1, 1) if column > 20]
+        assert candidates, f"No room for an nsana in level {number}"
+        column = rng.choice(candidates)
+        level.set(column, tops[column] - 1, NSANA)
+        take(column - 1, column + 1)
     level.set(START_COLUMN, tops[START_COLUMN] - 1, PLAYER_START)
     # The end of the level: a vertical wall of finish blocks
     # from the top to the ground. The ground under it is hidden, so that the top line of the ground

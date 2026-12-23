@@ -26,8 +26,8 @@ pub mod level;
 pub mod level_start;
 pub mod menu;
 pub mod menu_view;
-pub mod nsana;
 pub mod music;
+pub mod nsana;
 pub mod outline;
 pub mod physics;
 pub mod plant_enemy;
@@ -55,6 +55,7 @@ impl Plugin for GamePlugin {
         app.init_state::<app_state::AppState>()
             .insert_resource(ClearColor(Color::BLACK))
             .add_plugins(rain::RainPlugin)
+            .add_plugins(nsana::NsanaPlugin)
             .add_plugins((
                 menu::MenuPlugin,
                 about::AboutPlugin,

@@ -566,6 +566,13 @@ pub fn spawn_level(
             level.set_tile(column, row, Tile::Empty);
         }
     }
+    for (column, row) in level.find(Tile::Nsana) {
+        let nsana = crate::nsana::spawn_nsana(commands, assets, tile_center(&level, column, row));
+        commands
+            .entity(nsana)
+            .try_insert((ChildOf(regular_view), DespawnOnExit(state)));
+        level.set_tile(column, row, Tile::Empty);
+    }
     for (kind, position) in enemies_in(&level) {
         let enemy = spawn_enemy(commands, assets, kind, position);
         commands
@@ -694,7 +701,7 @@ fn trigger_question_blocks_up(
     }
 }
 
-fn move_player(
+pub fn move_player(
     mut commands: Commands,
     time: Res<Time>,
     assets: Res<GameAssets>,

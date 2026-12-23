@@ -5,6 +5,140 @@
 //! When the player meets an nsana, they pass each other following the rules of nsana culture,
 //! as in Punizla in the book: the one traveling east walks over the one traveling west, who lies down.
 
+use crate::app_state::AppState;
+use crate::assets::GameAssets;
+use crate::game::{CurrentLevel, MAX_DELTA_SECONDS, PLAYER_SIZE, Player};
+use crate::level::TILE_SIZE;
+use crate::physics::{Body, walk_step_at};
+use bevy::prelude::*;
+
+/// The walking speed of an nsana, in pixels per second
+pub const NSANA_SPEED: f32 = 20.0;
+/// How long an nsana keeps lying down after the player has passed, in seconds
+pub const NSANA_STAND_UP_SECONDS: f32 = 0.5;
+/// The size of an nsana that lies down: two blocks wide and one block high
+pub const LYING_SIZE: Vec2 = Vec2::new(2.0 * TILE_SIZE, TILE_SIZE);
+
+/// An nsana: a neutral mob, that walks to the west
+#[derive(Component, Debug, Default, Clone, Copy, PartialEq)]
+pub struct Nsana {
+    /// Is it lying down, for the player to walk over it?
+    pub lying: bool,
+    /// How long the player has passed it, while it lies down, in seconds
+    pub seconds: f32,
+}
+
+pub struct NsanaPlugin;
+
+impl Plugin for NsanaPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(
+            Update,
+            (walk_west, pass_each_other)
+                .chain()
+                .after(crate::game::move_player)
+                .run_if(in_state(AppState::Playing))
+                .run_if(resource_exists::<CurrentLevel>)
+                .run_if(not(resource_exists::<crate::game::Death>)),
+        );
+    }
+}
+
+/// An nsana, standing on the ground at a position: the center of the tile where it starts
+pub fn spawn_nsana(commands: &mut Commands, assets: &GameAssets, tile_center: Vec2) -> Entity {
+    let position = tile_center + Vec2::new(0.0, (PLAYER_SIZE.y - TILE_SIZE) / 2.0);
+    commands
+        .spawn((
+            DespawnOnExit(AppState::Playing),
+            Nsana::default(),
+            Body::new(position, PLAYER_SIZE),
+            Sprite {
+                image: assets.player_frames[0].clone(),
+                custom_size: Some(PLAYER_SIZE),
+                ..default()
+            },
+            Transform::from_translation(position.extend(1.0)),
+        ))
+        .id()
+}
+
+/// An nsana walks to the west, and stands still where it cannot walk on
+fn walk_west(
+    time: Res<Time>,
+    level: Res<CurrentLevel>,
+    mut nsana: Query<(&mut Body, &Nsana), Without<Player>>,
+) {
+    let seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    for (mut body, nsana) in &mut nsana {
+        if nsana.lying {
+            continue;
+        }
+        let before = *body;
+        let mut direction = -1.0;
+        walk_step_at(&mut body, &mut direction, NSANA_SPEED, &level.0, seconds);
+        // In front of its feet, there must be ground to walk on
+        let front = crate::physics::tile_below(
+            &level.0,
+            body.position.x - body.size.x / 2.0,
+            body.position.y - body.size.y / 2.0,
+        );
+        let left = body.size.x / 2.0;
+        if direction > 0.0 || !front.is_solid() || body.position.x < left {
+            body.position.x = before.position.x.max(left);
+            body.velocity.x = 0.0;
+        }
+    }
+}
+
+/// The player and an nsana pass each other, following the rules of nsana culture:
+/// the one traveling east walks over the one traveling west, who lies down
+fn pass_each_other(
+    time: Res<Time>,
+    mut players: Query<&mut Body, With<Player>>,
+    mut nsana: Query<(&mut Body, &mut Nsana, &mut Transform), Without<Player>>,
+) {
+    let seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    for mut player in &mut players {
+        for (mut body, mut nsana, mut transform) in &mut nsana {
+            let bottom = body.position.y - body.size.y / 2.0;
+            if !nsana.lying {
+                let mut reach = *player;
+                reach.position.x += 1.0;
+                let east_into_it = player.velocity.x > 0.0 && player.position.x < body.position.x;
+                if east_into_it && reach.overlaps(&body) {
+                    // It lies down, for the player to walk over it
+                    nsana.lying = true;
+                    nsana.seconds = 0.0;
+                    body.size = LYING_SIZE;
+                    body.position.y = bottom + LYING_SIZE.y / 2.0;
+                    transform.rotation = Quat::from_rotation_z(std::f32::consts::FRAC_PI_2);
+                } else {
+                    // Else, the player cannot walk through it
+                    crate::physics::bounce_off(&mut player, &body);
+                    continue;
+                }
+            }
+            if player.overlaps(&body) {
+                // The player walks over it
+                player.position.y = body.position.y + f32::midpoint(body.size.y, player.size.y);
+                player.velocity.y = player.velocity.y.max(0.0);
+                nsana.seconds = 0.0;
+            } else if (player.position.x - body.position.x).abs()
+                > f32::midpoint(body.size.x, player.size.x)
+            {
+                // When the player has passed, it stands up again
+                nsana.seconds += seconds;
+                if nsana.seconds >= NSANA_STAND_UP_SECONDS {
+                    nsana.lying = false;
+                    body.size = PLAYER_SIZE;
+                    body.position.y = bottom + PLAYER_SIZE.y / 2.0;
+                    transform.rotation = Quat::IDENTITY;
+                }
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -13,7 +147,6 @@ mod tests {
     use crate::level::{TILE_SIZE, Tile};
     use crate::physics::Body;
     use crate::test_utils::*;
-    use bevy::prelude::*;
 
     /// A flat level, with the player at column 2 and an nsana at column 10
     fn play_with_an_nsana() -> App {
@@ -84,20 +217,21 @@ mod tests {
         let mut app = play_with_an_nsana();
         let (_, start) = nsana(&mut app);
         // The player walks east into it
-        walk(&mut app, start.position.x / TILE_SIZE - 1.0, crate::physics::WALK_SPEED);
-        app.update();
+        walk(&mut app, start.position.x / TILE_SIZE - 1.5, 0.0);
+        hold(&mut app, KeyCode::ArrowRight);
+        for _ in 0..10 {
+            app.update();
+        }
         let (lying, body) = nsana(&mut app);
         assert!(lying.lying);
         assert_eq!(body.size, Vec2::new(2.0 * TILE_SIZE, TILE_SIZE));
         // The player walks over it, never overlapping it
         for _ in 0..60 {
-            let mut body = player(&mut app);
-            body.velocity.x = crate::physics::WALK_SPEED;
-            set_player(&mut app, body.position, body.velocity);
             app.update();
             assert!(!player(&mut app).overlaps(&nsana(&mut app).1));
         }
         assert!(player(&mut app).position.x > nsana(&mut app).1.position.x + TILE_SIZE);
+        release(&mut app, KeyCode::ArrowRight);
         // When the player has passed, it stands up again
         for _ in 0..60 {
             app.update();
@@ -109,12 +243,14 @@ mod tests {
         // The player walking west into it: nothing happens
         let mut app = play_with_an_nsana();
         let (_, start) = nsana(&mut app);
-        walk(&mut app, start.position.x / TILE_SIZE + 1.0, -crate::physics::WALK_SPEED);
-        for _ in 0..10 {
+        walk(&mut app, start.position.x / TILE_SIZE + 1.5, 0.0);
+        hold(&mut app, KeyCode::ArrowLeft);
+        for _ in 0..20 {
             app.update();
             assert!(!nsana(&mut app).0.lying);
             assert!(!player(&mut app).overlaps(&nsana(&mut app).1));
         }
+        release(&mut app, KeyCode::ArrowLeft);
         assert!(!died(&app));
     }
 }

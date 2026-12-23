@@ -63,6 +63,8 @@ OUTLINES.update({
     "player_2": ("#108a10", "#30d030", 16, 32, PLAYER_OUTLINE, True),
     # The tile that marks where the player starts
     "player_start": ("#c020c0", "#ff40ff", 16, 16, PLAYER_START_OUTLINE, False),
+    # The tile that marks where an nsana starts, in its own colors
+    "nsana": ("#c07020", "#ffa040", 16, 16, PLAYER_START_OUTLINE, False),
     # A cross: a vertical and a horizontal bar that cross in the middle
     "cross": ("#d02020", "#ff3030", 16, 16,
         "M6.5 1 L9.5 1 L10 1.5 L10 6 L14.5 6 L15 6.5 L15 9.5 L14.5 10 L10 10 L10 14.5 L9.5 15 L6.5 15 "
@@ -274,7 +276,7 @@ def bouncer_colors(name, start, end):
 
 
 # What is drawn only as a tile, not as a sprite of its own
-TILE_ONLY = ["player_start"]
+TILE_ONLY = ["player_start", "nsana"]
 
 
 

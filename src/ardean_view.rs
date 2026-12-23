@@ -51,6 +51,8 @@ pub enum Thing {
     ExtraLife,
     PlantEnemy,
     Enemy(crate::enemies::EnemyKind),
+    /// An nsana: a neutral mob, that looks like the player
+    Nsana,
 }
 
 /// The image of an enemy or item, of which the Ardean View sees the outline, if it is one
@@ -111,6 +113,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::Enemy(crate::enemies::EnemyKind::Bouncer(kind)) => bouncer_svg(kind),
         Thing::Enemy(crate::enemies::EnemyKind::BalatSrar) => BALAT_SRAR_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::BesSallur) => BES_SALLUR_SVG,
+        Thing::Nsana => crate::assets::PLAYER_SVG,
     }
 }
 
@@ -472,6 +475,7 @@ fn update_ardean_view(
     extra_lives: Query<&Body, (With<ExtraLife>, Without<Player>)>,
     plants: Query<(&Body, &crate::plant_enemy::PlantEnemy), Without<Player>>,
     enemies: Query<(&Body, &crate::enemies::Enemy), Without<Player>>,
+    nsana: Query<&Body, (With<crate::nsana::Nsana>, Without<Player>)>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -506,6 +510,7 @@ fn update_ardean_view(
                         .map(|part| (part.position, Thing::Enemy(enemy.kind)))
                         .collect::<Vec<_>>()
                 }))
+                .chain(nsana.iter().map(|body| (body.position, Thing::Nsana)))
                 .collect();
             let colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
             for (mesh, mut transform) in &mut views {

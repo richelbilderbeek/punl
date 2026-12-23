@@ -140,6 +140,8 @@ TILES.append(
      f'<path class="horizontal" stroke="#b08800" stroke-linecap="butt" d="{QUESTION_UP_HORIZONTAL}"/>'))
 # Where a bes_sallur lurks, with its head, in its pit
 TILES.append(("bes_sallur", OUTLINES["bes_sallur"][0], tile_shapes("bes_sallur")))
+# Where an nsana starts: a neutral mob, that looks like the player
+TILES.append(("nsana", OUTLINES["nsana"][0], tile_shapes("nsana")))
 
 
 # In level design, with Tiled, tiles show what they will be in the game:
