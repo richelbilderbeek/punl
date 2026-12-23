@@ -1370,4 +1370,29 @@ mod tests {
             assert!(!text.contains("Nsana"), "{name}");
         }
     }
+
+    /// Tests R17.26: Every image on the website is a clickable link to that image
+    #[test]
+    fn every_image_is_a_link_to_that_image() {
+        for (name, text) in prose().into_iter().filter(|(name, _)| {
+            std::path::Path::new(name)
+                .extension()
+                .is_some_and(|extension| extension == "md")
+        }) {
+            for (index, _) in text.match_indices("![") {
+                let before = text[..index].chars().next_back().unwrap_or(' ');
+                let rest = &text[index..];
+                let target = rest
+                    .split_once("](")
+                    .and_then(|(_, after)| after.split_once(')'))
+                    .map(|(target, _)| target)
+                    .unwrap_or_default();
+                assert!(
+                    before == '[' && rest.contains(&format!("]({target})")),
+                    "{name}: {}",
+                    &rest[..rest.len().min(60)]
+                );
+            }
+        }
+    }
 }

@@ -783,6 +783,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   Its second image is an interesting and current image of the game without a flashbang active
 - [x] R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
   and it always links to the underlying script
+- [ ] R17.26: Every image on the website is a clickable link to that image
 
 ## 18. Release
 
