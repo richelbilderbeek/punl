@@ -868,3 +868,20 @@ General requirements for the game.
 - [x] R24.5: When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says:
   'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans.
   Here are its remnants'
+
+## 25. Collaboration
+
+These requirements come from [the guidelines for humans to contribute](contributing.md).
+
+- [x] R25.1: The project follows the Contributor Covenant Code of Conduct
+- [x] R25.2: Questions can be asked by creating an Issue
+- [x] R25.3: Code changes go via Pull Requests. Emails with code are not accepted
+- [x] R25.4: Submitted code is useful, is tested 100%, and all other tests keep passing
+- [x] R25.5: A bug can be reported by (1) an Issue with the test that fails,
+  (2) a Pull Request with the failing test, to the `main` or `develop` branch,
+  or (3) an email to `richelbilderbeek`, who will make an Issue of it
+- [ ] R25.6: Someone that reported a bug that was good enough to reproduce,
+  and that was not reported yet, is mentioned in the acknowledgements
+- [ ] R25.7: The website tells how to help: as a beta tester, as a developer,
+  as a graphical artist and as an audio artist
+- [x] R25.8: The `main` branch always builds successfully. The `develop` branch is for developers

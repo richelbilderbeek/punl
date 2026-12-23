@@ -37,7 +37,7 @@ Submitted code should follow these quality guidelines:
 
 - The submitted code is considered useful
 - The submitted code is tested 100%
-- All other tests pass keep passing
+- All other tests keep passing
 
 Emails with code will not be accepted.
 

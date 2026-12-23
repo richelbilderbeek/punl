@@ -1170,4 +1170,61 @@ mod tests {
                 .contains("AI communication must possibly be understood by humans")
         );
     }
+
+    /// The guidelines for humans to contribute
+    fn contributing() -> String {
+        read("docs/contributing.md")
+    }
+
+    /// Tests R25.1: The project follows the Contributor Covenant Code of Conduct
+    #[test]
+    fn the_project_follows_the_contributor_covenant() {
+        assert!(
+            contributing().contains("[Contributor Covenant Code of Conduct](code_of_conduct.md)")
+        );
+        assert!(read("docs/code_of_conduct.md").contains("# Contributor Covenant Code of Conduct"));
+        assert!(read("zensical.toml").contains("code_of_conduct.md"));
+    }
+
+    /// Tests R25.2: Questions can be asked by creating an Issue
+    #[test]
+    fn questions_can_be_asked_in_an_issue() {
+        assert!(contributing().contains("For questions, you can create an Issue"));
+    }
+
+    /// Tests R25.3: Code changes go via Pull Requests. Emails with code are not accepted
+    #[test]
+    fn code_changes_go_via_pull_requests() {
+        assert!(contributing().contains("Code changes go via Pull Requests"));
+        assert!(contributing().contains("Emails with code will not be accepted"));
+    }
+
+    /// Tests R25.4: Submitted code is useful, is tested 100%, and all other tests keep passing
+    #[test]
+    fn submitted_code_is_useful_and_tested() {
+        let text = contributing();
+        assert!(text.contains("The submitted code is considered useful"));
+        assert!(text.contains("The submitted code is tested 100%"));
+        assert!(text.contains("All other tests keep passing"));
+        assert!(read(".github/workflows/check_code_coverage.yml").contains("100"));
+    }
+
+    /// Tests R25.5: A bug can be reported by (1) an Issue with the test that fails,
+    /// (2) a Pull Request with the failing test, to the `main` or `develop` branch,
+    /// or (3) an email to `richelbilderbeek`, who will make an Issue of it
+    #[test]
+    fn a_bug_can_be_reported_in_three_ways() {
+        let text = contributing();
+        assert!(text.contains("Add an issue, with the test that fails"));
+        assert!(text.contains("Submit a pull request, with the failing test"));
+        assert!(text.contains("will make an issue of it"));
+    }
+
+    /// Tests R25.8: The `main` branch always builds successfully. The `develop` branch is for developers
+    #[test]
+    fn the_main_branch_always_builds() {
+        assert!(contributing().contains("The `main` branch should always build successfully"));
+        // The game is built and tested at every push, so also to the main branch
+        assert!(read(".github/workflows/build.yml").contains("on:\n  push:"));
+    }
 }
