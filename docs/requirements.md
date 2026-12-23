@@ -74,6 +74,8 @@ Requirements about the code of the game.
 - [x] R4.5: The controls provide for the game being played on either a regular desktop and a tablet:
   the symbols of the control keys can be pressed/clicked at all times
   and do exactly the same as pressing these keys on a keyboard
+- [ ] R4.6: Whenever a key is active (e.g. the action key is pressed or clicked),
+  this is made visible by highlighting that key
 
 ## 5. Developer mode
 

@@ -165,6 +165,9 @@ pub struct LivesDisplay;
 #[derive(Component)]
 pub struct ControlKeys;
 
+/// The color of the image of a control key that is active: pressed or clicked
+pub const ACTIVE_KEY_COLOR: Color = Color::srgb(1.0, 0.8, 0.2);
+
 /// The jump key, at the bottom right of the game screen
 #[derive(Component)]
 pub struct JumpKey;
@@ -3247,5 +3250,30 @@ mod tests {
         }
         release(&mut app, KeyCode::ArrowUp);
         assert!(player_body(&mut app).position.y > ground + 8.0);
+    }
+
+    /// Tests R4.6: Whenever a key is active (e.g. the action key is pressed or clicked),
+    /// this is made visible by highlighting that key
+    #[test]
+    fn an_active_key_is_highlighted() {
+        let mut app = play(&small_level());
+        app.update();
+        let color_of = |app: &mut App, action: Action| {
+            app.world_mut()
+                .query::<(&ControlKey, &ImageNode)>()
+                .iter(app.world())
+                .find(|(key, _)| key.0 == action)
+                .unwrap()
+                .1
+                .color
+        };
+        assert_eq!(color_of(&mut app, Action::Act), Color::WHITE);
+        hold(&mut app, KeyCode::Space);
+        app.update();
+        assert_eq!(color_of(&mut app, Action::Act), ACTIVE_KEY_COLOR);
+        assert_eq!(color_of(&mut app, Action::Left), Color::WHITE);
+        release(&mut app, KeyCode::Space);
+        app.update();
+        assert_eq!(color_of(&mut app, Action::Act), Color::WHITE);
     }
 }
