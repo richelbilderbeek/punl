@@ -748,7 +748,7 @@ mod tests {
     /// Tests R19.1: AI collaboration is possible
     #[test]
     fn ai_collaboration_is_possible() {
-        assert!(communication_rules().contains("# AI collaboration"));
+        assert!(communication_rules().contains("AI collaboration is possible"));
     }
 
     /// Tests R19.2: To allow AIs to communicate, a folder `docs/communication` is used.
@@ -1052,5 +1052,14 @@ mod tests {
                 assert_eq!(mentions, 2 * links, "{path}: {name}");
             }
         }
+    }
+
+    /// Tests R19.15: The page with the rules of AI collaboration has the title 'Communication'
+    #[test]
+    fn the_page_of_ai_collaboration_is_called_communication() {
+        assert!(communication_rules().starts_with("# Communication\n"));
+        assert!(
+            read("zensical.toml").contains(r#"{ "Communication" = "communication/README.md" }"#)
+        );
     }
 }

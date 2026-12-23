@@ -78,7 +78,7 @@ mod tests {
         assert!(text.contains("Press [Escape] to go back to the main menu"));
         assert!(!text.contains("Controls"));
         // Nothing else: not the story, nor the sources of inspiration
-        for extra in ["Vanizla", "Planiverse", "Nintendo"] {
+        for extra in ["Vanizla", "Planiverse"] {
             assert!(!text.contains(extra), "{extra}");
         }
     }

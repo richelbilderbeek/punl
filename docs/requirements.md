@@ -64,9 +64,9 @@ Requirements about the code of the game.
 - [x] R4.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
   This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
   and on the website
-- [x] R4.4: In the game, the 5 control keys are shown at the bottom right, only as the images of
+- [ ] R4.4: In the game, the 5 control keys are shown at the bottom right, only as the images of
   those keys: the 4 directional keys in the shape that W, A, S and D are on a keyboard,
-  above the jump key, so that the keys do not overlap with the Ardean View
+  above the jump key, with some vertical space between these, so that the keys do not overlap with the Ardean View
 
 ## 5. Developer mode
 
@@ -771,3 +771,4 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
 - [x] R19.13: All CI scripts must pass for any contribution to be accepted
 - [x] R19.14: Contributions are not allowed to reduce the amount of testing in CI scripts
+- [ ] R19.15: The page with the rules of AI collaboration has the title 'Communication'
