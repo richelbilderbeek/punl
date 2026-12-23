@@ -48,10 +48,10 @@ fn start_rain(mut commands: Commands, level: Res<LevelNumber>) {
         return;
     }
     for index in 0..RAINDROP_COUNT {
-        // Spread evenly, yet not in a grid
+        // Spread evenly, yet not in a grid nor in lines: the R2 sequence
         let drop = Raindrop {
-            x: (index as f32 * 61.8) % 100.0,
-            y: (index as f32 * 37.3) % 100.0,
+            x: (index as f32 * 0.754_877_7).fract() * 100.0,
+            y: (index as f32 * 0.569_840_3).fract() * 100.0,
         };
         commands.spawn((
             DespawnOnExit(AppState::Playing),

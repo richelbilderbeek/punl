@@ -53,6 +53,7 @@ impl Plugin for GamePlugin {
     fn build(&self, app: &mut App) {
         app.init_state::<app_state::AppState>()
             .insert_resource(ClearColor(Color::BLACK))
+            .add_plugins(rain::RainPlugin)
             .add_plugins((
                 menu::MenuPlugin,
                 about::AboutPlugin,
