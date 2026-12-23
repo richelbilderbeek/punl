@@ -1002,4 +1002,17 @@ mod tests {
                 .any(|tile| tile.name().contains("power-up"))
         );
     }
+
+    /// Tests R17.24: The 'How to play' page starts with an interesting image of the game
+    /// when a flashbang has been triggered, and does not describe developer mode nor its F keys
+    #[test]
+    fn how_to_play_starts_with_a_flashbang_and_has_no_developer_mode() {
+        let text = read("docs/how_to_play.md");
+        let first_image = text.split("![").nth(1).unwrap();
+        assert!(first_image.contains("images/how_to_play_flashbang.png"), "{first_image}");
+        assert!(std::path::Path::new("docs/images/how_to_play_flashbang.png").exists());
+        assert!(!text.contains("iloverichel"));
+        assert!(!text.contains("++f1++"));
+        assert!(!text.to_lowercase().contains("developer mode"));
+    }
 }
