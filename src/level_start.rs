@@ -745,12 +745,12 @@ mod tests {
         );
     }
 
-    /// Tests R22.3: The 'Tutorial Start Screen' shows that the player has infinite lives:
-    /// in the tutorial, a player that dies does not lose a life
+    /// Tests R22.3: The 'Tutorial Start Screen' does not show how many lives a player has,
+    /// as in the tutorial, a player has infinite lives
     #[test]
     fn in_the_tutorial_the_player_has_infinite_lives() {
         let mut app = tutorial_start_screen();
-        assert!(texts_shown(&mut app).contains(&"Lives: infinite".to_string()));
+        assert!(!texts_shown(&mut app).iter().any(|text| text.contains("Lives")));
         go_to(&mut app, AppState::Playing);
         let lives = app.world().resource::<Players>().lives();
         app.world_mut().insert_resource(crate::game::Death::new());
