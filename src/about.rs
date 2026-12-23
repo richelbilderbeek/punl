@@ -30,6 +30,24 @@ Press [Escape] to go back to the main menu"
 #[derive(Component)]
 pub struct AboutText;
 
+/// The URL of the website of the game
+pub const WEBSITE: &str = "https://richelbilderbeek.github.io/super_ardean_brothers";
+
+/// The URL of the website, that can be clicked
+#[derive(Component)]
+pub struct AboutLink;
+
+/// The line under the URL of the website, as under a link on a web page
+#[derive(Component)]
+pub struct LinkUnderline;
+
+/// The color of a link, as on a web page
+pub const LINK_COLOR: &str = "#4080ff";
+
+/// The web pages opened by clicking a link
+#[derive(Resource, Debug, Default)]
+pub struct OpenedPages(pub Vec<String>);
+
 pub struct AboutPlugin;
 
 impl Plugin for AboutPlugin {
@@ -62,7 +80,45 @@ mod tests {
             .world_mut()
             .query_filtered::<&OutlinedText, With<AboutText>>();
         let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
-        assert_eq!(texts, vec![ABOUT_TEXT.to_string()]);
+        assert_eq!(texts.join("\n\n"), ABOUT_TEXT);
+    }
+
+    fn link(app: &mut App) -> Entity {
+        app.world_mut()
+            .query_filtered::<Entity, With<AboutLink>>()
+            .single(app.world())
+            .unwrap()
+    }
+
+    /// Tests R12.11.2: The URL of the game must look clickable,
+    /// similar to how other HTML elements indicate that they are clickable
+    #[test]
+    fn the_url_looks_clickable() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::About);
+        let link = link(&mut app);
+        // A button, in the color of a link, and underlined
+        assert!(app.world().get::<bevy::ui_widgets::Button>(link).is_some());
+        let text = app.world().get::<OutlinedText>(link).unwrap();
+        assert_eq!(text.0, WEBSITE);
+        assert_eq!(count::<LinkUnderline>(&mut app), 1);
+        assert_ne!(LINK_COLOR, crate::svg::TEXT_COLOR);
+    }
+
+    /// Tests R12.11.3: When the user clicks on the URL of the game's Zensical homepage,
+    /// the game opens a web browser at that page
+    #[test]
+    fn clicking_the_url_opens_a_web_browser_at_that_page() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::About);
+        let entity = link(&mut app);
+        app.world_mut()
+            .trigger(bevy::ui_widgets::Activate { entity });
+        app.update();
+        assert_eq!(
+            app.world().resource::<OpenedPages>().0,
+            vec![WEBSITE.to_string()]
+        );
     }
 
     /// Tests R12.11: 'About' only shows information about the game, the URL to the website,
