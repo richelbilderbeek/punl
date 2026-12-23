@@ -815,7 +815,7 @@ General requirements for the game.
 
 - [x] R22.1: The 'Tutorial Start Screen' is similar to the 'Start level' screen
 - [x] R22.2: The 'Tutorial Start Screen' shows that the tutorial level will be started
-- [ ] R22.3: The 'Tutorial Start Screen' does not show how many lives a player has,
+- [x] R22.3: The 'Tutorial Start Screen' does not show how many lives a player has,
   as in the tutorial, a player has infinite lives
 - [x] R22.4: The 'Tutorial Start Screen' does not show the journey progress bar
 - [x] R22.5: The 'Tutorial Start Screen' does not show new enemies introduced in the level

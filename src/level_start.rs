@@ -284,17 +284,16 @@ fn spawn_level_start(
     music
         .iter()
         .for_each(|entity| commands.entity(entity).try_despawn());
-    // The 'Tutorial Start Screen' is like the 'Start level' screen, with infinite lives,
-    // without the journey and without new enemies
+    // The 'Tutorial Start Screen' is like the 'Start level' screen, without the lives,
+    // as these are infinite, without the journey and without new enemies
     let tutorial = tutorial.is_some();
     let lines = if tutorial {
-        [
+        vec![
             format!("Player {}", players.number()),
-            "Lives: infinite".to_string(),
             "Tutorial".to_string(),
         ]
     } else {
-        level_start_texts(&players, level_number.0)
+        level_start_texts(&players, level_number.0).to_vec()
     };
     let mut texts = Vec::new();
     for text in lines {
@@ -750,7 +749,11 @@ mod tests {
     #[test]
     fn in_the_tutorial_the_player_has_infinite_lives() {
         let mut app = tutorial_start_screen();
-        assert!(!texts_shown(&mut app).iter().any(|text| text.contains("Lives")));
+        assert!(
+            !texts_shown(&mut app)
+                .iter()
+                .any(|text| text.contains("Lives"))
+        );
         go_to(&mut app, AppState::Playing);
         let lives = app.world().resource::<Players>().lives();
         app.world_mut().insert_resource(crate::game::Death::new());
