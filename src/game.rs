@@ -182,7 +182,7 @@ pub fn control_key_place(action: Action) -> Vec2 {
         Action::Left => (0.0, 1.0),
         Action::Down => (1.0, 1.0),
         Action::Right => (2.0, 1.0),
-        Action::Jump => (0.0, 2.0),
+        Action::Jump => (0.0, 2.25),
     };
     Vec2::new(column, row) * CONTROL_KEY_ROOM
 }
@@ -198,7 +198,7 @@ fn spawn_control_keys(commands: &mut Commands, images: &mut Assets<Image>, bindi
                 bottom: px(4),
                 right: px(4),
                 width: px(3.0 * CONTROL_KEY_ROOM),
-                height: px(3.0 * CONTROL_KEY_ROOM),
+                height: px(3.25 * CONTROL_KEY_ROOM),
                 ..default()
             },
         ))

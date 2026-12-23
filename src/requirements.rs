@@ -879,7 +879,7 @@ mod tests {
     }
 
     /// Tests R19.10: Collaborators are properly acknowledged by GitHub username:
-    /// the 'AI collaboration' page lists every collaborator, linking to their GitHub profile
+    /// the 'Communication' page lists every collaborator, linking to their GitHub profile
     #[test]
     fn collaborators_are_acknowledged_by_github_username() {
         let rules = communication_rules();
