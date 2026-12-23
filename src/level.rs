@@ -1569,11 +1569,18 @@ mod tests {
     }
 
     /// Tests R11.18: Besides the players, there are other nsana in the game: neutral mobs,
-    /// that use the same sprite as the player, as the player is an nsana too.
+    /// that have the same outline as the player, as the player is an nsana too, but in blues.
     /// Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5.
     /// An nsana walks to the west, and stands still where it cannot walk on
     #[test]
     fn every_level_has_nsana() {
+        // In blues
+        let svg = std::fs::read_to_string("assets/sprites/nsana.svg").unwrap();
+        for color in svg.split("stroke=\"#").skip(1) {
+            let hex = &color[..6];
+            let channel = |index: usize| u8::from_str_radix(&hex[index..index + 2], 16).unwrap();
+            assert!(channel(4) > channel(0) && channel(4) > channel(2), "#{hex}");
+        }
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             let nsana = level.find(Tile::Nsana);
