@@ -568,8 +568,20 @@ mod tests {
                 let names: Vec<String> = enemies[level - 1]
                     .iter()
                     .map(|enemy| {
-                        let name = enemy.replace('_', " ");
-                        let name = name[..1].to_uppercase() + &name[1..];
+                        // The name of a species has a capital at each word
+                        let species = matches!(*enemy, "balat_srar" | "bes_sallur");
+                        let name: Vec<String> = enemy
+                            .split('_')
+                            .enumerate()
+                            .map(|(index, word)| {
+                                if index == 0 || species {
+                                    word[..1].to_uppercase() + &word[1..]
+                                } else {
+                                    word.to_string()
+                                }
+                            })
+                            .collect();
+                        let name = name.join(" ");
                         format!("[{name}]({site}sprites/{enemy}.svg)")
                     })
                     .collect();
@@ -1298,10 +1310,11 @@ mod tests {
     #[test]
     fn names_of_species_have_a_capital_at_each_word() {
         let species = ["Jirri Basla", "Balat Srar", "Bes Sallur", "Bar Prala"];
-        for (name, text) in prose()
-            .into_iter()
-            .filter(|(name, _)| name.ends_with(".md"))
-        {
+        for (name, text) in prose().into_iter().filter(|(name, _)| {
+            std::path::Path::new(name)
+                .extension()
+                .is_some_and(|extension| extension == "md")
+        }) {
             for words in species {
                 let lower = words.to_lowercase();
                 let underscored = lower.replace(' ', "_");

@@ -81,7 +81,7 @@ Like Earth's insects, most animals have their skeleton on the outside,
 and there are no veins or arteries.
 
 Some of the plants and animals of Arde, as drawn in the game.
-Only the balat_srar and the bes_sallur are in the game yet.
+Only the Balat Srar and the Bes Sallur are in the game yet.
 
 | Sprite | Name | Description |
 |:-:|---|---|
