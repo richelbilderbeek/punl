@@ -394,7 +394,13 @@ impl Plugin for EnemiesPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(
             Update,
-            (move_enemies, enemy_contacts, move_outlines, face_floaters)
+            (
+                move_enemies,
+                open_gravel,
+                enemy_contacts,
+                move_outlines,
+                face_floaters,
+            )
                 .chain()
                 .run_if(crate::game::in_a_scene)
                 .run_if(resource_exists::<CurrentLevel>)
@@ -429,6 +435,71 @@ fn move_enemies(
             }
             move_flying(&mut enemy, &mut body, player, &level.0, delta_seconds);
         }
+    }
+}
+
+/// The loose gravel above the pit of a `bes_sallur`, while it is open: the blocks that were there
+#[derive(Component, Debug, Clone, PartialEq)]
+pub struct OpenGravel(pub Vec<(usize, usize, Tile)>);
+
+/// The blocks of loose gravel above the pit of a `bes_sallur`: its columns and row in the level
+fn gravel_above(level: &Level, enemy: &Enemy) -> Vec<(usize, usize)> {
+    let first = ((enemy.start.x - BES_SALLUR_LENGTH / 2.0) / TILE_SIZE).round() as usize;
+    let pit_row = level.height() - 1 - (enemy.start.y / TILE_SIZE).floor() as usize;
+    let count = (BES_SALLUR_LENGTH / TILE_SIZE).round() as usize;
+    (first..first + count)
+        .map(|column| (column, pit_row - 1))
+        .collect()
+}
+
+/// A `bes_sallur` does not pass through ground blocks: the loose gravel above its pit opens
+/// before it rises, and closes when it is back under the ground, unless the player is in the way
+fn open_gravel(
+    mut commands: Commands,
+    mut level: ResMut<CurrentLevel>,
+    players: Query<&Body, With<Player>>,
+    snakes: Query<(Entity, &Enemy, Option<&OpenGravel>)>,
+    mut tiles: Query<(&crate::assets::TileCell, &mut Sprite, &mut Visibility)>,
+) {
+    let mut changed = false;
+    for (entity, enemy, open) in &snakes {
+        if enemy.kind != EnemyKind::BesSallur {
+            continue;
+        }
+        let up =
+            enemy.state == EnemyState::Striking && enemy.jump_seconds >= BES_SALLUR_WAIT_SECONDS;
+        match open {
+            None if up => {
+                let gravel: Vec<(usize, usize, Tile)> = gravel_above(&level.0, enemy)
+                    .into_iter()
+                    .map(|(column, row)| (column, row, level.0.tile(column as i32, row as i32)))
+                    .collect();
+                for &(column, row, _) in &gravel {
+                    level.0.set_tile(column, row, Tile::Empty);
+                }
+                commands.entity(entity).try_insert(OpenGravel(gravel));
+                changed = true;
+            }
+            Some(gravel) if enemy.state == EnemyState::Walking => {
+                let in_the_way = players.iter().any(|player| {
+                    gravel.0.iter().any(|&(column, row, _)| {
+                        let center = crate::physics::tile_center(&level.0, column, row);
+                        player.overlaps(&Body::new(center, Vec2::splat(TILE_SIZE)))
+                    })
+                });
+                if !in_the_way {
+                    for &(column, row, tile) in &gravel.0 {
+                        level.0.set_tile(column, row, tile);
+                    }
+                    commands.entity(entity).remove::<OpenGravel>();
+                    changed = true;
+                }
+            }
+            _ => {}
+        }
+    }
+    if changed {
+        crate::assets::refresh_tiles(&level.0, &mut tiles);
     }
 }
 
