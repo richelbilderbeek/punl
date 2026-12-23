@@ -96,6 +96,18 @@ mod tests {
         ));
     }
 
+    /// Tests R12.19.2: the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen
+    #[test]
+    fn game_won_screen_shows_the_map_of_arde() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::GameWon);
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&ImageNode, With<crate::level_start::WorldOfArde>>();
+        let map = query.single(app.world()).unwrap();
+        assert_eq!(map.image.path().unwrap().to_string(), "sprites/arde.svg");
+    }
+
     #[test]
     fn enter_goes_back_to_the_menu() {
         let mut app = test_app();

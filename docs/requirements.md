@@ -523,6 +523,7 @@ The screen while playing: the player in the Ardean View.
   has beaten the game, and plays a 10 second happy song
     - [x] R12.19.1: the 'Game Won' screen shows the story of the game: the brothers travelled
       over the land of Arde, eastwards, from Vanizla to Kollosh, on the continent of Ajem Kollosh
+    - [ ] R12.19.2: the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen
 
 ## 13. Levels
 
