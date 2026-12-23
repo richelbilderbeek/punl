@@ -369,9 +369,21 @@ def main():
     for number in range(1, len(LEVELS) + 2):
         with open(f"assets/levels/level_{number}.tmx", "w") as file:
             file.write(build(number).to_tmx())
-    # The tutorial level: for now, a random level, with the features of level 1
+    # The tutorial level
     with open("assets/levels/tutorial.tmx", "w") as file:
-        file.write(build(1, seed=2026).to_tmx())
+        file.write(build_tutorial().to_tmx())
+
+
+def build_tutorial():
+    """The tutorial level: flat, with only 200 horizontal ground blocks
+    and then a column of finish blocks"""
+    level = Level(WIDTH + 1)
+    for column in range(WIDTH):
+        level.set(column, HEIGHT - 1, GROUND)
+    for row in range(HEIGHT):
+        level.set(WIDTH, row, FINISH)
+    level.set(START_COLUMN, HEIGHT - 2, PLAYER_START)
+    return level
 
 
 if __name__ == "__main__":
