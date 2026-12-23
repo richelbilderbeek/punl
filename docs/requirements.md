@@ -445,23 +445,29 @@ The rules for all screens, then the rules for each screen.
 
 ![Main menu](screenshots/2026-12-21_screens/main_menu.png){ width="384" }
 
-- [x] R12.2: The main menu has 'Start 1 player game', 'Beginner', 'Controls', 'About' and 'Quit'
+- [x] R12.2: The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'),
+  a list of the modes ('Beginner' and 'Expert'), 'Controls', 'About' and 'Quit'
 - [x] R12.3: In the main menu, the first letter of every item is an image of its key,
-  such as the 'S' key for 'Start'. These images of keys are twice as big as elsewhere.
-  To fit on the screen, 'Start' and 'Beginner' are next to each other,
-  with 'Controls', 'About' and 'Quit' next to each other below these
-- [x] R12.4: Pressing the right arrow or '2' changes 'Start 1 player game' into
-  'Start 2 player game'. Pressing the left arrow or '1' changes it back
-    - [x] R12.4.1: Next to 'Start' is the mode of the game: 'Beginner' or 'Expert'.
-      Pressing 'B' chooses Beginner mode and 'E' chooses Expert mode.
-      Activating the button of the mode switches between the two.
-      A game is played in the mode that the menu shows
-- [x] R12.5: With 'Start 1 player game', the menu shows the sprite of player 1.
-  With 'Start 2 player game', it shows the sprites of both players.
+  such as the 'S' key for 'Start' and the '1' key for '1 player'.
+  These images of keys are twice as big as elsewhere.
+  To fit on the screen, 'Start' and the list of the modes are next to each other,
+  with the list of the types of game below these,
+  and 'Controls', 'About' and 'Quit' next to each other below that
+- [x] R12.4: The list of the types of game always shows 'Tutorial', '1 player' and '2 players',
+  of which one is chosen: at the start, '1 player'. Pressing 'T', '1' or '2' chooses that type of game.
+  The right arrow chooses the next type of game, the left arrow the previous one.
+  Activating an option chooses it
+    - [x] R12.4.1: The list of the modes always shows 'Beginner' and 'Expert',
+      of which one is chosen: at the start, 'Beginner'. Pressing 'B' or 'E' chooses that mode.
+      Activating an option chooses it. A game is played in the mode that the menu shows
+    - [x] R12.4.2: The chosen option of a list has a lighter background than the other options
+- [x] R12.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1.
+  With '2 players', it shows the sprites of both players.
   The sprites are in the center of the Ardean View, with the title above them
   and the buttons below them, so that these do not overlap
-- [x] R12.6: 'Start 1 player game' and 'Start 2 player game' start a game at level 1,
-  for one or two players
+- [x] R12.6: 'Start' starts a game at level 1: for one player with '1 player',
+  for two players with '2 players'. Until there is a tutorial,
+  'Tutorial' starts a game for one player
 - [x] R12.7: 'Quit' quits the game
 - [x] R12.8: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
   'A' shows the 'About' screen and 'Q' or Escape quits the game
