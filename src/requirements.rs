@@ -709,6 +709,26 @@ mod tests {
         assert!(copy.contains("closed_door_house"));
     }
 
+    /// Tests R22.8.1: Every section of the 'Arde' page has an image. Images that are not from the game
+    /// are made by the script `scripts/create_arde_images.py`
+    #[test]
+    fn every_section_of_the_page_about_arde_has_an_image() {
+        let page = read("docs/arde.md");
+        for section in page.split("\n#").skip(1) {
+            let heading = section.lines().next().unwrap();
+            assert!(section.contains("[!["), "{heading}");
+        }
+        let script = read("scripts/create_arde_images.py");
+        for line in page.lines().filter(|line| line.contains("(images/")) {
+            let name = line
+                .split("(images/")
+                .nth(1)
+                .and_then(|rest| rest.split(')').next())
+                .unwrap();
+            assert!(name == "planet_arde.svg" || script.contains(name), "{name}");
+        }
+    }
+
     /// Is a sprite used by the code of the game? The tests of the requirements do not count
     fn is_used_in_the_game(name: &str) -> bool {
         std::fs::read_dir("src").unwrap().any(|entry| {

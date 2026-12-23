@@ -834,6 +834,8 @@ Developer mode is for the developers of the game, to test it.
   the sprites of the players (who are nsana), the sprite of a closed door (the swing stairs
   and the door together), and the sprite of every plant and animal that it describes.
   Plants and animals that are not in the game yet have a sprite too
+    - [ ] R22.8.1: Every section of the 'Arde' page has an image. Images that are not from the game
+      are made by the script [`scripts/create_arde_images.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_arde_images.py)
 - [x] R22.9: The website has an FAQ page, with the questions:
     - [x] R22.9.1: 'Why is the game 'a true 2D platformer'?'
     - [x] R22.9.2: 'What is the story?'
