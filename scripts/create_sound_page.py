@@ -70,8 +70,8 @@ def main():
     page = f"""# Sound
 
 All music and sound effects of the game, to play here.
-All are made by the scripts of the game: `scripts/create_music.py`
-and `scripts/create_level_music.py`.
+All are made by the scripts of the game: [`scripts/create_music.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_music.py)
+and [`scripts/create_level_music.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_level_music.py).
 
 ## Music
 

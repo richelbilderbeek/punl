@@ -4,7 +4,7 @@ These are all sprites of the game.
 Each sprite is an SVG file that is an outline, of which the steeper lines are darker.
 Each tile has its own color.
 
-The sprites are created by the script `scripts/create_placeholder_images.py`.
+The sprites are created by the script [`scripts/create_placeholder_images.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_placeholder_images.py).
 The tiles are all in one file, `assets/levels/tileset.svg`,
 which is used by the levels, see [levels](levels.md).
 For this page, each tile is put in a file of its own.

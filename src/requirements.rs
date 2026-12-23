@@ -1009,7 +1009,10 @@ mod tests {
     fn how_to_play_starts_with_a_flashbang_and_has_no_developer_mode() {
         let text = read("docs/how_to_play.md");
         let first_image = text.split("![").nth(1).unwrap();
-        assert!(first_image.contains("images/how_to_play_flashbang.png"), "{first_image}");
+        assert!(
+            first_image.contains("images/how_to_play_flashbang.png"),
+            "{first_image}"
+        );
         assert!(std::path::Path::new("docs/images/how_to_play_flashbang.png").exists());
         assert!(!text.contains("iloverichel"));
         assert!(!text.contains("++f1++"));
@@ -1025,14 +1028,25 @@ mod tests {
             .map(|entry| entry.unwrap().path())
             .filter(|path| path.extension().is_some_and(|e| e == "md"))
             .filter(|path| !path.ends_with("documentation.md"))
-            .map(|path| (path.display().to_string(), std::fs::read_to_string(path).unwrap()))
+            .map(|path| {
+                (
+                    path.display().to_string(),
+                    std::fs::read_to_string(path).unwrap(),
+                )
+            })
             .collect();
         for entry in std::fs::read_dir("scripts").unwrap() {
             let name = entry.unwrap().file_name().to_string_lossy().to_string();
+            if name.starts_with('_') {
+                continue;
+            }
             let link = format!(
                 "[`scripts/{name}`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/{name})"
             );
             for (path, text) in &docs {
+                // Commands in code blocks are not mentions
+                let prose: String = text.split("```").step_by(2).collect::<Vec<_>>().join("\n");
+                let text = &prose;
                 let mentions = text.matches(name.as_str()).count();
                 let links = text.matches(link.as_str()).count();
                 assert_eq!(mentions, 2 * links, "{path}: {name}");

@@ -8,7 +8,7 @@ To edit a level, use the [Tiled map editor](https://www.mapeditor.org/).
 The game has 9 levels, stored in the folder `assets/levels`,
 from `level_1.tmx` to `level_9.tmx`.
 
-All levels are made by the script `scripts/create_levels.py`.
+All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
 
 | Filename | Level |
 |---|---|
@@ -35,9 +35,9 @@ The tileset for level design:
 
 ![The tileset for level design](sprites/tileset_design.svg){ width="100%" }
 
-The tutorial has a level of its own, `tutorial.tmx`, made by the script `scripts/create_levels.py`.
+The tutorial has a level of its own, `tutorial.tmx`, made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
 The menu screens have levels too: `menu.tmx`, `about.tmx` and `controls.tmx`,
-made by the script `scripts/create_menu_levels.py`.
+made by the script [`scripts/create_menu_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_menu_levels.py).
 These are 20 by 18 tiles, to fit the screens, so these should probably not be resized.
 The player start tile is where the invisible, flying character is.
 

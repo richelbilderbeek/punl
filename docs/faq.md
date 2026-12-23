@@ -35,7 +35,7 @@ for a letter such as 'A', the triangle inside the 'A' is absent.
 The Ardean font is used in the game and on this website.
 
 It is made from [DejaVu Sans Bold](https://dejavu-fonts.github.io/)
-by the script `scripts/create_ardean_font.py`:
+by the script [`scripts/create_ardean_font.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_ardean_font.py):
 for each character, only the outer contours are kept,
 after which their outline is drawn as a line.
 

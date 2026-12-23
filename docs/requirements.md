@@ -595,7 +595,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 ![The maps of the special levels](sprites/special_level_maps.svg){ width="100%" }
 
 - [x] R13.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
-- [x] R13.2: All levels are made by the script `scripts/create_levels.py`.
+- [x] R13.2: All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
   All levels are 200 blocks wide
 - [x] R13.3: Every level ends with a vertical wall of white finish blocks, at the right,
   one block wide. A finish block is only a white vertical line at its left side, not a square.
@@ -730,7 +730,7 @@ of the main menu, the 'About' screen and the 'Controls' screen:
   The past ones are the earlier versions of the music and sound effects, from the history of the repository
 - [x] R17.24: The 'How to play' page starts with an interesting image of the game
   when a flashbang has been triggered, and does not describe developer mode nor its F keys
-- [ ] R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
+- [x] R17.25: Whenever a script is mentioned, its name is displayed in `monospace`
   and it always links to the underlying script
 
 ## 18. Release
