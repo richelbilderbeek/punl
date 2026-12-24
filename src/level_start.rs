@@ -239,11 +239,24 @@ impl Plugin for LevelStartPlugin {
 
 /// The texts on the 'Start level' screen
 #[must_use]
-pub fn level_start_texts(players: &Players, level_number: usize) -> [String; 3] {
+pub fn level_start_texts(
+    players: &Players,
+    level_number: usize,
+    language: crate::locale::Language,
+) -> [String; 3] {
+    use crate::locale::text;
     [
-        format!("Player {}", players.number()),
-        format!("Lives: {}", players.lives()),
-        format!("Level {}", level_name(level_number)),
+        text(
+            language,
+            "player",
+            &[("number", &players.number().to_string())],
+        ),
+        text(
+            language,
+            "lives",
+            &[("lives", &players.lives().to_string())],
+        ),
+        text(language, "level", &[("level", &level_name(level_number))]),
     ]
 }
 
@@ -280,6 +293,7 @@ fn spawn_level_start(
     tutorial: Option<Res<TutorialPlaying>>,
     music: Query<Entity, With<Music>>,
     asset_server: Res<AssetServer>,
+    language: Res<crate::locale::Language>,
 ) {
     music
         .iter()
@@ -289,11 +303,15 @@ fn spawn_level_start(
     let tutorial = tutorial.is_some();
     let lines = if tutorial {
         vec![
-            format!("Player {}", players.number()),
-            "Tutorial".to_string(),
+            crate::locale::text(
+                *language,
+                "player",
+                &[("number", &players.number().to_string())],
+            ),
+            crate::locale::tr(*language, "tutorial"),
         ]
     } else {
-        level_start_texts(&players, level_number.0).to_vec()
+        level_start_texts(&players, level_number.0, *language).to_vec()
     };
     let mut texts = Vec::new();
     for text in lines {
@@ -439,7 +457,7 @@ mod tests {
         players.next();
         players.lives[1] = 1;
         assert_eq!(
-            level_start_texts(&players, 5),
+            level_start_texts(&players, 5, crate::locale::Language::English),
             ["Player 2", "Lives: 1", "Level 5"]
         );
     }

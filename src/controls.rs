@@ -34,15 +34,17 @@ impl Action {
         Action::Act,
     ];
 
+    /// The name of the action, in a language
     #[must_use]
-    pub fn name(self) -> &'static str {
-        match self {
-            Action::Left => "Left",
-            Action::Right => "Right",
-            Action::Up => "Up",
-            Action::Down => "Down",
-            Action::Act => "Action",
-        }
+    pub fn name_in(self, language: crate::locale::Language) -> String {
+        let key = match self {
+            Action::Left => "action-left",
+            Action::Right => "action-right",
+            Action::Up => "action-up",
+            Action::Down => "action-down",
+            Action::Act => "action-act",
+        };
+        crate::locale::tr(language, key)
     }
 }
 
@@ -112,25 +114,52 @@ pub struct ControlsScreen {
 /// The text shown for an action on the 'Options' screen,
 /// with its key between square brackets
 #[must_use]
-pub fn action_text(bindings: &KeyBindings, action: Action, waiting: bool) -> String {
+pub fn action_text(
+    bindings: &KeyBindings,
+    action: Action,
+    waiting: bool,
+    language: crate::locale::Language,
+) -> String {
     if waiting {
-        format!("{}: press a key", action.name())
+        press_a_key(action, language)
     } else {
-        format!("{}: [{:?}]", action.name(), bindings.key(action))
+        format!("{}: [{:?}]", action.name_in(language), bindings.key(action))
     }
 }
 
+/// The text shown while the key of an action is being changed
+fn press_a_key(action: Action, language: crate::locale::Language) -> String {
+    crate::locale::text(
+        language,
+        "options-press-a-key",
+        &[("action", &action.name_in(language))],
+    )
+}
+
 /// What is shown for an action on the 'Options' screen: its name and an image of its key
-fn action_parts(bindings: &KeyBindings, action: Action, waiting: bool) -> Vec<Part> {
+fn action_parts(
+    bindings: &KeyBindings,
+    action: Action,
+    waiting: bool,
+    language: crate::locale::Language,
+) -> Vec<Part> {
     if waiting {
-        vec![Part::Text(format!("{}: press a key", action.name()))]
+        vec![Part::Text(press_a_key(action, language))]
     } else {
         vec![
-            Part::Text(format!("{}:", action.name())),
+            Part::Text(format!("{}:", action.name_in(language))),
             Part::Key(bindings.key(action)),
         ]
     }
 }
+
+/// The title of the 'Options' screen
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct OptionsTitle;
+
+/// The hint at the bottom of the 'Options' screen, how to change an option and go back
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct OptionsHint;
 
 /// The line on the 'Options' screen to choose the language
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
@@ -147,7 +176,11 @@ pub struct ActionLine(pub Action);
 /// The text of the line on the 'Options' screen to choose the language
 #[must_use]
 pub fn language_text(language: crate::locale::Language) -> String {
-    format!("Language: {}", language.name())
+    crate::locale::text(
+        language,
+        "options-language",
+        &[("language", language.name())],
+    )
 }
 
 /// The number of lines that can be selected on the 'Options' screen:
@@ -162,10 +195,41 @@ impl Plugin for ControlsPlugin {
             .add_systems(OnEnter(AppState::Options), spawn_controls)
             .add_systems(
                 Update,
-                (controls_keyboard, show_controls)
+                (
+                    controls_keyboard,
+                    show_controls,
+                    translate_options.run_if(resource_changed::<crate::locale::Language>),
+                )
                     .chain()
                     .run_if(in_state(AppState::Options)),
             );
+    }
+}
+
+/// The title and the hint of the 'Options' screen are in the chosen language
+fn translate_options(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    language: Res<crate::locale::Language>,
+    titles: Query<Entity, With<OptionsTitle>>,
+    hints: Query<Entity, With<OptionsHint>>,
+) {
+    for entity in &titles {
+        commands.entity(entity).insert(outlined_text(
+            &mut images,
+            &crate::locale::tr(*language, "options-title"),
+            48.0,
+        ));
+    }
+    for entity in &hints {
+        commands
+            .entity(entity)
+            .despawn_related::<Children>()
+            .insert(crate::key_text::key_text(
+                &mut images,
+                &crate::locale::tr(*language, "options-hint"),
+                24.0,
+            ));
     }
 }
 
@@ -175,11 +239,12 @@ fn action_line(
     bindings: &KeyBindings,
     action: Action,
     waiting: bool,
+    language: crate::locale::Language,
 ) -> impl Bundle {
-    let text = action_text(bindings, action, waiting);
+    let text = action_text(bindings, action, waiting, language);
     parts_text(
         images,
-        vec![action_parts(bindings, action, waiting)],
+        vec![action_parts(bindings, action, waiting, language)],
         &text,
         32.0,
     )
@@ -193,11 +258,31 @@ fn spawn_controls(
 ) {
     commands.insert_resource(ControlsScreen::default());
     let language_line = outlined_text(&mut images, &language_text(*language), 32.0);
-    let title = outlined_text(&mut images, "Options", 48.0);
-    let hint = crate::key_text::key_text(&mut images, "[Enter]: change, [Escape]: back", 24.0);
+    let title = (
+        OptionsTitle,
+        outlined_text(
+            &mut images,
+            &crate::locale::tr(*language, "options-title"),
+            48.0,
+        ),
+    );
+    let hint = (
+        OptionsHint,
+        crate::key_text::key_text(
+            &mut images,
+            &crate::locale::tr(*language, "options-hint"),
+            24.0,
+        ),
+    );
     let mut lines = Vec::new();
     for action in Action::ALL {
-        lines.push(action_line(&mut images, &bindings, action, false));
+        lines.push(action_line(
+            &mut images,
+            &bindings,
+            action,
+            false,
+            *language,
+        ));
     }
     commands
         .spawn(screen(AppState::Options, Color::NONE))
@@ -315,13 +400,19 @@ fn show_controls(
             NORMAL_COLOR
         });
         let waiting = selected && controls.waiting_for_key;
-        let text = action_text(&bindings, line.0, waiting);
+        let text = action_text(&bindings, line.0, waiting, *language);
         for &child in children {
             if texts.get(child).is_ok_and(|shown| shown.0 != text) {
                 commands
                     .entity(child)
                     .despawn_related::<Children>()
-                    .insert(action_line(&mut images, &bindings, line.0, waiting));
+                    .insert(action_line(
+                        &mut images,
+                        &bindings,
+                        line.0,
+                        waiting,
+                        *language,
+                    ));
             }
         }
     }
@@ -361,7 +452,11 @@ mod tests {
 
     #[test]
     fn there_is_no_key_for_running() {
-        assert!(!Action::ALL.iter().any(|action| action.name() == "Run"));
+        assert!(
+            !Action::ALL
+                .iter()
+                .any(|action| action.name_in(crate::locale::Language::English) == "Run")
+        );
     }
 
     #[test]
@@ -465,10 +560,17 @@ mod tests {
             *app.world().resource::<crate::locale::Language>(),
             crate::locale::Language::Swedish
         );
-        assert_eq!(
-            language_text(&mut app),
-            vec!["Language: Svenska".to_string()]
-        );
+        assert_eq!(language_text(&mut app), vec!["Språk: Svenska".to_string()]);
+        // The 'Options' screen is in Swedish now
+        app.update();
+        let title = app
+            .world_mut()
+            .query_filtered::<&OutlinedText, With<OptionsTitle>>()
+            .single(app.world())
+            .unwrap()
+            .0
+            .clone();
+        assert_eq!(title, "Inställningar");
         // Choosing the language does not change a key
         assert_eq!(
             *app.world().resource::<KeyBindings>(),

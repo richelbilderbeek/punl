@@ -48,10 +48,14 @@ impl Plugin for GameOverPlugin {
 
 /// The texts on the 'Game Over' screen
 #[must_use]
-pub fn game_over_texts(players: &Players) -> [String; 2] {
+pub fn game_over_texts(players: &Players, language: crate::locale::Language) -> [String; 2] {
     [
-        format!("Player {}", players.number()),
-        "Game Over".to_string(),
+        crate::locale::text(
+            language,
+            "player",
+            &[("number", &players.number().to_string())],
+        ),
+        crate::locale::tr(language, "game-over"),
     ]
 }
 
@@ -63,13 +67,14 @@ fn spawn_game_over(
     players: Res<Players>,
     music: Query<Entity, With<Music>>,
     asset_server: Res<AssetServer>,
+    language: Res<crate::locale::Language>,
 ) {
     let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
     music
         .iter()
         .for_each(|entity| commands.entity(entity).try_despawn());
     let mut texts = Vec::new();
-    for text in game_over_texts(&players) {
+    for text in game_over_texts(&players, *language) {
         texts.push(outlined_text(&mut images, &text, 48.0));
     }
     commands

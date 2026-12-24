@@ -78,7 +78,11 @@ pub const INVINCIBLE_SECONDS: f32 = 5.0;
 /// How long the player is shown or hidden while flickering, in seconds
 pub const FLICKER_SECONDS: f32 = 0.1;
 /// The text shown when the player died
-pub const DEATH_TEXT: &str = "You died";
+/// The text shown when the player died, in a language
+#[must_use]
+pub fn death_text(language: crate::locale::Language) -> String {
+    crate::locale::tr(language, "you-died")
+}
 
 /// The player died: the time until the level restarts
 #[derive(Resource, Debug)]
@@ -402,6 +406,7 @@ fn spawn_hud(
     mode: Option<Res<crate::flashbang::GameMode>>,
     bindings: Res<KeyBindings>,
     tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
+    language: Res<crate::locale::Language>,
 ) {
     spawn_control_keys(&mut commands, &mut images, &bindings, AppState::Playing);
     // In the tutorial, a player has infinite lives: these are not shown
@@ -437,9 +442,13 @@ fn spawn_hud(
             });
     }
     let level = if tutorial.is_some() {
-        "Tutorial".to_string()
+        crate::locale::tr(*language, "tutorial")
     } else {
-        format!("Level {}", crate::players::level_name(level_number.0))
+        crate::locale::text(
+            *language,
+            "level",
+            &[("level", &crate::players::level_name(level_number.0))],
+        )
     };
     commands.spawn((
         DespawnOnExit(AppState::Playing),
@@ -1370,8 +1379,9 @@ fn start_dying(
     mut images: ResMut<Assets<Image>>,
     assets: Res<GameAssets>,
     music: Query<&AudioSink, With<Music>>,
+    language: Res<crate::locale::Language>,
 ) {
-    let text = outlined_text(&mut images, DEATH_TEXT, 48.0);
+    let text = outlined_text(&mut images, &death_text(*language), 48.0);
     commands
         .spawn(screen(AppState::Playing, Color::NONE))
         .with_children(|parent| {
@@ -3031,7 +3041,10 @@ mod tests {
         let mut query = app
             .world_mut()
             .query_filtered::<&crate::svg::OutlinedText, With<DeathText>>();
-        assert_eq!(query.single(app.world()).unwrap().0, DEATH_TEXT);
+        assert_eq!(
+            query.single(app.world()).unwrap().0,
+            death_text(crate::locale::Language::English)
+        );
         assert_eq!(count::<DeathMusic>(&mut app), 1);
     }
 

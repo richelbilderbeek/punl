@@ -9,7 +9,10 @@ use bevy::prelude::*;
 pub const TWO_D_VIEW_KEY: KeyCode = KeyCode::F1;
 
 /// The text shown in developer mode
-pub const DEVELOPER_TEXT: &str = "Dev mode";
+#[must_use]
+pub fn developer_text(language: crate::locale::Language) -> String {
+    crate::locale::tr(language, "dev-mode")
+}
 
 /// The height of the developer text
 pub const DEVELOPER_TEXT_SIZE: f32 = 20.0;
@@ -59,6 +62,8 @@ impl Plugin for DeveloperPlugin {
                     type_developer_code,
                     toggle_two_d_view.run_if(in_developer_mode),
                     show_developer_text.run_if(resource_changed::<DeveloperMode>),
+                    translate_developer_text
+                        .run_if(resource_exists_and_changed::<crate::locale::Language>),
                 )
                     .chain(),
             );
@@ -72,10 +77,15 @@ pub fn in_developer_mode(developer_mode: Option<Res<DeveloperMode>>) -> bool {
 }
 
 /// The developer text, at the top-right of the screen, above the level and everything else
-fn spawn_developer_text(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
+fn spawn_developer_text(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    language: Option<Res<crate::locale::Language>>,
+) {
+    let language = language.map(|language| *language).unwrap_or_default();
     commands.spawn((
         DeveloperText,
-        outlined_text(&mut images, DEVELOPER_TEXT, DEVELOPER_TEXT_SIZE),
+        outlined_text(&mut images, &developer_text(language), DEVELOPER_TEXT_SIZE),
         Node {
             position_type: PositionType::Absolute,
             right: px(8),
@@ -146,6 +156,22 @@ fn type_developer_code(
 fn toggle_two_d_view(keys: Res<ButtonInput<KeyCode>>, mut two_d_view: ResMut<TwoDView>) {
     if keys.just_pressed(TWO_D_VIEW_KEY) {
         two_d_view.0 = !two_d_view.0;
+    }
+}
+
+/// The developer text is in the chosen language
+fn translate_developer_text(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    language: Res<crate::locale::Language>,
+    texts: Query<Entity, With<DeveloperText>>,
+) {
+    for entity in &texts {
+        commands.entity(entity).insert(outlined_text(
+            &mut images,
+            &developer_text(*language),
+            DEVELOPER_TEXT_SIZE,
+        ));
     }
 }
 

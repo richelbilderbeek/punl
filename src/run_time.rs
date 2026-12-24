@@ -68,15 +68,24 @@ fn show_times(
     mut commands: Commands,
     mut images: ResMut<Assets<Image>>,
     mut run_time: ResMut<RunTime>,
+    language: Res<crate::locale::Language>,
 ) {
     run_time.last_level = run_time.level;
     run_time.total += run_time.level;
     run_time.level = 0.0;
     run_time.started = false;
     let text = format!(
-        "Level time {}\nTotal time {}",
-        format_time(run_time.last_level),
-        format_time(run_time.total)
+        "{}\n{}",
+        crate::locale::text(
+            *language,
+            "level-time",
+            &[("time", &format_time(run_time.last_level))]
+        ),
+        crate::locale::text(
+            *language,
+            "total-time",
+            &[("time", &format_time(run_time.total))]
+        ),
     );
     commands
         .spawn((

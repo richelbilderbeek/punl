@@ -10,16 +10,20 @@ use crate::key_text::key_text;
 use crate::music::Music;
 use bevy::prelude::*;
 
-/// The text on the 'Game Won' screen
-pub const GAME_WON_TEXT: &str = "Game Won!
-
-You have beaten Punl: a 2D Journey!
-
-The brothers travelled over the land of Arde,
-eastwards, from Punizla to Vanizla,
-on the continent of Ajem Kollosh.
-
-Press [Enter] to go back to the menu";
+/// The text on the 'Game Won' screen, in a language
+#[must_use]
+pub fn game_won_text(language: crate::locale::Language) -> String {
+    let line = |key: &str| crate::locale::tr(language, key);
+    format!(
+        "{}\n\n{}\n\n{}\n{}\n{}\n\n{}",
+        line("game-won-title"),
+        line("game-won-beaten"),
+        line("game-won-story-1"),
+        line("game-won-story-2"),
+        line("game-won-story-3"),
+        line("game-won-back"),
+    )
+}
 
 /// Marks the text on the 'Game Won' screen
 #[derive(Component)]
@@ -47,17 +51,24 @@ fn spawn_game_won(
     asset_server: Res<AssetServer>,
     run_time: Res<crate::run_time::RunTime>,
     mode: Res<crate::flashbang::GameMode>,
+    language: Res<crate::locale::Language>,
 ) {
-    let text = key_text(&mut images, GAME_WON_TEXT, 24.0);
-    let mode = match *mode {
-        crate::flashbang::GameMode::Beginner => "Beginner",
-        crate::flashbang::GameMode::Expert => "Expert",
-    };
+    let text = key_text(&mut images, &game_won_text(*language), 24.0);
+    let mode = crate::locale::tr(
+        *language,
+        match *mode {
+            crate::flashbang::GameMode::Beginner => "menu-beginner",
+            crate::flashbang::GameMode::Expert => "menu-expert",
+        },
+    );
+    let time = crate::run_time::format_time(run_time.total);
     let times = crate::svg::outlined_text(
         &mut images,
         &format!(
-            "Time {}\nMode {mode}",
-            crate::run_time::format_time(run_time.total)
+            "{}
+{}",
+            crate::locale::text(*language, "game-won-time", &[("time", &time)]),
+            crate::locale::text(*language, "game-won-mode", &[("mode", &mode)]),
         ),
         24.0,
     );
@@ -96,9 +107,12 @@ mod tests {
         let mut query = app
             .world_mut()
             .query_filtered::<&OutlinedText, With<GameWonText>>();
-        assert_eq!(query.single(app.world()).unwrap().0, GAME_WON_TEXT);
-        assert!(GAME_WON_TEXT.contains("beaten"));
-        assert!(GAME_WON_TEXT.contains("Punl: a 2D Journey"));
+        assert_eq!(
+            query.single(app.world()).unwrap().0,
+            game_won_text(crate::locale::Language::English)
+        );
+        assert!(game_won_text(crate::locale::Language::English).contains("beaten"));
+        assert!(game_won_text(crate::locale::Language::English).contains("Punl: a 2D Journey"));
         assert_eq!(count::<GameWonMusic>(&mut app), 1);
         app.update();
         assert_eq!(keys_shown(&mut app), vec![KeyCode::Enter]);
@@ -108,7 +122,7 @@ mod tests {
     /// over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh
     #[test]
     fn game_won_screen_shows_the_story() {
-        let text = GAME_WON_TEXT.replace('\n', " ");
+        let text = game_won_text(crate::locale::Language::English).replace('\n', " ");
         assert!(text.contains(
             "The brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, \
              on the continent of Ajem Kollosh"

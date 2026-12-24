@@ -50,7 +50,17 @@ impl Language {
 }
 
 /// The Fluent files of the game: the code of their language, their name and their text
-pub const FILES: [(&str, &str, &str); 6] = [
+pub const FILES: [(&str, &str, &str); 8] = [
+    (
+        "en",
+        "screens.ftl",
+        include_str!("../assets/locales/en/screens.ftl"),
+    ),
+    (
+        "sv",
+        "screens.ftl",
+        include_str!("../assets/locales/sv/screens.ftl"),
+    ),
     (
         "en",
         "menu.ftl",
@@ -120,6 +130,15 @@ pub fn text(language: Language, key: &str, values: &[(&str, &str)]) -> String {
     bundle
         .format_pattern(pattern, Some(&args), &mut errors)
         .into_owned()
+}
+
+/// The values inserted in texts, that become images of keys
+pub const KEY_VALUES: [(&str, &str); 2] = [("escape", "[Escape]"), ("enter", "[Enter]")];
+
+/// The text of a key in a language, in which `{ $escape }` and `{ $enter }` are images of keys
+#[must_use]
+pub fn tr(language: Language, key: &str) -> String {
+    text(language, key, &KEY_VALUES)
 }
 
 /// The keys of a Fluent file
@@ -212,5 +231,42 @@ mod tests {
         let code = source.split("#[cfg(test)]").next().unwrap();
         assert!(!code.contains("Punl it is"));
         assert!(code.contains("\"journey-punl-it-is\""));
+    }
+
+    /// Tests R4.4.2: All texts of the game are in these files, in every language
+    #[test]
+    fn all_texts_of_the_game_are_in_the_fluent_files() {
+        // The code of the game, without its tests
+        let code: String = std::fs::read_dir("src")
+            .unwrap()
+            .map(|entry| {
+                let source = std::fs::read_to_string(entry.unwrap().path()).unwrap();
+                source.split("#[cfg(test)]").next().unwrap().to_string()
+            })
+            .collect();
+        let mut checked = 0;
+        for (code_of_language, _, text) in FILES {
+            if code_of_language != "en" {
+                continue;
+            }
+            for line in text.lines().filter(|line| !line.starts_with('#')) {
+                let Some((_, value)) = line.split_once(" = ") else {
+                    continue;
+                };
+                // The text up to the first value that the game inserts
+                let fixed = value.split("{ $").next().unwrap().trim_end();
+                if fixed.len() < 4 || fixed == "Punl: a 2D Journey" {
+                    continue;
+                }
+                let quoted = if fixed.len() == value.len() {
+                    format!("\"{fixed}\"")
+                } else {
+                    format!("\"{fixed}")
+                };
+                assert!(!code.contains(&quoted), "{quoted} is in the code");
+                checked += 1;
+            }
+        }
+        assert!(checked > 40, "{checked}");
     }
 }

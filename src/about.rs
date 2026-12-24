@@ -8,23 +8,23 @@ use crate::app_state::{AppState, return_to_menu, screen};
 use crate::key_text::key_text;
 use bevy::prelude::*;
 
-/// The text on the About screen, with the version of the game
-pub const ABOUT_TEXT: &str = concat!(
-    "Punl: a 2D Journey
-
-Version ",
-    env!("CARGO_PKG_VERSION"),
-    "
-
-Punl: a 2D Journey is a true 2D platformer,
-that shows the 1D world view of a 2D character.
-
-https://richelbilderbeek.github.io/super_ardean_brothers
-
-License: GPL-3.0
-
-Press [Escape] to go back to the main menu"
-);
+/// The text on the About screen, with the version of the game, in a language
+#[must_use]
+pub fn about_text(language: crate::locale::Language) -> String {
+    use crate::locale::{text, tr};
+    format!(
+        "Punl: a 2D Journey\n\n{}\n\n{}\n{}\n\n{WEBSITE}\n\n{}\n\n{}",
+        text(
+            language,
+            "about-version",
+            &[("version", env!("CARGO_PKG_VERSION"))]
+        ),
+        tr(language, "about-description-1"),
+        tr(language, "about-description-2"),
+        tr(language, "about-license"),
+        tr(language, "about-back"),
+    )
+}
 
 /// Marks the text on the About screen
 #[derive(Component)]
@@ -63,8 +63,13 @@ impl Plugin for AboutPlugin {
 const ABOUT_FONT_SIZE: f32 = 22.0;
 
 /// The About text, with the URL of the website as a link: in the color of a link, and underlined
-fn spawn_about(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
-    let (before, after) = ABOUT_TEXT
+fn spawn_about(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    language: Res<crate::locale::Language>,
+) {
+    let about_text = about_text(*language);
+    let (before, after) = about_text
         .split_once(WEBSITE)
         .expect("The About text has the URL of the website");
     let before = key_text(&mut images, before.trim_end(), ABOUT_FONT_SIZE);
@@ -155,10 +160,14 @@ mod tests {
         let texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
         // The text is split around the link, in three parts
         assert_eq!(texts.len(), 3);
-        assert!(texts.iter().all(|text| ABOUT_TEXT.contains(text.as_str())));
+        assert!(
+            texts
+                .iter()
+                .all(|text| about_text(crate::locale::Language::English).contains(text.as_str()))
+        );
         assert_eq!(
             texts.iter().map(String::len).sum::<usize>() + 4,
-            ABOUT_TEXT.len()
+            about_text(crate::locale::Language::English).len()
         );
     }
 
@@ -204,7 +213,7 @@ mod tests {
     /// the software license and how to return to the main menu screen
     #[test]
     fn about_shows_the_game_its_website_its_license_and_how_to_go_back() {
-        let text = ABOUT_TEXT.replace('\n', " ");
+        let text = about_text(crate::locale::Language::English).replace('\n', " ");
         assert!(text.contains(
             "Punl: a 2D Journey is a true 2D platformer, that shows the 1D world view of a 2D character"
         ));
@@ -222,7 +231,9 @@ mod tests {
     #[test]
     fn about_shows_the_version_of_the_game() {
         let version = env!("CARGO_PKG_VERSION");
-        assert!(ABOUT_TEXT.contains(&format!("Version {version}")));
+        assert!(
+            about_text(crate::locale::Language::English).contains(&format!("Version {version}"))
+        );
     }
 
     /// Helps to test R5.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it
