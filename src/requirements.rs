@@ -501,7 +501,7 @@ mod tests {
     fn the_version_is_at_least_that_of_the_latest_release() {
         let version = env!("CARGO_PKG_VERSION");
         let minor: u32 = version.split('.').nth(1).unwrap().parse().unwrap();
-        assert!(version.starts_with("0.") && minor >= 23, "{version}");
+        assert!(version.starts_with("0.") && minor >= 24, "{version}");
     }
 
     /// Tests R24.3: The version of the game in `Cargo.toml` matches the latest release,

@@ -431,7 +431,7 @@ The rules for all screens, then the rules for each screen.
 
 ### About screen
 
-[![About screen](screenshots/2026-12-23_release_0_23/about.png){ width="384" }](screenshots/2026-12-23_release_0_23/about.png)
+[![About screen](screenshots/2026-12-24_release_0_24/about.png){ width="384" }](screenshots/2026-12-24_release_0_24/about.png)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
@@ -696,7 +696,7 @@ Developer mode is for the developers of the game, to test it.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R24.1 | A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L487) |
-| R24.2 | Releases `v0.1` to `v0.23` | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L499) |
+| R24.2 | Releases `v0.1` to `v0.24` | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L499) |
 | R24.3 | The version of the game in [`Cargo.toml`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/Cargo.toml) matches the latest release, which the release workflow checks | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L507) |
 | R24.4 | Before each release, the 'Screenshots' page has a section for that version, with screenshots of its new features | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1611) |
 

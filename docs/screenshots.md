@@ -5,6 +5,28 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-24: version 0.24: new enemies, Swedish, and a timer
+
+Changes:
+
+- A new enemy, the Mil Dwili: it floats in water pits, from level 6, and kills a player under it
+- A new enemy, the Tahti Neml: it burrows in the ground, which shakes, and its poison slows the player down
+- The game is in English and Swedish: the language is chosen on the 'Options' screen, which was the 'Controls' screen.
+  In Swedish, the keys of the menu buttons are those of their Swedish texts
+- The time of a run is shown when a level is cleared, and on the 'Game Won' screen, with the mode
+- In Expert mode, there is no developer mode, and developer mode shows 'Dev mode'
+- Bigger control keys for tablets, with an Escape key
+- A spike unfolds as in the physiology of issue #1
+- The online game has music and sounds
+- The requirements are tables, with the status and proof of each requirement
+
+[![A Mil Dwili, floating in a water pit of 4 by 5 blocks, in level 6, in the 2D view](screenshots/2026-12-24_release_0_24/mil_dwili.png)](screenshots/2026-12-24_release_0_24/mil_dwili.png)
+[![Bigger control keys for tablets: Escape above left and right, the action key above up and down](screenshots/2026-12-24_release_0_24/playing.png)](screenshots/2026-12-24_release_0_24/playing.png)
+[![The 'Options' screen, where the language is chosen](screenshots/2026-12-24_release_0_24/options.png)](screenshots/2026-12-24_release_0_24/options.png)
+[![The main menu in Swedish](screenshots/2026-12-24_release_0_24/menu_swedish.png)](screenshots/2026-12-24_release_0_24/menu_swedish.png)
+[![The 'Game Won' screen, with the time of the run and the mode](screenshots/2026-12-24_release_0_24/game_won.png)](screenshots/2026-12-24_release_0_24/game_won.png)
+[![The About screen](screenshots/2026-12-24_release_0_24/about.png)](screenshots/2026-12-24_release_0_24/about.png)
+
 ## 2026-12-23: version 0.23: crops, mushrooms and a fuller tutorial
 
 Changes:

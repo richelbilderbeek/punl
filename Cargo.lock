@@ -5386,7 +5386,7 @@ dependencies = [
 
 [[package]]
 name = "super_ardean_brothers"
-version = "0.23.0"
+version = "0.24.0"
 dependencies = [
  "bevy",
  "fluent-bundle",

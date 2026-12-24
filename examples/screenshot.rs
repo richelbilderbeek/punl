@@ -23,6 +23,7 @@
 //! `tutorial` is the start of the tutorial level,
 //! `cleared:<number>:<column>` is a player that clears the level by touching the finish blocks there,
 //! and `game_over` is the 'Game Over' screen.
+//! With `SCREENSHOT_LANGUAGE=sv`, the screenshot is in Swedish.
 
 use bevy::prelude::*;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
@@ -121,6 +122,10 @@ fn main() {
     })
     .add_systems(PreUpdate, take_screenshot.after(bevy::input::InputSystems))
     .add_systems(Update, (keep_invincible, hide_player));
+    // The language, such as `SCREENSHOT_LANGUAGE=sv` for Swedish
+    if std::env::var("SCREENSHOT_LANGUAGE").as_deref() == Ok("sv") {
+        app.insert_resource(super_ardean_brothers::locale::Language::Swedish);
+    }
     if arguments[1] == "tutorial" {
         app.insert_resource(super_ardean_brothers::level_start::TutorialPlaying)
             .insert_resource(super_ardean_brothers::game::LevelPath(
