@@ -1553,4 +1553,66 @@ mod tests {
             );
         }
     }
+
+    /// Tests R13.11.4: 'About' does not mention Nintendo
+    #[test]
+    fn about_does_not_mention_nintendo() {
+        assert!(!read("src/about.rs").contains("Nintendo"));
+    }
+
+    /// Tests R22.9.5.1: The image of the open Ardean font, on the FAQ page, shows the text 'Punl: a 2D Journey'
+    #[test]
+    fn the_image_of_the_open_ardean_font_shows_the_name_of_the_game() {
+        assert!(read("docs/faq.md").contains("(screenshots/ardean_font.png)"));
+        let script = read("scripts/create_font_image.py");
+        assert!(script.contains("docs/screenshots/ardean_font.png"));
+        assert!(script.contains("\"Punl: a 2D Journey\""));
+    }
+
+    /// Tests R22.12.1: The 'Sprites' page shows all 4 spikes: pointing up, down, left and right
+    #[test]
+    fn the_sprites_page_shows_all_four_spikes() {
+        let page = read("docs/sprites.md");
+        for direction in ["up", "down", "left", "right"] {
+            assert!(
+                page.contains(&format!("(sprites/spike_{direction}.svg)")),
+                "{direction}"
+            );
+        }
+    }
+
+    /// Tests R22.14.1: The rules for levels, on the 'Levels' page, say 'Touching the (white) finish tiles
+    /// clears the level', and do not mention question blocks
+    #[test]
+    fn the_rules_for_levels_say_how_to_clear_a_level() {
+        let page = read("docs/levels.md");
+        assert!(page.contains("Touching the (white) **finish** tiles clears the level"));
+        assert!(!page.to_lowercase().contains("question block"));
+    }
+
+    /// Tests R24.4: Before each release, the 'Screenshots' page has a section for that version,
+    /// with screenshots of its new features
+    #[test]
+    fn the_screenshots_page_has_a_section_for_each_release() {
+        let version = read("Cargo.toml")
+            .lines()
+            .find_map(|line| line.strip_prefix("version = \""))
+            .unwrap()
+            .trim_end_matches('"')
+            .to_string();
+        let minor = version.split('.').nth(1).unwrap();
+        let page = read("docs/screenshots.md");
+        let heading = format!(": version 0.{minor}");
+        let section = page
+            .split("\n## ")
+            .find(|section| section.lines().next().unwrap().contains(&heading))
+            .unwrap_or_else(|| panic!("No section for version 0.{minor}"));
+        assert!(section.contains(&format!("_release_0_{minor}/")));
+    }
+
+    /// Tests R26.2.1: The page of the AI communication is titled 'AI communication'
+    #[test]
+    fn the_ai_communication_page_is_titled_ai_communication() {
+        assert!(read("docs/ai_communication/README.md").starts_with("# AI communication\n"));
+    }
 }

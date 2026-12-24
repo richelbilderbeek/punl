@@ -414,6 +414,7 @@ The rules for all screens, then the rules for each screen.
 | R13.11.1 | 'About' shows the version of the game, as in [`Cargo.toml`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/Cargo.toml) | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/about.rs#L221) |
 | R13.11.2 | The URL of the game must look clickable, similar to how other HTML elements indicate that they are clickable | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/about.rs#L172) |
 | R13.11.3 | When the user clicks on the URL of the game's Zensical homepage, the game opens a web browser at that page | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/about.rs#L187) |
+| R13.11.4 | 'About' does not mention Nintendo | Done | [1](x) |
 
 ### Game screen
 
@@ -627,11 +628,14 @@ Developer mode is for the developers of the game, to test it.
 | R22.9.3 | 'What is the game inspired on?', answered with the book 'The Planiverse' by A. K. Dewdney | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L340) |
 | R22.9.4 | 'How do I change the font of this website?' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L347) |
 | R22.9.5 | 'What is that weird second font?', answered with the name of the font and a table with all characters of the font | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L353) |
+| R22.9.5.1 | The image of the open Ardean font, on the FAQ page, shows the text 'Punl: a 2D Journey' | Done | [1](x) |
 | R22.10 | The 'How to play' page starts with an interesting image of the game when a flashbang has been triggered, and does not describe developer mode nor its F keys. Its second image is an interesting and current image of the game without a flashbang active | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1142) |
 | R22.11 | Screenshots of the game in development, including the menu, in `docs/screenshots`, each with the changes that caused it, with the most recent at the top | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L377) |
 | R22.12 | A 'Sprites' page with a table with the columns 'In-game sprite', 'Filename' (the name of the in-game sprite, in code markup, linking to the sprite on the website), 'Level design sprite' (the tile in Tiled, if any) and 'Description'. A sprite and its level design sprite are in the same row. Clicking a sprite goes to its file in the GitHub repository | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L393) |
+| R22.12.1 | The 'Sprites' page shows all 4 spikes: pointing up, down, left and right | Done | [1](x) |
 | R22.13 | The 'Sprites' page has a section 'Unused sprites', with a table of the sprites that are not used in the game (yet) | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L810) |
 | R22.14 | The 'Levels' page has a table of the levels, with the columns 'Filename' (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level), and a table like it of the tutorial level and the levels of the menu screens | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L548) |
+| R22.14.1 | The rules for levels, on the 'Levels' page, say 'Touching the (white) finish tiles clears the level', and do not mention question blocks | Done | [1](x) |
 | R22.15 | The requirements show the maps of all levels, drawn by a CI script | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L530) |
 | R22.15.1 | The requirements also show the maps of the special levels: the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L537) |
 | R22.16 | The website has a page 'Sound', on which a visitor can play all music and sound effects: in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'. The past ones are the earlier versions of the music and sound effects, from the history of the repository | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L824) |
@@ -665,6 +669,7 @@ Developer mode is for the developers of the game, to test it.
 | R24.1 | A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L487) |
 | R24.2 | Releases `v0.1` to `v0.23` | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L499) |
 | R24.3 | The version of the game in [`Cargo.toml`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/Cargo.toml) matches the latest release, which the release workflow checks | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L507) |
+| R24.4 | Before each release, the 'Screenshots' page has a section for that version, with screenshots of its new features | Done | [1](x) |
 
 ## 25. Collaboration
 
@@ -693,6 +698,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 |----|-------------|--------|-------|
 | R26.1 | AI collaboration must be possible | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L876) |
 | R26.2 | To allow AIs to communicate, a folder `docs/ai_communication` is used. In that folder is a [`README.md`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/README.md) file that shows all AI communication files. An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year, `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026 | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L882) |
+| R26.2.1 | The page of the AI communication, [`docs/ai_communication/README.md`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/ai_communication/README.md), is titled 'AI communication' | Done | [1](x) |
 | R26.3 | In an AI communication file, an AI agent is only allowed to add new lines at the bottom. Each line must start with a timestamp of the time this was written down, then the GitHub username of the owner of the AI agent, then the text, e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text` | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L903) |
 | R26.4 | A modification in the AI communication files does not trigger a CI script, else this would trigger too often | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L945) |
 | R26.5 | The history of the AI communication files will never be rewritten | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L976) |
