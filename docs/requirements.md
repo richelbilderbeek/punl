@@ -57,19 +57,19 @@ General requirements for the game.
 |----|-------------|--------|-------|
 | R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L308) |
 | R4.2 | The game has three types of game: 'Tutorial', '1 player' and '2 players' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1265) |
-| R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/14) |
+| R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3093) |
 
 ## 5. Controls
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R5.1 | By default, the arrow keys move, the up key (the up arrow) makes the player jump and the action key (Space) makes the player do an action | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/controls.rs#L290) |
-| R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3317) |
-| R5.2 | Escape goes back to the main menu | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3275) |
+| R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3375) |
+| R5.2 | Escape goes back to the main menu | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3333) |
 | R5.3 | Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it. This is so in the game (such as on the 'Controls' screen and in the hints of the main menu) and on the website | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/key_text.rs#L299) |
 | R5.4 | In the menu screens and in the game, the 5 control keys are always shown, only as the images of those keys: the 4 directional keys at the bottom left, in the shape that W, A, S and D are on a keyboard, and the jump key (the space/action button) at the bottom right, so that the keys do not overlap with the Ardean View | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2463) |
 | R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2528) |
-| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3357) |
+| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3415) |
 
 ## 6. Ardean View
 
@@ -98,7 +98,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites. It is shown in developer mode (with F1), after triggering a flashbang, after dying, and while a level is cleared. Otherwise, only the Ardean View is shown | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3382) |
+| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites. It is shown in developer mode (with F1), after triggering a flashbang, after dying, and while a level is cleared. Otherwise, only the Ardean View is shown | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3440) |
 | R7.2 | The 2D view is shown at the zoom in which the screen is around 20 blocks wide. When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall. This is so wherever the 2D view is shown: in the menu, in the game or elsewhere | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1680) |
 
 ## 8. Sprites
@@ -429,7 +429,7 @@ The screen while playing: the player in the Ardean View.
 | R13.13 | In the same corner where the level is displayed, under it, the number of lives is displayed. The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1866) |
 | R13.14 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen. The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2558) |
 | R13.15 | In the tutorial, the game screen displays 'Tutorial' instead of the level, and does not display the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1844) |
-| R13.16 | Whenever the game is in developer mode, this is displayed by showing the text 'Dev mode' at the top-right corner of the screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L291) |
+| R13.16 | Whenever the game is in developer mode, this is displayed by showing the text 'Dev mode' at the top-right corner of the screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L309) |
 
 ### 'Start level' screen
 
@@ -469,10 +469,10 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.21 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3089) |
-| R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as the 2D view is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3141) |
-| R13.21.2 | After the song, the 'Start level' screen is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3156) |
-| R13.21.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/14) |
+| R13.21 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3147) |
+| R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as the 2D view is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3199) |
+| R13.21.2 | After the song, the 'Start level' screen is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3214) |
+| R13.21.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3120) |
 
 ### 'Game Won' screen
 
@@ -480,11 +480,11 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3202) |
-| R13.22.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L92) |
-| R13.22.2 | the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L103) |
-| R13.22.3 | the 'Game Won' screen displays the total time in the run | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/14) |
-| R13.22.4 | the 'Game Won' screen displays the game mode, i.e. 'Beginner' or 'Expert' | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/14) |
+| R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3260) |
+| R13.22.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L107) |
+| R13.22.2 | the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L118) |
+| R13.22.3 | the 'Game Won' screen displays the total time in the run | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L149) |
+| R13.22.4 | the 'Game Won' screen displays the game mode, i.e. 'Beginner' or 'Expert' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L160) |
 
 ## 14. Tutorial Start Screen
 
@@ -594,15 +594,15 @@ Developer mode is for the developers of the game, to test it.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L192) |
-| R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L223) |
-| R20.3 | F1 shows the 2D view: pressing it shows the 2D view, pressing it again hides it | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L257) |
+| R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L210) |
+| R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L241) |
+| R20.3 | F1 shows the 2D view: pressing it shows the 2D view, pressing it again hides it | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L275) |
 | R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2802) |
-| R20.5 | F4 skips to the next level directly, without delay: without the 'Start level' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3124) |
-| R20.6 | F5 gives the player an extra life | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3103) |
+| R20.5 | F4 skips to the next level directly, without delay: without the 'Start level' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3182) |
+| R20.6 | F5 gives the player an extra life | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3161) |
 | R20.7 | F6 gives the player an extra flashbang | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L510) |
-| R20.8 | Developer mode can only be triggered by users that have a keyboard | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L275) |
-| R20.9 | Developer mode is disabled whenever the user starts a game in Expert mode | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/15) |
+| R20.8 | Developer mode can only be triggered by users that have a keyboard | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L293) |
+| R20.9 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L332) |
 
 ## 21. Continuous integration
 

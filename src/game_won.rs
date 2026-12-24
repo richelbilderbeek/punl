@@ -45,13 +45,28 @@ fn spawn_game_won(
     mut images: ResMut<Assets<Image>>,
     assets: Res<GameAssets>,
     asset_server: Res<AssetServer>,
+    run_time: Res<crate::run_time::RunTime>,
+    mode: Res<crate::flashbang::GameMode>,
 ) {
     let text = key_text(&mut images, GAME_WON_TEXT, 24.0);
+    let mode = match *mode {
+        crate::flashbang::GameMode::Beginner => "Beginner",
+        crate::flashbang::GameMode::Expert => "Expert",
+    };
+    let times = crate::svg::outlined_text(
+        &mut images,
+        &format!(
+            "Time {}\nMode {mode}",
+            crate::run_time::format_time(run_time.total)
+        ),
+        24.0,
+    );
     let world = crate::level_start::world_of_arde(&mut images, &asset_server);
     commands
         .spawn(screen(AppState::GameWon, Color::BLACK))
         .with_children(|parent| {
             parent.spawn((GameWonText, text));
+            parent.spawn(times);
             parent.spawn(world);
         });
     commands.spawn((

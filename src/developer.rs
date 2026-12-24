@@ -42,6 +42,14 @@ pub struct DeveloperPlugin;
 impl Plugin for DeveloperPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<DeveloperMode>()
+            .add_systems(
+                OnEnter(crate::app_state::AppState::LevelStart),
+                no_developer_mode_in_expert_mode,
+            )
+            .add_systems(
+                OnEnter(crate::app_state::AppState::Playing),
+                no_developer_mode_in_expert_mode,
+            )
             .init_resource::<TwoDView>()
             .init_resource::<Typed>()
             .add_systems(Startup, spawn_developer_text)
@@ -91,6 +99,16 @@ pub fn typed_character(key: KeyCode, shift: bool) -> char {
         Some(letter) if shift => letter.to_ascii_uppercase(),
         Some(letter) => letter.to_ascii_lowercase(),
         None => '#',
+    }
+}
+
+/// A game in Expert mode is played without developer mode
+fn no_developer_mode_in_expert_mode(
+    mode: Res<crate::flashbang::GameMode>,
+    mut developer_mode: ResMut<DeveloperMode>,
+) {
+    if *mode == crate::flashbang::GameMode::Expert && developer_mode.0 {
+        developer_mode.0 = false;
     }
 }
 

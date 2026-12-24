@@ -1,6 +1,7 @@
 //! The time spent in a run: only the time in the levels is counted,
 //! from the moment a first key is pressed to the moment the player touches the finish line.
 
+use crate::app_state::AppState;
 use bevy::prelude::*;
 
 /// The time spent in the current level and in the whole run, in seconds
@@ -22,17 +23,82 @@ pub struct RunTimeText;
 
 /// A time, such as `1:23.5`: minutes, seconds and tenths of a second
 #[must_use]
-pub fn format_time(_seconds: f32) -> String {
-    String::new()
+pub fn format_time(seconds: f32) -> String {
+    let tenths = (seconds * 10.0).round() as u64;
+    format!("{}:{:02}.{}", tenths / 600, (tenths / 10) % 60, tenths % 10)
 }
 
 pub struct RunTimePlugin;
 
 impl Plugin for RunTimePlugin {
     fn build(&self, app: &mut App) {
-        app.init_resource::<RunTime>();
+        app.init_resource::<RunTime>()
+            .add_systems(OnEnter(AppState::Menu), start_a_new_run)
+            .add_systems(
+                Update,
+                (
+                    count_time
+                        .run_if(in_state(AppState::Playing))
+                        .run_if(not(resource_exists::<crate::game::LevelCleared>)),
+                    show_times
+                        .run_if(in_state(AppState::Playing))
+                        .run_if(resource_added::<crate::game::LevelCleared>),
+                ),
+            );
     }
 }
+
+/// At the main menu, a new run starts
+fn start_a_new_run(mut run_time: ResMut<RunTime>) {
+    *run_time = RunTime::default();
+}
+
+/// The time in a level counts from the first key pressed in it
+fn count_time(time: Res<Time>, keys: Res<ButtonInput<KeyCode>>, mut run_time: ResMut<RunTime>) {
+    if keys.get_just_pressed().next().is_some() {
+        run_time.started = true;
+    }
+    if run_time.started {
+        run_time.level += time.delta_secs();
+    }
+}
+
+/// When the level is cleared, its time is added to the run, and both are shown
+fn show_times(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    mut run_time: ResMut<RunTime>,
+) {
+    run_time.last_level = run_time.level;
+    run_time.total += run_time.level;
+    run_time.level = 0.0;
+    run_time.started = false;
+    let text = format!(
+        "Level time {}\nTotal time {}",
+        format_time(run_time.last_level),
+        format_time(run_time.total)
+    );
+    commands
+        .spawn((
+            DespawnOnExit(AppState::Playing),
+            Node {
+                position_type: PositionType::Absolute,
+                top: px(TIMES_TOP),
+                width: percent(100),
+                justify_content: JustifyContent::Center,
+                ..default()
+            },
+        ))
+        .with_children(|parent| {
+            parent.spawn((
+                RunTimeText,
+                crate::svg::outlined_text(&mut images, &text, 32.0),
+            ));
+        });
+}
+
+/// How far from the top of the screen the times are shown
+const TIMES_TOP: f32 = 200.0;
 
 #[cfg(test)]
 mod tests {
