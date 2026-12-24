@@ -33,7 +33,7 @@ The requirements of these requirements.
 | R2.8 | The game can be played on a regular desktop and a tablet | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1232) |
 | R2.9 | The cross is spelled 'cross', without a capital, as it is not a name | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1105) |
 | R2.10 | A block that holds an item is a crate: it is never called a power-up block | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1126) |
-| R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur' and 'Bar Prala'. Filenames stay in lowercase. The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1441) |
+| R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala' and 'Mil Dwili'. Filenames stay in lowercase. The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1441) |
 
 ## 3. Technical
 
@@ -234,7 +234,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs#L888) |
 | R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2919) |
 | R12.3 | The outline of an enemy that walks (not one that flies, floats or swims) moves like the player's track: clockwise when it goes right, counter-clockwise when it goes left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L687) |
-| R12.4 | There are 18 enemies each with a unique combination of features | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs#L783) |
+| R12.4 | There are 19 enemies each with a unique combination of features | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/18) |
 | R12.5 | Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups. When an enemy walks into a block, it turns around: | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bounce.rs#L168) |
 | R12.5.1 | an enemy that bumps into a power-up bounces back | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bounce.rs#L188) |
 | R12.5.2 | when a walker enemy bumps into a bouncing enemy, the walker enemy turns around. Their sprites do not overlap | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bounce.rs#L220) |
@@ -371,6 +371,14 @@ Table 1: which enemies are introduced at which level
 |----|-------------|--------|-------|
 | R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide. Players and enemies bounce off it | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/mobs.rs#L244) |
 | R12.20.1 | Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7, in a crop field of 9 that are all on the same height. The other levels have none | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/mobs.rs#L253) |
+
+### Mil Dwili
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R12.21 | A Mil Dwili is an enemy that floats in the many water pits of Arde. It is 2 blocks wide and 3 blocks high | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/18) |
+| R12.21.1 | The water pits in which a Mil Dwili floats are 4 blocks wide and 5 blocks high. Level 6 introduces the Mil Dwili | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/18) |
+| R12.21.2 | When the player is under a Mil Dwili, the Mil Dwili extends its arms and kills the player at once, even when the player has thick skin | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/18) |
 
 ## 13. Screens
 
