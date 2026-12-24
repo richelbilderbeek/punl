@@ -175,14 +175,15 @@ mod tests {
     }
 
     /// Tests R1.1: All requirements are kept in `docs/requirements.md`, in a table for each section,
-    /// with the columns 'ID' (such as `R1.1`), 'Requirement' (its text) and 'Status'.
-    /// The status is 'Done' or 'To do'. 'Done' links to a proof that it is done:
-    /// a test in the code, a screenshot or a GitHub issue that has been closed with success.
-    /// 'To do' always links to a GitHub issue
+    /// with the columns 'ID' (such as `R1.1`), 'Requirement' (its text), 'Status' and 'Proof'.
+    /// The status is 'Done' or 'To do'. The 'Proof' column links to one or more pieces of proof
+    /// that the requirement is done: a test in the code, a screenshot or a GitHub issue that has
+    /// been closed with success. The pieces of proof are numbered, e.g. '1, 2, 3'.
+    /// The proof for a requirement with the 'To do' status always links to a GitHub issue
     #[test]
     fn every_requirement_is_a_row_with_its_status() {
         let text = read("docs/requirements.md");
-        assert!(text.contains("| ID | Requirement | Status |"));
+        assert!(text.contains("| ID | Requirement | Status | Proof |"));
         let code = "https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/";
         let issues = "https://github.com/richelbilderbeek/super_ardean_brothers/issues/";
         let mut rows = 0;
