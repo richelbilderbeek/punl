@@ -157,3 +157,9 @@ timeplot
 timepoint
 Anthropic
 Dev
+Avsluta
+Inställningar
+Nybörjare
+Starta
+Träning
+spelare
