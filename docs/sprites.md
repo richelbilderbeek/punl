@@ -69,11 +69,11 @@ These are plants and animals of Arde, as shown on the [Arde](arde.md) page.
 
 | Sprite | Filename | Description |
 |:-:|---|---|
-| [![ilma_kabosh](sprites/ilma_kabosh.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ilma_kabosh.svg) | [`ilma_kabosh.svg`](sprites/ilma_kabosh.svg) | The plant ilma kabosh, that floats on the sea, with roots that hang in the water |
-| [![kobor_hoot](sprites/kobor_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/kobor_hoot.svg) | [`kobor_hoot.svg`](sprites/kobor_hoot.svg) | The fish kobor hoot |
-| [![ara_hoot](sprites/ara_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ara_hoot.svg) | [`ara_hoot.svg`](sprites/ara_hoot.svg) | The smaller fish ara hoot |
-| [![ra_nifid](sprites/ra_nifid.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ra_nifid.svg) | [`ra_nifid.svg`](sprites/ra_nifid.svg) | The ra nifid, an intelligent animal that walks on three limbs |
-| [![zar_hyet](sprites/zar_hyet.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/zar_hyet.svg) | [`zar_hyet.svg`](sprites/zar_hyet.svg) | The zar hyet, a tiny, thread-like creature |
-| [![hadmsh_hab](sprites/hadmsh_hab.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/hadmsh_hab.svg) | [`hadmsh_hab.svg`](sprites/hadmsh_hab.svg) | The algae hadmsh hab |
+| [![ilma_kabosh](sprites/ilma_kabosh.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ilma_kabosh.svg) | [`ilma_kabosh.svg`](sprites/ilma_kabosh.svg) | The plant Ilma Kabosh, that floats on the sea, with roots that hang in the water |
+| [![kobor_hoot](sprites/kobor_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/kobor_hoot.svg) | [`kobor_hoot.svg`](sprites/kobor_hoot.svg) | The fish Kobor Hoot |
+| [![ara_hoot](sprites/ara_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ara_hoot.svg) | [`ara_hoot.svg`](sprites/ara_hoot.svg) | The smaller fish Ara Hoot |
+| [![ra_nifid](sprites/ra_nifid.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/ra_nifid.svg) | [`ra_nifid.svg`](sprites/ra_nifid.svg) | The Ra Nifid, an intelligent animal that walks on three limbs |
+| [![zar_hyet](sprites/zar_hyet.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/zar_hyet.svg) | [`zar_hyet.svg`](sprites/zar_hyet.svg) | The Zar Hyet, a tiny, thread-like creature |
+| [![hadmsh_hab](sprites/hadmsh_hab.svg){ width="64" }](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/hadmsh_hab.svg) | [`hadmsh_hab.svg`](sprites/hadmsh_hab.svg) | The algae Hadmsh Hab |
 
 </div>

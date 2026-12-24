@@ -1442,11 +1442,25 @@ mod tests {
     }
 
     /// Tests R2.11: In English text, the names of species are written with a capital at each word,
-    /// e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur' and 'Bar Prala'. Filenames stay in lowercase.
+    /// e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala', 'Mil Dwili' and 'Tahti Neml'.
+    /// Filenames stay in lowercase.
     /// The nsana are written in lowercase, as humans write 'human'
     #[test]
     fn names_of_species_have_a_capital_at_each_word() {
-        let species = ["Jirri Basla", "Balat Srar", "Bes Sallur", "Bar Prala"];
+        let species = [
+            "Jirri Basla",
+            "Balat Srar",
+            "Bes Sallur",
+            "Bar Prala",
+            "Mil Dwili",
+            "Tahti Neml",
+            "Ilma Kabosh",
+            "Kobor Hoot",
+            "Ara Hoot",
+            "Ra Nifid",
+            "Zar Hyet",
+            "Hadmsh Hab",
+        ];
         for (name, text) in prose().into_iter().filter(|(name, _)| {
             std::path::Path::new(name)
                 .extension()
