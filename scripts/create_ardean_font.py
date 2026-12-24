@@ -20,7 +20,8 @@ import pathops
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.ttLib import TTFont
+from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables._k_e_r_n import KernTable_format_0
 
 SOURCE = "assets/fonts/DejaVuSans-Bold.ttf"
 TARGET = "assets/fonts/ArdeanFont.ttf"
@@ -29,6 +30,11 @@ SOLID_TARGET = "assets/fonts/ArdeanFontSolid.ttf"
 
 # The width of the outline, in font units
 OUTLINE_WIDTH = 110
+
+# Pairs of letters that need more space between them, in font units:
+# a capital 'J' touches a lowercase 'o', as its hook sticks out to the right.
+# This gives one empty pixel between these, at the size of the title of the game
+KERNING = {("J", "o"): 110}
 
 # All printable ASCII characters
 CHARACTERS = [chr(code) for code in range(32, 127)]
@@ -125,6 +131,15 @@ def build(shape_of, target, family):
         usWinDescent=source["OS/2"].usWinDescent,
     )
     builder.setupPost()
+    # Kerning, in a 'kern' table, which the game and web browsers use
+    kern = newTable("kern")
+    kern.version = 0
+    table = KernTable_format_0()
+    table.version = 0
+    table.coverage = 1
+    table.kernTable = dict(KERNING)
+    kern.kernTables = [table]
+    builder.font["kern"] = kern
     builder.save(target)
 
 
