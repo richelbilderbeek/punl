@@ -710,7 +710,7 @@ mod tests {
     }
 
     /// Tests R22.8.1: Every section of the 'Arde' page has an image. Images that are not from the game
-    /// are made by the script `scripts/create_arde_images.py`
+    /// are made by the script `scripts/create_arde_images.py`. The images from the game are screenshots, in PNG
     #[test]
     fn every_section_of_the_page_about_arde_has_an_image() {
         let page = read("docs/arde.md");
@@ -725,7 +725,13 @@ mod tests {
                 .nth(1)
                 .and_then(|rest| rest.split(')').next())
                 .unwrap();
-            assert!(name == "planet_arde.svg" || script.contains(name), "{name}");
+            let is_screenshot = std::path::Path::new(name)
+                .extension()
+                .is_some_and(|extension| extension == "png");
+            assert!(
+                name == "planet_arde.svg" || script.contains(name) || is_screenshot,
+                "{name}"
+            );
         }
     }
 

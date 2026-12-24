@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+<rect width="480" height="360" fill="#000000"/>
+<ellipse cx="240" cy="180" rx="190" ry="130" fill="none" stroke="#606060" stroke-width="1.5" stroke-dasharray="6 6"/>
+<circle cx="101.4" cy="180" r="80" fill="none" stroke="#404040" stroke-width="1.5" stroke-dasharray="3 6"/>
+<circle cx="101.4" cy="180" r="16" fill="#ffd040"/>
+<text x="101.4" y="216.0" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#ffd040">Shems</text>
+<circle cx="50" cy="180" r="9" fill="#2060c0" stroke="#80c040"/>
+<text x="54.0" y="162.0" font-family="sans-serif" font-size="13" text-anchor="start" fill="#ffffff">summer</text>
+<circle cx="430" cy="180" r="9" fill="#2060c0" stroke="#80c040"/>
+<text x="426.0" y="162.0" font-family="sans-serif" font-size="13" text-anchor="end" fill="#ffffff">winter</text>
+<text x="426.0" y="210.0" font-family="sans-serif" font-size="14" text-anchor="end" fill="#80b0ff">Arde</text>
+<circle cx="101.4" cy="100" r="7" fill="#b08060"/>
+<text x="101.4" y="88.0" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#b08060">Nagas</text>
+</svg>

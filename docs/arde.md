@@ -9,6 +9,8 @@ its geography, its weather, its life and the customs of its inhabitants.
 
 ## A world in two dimensions
 
+[![Water cannot flow around a rock: only over it](images/arde_two_dimensions.svg){ width="480" }](images/arde_two_dimensions.svg)
+
 Arde is a disk-shaped planet in a universe with only two dimensions of space,
 the Planiverse. Like the Earth, it is held together by its own gravity,
 which in two dimensions makes it a circle instead of a ball.
@@ -53,6 +55,8 @@ with the journey from Punizla in the west to Vanizla in the east:
 
 ## Day, night, weather and seasons
 
+[![Arde and Nagas around Shems: in summer, Arde is twice as close to Shems as in winter](images/arde_orbit.svg){ width="480" }](images/arde_orbit.svg)
+
 An Ardean day lasts about 31 hours: half of it day, half of it night,
 the same length all year round. Every place on Arde gets the same amount of light,
 so there are no cold places like our poles.
@@ -66,10 +70,17 @@ in summer it comes twice as close to Shems as in winter.
 Summers are warm and dry. Winters are cloudy and rainy.
 On the slopes of Dahl Radam it rains every day, all year round.
 
+In the game, it rains in levels 4 and 6, on the slopes of Dahl Radam:
+
+[![Rain on the slopes of Dahl Radam, in level 4, with a Bes Sallur hunting](images/arde_rain.png){ width="384" }](images/arde_rain.png)
+
 Rain cannot soak into the ground, because the grains of soil touch each other
 and form a barrier. Instead, the water runs downhill as temporary rivers.
 These rivers flow over the underground houses, whose inhabitants close their hatches
 and wait until the river has passed.
+
+[![A temporary river flows over a closed house, and ends in a hollow with quicksand](images/arde_river.svg){ width="480" }](images/arde_river.svg)
+
 When a river ends in a hollow, the water is trapped there, leaving a deadly patch
 of quicksand under a firm-looking crust.
 
@@ -81,7 +92,7 @@ Like Earth's insects, most animals have their skeleton on the outside,
 and there are no veins or arteries.
 
 Some of the plants and animals of Arde, as drawn in the game.
-Only the Balat Srar and the Bes Sallur are in the game yet.
+The Jirri Basla, the Balat Srar, the Bes Sallur and the Bar Prala are in the game.
 
 | Sprite | Name | Description |
 |:-:|---|---|
@@ -137,6 +148,8 @@ not plants, not burrows, and no litter.
 
 ### Passing each other
 
+[![Two nsana pass each other: one lies down and the other walks over it](images/arde_passing.svg){ width="480" }](images/arde_passing.svg)
+
 As nothing can go around anything else, Ardeans pass each other
 by one lying down and the other walking over them.
 In Punizla, those traveling east, uphill, may walk over those traveling west.
@@ -162,7 +175,14 @@ The two nations have a long history of conflict, over Dahl Radam and its shrine.
 Long ago, the Punizlans built a dam on the plateau to flood Vanizla,
 but the Vanizlans had secretly built a counter-dam and survived.
 
+In the game, the remains of both dams are bricks, where the slopes meet Dahl Radam:
+
+[![The remains of the dam of the Punizlans, in level 4](screenshots/2026-12-23_release_0_22/dam.png){ width="384" }](screenshots/2026-12-23_release_0_22/dam.png)
+[![The remains of the counter-dam of the Vanizlans, in level 6](screenshots/2026-12-23_release_0_22/counter_dam.png){ width="384" }](screenshots/2026-12-23_release_0_22/counter_dam.png)
+
 ### Culture
+
+[![An nsana meditates, with its head pointing straight up](images/arde_meditating.svg){ width="480" }](images/arde_meditating.svg)
 
 Ardeans are patient and disciplined. They love daydreaming, or meditating,
 standing on the surface with their head pointing straight up.
@@ -172,6 +192,8 @@ Some search for 'the knowledge beyond thought', which brought Yendred,
 a young Punizlan, to Drabk, the sharak (a kind of sage) of Okbra in Vanizla.
 
 ### Getting around
+
+[![A boat with its mast laid flat, and a balloon over the land](images/arde_getting_around.svg){ width="480" }](images/arde_getting_around.svg)
 
 Ardeans mostly walk. They also sail on Fiddib Har,
 in boats whose masts are laid flat when not in use,

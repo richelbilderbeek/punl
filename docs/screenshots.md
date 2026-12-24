@@ -22,12 +22,15 @@ Changes:
 - The tutorial can be played online
 - The requirements are in a more natural order, every image links to that image,
   and every mentioned file links to that file
+- The 'Arde' page has an image in every section
 
 [![A field of Jirri Basla, a crop near the cities](screenshots/2026-12-23_release_0_23/jirri_basla.png)](screenshots/2026-12-23_release_0_23/jirri_basla.png)
 [![A Bar Prala, a mushroom far away from the cities, on Dahl Radam](screenshots/2026-12-23_release_0_23/bar_prala.png)](screenshots/2026-12-23_release_0_23/bar_prala.png)
 [![The tutorial: 'Press [right] to move right'](screenshots/2026-12-23_release_0_23/tutorial.png)](screenshots/2026-12-23_release_0_23/tutorial.png)
 [![The main menu, in the solid Ardean font](screenshots/2026-12-23_release_0_23/menu.png)](screenshots/2026-12-23_release_0_23/menu.png)
 [![The About screen](screenshots/2026-12-23_release_0_23/about.png)](screenshots/2026-12-23_release_0_23/about.png)
+[![A blue nsana, who turns around at an obstacle or the edge of a pit](screenshots/2026-12-23_release_0_23/nsana.png)](screenshots/2026-12-23_release_0_23/nsana.png)
+[![A Bes Sallur, lurking in its pit under the gravel](screenshots/2026-12-23_release_0_23/bes_sallur.png)](screenshots/2026-12-23_release_0_23/bes_sallur.png)
 
 ## 2026-12-23: version 0.22: the journey, bricks of old dams, and controls for tablets
 
