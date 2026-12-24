@@ -402,5 +402,16 @@ mod tests {
             .unwrap();
         assert!(sprite.custom_size.is_some());
         assert!(transform.rotation.to_euler(EulerRot::XYZ).2 > 1.0);
+        // Each direction has its own angle
+        let angles = [
+            SpikeDirection::Up,
+            SpikeDirection::Down,
+            SpikeDirection::Left,
+            SpikeDirection::Right,
+        ]
+        .map(angle);
+        for (index, a) in angles.iter().enumerate() {
+            assert!(angles[..index].iter().all(|b| (a - b).abs() > 1.0));
+        }
     }
 }
