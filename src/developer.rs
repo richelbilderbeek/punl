@@ -9,10 +9,10 @@ use bevy::prelude::*;
 pub const TWO_D_VIEW_KEY: KeyCode = KeyCode::F1;
 
 /// The text shown in developer mode
-pub const DEVELOPER_TEXT: &str = "Developer mode";
+pub const DEVELOPER_TEXT: &str = "Dev mode";
 
 /// The height of the developer text
-pub const DEVELOPER_TEXT_SIZE: f32 = 24.0;
+pub const DEVELOPER_TEXT_SIZE: f32 = 20.0;
 
 /// What to type, anywhere, to turn on developer mode: all letters in lowercase, without spaces
 pub const DEVELOPER_CODE: &str = "iloverichel";
@@ -63,15 +63,15 @@ pub fn in_developer_mode(developer_mode: Option<Res<DeveloperMode>>) -> bool {
     developer_mode.is_some_and(|mode| mode.0)
 }
 
-/// The developer text, at the top-left of the screen, above everything else
+/// The developer text, at the top-right of the screen, above the level and everything else
 fn spawn_developer_text(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
     commands.spawn((
         DeveloperText,
         outlined_text(&mut images, DEVELOPER_TEXT, DEVELOPER_TEXT_SIZE),
         Node {
             position_type: PositionType::Absolute,
-            left: px(8),
-            top: px(8),
+            right: px(8),
+            top: px(4),
             ..default()
         },
         GlobalZIndex(i32::MAX),

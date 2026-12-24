@@ -182,7 +182,7 @@ pub const CONTROL_KEY_SIZE: f32 = 24.0;
 pub const CONTROL_KEY_ROOM: f32 = 32.0;
 
 /// The top of the level text at the top right of the game screen, in pixels
-pub const HUD_TOP: f32 = 12.0;
+pub const HUD_TOP: f32 = 28.0;
 /// The height of a row of the level, the lives and the flashbangs at the top right, in pixels
 pub const HUD_ROW: f32 = 44.0;
 

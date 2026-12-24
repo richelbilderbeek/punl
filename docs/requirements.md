@@ -427,7 +427,7 @@ The screen while playing: the player in the Ardean View.
 | R13.13 | In the same corner where the level is displayed, under it, the number of lives is displayed. The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 | R13.14 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen. The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 | R13.15 | In the tutorial, the game screen displays 'Tutorial' instead of the level, and does not display the number of lives, as in the tutorial a player has infinite lives | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
-| R13.16 | Whenever the game is in developer mode, this is displayed by showing the text 'Dev mode' at the top-right corner of the screen | [To do](https://github.com/richelbilderbeek/super_ardean_brothers/issues/3) |
+| R13.16 | Whenever the game is in developer mode, this is displayed by showing the text 'Dev mode' at the top-right corner of the screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs) |
 
 ### 'Start level' screen
 
