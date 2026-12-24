@@ -50,7 +50,17 @@ impl Language {
 }
 
 /// The Fluent files of the game: the code of their language, their name and their text
-pub const FILES: [(&str, &str, &str); 2] = [
+pub const FILES: [(&str, &str, &str); 4] = [
+    (
+        "en",
+        "journey.ftl",
+        include_str!("../assets/locales/en/journey.ftl"),
+    ),
+    (
+        "sv",
+        "journey.ftl",
+        include_str!("../assets/locales/sv/journey.ftl"),
+    ),
     (
         "en",
         "tutorial.ftl",
@@ -188,5 +198,9 @@ mod tests {
         let code = source.split("#[cfg(test)]").next().unwrap();
         assert!(!code.contains("Keep moving to the right"));
         assert!(code.contains("\"tutorial-what-is-that\""));
+        let source = std::fs::read_to_string("src/journey.rs").unwrap();
+        let code = source.split("#[cfg(test)]").next().unwrap();
+        assert!(!code.contains("Punl it is"));
+        assert!(code.contains("\"journey-punl-it-is\""));
     }
 }

@@ -17,49 +17,30 @@ pub enum Place {
     End,
 }
 
-/// What the main character tells about Arde during the journey: the level, where, and the text
+/// What the main character tells about Arde during the journey: the level, where,
+/// and the key of the text in `assets/locales/<language>/journey.ftl`
 pub const JOURNEY_TALKS: [(usize, Place, &str); 9] = [
-    (1, Place::Start, "Punl it is"),
+    (1, Place::Start, "journey-punl-it-is"),
     (
         3,
         Place::Mobs(crate::mobs::MobKind::JirriBasla),
-        "These are Jirri Basla: a crop that we grow near our cities",
+        "journey-jirri-basla",
     ),
-    (
-        4,
-        Place::Start,
-        "It rains every day on the slopes of Dahl Radam",
-    ),
-    (
-        4,
-        Place::Bricks,
-        "Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants",
-    ),
-    (
-        5,
-        Place::Start,
-        "Dahl Radam: the highest part of Ajem Kollosh",
-    ),
+    (4, Place::Start, "journey-rain"),
+    (4, Place::Bricks, "journey-dam"),
+    (5, Place::Start, "journey-dahl-radam"),
     (
         5,
         Place::Mobs(crate::mobs::MobKind::BarPrala),
-        "A Bar Prala: a mushroom that only grows far away from the cities",
+        "journey-bar-prala",
     ),
-    (
-        6,
-        Place::Bricks,
-        "Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants",
-    ),
+    (6, Place::Bricks, "journey-counter-dam"),
     (
         7,
         Place::Mobs(crate::mobs::MobKind::JirriBasla),
-        "More Jirri Basla: Vanizla must be near",
+        "journey-more-jirri-basla",
     ),
-    (
-        9,
-        Place::End,
-        "There is Vanizla! Our journey is almost over",
-    ),
+    (9, Place::End, "journey-vanizla"),
 ];
 
 /// What the main character tells about Arde during the journey
@@ -182,6 +163,7 @@ fn tell_about_arde(
     players: Query<&crate::physics::Body, With<crate::game::Player>>,
     mobs: Query<(&crate::physics::Body, &crate::mobs::Mob)>,
     balloons: Query<Entity, With<crate::tutorial::TextBalloon>>,
+    language: Res<crate::locale::Language>,
 ) {
     let moved_right = keys.just_pressed(bindings.key(crate::controls::Action::Right));
     let x = players.iter().map(|player| player.position.x).next();
@@ -211,12 +193,13 @@ fn tell_about_arde(
     balloons
         .iter()
         .for_each(|balloon| commands.entity(balloon).despawn());
-    if let Some(text) = wanted {
+    if let Some(key) = wanted {
+        let text = crate::locale::text(*language, key, &[]);
         crate::tutorial::spawn_text_balloon(
             &mut commands,
             &mut images,
-            vec![crate::key_text::Part::Text(text.to_string())],
-            text,
+            vec![crate::key_text::Part::Text(text.clone())],
+            &text,
         );
     }
 }
@@ -365,6 +348,7 @@ mod tests {
             if number == 1 {
                 continue;
             }
+            let text = crate::locale::text(crate::locale::Language::English, text, &[]);
             let row = format!("| {number} | {when} | '{text}' |");
             assert!(requirements.contains(&row), "{row}");
         }
