@@ -228,7 +228,10 @@ mod tests {
                         link.starts_with(issues)
                             || std::path::Path::new(link)
                                 .extension()
-                                .is_some_and(|extension| extension.eq_ignore_ascii_case("png")),
+                                .is_some_and(|extension| {
+                                    extension.eq_ignore_ascii_case("png")
+                                        || extension.eq_ignore_ascii_case("svg")
+                                }),
                         "{number}: {link}"
                     );
                 }
@@ -608,7 +611,14 @@ mod tests {
             .unwrap()
             .map(|entry| read(entry.unwrap().path().to_str().unwrap()))
             .collect();
-        let requirements = read("docs/requirements.md");
+        // The proofs of the requirements are links to images, which are not shown
+        let requirements: String = read("docs/requirements.md")
+            .lines()
+            .map(|line| match requirement_row(line) {
+                Some((number, text, _, _)) => format!("| {number} | {text} |\n"),
+                None => format!("{line}\n"),
+            })
+            .collect();
         let images: Vec<&str> = requirements
             .split("](")
             .skip(1)
