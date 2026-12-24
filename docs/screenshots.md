@@ -20,7 +20,7 @@ Changes:
 - The online game has music and sounds
 - The requirements are tables, with the status and proof of each requirement
 
-[![A Mil Dwili, floating in a water pit of 4 by 5 blocks, in level 6, in the 2D view](screenshots/2026-12-24_release_0_24/mil_dwili.png)](screenshots/2026-12-24_release_0_24/mil_dwili.png)
+[![A Mil Dwili, floating in a water pit of 4 by 5 blocks (now 6 by 5), in level 6, in the 2D view](screenshots/2026-12-24_release_0_24/mil_dwili.png)](screenshots/2026-12-24_release_0_24/mil_dwili.png)
 [![Bigger control keys for tablets: Escape above left and right, the action key above up and down](screenshots/2026-12-24_release_0_24/playing.png)](screenshots/2026-12-24_release_0_24/playing.png)
 [![The 'Options' screen, where the language is chosen](screenshots/2026-12-24_release_0_24/options.png)](screenshots/2026-12-24_release_0_24/options.png)
 [![The main menu in Swedish](screenshots/2026-12-24_release_0_24/menu_swedish.png)](screenshots/2026-12-24_release_0_24/menu_swedish.png)

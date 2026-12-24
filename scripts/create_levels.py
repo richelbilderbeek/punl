@@ -300,13 +300,15 @@ def build(number, seed=None):
     while balat_srars > 0:
         areas.append((WATER, 1))
         balat_srars -= 1
-    # A Mil Dwili floats in a water pit of 4 blocks wide and 5 blocks deep
+    # A Mil Dwili floats in a water pit of 6 blocks wide and 5 blocks deep
     areas += [(MIL_DWILI, 1)] * wanted[MIL_DWILI]
     # Every level has lower areas with lava
     areas += [(LAVA, 0)] * max(3, 6 - len(areas))
     rng.shuffle(areas)
+    # The wide water pits of the Mil Dwili first, while there is still room for these
+    areas.sort(key=lambda area: area[0] != MIL_DWILI)
     for kind, count in areas:
-        width = 4 if kind == MIL_DWILI else 3 if count > 0 else rng.choice([2, 3])
+        width = 6 if kind == MIL_DWILI else 3 if count > 0 else rng.choice([2, 3])
         candidates = places(width, 2)
         if kind == WATER:
             # Room for three blocks of water, with ground below it
@@ -333,7 +335,7 @@ def build(number, seed=None):
         level.set(column + width, top, PIT_EDGE)
         if kind == MIL_DWILI:
             # A Mil Dwili floats at the surface, in the middle of its pit
-            level.set(column + 1, top, MIL_DWILI)
+            level.set(column + 2, top, MIL_DWILI)
             count = 0
         for _ in range(count):
             # A balat_srar lies on the bottom of the water, on two blocks
@@ -392,6 +394,9 @@ def build(number, seed=None):
     # The nsana: neutral mobs, on the ground. The city levels have more of them
     for _ in range(NSANA_IN_CITIES if LEVELS.get(number, ("",))[0] == "city" else 1):
         candidates = [column for column in places(1, 1) if column > 20]
+        if not candidates:
+            # In a crowded level, without room at its sides
+            candidates = [column for column in places(1, 0) if column > 20]
         assert candidates, f"No room for an nsana in level {number}"
         column = rng.choice(candidates)
         level.set(column, tops[column] - 1, NSANA)

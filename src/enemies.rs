@@ -899,7 +899,7 @@ mod tests {
         assert!(count > 0);
     }
 
-    /// A flat level, with the top of the ground at row 6, and a water pit of 4 blocks wide
+    /// A flat level, with the top of the ground at row 6, and a water pit of 6 blocks wide
     /// and 5 blocks deep, from column 20, with a Mil Dwili floating at its top, in its middle
     fn play_with_a_mil_dwili() -> App {
         let mut level = Level::new(40, 13);
@@ -909,12 +909,12 @@ mod tests {
             }
         }
         level.set_tile(2, 5, Tile::PlayerStart);
-        for column in 20..24 {
+        for column in 20..26 {
             for row in 6..11 {
                 level.set_tile(column, row, Tile::Water);
             }
         }
-        level.set_tile(21, 6, Tile::MilDwili);
+        level.set_tile(22, 6, Tile::MilDwili);
         let mut app = test_app();
         let path = temp_level_path("mil_dwili");
         level.save(&path).unwrap();
@@ -943,18 +943,18 @@ mod tests {
         assert!(EnemyKind::ALL.contains(&EnemyKind::MilDwili));
     }
 
-    /// Tests R12.21.1: The water pits in which a Mil Dwili floats are 4 blocks wide and 5 blocks high.
+    /// Tests R12.21.1: The water pits in which a Mil Dwili floats are 6 blocks wide and 5 blocks high.
     /// Level 6 introduces the Mil Dwili
     #[test]
-    fn a_mil_dwili_floats_in_a_water_pit_of_4_by_5_blocks() {
+    fn a_mil_dwili_floats_in_a_water_pit_of_6_by_5_blocks() {
         let mut count = 0;
         for number in 1..=crate::level::LEVEL_COUNT {
             let level = Level::load(crate::level::level_path(number)).unwrap();
             for (column, row) in level.find(Tile::MilDwili) {
                 assert!(number >= 6, "level {number}");
                 let (column, row) = (column as i32, row as i32);
-                // The pit: one block at the left of the Mil Dwili, two under it, one at its right
-                for x in column - 1..column + 3 {
+                // The pit: two blocks at the left of the Mil Dwili, two under it, two at its right
+                for x in column - 2..column + 4 {
                     for y in row..row + 5 {
                         let tile = level.tile(x, y);
                         assert!(
@@ -967,8 +967,8 @@ mod tests {
                 }
                 // Ground at both sides
                 for y in row..row + 5 {
-                    assert!(level.tile(column - 2, y).is_solid(), "level {number}");
-                    assert!(level.tile(column + 3, y).is_solid(), "level {number}");
+                    assert!(level.tile(column - 3, y).is_solid(), "level {number}");
+                    assert!(level.tile(column + 4, y).is_solid(), "level {number}");
                 }
                 count += 1;
             }
@@ -977,7 +977,7 @@ mod tests {
         assert!(introduced_enemies(6).contains(&"mil_dwili"));
     }
 
-    /// Helps to test R12.21.1: The water pits in which a Mil Dwili floats are 4 blocks wide and
+    /// Helps to test R12.21.1: The water pits in which a Mil Dwili floats are 6 blocks wide and
     /// 5 blocks high: the player crosses a pit by standing on the Mil Dwili, which floats at the surface
     #[test]
     fn the_player_can_stand_on_a_mil_dwili() {

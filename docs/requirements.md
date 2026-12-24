@@ -378,7 +378,7 @@ Table 1: which enemies are introduced at which level
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R12.21 | A Mil Dwili is an enemy that floats in the many water pits of Arde. It is 2 blocks wide and 3 blocks high | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L926), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
-| R12.21.1 | The water pits in which a Mil Dwili floats are 4 blocks wide and 5 blocks high. Level 6 introduces the Mil Dwili | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L946), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
+| R12.21.1 | The water pits in which a Mil Dwili floats are 6 blocks wide and 5 blocks high. Level 6 introduces the Mil Dwili | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L946), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
 | R12.21.2 | When the player is under a Mil Dwili, the Mil Dwili extends its arms and kills the player at once, even when the player has thick skin | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L1010), [2](sprites/mil_dwili_striking.svg) |
 
 ### Tahti Neml
