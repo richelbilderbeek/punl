@@ -37,62 +37,68 @@ pub enum Moment {
     Flashbang,
 }
 
-/// What the main character says in the tutorial, from when to when.
-/// `[Space]` is shown as the symbol of the action key, `[Up]` as that of the up key,
-/// `[Down]` as that of the down key
+/// What the main character says in the tutorial, from when to when: the key of its text
+/// in `assets/locales/<language>/tutorial.ftl`. In these texts, `{ $action }` is shown
+/// as the symbol of the action key, `{ $up }`, `{ $down }` and `{ $right }` as those of the
+/// up, down and right keys
 pub const TALKS: [(&str, Moment, Moment); 11] = [
+    ("tutorial-what-is-that", Moment::At(0.5), Moment::At(0.9)),
     (
-        "Hey, what is that? Keep moving to the right",
-        Moment::At(0.5),
-        Moment::At(0.9),
-    ),
-    (
-        "Hold [Space] to use a flashbang",
+        "tutorial-hold-flashbang",
         Moment::At(1.0),
         Moment::Flashbang,
     ),
-    ("Press [Up] to jump", Moment::Flashbang, Moment::At(1.2)),
+    ("tutorial-jump", Moment::Flashbang, Moment::At(1.2)),
+    ("tutorial-flashbang-fades", Moment::At(1.3), Moment::At(1.9)),
+    ("tutorial-ardean-view", Moment::At(2.0), Moment::At(2.5)),
+    ("tutorial-water-pit", Moment::At(2.5), Moment::At(2.9)),
+    ("tutorial-well-done", Moment::At(3.2), Moment::At(3.7)),
+    ("tutorial-crate", Moment::At(3.8), Moment::At(4.4)),
+    ("tutorial-walker", Moment::At(4.5), Moment::At(5.4)),
+    ("tutorial-lava", Moment::At(5.6), Moment::At(6.3)),
     (
-        "A flashbang only lasts a couple of seconds, before it fades out",
-        Moment::At(1.3),
-        Moment::At(1.9),
-    ),
-    (
-        "The circle, called the Ardean View, shows how I see the world",
-        Moment::At(2.0),
-        Moment::At(2.5),
-    ),
-    (
-        "We are approaching a pit with water. It is harmless. Try to jump over it using the Ardean View",
-        Moment::At(2.5),
-        Moment::At(2.9),
-    ),
-    (
-        "Well done! Understanding the Ardean View makes a beginner into an expert",
-        Moment::At(3.2),
-        Moment::At(3.7),
-    ),
-    (
-        "A crate in the ground! Stand on it and press [Down] to open it",
-        Moment::At(3.8),
-        Moment::At(4.4),
-    ),
-    (
-        "A walker: harmless, without spikes. Jump on it to defeat it",
-        Moment::At(4.5),
-        Moment::At(5.4),
-    ),
-    (
-        "Lava! It is deadly: jump over it",
-        Moment::At(5.6),
-        Moment::At(6.3),
-    ),
-    (
-        "Touch the white finish blocks to end the tutorial",
+        "tutorial-finish",
         Moment::At(14.0),
         Moment::At(f32::INFINITY),
     ),
 ];
+
+/// The values inserted in the texts of the tutorial: these become the symbols of keys
+const KEY_VALUES: [(&str, &str); 4] = [
+    ("action", "[Space]"),
+    ("up", "[Up]"),
+    ("down", "[Down]"),
+    ("right", "[Right]"),
+];
+
+/// The text of a talk in the tutorial, in a language, as text and the symbols of keys
+fn talk_parts(
+    language: crate::locale::Language,
+    key: &str,
+    bindings: &crate::controls::KeyBindings,
+) -> (String, Vec<crate::key_text::Part>) {
+    use crate::key_text::Part;
+    let text = crate::locale::text(language, key, &KEY_VALUES);
+    let mut parts = vec![];
+    let mut rest = text.as_str();
+    while let Some(start) = rest.find('[') {
+        let end = rest[start..]
+            .find(']')
+            .map_or(rest.len(), |end| start + end);
+        let action = match &rest[start..=end] {
+            "[Up]" => crate::controls::Action::Up,
+            "[Down]" => crate::controls::Action::Down,
+            "[Right]" => crate::controls::Action::Right,
+            _ => crate::controls::Action::Act,
+        };
+        parts.push(Part::Text(rest[..start].to_string()));
+        parts.push(Part::Key(bindings.key(action)));
+        rest = &rest[end + 1..];
+    }
+    parts.push(Part::Text(rest.to_string()));
+    parts.retain(|part| *part != Part::Text(String::new()));
+    (text, parts)
+}
 
 /// The text balloons of the tutorial
 pub struct TutorialPlugin;
@@ -195,23 +201,15 @@ fn spawn_first_text_balloon(
     mut images: ResMut<Assets<Image>>,
     tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
     bindings: Res<crate::controls::KeyBindings>,
+    language: Res<crate::locale::Language>,
 ) {
     if tutorial.is_none() {
         commands.remove_resource::<TutorialProgress>();
         return;
     }
     commands.insert_resource(TutorialProgress::default());
-    let right = bindings.key(crate::controls::Action::Right);
-    spawn_text_balloon(
-        &mut commands,
-        &mut images,
-        vec![
-            crate::key_text::Part::Text("Press ".to_string()),
-            crate::key_text::Part::Key(right),
-            crate::key_text::Part::Text(" to move right".to_string()),
-        ],
-        "Press [→] to move right",
-    );
+    let (text, parts) = talk_parts(*language, "tutorial-move-right", &bindings);
+    spawn_text_balloon(&mut commands, &mut images, parts, &text);
 }
 
 /// The text balloon goes away when the player pressed the key to move right
@@ -237,11 +235,11 @@ fn follow_progress(
     mut images: ResMut<Assets<Image>>,
     bindings: Res<crate::controls::KeyBindings>,
     flashbang: Option<Res<crate::flashbang::FlashbangShown>>,
+    language: Res<crate::locale::Language>,
     mut progress: ResMut<TutorialProgress>,
     players: Query<&crate::physics::Body, With<crate::game::Player>>,
     balloons: Query<Entity, With<TextBalloon>>,
 ) {
-    use crate::key_text::Part;
     let x = players.iter().map(|player| player.position.x).next();
     let start_x = *progress.start_x.get_or_insert(x.unwrap_or_default());
     let moved = (x.unwrap_or(start_x) - start_x) / crate::ardean_view::ARDEAN_DISTANCE;
@@ -253,7 +251,7 @@ fn follow_progress(
     if progress.step == 0 {
         return;
     }
-    let (text, start, end) = TALKS[progress.step - 1];
+    let (key, start, end) = TALKS[progress.step - 1];
     if progress.shown && reached(end) {
         balloons
             .iter()
@@ -261,24 +259,8 @@ fn follow_progress(
         progress.shown = false;
         progress.step += 1;
     } else if !progress.shown && reached(start) {
-        let mut parts = vec![];
-        let mut rest = text;
-        while let Some(start) = rest.find('[') {
-            let end = rest[start..]
-                .find(']')
-                .map_or(rest.len(), |end| start + end);
-            let action = match &rest[start..=end] {
-                "[Up]" => crate::controls::Action::Up,
-                "[Down]" => crate::controls::Action::Down,
-                _ => crate::controls::Action::Act,
-            };
-            parts.push(Part::Text(rest[..start].to_string()));
-            parts.push(Part::Key(bindings.key(action)));
-            rest = &rest[end + 1..];
-        }
-        parts.push(Part::Text(rest.to_string()));
-        parts.retain(|part| *part != Part::Text(String::new()));
-        spawn_text_balloon(&mut commands, &mut images, parts, text);
+        let (text, parts) = talk_parts(*language, key, &bindings);
+        spawn_text_balloon(&mut commands, &mut images, parts, &text);
         progress.shown = true;
     }
 }

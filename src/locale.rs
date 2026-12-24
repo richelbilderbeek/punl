@@ -184,7 +184,8 @@ mod tests {
             }
         }
         // The code only uses the keys: the English texts are not in the code
-        let code = std::fs::read_to_string("src/tutorial.rs").unwrap();
+        let source = std::fs::read_to_string("src/tutorial.rs").unwrap();
+        let code = source.split("#[cfg(test)]").next().unwrap();
         assert!(!code.contains("Keep moving to the right"));
         assert!(code.contains("\"tutorial-what-is-that\""));
     }

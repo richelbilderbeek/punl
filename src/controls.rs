@@ -136,9 +136,23 @@ fn action_parts(bindings: &KeyBindings, action: Action, waiting: bool) -> Vec<Pa
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct LanguageLine;
 
+/// The text on the line on the 'Options' screen to choose the language
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct LanguageText;
+
 /// A line on the 'Options' screen, for an action
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct ActionLine(pub Action);
+
+/// The text of the line on the 'Options' screen to choose the language
+#[must_use]
+pub fn language_text(language: crate::locale::Language) -> String {
+    format!("Language: {}", language.name())
+}
+
+/// The number of lines that can be selected on the 'Options' screen:
+/// one for each action, and one for the language
+const LINE_COUNT: usize = Action::ALL.len() + 1;
 
 pub struct ControlsPlugin;
 
@@ -175,10 +189,12 @@ fn spawn_controls(
     mut commands: Commands,
     mut images: ResMut<Assets<Image>>,
     bindings: Res<KeyBindings>,
+    language: Res<crate::locale::Language>,
 ) {
     commands.insert_resource(ControlsScreen::default());
+    let language_line = outlined_text(&mut images, &language_text(*language), 32.0);
     let title = outlined_text(&mut images, "Options", 48.0);
-    let hint = crate::key_text::key_text(&mut images, "[Enter]: change key, [Escape]: back", 24.0);
+    let hint = crate::key_text::key_text(&mut images, "[Enter]: change, [Escape]: back", 24.0);
     let mut lines = Vec::new();
     for action in Action::ALL {
         lines.push(action_line(&mut images, &bindings, action, false));
@@ -205,6 +221,22 @@ fn spawn_controls(
                         button.spawn(line);
                     });
             }
+            parent
+                .spawn((
+                    LanguageLine,
+                    Node {
+                        width: px(480),
+                        height: px(48),
+                        border: UiRect::all(px(3)),
+                        justify_content: JustifyContent::Center,
+                        align_items: AlignItems::Center,
+                        ..default()
+                    },
+                    BorderColor::all(NORMAL_COLOR),
+                ))
+                .with_children(|button| {
+                    button.spawn((LanguageText, language_line));
+                });
             parent.spawn(hint);
         });
 }
@@ -214,6 +246,7 @@ fn controls_keyboard(
     keys: Res<ButtonInput<KeyCode>>,
     mut controls: ResMut<ControlsScreen>,
     mut bindings: ResMut<KeyBindings>,
+    mut language: ResMut<crate::locale::Language>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
     if controls.waiting_for_key {
@@ -226,7 +259,7 @@ fn controls_keyboard(
         }
         return;
     }
-    let count = Action::ALL.len();
+    let count = LINE_COUNT;
     if keys.just_pressed(KeyCode::ArrowDown) {
         controls.selected = (controls.selected + 1) % count;
     }
@@ -234,7 +267,11 @@ fn controls_keyboard(
         controls.selected = (controls.selected + count - 1) % count;
     }
     if keys.just_pressed(KeyCode::Enter) {
-        controls.waiting_for_key = true;
+        if controls.selected == Action::ALL.len() {
+            *language = language.next();
+        } else {
+            controls.waiting_for_key = true;
+        }
     }
     if keys.just_pressed(KeyCode::Escape) {
         next_state.set(AppState::Menu);
@@ -249,7 +286,26 @@ fn show_controls(
     mut commands: Commands,
     mut lines: Query<(&ActionLine, &mut BorderColor, &Children)>,
     texts: Query<&crate::svg::OutlinedText>,
+    language: Res<crate::locale::Language>,
+    mut language_lines: Query<&mut BorderColor, (With<LanguageLine>, Without<ActionLine>)>,
+    language_texts: Query<(Entity, &crate::svg::OutlinedText), With<LanguageText>>,
 ) {
+    let selected = controls.selected == Action::ALL.len();
+    for mut border in &mut language_lines {
+        *border = BorderColor::all(if selected {
+            SELECTED_COLOR
+        } else {
+            NORMAL_COLOR
+        });
+    }
+    let text = language_text(*language);
+    for (entity, shown) in &language_texts {
+        if shown.0 != text {
+            commands
+                .entity(entity)
+                .insert(outlined_text(&mut images, &text, 32.0));
+        }
+    }
     for (line, mut border, children) in &mut lines {
         let index = Action::ALL.iter().position(|&a| a == line.0).unwrap();
         let selected = index == controls.selected;
@@ -392,7 +448,7 @@ mod tests {
         go_to(&mut app, AppState::Options);
         let language_text = |app: &mut App| {
             app.world_mut()
-                .query_filtered::<&OutlinedText, With<LanguageLine>>()
+                .query_filtered::<&OutlinedText, With<LanguageText>>()
                 .iter(app.world())
                 .map(|text| text.0.clone())
                 .collect::<Vec<String>>()
