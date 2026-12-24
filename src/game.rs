@@ -162,14 +162,14 @@ pub struct LevelText;
 #[derive(Component)]
 pub struct LivesDisplay;
 
-/// The directional control keys, at the bottom left of the game screen
+/// The control keys at the bottom left of the game screen: Escape, left and right
 #[derive(Component)]
 pub struct ControlKeys;
 
 /// The color of the image of a control key that is active: pressed or clicked
 pub const ACTIVE_KEY_COLOR: Color = Color::srgb(1.0, 0.8, 0.2);
 
-/// The jump key, at the bottom right of the game screen
+/// The control keys at the bottom right of the game screen: the action key, up and down
 #[derive(Component)]
 pub struct JumpKey;
 
@@ -181,98 +181,97 @@ pub struct ControlKey(pub Action);
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct EscapeKey;
 
-/// The height of the image of a control key, and the room for one key, in pixels
+/// The height of the image of a control key, in pixels
 pub const CONTROL_KEY_SIZE: f32 = 24.0;
-pub const CONTROL_KEY_ROOM: f32 = 32.0;
 
 /// The top of the level text at the top right of the game screen, in pixels
 pub const HUD_TOP: f32 = 28.0;
 /// The height of a row of the level, the lives and the flashbangs at the top right, in pixels
 pub const HUD_ROW: f32 = 44.0;
 
-/// Where the image of a directional key is, in pixels from the top left of the directional keys:
-/// as W, A, S and D on a keyboard. The jump key is on its own
-#[must_use]
-pub fn control_key_place(action: Action) -> Vec2 {
-    let (column, row) = match action {
-        Action::Up => (1.0, 0.0),
-        Action::Left => (0.0, 1.0),
-        Action::Right => (2.0, 1.0),
-        // The jump key is on its own, so it is not placed here
-        Action::Down | Action::Act => (1.0, 1.0),
-    };
-    Vec2::new(column, row) * CONTROL_KEY_ROOM
+/// The height of the images of the left, right, up and down keys: twice as big as the other keys,
+/// to be easy to press on a tablet
+pub const BIG_CONTROL_KEY_SIZE: f32 = 2.0 * CONTROL_KEY_SIZE + 8.0;
+
+/// The empty space between the key on top and the row of big keys, in pixels
+pub const CONTROL_KEY_GAP: f32 = 16.0;
+
+/// The node of the image of a key, as big as that image
+fn key_node(image: &Image) -> Node {
+    let size = image.size_f32();
+    Node {
+        width: px(size.x),
+        height: px(size.y),
+        ..default()
+    }
 }
 
-/// Show the control keys, only as the images of those keys: the directional keys at the bottom left,
-/// the jump key at the bottom right. Pressing these does the same as pressing the keys
+/// A corner with control keys: a column with a key on top, some empty space, then a row of big keys
+fn control_key_corner(left: bool) -> Node {
+    Node {
+        position_type: PositionType::Absolute,
+        bottom: px(4),
+        left: if left { px(4) } else { Val::Auto },
+        right: if left { Val::Auto } else { px(4) },
+        flex_direction: FlexDirection::Column,
+        align_items: AlignItems::Center,
+        row_gap: px(CONTROL_KEY_GAP),
+        ..default()
+    }
+}
+
+/// Show the control keys, only as the images of those keys, so that the game can be played on a tablet:
+/// at the bottom left, the Escape key above the left and right keys;
+/// at the bottom right, the action key above the up and down keys.
+/// Pressing these does the same as pressing the keys
 fn spawn_control_keys(
     commands: &mut Commands,
     images: &mut Assets<Image>,
     bindings: &KeyBindings,
     state: AppState,
 ) {
-    let mut key = |action: Action, node: Node| {
-        let image = crate::key_text::key_image(bindings.key(action), CONTROL_KEY_SIZE);
-        // As big as the image of the key
-        let size = image.size_f32();
-        let node = Node {
-            width: px(size.x),
-            height: px(size.y),
-            ..node
-        };
-        let image = images.add(image);
+    let mut key = |action: Action, size: f32| {
+        let image = crate::key_text::key_image(bindings.key(action), size);
+        let node = key_node(&image);
         (
             ControlKey(action),
             bevy::ui_widgets::Button,
-            ImageNode::new(image),
+            ImageNode::new(images.add(image)),
             node,
         )
     };
-    let arrows: Vec<_> = [Action::Up, Action::Left, Action::Down, Action::Right]
-        .into_iter()
-        .map(|action| {
-            let place = control_key_place(action);
-            key(
-                action,
-                Node {
-                    position_type: PositionType::Absolute,
-                    left: px(place.x),
-                    top: px(place.y),
-                    ..default()
-                },
-            )
-        })
-        .collect();
-    let jump = key(Action::Act, Node::default());
-    commands
-        .spawn((
-            DespawnOnExit(state),
-            ControlKeys,
-            Node {
-                position_type: PositionType::Absolute,
-                bottom: px(4),
-                left: px(4),
-                width: px(3.0 * CONTROL_KEY_ROOM),
-                height: px(2.0 * CONTROL_KEY_ROOM),
-                ..default()
-            },
-        ))
-        .with_children(|keys| {
-            for arrow in arrows {
-                keys.spawn(arrow);
-            }
-        });
+    let (left, right) = (
+        key(Action::Left, BIG_CONTROL_KEY_SIZE),
+        key(Action::Right, BIG_CONTROL_KEY_SIZE),
+    );
+    let (up, down) = (
+        key(Action::Up, BIG_CONTROL_KEY_SIZE),
+        key(Action::Down, BIG_CONTROL_KEY_SIZE),
+    );
+    let act = key(Action::Act, CONTROL_KEY_SIZE);
+    let escape_image = crate::key_text::key_image(KeyCode::Escape, CONTROL_KEY_SIZE);
+    let escape = (
+        EscapeKey,
+        bevy::ui_widgets::Button,
+        key_node(&escape_image),
+        ImageNode::new(images.add(escape_image)),
+    );
+    let row = || Node {
+        flex_direction: FlexDirection::Row,
+        column_gap: px(8),
+        ..default()
+    };
+    commands.spawn((
+        DespawnOnExit(state),
+        ControlKeys,
+        control_key_corner(true),
+        children![escape, (row(), children![left, right])],
+    ));
     commands.spawn((
         DespawnOnExit(state),
         JumpKey,
-        Node {
-            position_type: PositionType::Absolute,
-            bottom: px(4),
-            right: px(4),
-            ..default()
-        },
-        children![jump],
+        control_key_corner(false),
+        children![act, (row(), children![up, down])],
     ));
 }
 
@@ -299,7 +298,18 @@ fn highlight_active_keys(
     keys: Res<ButtonInput<KeyCode>>,
     bindings: Res<KeyBindings>,
     mut control_keys: Query<(&ControlKey, &mut ImageNode)>,
+    mut escape_keys: Query<&mut ImageNode, (With<EscapeKey>, Without<ControlKey>)>,
 ) {
+    let color = if keys.pressed(KeyCode::Escape) {
+        ACTIVE_KEY_COLOR
+    } else {
+        Color::WHITE
+    };
+    for mut image in &mut escape_keys {
+        if image.color != color {
+            image.color = color;
+        }
+    }
     for (control_key, mut image) in &mut control_keys {
         let color = if keys.pressed(bindings.key(control_key.0)) {
             ACTIVE_KEY_COLOR
@@ -318,8 +328,17 @@ fn press_control_keys(
     mut keys: ResMut<ButtonInput<KeyCode>>,
     bindings: Res<KeyBindings>,
     control_keys: Query<(&ControlKey, Has<bevy::ui::Pressed>)>,
+    escape_keys: Query<Has<bevy::ui::Pressed>, With<EscapeKey>>,
     mut held: Local<Vec<Action>>,
+    mut escape_held: Local<bool>,
 ) {
+    let escape_pressed = escape_keys.iter().any(|pressed| pressed);
+    if escape_pressed && !*escape_held {
+        keys.press(KeyCode::Escape);
+    } else if !escape_pressed && *escape_held {
+        keys.release(KeyCode::Escape);
+    }
+    *escape_held = escape_pressed;
     for (control_key, pressed) in &control_keys {
         let action = control_key.0;
         let key = bindings.key(action);
@@ -2542,6 +2561,38 @@ mod tests {
                 assert!(height(&app, key) >= 2.0 * height(&app, top));
             }
         }
+    }
+
+    /// Helps to test R5.4: the Escape key is above the left and right keys
+    #[test]
+    fn pressing_the_symbol_of_escape_presses_escape() {
+        let mut app = play(&small_level());
+        app.update();
+        let escape = app
+            .world_mut()
+            .query_filtered::<Entity, With<EscapeKey>>()
+            .single(app.world())
+            .unwrap();
+        app.world_mut().entity_mut(escape).insert(bevy::ui::Pressed);
+        app.update();
+        assert!(
+            app.world()
+                .resource::<ButtonInput<KeyCode>>()
+                .pressed(KeyCode::Escape)
+        );
+        assert_eq!(
+            app.world().get::<ImageNode>(escape).unwrap().color,
+            ACTIVE_KEY_COLOR
+        );
+        // Escape goes back to the menu, where the Escape key is no longer pressed
+        for _ in 0..3 {
+            app.update();
+        }
+        assert!(
+            !app.world()
+                .resource::<ButtonInput<KeyCode>>()
+                .pressed(KeyCode::Escape)
+        );
     }
 
     /// Tests R5.5: The controls provide for the game being played on either a regular desktop and a tablet:
