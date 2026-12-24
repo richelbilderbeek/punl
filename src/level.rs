@@ -1709,7 +1709,7 @@ mod tests {
         assert!(
             std::fs::read_to_string("docs/requirements.md")
                 .unwrap()
-                .contains("R10.10: It is not (yet) told")
+                .contains("| R10.10 | It is not (yet) told")
         );
     }
 

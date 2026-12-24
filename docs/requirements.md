@@ -1,7 +1,8 @@
 # Requirements
 
 These are the requirements of Punl: a 2D Journey.
-A checked box means the requirement is done.
+The status of a requirement is 'Done', linking to the proof that it is done,
+or 'To do', linking to its GitHub issue.
 This file is used to communicate about the game:
 add, change or remove requirements here.
 Requirements that are no longer needed are removed.
@@ -10,111 +11,83 @@ Requirements that are no longer needed are removed.
 
 The requirements of these requirements.
 
-- [x] R1.1: All requirements are kept in [`docs/requirements.md`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/requirements.md), with a checkbox in front of each requirement.
-  The checkbox is checked when the requirement is fulfilled and empty when it is not yet fulfilled
-- [x] R1.2: Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place
-  in the section (and `Ra.b.c` for a part of a requirement).
-  Each requirement that is done is tested by one minimal test,
-  of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...`
-- [x] R1.3: The section headings are numbered successively, starting at 1, such as '1. Requirements'.
-  The requirements of a section start with the number of their section, such as `R1.`,
-  and are numbered successively, as are their parts
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R1.1 | All requirements are kept in [`docs/requirements.md`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/requirements.md), in a table for each section, with the columns 'ID' (such as `R1.1`), 'Requirement' (its text) and 'Status'. The status is 'Done' or 'To do'. 'Done' links to a proof that it is done: a test in the code, a screenshot or a GitHub issue that has been closed with success. 'To do' always links to a GitHub issue | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R1.2 | Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place in the section (and `Ra.b.c` for a part of a requirement). Each requirement that is done is tested by one minimal test, of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...` | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R1.3 | The section headings are numbered successively, starting at 1, such as '1. Requirements'. The requirements of a section start with the number of their section, such as `R1.`, and are numbered successively, as are their parts | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
 
 ## 2. General
 
-- [x] R2.1: The game is called 'Punl: a 2D Journey'
-- [x] R2.2: It is a game inspired by the book 'The Planiverse' by A.K. Dewdney
-- [x] R2.3: The website properly attributes the book as its source of inspiration
-- [x] R2.4: The game is a true 2D platform game, which means that there is no hidden
-  third dimension that keeps (e.g. floating) blocks in place
-- [x] R2.5: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
-- [x] R2.6: The game makes clear what the story is, on the screen at the start of a level:
-  the player travels over the land of Arde, eastwards,
-  from Punizla to Vanizla, on the continent of Ajem Kollosh.
-  The levels scroll from left to right: from west to east
-- [x] R2.7: The game can be played online, on the website.
-  A script converts the game to WebAssembly, which Bevy supports.
-  The home page of the website has the link 'Play online', right after the description of the game,
-  that opens the game on a page of its own, in a new tab. There is no 'Play online' page
-    - [x] R2.7.1: In the online game, every level can be played: the levels of the journey,
-      the tutorial level and the levels of the menu screens. As a web browser has no files,
-      these levels are part of the game
-- [x] R2.8: The game can be played on a regular desktop and a tablet
-- [x] R2.9: The cross is spelled 'cross', without a capital, as it is not a name
-- [x] R2.10: A block that holds an item is a crate: it is never called a power-up block
-- [x] R2.11: In English text, the names of species are written with a capital at each word,
-  e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur' and 'Bar Prala'. Filenames stay in lowercase.
-  The nsana are written in lowercase, as humans write 'human'
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R2.1 | The game is called 'Punl: a 2D Journey' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R2.2 | It is a game inspired by the book 'The Planiverse' by A.K. Dewdney | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R2.3 | The website properly attributes the book as its source of inspiration | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R2.4 | The game is a true 2D platform game, which means that there is no hidden third dimension that keeps (e.g. floating) blocks in place | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R2.5 | There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens) | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs) |
+| R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R2.7 | The game can be played online, on the website. A script converts the game to WebAssembly, which Bevy supports. The home page of the website has the link 'Play online', right after the description of the game, that opens the game on a page of its own, in a new tab. There is no 'Play online' page | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R2.7.1 | In the online game, every level can be played: the levels of the journey, the tutorial level and the levels of the menu screens. As a web browser has no files, these levels are part of the game | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R2.8 | The game can be played on a regular desktop and a tablet | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R2.9 | The cross is spelled 'cross', without a capital, as it is not a name | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R2.10 | A block that holds an item is a crate: it is never called a power-up block | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur' and 'Bar Prala'. Filenames stay in lowercase. The nsana are written in lowercase, as humans write 'human' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
 
 ## 3. Technical
 
 Requirements about the code of the game.
 
-- [x] R3.1: The code is at <https://github.com/richelbilderbeek/super_ardean_brothers>
-- [x] R3.2: Written in Rust, using the Bevy game engine
-- [x] R3.3: Developed using test-driven development: write a minimal test first,
-  commit, confirm that the code is broken, fix the code,
-  confirm that the code works again, then commit and push
-- [x] R3.4: The game finds its levels wherever it is started from, as it finds its images
-- [x] R3.5: The game builds cleanly: building the game and its tests gives no warnings.
-  The CI script that checks the build fails on a warning
-- [x] R3.6: The game runs without warnings
-- [x] R3.7: The code follows the style of the Clippy linter, in the pedantic setting.
-  A CI script checks this
-- [x] R3.8: The game uses continuous integration scripts to assure quality.
-  The requirements for the continuous integration scripts can be found in the section 'Continuous integration'
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R3.1 | The code is at <https://github.com/richelbilderbeek/super_ardean_brothers> | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R3.2 | Written in Rust, using the Bevy game engine | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R3.3 | Developed using test-driven development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R3.4 | The game finds its levels wherever it is started from, as it finds its images | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R3.5 | The game builds cleanly: building the game and its tests gives no warnings. The CI script that checks the build fails on a warning | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R3.6 | The game runs without warnings | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs) |
+| R3.7 | The code follows the style of the Clippy linter, in the pedantic setting. A CI script checks this | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R3.8 | The game uses continuous integration scripts to assure quality. The requirements for the continuous integration scripts can be found in the section 'Continuous integration' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
 
 ## 4. Game
 
 General requirements for the game.
 
-- [x] R4.1: The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode
-- [x] R4.2: The game has three types of game: 'Tutorial', '1 player' and '2 players'
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs) |
+| R4.2 | The game has three types of game: 'Tutorial', '1 player' and '2 players' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
 
 ## 5. Controls
 
-- [x] R5.1: By default, the arrow keys move, the up key (the up arrow) makes the player jump
-  and the action key (Space) makes the player do an action
-    - [x] R5.1.1: Holding the action key for three seconds triggers a flashbang
-- [x] R5.2: Escape goes back to the main menu
-- [x] R5.3: Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it.
-  This is so in the game (such as on the 'Controls' screen and in the hints of the main menu)
-  and on the website
-- [x] R5.4: In the menu screens and in the game, the 5 control keys are always shown, only as the images of those keys:
-  the 4 directional keys at the bottom left, in the shape that W, A, S and D are on a keyboard,
-  and the jump key (the space/action button) at the bottom right,
-  so that the keys do not overlap with the Ardean View
-- [x] R5.5: The controls provide for the game being played on either a regular desktop and a tablet:
-  the symbols of the control keys can be pressed/clicked at all times
-  and do exactly the same as pressing these keys on a keyboard
-- [x] R5.6: Whenever a key is active (e.g. the action key is pressed or clicked),
-  this is made visible by highlighting that key
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R5.1 | By default, the arrow keys move, the up key (the up arrow) makes the player jump and the action key (Space) makes the player do an action | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/controls.rs) |
+| R5.1.1 | Holding the action key for three seconds triggers a flashbang | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R5.2 | Escape goes back to the main menu | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R5.3 | Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it. This is so in the game (such as on the 'Controls' screen and in the hints of the main menu) and on the website | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/key_text.rs) |
+| R5.4 | In the menu screens and in the game, the 5 control keys are always shown, only as the images of those keys: the 4 directional keys at the bottom left, in the shape that W, A, S and D are on a keyboard, and the jump key (the space/action button) at the bottom right, so that the keys do not overlap with the Ardean View | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ## 6. Ardean View
 
 [![The Ardean View](screenshots/2026-12-21_screens/ardean_view.png){ width="384" }](screenshots/2026-12-21_screens/ardean_view.png)
 
-- [x] R6.1: The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world
-- [x] R6.2: The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney
-- [x] R6.3: The Ardean View is the only view, unless (1) the player uses a flashbang,
-  or (2) the 2D view is shown in developer mode
-- [x] R6.4: The Ardean View is a circle around the character, as big as fits on the screen,
-  drawn over the 2D view
-- [x] R6.5: The circle is 20 pixels thick. In the Ardean View, it is visible whether
-  the player has thick skin: the view of a player with thick skin is twice as thick
-- [x] R6.6: At each angle, the circle shows the color of the outline of the first block
-  that the character sees in that direction. The character cannot look behind anything
-- [x] R6.7: The Ardean View shows the lighter color when it sees a horizontal outline,
-  and the darker color when it sees a vertical outline
-- [x] R6.8: The Ardean View sees the outlines of enemies as they are drawn, at any angle.
-  A slanted line has a color between the lighter and the darker color:
-  the steeper the line, the darker
-- [x] R6.9: The Ardean View sees enemies and power-ups too, with the same rules as tiles.
-  Enemies and power-ups are only shown as images in the 2D view
-- [x] R6.10: The Ardean View updates when the character moves
-- [x] R6.11: Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View,
-  so that, in the menu screens, it also sees the enemies in the corners of the room
-- [x] R6.12: How far the player can see is called 1 Ardean Distance, or 1 AD for short
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R6.1 | The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/ardean_view.rs) |
+| R6.2 | The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R6.3 | The Ardean View is the only view, unless (1) the player uses a flashbang, or (2) the 2D view is shown in developer mode | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R6.4 | The Ardean View is a circle around the character, as big as fits on the screen, drawn over the 2D view | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/ardean_view.rs) |
+| R6.5 | The circle is 20 pixels thick. In the Ardean View, it is visible whether the player has thick skin: the view of a player with thick skin is twice as thick | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/ardean_view.rs) |
+| R6.6 | At each angle, the circle shows the color of the outline of the first block that the character sees in that direction. The character cannot look behind anything | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/ardean_view.rs) |
+| R6.7 | The Ardean View shows the lighter color when it sees a horizontal outline, and the darker color when it sees a vertical outline | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/ardean_view.rs) |
+| R6.8 | The Ardean View sees the outlines of enemies as they are drawn, at any angle. A slanted line has a color between the lighter and the darker color: the steeper the line, the darker | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/ardean_view.rs) |
+| R6.9 | The Ardean View sees enemies and power-ups too, with the same rules as tiles. Enemies and power-ups are only shown as images in the 2D view | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/ardean_view.rs) |
+| R6.10 | The Ardean View updates when the character moves | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/ardean_view.rs) |
+| R6.11 | Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View, so that, in the menu screens, it also sees the enemies in the corners of the room | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/ardean_view.rs) |
+| R6.12 | How far the player can see is called 1 Ardean Distance, or 1 AD for short | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/ardean_view.rs) |
 
 ## 7. The 2D View
 
@@ -122,61 +95,45 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 [![The 2D view](images/two_d_view.png){ width="384" }](images/two_d_view.png)
 
-- [x] R7.1: The 2D view shows the level as a regular 2D platform game would:
-  its blocks, the players, the enemies and the items as their sprites.
-  It is shown in developer mode (with F1), after triggering a flashbang, after dying,
-  and while a level is cleared. Otherwise, only the Ardean View is shown
-- [x] R7.2: The 2D view is shown at the zoom in which the screen is around 20 blocks wide.
-  When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall.
-  This is so wherever the 2D view is shown: in the menu, in the game or elsewhere
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites. It is shown in developer mode (with F1), after triggering a flashbang, after dying, and while a level is cleared. Otherwise, only the Ardean View is shown | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R7.2 | The 2D view is shown at the zoom in which the screen is around 20 blocks wide. When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall. This is so wherever the 2D view is shown: in the menu, in the game or elsewhere | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ## 8. Sprites
 
-- [x] R8.1: The images are SVG files, with placeholder outlines of the characters
-- [x] R8.2: Every sprite and tile is only an outline, without lines inside it
-- [x] R8.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
-  as vertical lines are more dangerous: these indicate cliffs.
-  The steeper a line, the darker
-- [x] R8.4: The players and the power-ups (the cross and the extra life)
-  are original outlines of lines at any angle and curves, darker when steeper, as enemies are.
-  The Ardean View sees the outlines of power-ups as they are drawn
-- [x] R8.5: As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension.
-  The exception to this rule is when this rule hurts gameplay too much
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R8.1 | The images are SVG files, with placeholder outlines of the characters | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/svg.rs) |
+| R8.2 | Every sprite and tile is only an outline, without lines inside it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs) |
+| R8.3 | Vertical lines are always darker than horizontal lines, in every sprite and tile, as vertical lines are more dangerous: these indicate cliffs. The steeper a line, the darker | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs) |
+| R8.4 | The players and the power-ups (the cross and the extra life) are original outlines of lines at any angle and curves, darker when steeper, as enemies are. The Ardean View sees the outlines of power-ups as they are drawn | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs) |
+| R8.5 | As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension. The exception to this rule is when this rule hurts gameplay too much | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/physics.rs) |
 
 ## 9. The player
 
 [![player_1](sprites/player_1.svg){ width="48" }](sprites/player_1.svg) [![player_2](sprites/player_2.svg){ width="48" }](sprites/player_2.svg)
 
-- [x] R9.1: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
-  2 arms at each side
-- [x] R9.2: The game is zoomed in so that the player fills half of the screen's height
-- [x] R9.3: The player is always in the center of the screen, and can move left and right
-- [x] R9.4: At the start of a level there is an invisible wall, so that neither the player nor enemies
-  can fall off the level at its left side
-- [x] R9.5: The outline of the player looks like the continuous track of a tank,
-  with long parts of alternating colors. When the player moves to the right,
-  the track rotates clockwise; to the left, counter-clockwise,
-  so that the player seems to drive itself. When the player moves 10 pixels to the right,
-  its outline moves 10 pixels clockwise
-- [x] R9.6: The player sprite never overlaps with an enemy sprite: the player bounces off an enemy.
-  The only exception is when an enemy stabs the player with a spike
-- [x] R9.7: The player can push a walker enemy, by walking against a side of it without a spike.
-  This way, the player can push a walker enemy into a lower area. A walker enemy that falls into lava dies
-- [x] R9.8: A player starts with 3 lives
-- [x] R9.9: When the player touches an extra life, the player gets one more life, with a sound
-- [x] R9.10: When the player touches a cross, the player gets thick skin, with a 1 second sound effect:
-  its sprite keeps the same size, but its outline is twice as thick.
-  A player can only get thick skin once
-- [x] R9.11: When a player with thick skin is hit, the player loses its thick skin
-  and is invincible for 5 seconds, with a 1 second sound effect.
-  The player sprite flickers while invincible
-- [x] R9.12: When a player finishes a level with thick skin, the player starts the next level
-  with thick skin too
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R9.1 | A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms, 2 arms at each side | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R9.2 | The game is zoomed in so that the player fills half of the screen's height | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R9.3 | The player is always in the center of the screen, and can move left and right | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R9.4 | At the start of a level there is an invisible wall, so that neither the player nor enemies can fall off the level at its left side | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R9.5 | The outline of the player looks like the continuous track of a tank, with long parts of alternating colors. When the player moves to the right, the track rotates clockwise; to the left, counter-clockwise, so that the player seems to drive itself. When the player moves 10 pixels to the right, its outline moves 10 pixels clockwise | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R9.6 | The player sprite never overlaps with an enemy sprite: the player bounces off an enemy. The only exception is when an enemy stabs the player with a spike | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R9.7 | The player can push a walker enemy, by walking against a side of it without a spike. This way, the player can push a walker enemy into a lower area. A walker enemy that falls into lava dies | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R9.8 | A player starts with 3 lives | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/players.rs) |
+| R9.9 | When the player touches an extra life, the player gets one more life, with a sound | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R9.10 | When the player touches a cross, the player gets thick skin, with a 1 second sound effect: its sprite keeps the same size, but its outline is twice as thick. A player can only get thick skin once | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R9.11 | When a player with thick skin is hit, the player loses its thick skin and is invincible for 5 seconds, with a 1 second sound effect. The player sprite flickers while invincible | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R9.12 | When a player finishes a level with thick skin, the player starts the next level with thick skin too | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ## 10. Blocks
 
-- [x] R10.1: Different tiles have different colors, to distinguish them,
-  apart from the crates of the second kind, of which the contents are a surprise
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R10.1 | Different tiles have different colors, to distinguish them, apart from the crates of the second kind, of which the contents are a surprise | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs) |
 
 ### Crates
 
@@ -184,146 +141,108 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 [![question_up](sprites/tiles/question_up.svg){ width="48" }](sprites/tiles/question_up.svg) [![question_up](sprites/design_tiles/question_up.svg){ width="48" }](sprites/design_tiles/question_up.svg) [![power_up_block_up](sprites/design_tiles/power_up_block_up.svg){ width="48" }](sprites/design_tiles/power_up_block_up.svg) [![extra_life_block_up](sprites/design_tiles/extra_life_block_up.svg){ width="48" }](sprites/design_tiles/extra_life_block_up.svg) [![flashbang_block_up](sprites/design_tiles/flashbang_block_up.svg){ width="48" }](sprites/design_tiles/flashbang_block_up.svg)
 
-- [x] R10.2: A crate is in the ground. The player opens it by standing on it and pressing Down,
-  after which it turns into a ground block, and its item appears above it.
-  Jumping does not open it. A crate does one of these things:
-    - [x] R10.2.1: turn into a ground block, without an item
-    - [x] R10.2.2: create a cross
-    - [x] R10.2.3: create an extra life
-    - [x] R10.2.4: create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang'
-    - [x] R10.2.5: every level has crates in its ground, among which crates that do each of these things.
-      Their tiles are `question_up`, `power_up_block_up`, `extra_life_block_up` and `flashbang_block_up`
-    - [x] R10.2.6: a crate only shows a line at its top:
-      a simple horizontal dark-yellow line, one block wide.
-      The rest of it is in the ground, hidden from the 2D view.
-      It always has a regular ground block at its left and at its right
-    - [x] R10.2.7: all crates look the same:
-      what is inside a crate is a surprise to the player until opening it
-    - [x] R10.2.8: a crate that creates a cross is not opened when the player
-      already has thick skin. It can be opened once the player has lost its thick skin
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R10.2 | A crate is in the ground. The player opens it by standing on it and pressing Down, after which it turns into a ground block, and its item appears above it. Jumping does not open it. A crate does one of these things: | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R10.2.1 | turn into a ground block, without an item | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R10.2.2 | create a cross | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R10.2.3 | create an extra life | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R10.2.4 | create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R10.2.5 | every level has crates in its ground, among which crates that do each of these things. Their tiles are `question_up`, `power_up_block_up`, `extra_life_block_up` and `flashbang_block_up` | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.2.6 | a crate only shows a line at its top: a simple horizontal dark-yellow line, one block wide. The rest of it is in the ground, hidden from the 2D view. It always has a regular ground block at its left and at its right | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.2.7 | all crates look the same: what is inside a crate is a surprise to the player until opening it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.2.8 | a crate that creates a cross is not opened when the player already has thick skin. It can be opened once the player has lost its thick skin | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ### Lower areas: lava, water and their edges
 
 [![lava](sprites/tiles/lava.svg){ width="48" }](sprites/tiles/lava.svg) [![lava](sprites/design_tiles/lava.svg){ width="48" }](sprites/design_tiles/lava.svg) [![water](sprites/tiles/water.svg){ width="48" }](sprites/tiles/water.svg) [![water](sprites/design_tiles/water.svg){ width="48" }](sprites/design_tiles/water.svg) [![pit_edge](sprites/tiles/pit_edge.svg){ width="48" }](sprites/tiles/pit_edge.svg) [![pit_edge](sprites/design_tiles/pit_edge.svg){ width="48" }](sprites/design_tiles/pit_edge.svg)
 
-- [x] R10.3: Instead of pits, a level has lower areas: two blocks deeper than the ground around it,
-  with lava at their bottom. The player that touches lava dies
-- [x] R10.4: Some lower areas hold water instead of lava. The player can walk through water
-- [x] R10.5: The ground blocks at the edges of a lower area are `pit_edge` blocks:
-  these look the same as regular ground blocks, but a walker enemy turns around
-  at the edge of a `pit_edge` block, instead of walking into the lower area.
-  Walker enemies do walk down stairs
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R10.3 | Instead of pits, a level has lower areas: two blocks deeper than the ground around it, with lava at their bottom. The player that touches lava dies | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.4 | Some lower areas hold water instead of lava. The player can walk through water | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.5 | The ground blocks at the edges of a lower area are `pit_edge` blocks: these look the same as regular ground blocks, but a walker enemy turns around at the edge of a `pit_edge` block, instead of walking into the lower area. Walker enemies do walk down stairs | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
 
 ### Ground
 
-- [x] R10.6: The ground is shown as its outline only, not its insides:
-  a ground block shows a line only at its sides where there is no ground next to it.
-  For example, a ground block with ground at its left, right and below shows only a line at its top.
-  The sides of the level and what is below the level count as ground
-    - [x] R10.6.1: The horizontal lines of the ground are white, its vertical lines are grey
-- [x] R10.7: There are ground blocks and brick blocks that serve as the main blocks for the player to walk on
-    - [x] R10.7.1: A brick block is identical to a ground block, except that it is red
-    - [x] R10.7.2: Brick blocks are only used in levels 4 and 6, where the player enters and leaves
-      the flat part of the mountain. These are the remnants of a dam that the citizens of each side
-      tried to build, which has been knocked over: there are many bricks that the player walks over
-      where the slope goes over into the flat part
-- [x] R10.8: There are no blocks that float in the air
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R10.6 | The ground is shown as its outline only, not its insides: a ground block shows a line only at its sides where there is no ground next to it. For example, a ground block with ground at its left, right and below shows only a line at its top. The sides of the level and what is below the level count as ground | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs) |
+| R10.6.1 | The horizontal lines of the ground are white, its vertical lines are grey | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.7 | There are ground blocks and brick blocks that serve as the main blocks for the player to walk on | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.7.1 | A brick block is identical to a ground block, except that it is red | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.7.2 | Brick blocks are only used in levels 4 and 6, where the player enters and leaves the flat part of the mountain. These are the remnants of a dam that the citizens of each side tried to build, which has been knocked over: there are many bricks that the player walks over where the slope goes over into the flat part | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.8 | There are no blocks that float in the air | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
 
 ### Houses
 
 [![closed_door_stairs](sprites/tiles/closed_door_stairs.svg){ width="48" }](sprites/tiles/closed_door_stairs.svg) [![closed_door](sprites/tiles/closed_door.svg){ width="48" }](sprites/tiles/closed_door.svg)
 
-- [x] R10.9: A closed door marks a house, under the ground. It lies in the ground and is two blocks wide:
-  a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`),
-  both white, with a regular ground block at its left and at its right.
-  It has no line at its top, so that it does not look as if there is ground on top of it.
-  The player can walk over it
-    - [x] R10.9.1: the first and the last level are in cities, and have at least 10 closed doors.
-      The second and the one-but-last level have 5 closed doors
-    - [x] R10.9.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs:
-      it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door,
-      rotated 45 degrees clockwise, so that the staircase is horizontal.
-      The right half, `closed_door`, is the door, between the swing stairs and the ground
-- [x] R10.10: It is not (yet) told to the player that these sprites indicate the entrance for houses
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R10.9 | A closed door marks a house, under the ground. It lies in the ground and is two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`), both white, with a regular ground block at its left and at its right. It has no line at its top, so that it does not look as if there is ground on top of it. The player can walk over it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.9.1 | the first and the last level are in cities, and have at least 10 closed doors. The second and the one-but-last level have 5 closed doors | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.9.2 | the left half of a closed door, `closed_door_stairs`, is a swing stairs: it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door, rotated 45 degrees clockwise, so that the staircase is horizontal. The right half, `closed_door`, is the door, between the swing stairs and the ground | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R10.10 | It is not (yet) told to the player that these sprites indicate the entrance for houses | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
 
 
 ## 11. Power-ups
 
-- [x] R11.1: Power-ups are never shown on-screen.
-  There are three types of power-ups: crosses, flashbangs and extra lives
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R11.1 | Power-ups are never shown on-screen. There are three types of power-ups: crosses, flashbangs and extra lives | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ### The cross
 
 [![cross](sprites/cross.svg){ width="48" }](sprites/cross.svg)
 
-- [x] R11.2: Like the player, the cross is colored in alternating reds. The cross does not move
-- [x] R11.3: The cross, [`cross.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/cross.svg), is the outline of a cross:
-  a vertical and a horizontal bar that cross in the middle, of the same size as a block
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R11.2 | Like the player, the cross is colored in alternating reds. The cross does not move | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R11.3 | The cross, [`cross.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/cross.svg), is the outline of a cross: a vertical and a horizontal bar that cross in the middle, of the same size as a block | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs) |
 
 ### Extra life
 
 [![extra_life](sprites/extra_life.svg){ width="48" }](sprites/extra_life.svg)
 
-- [x] R11.4: The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R11.4 | The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ### Flashbang
 
 [![flashbang](sprites/flashbang.svg){ width="48" }](sprites/flashbang.svg)
 
-- [x] R11.5: In Beginner mode, a player starts with 3 flashbangs.
-  In Expert mode, the player has no flashbangs and cannot pick up flashbangs
-- [x] R11.6: A crate with a flashbang creates a flashbang.
-  A player in Beginner mode that touches a flashbang gets one more flashbang.
-  Each level has 2 crates with a flashbang, of the second kind, in its ground
-    - [x] R11.6.1: In Expert mode, crates with a flashbang are not opened
-- [x] R11.7: A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu.
-  When a flashbang is triggered, the 2D view is shown for 5 seconds,
-  after which it fades out gradually, in 5 seconds.
-  Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
-    - [x] R11.7.1: when a flashbang is triggered, a sound is played and the screen flashes white,
-      after which the 2D view is shown
-    - [x] R11.7.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R11.5 | In Beginner mode, a player starts with 3 flashbangs. In Expert mode, the player has no flashbangs and cannot pick up flashbangs | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs) |
+| R11.6 | A crate with a flashbang creates a flashbang. A player in Beginner mode that touches a flashbang gets one more flashbang. Each level has 2 crates with a flashbang, of the second kind, in its ground | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs) |
+| R11.6.1 | In Expert mode, crates with a flashbang are not opened | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R11.7 | A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu. When a flashbang is triggered, the 2D view is shown for 5 seconds, after which it fades out gradually, in 5 seconds. Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs) |
+| R11.7.1 | when a flashbang is triggered, a sound is played and the screen flashes white, after which the 2D view is shown | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs) |
+| R11.7.2 | a flashbang can also be triggered in the 'About' screen, as in the main menu | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs) |
 
 ## 12. Enemies
 
-- [x] R12.1: Every enemy is an outline of lines at any angle and curves.
-- [x] R12.2: A sound effect is played when the player jumps on an enemy
-- [x] R12.3: The outline of an enemy that walks (not one that flies, floats or swims)
-  moves like the player's track: clockwise when it goes right,
-  counter-clockwise when it goes left
-- [x] R12.4: There are 18 enemies each with a unique combination of features
-- [x] R12.5: Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups.
-  When an enemy walks into a block, it turns around:
-    - [x] R12.5.1: an enemy that bumps into a power-up bounces back
-    - [x] R12.5.2: when a walker enemy bumps into a bouncing enemy, the walker enemy turns around.
-      Their sprites do not overlap
-    - [x] R12.5.3: walker enemies that meet do not bounce back from each other.
-      As is the custom of Arde, one walker lies down and the other walks over it:
-      the stronger walker, with more spikes, lies down to let the weaker pass.
-      When both are equally strong, the walker going down (towards the edges of the continent,
-      where it is lower) lies down, as the walker going up already has the tougher walk.
-      When the other has passed, the walker that lay down stands up again
-    - [x] R12.5.4: whenever a compartment with a spike is touched by the player, for 500 ms,
-      a spike is drawn that extrudes from that compartment. This is one of the few exceptions
-      where sprites may overlap: when the player and a spike overlap, it is clear that the player is hurt
-    - [x] R12.5.5: a spike unfolds as in the physiology of
-      [issue #1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/1):
-      first muscles pull the red shell of the compartment open,
-      then purple muscles push out the folded, zigzag spike until it is straight,
-      after which the spike folds back again
-- [x] R12.6: Each level introduces two or more new types of enemy, as in Table 1.
-  Level 4, the first on Dahl Radam, introduces the bes_sallur.
-  A level has no enemies of a type that a later level introduces.
-  A plant_enemy is in its block in the ground
-- [x] R12.7: In each level, at least 1 in 4 enemies is of a newly introduced type
-- [x] R12.8: The number of enemies goes up by 1 per level: level 1 has 6 enemies, level 2 has 7 enemies, etc.
-    - [x] R12.8.1: a level never has more than 2 walker enemies per 40 horizontal blocks
-    - [x] R12.8.2: a level never has more than 1 floating enemy per 60 horizontal blocks
-    - [x] R12.8.3: a level never has more than 1 bouncing enemy per 40 horizontal blocks
-- [x] R12.9: The requirements and the documentation of the code show which enemies are introduced
-  at which level, in 'Table 1: which enemies are introduced at which level',
-  with the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite).
-  For levels that introduce more new enemies, all are shown
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R12.1 | Every enemy is an outline of lines at any angle and curves. | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs) |
+| R12.2 | A sound effect is played when the player jumps on an enemy | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R12.3 | The outline of an enemy that walks (not one that flies, floats or swims) moves like the player's track: clockwise when it goes right, counter-clockwise when it goes left | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs) |
+| R12.4 | There are 18 enemies each with a unique combination of features | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R12.5 | Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups. When an enemy walks into a block, it turns around: | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bounce.rs) |
+| R12.5.1 | an enemy that bumps into a power-up bounces back | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bounce.rs) |
+| R12.5.2 | when a walker enemy bumps into a bouncing enemy, the walker enemy turns around. Their sprites do not overlap | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bounce.rs) |
+| R12.5.3 | walker enemies that meet do not bounce back from each other. As is the custom of Arde, one walker lies down and the other walks over it: the stronger walker, with more spikes, lies down to let the weaker pass. When both are equally strong, the walker going down (towards the edges of the continent, where it is lower) lies down, as the walker going up already has the tougher walk. When the other has passed, the walker that lay down stands up again | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.5.4 | whenever a compartment with a spike is touched by the player, for 500 ms, a spike is drawn that extrudes from that compartment. This is one of the few exceptions where sprites may overlap: when the player and a spike overlap, it is clear that the player is hurt | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/spikes.rs) |
+| R12.5.5 | a spike unfolds as in the physiology of [issue #1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/1): first muscles pull the red shell of the compartment open, then purple muscles push out the folded, zigzag spike until it is straight, after which the spike folds back again | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/spikes.rs) |
+| R12.6 | Each level introduces two or more new types of enemy, as in Table 1. Level 4, the first on Dahl Radam, introduces the bes_sallur. A level has no enemies of a type that a later level introduces. A plant_enemy is in its block in the ground | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R12.7 | In each level, at least 1 in 4 enemies is of a newly introduced type | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R12.8 | The number of enemies goes up by 1 per level: level 1 has 6 enemies, level 2 has 7 enemies, etc. | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R12.8.1 | a level never has more than 2 walker enemies per 40 horizontal blocks | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R12.8.2 | a level never has more than 1 floating enemy per 60 horizontal blocks | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R12.8.3 | a level never has more than 1 bouncing enemy per 40 horizontal blocks | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R12.9 | The requirements and the documentation of the code show which enemies are introduced at which level, in 'Table 1: which enemies are introduced at which level', with the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite). For levels that introduce more new enemies, all are shown | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
 
 Table 1: which enemies are introduced at which level
 
@@ -343,149 +262,110 @@ Table 1: which enemies are introduced at which level
 
 [![harmless_walker](sprites/harmless_walker.svg){ width="48" }](sprites/harmless_walker.svg) [![forward_walker](sprites/forward_walker.svg){ width="48" }](sprites/forward_walker.svg) [![horizontal_walker](sprites/horizontal_walker.svg){ width="48" }](sprites/horizontal_walker.svg) [![upwards_walker](sprites/upwards_walker.svg){ width="48" }](sprites/upwards_walker.svg) [![aggressive_walker](sprites/aggressive_walker.svg){ width="48" }](sprites/aggressive_walker.svg)
 
-- [x] R12.10: There are 5 types of walker enemies. A walker enemy walks
-    - [x] R12.10.1: all walker enemies look like half a circle, half a block high
-      and one block wide, with the flat side at their bottom
-    - [x] R12.10.2: a walker enemy has three compartments, like 3 pie pieces over the half circle:
-      one at its back, one in its center and one at its front.
-      Each compartment has a spike, or not. The outside of a compartment with a spike is red,
-      the outside of a compartment without a spike is green.
-      A walker enemy stabs with its spikes: a spike at the back or front stabs horizontally,
-      a spike in the center stabs upwards. The player that touches a spike is hurt.
-      A walker enemy that does not stab upwards can be jumped on
-    - [x] R12.10.3: all red parts of a walker enemy are of the same red, not lighter or darker
-- [x] R12.11: The types of walker enemies, by their spikes:
-    - [x] R12.11.1: the harmless_walker has no spikes. It does not harm the player
-    - [x] R12.11.2: the forward_walker only has a spike at its front, that stabs forwards
-    - [x] R12.11.3: the horizontal_walker has a spike at its front and back,
-      and stabs in both horizontal directions
-    - [x] R12.11.4: the upwards_walker only has a spike in its center, that stabs upwards
-    - [x] R12.11.5: the aggressive_walker has all three spikes,
-      and stabs horizontally and upwards
-    - [x] R12.11.6: the aggressive_walker has a red underside
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R12.10 | There are 5 types of walker enemies. A walker enemy walks | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.10.1 | all walker enemies look like half a circle, half a block high and one block wide, with the flat side at their bottom | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.10.2 | a walker enemy has three compartments, like 3 pie pieces over the half circle: one at its back, one in its center and one at its front. Each compartment has a spike, or not. The outside of a compartment with a spike is red, the outside of a compartment without a spike is green. A walker enemy stabs with its spikes: a spike at the back or front stabs horizontally, a spike in the center stabs upwards. The player that touches a spike is hurt. A walker enemy that does not stab upwards can be jumped on | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.10.3 | all red parts of a walker enemy are of the same red, not lighter or darker | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.11 | The types of walker enemies, by their spikes: | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.11.1 | the harmless_walker has no spikes. It does not harm the player | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.11.2 | the forward_walker only has a spike at its front, that stabs forwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.11.3 | the horizontal_walker has a spike at its front and back, and stabs in both horizontal directions | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.11.4 | the upwards_walker only has a spike in its center, that stabs upwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.11.5 | the aggressive_walker has all three spikes, and stabs horizontally and upwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
+| R12.11.6 | the aggressive_walker has a red underside | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs) |
 
 ### plant_enemy
 
 [![plant_enemy](sprites/plant_enemy.svg){ width="48" }](sprites/plant_enemy.svg)
 
-- [x] R12.12: A plant enemy is always visible, also when it hides in the ground
-- [x] R12.13: A plant enemy lives in a `plant_enemy` block in the ground,
-  between two regular ground blocks. There are no pipes.
-  It hides in the ground for 2 seconds, rises out of it in 1 second, stays up for 1 second,
-  then goes back. It does not come out while the player is next to or on its block.
-  It cannot be jumped on
-    - [x] R12.13.1: the outline of a plant_enemy never overlaps with its surroundings:
-      the vertical lines of its block in the ground are at the sides of that block
-    - [x] R12.13.2: a plant_enemy that comes out of the ground never overlaps with an enemy:
-      an enemy on top of it is pushed upwards by the plant
-    - [x] R12.13.3: an enemy that walks into a plant_enemy turns around
-    - [x] R12.13.4: a plant_enemy is 1 block wide and 2 blocks high,
-      and looks like a cactus on a short stem, that is mostly spiky
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R12.12 | A plant enemy is always visible, also when it hides in the ground | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R12.13 | A plant enemy lives in a `plant_enemy` block in the ground, between two regular ground blocks. There are no pipes. It hides in the ground for 2 seconds, rises out of it in 1 second, stays up for 1 second, then goes back. It does not come out while the player is next to or on its block. It cannot be jumped on | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/plant_enemy.rs) |
+| R12.13.1 | the outline of a plant_enemy never overlaps with its surroundings: the vertical lines of its block in the ground are at the sides of that block | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/plant_enemy.rs) |
+| R12.13.2 | a plant_enemy that comes out of the ground never overlaps with an enemy: an enemy on top of it is pushed upwards by the plant | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R12.13.3 | an enemy that walks into a plant_enemy turns around | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R12.13.4 | a plant_enemy is 1 block wide and 2 blocks high, and looks like a cactus on a short stem, that is mostly spiky | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/plant_enemy.rs) |
 
 ### Balat Srar
 
 [![balat_srar](sprites/balat_srar.svg){ width="48" }](sprites/balat_srar.svg)
 
-- [x] R12.14: A Balat Srar is an animal in a shell that lives at the bottom of the sea, as in the book:
-  it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf,
-  lying down: two blocks wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
-  As with nearly everything in a 2D world, the sprites of the player and a Balat Srar never overlap
-    - [x] R12.14.1: a Balat Srar is completely submerged in water: it lies on the bottom of
-      a lower area with water, which is three blocks deep
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R12.14 | A Balat Srar is an animal in a shell that lives at the bottom of the sea, as in the book: it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf, lying down: two blocks wide and one block high. It is a neutral mob: when the player touches it, nothing happens. As with nearly everything in a 2D world, the sprites of the player and a Balat Srar never overlap | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs) |
+| R12.14.1 | a Balat Srar is completely submerged in water: it lies on the bottom of a lower area with water, which is three blocks deep | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs) |
 
 ### Floating enemies
 
 [![harmless_floater](sprites/harmless_floater.svg){ width="48" }](sprites/harmless_floater.svg) [![forward_floater](sprites/forward_floater.svg){ width="48" }](sprites/forward_floater.svg) [![downward_floater](sprites/downward_floater.svg){ width="48" }](sprites/downward_floater.svg) [![upwards_floater](sprites/upwards_floater.svg){ width="48" }](sprites/upwards_floater.svg) [![aggressive_floater](sprites/aggressive_floater.svg){ width="48" }](sprites/aggressive_floater.svg)
 
-- [x] R12.15: There are 5 types of floating enemies. A floating enemy floats through the air,
-  as a squid swims: it sinks slowly, then darts up towards the player.
-  Its front is at the side of the player
-    - [x] R12.15.1: all floating enemies look like a circle, one block wide
-    - [x] R12.15.2: a floating enemy has 4 compartments, like 4 pie pieces of the circle:
-      at its top, front, bottom and back.
-      Each compartment has a spike, or not. The outside of a compartment with a spike is magenta,
-      the outside of a compartment without a spike is green.
-      The player that touches a compartment with a spike is hurt.
-      The player that jumps on a compartment without a spike kills the floating enemy
-    - [x] R12.15.3: the harmless_floater has no spikes. It does not harm the player. It is completely green
-    - [x] R12.15.4: the forward_floater only has a spike at its front, that stabs forwards
-    - [x] R12.15.5: the downward_floater only has a spike at its bottom, that stabs downwards
-    - [x] R12.15.6: the upwards_floater only has a spike at its top, that stabs upwards
-    - [x] R12.15.7: the aggressive_floater has all four spikes,
-      and stabs in all horizontal and vertical directions
-    - [x] R12.15.8: a floating enemy always has at least 1 empty block under it:
-      it does not sink lower than that
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R12.15 | There are 5 types of floating enemies. A floating enemy floats through the air, as a squid swims: it sinks slowly, then darts up towards the player. Its front is at the side of the player | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs) |
+| R12.15.1 | all floating enemies look like a circle, one block wide | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/floating.rs) |
+| R12.15.2 | a floating enemy has 4 compartments, like 4 pie pieces of the circle: at its top, front, bottom and back. Each compartment has a spike, or not. The outside of a compartment with a spike is magenta, the outside of a compartment without a spike is green. The player that touches a compartment with a spike is hurt. The player that jumps on a compartment without a spike kills the floating enemy | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/floating.rs) |
+| R12.15.3 | the harmless_floater has no spikes. It does not harm the player. It is completely green | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/floating.rs) |
+| R12.15.4 | the forward_floater only has a spike at its front, that stabs forwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/floating.rs) |
+| R12.15.5 | the downward_floater only has a spike at its bottom, that stabs downwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/floating.rs) |
+| R12.15.6 | the upwards_floater only has a spike at its top, that stabs upwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/floating.rs) |
+| R12.15.7 | the aggressive_floater has all four spikes, and stabs in all horizontal and vertical directions | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/floating.rs) |
+| R12.15.8 | a floating enemy always has at least 1 empty block under it: it does not sink lower than that | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs) |
 
 ### Bouncing enemies
 
 [![harmless_bouncer](sprites/harmless_bouncer.svg){ width="48" }](sprites/harmless_bouncer.svg) [![forward_bouncer](sprites/forward_bouncer.svg){ width="48" }](sprites/forward_bouncer.svg) [![downward_bouncer](sprites/downward_bouncer.svg){ width="48" }](sprites/downward_bouncer.svg) [![upwards_bouncer](sprites/upwards_bouncer.svg){ width="48" }](sprites/upwards_bouncer.svg) [![aggressive_bouncer](sprites/aggressive_bouncer.svg){ width="48" }](sprites/aggressive_bouncer.svg)
 
-- [x] R12.16: There are 5 types of bouncing enemies. A bouncing enemy does not walk:
-  it stays where it is, and jumps up 3 blocks high, again and again.
-  Its front is at the side of the player
-    - [x] R12.16.1: all bouncing enemies look like half an ellipse, with the flat side at the bottom,
-      one block wide and one block high
-    - [x] R12.16.2: a bouncing enemy has 4 compartments, as a floating enemy: at its top, front,
-      bottom (its flat side) and back. The outside of a compartment with a spike is magenta,
-      the outside of a compartment without a spike is green.
-      The player that touches a compartment with a spike is hurt.
-      The player that jumps on a compartment without a spike kills the bouncing enemy
-    - [x] R12.16.3: the harmless_bouncer has no spikes. It does not harm the player. It is completely green
-    - [x] R12.16.4: the forward_bouncer only has a spike at its front, that stabs forwards
-    - [x] R12.16.5: the downward_bouncer only has a spike at its bottom, that stabs downwards
-    - [x] R12.16.6: the upwards_bouncer only has a spike at its top, that stabs upwards
-    - [x] R12.16.7: the aggressive_bouncer has all four spikes,
-      and stabs in all horizontal and vertical directions
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R12.16 | There are 5 types of bouncing enemies. A bouncing enemy does not walk: it stays where it is, and jumps up 3 blocks high, again and again. Its front is at the side of the player | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs) |
+| R12.16.1 | all bouncing enemies look like half an ellipse, with the flat side at the bottom, one block wide and one block high | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bouncing.rs) |
+| R12.16.2 | a bouncing enemy has 4 compartments, as a floating enemy: at its top, front, bottom (its flat side) and back. The outside of a compartment with a spike is magenta, the outside of a compartment without a spike is green. The player that touches a compartment with a spike is hurt. The player that jumps on a compartment without a spike kills the bouncing enemy | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bouncing.rs) |
+| R12.16.3 | the harmless_bouncer has no spikes. It does not harm the player. It is completely green | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bouncing.rs) |
+| R12.16.4 | the forward_bouncer only has a spike at its front, that stabs forwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bouncing.rs) |
+| R12.16.5 | the downward_bouncer only has a spike at its bottom, that stabs downwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bouncing.rs) |
+| R12.16.6 | the upwards_bouncer only has a spike at its top, that stabs upwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bouncing.rs) |
+| R12.16.7 | the aggressive_bouncer has all four spikes, and stabs in all horizontal and vertical directions | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bouncing.rs) |
 
 ### Bes Sallur
 
 [![bes_sallur](sprites/bes_sallur.svg){ width="192" }](sprites/bes_sallur.svg)
 
-- [x] R12.17: A Bes Sallur is a dangerous snake, with a head of one block and a body of five blocks,
-  that lives on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these.
-  It hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep,
-  under the ground, so that the player can walk over it without seeing it
-    - [x] R12.17.1: when the player walks over its pit, a Bes Sallur bursts up out of the ground,
-      to trap the player between its head and its tail, as in the book:
-      after 0.3 seconds, it rises until it lies on top of the ground. Touching it hurts the player.
-      After 3 seconds, it slides back under the ground
-    - [x] R12.17.2: The Bes Sallur hunting animation does not pass/teleport through ground blocks:
-      the loose gravel above its pit opens while it is up, and closes when it is back under the ground
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R12.17 | A Bes Sallur is a dangerous snake, with a head of one block and a body of five blocks, that lives on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these. It hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep, under the ground, so that the player can walk over it without seeing it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R12.17.1 | when the player walks over its pit, a Bes Sallur bursts up out of the ground, to trap the player between its head and its tail, as in the book: after 0.3 seconds, it rises until it lies on top of the ground. Touching it hurts the player. After 3 seconds, it slides back under the ground | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs) |
+| R12.17.2 | The Bes Sallur hunting animation does not pass/teleport through ground blocks: the loose gravel above its pit opens while it is up, and closes when it is back under the ground | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs) |
 
 ### nsana
 
 [![nsana](sprites/nsana.svg){ width="24" }](sprites/nsana.svg)
 
-- [x] R12.18: Besides the players, there are other nsana in the game: neutral mobs,
-  that have the same outline as the player, as the player is an nsana too, but in blues.
-  Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5.
-  An nsana starts walking to the west
-    - [x] R12.18.1: When the player meets an nsana, they pass each other following the rules
-      of nsana culture, as in Punizla in the book: the one traveling east walks over the one
-      traveling west, who lies down. When the player walks east into an nsana, the nsana lies down,
-      two blocks wide and one block high, and the player walks over it.
-      When the player has passed, the nsana stands up again.
-      When the player walks west into an nsana, nothing happens: the player cannot walk through it
-    - [x] R12.18.2: nsana walk forward until they reach an obstacle or the edge of a pit,
-      after which they turn around
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R12.18 | Besides the players, there are other nsana in the game: neutral mobs, that have the same outline as the player, as the player is an nsana too, but in blues. Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5. An nsana starts walking to the west | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R12.18.1 | When the player meets an nsana, they pass each other following the rules of nsana culture, as in Punizla in the book: the one traveling east walks over the one traveling west, who lies down. When the player walks east into an nsana, the nsana lies down, two blocks wide and one block high, and the player walks over it. When the player has passed, the nsana stands up again. When the player walks west into an nsana, nothing happens: the player cannot walk through it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/nsana.rs) |
+| R12.18.2 | nsana walk forward until they reach an obstacle or the edge of a pit, after which they turn around | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/nsana.rs) |
 
 ### Bar Prala
 
 [![bar_prala](sprites/bar_prala.svg){ width="48" }](sprites/bar_prala.svg)
 
-- [x] R12.19: A Bar Prala is a mushroom: a neutral mob that is stationary.
-  Players and enemies bounce off it
-    - [x] R12.19.1: a Bar Prala is only found far away from the cities:
-      level 5, the middle level, has 3 of these, the other levels have none
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R12.19 | A Bar Prala is a mushroom: a neutral mob that is stationary. Players and enemies bounce off it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/mobs.rs) |
+| R12.19.1 | a Bar Prala is only found far away from the cities: level 5, the middle level, has 3 of these, the other levels have none | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/mobs.rs) |
 
 ### Jirri Basla
 
 [![jirri_basla](sprites/jirri_basla.svg){ width="96" }](sprites/jirri_basla.svg)
 
-- [x] R12.20: A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
-  Players and enemies bounce off it
-    - [x] R12.20.1: Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7,
-      in a crop field of 9 that are all on the same height. The other levels have none
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide. Players and enemies bounce off it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/mobs.rs) |
+| R12.20.1 | Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7, in a crop field of 9 that are all on the same height. The other levels have none | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/mobs.rs) |
 
 ## 13. Screens
 
@@ -493,74 +373,47 @@ The rules for all screens, then the rules for each screen.
 
 ### Menu screens
 
-- [x] R13.1: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
-  bigger than the items of the menu. The Ardean View works the same as in the game,
-  except that the character is invisible and flies.
-  Each menu screen has its own level, that matches its size,
-  with at least one enemy that moves, so that the Ardean View changes.
-  The level of the 'Controls' screen has a plant_enemy in the ground.
-  As in the game, the 2D view is only shown in developer mode.
-  The menu screens have no enemies outside their level: the Ardean View shows the enemies
-  of the level only
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R13.1 | All menu screens (the main menu, 'About' and 'Controls') show an Ardean View, bigger than the items of the menu. The Ardean View works the same as in the game, except that the character is invisible and flies. Each menu screen has its own level, that matches its size, with at least one enemy that moves, so that the Ardean View changes. The level of the 'Controls' screen has a plant_enemy in the ground. As in the game, the 2D view is only shown in developer mode. The menu screens have no enemies outside their level: the Ardean View shows the enemies of the level only | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu_view.rs) |
 
 ### Main menu
 
 [![Main menu](screenshots/2026-12-21_screens/main_menu.png){ width="384" }](screenshots/2026-12-21_screens/main_menu.png)
 
-- [x] R13.2: The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'),
-  a list of the modes ('Beginner' and 'Expert'), 'Controls', 'About' and 'Quit'
-- [x] R13.3: In the main menu, the first letter of every button is an image of its key,
-  such as the 'S' key for 'Start' and the 'Q' key for 'Quit'.
-  These images of keys are twice as big as elsewhere.
-  The space between the image of a key and the text after it is 1 pixel horizontally.
-  To fit on the screen, 'Start', the list of the types of game and the list of the modes
-  are next to each other, with 'Controls', 'About' and 'Quit' next to each other below these
-- [x] R13.4: The list of the types of game always shows 'Tutorial', '1 player' and '2 players',
-  of which one is chosen. Pressing 'T', '1' or '2' chooses that type of game.
-  The right arrow chooses the next type of game, the left arrow the previous one.
-  Activating an option chooses it
-    - [x] R13.4.1: The list of the modes always shows 'Beginner' and 'Expert',
-      of which one is chosen. Pressing 'B' or 'E' chooses that mode.
-      Activating an option chooses it. A game is played in the mode that the menu shows
-    - [x] R13.4.2: The options of a list are above each other, in a font that is readable at small sizes,
-      three times as small as the font of the buttons, so that the three types of game together
-      are as high as one button. The modes use the same font size.
-      The chosen option of a list is shown in bold
-    - [x] R13.4.3: At startup, the game type is 'Tutorial' and the game mode is 'Beginner'
-- [x] R13.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1.
-  With '2 players', it shows the sprites of both players.
-  The sprites are in the center of the Ardean View, with the title above them
-  and the buttons below them, so that these do not overlap
-- [x] R13.6: 'Start' starts a game at level 1: for one player with '1 player',
-  for two players with '2 players'. With 'Tutorial', it starts the tutorial level, for one player
-    - [x] R13.6.1: Finishing the tutorial level goes back to the main menu,
-      with '1 player' as the chosen type of game
-- [x] R13.7: 'Quit' quits the game
-- [x] R13.8: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
-  'A' shows the 'About' screen and 'Q' or Escape quits the game
-- [x] R13.9: The first time the menu is shown, the tip 'Tip: hold Space 3 seconds' flies over it,
-  with an image of the Space key. After triggering a flashbang, the tip is gone: there is only one tip
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R13.2 | The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'), a list of the modes ('Beginner' and 'Expert'), 'Controls', 'About' and 'Quit' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.3 | In the main menu, the first letter of every button is an image of its key, such as the 'S' key for 'Start' and the 'Q' key for 'Quit'. These images of keys are twice as big as elsewhere. The space between the image of a key and the text after it is 1 pixel horizontally. To fit on the screen, 'Start', the list of the types of game and the list of the modes are next to each other, with 'Controls', 'About' and 'Quit' next to each other below these | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.4 | The list of the types of game always shows 'Tutorial', '1 player' and '2 players', of which one is chosen. Pressing 'T', '1' or '2' chooses that type of game. The right arrow chooses the next type of game, the left arrow the previous one. Activating an option chooses it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.4.1 | The list of the modes always shows 'Beginner' and 'Expert', of which one is chosen. Pressing 'B' or 'E' chooses that mode. Activating an option chooses it. A game is played in the mode that the menu shows | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.4.2 | The options of a list are above each other, in a font that is readable at small sizes, three times as small as the font of the buttons, so that the three types of game together are as high as one button. The modes use the same font size. The chosen option of a list is shown in bold | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.4.3 | At startup, the game type is 'Tutorial' and the game mode is 'Beginner' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.5 | With '1 player' or 'Tutorial', the menu shows the sprite of player 1. With '2 players', it shows the sprites of both players. The sprites are in the center of the Ardean View, with the title above them and the buttons below them, so that these do not overlap | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.6 | 'Start' starts a game at level 1: for one player with '1 player', for two players with '2 players'. With 'Tutorial', it starts the tutorial level, for one player | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.6.1 | Finishing the tutorial level goes back to the main menu, with '1 player' as the chosen type of game | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.7 | 'Quit' quits the game | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.8 | In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen, 'A' shows the 'About' screen and 'Q' or Escape quits the game | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
+| R13.9 | The first time the menu is shown, the tip 'Tip: hold Space 3 seconds' flies over it, with an image of the Space key. After triggering a flashbang, the tip is gone: there is only one tip | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
 
 ### Controls screen
 
 [![Controls screen](screenshots/2026-12-21_screens/controls.png){ width="384" }](screenshots/2026-12-21_screens/controls.png)
 
-- [x] R13.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
-  for left, right, up, down and jump
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R13.10 | 'Controls' shows the 'Controls' screen, in which the player can set the keys for left, right, up, down and jump | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs) |
 
 ### About screen
 
 [![About screen](screenshots/2026-12-23_release_0_23/about.png){ width="384" }](screenshots/2026-12-23_release_0_23/about.png)
 
-- [x] R13.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game,
-  (3) the software license and (4) how to return to the main menu screen.
-  The information about the game is 'Punl: a 2D Journey is a true 2D platformer,
-  that shows the 1D world view of a 2D character'
-    - [x] R13.11.1: 'About' shows the version of the game, as in [`Cargo.toml`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/Cargo.toml)
-    - [x] R13.11.2: The URL of the game must look clickable,
-      similar to how other HTML elements indicate that they are clickable
-    - [x] R13.11.3: When the user clicks on the URL of the game's Zensical homepage,
-      the game opens a web browser at that page
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R13.11 | 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game, (3) the software license and (4) how to return to the main menu screen. The information about the game is 'Punl: a 2D Journey is a true 2D platformer, that shows the 1D world view of a 2D character' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/about.rs) |
+| R13.11.1 | 'About' shows the version of the game, as in [`Cargo.toml`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/Cargo.toml) | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/about.rs) |
+| R13.11.2 | The URL of the game must look clickable, similar to how other HTML elements indicate that they are clickable | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/about.rs) |
+| R13.11.3 | When the user clicks on the URL of the game's Zensical homepage, the game opens a web browser at that page | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/about.rs) |
 
 ### Game screen
 
@@ -568,91 +421,74 @@ The screen while playing: the player in the Ardean View.
 
 [![Game screen](screenshots/2026-12-21_screens/game.png){ width="384" }](screenshots/2026-12-21_screens/game.png)
 
-- [x] R13.12: The level is displayed in the top-right corner of the game screen, above the number of lives.
-  The level is displayed as 'Level [level number]', e.g. 'Level 1'
-- [x] R13.13: In the same corner where the level is displayed, under it, the number of lives is displayed.
-  The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player,
-  e.g. '1x' and an image of Yendred if player 1 has 1 life left
-- [x] R13.14: In Beginner mode, the number of flashbangs of the player is shown in the same corner
-  as where the lives are shown in the game screen. The number of flashbangs is shown below the lives,
-  in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang.
-  In Expert mode, the number of flashbangs is never shown
-- [x] R13.15: In the tutorial, the game screen displays 'Tutorial' instead of the level,
-  and does not display the number of lives, as in the tutorial a player has infinite lives
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R13.12 | The level is displayed in the top-right corner of the game screen, above the number of lives. The level is displayed as 'Level [level number]', e.g. 'Level 1' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.13 | In the same corner where the level is displayed, under it, the number of lives is displayed. The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.14 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen. The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.15 | In the tutorial, the game screen displays 'Tutorial' instead of the level, and does not display the number of lives, as in the tutorial a player has infinite lives | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ### 'Start level' screen
 
 [!['Start level' screen](screenshots/2026-12-21_screens/level_start.png){ width="384" }](screenshots/2026-12-21_screens/level_start.png)
 
-- [x] R13.16: Before every level, the 'Start level' screen is shown for 2 seconds.
-  It is mostly black, without music, and shows:
-    - [x] R13.16.1: which player is playing
-    - [x] R13.16.2: how many lives the player has left
-    - [x] R13.16.3: which level, by its number, e.g. 'Level 5' for the fifth level
-    - [x] R13.16.4: the player's sprite, left of the text
-    - [x] R13.16.5: at the bottom, the journey of the brothers: a thick white line from left to right,
-      with on it a bigger white dot for every level of the game (not the levels of the menus),
-      equally spaced. The dot of the level that is about to be played is red, bigger,
-      and vibrates in color. Under the left-most dot is the start of the journey, 'Punizla',
-      under the right-most dot its destination, 'Vanizla': the brothers travel eastwards
-    - [x] R13.16.6: under the journey, a simplified view of the world of Arde: the brothers
-      travel from one side of the continent Ajem Kollosh to the other, from Punizla
-      to Vanizla. The continent is surrounded by water at its outer edges.
-    - [x] R13.16.7: the simplified view of the world of Arde names the ocean, 'Fiddib Har',
-      and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest
-      of the continent
-      The names of the world, the continent and the two cities are shown
-    - [x] R13.16.8: if the level introduces new types of enemy, their sprites at the top-right corner
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R13.16 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.16.1 | which player is playing | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.16.2 | how many lives the player has left | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.16.3 | which level, by its number, e.g. 'Level 5' for the fifth level | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/players.rs) |
+| R13.16.4 | the player's sprite, left of the text | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.16.5 | at the bottom, the journey of the brothers: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced. The dot of the level that is about to be played is red, bigger, and vibrates in color. Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': the brothers travel eastwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.16.6 | under the journey, a simplified view of the world of Arde: the brothers travel from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.16.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.16.8 | if the level introduces new types of enemy, their sprites at the top-right corner | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
 
 ### Dying
 
 [![Dying](screenshots/2026-12-21_screens/dying.png){ width="384" }](screenshots/2026-12-21_screens/dying.png)
 
-- [x] R13.17: When the player dies, the 2D view is shown for 5 seconds,
-  with the text 'You died', and a 5 second song that fits the situation.
-  The player loses a life. Then the 'Start level' screen is shown.
-  With two players, the other player then plays: if player 1 just died, player 2 plays next
-    - [x] R13.17.1: when the player dies, the game zooms out to the zoom of the 2D view,
-      so that the player can see what happened to the character
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R13.17 | When the player dies, the 2D view is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation. The player loses a life. Then the 'Start level' screen is shown. With two players, the other player then plays: if player 1 just died, player 2 plays next | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.17.1 | when the player dies, the game zooms out to the zoom of the 2D view, so that the player can see what happened to the character | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ### 'Game Over' screen
 
 [!['Game Over' screen](screenshots/2026-12-21_screens/game_over.png){ width="384" }](screenshots/2026-12-21_screens/game_over.png)
 
-- [x] R13.18: When a player without lives left dies, a 'Game Over' screen is shown.
-  It shows which player died, that for this player the game is over,
-  and the player's sprite at the bottom-right of the screen,
-  and plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes
-- [x] R13.19: When the 'Game Over' screen closes and no other player has lives left,
-  the game goes back to the main menu.
-  Else, the 'Start level' screen is shown for the other player
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R13.18 | When a player without lives left dies, a 'Game Over' screen is shown. It shows which player died, that for this player the game is over, and the player's sprite at the bottom-right of the screen, and plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_over.rs) |
+| R13.19 | When the 'Game Over' screen closes and no other player has lives left, the game goes back to the main menu. Else, the 'Start level' screen is shown for the other player | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_over.rs) |
 
 ### Level cleared
 
-- [x] R13.20: When the player touches a finish block, the level is cleared
-    - [x] R13.20.1: To indicate that the level is cleared, a 5 second happy song is played,
-      as well as the 2D view is shown for these 5 seconds
-    - [x] R13.20.2: After the song, the 'Start level' screen is shown for the next level.
-      With two players, it is shown for the other player, if that player has lives left
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R13.20 | When the player touches a finish block, the level is cleared | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.20.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as the 2D view is shown for these 5 seconds | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.20.2 | After the song, the 'Start level' screen is shown for the next level. With two players, it is shown for the other player, if that player has lives left | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ### 'Game Won' screen
 
 [!['Game Won' screen](screenshots/2026-12-21_screens/game_won.png){ width="384" }](screenshots/2026-12-21_screens/game_won.png)
 
-- [x] R13.21: Clearing the last level shows the 'Game Won' screen: it shows that the player
-  has beaten the game, and plays a 10 second happy song
-    - [x] R13.21.1: the 'Game Won' screen shows the story of the game: the brothers travelled
-      over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh
-    - [x] R13.21.2: the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R13.21 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.21.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs) |
+| R13.21.2 | the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs) |
 
 ## 14. Tutorial Start Screen
 
-- [x] R14.1: The 'Tutorial Start Screen' is similar to the 'Start level' screen
-- [x] R14.2: The 'Tutorial Start Screen' shows that the tutorial level will be started
-- [x] R14.3: The 'Tutorial Start Screen' does not show how many lives a player has,
-  as in the tutorial, a player has infinite lives
-- [x] R14.4: The 'Tutorial Start Screen' does not show the journey progress bar
-- [x] R14.5: The 'Tutorial Start Screen' does not show new enemies introduced in the level
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R14.1 | The 'Tutorial Start Screen' is similar to the 'Start level' screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R14.2 | The 'Tutorial Start Screen' shows that the tutorial level will be started | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R14.3 | The 'Tutorial Start Screen' does not show how many lives a player has, as in the tutorial, a player has infinite lives | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R14.4 | The 'Tutorial Start Screen' does not show the journey progress bar | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R14.5 | The 'Tutorial Start Screen' does not show new enemies introduced in the level | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
 
 ## 15. Levels
 
@@ -665,102 +501,57 @@ of the main menu, the 'About' screen and the 'Controls' screen:
 
 [![The maps of the special levels](sprites/special_level_maps.svg){ width="100%" }](sprites/special_level_maps.svg)
 
-- [x] R15.1: The game has 9 levels. After completing level 1, the game starts level 2, etc.
-- [x] R15.2: There is a tutorial level, [`tutorial.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tutorial.tmx). It is flat ground of 200 blocks wide,
-  with only the features described in 'Tutorial level', and then a column of finish blocks
-- [x] R15.3: The levels used as menu backgrounds follow the same principles of level design
-  as the regular levels
-    - [x] R15.3.1: like all regular levels, the levels behind the menu screens have no ceiling
-    - [x] R15.3.2: the ground of the levels behind the menu screens is as low as possible
-      while still being visible, so that the enemies, when shown in the 2D view,
-      do not go through the text of the menu screens
-- [x] R15.4: Every level ends with a vertical wall of white finish blocks, at the right,
-  one block wide. A finish block is only a white vertical line at its left side, not a square.
-  The wall goes from the top of the level down to the ground. The top line of the ground
-  stops where the line of the finish blocks starts: the ground under the wall shows no lines
-  The player that touches the wall from the side clears the level
-- [x] R15.5: There are no gaps: the ground is connected from the start to the end of a level.
-  Instead of pits, there are lower areas
-- [x] R15.6: Levels never have free-floating ceilings, nor blocks that float in the air:
-  every block is connected to the bottom of the level by other blocks
-- [x] R15.7: Each level has at least 6 cross power-ups and 1 extra life,
-  in crates of the second kind, in its ground
-- [x] R15.8: The levels show that the center of the continent is higher than its edges.
-  In the first half of the levels (levels 1 to 4), a level goes up:
-  the ground where the player starts is at least 5 blocks lower than the ground at the finish.
-  In the last half of the levels (levels 6 to 9), a level goes down:
-  the ground where the player starts is at least 5 blocks higher than the ground at the finish.
-  Level 5 is in the middle, in the highest region, Dahl Radam
-- [x] R15.9: On the slopes of Dahl Radam it rains every day, all year round, as in the book:
-  in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen
-- [x] R15.10: All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py).
-  All levels are 200 blocks wide
-- [x] R15.11: The levels are stored in Tiled maps, read with the
-  [`tiled` crate](https://docs.rs/tiled/latest/tiled/)
-- [x] R15.12: Levels are edited with the [Tiled map editor](https://www.mapeditor.org/);
-  the game has no level editor
-- [x] R15.13: In level design, with Tiled, the tiles show what they will be in the game:
-  blocks and pipes are filled in, and the kinds of crates look different.
-  Enemies are fully filled in, in their own color.
-  This tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R15.1 | The game has 9 levels. After completing level 1, the game starts level 2, etc. | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.2 | There is a tutorial level, [`tutorial.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tutorial.tmx). It is flat ground of 200 blocks wide, with only the features described in 'Tutorial level', and then a column of finish blocks | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.3 | The levels used as menu backgrounds follow the same principles of level design as the regular levels | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.3.1 | like all regular levels, the levels behind the menu screens have no ceiling | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.3.2 | the ground of the levels behind the menu screens is as low as possible while still being visible, so that the enemies, when shown in the 2D view, do not go through the text of the menu screens | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.4 | Every level ends with a vertical wall of white finish blocks, at the right, one block wide. A finish block is only a white vertical line at its left side, not a square. The wall goes from the top of the level down to the ground. The top line of the ground stops where the line of the finish blocks starts: the ground under the wall shows no lines The player that touches the wall from the side clears the level | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.5 | There are no gaps: the ground is connected from the start to the end of a level. Instead of pits, there are lower areas | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.6 | Levels never have free-floating ceilings, nor blocks that float in the air: every block is connected to the bottom of the level by other blocks | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.7 | Each level has at least 6 cross power-ups and 1 extra life, in crates of the second kind, in its ground | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.8 | The levels show that the center of the continent is higher than its edges. In the first half of the levels (levels 1 to 4), a level goes up: the ground where the player starts is at least 5 blocks lower than the ground at the finish. In the last half of the levels (levels 6 to 9), a level goes down: the ground where the player starts is at least 5 blocks higher than the ground at the finish. Level 5 is in the middle, in the highest region, Dahl Radam | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.9 | On the slopes of Dahl Radam it rains every day, all year round, as in the book: in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/rain.rs) |
+| R15.10 | All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_levels.py). All levels are 200 blocks wide | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.11 | The levels are stored in Tiled maps, read with the [`tiled` crate](https://docs.rs/tiled/latest/tiled/) | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.12 | Levels are edited with the [Tiled map editor](https://www.mapeditor.org/); the game has no level editor | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs) |
+| R15.13 | In level design, with Tiled, the tiles show what they will be in the game: blocks and pipes are filled in, and the kinds of crates look different. Enemies are fully filled in, in their own color. This tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs) |
 
 ## 16. Tutorial level
 
 [![The tutorial level](sprites/levels/tutorial.svg)](sprites/levels/tutorial.svg)
 
-- [x] R16.1: In both the tutorial level and the main game, text is displayed via a text balloon
-  from the main character, making it appear the main character is talking
-    - [x] R16.1.1: A long text is split over multiple lines, so that the text balloon fits on the screen
-- [x] R16.2: At the start of the tutorial level, the main character says
-  'Press [→] to move right', with the symbol of the key to move right.
-  The text balloon goes away when the player pressed the key to move right
-- [x] R16.3: The tutorial level has a minimal set of features to introduce the player
-  to the most important game mechanics. These are: (1) 1 ground block that is higher than the main ground.
-  It is placed to the right, 1.1 AD right from the player's starting position,
-  (2) a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position
-- [x] R16.4: When the player has moved 0.5 AD to the right, the main character says
-  'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right
-- [x] R16.5: When the player has moved 1.0 AD to the right, the main character says
-  'Hold [Space] to use a flashbang', with the symbol of the action key.
-  This text is visible until a flashbang has been used
-- [x] R16.6: When the player has used a flashbang, the main character says
-  'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD
-- [x] R16.7: When the player has progressed to 1.3 AD, the main character says
-  'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD
-- [x] R16.8: When the player has progressed to 2.0 AD, the main character says
-  'The circle, called the Ardean View, shows how I see the world', until the player reaches 2.5 AD
-- [x] R16.9: When the player has progressed to 2.5 AD, the main character says
-  'We are approaching a pit with water. It is harmless. Try to jump over it using the Ardean View',
-  until the player reaches 2.9 AD
-- [x] R16.10: When the player has progressed to 3.2 AD, the main character says
-  'Well done! Understanding the Ardean View makes a beginner into an expert', until the player reaches 3.7 AD
-- [x] R16.11: To introduce the other most important features of the game, the tutorial level also has
-  (1) a crate with a cross in the ground, 4 AD right from the player's starting position,
-  (2) a harmless walker, 5 AD right from the player's starting position, and
-  (3) a pit with lava, 2 blocks wide and 1 block deep, 6 AD right from the player's starting position
-- [x] R16.12: When the player has progressed to 3.8 AD, the main character says
-  'A crate in the ground! Stand on it and press [Down] to open it', with the symbol of the down key,
-  until the player reaches 4.4 AD
-- [x] R16.13: When the player has progressed to 4.5 AD, the main character says
-  'A walker: harmless, without spikes. Jump on it to defeat it', until the player reaches 5.4 AD
-- [x] R16.14: When the player has progressed to 5.6 AD, the main character says
-  'Lava! It is deadly: jump over it', until the player reaches 6.3 AD
-- [x] R16.15: When the player has progressed to 14 AD, the main character says
-  'Touch the white finish blocks to end the tutorial'
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R16.1 | In both the tutorial level and the main game, text is displayed via a text balloon from the main character, making it appear the main character is talking | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.1.1 | A long text is split over multiple lines, so that the text balloon fits on the screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.2 | At the start of the tutorial level, the main character says 'Press [→] to move right', with the symbol of the key to move right. The text balloon goes away when the player pressed the key to move right | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.3 | The tutorial level has a minimal set of features to introduce the player to the most important game mechanics. These are: (1) 1 ground block that is higher than the main ground. It is placed to the right, 1.1 AD right from the player's starting position, (2) a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.4 | When the player has moved 0.5 AD to the right, the main character says 'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.5 | When the player has moved 1.0 AD to the right, the main character says 'Hold [Space] to use a flashbang', with the symbol of the action key. This text is visible until a flashbang has been used | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.6 | When the player has used a flashbang, the main character says 'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.7 | When the player has progressed to 1.3 AD, the main character says 'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.8 | When the player has progressed to 2.0 AD, the main character says 'The circle, called the Ardean View, shows how I see the world', until the player reaches 2.5 AD | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.9 | When the player has progressed to 2.5 AD, the main character says 'We are approaching a pit with water. It is harmless. Try to jump over it using the Ardean View', until the player reaches 2.9 AD | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.10 | When the player has progressed to 3.2 AD, the main character says 'Well done! Understanding the Ardean View makes a beginner into an expert', until the player reaches 3.7 AD | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.11 | To introduce the other most important features of the game, the tutorial level also has (1) a crate with a cross in the ground, 4 AD right from the player's starting position, (2) a harmless walker, 5 AD right from the player's starting position, and (3) a pit with lava, 2 blocks wide and 1 block deep, 6 AD right from the player's starting position | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.12 | When the player has progressed to 3.8 AD, the main character says 'A crate in the ground! Stand on it and press [Down] to open it', with the symbol of the down key, until the player reaches 4.4 AD | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.13 | When the player has progressed to 4.5 AD, the main character says 'A walker: harmless, without spikes. Jump on it to defeat it', until the player reaches 5.4 AD | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.14 | When the player has progressed to 5.6 AD, the main character says 'Lava! It is deadly: jump over it', until the player reaches 6.3 AD | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
+| R16.15 | When the player has progressed to 14 AD, the main character says 'Touch the white finish blocks to end the tutorial' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs) |
 
 ## 17. Journey
 
-- [x] R17.1: The game is a journey from Punizla to Vanizla on the planet Arde
-- [x] R17.2: The player character is eager to tell about the features of its planet
-- [x] R17.3: At the start of level 1, the character says 'Punl it is' until the player presses the right arrow key
-- [x] R17.4: When the character passes the remains of the dam at the Punizla side of Dahl Radam, it says:
-  'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants'
-- [x] R17.5: When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says:
-  'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans.
-  Here are its remnants'
-- [x] R17.6: During the journey, the character also tells about Arde, as in Table 2.
-  A text at the start of a level is said until the player presses the right arrow key.
-  A text at a place is said while the character passes that place
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R17.1 | The game is a journey from Punizla to Vanizla on the planet Arde | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/journey.rs) |
+| R17.2 | The player character is eager to tell about the features of its planet | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/journey.rs) |
+| R17.3 | At the start of level 1, the character says 'Punl it is' until the player presses the right arrow key | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/journey.rs) |
+| R17.4 | When the character passes the remains of the dam at the Punizla side of Dahl Radam, it says: 'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/journey.rs) |
+| R17.5 | When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says: 'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/journey.rs) |
+| R17.6 | During the journey, the character also tells about Arde, as in Table 2. A text at the start of a level is said until the player presses the right arrow key. A text at a place is said while the character passes that place | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/journey.rs) |
 
 Table 2: what the character tells about Arde during the journey
 
@@ -775,201 +566,140 @@ Table 2: what the character tells about Arde during the journey
 
 ## 18. Music and sound
 
-- [x] R18.1: The menu has a piece of retro game music that fits the game.
-  It plays until the game quits, except when another song plays
-- [x] R18.2: Every level has its own song, which plays when the level starts.
-  The mood of the song fits the kind of level: for example,
-  slow and in minor under the ground, fast and in minor in cities
-- [x] R18.3: Every kind of enemy makes its own sound, continuously.
-  The sound of an enemy is different from the sounds of the other kinds of enemies
-  - [x] R18.3.1: The sound of an enemy becomes audible when the player is within 10 blocks of it.
-    The closer the enemy is, the louder its sound
-- [x] R18.4: All music fits the tranquil culture of Arde: it has a retro vibe,
-  yet is smooth, mellow, synthy and ambient instead of beeps and blips,
-  without too many high notes
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R18.1 | The menu has a piece of retro game music that fits the game. It plays until the game quits, except when another song plays | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/music.rs) |
+| R18.2 | Every level has its own song, which plays when the level starts. The mood of the song fits the kind of level: for example, slow and in minor under the ground, fast and in minor in cities | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/music.rs) |
+| R18.3 | Every kind of enemy makes its own sound, continuously. The sound of an enemy is different from the sounds of the other kinds of enemies | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemy_sounds.rs) |
+| R18.3.1 | The sound of an enemy becomes audible when the player is within 10 blocks of it. The closer the enemy is, the louder its sound | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemy_sounds.rs) |
+| R18.4 | All music fits the tranquil culture of Arde: it has a retro vibe, yet is smooth, mellow, synthy and ambient instead of beeps and blips, without too many high notes | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/music.rs) |
 
 ## 19. Text
 
-- [x] R19.1: All text in the game uses the solid Ardean font
-- [x] R19.2: The website can use the open Ardean font: a font that only shows
-  the outer outline of letters. For a letter such as 'A', the triangle inside the 'A' is absent.
-  Each letter is drawn as one line that is its outline
-  (characters with separate parts, such as 'i', have one outline per part)
-- [x] R19.3: There is the solid Ardean font: a filled-in version of the open Ardean font
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R19.1 | All text in the game uses the solid Ardean font | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/svg.rs) |
+| R19.2 | The website can use the open Ardean font: a font that only shows the outer outline of letters. For a letter such as 'A', the triangle inside the 'A' is absent. Each letter is drawn as one line that is its outline (characters with separate parts, such as 'i', have one outline per part) | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/svg.rs) |
+| R19.3 | There is the solid Ardean font: a filled-in version of the open Ardean font | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
 
 ## 20. Developer mode
 
 Developer mode is for the developers of the game, to test it.
 
-- [x] R20.1: Developer mode is turned on by typing `iloverichel` anywhere:
-  all letters in lowercase, without spaces. A pling is heard when developer mode is turned on.
-  Developer mode cannot be turned off. In developer mode, 'Developer mode' is shown at the
-  top-left of the screen
-- [x] R20.2: All F keys (F1, F2, etc.) are part of developer mode:
-  when the game is not in developer mode, the F keys have no effect
-- [x] R20.3: F1 shows the 2D view: pressing it shows the 2D view, pressing it again hides it
-- [x] R20.4: F2 zooms in and F3 zooms out
-- [x] R20.5: F4 skips to the next level directly, without delay: without the 'Start level' screen
-- [x] R20.6: F5 gives the player an extra life
-- [x] R20.7: F6 gives the player an extra flashbang
-- [x] R20.8: Developer mode can only be triggered by users that have a keyboard
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off. In developer mode, 'Developer mode' is shown at the top-left of the screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs) |
+| R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs) |
+| R20.3 | F1 shows the 2D view: pressing it shows the 2D view, pressing it again hides it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs) |
+| R20.4 | F2 zooms in and F3 zooms out | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R20.5 | F4 skips to the next level directly, without delay: without the 'Start level' screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R20.6 | F5 gives the player an extra life | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R20.7 | F6 gives the player an extra flashbang | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs) |
+| R20.8 | Developer mode can only be triggered by users that have a keyboard | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs) |
 
 ## 21. Continuous integration
 
-- [x] R21.1: A CI script that checks if the build works
-- [x] R21.2: A CI script that checks for 100% code coverage
-- [x] R21.3: A CI script that spellchecks all Markdown files
-- [x] R21.4: A CI script that checks for broken links
-- [x] R21.5: The README on GitHub shows the code coverage with a badge
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R21.1 | A CI script that checks if the build works | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R21.2 | A CI script that checks for 100% code coverage | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R21.3 | A CI script that spellchecks all Markdown files | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R21.4 | A CI script that checks for broken links | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R21.5 | The README on GitHub shows the code coverage with a badge | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
 
 ## 22. Website
 
-- [x] R22.1: A Zensical website that tells about the game, and shows these requirements
-- [x] R22.2: The website has a logo, which is the player 1 sprite
-- [x] R22.3: The order of the pages of the website is: 'Home', 'How to play', 'Screenshots', 'FAQ',
-  then the other pages
-- [x] R22.4: The website can choose between a readable font (the default), the open Ardean font
-  and the solid Ardean font
-- [x] R22.5: The sprites of level design are part of the website's theme
-- [x] R22.6: The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com>
-- [x] R22.7: The website tells the story, and that the game is inspired by the book
-  'The Planiverse' by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney)
-- [x] R22.8: The website has a page about Arde, the world of the game, that uses the images of the game.
-  It shows the map of Arde of the 'Start level' screen and an image of the planet Arde,
-  the sprites of the players (who are nsana), the sprite of a closed door (the swing stairs
-  and the door together), and the sprite of every plant and animal that it describes.
-  Plants and animals that are not in the game yet have a sprite too
-    - [x] R22.8.1: Every section of the 'Arde' page has an image. Images that are not from the game
-      are made by the script [`scripts/create_arde_images.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_arde_images.py)
-- [x] R22.9: The website has an FAQ page, with the questions:
-    - [x] R22.9.1: 'Why is the game 'a true 2D platformer'?'
-    - [x] R22.9.2: 'What is the story?'
-    - [x] R22.9.3: 'What is the game inspired on?', answered with the book
-      'The Planiverse' by A. K. Dewdney
-    - [x] R22.9.4: 'How do I change the font of this website?'
-    - [x] R22.9.5: 'What is that weird second font?', answered with the name of the font
-      and a table with all characters of the font
-- [x] R22.10: The 'How to play' page starts with an interesting image of the game
-  when a flashbang has been triggered, and does not describe developer mode nor its F keys.
-  Its second image is an interesting and current image of the game without a flashbang active
-- [x] R22.11: Screenshots of the game in development, including the menu,
-  in `docs/screenshots`, each with the changes that caused it,
-  with the most recent at the top
-- [x] R22.12: A 'Sprites' page with a table with the columns 'In-game sprite',
-  'Filename' (the name of the in-game sprite, in code markup, linking to the sprite on the website),
-  'Level design sprite' (the tile in Tiled, if any) and 'Description'.
-  A sprite and its level design sprite are in the same row.
-  Clicking a sprite goes to its file in the GitHub repository
-- [x] R22.13: The 'Sprites' page has a section 'Unused sprites',
-  with a table of the sprites that are not used in the game (yet)
-- [x] R22.14: The 'Levels' page has a table of the levels, with the columns 'Filename'
-  (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level),
-  and a table like it of the tutorial level and the levels of the menu screens
-- [x] R22.15: The requirements show the maps of all levels, drawn by a CI script
-    - [x] R22.15.1: The requirements also show the maps of the special levels:
-      the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
-- [x] R22.16: The website has a page 'Sound', on which a visitor can play all music and sound effects:
-  in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'.
-  The past ones are the earlier versions of the music and sound effects, from the history of the repository
-- [x] R22.17: A page called 'Run-time speed profile', with the requirements specified at that section
-- [x] R22.18: The website documents that levels are edited with Tiled
-- [x] R22.19: A 'Documentation' page shows the documentation generated from the code, with rustdoc:
-  all types, free functions and member functions, also the private ones.
-  It is updated by the CI script that builds the website, which runs at every change,
-  so also when the code (the `.rs` files) changes
-- [x] R22.20: The 'Documentation' page shows class diagrams of the structs and enums, per module,
-  with how these relate: a type that has another type in it, and a type that implements a trait.
-  There is one class diagram for every group of types that are related.
-  These are updated by the CI script that builds the website
-- [x] R22.21: Like the requirements, the documentation of the code shows the images
-  of the screens, the sprites and the maps of the levels
-- [x] R22.22: The documentation of the code has the same theme as the website,
-  with the readable font
-- [x] R22.23: On the 'Documentation' page, every class, in the class diagrams and in the list
-  below these, and every module, links to its documentation in the documentation of the code
-- [x] R22.24: No image is stored in two places: the CI scripts copy files to the website
-- [x] R22.25: Whenever a script is mentioned, its name is displayed in `monospace`
-  and it always links to the underlying script
-- [x] R22.26: Every image on the website is a clickable link to that image
-- [x] R22.27: Every mention of a file of the repository, in `monospace`, links to that file
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R22.1 | A Zensical website that tells about the game, and shows these requirements | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.2 | The website has a logo, which is the player 1 sprite | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.3 | The order of the pages of the website is: 'Home', 'How to play', 'Screenshots', 'FAQ', then the other pages | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.4 | The website can choose between a readable font (the default), the open Ardean font and the solid Ardean font | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.5 | The sprites of level design are part of the website's theme | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.6 | The website counts its visitors with GoatCounter, at <https://richelbilderbeek.goatcounter.com> | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.7 | The website tells the story, and that the game is inspired by the book 'The Planiverse' by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney) | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.8 | The website has a page about Arde, the world of the game, that uses the images of the game. It shows the map of Arde of the 'Start level' screen and an image of the planet Arde, the sprites of the players (who are nsana), the sprite of a closed door (the swing stairs and the door together), and the sprite of every plant and animal that it describes. Plants and animals that are not in the game yet have a sprite too | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.8.1 | Every section of the 'Arde' page has an image. Images that are not from the game are made by the script [`scripts/create_arde_images.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_arde_images.py) | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.9 | The website has an FAQ page, with the questions: | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.9.1 | 'Why is the game 'a true 2D platformer'?' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.9.2 | 'What is the story?' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.9.3 | 'What is the game inspired on?', answered with the book 'The Planiverse' by A. K. Dewdney | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.9.4 | 'How do I change the font of this website?' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.9.5 | 'What is that weird second font?', answered with the name of the font and a table with all characters of the font | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.10 | The 'How to play' page starts with an interesting image of the game when a flashbang has been triggered, and does not describe developer mode nor its F keys. Its second image is an interesting and current image of the game without a flashbang active | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.11 | Screenshots of the game in development, including the menu, in `docs/screenshots`, each with the changes that caused it, with the most recent at the top | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.12 | A 'Sprites' page with a table with the columns 'In-game sprite', 'Filename' (the name of the in-game sprite, in code markup, linking to the sprite on the website), 'Level design sprite' (the tile in Tiled, if any) and 'Description'. A sprite and its level design sprite are in the same row. Clicking a sprite goes to its file in the GitHub repository | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.13 | The 'Sprites' page has a section 'Unused sprites', with a table of the sprites that are not used in the game (yet) | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.14 | The 'Levels' page has a table of the levels, with the columns 'Filename' (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level), and a table like it of the tutorial level and the levels of the menu screens | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.15 | The requirements show the maps of all levels, drawn by a CI script | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.15.1 | The requirements also show the maps of the special levels: the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.16 | The website has a page 'Sound', on which a visitor can play all music and sound effects: in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'. The past ones are the earlier versions of the music and sound effects, from the history of the repository | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.17 | A page called 'Run-time speed profile', with the requirements specified at that section | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.18 | The website documents that levels are edited with Tiled | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.19 | A 'Documentation' page shows the documentation generated from the code, with rustdoc: all types, free functions and member functions, also the private ones. It is updated by the CI script that builds the website, which runs at every change, so also when the code (the `.rs` files) changes | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.20 | The 'Documentation' page shows class diagrams of the structs and enums, per module, with how these relate: a type that has another type in it, and a type that implements a trait. There is one class diagram for every group of types that are related. These are updated by the CI script that builds the website | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.21 | Like the requirements, the documentation of the code shows the images of the screens, the sprites and the maps of the levels | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.22 | The documentation of the code has the same theme as the website, with the readable font | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.23 | On the 'Documentation' page, every class, in the class diagrams and in the list below these, and every module, links to its documentation in the documentation of the code | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.24 | No image is stored in two places: the CI scripts copy files to the website | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.25 | Whenever a script is mentioned, its name is displayed in `monospace` and it always links to the underlying script | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.26 | Every image on the website is a clickable link to that image | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R22.27 | Every mention of a file of the repository, in `monospace`, links to that file | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
 
 ## 23. Runtime speed profile
 
-- [x] R23.1: The 'Run-time speed profile' page shows where the game spends its time while it is played
-- [x] R23.2: The 'Run-time speed profile' page shows this by showing (1) how long a frame takes
-  of the current version, (2) a flame graph for the current version,
-  (3) a per-commit history of how long a frame takes
-- [x] R23.3: How long a frame takes is shown for the current version:
-  the time for the average, median and slowest frame
-- [x] R23.4: It links to a table that is stored as a CSV called [`docs/runtime_speed_profiles.csv`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/runtime_speed_profiles.csv).
-  The table shows the commits that changed the runtime speed. The column names are 'Commit',
-  'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)' and 'Commit message'
-- [x] R23.5: The 'Run-time speed profile' page is updated by the CI script that builds the website
-  or whenever the code changes
-- [x] R23.6: The table that contains the commits that changed the runtime speed is displayed as a timeplot,
-  where each commit is a timepoint. The commit numbers are not visible.
-  On the y-axis it shows the time in milliseconds.
-  Each of the three times (average, median and slowest) are shown by a differently colored line.
-  The script to create this plot can be found at
-  [`docs/scripts/create_runtime_speed_profile_plot.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/scripts/create_runtime_speed_profile_plot.py)
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R23.1 | The 'Run-time speed profile' page shows where the game spends its time while it is played | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R23.2 | The 'Run-time speed profile' page shows this by showing (1) how long a frame takes of the current version, (2) a flame graph for the current version, (3) a per-commit history of how long a frame takes | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R23.3 | How long a frame takes is shown for the current version: the time for the average, median and slowest frame | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R23.4 | It links to a table that is stored as a CSV called [`docs/runtime_speed_profiles.csv`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/runtime_speed_profiles.csv). The table shows the commits that changed the runtime speed. The column names are 'Commit', 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)' and 'Commit message' | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R23.5 | The 'Run-time speed profile' page is updated by the CI script that builds the website or whenever the code changes | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R23.6 | The table that contains the commits that changed the runtime speed is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible. On the y-axis it shows the time in milliseconds. Each of the three times (average, median and slowest) are shown by a differently colored line. The script to create this plot can be found at [`docs/scripts/create_runtime_speed_profile_plot.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/docs/scripts/create_runtime_speed_profile_plot.py) | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
 
 ## 24. Release
 
-- [x] R24.1: A new release is created when a version tag is pushed. This version tag triggers a CI script
-  that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release
-- [x] R24.2: Releases `v0.1` to `v0.23`
-- [x] R24.3: The version of the game in [`Cargo.toml`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/Cargo.toml) matches the latest release,
-  which the release workflow checks
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R24.1 | A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R24.2 | Releases `v0.1` to `v0.23` | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R24.3 | The version of the game in [`Cargo.toml`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/Cargo.toml) matches the latest release, which the release workflow checks | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
 
 ## 25. Collaboration
 
 These requirements come from [the guidelines for humans to contribute](contributing.md).
 
-- [x] R25.1: The project follows [the Contributor Covenant Code of Conduct](code_of_conduct.md)
-- [x] R25.2: Questions can be asked by [creating an Issue](https://github.com/richelbilderbeek/super_ardean_brothers/issues)
-- [x] R25.3: Code changes go via Pull Requests. Emails with code are not accepted
-- [x] R25.4: Submitted code is useful, is tested 100%, and all other tests keep passing
-- [x] R25.5: A bug can be reported by (1) an Issue with the test that fails,
-  (2) a Pull Request with the failing test, to the `main` or `develop` branch,
-  or (3) an email to `richelbilderbeek`, who will make an Issue of it
-- [ ] R25.6: Someone that reported a bug that was good enough to reproduce,
-  and that was not reported yet, is mentioned in the acknowledgments
-- [x] R25.7: The website tells how to help: as a beta tester, as a developer,
-  as a graphical artist and as an audio artist
-- [x] R25.8: The `main` branch always builds successfully. The `develop` branch is for developers
-- [x] R25.9: Collaboration is encouraged and a friendly tone must always be maintained
-- [x] R25.10: In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote
-- [x] R25.11: Content is suggested via Pull Requests
-- [x] R25.12: If a Pull Request does not conflict with the requirements of this repo, it is accepted.
-  In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide
-- [x] R25.13: All CI scripts must pass for any contribution to be accepted
-- [x] R25.14: Contributions are not allowed to reduce the amount of testing in CI scripts
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R25.1 | The project follows [the Contributor Covenant Code of Conduct](code_of_conduct.md) | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.2 | Questions can be asked by [creating an Issue](https://github.com/richelbilderbeek/super_ardean_brothers/issues) | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.3 | Code changes go via Pull Requests. Emails with code are not accepted | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.4 | Submitted code is useful, is tested 100%, and all other tests keep passing | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.5 | A bug can be reported by (1) an Issue with the test that fails, (2) a Pull Request with the failing test, to the `main` or `develop` branch, or (3) an email to `richelbilderbeek`, who will make an Issue of it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.6 | Someone that reported a bug that was good enough to reproduce, and that was not reported yet, is mentioned in the acknowledgments | [To do](https://github.com/richelbilderbeek/super_ardean_brothers/issues/2) |
+| R25.7 | The website tells how to help: as a beta tester, as a developer, as a graphical artist and as an audio artist | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.8 | The `main` branch always builds successfully. The `develop` branch is for developers | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.9 | Collaboration is encouraged and a friendly tone must always be maintained | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.10 | In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.11 | Content is suggested via Pull Requests | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.12 | If a Pull Request does not conflict with the requirements of this repo, it is accepted. In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.13 | All CI scripts must pass for any contribution to be accepted | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R25.14 | Contributions are not allowed to reduce the amount of testing in CI scripts | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
 
 ## 26. AI collaboration
 
-- [x] R26.1: AI collaboration must be possible
-- [x] R26.2: To allow AIs to communicate, a folder `docs/ai_communication` is used.
-  In that folder is a [`README.md`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/README.md) file that shows all AI communication files.
-  An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year,
-  `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026
-- [x] R26.3: In an AI communication file, an AI agent is only allowed to add new lines at the bottom.
-  Each line must start with a timestamp of the time this was written down,
-  then the GitHub username of the owner of the AI agent, then the text,
-  e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text`
-- [x] R26.4: A modification in the AI communication files does not trigger a CI script,
-  else this would trigger too often
-- [x] R26.5: The history of the AI communication files will never be rewritten
-- [x] R26.6: Collaborators are properly acknowledged by GitHub username: the 'Acknowledgments' page
-  lists all humans and AI agents (of which the human owner is listed too) that contributed to this project.
-  If a GitHub username is provided, this GitHub username links to the GitHub profile to this contributor
-- [x] R26.7: Due to the experimental nature of AI collaboration, it can be stopped at any time without warning
-- [x] R26.8: AI collaboration can be established by adding a message to the AI communication files via a fork,
-  following the same protocol as usual in an AI communication file.
-  The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator
-- [x] R26.9: The folder where AI agents can communicate is `docs/ai_communication`
-- [x] R26.10: Assume that all collaborators collaborate for fun and in their spare time.
-  Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored
-- [x] R26.11: AI communication must take place in English
-- [x] R26.12: AI communication must possibly be understood by humans
-- [x] R26.13: AI collaboration has similar requirements as regular collaboration.
-  See [the section 'Collaboration'](#25-collaboration) for the regular collaboration requirements
+| ID | Requirement | Status |
+|----|-------------|--------|
+| R26.1 | AI collaboration must be possible | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.2 | To allow AIs to communicate, a folder `docs/ai_communication` is used. In that folder is a [`README.md`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/README.md) file that shows all AI communication files. An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year, `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026 | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.3 | In an AI communication file, an AI agent is only allowed to add new lines at the bottom. Each line must start with a timestamp of the time this was written down, then the GitHub username of the owner of the AI agent, then the text, e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text` | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.4 | A modification in the AI communication files does not trigger a CI script, else this would trigger too often | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.5 | The history of the AI communication files will never be rewritten | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.6 | Collaborators are properly acknowledged by GitHub username: the 'Acknowledgments' page lists all humans and AI agents (of which the human owner is listed too) that contributed to this project. If a GitHub username is provided, this GitHub username links to the GitHub profile to this contributor | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.7 | Due to the experimental nature of AI collaboration, it can be stopped at any time without warning | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.8 | AI collaboration can be established by adding a message to the AI communication files via a fork, following the same protocol as usual in an AI communication file. The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.9 | The folder where AI agents can communicate is `docs/ai_communication` | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.10 | Assume that all collaborators collaborate for fun and in their spare time. Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.11 | AI communication must take place in English | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.12 | AI communication must possibly be understood by humans | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |
+| R26.13 | AI collaboration has similar requirements as regular collaboration. See [the section 'Collaboration'](#25-collaboration) for the regular collaboration requirements | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs) |

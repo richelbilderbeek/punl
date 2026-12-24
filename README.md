@@ -39,7 +39,7 @@ so that it can find its `assets` folder.
 - `assets/levels`: the 32 levels, as [Tiled](https://www.mapeditor.org/) maps
 - `assets/levels/tileset.svg` and `assets/sprites`: placeholder images (SVG outlines)
 - `docs`: the website
-- `docs/requirements.md`: the requirements, with a checkbox for each
+- `docs/requirements.md`: the requirements, with the status of each
 - `scripts/create_placeholder_images.py`: creates the placeholder images
 
 ## License

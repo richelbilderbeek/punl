@@ -8,16 +8,24 @@
 #[must_use]
 pub fn requirements(text: &str) -> Vec<(String, bool)> {
     text.lines()
-        .filter_map(|line| {
-            let line = line.trim_start();
-            let done = line.starts_with("- [x] R");
-            if !done && !line.starts_with("- [ ] R") {
-                return None;
-            }
-            let number = line[6..].split(':').next()?;
-            Some((number.to_string(), done))
-        })
+        .filter_map(requirement_row)
+        .map(|(number, _, status)| (number.to_string(), status.starts_with("[Done](")))
         .collect()
+}
+
+/// The number, text and status of the requirement in a row of a table of requirements,
+/// such as `| R1.2 | Each requirement has a number | [Done](...) |`
+#[must_use]
+pub fn requirement_row(line: &str) -> Option<(&str, &str, &str)> {
+    let cells: Vec<&str> = line
+        .strip_prefix("| R")?
+        .strip_suffix(" |")?
+        .split(" | ")
+        .collect();
+    let [number, text, status] = cells[..] else {
+        return None;
+    };
+    Some((&line[2..3 + number.len()], text, status))
 }
 
 /// The numbers of the requirements that a source file tests, one for every test
@@ -58,7 +66,10 @@ mod tests {
     #[test]
     fn requirements_are_read_with_their_numbers() {
         assert_eq!(
-            requirements("# Title\n- [x] R1.1: Done\n    - [ ] R1.1.1: Not done\ntext"),
+            requirements(
+                "# Title\n| ID | Requirement | Status |\n|----|----|----|\n\
+                 | R1.1 | Done | [Done](a) |\n| R1.1.1 | Not done | [To do](b) |\ntext"
+            ),
             vec![("R1.1".to_string(), true), ("R1.1.1".to_string(), false)]
         );
         assert_eq!(
@@ -113,17 +124,10 @@ mod tests {
                 numbers.clear();
                 continue;
             }
-            let trimmed = line.trim_start();
-            let Some(rest) = trimmed
-                .strip_prefix("- [x] R")
-                .or_else(|| trimmed.strip_prefix("- [ ] R"))
-            else {
+            let Some((number, _, _)) = requirement_row(line) else {
                 continue;
             };
-            let parts: Vec<usize> = rest
-                .split(':')
-                .next()
-                .unwrap()
+            let parts: Vec<usize> = number[1..]
                 .split('.')
                 .map(|part| part.parse().unwrap())
                 .collect();
@@ -168,21 +172,52 @@ mod tests {
         assert!(read("docs/development.md").contains("test-driven development"));
     }
 
-    /// Tests R1.1: All requirements are kept in `docs/requirements.md`, with a checkbox in front of each requirement.
-    /// The checkbox is checked when the requirement is fulfilled and empty when it is not yet fulfilled
+    /// Tests R1.1: All requirements are kept in `docs/requirements.md`, in a table for each section,
+    /// with the columns 'ID' (such as `R1.1`), 'Requirement' (its text) and 'Status'.
+    /// The status is 'Done' or 'To do'. 'Done' links to a proof that it is done:
+    /// a test in the code, a screenshot or a GitHub issue that has been closed with success.
+    /// 'To do' always links to a GitHub issue
     #[test]
-    fn every_requirement_has_a_checkbox() {
+    fn every_requirement_is_a_row_with_its_status() {
         let text = read("docs/requirements.md");
-        for line in text
-            .lines()
-            .filter(|line| line.trim_start().starts_with("- "))
-        {
-            assert!(
-                line.trim_start().starts_with("- [x] R")
-                    || line.trim_start().starts_with("- [ ] R"),
-                "{line}"
-            );
+        assert!(text.contains("| ID | Requirement | Status |"));
+        let code = "https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/";
+        let issues = "https://github.com/richelbilderbeek/super_ardean_brothers/issues/";
+        let mut rows = 0;
+        for line in text.lines() {
+            assert!(!line.trim_start().starts_with("- ["), "{line}");
+            let Some((number, _, status)) = requirement_row(line) else {
+                continue;
+            };
+            rows += 1;
+            if let Some(link) = status
+                .strip_prefix("[Done](")
+                .and_then(|rest| rest.strip_suffix(')'))
+            {
+                if let Some(file) = link.strip_prefix(code) {
+                    // A test in the code
+                    assert!(
+                        read(file).contains(&format!("/// Tests {number}:")),
+                        "{number} is not tested in {file}"
+                    );
+                } else {
+                    assert!(
+                        link.starts_with(issues)
+                            || std::path::Path::new(link)
+                                .extension()
+                                .is_some_and(|extension| extension.eq_ignore_ascii_case("png")),
+                        "{number}: {link}"
+                    );
+                }
+            } else {
+                let link = status
+                    .strip_prefix("[To do](")
+                    .and_then(|rest| rest.strip_suffix(')'))
+                    .unwrap_or_else(|| panic!("{number}: {status}"));
+                assert!(link.starts_with(issues), "{number}: {link}");
+            }
         }
+        assert!(rows > 300);
     }
 
     /// Tests R2.3: The website properly attributes the book as its source of inspiration
@@ -1159,7 +1194,9 @@ mod tests {
     fn the_game_can_be_played_on_a_desktop_and_a_tablet() {
         // On a desktop with the keyboard, on a tablet with the control keys on the screen
         assert!(read("src/game.rs").contains("fn press_control_keys("));
-        assert!(read("docs/requirements.md").contains("R5.5: The controls provide for the game"));
+        assert!(
+            read("docs/requirements.md").contains("| R5.5 | The controls provide for the game")
+        );
     }
 
     /// Tests R23.1: The 'Run-time speed profile' page shows where the game spends its time while it is played
