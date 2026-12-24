@@ -3086,6 +3086,64 @@ mod tests {
         app.world().get_resource::<LevelCleared>().is_some()
     }
 
+    fn run_time(app: &App) -> crate::run_time::RunTime {
+        *app.world().resource::<crate::run_time::RunTime>()
+    }
+
+    /// Tests R4.3: The game tracks how much time is spent in a run. Only time in the levels is counted,
+    /// i.e. from the moment a first key is pressed to the moment the last key is pressed to touch
+    /// the finish line
+    #[test]
+    fn the_time_in_a_run_is_tracked() {
+        let mut app = play(&level_with_finish());
+        // No key pressed yet: the time does not count
+        for _ in 0..10 {
+            app.update();
+        }
+        assert!(run_time(&app).level.abs() < f32::EPSILON);
+        // From the first key on, it counts, until the finish line is touched
+        walk(&mut app, KeyCode::ArrowRight, 30);
+        assert!(cleared(&app));
+        let time = run_time(&app);
+        assert!(time.last_level > 0.0);
+        assert!((time.total - time.last_level).abs() < 0.001);
+        // While the happy song plays, no time is counted
+        for _ in 0..10 {
+            app.update();
+        }
+        assert!((run_time(&app).total - time.total).abs() < 0.001);
+        // A new run starts at the main menu
+        go_to(&mut app, AppState::Menu);
+        assert!(run_time(&app).total.abs() < f32::EPSILON);
+    }
+
+    /// Tests R13.21.3: When the level is cleared, both the time spent in the level is shown,
+    /// as well as the total time in the run
+    #[test]
+    fn clearing_a_level_shows_the_times() {
+        let mut app = play(&level_with_finish());
+        assert_eq!(count::<crate::run_time::RunTimeText>(&mut app), 0);
+        walk(&mut app, KeyCode::ArrowRight, 30);
+        app.update();
+        let text = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, With<crate::run_time::RunTimeText>>()
+            .single(app.world())
+            .unwrap()
+            .0
+            .clone();
+        let time = run_time(&app);
+        assert!(
+            text.contains(&crate::run_time::format_time(time.last_level)),
+            "{text}"
+        );
+        assert!(
+            text.contains(&crate::run_time::format_time(time.total)),
+            "{text}"
+        );
+        assert!(text.contains("Level") && text.contains("Total"), "{text}");
+    }
+
     /// Tests R13.21: When the player touches a finish block, the level is cleared
     #[test]
     fn standing_on_a_finish_block_clears_the_level() {

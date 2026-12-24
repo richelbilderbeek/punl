@@ -310,4 +310,17 @@ mod tests {
             matches!(node.top, Val::Px(top) if top + DEVELOPER_TEXT_SIZE <= crate::game::HUD_TOP)
         );
     }
+
+    /// Tests R20.9: Developer mode is disabled whenever the user starts a game in Expert mode
+    #[test]
+    fn developer_mode_is_disabled_in_expert_mode() {
+        let mut app = test_app();
+        // In Beginner mode, developer mode stays
+        go_to(&mut app, AppState::LevelStart);
+        assert!(app.world().resource::<DeveloperMode>().0);
+        go_to(&mut app, AppState::Menu);
+        app.insert_resource(crate::flashbang::GameMode::Expert);
+        go_to(&mut app, AppState::LevelStart);
+        assert!(!app.world().resource::<DeveloperMode>().0);
+    }
 }

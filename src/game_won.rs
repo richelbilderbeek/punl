@@ -121,4 +121,36 @@ mod tests {
         assert_eq!(state(&app), AppState::Menu);
         assert_eq!(count::<GameWonText>(&mut app), 0);
     }
+
+    fn game_won_texts(app: &mut App) -> String {
+        app.world_mut()
+            .query::<&OutlinedText>()
+            .iter(app.world())
+            .map(|text| text.0.clone())
+            .collect::<Vec<String>>()
+            .join("\n")
+    }
+
+    /// Tests R13.22.3: the 'Game Won' screen displays the total time in the run
+    #[test]
+    fn game_won_screen_shows_the_total_time() {
+        let mut app = test_app();
+        app.world_mut()
+            .resource_mut::<crate::run_time::RunTime>()
+            .total = 83.5;
+        go_to(&mut app, AppState::GameWon);
+        assert!(game_won_texts(&mut app).contains("1:23.5"));
+    }
+
+    /// Tests R13.22.4: the 'Game Won' screen displays the game mode, i.e. 'Beginner' or 'Expert'
+    #[test]
+    fn game_won_screen_shows_the_game_mode() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::GameWon);
+        assert!(game_won_texts(&mut app).contains("Beginner"));
+        go_to(&mut app, AppState::Menu);
+        app.insert_resource(crate::flashbang::GameMode::Expert);
+        go_to(&mut app, AppState::GameWon);
+        assert!(game_won_texts(&mut app).contains("Expert"));
+    }
 }

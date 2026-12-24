@@ -57,6 +57,7 @@ General requirements for the game.
 |----|-------------|--------|-------|
 | R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L308) |
 | R4.2 | The game has three types of game: 'Tutorial', '1 player' and '2 players' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1265) |
+| R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/14) |
 
 ## 5. Controls
 
@@ -471,6 +472,7 @@ The screen while playing: the player in the Ardean View.
 | R13.21 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3089) |
 | R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as the 2D view is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3141) |
 | R13.21.2 | After the song, the 'Start level' screen is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3156) |
+| R13.21.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/14) |
 
 ### 'Game Won' screen
 
@@ -481,6 +483,8 @@ The screen while playing: the player in the Ardean View.
 | R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3202) |
 | R13.22.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L92) |
 | R13.22.2 | the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L103) |
+| R13.22.3 | the 'Game Won' screen displays the total time in the run | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/14) |
+| R13.22.4 | the 'Game Won' screen displays the game mode, i.e. 'Beginner' or 'Expert' | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/14) |
 
 ## 14. Tutorial Start Screen
 
@@ -598,6 +602,7 @@ Developer mode is for the developers of the game, to test it.
 | R20.6 | F5 gives the player an extra life | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3103) |
 | R20.7 | F6 gives the player an extra flashbang | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L510) |
 | R20.8 | Developer mode can only be triggered by users that have a keyboard | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L275) |
+| R20.9 | Developer mode is disabled whenever the user starts a game in Expert mode | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/15) |
 
 ## 21. Continuous integration
 
