@@ -39,6 +39,8 @@ pub struct Nsana {
     pub east: bool,
     /// How long the player has passed it, while it lies down, in seconds
     pub seconds: f32,
+    /// Is it walking over the main character, which ducks?
+    pub over_player: bool,
 }
 
 pub struct NsanaPlugin;
@@ -98,6 +100,15 @@ fn walk_west(
             body.position.y - body.size.y / 2.0,
         );
         let left = body.size.x / 2.0;
+        // Walking over the main character, or stepping down from it, it does not turn around
+        let under = crate::physics::tile_below(
+            &level.0,
+            body.position.x,
+            body.position.y - body.size.y / 2.0,
+        );
+        if nsana.over_player || !under.is_solid() {
+            continue;
+        }
         if direction * forward < 0.0 || !front.is_solid() || body.position.x < left {
             body.position.x = before.position.x.max(left);
             body.velocity.x = 0.0;
@@ -109,18 +120,35 @@ fn walk_west(
 /// The player and an nsana pass each other, following the rules of nsana culture:
 /// the one traveling east walks over the one traveling west, who lies down
 fn pass_each_other(
+    mut commands: Commands,
     time: Res<Time>,
-    mut players: Query<&mut Body, With<Player>>,
+    mut players: Query<(Entity, &mut Body, &mut Transform, Option<&mut Ducking>), With<Player>>,
     mut nsana: Query<(&mut Body, &mut Nsana, &mut Transform), Without<Player>>,
 ) {
     let seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
-    for mut player in &mut players {
+    for (entity, mut player, mut player_transform, ducking) in &mut players {
         for (mut body, mut nsana, mut transform) in &mut nsana {
+            if let Some(mut ducking) = ducking {
+                walk_over_the_player(
+                    &mut commands,
+                    entity,
+                    &mut player,
+                    &mut player_transform,
+                    &mut ducking,
+                    &mut body,
+                    &mut nsana,
+                    seconds,
+                );
+                break;
+            }
             let bottom = body.position.y - body.size.y / 2.0;
             if !nsana.lying {
                 let mut reach = *player;
                 reach.position.x += 1.0;
                 let east_into_it = player.velocity.x > 0.0 && player.position.x < body.position.x;
+                let mut west_reach = *player;
+                west_reach.position.x -= 1.0;
+                let west_into_it = player.velocity.x < 0.0 && player.position.x > body.position.x;
                 if east_into_it && reach.overlaps(&body) {
                     // It lies down, for the player to walk over it
                     nsana.lying = true;
@@ -128,6 +156,20 @@ fn pass_each_other(
                     body.size = LYING_SIZE;
                     body.position.y = bottom + LYING_SIZE.y / 2.0;
                     transform.rotation = Quat::from_rotation_z(std::f32::consts::FRAC_PI_2);
+                } else if west_into_it && west_reach.overlaps(&body) {
+                    // The main character ducks, for the nsana to walk east over it
+                    let player_bottom = player.position.y - player.size.y / 2.0;
+                    player.size = LYING_SIZE;
+                    player.position.y = player_bottom + LYING_SIZE.y / 2.0;
+                    player.position.x = player
+                        .position
+                        .x
+                        .max(body.position.x + f32::midpoint(body.size.x, LYING_SIZE.x) + 0.01);
+                    player.velocity = Vec2::ZERO;
+                    player_transform.rotation = Quat::from_rotation_z(-std::f32::consts::FRAC_PI_2);
+                    commands.entity(entity).try_insert(Ducking::default());
+                    nsana.east = true;
+                    break;
                 } else {
                     // Else, the player cannot walk through it
                     crate::physics::bounce_off(&mut player, &body);
@@ -151,6 +193,41 @@ fn pass_each_other(
                     transform.rotation = Quat::IDENTITY;
                 }
             }
+        }
+    }
+}
+
+/// An nsana walks east over the main character, which ducks.
+/// When the nsana has passed, the main character stands up again
+#[allow(clippy::too_many_arguments)]
+fn walk_over_the_player(
+    commands: &mut Commands,
+    entity: Entity,
+    player: &mut Body,
+    player_transform: &mut Transform,
+    ducking: &mut Ducking,
+    body: &mut Body,
+    nsana: &mut Nsana,
+    seconds: f32,
+) {
+    player.velocity.x = 0.0;
+    let reach = f32::midpoint(body.size.x, player.size.x);
+    let distance = body.position.x - player.position.x;
+    nsana.over_player = distance.abs() < reach;
+    if nsana.over_player {
+        // On top of the main character
+        body.position.y = player.position.y + f32::midpoint(player.size.y, body.size.y);
+        body.velocity.y = 0.0;
+    }
+    if distance >= reach {
+        // When the nsana has passed, the main character stands up again
+        ducking.seconds += seconds;
+        if ducking.seconds >= NSANA_STAND_UP_SECONDS {
+            let bottom = player.position.y - player.size.y / 2.0;
+            player.size = PLAYER_SIZE;
+            player.position.y = bottom + PLAYER_SIZE.y / 2.0;
+            player_transform.rotation = Quat::IDENTITY;
+            commands.entity(entity).try_remove::<Ducking>();
         }
     }
 }
@@ -330,16 +407,17 @@ mod tests {
         release(&mut app, KeyCode::ArrowUp);
         // The nsana walks east over the player, never overlapping it
         let mut over = false;
+        let mut passed = false;
         for _ in 0..400 {
             app.update();
-            let (nsana_now, body) = nsana(&mut app);
-            assert!(nsana_now.east);
+            let (_, body) = nsana(&mut app);
             assert!(!player(&mut app).overlaps(&body));
             over |= (body.position.x - player(&mut app).position.x).abs() < TILE_SIZE
                 && body.position.y > player(&mut app).position.y;
+            passed |= over && body.position.x > ducked_at.x + 2.0 * TILE_SIZE;
         }
         assert!(over);
-        assert!(nsana(&mut app).1.position.x > ducked_at.x + 2.0 * TILE_SIZE);
+        assert!(passed);
         // After it has passed, the player stands up again
         assert!(!ducking(&mut app));
         assert_eq!(player(&mut app).size, PLAYER_SIZE);

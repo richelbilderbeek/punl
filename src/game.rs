@@ -831,10 +831,20 @@ pub fn read_controls(keys: &ButtonInput<KeyCode>, bindings: &KeyBindings) -> Con
 fn player_controls(
     keys: Res<ButtonInput<KeyCode>>,
     bindings: Res<KeyBindings>,
-    mut players: Query<(&mut Body, &Player, Has<crate::tahti_neml::Poisoned>)>,
+    mut players: Query<(
+        &mut Body,
+        &Player,
+        Has<crate::tahti_neml::Poisoned>,
+        Has<crate::nsana::Ducking>,
+    )>,
 ) {
     let controls = read_controls(&keys, &bindings);
-    for (mut body, player, poisoned) in &mut players {
+    for (mut body, player, poisoned, ducking) in &mut players {
+        // A main character that ducks can only wait, or use a flashbang
+        if ducking {
+            body.velocity.x = 0.0;
+            continue;
+        }
         apply_controls(&mut body.velocity, controls, player.on_ground);
         // The poison of a Tahti Neml makes the player slower
         if poisoned {
