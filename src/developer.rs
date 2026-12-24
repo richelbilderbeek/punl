@@ -11,6 +11,9 @@ pub const TWO_D_VIEW_KEY: KeyCode = KeyCode::F1;
 /// The text shown in developer mode
 pub const DEVELOPER_TEXT: &str = "Developer mode";
 
+/// The height of the developer text
+pub const DEVELOPER_TEXT_SIZE: f32 = 24.0;
+
 /// What to type, anywhere, to turn on developer mode: all letters in lowercase, without spaces
 pub const DEVELOPER_CODE: &str = "iloverichel";
 
@@ -64,7 +67,7 @@ pub fn in_developer_mode(developer_mode: Option<Res<DeveloperMode>>) -> bool {
 fn spawn_developer_text(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
     commands.spawn((
         DeveloperText,
-        outlined_text(&mut images, DEVELOPER_TEXT, 24.0),
+        outlined_text(&mut images, DEVELOPER_TEXT, DEVELOPER_TEXT_SIZE),
         Node {
             position_type: PositionType::Absolute,
             left: px(8),
@@ -188,8 +191,7 @@ mod tests {
 
     /// Tests R20.1: Developer mode is turned on by typing `iloverichel` anywhere:
     /// all letters in lowercase, without spaces. A pling is heard when developer mode is turned on.
-    /// Developer mode cannot be turned off. In developer mode, 'Developer mode' is shown at the
-    /// top-left of the screen
+    /// Developer mode cannot be turned off
     #[test]
     fn typing_iloverichel_turns_on_developer_mode() {
         let mut app = test_app_without_developer_mode();
@@ -207,10 +209,6 @@ mod tests {
         assert!(developer_mode(&app));
         assert_eq!(count::<PlingSound>(&mut app), 1);
         assert_eq!(developer_text_visibility(&mut app), Visibility::Inherited);
-        let mut query = app
-            .world_mut()
-            .query_filtered::<&OutlinedText, With<DeveloperText>>();
-        assert_eq!(query.single(app.world()).unwrap().0, "Developer mode");
         // It cannot be turned off: not by typing it again, nor by pressing F1
         type_text(&mut app, "iloverichel");
         press(&mut app, KeyCode::F1);
@@ -287,6 +285,29 @@ mod tests {
             DEVELOPER_CODE
                 .chars()
                 .all(|letter| letter.is_ascii_lowercase())
+        );
+    }
+
+    /// Tests R13.16: Whenever the game is in developer mode, this is displayed by showing the text
+    /// 'Dev mode' at the top-right corner of the screen
+    #[test]
+    fn developer_mode_shows_dev_mode_at_the_top_right() {
+        let mut app = test_app_without_developer_mode();
+        assert_eq!(developer_text_visibility(&mut app), Visibility::Hidden);
+        type_text(&mut app, "iloverichel");
+        assert_eq!(developer_text_visibility(&mut app), Visibility::Inherited);
+        let (text, node) = app
+            .world_mut()
+            .query_filtered::<(&OutlinedText, &Node), With<DeveloperText>>()
+            .single(app.world())
+            .map(|(text, node)| (text.0.clone(), node.clone()))
+            .unwrap();
+        assert_eq!(text, "Dev mode");
+        assert_eq!(node.left, Val::Auto);
+        assert_ne!(node.right, Val::Auto);
+        // Above the level, that is at the top-right too
+        assert!(
+            matches!(node.top, Val::Px(top) if top + DEVELOPER_TEXT_SIZE <= crate::game::HUD_TOP)
         );
     }
 }

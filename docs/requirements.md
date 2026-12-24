@@ -427,6 +427,7 @@ The screen while playing: the player in the Ardean View.
 | R13.13 | In the same corner where the level is displayed, under it, the number of lives is displayed. The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 | R13.14 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen. The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 | R13.15 | In the tutorial, the game screen displays 'Tutorial' instead of the level, and does not display the number of lives, as in the tutorial a player has infinite lives | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.16 | Whenever the game is in developer mode, this is displayed by showing the text 'Dev mode' at the top-right corner of the screen | [To do](https://github.com/richelbilderbeek/super_ardean_brothers/issues/3) |
 
 ### 'Start level' screen
 
@@ -434,15 +435,15 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status |
 |----|-------------|--------|
-| R13.16 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
-| R13.16.1 | which player is playing | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
-| R13.16.2 | how many lives the player has left | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
-| R13.16.3 | which level, by its number, e.g. 'Level 5' for the fifth level | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/players.rs) |
-| R13.16.4 | the player's sprite, left of the text | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
-| R13.16.5 | at the bottom, the journey of the brothers: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced. The dot of the level that is about to be played is red, bigger, and vibrates in color. Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': the brothers travel eastwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
-| R13.16.6 | under the journey, a simplified view of the world of Arde: the brothers travel from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
-| R13.16.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
-| R13.16.8 | if the level introduces new types of enemy, their sprites at the top-right corner | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.17 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.17.1 | which player is playing | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.17.2 | how many lives the player has left | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.17.3 | which level, by its number, e.g. 'Level 5' for the fifth level | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/players.rs) |
+| R13.17.4 | the player's sprite, left of the text | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.17.5 | at the bottom, the journey of the brothers: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced. The dot of the level that is about to be played is red, bigger, and vibrates in color. Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': the brothers travel eastwards | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.17.6 | under the journey, a simplified view of the world of Arde: the brothers travel from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.17.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
+| R13.17.8 | if the level introduces new types of enemy, their sprites at the top-right corner | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level_start.rs) |
 
 ### Dying
 
@@ -450,8 +451,8 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status |
 |----|-------------|--------|
-| R13.17 | When the player dies, the 2D view is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation. The player loses a life. Then the 'Start level' screen is shown. With two players, the other player then plays: if player 1 just died, player 2 plays next | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
-| R13.17.1 | when the player dies, the game zooms out to the zoom of the 2D view, so that the player can see what happened to the character | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.18 | When the player dies, the 2D view is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation. The player loses a life. Then the 'Start level' screen is shown. With two players, the other player then plays: if player 1 just died, player 2 plays next | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.18.1 | when the player dies, the game zooms out to the zoom of the 2D view, so that the player can see what happened to the character | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ### 'Game Over' screen
 
@@ -459,16 +460,16 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status |
 |----|-------------|--------|
-| R13.18 | When a player without lives left dies, a 'Game Over' screen is shown. It shows which player died, that for this player the game is over, and the player's sprite at the bottom-right of the screen, and plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_over.rs) |
-| R13.19 | When the 'Game Over' screen closes and no other player has lives left, the game goes back to the main menu. Else, the 'Start level' screen is shown for the other player | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_over.rs) |
+| R13.19 | When a player without lives left dies, a 'Game Over' screen is shown. It shows which player died, that for this player the game is over, and the player's sprite at the bottom-right of the screen, and plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_over.rs) |
+| R13.20 | When the 'Game Over' screen closes and no other player has lives left, the game goes back to the main menu. Else, the 'Start level' screen is shown for the other player | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_over.rs) |
 
 ### Level cleared
 
 | ID | Requirement | Status |
 |----|-------------|--------|
-| R13.20 | When the player touches a finish block, the level is cleared | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
-| R13.20.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as the 2D view is shown for these 5 seconds | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
-| R13.20.2 | After the song, the 'Start level' screen is shown for the next level. With two players, it is shown for the other player, if that player has lives left | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.21 | When the player touches a finish block, the level is cleared | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as the 2D view is shown for these 5 seconds | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.21.2 | After the song, the 'Start level' screen is shown for the next level. With two players, it is shown for the other player, if that player has lives left | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
 
 ### 'Game Won' screen
 
@@ -476,9 +477,9 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status |
 |----|-------------|--------|
-| R13.21 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
-| R13.21.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs) |
-| R13.21.2 | the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs) |
+| R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |
+| R13.22.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs) |
+| R13.22.2 | the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs) |
 
 ## 14. Tutorial Start Screen
 
@@ -588,7 +589,7 @@ Developer mode is for the developers of the game, to test it.
 
 | ID | Requirement | Status |
 |----|-------------|--------|
-| R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off. In developer mode, 'Developer mode' is shown at the top-left of the screen | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs) |
+| R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs) |
 | R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs) |
 | R20.3 | F1 shows the 2D view: pressing it shows the 2D view, pressing it again hides it | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs) |
 | R20.4 | F2 zooms in and F3 zooms out | [Done](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs) |

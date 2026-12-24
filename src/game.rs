@@ -2878,7 +2878,7 @@ mod tests {
         assert_eq!(state(app), AppState::Playing);
     }
 
-    /// Helps to test R13.18: When a player without lives left dies, a 'Game Over' screen is shown
+    /// Helps to test R13.19: When a player without lives left dies, a 'Game Over' screen is shown
     #[test]
     fn dying_costs_a_life_and_without_lives_left_the_game_is_over() {
         let mut app = play(&small_level());
@@ -2927,7 +2927,7 @@ mod tests {
         assert!(player_body(&mut app).position.x < 10.0 * TILE_SIZE);
     }
 
-    /// Tests R13.17: When the player dies, the 2D view is shown for 5 seconds,
+    /// Tests R13.18: When the player dies, the 2D view is shown for 5 seconds,
     #[test]
     fn dying_shows_the_regular_view_and_you_died_and_plays_the_death_song() {
         let mut app = play(&small_level());
@@ -2946,7 +2946,7 @@ mod tests {
         assert_eq!(count::<DeathMusic>(&mut app), 1);
     }
 
-    /// Tests R13.17.1: when the player dies, the game zooms out to the zoom of the 2D view,
+    /// Tests R13.18.1: when the player dies, the game zooms out to the zoom of the 2D view,
     /// so that the player can see what happened to the character
     #[test]
     fn dying_zooms_out() {
@@ -3086,7 +3086,7 @@ mod tests {
         app.world().get_resource::<LevelCleared>().is_some()
     }
 
-    /// Tests R13.20: When the player touches a finish block, the level is cleared
+    /// Tests R13.21: When the player touches a finish block, the level is cleared
     #[test]
     fn standing_on_a_finish_block_clears_the_level() {
         let mut app = play(&level_with_finish());
@@ -3138,7 +3138,7 @@ mod tests {
         assert_eq!(count::<Player>(&mut app), 1);
     }
 
-    /// Tests R13.20.1: To indicate that the level is cleared, a 5 second happy song is played,
+    /// Tests R13.21.1: To indicate that the level is cleared, a 5 second happy song is played,
     /// as well as the 2D view is shown for these 5 seconds
     #[test]
     fn clearing_a_level_plays_a_happy_song_and_shows_the_2d_view() {
@@ -3153,7 +3153,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
     }
 
-    /// Tests R13.20.2: After the song, the 'Start level' screen is shown for the next level.
+    /// Tests R13.21.2: After the song, the 'Start level' screen is shown for the next level.
     /// With two players, it is shown for the other player, if that player has lives left
     #[test]
     fn clearing_a_level_starts_the_next_level() {
@@ -3199,7 +3199,7 @@ mod tests {
         );
     }
 
-    /// Tests R13.21: Clearing the last level shows the 'Game Won' screen: it shows that the player
+    /// Tests R13.22: Clearing the last level shows the 'Game Won' screen: it shows that the player
     #[test]
     fn clearing_the_last_level_wins_the_game() {
         let mut app = play(&level_with_finish());

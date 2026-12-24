@@ -399,7 +399,7 @@ mod tests {
         query.iter(app.world()).map(|text| text.0.clone()).collect()
     }
 
-    /// Tests R13.16.1: which player is playing
+    /// Tests R13.17.1: which player is playing
     #[test]
     fn starting_a_game_shows_player_1_with_3_lives_at_level_1_without_music() {
         let mut app = test_app();
@@ -417,7 +417,7 @@ mod tests {
         assert_eq!(*app.world().resource::<LevelNumber>(), LevelNumber(1));
     }
 
-    /// Tests R13.16: Before every level, the 'Start level' screen is shown for 2 seconds
+    /// Tests R13.17: Before every level, the 'Start level' screen is shown for 2 seconds
     #[test]
     fn the_start_level_screen_lasts_2_seconds() {
         assert_eq!(LEVEL_START_SECONDS, 2.0);
@@ -432,7 +432,7 @@ mod tests {
         assert_eq!(app.world().resource::<Players>().count, 2);
     }
 
-    /// Tests R13.16.2: how many lives the player has left
+    /// Tests R13.17.2: how many lives the player has left
     #[test]
     fn the_level_is_shown_as_in_a_famous_platform_game() {
         let mut players = Players::new(2);
@@ -444,7 +444,7 @@ mod tests {
         );
     }
 
-    /// Tests R13.16.4: the player's sprite, left of the text
+    /// Tests R13.17.4: the player's sprite, left of the text
     #[test]
     fn the_sprite_of_the_player_is_shown_left_of_the_text() {
         let mut app = test_app();
@@ -482,7 +482,7 @@ mod tests {
         app
     }
 
-    /// Tests R13.16.8: if the level introduces new types of enemy, their sprites at the top-right corner
+    /// Tests R13.17.8: if the level introduces new types of enemy, their sprites at the top-right corner
     #[test]
     fn the_new_types_of_enemy_are_shown_at_the_top_right() {
         for level in [1, 2, 5, 9] {
@@ -525,7 +525,7 @@ mod tests {
         dots
     }
 
-    /// Tests R13.16.5: at the bottom, the journey of the brothers: a thick white line from left to right,
+    /// Tests R13.17.5: at the bottom, the journey of the brothers: a thick white line from left to right,
     #[test]
     fn the_journey_shows_a_dot_for_every_level_with_the_current_level_red_and_bigger() {
         for level in [1, 5, crate::level::LEVEL_COUNT] {
@@ -593,7 +593,7 @@ mod tests {
         );
     }
 
-    /// Tests R13.16.6: under the journey, a simplified view of the world of Arde:
+    /// Tests R13.17.6: under the journey, a simplified view of the world of Arde:
     /// the continent Ajem Kollosh, surrounded by water, with the cities Punizla and Vanizla
     #[test]
     fn under_the_journey_is_the_world_of_arde() {
@@ -644,7 +644,7 @@ mod tests {
         assert_eq!(svg.matches("class=\"city\"").count(), 2);
     }
 
-    /// Tests R13.16.7: the simplified view of the world of Arde names the ocean, 'Fiddib Har',
+    /// Tests R13.17.7: the simplified view of the world of Arde names the ocean, 'Fiddib Har',
     /// and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest
     /// of the continent
     #[test]
