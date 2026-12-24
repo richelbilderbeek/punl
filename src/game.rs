@@ -177,6 +177,10 @@ pub struct JumpKey;
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct ControlKey(pub Action);
 
+/// The image of the Escape key, above the left and right keys
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct EscapeKey;
+
 /// The height of the image of a control key, and the room for one key, in pixels
 pub const CONTROL_KEY_SIZE: f32 = 24.0;
 pub const CONTROL_KEY_ROOM: f32 = 32.0;
@@ -2460,10 +2464,12 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
-    /// Tests R5.4: In the menu screens and in the game, the 5 control keys are always shown, only as the images of those keys:
-    /// the 4 directional keys at the bottom left, in the shape that W, A, S and D are on a keyboard,
-    /// and the jump key (the space/action button) at the bottom right,
-    /// so that the keys do not overlap with the Ardean View
+    /// Tests R5.4: In the menu screens and in the game, the control keys are always shown, only as the images
+    /// of those keys, so that the game can be played well on a tablet: at the bottom left, the left and right
+    /// keys, next to each other, with the Escape key above these, with some empty vertical space;
+    /// at the bottom right, the up and down keys, next to each other, with the action key above these,
+    /// with some empty vertical space. The left, right, up and down keys are at least twice as big
+    /// as the other keys. The keys do not overlap with the Ardean View
     #[test]
     fn the_control_keys_are_shown_in_the_bottom_corners() {
         // In the menu screens too
@@ -2472,57 +2478,70 @@ mod tests {
             go_to(&mut app, state);
             app.update();
             assert_eq!(count::<ControlKey>(&mut app), 5, "{state:?}");
+            assert_eq!(count::<EscapeKey>(&mut app), 1, "{state:?}");
         }
         let mut app = play(&small_level());
         app.update();
         assert_eq!(count::<ControlKey>(&mut app), 5);
-        let arrows = app
+        assert_eq!(count::<EscapeKey>(&mut app), 1);
+        let left_corner = app
             .world_mut()
-            .query_filtered::<&Node, With<ControlKeys>>()
+            .query_filtered::<Entity, With<ControlKeys>>()
             .single(app.world())
-            .unwrap()
-            .clone();
-        assert_ne!(arrows.bottom, Val::Auto);
-        assert_ne!(arrows.left, Val::Auto);
-        let jump = app
+            .unwrap();
+        let right_corner = app
             .world_mut()
-            .query_filtered::<&Node, With<JumpKey>>()
+            .query_filtered::<Entity, With<JumpKey>>()
             .single(app.world())
-            .unwrap()
-            .clone();
-        assert_ne!(jump.bottom, Val::Auto);
-        assert_ne!(jump.right, Val::Auto);
-        let mut keys: Vec<(crate::controls::Action, Node)> = app
-            .world_mut()
-            .query::<(&ControlKey, &Node)>()
-            .iter(app.world())
-            .map(|(key, node)| (key.0, node.clone()))
-            .collect();
-        keys.sort_by_key(|(action, _)| *action as usize);
-        assert_eq!(keys.len(), 5);
-        let place = |action: crate::controls::Action| {
-            let node = &keys.iter().find(|(a, _)| *a == action).unwrap().1;
-            let (Val::Px(left), Val::Px(top)) = (node.left, node.top) else {
-                panic!("A key is placed in pixels");
+            .unwrap();
+        let left_node = app.world().get::<Node>(left_corner).unwrap().clone();
+        let right_node = app.world().get::<Node>(right_corner).unwrap().clone();
+        assert_ne!(left_node.bottom, Val::Auto);
+        assert_ne!(left_node.left, Val::Auto);
+        assert_ne!(right_node.bottom, Val::Auto);
+        assert_ne!(right_node.right, Val::Auto);
+        // Each corner is a column: a smaller key on top, some empty space, then two big keys in a row
+        let children = |app: &App, entity: Entity| -> Vec<Entity> {
+            app.world()
+                .get::<Children>(entity)
+                .map(|children| children.iter().collect())
+                .unwrap_or_default()
+        };
+        let action_of =
+            |app: &App, entity: Entity| app.world().get::<ControlKey>(entity).map(|key| key.0);
+        let height = |app: &App, entity: Entity| {
+            let Val::Px(height) = app.world().get::<Node>(entity).unwrap().height else {
+                panic!("The height of a key is in pixels");
             };
-            (left, top)
+            height
         };
-        let (left, right, up, down) = (
-            place(Action::Left),
-            place(Action::Right),
-            place(Action::Up),
-            place(Action::Down),
-        );
-        // A, S and D in a row, W above S
-        assert_eq!(left.1, down.1);
-        assert_eq!(right.1, down.1);
-        assert!(left.0 < down.0 && down.0 < right.0);
-        assert_eq!(up.0, down.0);
-        assert!(up.1 < down.1);
-        let Val::Px(width) = arrows.width else {
-            panic!("The width of the control keys is in pixels");
-        };
-        assert!(width <= 3.0 * CONTROL_KEY_ROOM);
+        for (corner, node, top_is_escape, pair) in [
+            (left_corner, &left_node, true, [Action::Left, Action::Right]),
+            (right_corner, &right_node, false, [Action::Up, Action::Down]),
+        ] {
+            assert_eq!(node.flex_direction, FlexDirection::Column);
+            let Val::Px(gap) = node.row_gap else {
+                panic!("The empty space is in pixels");
+            };
+            assert!(gap >= 8.0);
+            let [top, row] = children(&app, corner)[..] else {
+                panic!("A corner has a key on top and a row of keys");
+            };
+            if top_is_escape {
+                assert!(app.world().get::<EscapeKey>(top).is_some());
+            } else {
+                assert_eq!(action_of(&app, top), Some(Action::Act));
+            }
+            let keys = children(&app, row);
+            let actions: Vec<_> = keys
+                .iter()
+                .map(|&key| action_of(&app, key).unwrap())
+                .collect();
+            assert_eq!(actions, pair);
+            for &key in &keys {
+                assert!(height(&app, key) >= 2.0 * height(&app, top));
+            }
+        }
     }
 
     /// Tests R5.5: The controls provide for the game being played on either a regular desktop and a tablet:
