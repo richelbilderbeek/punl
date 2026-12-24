@@ -72,6 +72,8 @@ mod tests {
             ),
             vec![("R1.1".to_string(), true), ("R1.1.1".to_string(), false)]
         );
+        // A row with too few cells is not a requirement
+        assert_eq!(requirement_row("| R1.1 | Too few cells |"), None);
         assert_eq!(
             tested("    /// Tests R3.2: Something\n    /// Other\n"),
             vec!["R3.2".to_string()]
@@ -194,11 +196,25 @@ mod tests {
                 .strip_prefix("[Done](")
                 .and_then(|rest| rest.strip_suffix(')'))
             {
-                if let Some(file) = link.strip_prefix(code) {
-                    // A test in the code
+                if let Some(place) = link.strip_prefix(code) {
+                    // The exact line of a test in the code, or the exact lines in a script
+                    let (file, lines) = place
+                        .split_once("#L")
+                        .unwrap_or_else(|| panic!("{number}: {link} has no line"));
+                    let (first, last) = lines.split_once("-L").unwrap_or((lines, lines));
+                    let first: usize = first.parse().unwrap();
+                    let last: usize = last.parse().unwrap();
+                    let text = read(file);
+                    let proof: Vec<&str> = text
+                        .lines()
+                        .skip(first - 1)
+                        .take(last + 1 - first)
+                        .collect();
                     assert!(
-                        read(file).contains(&format!("/// Tests {number}:")),
-                        "{number} is not tested in {file}"
+                        proof
+                            .iter()
+                            .any(|line| line.contains(&format!("Tests {number}:"))),
+                        "{number}: {link} is not its test: run scripts/update_requirement_status_links.py"
                     );
                 } else {
                     assert!(
