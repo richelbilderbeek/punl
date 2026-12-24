@@ -458,13 +458,21 @@ mod tests {
         assert!(read("scripts/create_ardean_font.py").contains("ArdeanFontSolid.ttf"));
     }
 
-    /// Tests R22.6: The website counts its visitors with `GoatCounter`
+    /// Tests R22.6: Visitors are counted in a non-intrusive way, using a so-called `GoatCounter`,
+    /// at <https://richelbilderbeek.goatcounter.com>: on every page of the website and on the page
+    /// of the online game, so that the number of times the game is played online is counted too
     #[test]
     fn the_website_counts_its_visitors() {
         assert!(
             read("docs/javascripts/goatcounter.js").contains("richelbilderbeek.goatcounter.com")
         );
         assert!(read("zensical.toml").contains("javascripts/goatcounter.js"));
+        // The page of the online game is not part of the website's pages: it counts its visitors too
+        let game = read("docs/web/index.html");
+        assert!(
+            game.contains(r#"data-goatcounter="https://richelbilderbeek.goatcounter.com/count""#)
+        );
+        assert!(game.contains(r#"src="//gc.zgo.at/count.js""#));
     }
 
     /// Tests R22.20: The 'Documentation' page shows class diagrams of the structs and enums,
