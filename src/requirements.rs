@@ -9,23 +9,23 @@
 pub fn requirements(text: &str) -> Vec<(String, bool)> {
     text.lines()
         .filter_map(requirement_row)
-        .map(|(number, _, status)| (number.to_string(), status.starts_with("[Done](")))
+        .map(|(number, _, status, _)| (number.to_string(), status == "Done"))
         .collect()
 }
 
-/// The number, text and status of the requirement in a row of a table of requirements,
-/// such as `| R1.2 | Each requirement has a number | [Done](...) |`
+/// The number, text, status and proof of the requirement in a row of a table of requirements,
+/// such as `| R1.2 | Each requirement has a number | Done | [1](...) |`
 #[must_use]
-pub fn requirement_row(line: &str) -> Option<(&str, &str, &str)> {
+pub fn requirement_row(line: &str) -> Option<(&str, &str, &str, &str)> {
     let cells: Vec<&str> = line
         .strip_prefix("| R")?
         .strip_suffix(" |")?
         .split(" | ")
         .collect();
-    let [number, text, status] = cells[..] else {
+    let [number, text, status, proof] = cells[..] else {
         return None;
     };
-    Some((&line[2..3 + number.len()], text, status))
+    Some((&line[2..3 + number.len()], text, status, proof))
 }
 
 /// The numbers of the requirements that a source file tests, one for every test
@@ -68,7 +68,7 @@ mod tests {
         assert_eq!(
             requirements(
                 "# Title\n| ID | Requirement | Status |\n|----|----|----|\n\
-                 | R1.1 | Done | [Done](a) |\n| R1.1.1 | Not done | [To do](b) |\ntext"
+                 | R1.1 | Done | Done | [1](a) |\n| R1.1.1 | Not done | To do | [1](b) |\ntext"
             ),
             vec![("R1.1".to_string(), true), ("R1.1.1".to_string(), false)]
         );
@@ -126,7 +126,7 @@ mod tests {
                 numbers.clear();
                 continue;
             }
-            let Some((number, _, _)) = requirement_row(line) else {
+            let Some((number, _, _, _)) = requirement_row(line) else {
                 continue;
             };
             let parts: Vec<usize> = number[1..]
@@ -189,15 +189,20 @@ mod tests {
         let mut rows = 0;
         for line in text.lines() {
             assert!(!line.trim_start().starts_with("- ["), "{line}");
-            let Some((number, _, status)) = requirement_row(line) else {
+            let Some((number, _, status, proof)) = requirement_row(line) else {
                 continue;
             };
             rows += 1;
-            if let Some(link) = status
-                .strip_prefix("[Done](")
-                .and_then(|rest| rest.strip_suffix(')'))
-            {
-                if let Some(place) = link.strip_prefix(code) {
+            assert!(status == "Done" || status == "To do", "{number}: {status}");
+            // The pieces of proof are numbered: [1](...), [2](...)
+            for (index, piece) in proof.split(", ").enumerate() {
+                let link = piece
+                    .strip_prefix(&format!("[{}](", index + 1))
+                    .and_then(|rest| rest.strip_suffix(')'))
+                    .unwrap_or_else(|| panic!("{number}: {piece}"));
+                if status == "To do" {
+                    assert!(link.starts_with(issues), "{number}: {link}");
+                } else if let Some(place) = link.strip_prefix(code) {
                     // The exact line of a test in the code, or the exact lines in a script
                     let (file, lines) = place
                         .split_once("#L")
@@ -206,15 +211,16 @@ mod tests {
                     let first: usize = first.parse().unwrap();
                     let last: usize = last.parse().unwrap();
                     let text = read(file);
-                    let proof: Vec<&str> = text
+                    let shown: Vec<&str> = text
                         .lines()
                         .skip(first - 1)
                         .take(last + 1 - first)
                         .collect();
                     assert!(
-                        proof
-                            .iter()
-                            .any(|line| line.contains(&format!("Tests {number}:"))),
+                        index > 0
+                            || shown
+                                .iter()
+                                .any(|line| line.contains(&format!("Tests {number}:"))),
                         "{number}: {link} is not its test: run scripts/update_requirement_status_links.py"
                     );
                 } else {
@@ -226,12 +232,6 @@ mod tests {
                         "{number}: {link}"
                     );
                 }
-            } else {
-                let link = status
-                    .strip_prefix("[To do](")
-                    .and_then(|rest| rest.strip_suffix(')'))
-                    .unwrap_or_else(|| panic!("{number}: {status}"));
-                assert!(link.starts_with(issues), "{number}: {link}");
             }
         }
         assert!(rows > 300);
