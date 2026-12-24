@@ -535,7 +535,7 @@ mod tests {
     }
 
     /// Tests R22.15.1: The requirements also show the maps of the special levels:
-    /// the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen
+    /// the tutorial level and the levels of the main menu, the 'About' screen and the 'Options' screen
     #[test]
     fn the_requirements_show_the_maps_of_the_special_levels() {
         assert!(read("docs/requirements.md").contains("](sprites/special_level_maps.svg)"));

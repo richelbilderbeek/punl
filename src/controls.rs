@@ -1,12 +1,12 @@
-//! The keys the player uses, and the 'Controls' screen to change these.
+//! The keys the player uses, and the 'Options' screen to change these.
 //!
-//! In the 'Controls' screen, the up and down arrows choose an action,
+//! In the 'Options' screen, the up and down arrows choose an action,
 //! Enter starts changing the key of that action, and the next key pressed becomes its key.
 //! Escape goes back to the menu.
 //!
 //! Screenshots:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/controls.png" alt="Controls screen" width="384">
+//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/controls.png" alt="Options screen" width="384">
 
 use crate::app_state::{AppState, screen};
 use crate::key_text::{Part, parts_text};
@@ -14,7 +14,7 @@ use crate::menu::{NORMAL_COLOR, SELECTED_COLOR};
 use crate::svg::outlined_text;
 use bevy::prelude::*;
 
-/// The actions a player can do with a key, in the order of the 'Controls' screen
+/// The actions a player can do with a key, in the order of the 'Options' screen
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Action {
     Left,
@@ -102,14 +102,14 @@ pub fn key_name(key: KeyCode) -> String {
     readable
 }
 
-/// The 'Controls' screen: which action is selected, and if its key is being changed
+/// The 'Options' screen: which action is selected, and if its key is being changed
 #[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
 pub struct ControlsScreen {
     pub selected: usize,
     pub waiting_for_key: bool,
 }
 
-/// The text shown for an action on the 'Controls' screen,
+/// The text shown for an action on the 'Options' screen,
 /// with its key between square brackets
 #[must_use]
 pub fn action_text(bindings: &KeyBindings, action: Action, waiting: bool) -> String {
@@ -120,7 +120,7 @@ pub fn action_text(bindings: &KeyBindings, action: Action, waiting: bool) -> Str
     }
 }
 
-/// What is shown for an action on the 'Controls' screen: its name and an image of its key
+/// What is shown for an action on the 'Options' screen: its name and an image of its key
 fn action_parts(bindings: &KeyBindings, action: Action, waiting: bool) -> Vec<Part> {
     if waiting {
         vec![Part::Text(format!("{}: press a key", action.name()))]
@@ -132,7 +132,7 @@ fn action_parts(bindings: &KeyBindings, action: Action, waiting: bool) -> Vec<Pa
     }
 }
 
-/// A line on the 'Controls' screen, for an action
+/// A line on the 'Options' screen, for an action
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct ActionLine(pub Action);
 
@@ -141,12 +141,12 @@ pub struct ControlsPlugin;
 impl Plugin for ControlsPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<KeyBindings>()
-            .add_systems(OnEnter(AppState::Controls), spawn_controls)
+            .add_systems(OnEnter(AppState::Options), spawn_controls)
             .add_systems(
                 Update,
                 (controls_keyboard, show_controls)
                     .chain()
-                    .run_if(in_state(AppState::Controls)),
+                    .run_if(in_state(AppState::Options)),
             );
     }
 }
@@ -173,14 +173,14 @@ fn spawn_controls(
     bindings: Res<KeyBindings>,
 ) {
     commands.insert_resource(ControlsScreen::default());
-    let title = outlined_text(&mut images, "Controls", 48.0);
+    let title = outlined_text(&mut images, "Options", 48.0);
     let hint = crate::key_text::key_text(&mut images, "[Enter]: change key, [Escape]: back", 24.0);
     let mut lines = Vec::new();
     for action in Action::ALL {
         lines.push(action_line(&mut images, &bindings, action, false));
     }
     commands
-        .spawn(screen(AppState::Controls, Color::NONE))
+        .spawn(screen(AppState::Options, Color::NONE))
         .with_children(|parent| {
             parent.spawn(title);
             for (action, line) in Action::ALL.into_iter().zip(lines) {
@@ -313,11 +313,11 @@ mod tests {
         assert_eq!(key_name(KeyCode::Space), "Space");
     }
 
-    /// Helps to test R13.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
+    /// Helps to test R13.10: 'Options' shows the 'Options' screen, in which the player can set the keys
     #[test]
     fn the_controls_screen_shows_the_key_of_every_action() {
         let mut app = test_app();
-        go_to(&mut app, AppState::Controls);
+        go_to(&mut app, AppState::Options);
         app.update();
         assert_eq!(
             texts(&mut app),
@@ -344,11 +344,11 @@ mod tests {
         }
     }
 
-    /// Helps to test R13.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
+    /// Helps to test R13.10: 'Options' shows the 'Options' screen, in which the player can set the keys
     #[test]
     fn the_key_of_an_action_can_be_changed() {
         let mut app = test_app();
-        go_to(&mut app, AppState::Controls);
+        go_to(&mut app, AppState::Options);
         // Select 'Jump'
         for _ in 0..4 {
             press(&mut app, KeyCode::ArrowDown);
@@ -375,7 +375,7 @@ mod tests {
             app.world().resource::<KeyBindings>().key(Action::Act),
             KeyCode::KeyJ
         );
-        assert_eq!(state(&app), AppState::Controls);
+        assert_eq!(state(&app), AppState::Options);
         // Escape goes back to the menu
         press(&mut app, KeyCode::Escape);
         assert_eq!(state(&app), AppState::Menu);

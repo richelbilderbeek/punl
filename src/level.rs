@@ -383,7 +383,7 @@ pub fn game_path(path: &Path) -> std::path::PathBuf {
 /// The number of levels in the game
 pub const LEVEL_COUNT: usize = 9;
 
-/// The names of the levels of the menu screens: the main menu, 'About' and 'Controls'
+/// The names of the levels of the menu screens: the main menu, 'About' and 'Options'
 pub const MENU_LEVELS: [&str; 3] = ["menu", "about", "controls"];
 
 /// The path of the Tiled map of the level of a menu screen

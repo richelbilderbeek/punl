@@ -1,4 +1,4 @@
-//! The Ardean View in the menu screens: the main menu, 'About' and 'Controls'.
+//! The Ardean View in the menu screens: the main menu, 'About' and 'Options'.
 //!
 //! Each menu screen shows its own level, as big as the screen at the regular zoom,
 //! made by `scripts/create_menu_levels.py`. The Ardean View works the same as in the game,
@@ -28,11 +28,11 @@ mod tests {
         query.iter(app.world()).map(|body| body.position).collect()
     }
 
-    /// Tests R13.1: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View,
+    /// Tests R13.1: All menu screens (the main menu, 'About' and 'Options') show an Ardean View,
     #[test]
     fn every_menu_screen_shows_its_level_with_an_invisible_flying_character() {
         let mut app = test_app();
-        for state in [AppState::Menu, AppState::About, AppState::Controls] {
+        for state in [AppState::Menu, AppState::About, AppState::Options] {
             if state != AppState::Menu {
                 go_to(&mut app, state);
             }
@@ -54,7 +54,7 @@ mod tests {
     #[test]
     fn every_menu_level_has_a_moving_enemy() {
         let mut app = test_app();
-        for state in [AppState::Menu, AppState::About, AppState::Controls] {
+        for state in [AppState::Menu, AppState::About, AppState::Options] {
             if state != AppState::Menu {
                 go_to(&mut app, state);
             }
@@ -115,7 +115,7 @@ mod tests {
     #[test]
     fn menu_screens_have_no_enemies_outside_their_level() {
         let mut app = test_app();
-        for state in [AppState::Menu, AppState::About, AppState::Controls] {
+        for state in [AppState::Menu, AppState::About, AppState::Options] {
             if state != AppState::Menu {
                 go_to(&mut app, state);
             }

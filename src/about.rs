@@ -211,7 +211,7 @@ mod tests {
         assert!(text.contains("https://richelbilderbeek.github.io/super_ardean_brothers"));
         assert!(text.contains("GPL-3.0"));
         assert!(text.contains("Press [Escape] to go back to the main menu"));
-        assert!(!text.contains("Controls"));
+        assert!(!text.contains("Options"));
         // Nothing else: not the story, nor the sources of inspiration
         for extra in ["Vanizla", "Planiverse"] {
             assert!(!text.contains(extra), "{extra}");

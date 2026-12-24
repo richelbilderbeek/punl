@@ -14,8 +14,8 @@ pub enum AppState {
     GameOver,
     GameWon,
     About,
-    /// The 'Controls' screen, to set the keys
-    Controls,
+    /// The 'Options' screen, to set the keys
+    Options,
 }
 
 /// Go back to the main menu when Escape or Enter is pressed.

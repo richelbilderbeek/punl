@@ -56,8 +56,11 @@ General requirements for the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L308) |
-| R4.2 | The game has three types of game: 'Tutorial', '1 player' and '2 players' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1265) |
+| R4.2 | The game has three types of game: 'Tutorial', '1 player' and '2 players' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1268) |
 | R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3093) |
+| R4.4 | The game supports multiple languages: English, which is the default, and Swedish | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/13) |
+| R4.4.1 | The texts of the game are kept in [Fluent](https://projectfluent.org/) files, `assets/locales/<language>/<name>.ftl`: one folder per language, with the same files. Each line holds a key and its text, and the code only uses the keys. Every key exists in every language | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/13) |
+| R4.4.2 | All texts of the game are in these files, in every language | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/13) |
 
 ## 5. Controls
 
@@ -66,7 +69,7 @@ General requirements for the game.
 | R5.1 | By default, the arrow keys move, the up key (the up arrow) makes the player jump and the action key (Space) makes the player do an action | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/controls.rs#L290) |
 | R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3375) |
 | R5.2 | Escape goes back to the main menu | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3333) |
-| R5.3 | Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it. This is so in the game (such as on the 'Controls' screen and in the hints of the main menu) and on the website | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/key_text.rs#L299) |
+| R5.3 | Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it. This is so in the game (such as on the 'Options' screen and in the hints of the main menu) and on the website | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/key_text.rs#L299) |
 | R5.4 | In the menu screens and in the game, the 5 control keys are always shown, only as the images of those keys: the 4 directional keys at the bottom left, in the shape that W, A, S and D are on a keyboard, and the jump key (the space/action button) at the bottom right, so that the keys do not overlap with the Ardean View | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2463) |
 | R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2528) |
 | R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3415) |
@@ -376,7 +379,7 @@ The rules for all screens, then the rules for each screen.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.1 | All menu screens (the main menu, 'About' and 'Controls') show an Ardean View, bigger than the items of the menu. The Ardean View works the same as in the game, except that the character is invisible and flies. Each menu screen has its own level, that matches its size, with at least one enemy that moves, so that the Ardean View changes. The level of the 'Controls' screen has a plant_enemy in the ground. As in the game, the 2D view is only shown in developer mode. The menu screens have no enemies outside their level: the Ardean View shows the enemies of the level only | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu_view.rs#L31) |
+| R13.1 | All menu screens (the main menu, 'About' and 'Options') show an Ardean View, bigger than the items of the menu. The Ardean View works the same as in the game, except that the character is invisible and flies. Each menu screen has its own level, that matches its size, with at least one enemy that moves, so that the Ardean View changes. The level of the 'Options' screen has a plant_enemy in the ground. As in the game, the 2D view is only shown in developer mode. The menu screens have no enemies outside their level: the Ardean View shows the enemies of the level only | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu_view.rs#L31) |
 
 ### Main menu
 
@@ -384,26 +387,27 @@ The rules for all screens, then the rules for each screen.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.2 | The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'), a list of the modes ('Beginner' and 'Expert'), 'Controls', 'About' and 'Quit' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L742) |
-| R13.3 | In the main menu, the first letter of every button is an image of its key, such as the 'S' key for 'Start' and the 'Q' key for 'Quit'. These images of keys are twice as big as elsewhere. The space between the image of a key and the text after it is 1 pixel horizontally. To fit on the screen, 'Start', the list of the types of game and the list of the modes are next to each other, with 'Controls', 'About' and 'Quit' next to each other below these | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L932) |
+| R13.2 | The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'), a list of the modes ('Beginner' and 'Expert'), 'Options', 'About' and 'Quit' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L742) |
+| R13.3 | In the main menu, the first letter of every button is an image of its key, such as the 'S' key for 'Start' and the 'Q' key for 'Quit'. These images of keys are twice as big as elsewhere. The space between the image of a key and the text after it is 1 pixel horizontally. To fit on the screen, 'Start', the list of the types of game and the list of the modes are next to each other, with 'Options', 'About' and 'Quit' next to each other below these | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L932) |
 | R13.4 | The list of the types of game always shows 'Tutorial', '1 player' and '2 players', of which one is chosen. Pressing 'T', '1' or '2' chooses that type of game. The right arrow chooses the next type of game, the left arrow the previous one. Activating an option chooses it | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L811) |
-| R13.4.1 | The list of the modes always shows 'Beginner' and 'Expert', of which one is chosen. Pressing 'B' or 'E' chooses that mode. Activating an option chooses it. A game is played in the mode that the menu shows | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1187) |
-| R13.4.2 | The options of a list are above each other, in a font that is readable at small sizes, three times as small as the font of the buttons, so that the three types of game together are as high as one button. The modes use the same font size. The chosen option of a list is shown in bold | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1217) |
-| R13.4.3 | At startup, the game type is 'Tutorial' and the game mode is 'Beginner' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1254) |
+| R13.4.1 | The list of the modes always shows 'Beginner' and 'Expert', of which one is chosen. Pressing 'B' or 'E' chooses that mode. Activating an option chooses it. A game is played in the mode that the menu shows | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1190) |
+| R13.4.2 | The options of a list are above each other, in a font that is readable at small sizes, three times as small as the font of the buttons, so that the three types of game together are as high as one button. The modes use the same font size. The chosen option of a list is shown in bold | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1220) |
+| R13.4.3 | At startup, the game type is 'Tutorial' and the game mode is 'Beginner' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1257) |
 | R13.5 | With '1 player' or 'Tutorial', the menu shows the sprite of player 1. With '2 players', it shows the sprites of both players. The sprites are in the center of the Ardean View, with the title above them and the buttons below them, so that these do not overlap | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L664) |
 | R13.6 | 'Start' starts a game at level 1: for one player with '1 player', for two players with '2 players'. With 'Tutorial', it starts the tutorial level, for one player | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1022) |
 | R13.6.1 | Finishing the tutorial level goes back to the main menu, with '1 player' as the chosen type of game | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1058) |
-| R13.7 | 'Quit' quits the game | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1126) |
-| R13.8 | In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen, 'A' shows the 'About' screen and 'Q' or Escape quits the game | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1104) |
+| R13.7 | 'Quit' quits the game | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1129) |
+| R13.8 | In the menu, pressing 'S' starts the game, 'O' shows the 'Options' screen, 'A' shows the 'About' screen and 'Q' or Escape quits the game | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1104) |
 | R13.9 | The first time the menu is shown, the tip 'Tip: hold Space 3 seconds' flies over it, with an image of the Space key. After triggering a flashbang, the tip is gone: there is only one tip | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L873) |
 
-### Controls screen
+### Options screen
 
-[![Controls screen](screenshots/2026-12-21_screens/controls.png){ width="384" }](screenshots/2026-12-21_screens/controls.png)
+[![Options screen](screenshots/2026-12-21_screens/controls.png){ width="384" }](screenshots/2026-12-21_screens/controls.png)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.10 | 'Controls' shows the 'Controls' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1078) |
+| R13.10 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1078) |
+| R13.10.1 | In 'Options', the player can change the language of the game | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/13) |
 
 ### About screen
 
@@ -503,7 +507,7 @@ The maps of all levels, from level 1 at the top:
 [![The maps of all levels](sprites/level_maps.svg){ width="100%" }](sprites/level_maps.svg)
 
 The maps of the special levels: the tutorial level, and the levels
-of the main menu, the 'About' screen and the 'Controls' screen:
+of the main menu, the 'About' screen and the 'Options' screen:
 
 [![The maps of the special levels](sprites/special_level_maps.svg){ width="100%" }](sprites/special_level_maps.svg)
 
@@ -642,7 +646,7 @@ Developer mode is for the developers of the game, to test it.
 | R22.14 | The 'Levels' page has a table of the levels, with the columns 'Filename' (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level), and a table like it of the tutorial level and the levels of the menu screens | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L548) |
 | R22.14.1 | The rules for levels, on the 'Levels' page, say 'Touching the (white) finish tiles clears the level', and do not mention question blocks | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1584) |
 | R22.15 | The requirements show the maps of all levels, drawn by a CI script | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L530) |
-| R22.15.1 | The requirements also show the maps of the special levels: the tutorial level and the levels of the main menu, the 'About' screen and the 'Controls' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L537) |
+| R22.15.1 | The requirements also show the maps of the special levels: the tutorial level and the levels of the main menu, the 'About' screen and the 'Options' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L537) |
 | R22.16 | The website has a page 'Sound', on which a visitor can play all music and sound effects: in the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects'. The past ones are the earlier versions of the music and sound effects, from the history of the repository | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L824) |
 | R22.17 | A page called 'Run-time speed profile', with the requirements specified at that section | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L713) |
 | R22.18 | The website documents that levels are edited with Tiled | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L361) |

@@ -7,7 +7,7 @@
 //! ```
 //!
 //! The screen is one of `menu`, `menu_2_players`, `about`, `playing`, `walking`,
-//! `dying`, `items`, `menu_enter`, `level_2`, `level_start`, `controls`,
+//! `dying`, `items`, `menu_enter`, `level_2`, `level_start`, `options`,
 //! `level:<number>:<column>`, `ardean:<number>:<column>`, `flashbang:<number>:<column>`
 //! `tutorial` or `game_over`,
 //! where `menu_2_players` is the menu after pressing the right arrow,
@@ -17,7 +17,7 @@
 //! `menu_enter` is the first menu after pressing F1,
 //! `level_2` is level 2 near a `plant_enemy`, with its plant out, in the 2D view,
 //! `level_start` is the 'Start level' screen after starting a game,
-//! `controls` is the 'Controls' screen,
+//! `options` is the 'Options' screen,
 //! `ardean:<number>:<column>` is that place in a level in the Ardean View only,
 //! `flashbang:<number>:<column>` is that place while a flashbang is active,
 //! `tutorial` is the start of the tutorial level,
@@ -86,7 +86,7 @@ fn main() {
         "menu" | "menu_2_players" | "menu_enter" | "level_start" => AppState::Menu,
         "game_over" => AppState::GameOver,
         "game_won" => AppState::GameWon,
-        "controls" => AppState::Controls,
+        "options" => AppState::Options,
         // 'level:4:180' is level 4, around column 180, in the 2D view, with an invincible player
         other if place_of(other).is_some() => AppState::Playing,
         "about" => AppState::About,

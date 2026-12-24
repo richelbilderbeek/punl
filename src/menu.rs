@@ -1,4 +1,4 @@
-//! The main menu: Start a game, of a type and in a mode, Controls, About and Quit.
+//! The main menu: Start a game, of a type and in a mode, Options, About and Quit.
 //!
 //! Screenshots:
 //!
@@ -22,7 +22,7 @@ pub enum MenuItem {
     Tutorial,
     OnePlayer,
     TwoPlayers,
-    Controls,
+    Options,
     About,
     Quit,
 }
@@ -35,7 +35,7 @@ impl MenuItem {
         MenuItem::Tutorial,
         MenuItem::OnePlayer,
         MenuItem::TwoPlayers,
-        MenuItem::Controls,
+        MenuItem::Options,
         MenuItem::About,
         MenuItem::Quit,
     ];
@@ -50,7 +50,7 @@ impl MenuItem {
             MenuItem::Tutorial => KeyCode::KeyT,
             MenuItem::OnePlayer => KeyCode::Digit1,
             MenuItem::TwoPlayers => KeyCode::Digit2,
-            MenuItem::Controls => KeyCode::KeyC,
+            MenuItem::Options => KeyCode::KeyO,
             MenuItem::About => KeyCode::KeyA,
             MenuItem::Quit => KeyCode::KeyQ,
         }
@@ -66,7 +66,7 @@ impl MenuItem {
             MenuItem::Tutorial => "Tutorial",
             MenuItem::OnePlayer => "1 player",
             MenuItem::TwoPlayers => "2 players",
-            MenuItem::Controls => "Controls",
+            MenuItem::Options => "Options",
             MenuItem::About => "About",
             MenuItem::Quit => "Quit",
         }
@@ -354,11 +354,11 @@ fn spawn_menu(
                         spawn_list(row, &mut images, &GAME_TYPES);
                         spawn_list(row, &mut images, &[MenuItem::Beginner, MenuItem::Expert]);
                     });
-                    // 'Controls', 'About' and 'Quit'
+                    // 'Options', 'About' and 'Quit'
                     spawn_buttons(
                         column,
                         &mut images,
-                        &[MenuItem::Controls, MenuItem::About, MenuItem::Quit],
+                        &[MenuItem::Options, MenuItem::About, MenuItem::Quit],
                         8.0,
                     );
                 });
@@ -523,7 +523,7 @@ fn activate_item(
         MenuItem::Tutorial | MenuItem::OnePlayer | MenuItem::TwoPlayers => {
             menu.choose_game_type(item);
         }
-        MenuItem::Controls => next_state.set(AppState::Controls),
+        MenuItem::Options => next_state.set(AppState::Options),
         MenuItem::About => next_state.set(AppState::About),
         MenuItem::Quit => {
             exit.write(AppExit::Success);
@@ -686,7 +686,7 @@ mod tests {
     }
 
     /// To fit on the screen, 'Start', the list of the types of game and the list of the modes
-    /// are next to each other, with 'Controls', 'About' and 'Quit' next to each other below these
+    /// are next to each other, with 'Options', 'About' and 'Quit' next to each other below these
     #[test]
     fn with_big_keys_the_buttons_fit_on_the_screen_in_two_rows() {
         let mut app = test_app();
@@ -702,8 +702,8 @@ mod tests {
                 .unwrap()
                 .parent()
         };
-        // 'Controls', 'About' and 'Quit' are next to each other
-        let row = parent_of(MenuItem::Controls);
+        // 'Options', 'About' and 'Quit' are next to each other
+        let row = parent_of(MenuItem::Options);
         assert_eq!(parent_of(MenuItem::About), row);
         assert_eq!(parent_of(MenuItem::Quit), row);
         // The options of a list are together
@@ -740,7 +740,7 @@ mod tests {
     }
 
     /// Tests R13.2: The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'),
-    /// a list of the modes ('Beginner' and 'Expert'), 'Controls', 'About' and 'Quit'
+    /// a list of the modes ('Beginner' and 'Expert'), 'Options', 'About' and 'Quit'
     #[test]
     fn menu_has_start_about_quit() {
         let labels: Vec<_> = MenuItem::ALL.iter().map(|item| item.label()).collect();
@@ -753,7 +753,7 @@ mod tests {
                 "Tutorial",
                 "1 player",
                 "2 players",
-                "Controls",
+                "Options",
                 "About",
                 "Quit"
             ]
@@ -798,8 +798,8 @@ mod tests {
                 "2 players",
                 "About",
                 "Beginner",
-                "Controls",
                 "Expert",
+                "Options",
                 "Punl: a 2D Journey",
                 "Quit",
                 "Start",
@@ -949,7 +949,7 @@ mod tests {
         let keys = keys_shown(&mut app);
         for item in [
             MenuItem::Start,
-            MenuItem::Controls,
+            MenuItem::Options,
             MenuItem::About,
             MenuItem::Quit,
         ] {
@@ -1075,21 +1075,21 @@ mod tests {
         );
     }
 
-    /// Tests R13.10: 'Controls' shows the 'Controls' screen, in which the player can set the keys
+    /// Tests R13.10: 'Options' shows the 'Options' screen, in which the player can set the keys
     #[test]
-    fn controls_shows_the_controls_screen() {
+    fn options_shows_the_options_screen() {
         let mut app = test_app();
         app.world_mut()
             .resource_mut::<Menu>()
-            .select(MenuItem::Controls);
+            .select(MenuItem::Options);
         press(&mut app, KeyCode::Enter);
-        assert_eq!(state(&app), AppState::Controls);
+        assert_eq!(state(&app), AppState::Options);
         let mut app = test_app();
-        press(&mut app, KeyCode::KeyC);
-        assert_eq!(state(&app), AppState::Controls);
+        press(&mut app, KeyCode::KeyO);
+        assert_eq!(state(&app), AppState::Options);
     }
 
-    /// Helps to test R13.1: All menu screens (the main menu, 'About' and 'Controls') show an Ardean View
+    /// Helps to test R13.1: All menu screens (the main menu, 'About' and 'Options') show an Ardean View
     #[test]
     fn about_shows_the_about_screen() {
         let mut app = test_app();
@@ -1101,7 +1101,7 @@ mod tests {
         assert_eq!(state(&app), AppState::About);
     }
 
-    /// Tests R13.8: In the menu, pressing 'S' starts the game, 'C' shows the 'Controls' screen,
+    /// Tests R13.8: In the menu, pressing 'S' starts the game, 'O' shows the 'Options' screen,
     #[test]
     fn letter_keys_activate_menu_items() {
         let mut app = test_app();
@@ -1110,6 +1110,9 @@ mod tests {
         let mut app = test_app();
         press(&mut app, KeyCode::KeyS);
         assert_eq!(state(&app), AppState::LevelStart);
+        let mut app = test_app();
+        press(&mut app, KeyCode::KeyO);
+        assert_eq!(state(&app), AppState::Options);
         let mut app = test_app();
         press(&mut app, KeyCode::KeyQ);
         assert_eq!(app.should_exit(), Some(AppExit::Success));

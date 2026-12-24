@@ -276,7 +276,7 @@ fn spawn_control_keys(
 fn shows_control_keys(state: Res<State<AppState>>) -> bool {
     matches!(
         state.get(),
-        AppState::Playing | AppState::Menu | AppState::About | AppState::Controls
+        AppState::Playing | AppState::Menu | AppState::About | AppState::Options
     )
 }
 
@@ -530,7 +530,7 @@ impl Plugin for GamePlayPlugin {
             .add_systems(OnEnter(AppState::Playing), (setup_level, spawn_hud))
             .add_systems(OnEnter(AppState::Menu), spawn_menu_control_keys)
             .add_systems(OnEnter(AppState::About), spawn_menu_control_keys)
-            .add_systems(OnEnter(AppState::Controls), spawn_menu_control_keys)
+            .add_systems(OnEnter(AppState::Options), spawn_menu_control_keys)
             .add_systems(
                 PreUpdate,
                 press_control_keys
@@ -561,7 +561,7 @@ impl Plugin for GamePlayPlugin {
             )
             .add_systems(OnExit(AppState::Menu), remove_level)
             .add_systems(OnExit(AppState::About), remove_level)
-            .add_systems(OnExit(AppState::Controls), remove_level)
+            .add_systems(OnExit(AppState::Options), remove_level)
             .add_systems(
                 Update,
                 (
@@ -633,7 +633,7 @@ pub const SCENES: [AppState; 4] = [
     AppState::Playing,
     AppState::Menu,
     AppState::About,
-    AppState::Controls,
+    AppState::Options,
 ];
 
 /// Is a level shown in the current screen?
@@ -675,7 +675,7 @@ fn setup_level(
 pub const MENU_SCENES: [(AppState, &str); 3] = [
     (AppState::Menu, "menu"),
     (AppState::About, "about"),
-    (AppState::Controls, "controls"),
+    (AppState::Options, "controls"),
 ];
 
 /// Is a menu screen shown?
@@ -2467,7 +2467,7 @@ mod tests {
     #[test]
     fn the_control_keys_are_shown_in_the_bottom_corners() {
         // In the menu screens too
-        for state in [AppState::Menu, AppState::About, AppState::Controls] {
+        for state in [AppState::Menu, AppState::About, AppState::Options] {
             let mut app = test_app();
             go_to(&mut app, state);
             app.update();
