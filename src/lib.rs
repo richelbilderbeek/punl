@@ -40,6 +40,7 @@ pub mod requirements;
 pub mod run_time;
 pub mod spikes;
 pub mod svg;
+pub mod tahti_neml;
 #[cfg(test)]
 pub mod test_utils;
 pub mod tutorial;
@@ -66,6 +67,7 @@ impl Plugin for GamePlugin {
             .add_plugins(mobs::MobsPlugin)
             .add_plugins(run_time::RunTimePlugin)
             .add_plugins(locale::LocalePlugin)
+            .add_plugins(tahti_neml::TahtiNemlPlugin)
             .add_plugins((
                 menu::MenuPlugin,
                 about::AboutPlugin,

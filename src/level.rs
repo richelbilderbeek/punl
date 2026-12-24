@@ -176,6 +176,8 @@ impl Tile {
                 | Tile::Lava
                 | Tile::PitEdge
                 | Tile::PlantEnemy
+                // A Tahti Neml burrows in a ground block
+                | Tile::TahtiNeml
         )
     }
 
@@ -792,7 +794,7 @@ mod tests {
         assert!(svg.contains(r#"width="96" height="16""#));
     }
 
-    /// Tests R12.4: There are 18 enemies each with a unique combination of features
+    /// Tests R12.4: There are 20 enemies each with a unique combination of features
     #[test]
     fn every_enemy_is_unique() {
         let names: Vec<&str> = crate::enemies::EnemyKind::ALL
@@ -800,15 +802,15 @@ mod tests {
             .map(|kind| kind.name())
             .chain(std::iter::once("plant_enemy"))
             .collect();
-        assert_eq!(names.len(), 19);
+        assert_eq!(names.len(), 20);
         // Each looks different: a unique image, with a unique tile
         let images: std::collections::HashSet<String> = names
             .iter()
             .map(|name| std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap())
             .collect();
-        assert_eq!(images.len(), 19);
+        assert_eq!(images.len(), 20);
         let tiles: std::collections::HashSet<&str> = names.iter().copied().collect();
-        assert_eq!(tiles.len(), 19);
+        assert_eq!(tiles.len(), 20);
         for name in names {
             assert!(Tile::ALL.iter().any(|tile| tile.name() == name), "{name}");
         }
@@ -836,7 +838,7 @@ mod tests {
     const NEW_ENEMIES: [&[Tile]; 9] = [
         &[Tile::WalkEnemy, Tile::PlantEnemy],
         &[Tile::HarmlessFloater, Tile::ForwardWalker],
-        &[Tile::HarmlessBouncer, Tile::ForwardFloater],
+        &[Tile::HarmlessBouncer, Tile::ForwardFloater, Tile::TahtiNeml],
         &[Tile::BesSallur, Tile::ForwardBouncer],
         &[Tile::BalatSrar, Tile::HorizontalWalker],
         &[Tile::DownwardFloater, Tile::DownwardBouncer, Tile::MilDwili],

@@ -120,6 +120,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::Enemy(crate::enemies::EnemyKind::BalatSrar) => BALAT_SRAR_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::BesSallur) => BES_SALLUR_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::MilDwili) => MIL_DWILI_SVG,
+        Thing::Enemy(crate::enemies::EnemyKind::TahtiNeml) => TAHTI_NEML_SVG,
         Thing::Nsana => NSANA_SVG,
         Thing::Mob(kind) => kind.svg(),
     }
@@ -199,6 +200,8 @@ fn bouncer_svg(kind: crate::bouncing::BouncerKind) -> &'static str {
 const BALAT_SRAR_SVG: &str = include_str!("../assets/sprites/balat_srar.svg");
 /// The Mil Dwili, from which its colors are read
 const MIL_DWILI_SVG: &str = include_str!("../assets/sprites/mil_dwili.svg");
+/// The Tahti Neml, from which its colors are read
+const TAHTI_NEML_SVG: &str = include_str!("../assets/sprites/tahti_neml.svg");
 /// The nsana, a neutral mob, from which its colors are read
 const NSANA_SVG: &str = include_str!("../assets/sprites/nsana.svg");
 /// The `bes_sallur`, from which the colors of bes sallurs are read

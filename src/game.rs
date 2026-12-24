@@ -772,10 +772,14 @@ pub fn spawn_level(
             .entity(enemy)
             .try_insert((ChildOf(regular_view), DespawnOnExit(state)));
     }
-    // The tiles of enemies are gone: a balat_srar and a Mil Dwili were in water
+    // The tiles of enemies are gone: a balat_srar and a Mil Dwili were in water,
+    // a Tahti Neml in the ground
     for kind in EnemyKind::ALL {
         let left = if matches!(kind, EnemyKind::BalatSrar | EnemyKind::MilDwili) {
             Tile::Water
+        } else if kind == EnemyKind::TahtiNeml {
+            // A Tahti Neml burrows in the ground
+            Tile::Ground
         } else {
             Tile::Empty
         };
@@ -827,11 +831,15 @@ pub fn read_controls(keys: &ButtonInput<KeyCode>, bindings: &KeyBindings) -> Con
 fn player_controls(
     keys: Res<ButtonInput<KeyCode>>,
     bindings: Res<KeyBindings>,
-    mut players: Query<(&mut Body, &Player)>,
+    mut players: Query<(&mut Body, &Player, Has<crate::tahti_neml::Poisoned>)>,
 ) {
     let controls = read_controls(&keys, &bindings);
-    for (mut body, player) in &mut players {
+    for (mut body, player, poisoned) in &mut players {
         apply_controls(&mut body.velocity, controls, player.on_ground);
+        // The poison of a Tahti Neml makes the player slower
+        if poisoned {
+            body.velocity.x *= crate::tahti_neml::POISON_SLOWDOWN;
+        }
     }
 }
 

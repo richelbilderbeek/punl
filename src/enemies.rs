@@ -19,7 +19,7 @@
 //! |-------|------------|--------------|
 //! | 1 | [Harmless walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg), [Plant enemy](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg" alt="harmless_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg" alt="plant_enemy" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/plant_enemy.svg) |
 //! | 2 | [Harmless floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg), [Forward walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg" alt="harmless_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg" alt="forward_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg) |
-//! | 3 | [Harmless bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg), [Forward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg" alt="forward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) |
+//! | 3 | [Harmless bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg), [Forward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg), [Tahti Neml](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tahti_neml.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg" alt="forward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tahti_neml.svg" alt="tahti_neml" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tahti_neml.svg) |
 //! | 4 | [Bes Sallur](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bes_sallur.svg), [Forward bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bes_sallur.svg" alt="bes_sallur" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bes_sallur.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg) |
 //! | 5 | [Balat Srar](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg), [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) |
 //! | 6 | [Downward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg), [Downward bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg), [Mil Dwili](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/mil_dwili.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg" alt="downward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/mil_dwili.svg" alt="mil_dwili" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/mil_dwili.svg) |
@@ -53,10 +53,12 @@ pub enum EnemyKind {
     BesSallur,
     /// A giant carnivorous plant that floats in a water pit
     MilDwili,
+    /// A small creature that burrows through the ground
+    TahtiNeml,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 18] = [
+    pub const ALL: [EnemyKind; 19] = [
         EnemyKind::Walker(WalkerKind::Harmless),
         EnemyKind::Walker(WalkerKind::Forward),
         EnemyKind::Walker(WalkerKind::Horizontal),
@@ -75,6 +77,7 @@ impl EnemyKind {
         EnemyKind::BalatSrar,
         EnemyKind::BesSallur,
         EnemyKind::MilDwili,
+        EnemyKind::TahtiNeml,
     ];
 
     /// The tile that marks where an enemy of this kind starts
@@ -87,6 +90,7 @@ impl EnemyKind {
             EnemyKind::BalatSrar => Tile::BalatSrar,
             EnemyKind::BesSallur => Tile::BesSallur,
             EnemyKind::MilDwili => Tile::MilDwili,
+            EnemyKind::TahtiNeml => Tile::TahtiNeml,
         }
     }
 
@@ -100,6 +104,7 @@ impl EnemyKind {
             EnemyKind::BalatSrar => "balat_srar",
             EnemyKind::BesSallur => "bes_sallur",
             EnemyKind::MilDwili => "mil_dwili",
+            EnemyKind::TahtiNeml => "tahti_neml",
         }
     }
 
@@ -274,6 +279,7 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
         (EnemyKind::BesSallur, _) => assets.bes_sallur.clone(),
         (EnemyKind::MilDwili, EnemyState::Walking) => assets.mil_dwili.clone(),
         (EnemyKind::MilDwili, EnemyState::Striking) => assets.mil_dwili_striking.clone(),
+        (EnemyKind::TahtiNeml, _) => assets.tahti_neml.clone(),
     }
 }
 
@@ -285,6 +291,7 @@ pub fn size(enemy: &Enemy) -> Vec2 {
         EnemyKind::BesSallur => Vec2::new(BES_SALLUR_LENGTH, TILE_SIZE),
         EnemyKind::BalatSrar => Vec2::new(2.0 * TILE_SIZE, TILE_SIZE),
         EnemyKind::MilDwili => Vec2::new(2.0 * TILE_SIZE, 3.0 * TILE_SIZE),
+        EnemyKind::TahtiNeml => Vec2::splat(crate::tahti_neml::TAHTI_NEML_SIZE),
         // Half a circle: as wide as a tile, half as high
         EnemyKind::Walker(_) => Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
         _ => Vec2::splat(TILE_SIZE),
@@ -336,7 +343,7 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
 pub const INTRODUCED_ENEMIES: [&[&str]; 9] = [
     &["harmless_walker", "plant_enemy"],
     &["harmless_floater", "forward_walker"],
-    &["harmless_bouncer", "forward_floater"],
+    &["harmless_bouncer", "forward_floater", "tahti_neml"],
     &["bes_sallur", "forward_bouncer"],
     &["balat_srar", "horizontal_walker"],
     &["downward_floater", "downward_bouncer", "mil_dwili"],
@@ -414,6 +421,7 @@ impl Plugin for EnemiesPlugin {
                 mil_dwilis_strike,
             )
                 .chain()
+                .after(crate::game::move_player)
                 .run_if(crate::game::in_a_scene)
                 .run_if(resource_exists::<CurrentLevel>)
                 .run_if(not(resource_exists::<crate::game::Death>))
@@ -562,6 +570,8 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
         }
     } else if enemy.kind == EnemyKind::BesSallur {
         move_bes_sallur(enemy, body, player, seconds);
+    } else if enemy.kind == EnemyKind::TahtiNeml {
+        crate::tahti_neml::move_tahti_neml(enemy, body, player, seconds);
     }
     // A balat_srar lies still on the bottom of the water
 }
@@ -661,6 +671,10 @@ fn enemy_contacts(
 ) {
     for (player_entity, mut player, mut player_state) in &mut players {
         for (entity, body, enemy) in &enemies {
+            // A Tahti Neml poisons the player, see `crate::tahti_neml`
+            if enemy.kind == EnemyKind::TahtiNeml {
+                continue;
+            }
             // The player can stand on the top of a Mil Dwili, which floats at the surface
             if enemy.kind == EnemyKind::MilDwili && stands_on(&player, body) {
                 player.position.y = body.position.y + f32::midpoint(body.size.y, player.size.y);

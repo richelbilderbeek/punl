@@ -250,6 +250,7 @@ ENEMY_SOUNDS = {
     "plant_enemy": (330, "triangle", [0, 0, 0], 0.3, 0.0, 0.0),
     "balat_srar": (180, "triangle", [0, 3, 7, 3], 0.6, 0.03, 0.0),
     "mil_dwili": (140, "triangle", [0, -2, -5, -2], 0.8, 0.06, -0.1),
+    "tahti_neml": (700, "square", [0, 2, 0, 2], 0.1, 0.0, 0.0),
     "aggressive_walker": (900, "square", [0], 0.12, 0.0, -0.5),
     "harmless_floater": (260, "triangle", [0, -3, -6], 0.35, 0.05, 0.0),
     "forward_floater": (290, "triangle", [0, 4, 0, -3], 0.35, 0.05, 0.0),

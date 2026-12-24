@@ -29,6 +29,7 @@ pub struct GameAssets {
     pub mil_dwili: Handle<Image>,
     /// A Mil Dwili with its arms extended
     pub mil_dwili_striking: Handle<Image>,
+    pub tahti_neml: Handle<Image>,
     pub bes_sallur: Handle<Image>,
     pub nsana: Handle<Image>,
     pub bar_prala: Handle<Image>,
@@ -236,6 +237,7 @@ pub fn load_assets(
         balat_srar: asset_server.load("sprites/balat_srar.svg"),
         mil_dwili: asset_server.load("sprites/mil_dwili.svg"),
         mil_dwili_striking: asset_server.load("sprites/mil_dwili_striking.svg"),
+        tahti_neml: asset_server.load("sprites/tahti_neml.svg"),
         bes_sallur: asset_server.load("sprites/bes_sallur.svg"),
         nsana: asset_server.load("sprites/nsana.svg"),
         bar_prala: asset_server.load("sprites/bar_prala.svg"),

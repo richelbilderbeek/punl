@@ -71,7 +71,7 @@ LEVELS = {
 NEW_ENEMIES = [
     [WALK_ENEMY, PLANT_ENEMY],
     [HARMLESS_FLOATER, FORWARD_WALKER],
-    [HARMLESS_BOUNCER, FORWARD_FLOATER],
+    [HARMLESS_BOUNCER, FORWARD_FLOATER, TAHTI_NEML],
     [BES_SALLUR, FORWARD_BOUNCER],
     [BALAT_SRAR, HORIZONTAL_WALKER],
     [DOWNWARD_FLOATER, DOWNWARD_BOUNCER, MIL_DWILI],
@@ -139,6 +139,9 @@ def without_bricks_and_hard_blocks(level):
 # The levels on Dahl Radam, which each have pits in which a bes_sallur lurks, and how many
 DAHL_RADAM = [4, 5, 6]
 BES_SALLURS = 2
+# The number of Tahti Neml in each level: most near the fields of Jirri Basla, in levels 3 and 7,
+# and one in the other levels that are not in a city
+TAHTI_NEMLS = {3: 3, 4: 1, 5: 1, 6: 1, 7: 3, 8: 1}
 # The number of nsana in a city level. Other levels have one
 NSANA_IN_CITIES = 5
 # The length of a bes_sallur, and so of its pit, in blocks
@@ -187,6 +190,8 @@ def wanted_enemies(number, rng):
     wanted = {kind: 0 for kind in ENEMY_ORDER}
     # The bes_sallurs only lurk on Dahl Radam, in a fixed number of pits
     wanted[BES_SALLUR] = BES_SALLURS if number in DAHL_RADAM else 0
+    # The Tahti Neml mostly burrow near the fields of Jirri Basla, a few in the other levels
+    wanted[TAHTI_NEML] = TAHTI_NEMLS.get(number, 0)
 
     def room(kind):
         group = group_of(kind)
@@ -198,10 +203,11 @@ def wanted_enemies(number, rng):
         kind = rng.choice([kind for kind in kinds if room(kind)])
         wanted[kind] += 1
 
-    new = [kind for kind in NEW_ENEMIES[number - 1] if kind != BES_SALLUR]
-    known = [kind for kinds in NEW_ENEMIES[:number - 1] for kind in kinds if kind != BES_SALLUR]
-    new_bes_sallurs = wanted[BES_SALLUR] if BES_SALLUR in NEW_ENEMIES[number - 1] else 0
-    for _ in range(total if not known else max(1, -(-total // 4) - new_bes_sallurs)):
+    fixed = [BES_SALLUR, TAHTI_NEML]
+    new = [kind for kind in NEW_ENEMIES[number - 1] if kind not in fixed]
+    known = [kind for kinds in NEW_ENEMIES[:number - 1] for kind in kinds if kind not in fixed]
+    new_fixed = sum(wanted[kind] for kind in fixed if kind in NEW_ENEMIES[number - 1])
+    for _ in range(total if not known else max(len(new), -(-total // 4) - new_fixed)):
         # Each new type equally often
         add([min(new, key=lambda kind: wanted[kind])])
     while sum(wanted.values()) < total:
@@ -276,6 +282,17 @@ def build(number, seed=None):
             level.set(column + offset, top + 1, EMPTY)
         level.set(column, top + 1, BES_SALLUR)
         take(column - 1, column + BES_SALLUR_LENGTH)
+    # Tahti Neml, that burrow in the upper layer of the ground: under the field of Jirri Basla,
+    # or elsewhere
+    for index in range(wanted[TAHTI_NEML]):
+        if number in JIRRI_BASLA_LEVELS:
+            column = JIRRI_BASLA_FIELD + 2 + index * 8
+        else:
+            candidates = places(1, 1)
+            assert candidates, f"No room for a Tahti Neml in level {number}"
+            column = rng.choice(candidates)
+            take(column - 1, column + 1)
+        level.set(column, tops[column], TAHTI_NEML)
     # Lower areas: with lava, or holding water and a balat_srar
     areas = []
     balat_srars = wanted[BALAT_SRAR]
