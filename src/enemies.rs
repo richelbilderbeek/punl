@@ -51,10 +51,12 @@ pub enum EnemyKind {
     BalatSrar,
     /// A snake that lurks in a pit on Dahl Radam
     BesSallur,
+    /// A giant carnivorous plant that floats in a water pit
+    MilDwili,
 }
 
 impl EnemyKind {
-    pub const ALL: [EnemyKind; 17] = [
+    pub const ALL: [EnemyKind; 18] = [
         EnemyKind::Walker(WalkerKind::Harmless),
         EnemyKind::Walker(WalkerKind::Forward),
         EnemyKind::Walker(WalkerKind::Horizontal),
@@ -72,6 +74,7 @@ impl EnemyKind {
         EnemyKind::Bouncer(BouncerKind::Aggressive),
         EnemyKind::BalatSrar,
         EnemyKind::BesSallur,
+        EnemyKind::MilDwili,
     ];
 
     /// The tile that marks where an enemy of this kind starts
@@ -83,6 +86,7 @@ impl EnemyKind {
             EnemyKind::Bouncer(kind) => kind.tile(),
             EnemyKind::BalatSrar => Tile::BalatSrar,
             EnemyKind::BesSallur => Tile::BesSallur,
+            EnemyKind::MilDwili => Tile::MilDwili,
         }
     }
 
@@ -95,13 +99,14 @@ impl EnemyKind {
             EnemyKind::Bouncer(kind) => kind.name(),
             EnemyKind::BalatSrar => "balat_srar",
             EnemyKind::BesSallur => "bes_sallur",
+            EnemyKind::MilDwili => "mil_dwili",
         }
     }
 
     /// Can this kind of enemy be jumped on?
     #[must_use]
     pub fn can_be_jumped_on(self) -> bool {
-        self != EnemyKind::BesSallur
+        !matches!(self, EnemyKind::BesSallur | EnemyKind::MilDwili)
     }
 }
 
@@ -267,6 +272,8 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
         (EnemyKind::Bouncer(kind), _) => assets.bouncers[kind as usize].clone(),
         (EnemyKind::BalatSrar, _) => assets.balat_srar.clone(),
         (EnemyKind::BesSallur, _) => assets.bes_sallur.clone(),
+        (EnemyKind::MilDwili, EnemyState::Walking) => assets.mil_dwili.clone(),
+        (EnemyKind::MilDwili, EnemyState::Striking) => assets.mil_dwili_striking.clone(),
     }
 }
 
@@ -277,6 +284,7 @@ pub fn size(enemy: &Enemy) -> Vec2 {
     match enemy.kind {
         EnemyKind::BesSallur => Vec2::new(BES_SALLUR_LENGTH, TILE_SIZE),
         EnemyKind::BalatSrar => Vec2::new(2.0 * TILE_SIZE, TILE_SIZE),
+        EnemyKind::MilDwili => Vec2::new(2.0 * TILE_SIZE, 3.0 * TILE_SIZE),
         // Half a circle: as wide as a tile, half as high
         EnemyKind::Walker(_) => Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
         _ => Vec2::splat(TILE_SIZE),
@@ -311,6 +319,9 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
                             Vec2::new((BES_SALLUR_LENGTH - TILE_SIZE) / 2.0, 0.0)
                         }
                         EnemyKind::BalatSrar => Vec2::new(TILE_SIZE / 2.0, 0.0),
+                        // A Mil Dwili floats with its top at its tile, two blocks wide and
+                        // three blocks high
+                        EnemyKind::MilDwili => Vec2::new(TILE_SIZE / 2.0, -TILE_SIZE),
                         // A walker is on the bottom of its tile
                         EnemyKind::Walker(_) => Vec2::new(0.0, -TILE_SIZE / 4.0),
                         _ => Vec2::ZERO,
@@ -321,14 +332,14 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
         .collect()
 }
 
-/// The names of the types of enemies that each level introduces, two per level
+/// The names of the types of enemies that each level introduces, two or more per level
 pub const INTRODUCED_ENEMIES: [&[&str]; 9] = [
     &["harmless_walker", "plant_enemy"],
     &["harmless_floater", "forward_walker"],
     &["harmless_bouncer", "forward_floater"],
     &["bes_sallur", "forward_bouncer"],
     &["balat_srar", "horizontal_walker"],
-    &["downward_floater", "downward_bouncer"],
+    &["downward_floater", "downward_bouncer", "mil_dwili"],
     &["upwards_walker", "upwards_floater"],
     &["upwards_bouncer", "aggressive_walker"],
     &["aggressive_floater", "aggressive_bouncer"],
@@ -396,6 +407,7 @@ impl Plugin for EnemiesPlugin {
             Update,
             (
                 move_enemies,
+                mil_dwilis_strike,
                 open_gravel,
                 enemy_contacts,
                 move_outlines,
@@ -585,6 +597,44 @@ fn move_bes_sallur(enemy: &mut Enemy, body: &mut Body, player: &Body, seconds: f
     }
 }
 
+/// How far the arms of a Mil Dwili reach under it, in pixels: to the bottom of its pit
+pub const MIL_DWILI_REACH: f32 = 2.0 * TILE_SIZE;
+
+/// When a player is under a Mil Dwili, it extends its arms and kills the player at once,
+/// even when the player has thick skin
+fn mil_dwilis_strike(
+    mut commands: Commands,
+    assets: Res<GameAssets>,
+    players: Query<&Body, With<Player>>,
+    mut enemies: Query<(Entity, &mut Enemy, &Body, &mut Sprite), Without<Player>>,
+) {
+    for (entity, mut enemy, body, mut sprite) in &mut enemies {
+        if enemy.kind != EnemyKind::MilDwili {
+            continue;
+        }
+        let bottom = body.position.y - body.size.y / 2.0;
+        let under = players.iter().any(|player| {
+            (player.position.x - body.position.x).abs() < f32::midpoint(body.size.x, player.size.x)
+                && player.position.y + player.size.y / 2.0 <= bottom + 1.0
+                && player.position.y - player.size.y / 2.0 >= bottom - MIL_DWILI_REACH - 1.0
+        });
+        if under {
+            enemy.state = EnemyState::Striking;
+            commands.insert_resource(crate::game::Death::new());
+            // With its arms extended, it is two blocks longer, at its bottom
+            sprite.image = image(&assets, &enemy);
+            let height = body.size.y + MIL_DWILI_REACH;
+            sprite.custom_size = Some(Vec2::new(body.size.x, height));
+            commands
+                .entity(entity)
+                .try_insert(bevy::sprite::Anchor(Vec2::new(
+                    0.0,
+                    0.5 - body.size.y / 2.0 / height,
+                )));
+        }
+    }
+}
+
 /// After jumping on an enemy, the player bounces up from the top of the enemy
 fn bounce(player: &mut Body, enemy: &Body) {
     player.velocity.y = BOUNCE_SPEED;
@@ -608,7 +658,8 @@ fn enemy_contacts(
             } else if enemy.kind == EnemyKind::BesSallur {
                 contact(&player, body)
             } else {
-                // A balat_srar is a neutral mob: touching it does nothing
+                // A balat_srar is a neutral mob: touching it does nothing.
+                // A Mil Dwili only kills a player under it, see `mil_dwilis_strike`
                 Contact::None
             };
             if touch == Contact::None {
@@ -813,6 +864,114 @@ mod tests {
             }
         }
         assert!(count > 0);
+    }
+
+    /// A flat level, with the top of the ground at row 6, and a water pit of 4 blocks wide
+    /// and 5 blocks deep, from column 20, with a Mil Dwili floating at its top, in its middle
+    fn play_with_a_mil_dwili() -> App {
+        let mut level = Level::new(40, 13);
+        for column in 0..40 {
+            for row in 6..13 {
+                level.set_tile(column, row, Tile::Ground);
+            }
+        }
+        level.set_tile(2, 5, Tile::PlayerStart);
+        for column in 20..24 {
+            for row in 6..11 {
+                level.set_tile(column, row, Tile::Water);
+            }
+        }
+        level.set_tile(21, 6, Tile::MilDwili);
+        let mut app = test_app();
+        let path = temp_level_path("mil_dwili");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app
+    }
+
+    /// Tests R12.21: A Mil Dwili is an enemy that floats in the many water pits of Arde.
+    /// It is 2 blocks wide and 3 blocks high
+    #[test]
+    fn a_mil_dwili_floats_in_a_water_pit() {
+        let mut app = play_with_a_mil_dwili();
+        let (enemy, body) = enemy(&mut app);
+        assert_eq!(enemy.kind, EnemyKind::MilDwili);
+        assert_eq!(body.size, Vec2::new(2.0 * TILE_SIZE, 3.0 * TILE_SIZE));
+        // It floats: it stays where it is
+        for _ in 0..30 {
+            app.update();
+        }
+        assert_eq!(self::enemy(&mut app).1.position, body.position);
+        // Its top is at the surface of the water, which is at the top of the pit:
+        // row 6, which is 7 blocks from the bottom of the level of 13 blocks high
+        let top = body.position.y + body.size.y / 2.0;
+        assert!((top - 7.0 * TILE_SIZE).abs() < 0.01, "{top}");
+        assert!(EnemyKind::ALL.contains(&EnemyKind::MilDwili));
+    }
+
+    /// Tests R12.21.1: The water pits in which a Mil Dwili floats are 4 blocks wide and 5 blocks high.
+    /// Level 6 introduces the Mil Dwili
+    #[test]
+    fn a_mil_dwili_floats_in_a_water_pit_of_4_by_5_blocks() {
+        let mut count = 0;
+        for number in 1..=crate::level::LEVEL_COUNT {
+            let level = Level::load(crate::level::level_path(number)).unwrap();
+            for (column, row) in level.find(Tile::MilDwili) {
+                assert!(number >= 6, "level {number}");
+                let (column, row) = (column as i32, row as i32);
+                // The pit: one block at the left of the Mil Dwili, two under it, one at its right
+                for x in column - 1..column + 3 {
+                    for y in row..row + 5 {
+                        let tile = level.tile(x, y);
+                        assert!(
+                            tile == Tile::Water || (x, y) == (column, row),
+                            "level {number}: {tile:?} at {x}, {y}"
+                        );
+                    }
+                    // Ground under it
+                    assert!(level.tile(x, row + 5).is_solid(), "level {number}");
+                }
+                // Ground at both sides
+                for y in row..row + 5 {
+                    assert!(level.tile(column - 2, y).is_solid(), "level {number}");
+                    assert!(level.tile(column + 3, y).is_solid(), "level {number}");
+                }
+                count += 1;
+            }
+        }
+        assert!(count > 0);
+        assert!(introduced_enemies(6).contains(&"mil_dwili"));
+    }
+
+    /// Tests R12.21.2: When the player is under a Mil Dwili, the Mil Dwili extends its arms and
+    /// kills the player at once, even when the player has thick skin
+    #[test]
+    fn a_mil_dwili_kills_a_player_under_it() {
+        let mut app = play_with_a_mil_dwili();
+        let (_, body) = enemy(&mut app);
+        // Next to it, nothing happens
+        set_player(&mut app, body.position + Vec2::new(-3.0 * TILE_SIZE, 0.0), Vec2::ZERO);
+        app.update();
+        assert!(!died(&app));
+        // Under it, the player dies at once, also with thick skin
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        app.world_mut()
+            .entity_mut(player)
+            .insert(crate::game::ThickSkin);
+        set_player(
+            &mut app,
+            body.position - Vec2::new(0.0, 2.4 * TILE_SIZE),
+            Vec2::ZERO,
+        );
+        app.update();
+        assert!(died(&app));
+        // It has extended its arms
+        assert_eq!(self::enemy(&mut app).0.state, EnemyState::Striking);
     }
 
     /// A flat level, with the top of the ground at row 13, and a `bes_sallur` under it,

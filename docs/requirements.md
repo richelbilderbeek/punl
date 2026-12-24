@@ -384,6 +384,16 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
+| R12.22 | A Tahti Neml is a small enemy that burrows in the ground, as in the book. It is 0.25 by 0.25 blocks. As it burrows, its sprite may overlap with ground blocks | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/20) |
+| R12.22.1 | When a Tahti Neml moves through the upper layer of the ground, that ground shakes | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/20) |
+| R12.22.2 | When the player moves on shaking ground, the Tahti Neml digs up and tries to attack the player | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/20) |
+| R12.22.3 | When a Tahti Neml touches the player, it injects poison into the player: the player is 50% slower for 30 seconds | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/20) |
+| R12.22.4 | Tahti Neml mostly live near the fields of Jirri Basla, in levels 3 and 7, and a few in the other levels that are not in a city. Level 3 introduces the Tahti Neml | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/20) |
+
+### Tahti Neml
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
 | R12.22 | A Tahti Neml is an enemy: a small creature that burrows through the ground, as in the book. It is 0.25 by 0.25 blocks. As it burrows, its sprite may overlap with ground blocks | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/19) |
 | R12.22.1 | When a Tahti Neml moves through the upper layer of the ground, the ground above it shakes | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/19) |
 | R12.22.2 | When the player moves on shaking ground, the Tahti Neml digs up and tries to attack the player | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/19) |

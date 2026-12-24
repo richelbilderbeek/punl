@@ -83,11 +83,15 @@ pub enum Tile {
     BarPrala,
     /// Where a Jirri Basla, a crop, a stationary neutral mob, is, at its left
     JirriBasla,
+    /// Where a Mil Dwili floats in a water pit, at its top left
+    MilDwili,
+    /// Where a Tahti Neml burrows through the ground
+    TahtiNeml,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 38] = [
+    pub const ALL: [Tile; 40] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -126,6 +130,8 @@ impl Tile {
         Tile::Brick,
         Tile::BarPrala,
         Tile::JirriBasla,
+        Tile::MilDwili,
+        Tile::TahtiNeml,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -215,6 +221,8 @@ impl Tile {
             Tile::Brick => "brick",
             Tile::BarPrala => "bar_prala",
             Tile::JirriBasla => "jirri_basla",
+            Tile::MilDwili => "mil_dwili",
+            Tile::TahtiNeml => "tahti_neml",
         }
     }
 }
