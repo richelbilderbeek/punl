@@ -82,7 +82,7 @@ fn spawn_developer_text(
     mut images: ResMut<Assets<Image>>,
     language: Option<Res<crate::locale::Language>>,
 ) {
-    let language = language.map(|language| *language).unwrap_or_default();
+    let language = language.as_deref().copied().unwrap_or_default();
     commands.spawn((
         DeveloperText,
         outlined_text(&mut images, &developer_text(language), DEVELOPER_TEXT_SIZE),
