@@ -306,6 +306,11 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
     - [x] R12.5.4: whenever a compartment with a spike is touched by the player, for 500 ms,
       a spike is drawn that extrudes from that compartment. This is one of the few exceptions
       where sprites may overlap: when the player and a spike overlap, it is clear that the player is hurt
+    - [ ] R12.5.5: a spike unfolds as in the physiology of
+      [issue #1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/1):
+      first muscles pull the red shell of the compartment open,
+      then purple muscles push out the folded, zigzag spike until it is straight,
+      after which the spike folds back again
 - [x] R12.6: Each level introduces two or more new types of enemy, as in Table 1.
   Level 4, the first on Dahl Radam, introduces the bes_sallur.
   A level has no enemies of a type that a later level introduces.

@@ -63,6 +63,27 @@ impl SpikeDirection {
     }
 }
 
+/// The color of the muscles that push out a spike
+pub const PURPLE: &str = "#d020e0";
+
+/// The number of frames of the animation of a spike
+pub const SPIKE_FRAMES: usize = 1;
+
+/// The number of frames in which the shell opens, before the spike is pushed out
+pub const SPIKE_SHELL_FRAMES: usize = 1;
+
+/// The frame of the animation of a spike, from 0.0 (just touched) to 1.0 (gone)
+#[must_use]
+pub fn spike_frame(_progress: f32) -> usize {
+    0
+}
+
+/// The SVG document of a frame of the animation of a spike that points to the right
+#[must_use]
+pub fn spike_frame_svg(_frame: usize) -> String {
+    String::new()
+}
+
 /// A spike that extrudes from an enemy, and how long it is still drawn, in seconds
 #[derive(Component, Debug)]
 pub struct Spike {
@@ -139,6 +160,7 @@ mod tests {
     use crate::game::LevelPath;
     use crate::game::tests_support::{flat_level, set_player};
     use crate::level::{TILE_SIZE, Tile};
+    use crate::svg::svg_to_image;
     use crate::test_utils::*;
 
     fn spikes(app: &mut App) -> Vec<(SpikeDirection, Body)> {
@@ -216,5 +238,44 @@ mod tests {
             );
             assert!((direction.unit().length() - 1.0).abs() < f32::EPSILON);
         }
+    }
+
+    /// Tests R12.5.5: a spike unfolds as in the physiology of issue #1:
+    /// first muscles pull the red shell of the compartment open,
+    /// then purple muscles push out the folded, zigzag spike until it is straight,
+    /// after which the spike folds back again
+    #[test]
+    fn a_spike_unfolds_and_folds_back() {
+        // First the shell opens, without a spike
+        assert_eq!(spike_frame(0.0), 0);
+        assert!(!spike_frame_svg(0).contains(PURPLE));
+        assert!(spike_frame(0.2) < SPIKE_SHELL_FRAMES);
+        // Then the spike unfolds, pushed out by the purple muscles, until it is straight
+        assert!(spike_frame_svg(SPIKE_SHELL_FRAMES).contains(PURPLE));
+        assert_eq!(spike_frame(0.7), SPIKE_FRAMES - 1);
+        let frames: Vec<String> = (0..SPIKE_FRAMES).map(spike_frame_svg).collect();
+        for (index, frame) in frames.iter().enumerate() {
+            assert!(svg_to_image(frame.as_bytes(), 1.0).is_ok());
+            assert!(!frames[..index].contains(frame), "frame {index}");
+        }
+        // Then it folds back
+        assert!(spike_frame(0.95) < spike_frame(0.7));
+        assert!(spike_frame(0.95) >= SPIKE_SHELL_FRAMES);
+        // The frames are shown in the game, pointing in the direction of the spike
+        let mut app = test_app();
+        let enemy = app.world_mut().spawn_empty().id();
+        app.world_mut().spawn(Spike {
+            enemy,
+            direction: SpikeDirection::Up,
+            seconds: SPIKE_SECONDS,
+        });
+        app.update();
+        let (sprite, transform) = app
+            .world_mut()
+            .query_filtered::<(&Sprite, &Transform), With<Spike>>()
+            .single(app.world())
+            .unwrap();
+        assert!(sprite.custom_size.is_some());
+        assert!(transform.rotation.to_euler(EulerRot::XYZ).2 > 1.0);
     }
 }
