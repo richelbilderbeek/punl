@@ -40,36 +40,84 @@ impl MenuItem {
         MenuItem::Quit,
     ];
 
-    /// The key that activates the menu item: the first letter of its label
+    /// The key of the text of the menu item in `assets/locales/<language>/menu.ftl`
     #[must_use]
-    pub fn key(self) -> KeyCode {
+    pub fn text_key(self) -> &'static str {
         match self {
-            MenuItem::Start => KeyCode::KeyS,
-            MenuItem::Beginner => KeyCode::KeyB,
-            MenuItem::Expert => KeyCode::KeyE,
-            MenuItem::Tutorial => KeyCode::KeyT,
-            MenuItem::OnePlayer => KeyCode::Digit1,
-            MenuItem::TwoPlayers => KeyCode::Digit2,
-            MenuItem::Options => KeyCode::KeyO,
-            MenuItem::About => KeyCode::KeyA,
-            MenuItem::Quit => KeyCode::KeyQ,
+            MenuItem::Start => "menu-start",
+            MenuItem::Beginner => "menu-beginner",
+            MenuItem::Expert => "menu-expert",
+            MenuItem::Tutorial => "menu-tutorial",
+            MenuItem::OnePlayer => "menu-one-player",
+            MenuItem::TwoPlayers => "menu-two-players",
+            MenuItem::Options => "menu-options",
+            MenuItem::About => "menu-about",
+            MenuItem::Quit => "menu-quit",
         }
     }
 
-    /// The text shown on the menu button
+    /// The key that activates the menu item: the first letter of its label
     #[must_use]
-    pub fn label(self) -> &'static str {
-        match self {
-            MenuItem::Start => "Start",
-            MenuItem::Beginner => "Beginner",
-            MenuItem::Expert => "Expert",
-            MenuItem::Tutorial => "Tutorial",
-            MenuItem::OnePlayer => "1 player",
-            MenuItem::TwoPlayers => "2 players",
-            MenuItem::Options => "Options",
-            MenuItem::About => "About",
-            MenuItem::Quit => "Quit",
-        }
+    pub fn key(self, language: crate::locale::Language) -> KeyCode {
+        let first = self.label(language).chars().next().unwrap_or(' ');
+        key_of(first).unwrap_or(KeyCode::F24)
+    }
+
+    /// The text shown on the menu button, in a language
+    #[must_use]
+    pub fn label(self, language: crate::locale::Language) -> String {
+        crate::locale::text(language, self.text_key(), &[])
+    }
+}
+
+/// The key of a letter or digit, such as `KeyCode::KeyS` for 'S' or 's'
+#[must_use]
+pub fn key_of(character: char) -> Option<KeyCode> {
+    const LETTERS: [KeyCode; 26] = [
+        KeyCode::KeyA,
+        KeyCode::KeyB,
+        KeyCode::KeyC,
+        KeyCode::KeyD,
+        KeyCode::KeyE,
+        KeyCode::KeyF,
+        KeyCode::KeyG,
+        KeyCode::KeyH,
+        KeyCode::KeyI,
+        KeyCode::KeyJ,
+        KeyCode::KeyK,
+        KeyCode::KeyL,
+        KeyCode::KeyM,
+        KeyCode::KeyN,
+        KeyCode::KeyO,
+        KeyCode::KeyP,
+        KeyCode::KeyQ,
+        KeyCode::KeyR,
+        KeyCode::KeyS,
+        KeyCode::KeyT,
+        KeyCode::KeyU,
+        KeyCode::KeyV,
+        KeyCode::KeyW,
+        KeyCode::KeyX,
+        KeyCode::KeyY,
+        KeyCode::KeyZ,
+    ];
+    const DIGITS: [KeyCode; 10] = [
+        KeyCode::Digit0,
+        KeyCode::Digit1,
+        KeyCode::Digit2,
+        KeyCode::Digit3,
+        KeyCode::Digit4,
+        KeyCode::Digit5,
+        KeyCode::Digit6,
+        KeyCode::Digit7,
+        KeyCode::Digit8,
+        KeyCode::Digit9,
+    ];
+    let character = character.to_ascii_uppercase();
+    if character.is_ascii_uppercase() {
+        Some(LETTERS[(character as u8 - b'A') as usize])
+    } else {
+        character.to_digit(10).map(|digit| DIGITS[digit as usize])
     }
 }
 
@@ -223,14 +271,21 @@ impl Plugin for MenuPlugin {
 }
 
 /// The tip that flies over the menu the first time it is shown: how to trigger a flashbang
-pub const MENU_TIP: &str = "Tip: hold [Space] 3 seconds";
+#[must_use]
+pub fn menu_tip(language: crate::locale::Language) -> String {
+    crate::locale::text(language, "menu-tip", &[("action", "[Space]")])
+}
 
 /// The hint that flies over the menu the first time it is shown
-fn spawn_hint(commands: &mut Commands, images: &mut Assets<Image>) {
+fn spawn_hint(
+    commands: &mut Commands,
+    images: &mut Assets<Image>,
+    language: crate::locale::Language,
+) {
     let hint = MenuHint::default();
     commands.spawn((
         DespawnOnExit(AppState::Menu),
-        crate::key_text::key_text_in(images, MENU_TIP, 32.0, hint_node(&hint)),
+        crate::key_text::key_text_in(images, &menu_tip(language), 32.0, hint_node(&hint)),
         hint,
         ZIndex(1),
     ));
@@ -251,10 +306,11 @@ fn spawn_buttons(
     images: &mut Assets<Image>,
     items: &[MenuItem],
     gap: f32,
+    language: crate::locale::Language,
 ) {
     let labels: Vec<_> = items
         .iter()
-        .map(|&item| button_label(images, item))
+        .map(|&item| button_label(images, item, language))
         .collect();
     parent.spawn(row(gap)).with_children(|row| {
         for (&item, label) in items.iter().zip(labels) {
@@ -271,12 +327,13 @@ fn spawn_menu(
     menu: Res<Menu>,
     mut images: ResMut<Assets<Image>>,
     asset_server: Res<AssetServer>,
+    language: Res<crate::locale::Language>,
     mut hint_shown: Local<bool>,
 ) {
     // The first time the menu is shown, a hint flies over it
     if !*hint_shown {
         *hint_shown = true;
-        spawn_hint(&mut commands, &mut images);
+        spawn_hint(&mut commands, &mut images, *language);
     }
     let title = outlined_text(&mut images, "Punl: a 2D Journey", 48.0);
     commands
@@ -345,14 +402,19 @@ fn spawn_menu(
                 ))
                 .with_children(|column| {
                     // 'Start', with the lists of the types of game and of the modes next to it
-                    let start = button_label(&mut images, MenuItem::Start);
+                    let start = button_label(&mut images, MenuItem::Start, *language);
                     column.spawn(row(16.0)).with_children(|row| {
                         row.spawn(menu_button(MenuItem::Start))
                             .with_children(|button| {
                                 button.spawn(start);
                             });
-                        spawn_list(row, &mut images, &GAME_TYPES);
-                        spawn_list(row, &mut images, &[MenuItem::Beginner, MenuItem::Expert]);
+                        spawn_list(row, &mut images, &GAME_TYPES, *language);
+                        spawn_list(
+                            row,
+                            &mut images,
+                            &[MenuItem::Beginner, MenuItem::Expert],
+                            *language,
+                        );
                     });
                     // 'Options', 'About' and 'Quit'
                     spawn_buttons(
@@ -360,6 +422,7 @@ fn spawn_menu(
                         &mut images,
                         &[MenuItem::Options, MenuItem::About, MenuItem::Quit],
                         8.0,
+                        *language,
                     );
                 });
         });
@@ -396,7 +459,12 @@ pub const LIST_OPTION_HEIGHT: f32 = MENU_BUTTON_HEIGHT / 3.0;
 pub const LIST_OPTION_WIDTH: f32 = 96.0;
 
 /// A list of options in the main menu, above each other, with the chosen one in bold
-fn spawn_list(parent: &mut ChildSpawnerCommands, images: &mut Assets<Image>, items: &[MenuItem]) {
+fn spawn_list(
+    parent: &mut ChildSpawnerCommands,
+    images: &mut Assets<Image>,
+    items: &[MenuItem],
+    language: crate::locale::Language,
+) {
     parent
         .spawn(Node {
             flex_direction: FlexDirection::Column,
@@ -405,8 +473,16 @@ fn spawn_list(parent: &mut ChildSpawnerCommands, images: &mut Assets<Image>, ite
         .with_children(|column| {
             for &item in items {
                 let size = LIST_FONT_SIZE;
-                let regular = images.add(crate::svg::small_text_image(item.label(), size, false));
-                let bold = images.add(crate::svg::small_text_image(item.label(), size, true));
+                let regular = images.add(crate::svg::small_text_image(
+                    &item.label(language),
+                    size,
+                    false,
+                ));
+                let bold = images.add(crate::svg::small_text_image(
+                    &item.label(language),
+                    size,
+                    true,
+                ));
                 column
                     .spawn((
                         Button,
@@ -425,7 +501,7 @@ fn spawn_list(parent: &mut ChildSpawnerCommands, images: &mut Assets<Image>, ite
                     ))
                     .with_children(|button| {
                         button.spawn((
-                            crate::svg::OutlinedText(item.label().to_string()),
+                            crate::svg::OutlinedText(item.label(language)),
                             ListOption {
                                 item,
                                 regular: regular.clone(),
@@ -537,6 +613,7 @@ fn menu_keyboard(
     mut mode: ResMut<GameMode>,
     mut next_state: ResMut<NextState<AppState>>,
     mut exit: MessageWriter<AppExit>,
+    language: Res<crate::locale::Language>,
 ) {
     if keys.just_pressed(KeyCode::ArrowDown) {
         menu.select_next();
@@ -566,7 +643,7 @@ fn menu_keyboard(
         );
     }
     for item in MenuItem::ALL {
-        if keys.just_pressed(item.key()) {
+        if keys.just_pressed(item.key(*language)) {
             menu.select(item);
             activate_item(item, &mut menu, &mut mode, &mut next_state, &mut exit);
         }
@@ -604,16 +681,20 @@ fn on_button_activated(
 pub const MENU_KEY_SCALE: f32 = 2.0;
 
 /// The label of a menu button: the image of its key, as its first letter, and the rest of its text
-fn button_label(images: &mut Assets<Image>, item: MenuItem) -> impl Bundle + use<> {
-    let label = item.label();
+fn button_label(
+    images: &mut Assets<Image>,
+    item: MenuItem,
+    language: crate::locale::Language,
+) -> impl Bundle + use<> {
+    let label = item.label(language);
     let rest: String = label.chars().skip(1).collect();
     crate::key_text::parts_text_with_big_keys(
         images,
         vec![vec![
-            crate::key_text::Part::Key(item.key()),
+            crate::key_text::Part::Key(item.key(language)),
             crate::key_text::Part::Text(rest),
         ]],
-        label,
+        &label,
         32.0,
         MENU_KEY_SCALE,
     )
@@ -736,14 +817,20 @@ mod tests {
             .unwrap()
             .to_vec();
         assert_eq!(buttons, vec![parent_of(MenuItem::Start), row]);
-        assert_eq!(MenuItem::OnePlayer.key(), KeyCode::Digit1);
+        assert_eq!(
+            MenuItem::OnePlayer.key(crate::locale::Language::English),
+            KeyCode::Digit1
+        );
     }
 
     /// Tests R13.2: The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'),
     /// a list of the modes ('Beginner' and 'Expert'), 'Options', 'About' and 'Quit'
     #[test]
     fn menu_has_start_about_quit() {
-        let labels: Vec<_> = MenuItem::ALL.iter().map(|item| item.label()).collect();
+        let labels: Vec<_> = MenuItem::ALL
+            .iter()
+            .map(|item| item.label(crate::locale::Language::English))
+            .collect();
         assert_eq!(
             labels,
             vec![
@@ -831,7 +918,7 @@ mod tests {
             assert_eq!(game_type(&app), expected, "{key:?}");
             // All three options are always shown
             for option in GAME_TYPES {
-                assert!(labels(&mut app).contains(&option.label().to_string()));
+                assert!(labels(&mut app).contains(&option.label(crate::locale::Language::English)));
             }
             assert_eq!(state(&app), AppState::Menu);
         }
@@ -953,7 +1040,10 @@ mod tests {
             MenuItem::About,
             MenuItem::Quit,
         ] {
-            assert!(keys.contains(&item.key()), "{item:?}");
+            assert!(
+                keys.contains(&item.key(crate::locale::Language::English)),
+                "{item:?}"
+            );
         }
         let texts: Vec<_> = app
             .world_mut()
@@ -1101,7 +1191,7 @@ mod tests {
         assert_eq!(state(&app), AppState::About);
     }
 
-    /// Tests R13.8: In the menu, pressing 'S' starts the game, 'O' shows the 'Options' screen,
+    /// Tests R13.8: In the menu, in English, pressing 'S' starts the game, 'O' shows the 'Options' screen,
     #[test]
     fn letter_keys_activate_menu_items() {
         let mut app = test_app();
@@ -1268,7 +1358,46 @@ mod tests {
     /// Tests R4.2: The game has three types of game: 'Tutorial', '1 player' and '2 players'
     #[test]
     fn there_are_three_types_of_game() {
-        let labels: Vec<_> = GAME_TYPES.iter().map(|item| item.label()).collect();
+        let labels: Vec<_> = GAME_TYPES
+            .iter()
+            .map(|item| item.label(crate::locale::Language::English))
+            .collect();
         assert_eq!(labels, vec!["Tutorial", "1 player", "2 players"]);
+    }
+
+    /// Tests R13.3.1: The texts of the buttons, and so their keys, change with the language:
+    /// in every language, the first letter of every button is its key,
+    /// and no two buttons have the same key
+    #[test]
+    fn the_keys_of_the_buttons_change_with_the_language() {
+        use crate::locale::Language;
+        for language in Language::ALL {
+            let keys: Vec<KeyCode> = MenuItem::ALL
+                .iter()
+                .map(|item| item.key(language))
+                .collect();
+            for (index, key) in keys.iter().enumerate() {
+                assert!(!keys[..index].contains(key), "{key:?} in {language:?}");
+            }
+            for item in MenuItem::ALL {
+                let first = item.label(language).chars().next().unwrap();
+                assert_eq!(Some(item.key(language)), key_of(first), "{item:?}");
+            }
+        }
+        assert_eq!(MenuItem::Options.label(Language::Swedish), "Inställningar");
+        // In Swedish, 'I' shows the options, and the menu shows the Swedish texts
+        let mut app = test_app();
+        app.insert_resource(Language::Swedish);
+        go_to(&mut app, AppState::About);
+        go_to(&mut app, AppState::Menu);
+        let texts: Vec<String> = app
+            .world_mut()
+            .query::<&crate::svg::OutlinedText>()
+            .iter(app.world())
+            .map(|text| text.0.clone())
+            .collect();
+        assert!(texts.contains(&"Starta".to_string()), "{texts:?}");
+        press(&mut app, KeyCode::KeyI);
+        assert_eq!(state(&app), AppState::Options);
     }
 }
