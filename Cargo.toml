@@ -10,6 +10,8 @@ repository = "https://github.com/richelbilderbeek/super_ardean_brothers"
 bevy = { version = "0.20.1", default-features = false, features = ["2d", "ui", "audio"] }
 tiled = "0.16.1"
 resvg = { version = "0.51.0", default-features = false, features = ["text", "fontdb"] }
+fluent-bundle = "0.16"
+unic-langid = "0.9"
 
 # Opening a web page in a web browser, on a desktop
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]

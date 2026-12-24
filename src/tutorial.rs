@@ -658,4 +658,25 @@ mod tests {
         let text = Some("Touch the white finish blocks to end the tutorial".to_string());
         assert_eq!(texts_at(&[14.05]), vec![text]);
     }
+
+    /// Helps to test R4.4: The game supports multiple languages: English, which is the default, and Swedish
+    #[test]
+    fn the_main_character_talks_in_the_chosen_language() {
+        let mut app = test_app();
+        app.insert_resource(crate::locale::Language::Swedish);
+        press(&mut app, KeyCode::KeyT);
+        press(&mut app, KeyCode::KeyS);
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        let parts: Vec<Part> = app
+            .world_mut()
+            .query::<&Part>()
+            .iter(app.world())
+            .cloned()
+            .collect();
+        assert!(
+            parts.contains(&Part::Text("Tryck på ".to_string())),
+            "{parts:?}"
+        );
+    }
 }

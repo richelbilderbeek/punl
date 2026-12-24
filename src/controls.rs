@@ -132,6 +132,10 @@ fn action_parts(bindings: &KeyBindings, action: Action, waiting: bool) -> Vec<Pa
     }
 }
 
+/// The line on the 'Options' screen to choose the language
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct LanguageLine;
+
 /// A line on the 'Options' screen, for an action
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct ActionLine(pub Action);
@@ -379,5 +383,40 @@ mod tests {
         // Escape goes back to the menu
         press(&mut app, KeyCode::Escape);
         assert_eq!(state(&app), AppState::Menu);
+    }
+
+    /// Tests R13.10.1: In 'Options', the player can change the language of the game
+    #[test]
+    fn the_language_can_be_changed_in_options() {
+        let mut app = test_app();
+        go_to(&mut app, AppState::Options);
+        let language_text = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&OutlinedText, With<LanguageLine>>()
+                .iter(app.world())
+                .map(|text| text.0.clone())
+                .collect::<Vec<String>>()
+        };
+        assert_eq!(
+            language_text(&mut app),
+            vec!["Language: English".to_string()]
+        );
+        // The language is the line below the actions
+        press(&mut app, KeyCode::ArrowUp);
+        press(&mut app, KeyCode::Enter);
+        app.update();
+        assert_eq!(
+            *app.world().resource::<crate::locale::Language>(),
+            crate::locale::Language::Swedish
+        );
+        assert_eq!(
+            language_text(&mut app),
+            vec!["Language: Svenska".to_string()]
+        );
+        // Choosing the language does not change a key
+        assert_eq!(
+            *app.world().resource::<KeyBindings>(),
+            KeyBindings::default()
+        );
     }
 }

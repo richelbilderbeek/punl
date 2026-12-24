@@ -25,6 +25,7 @@ pub mod journey;
 pub mod key_text;
 pub mod level;
 pub mod level_start;
+pub mod locale;
 pub mod menu;
 pub mod menu_view;
 pub mod mobs;
@@ -64,6 +65,7 @@ impl Plugin for GamePlugin {
             .add_plugins(journey::JourneyPlugin)
             .add_plugins(mobs::MobsPlugin)
             .add_plugins(run_time::RunTimePlugin)
+            .add_plugins(locale::LocalePlugin)
             .add_plugins((
                 menu::MenuPlugin,
                 about::AboutPlugin,
