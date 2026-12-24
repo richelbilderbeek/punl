@@ -2523,8 +2523,9 @@ mod tests {
         let children = |app: &App, entity: Entity| -> Vec<Entity> {
             app.world()
                 .get::<Children>(entity)
-                .map(|children| children.iter().collect())
-                .unwrap_or_default()
+                .unwrap()
+                .iter()
+                .collect()
         };
         let action_of =
             |app: &App, entity: Entity| app.world().get::<ControlKey>(entity).map(|key| key.0);
