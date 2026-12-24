@@ -22,7 +22,7 @@
 //! | 3 | [Harmless bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg), [Forward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg" alt="forward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg) |
 //! | 4 | [Bes Sallur](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bes_sallur.svg), [Forward bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bes_sallur.svg" alt="bes_sallur" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bes_sallur.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg) |
 //! | 5 | [Balat Srar](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg), [Horizontal walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg) |
-//! | 6 | [Downward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg), [Downward bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg" alt="downward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg) |
+//! | 6 | [Downward floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg), [Downward bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg), [Mil Dwili](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/mil_dwili.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg" alt="downward_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/mil_dwili.svg" alt="mil_dwili" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/mil_dwili.svg) |
 //! | 7 | [Upwards walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg), [Upwards floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg" alt="upwards_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg) |
 //! | 8 | [Upwards bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_bouncer.svg), [Aggressive walker](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_bouncer.svg" alt="upwards_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_bouncer.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg) |
 //! | 9 | [Aggressive floater](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg), [Aggressive bouncer](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_bouncer.svg) | [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg) [<img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_bouncer.svg" alt="aggressive_bouncer" width="48">](https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_bouncer.svg) |
@@ -407,11 +407,11 @@ impl Plugin for EnemiesPlugin {
             Update,
             (
                 move_enemies,
-                mil_dwilis_strike,
                 open_gravel,
                 enemy_contacts,
                 move_outlines,
                 face_floaters,
+                mil_dwilis_strike,
             )
                 .chain()
                 .run_if(crate::game::in_a_scene)
@@ -635,6 +635,16 @@ fn mil_dwilis_strike(
     }
 }
 
+/// Is the player standing on the top of an enemy, or falling onto it?
+fn stands_on(player: &Body, enemy: &Body) -> bool {
+    let top = enemy.position.y + enemy.size.y / 2.0;
+    let bottom = player.position.y - player.size.y / 2.0;
+    (player.position.x - enemy.position.x).abs() < f32::midpoint(enemy.size.x, player.size.x)
+        && bottom <= top + 1.0
+        && bottom >= top - 4.0
+        && player.velocity.y <= 0.0
+}
+
 /// After jumping on an enemy, the player bounces up from the top of the enemy
 fn bounce(player: &mut Body, enemy: &Body) {
     player.velocity.y = BOUNCE_SPEED;
@@ -646,11 +656,18 @@ fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
     mut spikes: Query<&mut crate::spikes::Spike>,
-    mut players: Query<(Entity, &mut Body), With<Player>>,
+    mut players: Query<(Entity, &mut Body, &mut Player)>,
     enemies: Query<(Entity, &Body, &Enemy), Without<Player>>,
 ) {
-    for (player_entity, mut player) in &mut players {
+    for (player_entity, mut player, mut player_state) in &mut players {
         for (entity, body, enemy) in &enemies {
+            // The player can stand on the top of a Mil Dwili, which floats at the surface
+            if enemy.kind == EnemyKind::MilDwili && stands_on(&player, body) {
+                player.position.y = body.position.y + f32::midpoint(body.size.y, player.size.y);
+                player.velocity.y = player.velocity.y.max(0.0);
+                player_state.on_ground = true;
+                continue;
+            }
             let touch = if let EnemyKind::Floater(kind) = enemy.kind {
                 crate::floating::floater_contact(kind, &player, body, enemy.direction > 0.0)
             } else if let EnemyKind::Bouncer(kind) = enemy.kind {
@@ -728,11 +745,13 @@ mod tests {
         let (_, body) = enemy(app);
         set_player(
             app,
-            Vec2::new(body.position.x - (TILE_SIZE - 2.0), 2.5 * TILE_SIZE),
+            Vec2::new(body.position.x - (TILE_SIZE - 2.0), 3.0 * TILE_SIZE),
             Vec2::ZERO,
         );
-        app.update();
-        app.update();
+        // Touching the enemy, being hurt and dying take a few updates
+        for _ in 0..3 {
+            app.update();
+        }
     }
 
     /// Tests R12.3: The outline of an enemy that walks (not one that flies, floats or swims)
@@ -944,6 +963,36 @@ mod tests {
         assert!(introduced_enemies(6).contains(&"mil_dwili"));
     }
 
+    /// Helps to test R12.21.1: The water pits in which a Mil Dwili floats are 4 blocks wide and
+    /// 5 blocks high: the player crosses a pit by standing on the Mil Dwili, which floats at the surface
+    #[test]
+    fn the_player_can_stand_on_a_mil_dwili() {
+        let mut app = play_with_a_mil_dwili();
+        let (_, body) = enemy(&mut app);
+        let top = body.position.y + body.size.y / 2.0;
+        set_player(
+            &mut app,
+            Vec2::new(
+                body.position.x,
+                top + crate::game::PLAYER_SIZE.y / 2.0 + 2.0,
+            ),
+            Vec2::ZERO,
+        );
+        for _ in 0..20 {
+            app.update();
+        }
+        let player = player_body(&mut app);
+        assert!((player.position.y - player.size.y / 2.0 - top).abs() < 1.0);
+        assert!(!died(&app));
+        let on_ground = app
+            .world_mut()
+            .query::<&Player>()
+            .single(app.world())
+            .unwrap()
+            .on_ground;
+        assert!(on_ground);
+    }
+
     /// Tests R12.21.2: When the player is under a Mil Dwili, the Mil Dwili extends its arms and
     /// kills the player at once, even when the player has thick skin
     #[test]
@@ -951,7 +1000,11 @@ mod tests {
         let mut app = play_with_a_mil_dwili();
         let (_, body) = enemy(&mut app);
         // Next to it, nothing happens
-        set_player(&mut app, body.position + Vec2::new(-3.0 * TILE_SIZE, 0.0), Vec2::ZERO);
+        set_player(
+            &mut app,
+            body.position + Vec2::new(-3.0 * TILE_SIZE, 0.0),
+            Vec2::ZERO,
+        );
         app.update();
         assert!(!died(&app));
         // Under it, the player dies at once, also with thick skin
@@ -965,7 +1018,7 @@ mod tests {
             .insert(crate::game::ThickSkin);
         set_player(
             &mut app,
-            body.position - Vec2::new(0.0, 2.4 * TILE_SIZE),
+            body.position - Vec2::new(0.0, 2.5 * TILE_SIZE),
             Vec2::ZERO,
         );
         app.update();

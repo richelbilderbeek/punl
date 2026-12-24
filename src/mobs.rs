@@ -136,6 +136,7 @@ impl Plugin for MobsPlugin {
             Update,
             bounce_off_mobs
                 .after(crate::game::move_player)
+                .after(crate::game::move_walk_enemies)
                 .run_if(in_state(AppState::Playing)),
         );
     }

@@ -148,6 +148,9 @@ TILES.append(("brick", BRICK_COLOR, outline(BRICK_COLOR, BLOCK_HORIZONTAL, BLOCK
 # Where a Bar Prala, a mushroom, and a Jirri Basla, a crop, are: stationary neutral mobs
 TILES.append(("bar_prala", OUTLINES["bar_prala"][0], tile_shapes("bar_prala")))
 TILES.append(("jirri_basla", OUTLINES["jirri_basla"][0], tile_shapes("jirri_basla")))
+# Where a Mil Dwili floats in a water pit, at its top left, and where a Tahti Neml burrows
+TILES.append(("mil_dwili", OUTLINES["mil_dwili"][0], tile_shapes("mil_dwili")))
+TILES.append(("tahti_neml", OUTLINES["tahti_neml"][0], tile_shapes("tahti_neml")))
 
 
 # In level design, with Tiled, tiles show what they will be in the game:

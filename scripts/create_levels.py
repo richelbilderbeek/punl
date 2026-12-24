@@ -45,7 +45,8 @@ BES_SALLUR = 33
 NSANA = 34
 BRICK = 35
 BAR_PRALA, JIRRI_BASLA = 36, 37
-TILE_COUNT = 37
+MIL_DWILI, TAHTI_NEML = 38, 39
+TILE_COUNT = 39
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -73,7 +74,7 @@ NEW_ENEMIES = [
     [HARMLESS_BOUNCER, FORWARD_FLOATER],
     [BES_SALLUR, FORWARD_BOUNCER],
     [BALAT_SRAR, HORIZONTAL_WALKER],
-    [DOWNWARD_FLOATER, DOWNWARD_BOUNCER],
+    [DOWNWARD_FLOATER, DOWNWARD_BOUNCER, MIL_DWILI],
     [UPWARDS_WALKER, UPWARDS_FLOATER],
     [UPWARDS_BOUNCER, AGGRESSIVE_WALKER],
     [AGGRESSIVE_FLOATER, AGGRESSIVE_BOUNCER],
@@ -282,20 +283,28 @@ def build(number, seed=None):
     while balat_srars > 0:
         areas.append((WATER, 1))
         balat_srars -= 1
+    # A Mil Dwili floats in a water pit of 4 blocks wide and 5 blocks deep
+    areas += [(MIL_DWILI, 1)] * wanted[MIL_DWILI]
     # Every level has lower areas with lava
     areas += [(LAVA, 0)] * max(3, 6 - len(areas))
     rng.shuffle(areas)
     for kind, count in areas:
-        width = 3 if count > 0 else rng.choice([2, 3])
+        width = 4 if kind == MIL_DWILI else 3 if count > 0 else rng.choice([2, 3])
         candidates = places(width, 2)
         if kind == WATER:
             # Room for three blocks of water, with ground below it
             candidates = [column for column in candidates if tops[column] + 3 < HEIGHT]
+        if kind == MIL_DWILI:
+            # Room for five blocks of water, with ground below it
+            candidates = [column for column in candidates if tops[column] + 5 < HEIGHT]
         assert candidates, f"No room for a lower area in level {number}"
         column = rng.choice(candidates)
         top = tops[column]
         for offset in range(width):
-            if kind == WATER:
+            if kind == MIL_DWILI:
+                for depth in range(5):
+                    level.set(column + offset, top + depth, WATER)
+            elif kind == WATER:
                 # Three blocks deep, so that a balat_srar is completely submerged
                 for depth in range(3):
                     level.set(column + offset, top + depth, WATER)
@@ -305,6 +314,10 @@ def build(number, seed=None):
         # The ground blocks at its edges
         level.set(column - 1, top, PIT_EDGE)
         level.set(column + width, top, PIT_EDGE)
+        if kind == MIL_DWILI:
+            # A Mil Dwili floats at the surface, in the middle of its pit
+            level.set(column + 1, top, MIL_DWILI)
+            count = 0
         for _ in range(count):
             # A balat_srar lies on the bottom of the water, on two blocks
             level.set(column, top + 2, BALAT_SRAR)

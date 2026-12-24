@@ -635,7 +635,11 @@ mod tests {
 
     /// Can the player stand at this column and row?
     fn can_stand(level: &Level, column: i32, row: i32) -> bool {
-        !level.tile(column, row).is_solid() && level.tile(column, row + 1).is_solid()
+        // The top of a Mil Dwili, two blocks wide, is as high as the ground around its pit
+        let on_mil_dwili = level.tile(column, row + 1) == Tile::MilDwili
+            || level.tile(column - 1, row + 1) == Tile::MilDwili;
+        !level.tile(column, row).is_solid()
+            && (level.tile(column, row + 1).is_solid() || on_mil_dwili)
     }
 
     /// The places where the player can stand, that the player can reach from the start,
@@ -790,21 +794,21 @@ mod tests {
 
     /// Tests R12.4: There are 18 enemies each with a unique combination of features
     #[test]
-    fn there_are_18_enemies_each_unique() {
+    fn every_enemy_is_unique() {
         let names: Vec<&str> = crate::enemies::EnemyKind::ALL
             .iter()
             .map(|kind| kind.name())
             .chain(std::iter::once("plant_enemy"))
             .collect();
-        assert_eq!(names.len(), 18);
+        assert_eq!(names.len(), 19);
         // Each looks different: a unique image, with a unique tile
         let images: std::collections::HashSet<String> = names
             .iter()
             .map(|name| std::fs::read_to_string(format!("assets/sprites/{name}.svg")).unwrap())
             .collect();
-        assert_eq!(images.len(), 18);
+        assert_eq!(images.len(), 19);
         let tiles: std::collections::HashSet<&str> = names.iter().copied().collect();
-        assert_eq!(tiles.len(), 18);
+        assert_eq!(tiles.len(), 19);
         for name in names {
             assert!(Tile::ALL.iter().any(|tile| tile.name() == name), "{name}");
         }
@@ -835,7 +839,7 @@ mod tests {
         &[Tile::HarmlessBouncer, Tile::ForwardFloater],
         &[Tile::BesSallur, Tile::ForwardBouncer],
         &[Tile::BalatSrar, Tile::HorizontalWalker],
-        &[Tile::DownwardFloater, Tile::DownwardBouncer],
+        &[Tile::DownwardFloater, Tile::DownwardBouncer, Tile::MilDwili],
         &[Tile::UpwardsWalker, Tile::UpwardsFloater],
         &[Tile::UpwardsBouncer, Tile::AggressiveWalker],
         &[Tile::AggressiveFloater, Tile::AggressiveBouncer],

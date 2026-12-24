@@ -772,9 +772,9 @@ pub fn spawn_level(
             .entity(enemy)
             .try_insert((ChildOf(regular_view), DespawnOnExit(state)));
     }
-    // The tiles of enemies are gone: a balat_srar was in water
+    // The tiles of enemies are gone: a balat_srar and a Mil Dwili were in water
     for kind in EnemyKind::ALL {
-        let left = if kind == EnemyKind::BalatSrar {
+        let left = if matches!(kind, EnemyKind::BalatSrar | EnemyKind::MilDwili) {
             Tile::Water
         } else {
             Tile::Empty
@@ -1061,7 +1061,7 @@ fn cross_contacts(
     }
 }
 
-fn move_walk_enemies(
+pub fn move_walk_enemies(
     mut commands: Commands,
     time: Res<Time>,
     level: Res<CurrentLevel>,

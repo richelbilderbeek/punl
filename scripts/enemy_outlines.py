@@ -102,6 +102,10 @@ OUTLINES.update({
     "mil_dwili": ("#5a1a6a", "#a050b0", 32, 48,
         "M4 6 Q16 0 28 6 Q30 9 26 10 L25 40 Q24 46 18 45 L20 42 Q22 41 22 38 L22 12 L10 12 "
         "L10 38 Q10 41 12 42 L14 45 Q8 46 7 40 L6 10 Q2 9 4 6 Z", False),
+    # A Mil Dwili with its arms extended, two blocks further down, to the bottom of its pit
+    "mil_dwili_striking": ("#5a1a6a", "#a050b0", 32, 80,
+        "M4 6 Q16 0 28 6 Q30 9 26 10 L27 74 Q27 79 21 78 L22 74 Q23 73 22 70 L22 12 L10 12 "
+        "L10 70 Q9 73 10 74 L11 78 Q5 79 5 74 L6 10 Q2 9 4 6 Z", False),
     # Kobor hoot: a fish of the sea
     "kobor_hoot": ("#1a4aa0", "#5090e0", 32, 16,
         "M1 8 Q8 2 18 4 Q24 5 26 7 L31 3 L30 8 L31 13 L26 9 Q24 11 18 12 Q8 14 1 8 Z", False),

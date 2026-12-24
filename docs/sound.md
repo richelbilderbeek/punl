@@ -92,6 +92,7 @@ The music of earlier versions of the game. 'Until' is the date that a song was c
 | `harmless_walker` | <audio controls preload="none" src="sounds/harmless_walker.ogg"></audio> |
 | `hit` | <audio controls preload="none" src="sounds/hit.ogg"></audio> |
 | `horizontal_walker` | <audio controls preload="none" src="sounds/horizontal_walker.ogg"></audio> |
+| `mil_dwili` | <audio controls preload="none" src="sounds/mil_dwili.ogg"></audio> |
 | `plant_enemy` | <audio controls preload="none" src="sounds/plant_enemy.ogg"></audio> |
 | `pling` | <audio controls preload="none" src="sounds/pling.ogg"></audio> |
 | `stomp` | <audio controls preload="none" src="sounds/stomp.ogg"></audio> |

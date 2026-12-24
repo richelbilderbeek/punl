@@ -660,7 +660,10 @@ mod tests {
                     .iter()
                     .map(|enemy| {
                         // The name of a species has a capital at each word
-                        let species = matches!(*enemy, "balat_srar" | "bes_sallur");
+                        let species = matches!(
+                            *enemy,
+                            "balat_srar" | "bes_sallur" | "mil_dwili" | "tahti_neml"
+                        );
                         let name: Vec<String> = enemy
                             .split('_')
                             .enumerate()
