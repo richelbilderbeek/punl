@@ -1,5 +1,7 @@
 //! The spikes of enemies: whenever a compartment with a spike is touched by the player,
 //! for 500 ms, a spike is drawn that extrudes from that compartment.
+//! It unfolds as in issue #1: the red shell of the compartment opens,
+//! purple muscles push out the folded, zigzag spike until it is straight, then it folds back.
 //! This is one of the few exceptions where sprites may overlap:
 //! when the player and a spike overlap, it is clear that the player is hurt.
 //!
@@ -66,22 +68,150 @@ impl SpikeDirection {
 /// The color of the muscles that push out a spike
 pub const PURPLE: &str = "#d020e0";
 
-/// The number of frames of the animation of a spike
-pub const SPIKE_FRAMES: usize = 1;
+/// The color of the shell and the spike
+const RED: &str = "#f14242";
 
 /// The number of frames in which the shell opens, before the spike is pushed out
-pub const SPIKE_SHELL_FRAMES: usize = 1;
+pub const SPIKE_SHELL_FRAMES: usize = 3;
 
-/// The frame of the animation of a spike, from 0.0 (just touched) to 1.0 (gone)
+/// The number of frames in which the spike is pushed out, until it is straight
+const SPIKE_PUSH_FRAMES: usize = 4;
+
+/// The number of frames of the animation of a spike
+pub const SPIKE_FRAMES: usize = SPIKE_SHELL_FRAMES + SPIKE_PUSH_FRAMES;
+
+/// The part of the animation in which the shell opens
+const SHELL_OPENS: f32 = 0.25;
+
+/// The part of the animation after which the spike is straight
+const SPIKE_STRAIGHT: f32 = 0.6;
+
+/// The part of the animation after which the spike folds back
+const SPIKE_FOLDS_BACK: f32 = 0.85;
+
+/// The frame of the animation of a spike, from 0.0 (just touched) to 1.0 (gone):
+/// the shell opens, the spike is pushed out until it is straight, then folds back
 #[must_use]
-pub fn spike_frame(_progress: f32) -> usize {
-    0
+pub fn spike_frame(progress: f32) -> usize {
+    let part = |from: f32, to: f32, frames: usize| -> usize {
+        let fraction = ((progress - from) / (to - from)).clamp(0.0, 1.0);
+        ((fraction * frames as f32) as usize).min(frames - 1)
+    };
+    if progress < SHELL_OPENS {
+        part(0.0, SHELL_OPENS, SPIKE_SHELL_FRAMES)
+    } else if progress < SPIKE_STRAIGHT {
+        SPIKE_SHELL_FRAMES + part(SHELL_OPENS, SPIKE_STRAIGHT, SPIKE_PUSH_FRAMES - 1)
+    } else if progress < SPIKE_FOLDS_BACK {
+        SPIKE_FRAMES - 1
+    } else {
+        SPIKE_FRAMES - 2 - part(SPIKE_FOLDS_BACK, 1.0, SPIKE_PUSH_FRAMES - 1)
+    }
 }
 
-/// The SVG document of a frame of the animation of a spike that points to the right
+/// The SVG document of a frame of the animation of a spike that points to the right,
+/// in a block of 16 by 16 pixels, of which the left side touches the compartment.
+/// The two halves of the red shell swing open, then the purple muscles push out
+/// the folded, zigzag red spike, until it is straight
 #[must_use]
-pub fn spike_frame_svg(_frame: usize) -> String {
-    String::new()
+pub fn spike_frame_svg(frame: usize) -> String {
+    use std::fmt::Write;
+    let open = (frame as f32 / (SPIKE_SHELL_FRAMES - 1) as f32).min(1.0);
+    let pushed = frame.saturating_sub(SPIKE_SHELL_FRAMES) as f32 / (SPIKE_PUSH_FRAMES - 1) as f32;
+    let angle = open * std::f32::consts::FRAC_PI_2;
+    let (sin, cos) = angle.sin_cos();
+    let mut paths = format!(
+        r#"<path stroke="{RED}" d="M1 3 L{x:.2} {top:.2} M1 13 L{x:.2} {bottom:.2}"/>"#,
+        x = 1.0 + 5.0 * sin,
+        top = 3.0 + 5.0 * cos,
+        bottom = 13.0 - 5.0 * cos,
+    );
+    if frame >= SPIKE_SHELL_FRAMES {
+        // The purple muscles: a zigzag that pushes the spike out
+        let base = 1.0 + 3.0 * pushed;
+        let _ = write!(
+            paths,
+            r#"<path stroke="{PURPLE}" d="M1 6 L{a:.2} 10 L{b:.2} 6 L{base:.2} 10"/>"#,
+            a = 1.0 + (base - 1.0) / 3.0,
+            b = 1.0 + 2.0 * (base - 1.0) / 3.0,
+        );
+        // The red spike: folded as a zigzag, that becomes straight
+        let tip = base + 4.0 + (14.0 - base - 4.0) * pushed;
+        let fold = 3.0 * (1.0 - pushed);
+        let points: Vec<String> = (0..=4)
+            .map(|index| {
+                let x = base + (tip - base) * index as f32 / 4.0;
+                let y = if index == 0 || index == 4 {
+                    8.0
+                } else if index % 2 == 1 {
+                    8.0 - fold
+                } else {
+                    8.0 + fold
+                };
+                format!("{x:.2} {y:.2}")
+            })
+            .collect();
+        let width = 5.0 * pushed;
+        let _ = write!(
+            paths,
+            r#"<path stroke="{RED}" d="M{points}"/><path stroke="{RED}" d="M{base:.2} {top:.2} L{tip:.2} 8 L{base:.2} {bottom:.2}"/>"#,
+            points = points.join(" L"),
+            top = 8.0 - width,
+            bottom = 8.0 + width,
+        );
+    }
+    format!(
+        r#"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g fill="none" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round">{paths}</g></svg>"#
+    )
+}
+
+/// The angle of a spike, as the frames of its animation point to the right
+fn angle(direction: SpikeDirection) -> f32 {
+    match direction {
+        SpikeDirection::Right => 0.0,
+        SpikeDirection::Up => std::f32::consts::FRAC_PI_2,
+        SpikeDirection::Left => std::f32::consts::PI,
+        SpikeDirection::Down => -std::f32::consts::FRAC_PI_2,
+    }
+}
+
+/// The images of the frames of the animation of a spike, made when first needed
+#[derive(Resource, Default)]
+struct SpikeFrameImages(Vec<Handle<Image>>);
+
+/// Show the frame of the animation of each spike, pointing in its direction
+fn animate_spikes(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    mut frames: Local<SpikeFrameImages>,
+    mut spikes: Query<(Entity, &Spike, &mut Transform, Option<&mut Sprite>)>,
+) {
+    if frames.0.is_empty() {
+        frames.0 = (0..SPIKE_FRAMES)
+            .map(|frame| {
+                images.add(
+                    crate::svg::svg_to_image(
+                        spike_frame_svg(frame).as_bytes(),
+                        crate::svg::SVG_SCALE,
+                    )
+                    .expect("A frame of a spike is a valid SVG document"),
+                )
+            })
+            .collect();
+    }
+    for (entity, spike, mut transform, sprite) in &mut spikes {
+        transform.rotation = Quat::from_rotation_z(angle(spike.direction));
+        let image = frames.0[spike_frame(1.0 - spike.seconds / SPIKE_SECONDS)].clone();
+        if let Some(mut sprite) = sprite {
+            sprite.image = image;
+        } else {
+            let size = Vec2::splat(crate::level::TILE_SIZE / 2.0);
+            commands.entity(entity).insert(Sprite {
+                image,
+                custom_size: Some(size),
+                ..default()
+            });
+        }
+    }
 }
 
 /// A spike that extrudes from an enemy, and how long it is still drawn, in seconds
@@ -96,7 +226,7 @@ pub struct SpikesPlugin;
 
 impl Plugin for SpikesPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Update, retract_spikes);
+        app.add_systems(Update, (retract_spikes, animate_spikes).chain());
     }
 }
 
@@ -104,7 +234,6 @@ impl Plugin for SpikesPlugin {
 /// A spike that is already drawn there is drawn for another 500 ms
 pub fn spawn_spike(
     commands: &mut Commands,
-    asset_server: Option<&AssetServer>,
     spikes: &mut Query<&mut Spike>,
     enemy_entity: Entity,
     enemy: &Body,
@@ -121,7 +250,7 @@ pub fn spawn_spike(
     let size = Vec2::splat(crate::level::TILE_SIZE / 2.0);
     let position =
         enemy.position + direction.unit() * (enemy.size.dot(direction.unit().abs()) + size.x) / 2.0;
-    let mut spike = commands.spawn((
+    commands.spawn((
         DespawnOnExit(AppState::Playing),
         Spike {
             enemy: enemy_entity,
@@ -131,13 +260,6 @@ pub fn spawn_spike(
         Body::new(position, size),
         Transform::from_translation(position.extend(2.5)),
     ));
-    if let Some(asset_server) = asset_server {
-        spike.insert(Sprite {
-            image: asset_server.load(format!("sprites/{}.svg", direction.name())),
-            custom_size: Some(size),
-            ..default()
-        });
-    }
 }
 
 /// After 500 ms, a spike is gone
@@ -264,11 +386,14 @@ mod tests {
         // The frames are shown in the game, pointing in the direction of the spike
         let mut app = test_app();
         let enemy = app.world_mut().spawn_empty().id();
-        app.world_mut().spawn(Spike {
-            enemy,
-            direction: SpikeDirection::Up,
-            seconds: SPIKE_SECONDS,
-        });
+        app.world_mut().spawn((
+            Spike {
+                enemy,
+                direction: SpikeDirection::Up,
+                seconds: SPIKE_SECONDS,
+            },
+            Transform::default(),
+        ));
         app.update();
         let (sprite, transform) = app
             .world_mut()

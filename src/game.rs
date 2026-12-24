@@ -1086,7 +1086,6 @@ fn enemy_contacts(
     assets: Res<GameAssets>,
     mut players: Query<(Entity, &mut Body), With<Player>>,
     level: Res<CurrentLevel>,
-    asset_server: Option<Res<AssetServer>>,
     mut spikes: Query<&mut crate::spikes::Spike>,
     mut walk_enemies: Query<(Entity, &mut Body, &mut WalkEnemy), Without<Player>>,
     plants: Query<(Entity, &Body, &PlantEnemy), (Without<Player>, Without<WalkEnemy>)>,
@@ -1126,7 +1125,6 @@ fn enemy_contacts(
                     if walker.is_some() {
                         crate::spikes::spawn_spike(
                             &mut commands,
-                            asset_server.as_deref(),
                             &mut spikes,
                             entity,
                             enemy,

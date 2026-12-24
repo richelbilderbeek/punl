@@ -595,7 +595,6 @@ fn bounce(player: &mut Body, enemy: &Body) {
 fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
-    asset_server: Option<Res<AssetServer>>,
     mut spikes: Query<&mut crate::spikes::Spike>,
     mut players: Query<(Entity, &mut Body), With<Player>>,
     enemies: Query<(Entity, &Body, &Enemy), Without<Player>>,
@@ -627,14 +626,7 @@ fn enemy_contacts(
                 commands.entity(player_entity).try_insert(Hurt);
                 // A floating or bouncing enemy stabbed the player with a spike
                 if matches!(enemy.kind, EnemyKind::Floater(_) | EnemyKind::Bouncer(_)) {
-                    crate::spikes::spawn_spike(
-                        &mut commands,
-                        asset_server.as_deref(),
-                        &mut spikes,
-                        entity,
-                        body,
-                        &player,
-                    );
+                    crate::spikes::spawn_spike(&mut commands, &mut spikes, entity, body, &player);
                 }
             }
         }
