@@ -171,7 +171,7 @@ mod tests {
                     .unwrap_or_else(|| panic!("{name} is not in {}", language.code()));
                 assert_eq!(keys(text), keys(other), "{name} in {}", language.code());
             }
-            assert!(!keys(text).is_empty());
+            assert!(keys(text).len() > 1, "{name}");
         }
         // Each key has a text in each language
         for (code, _, text) in FILES {
