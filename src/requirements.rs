@@ -1657,4 +1657,24 @@ mod tests {
     fn the_ai_communication_page_is_titled_ai_communication() {
         assert!(read("docs/ai_communication/README.md").starts_with("# AI communication\n"));
     }
+
+    /// Tests R19.3.1: In the Ardean fonts, there is one pixel of empty space between a capital 'J'
+    /// and a lowercase 'o', such as in 'Journey' in the title of the game
+    #[test]
+    fn there_is_space_between_a_capital_j_and_a_lowercase_o() {
+        // The text 'Jo' in the size of the title of the game, in which a column of pixels between
+        // the 'J' and the 'o' is empty
+        let image = crate::svg::outlined_text_image("Jo", 48.0, "white");
+        let width = image.width() as usize;
+        let height = image.height() as usize;
+        let data = image.data.as_ref().unwrap();
+        let filled: Vec<bool> = (0..width)
+            .map(|x| (0..height).any(|y| data[4 * (y * width + x) + 3] > 0))
+            .collect();
+        let first = filled.iter().position(|&filled| filled).unwrap();
+        let last = filled.iter().rposition(|&filled| filled).unwrap();
+        assert!(filled[first..last].iter().any(|filled| !filled));
+        let script = read("scripts/create_ardean_font.py");
+        assert!(script.contains(r#"("J", "o")"#));
+    }
 }

@@ -612,6 +612,7 @@ Table 2: what the character tells about Arde during the journey
 | R19.1 | All text in the game uses the solid Ardean font | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/svg.rs#L328) |
 | R19.2 | The website can use the open Ardean font: a font that only shows the outer outline of letters. For a letter such as 'A', the triangle inside the 'A' is absent. Each letter is drawn as one line that is its outline (characters with separate parts, such as 'i', have one outline per part) | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/svg.rs#L311) |
 | R19.3 | There is the solid Ardean font: a filled-in version of the open Ardean font | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L455) |
+| R19.3.1 | In the Ardean fonts, there is one pixel of empty space between a capital 'J' and a lowercase 'o', such as in 'Journey' in the title of the game | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/23) |
 
 ## 20. Developer mode
 
