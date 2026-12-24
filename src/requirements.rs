@@ -1214,6 +1214,21 @@ mod tests {
         assert!(rules.contains("Requests to hurry up are pointed to this rule in a friendly way"));
     }
 
+    /// Tests R2.7.2: In the online game, the music and the sounds are heard. As web browsers only allow
+    /// sound after the player has pressed a key, clicked or touched the page, the sound starts then
+    #[test]
+    fn the_online_game_starts_its_sound_when_the_player_presses_a_key() {
+        let page = read("docs/web/index.html");
+        // The audio contexts of the game are kept, to resume these
+        assert!(page.contains("window.AudioContext ="));
+        assert!(page.contains(".resume()"));
+        for event in ["keydown", "pointerdown", "touchstart"] {
+            assert!(page.contains(&format!("\"{event}\"")), "{event}");
+        }
+        // This happens before the game starts
+        assert!(page.find(".resume()").unwrap() < page.find("import init").unwrap());
+    }
+
     /// Tests R2.8: The game can be played on a regular desktop and a tablet
     #[test]
     fn the_game_can_be_played_on_a_desktop_and_a_tablet() {
