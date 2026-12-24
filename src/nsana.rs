@@ -23,6 +23,13 @@ pub const NSANA_STAND_UP_SECONDS: f32 = 0.5;
 /// The size of an nsana that lies down: two blocks wide and one block high
 pub const LYING_SIZE: Vec2 = Vec2::new(2.0 * TILE_SIZE, TILE_SIZE);
 
+/// The main character ducks, for an nsana to walk over it. It only waits, or uses a flashbang
+#[derive(Component, Debug, Default, Clone, Copy, PartialEq)]
+pub struct Ducking {
+    /// How long the nsana has passed it, in seconds
+    pub seconds: f32,
+}
+
 /// An nsana: a neutral mob, that walks to the west
 #[derive(Component, Debug, Default, Clone, Copy, PartialEq)]
 pub struct Nsana {
@@ -244,7 +251,7 @@ mod tests {
     /// traveling west, who lies down. When the player walks east into an nsana, the nsana lies down,
     /// two blocks wide and one block high, and the player walks over it.
     /// When the player has passed, the nsana stands up again.
-    /// When the player walks west into an nsana, nothing happens: the player cannot walk through it
+    /// When the player walks west into an nsana, the player ducks, see R9.13
     #[test]
     fn the_player_traveling_east_walks_over_an_nsana_that_lies_down() {
         let mut app = play_with_an_nsana();
@@ -273,7 +280,7 @@ mod tests {
         assert!(!standing.lying);
         assert_eq!(body.size, PLAYER_SIZE);
         assert!(!died(&app));
-        // The player walking west into it: nothing happens
+        // The player walking west into it: the nsana does not lie down
         let mut app = play_with_an_nsana();
         let (_, start) = nsana(&mut app);
         walk(&mut app, start.position.x / TILE_SIZE + 1.5, 0.0);
@@ -284,6 +291,58 @@ mod tests {
             assert!(!player(&mut app).overlaps(&nsana(&mut app).1));
         }
         release(&mut app, KeyCode::ArrowLeft);
+        assert!(!died(&app));
+    }
+
+    /// Tests R9.13: Like all nsana, the main character too ducks for other characters to pass:
+    /// when the player walks west into an nsana, the player lies down, two blocks wide and one block high,
+    /// and the nsana walks east over it. When the main character ducks, all it can do is wait
+    /// or use a flashbang. When the nsana has passed, the main character stands up again
+    #[test]
+    fn the_player_traveling_west_ducks_for_an_nsana_to_pass() {
+        let mut app = play_with_an_nsana();
+        let (_, start) = nsana(&mut app);
+        walk(&mut app, start.position.x / TILE_SIZE + 1.5, 0.0);
+        hold(&mut app, KeyCode::ArrowLeft);
+        for _ in 0..10 {
+            app.update();
+        }
+        release(&mut app, KeyCode::ArrowLeft);
+        let ducking = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<(), (With<Player>, With<Ducking>)>()
+                .iter(app.world())
+                .count()
+                == 1
+        };
+        assert!(ducking(&mut app));
+        assert_eq!(player(&mut app).size, LYING_SIZE);
+        let ducked_at = player(&mut app).position;
+        // While ducking, the player cannot walk nor jump
+        hold(&mut app, KeyCode::ArrowLeft);
+        hold(&mut app, KeyCode::ArrowUp);
+        for _ in 0..10 {
+            app.update();
+            assert!((player(&mut app).position.x - ducked_at.x).abs() < 0.5);
+            assert!(player(&mut app).position.y <= ducked_at.y + 0.5);
+        }
+        release(&mut app, KeyCode::ArrowLeft);
+        release(&mut app, KeyCode::ArrowUp);
+        // The nsana walks east over the player, never overlapping it
+        let mut over = false;
+        for _ in 0..400 {
+            app.update();
+            let (nsana_now, body) = nsana(&mut app);
+            assert!(nsana_now.east);
+            assert!(!player(&mut app).overlaps(&body));
+            over |= (body.position.x - player(&mut app).position.x).abs() < TILE_SIZE
+                && body.position.y > player(&mut app).position.y;
+        }
+        assert!(over);
+        assert!(nsana(&mut app).1.position.x > ducked_at.x + 2.0 * TILE_SIZE);
+        // After it has passed, the player stands up again
+        assert!(!ducking(&mut app));
+        assert_eq!(player(&mut app).size, PLAYER_SIZE);
         assert!(!died(&app));
     }
 }
