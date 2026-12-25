@@ -234,13 +234,13 @@ mod tests {
         bounce_off(Tile::Shrine);
     }
 
-    /// Tests R12.26: A Ra Nifid is a neutral mob that does not harm the player
+    /// Tests R12.27: A Ra Nifid is a neutral mob that does not harm the player
     #[test]
     fn a_ra_nifid_does_not_harm_the_player() {
         bounce_off(Tile::RaNifid);
     }
 
-    /// Tests R12.26.1: Ra Nifid are present in the levels outside of the cities
+    /// Tests R12.27.1: Ra Nifid are present in the levels outside of the cities
     #[test]
     fn ra_nifid_are_in_the_levels_outside_of_the_cities() {
         for number in 1..=LEVEL_COUNT {
@@ -249,7 +249,7 @@ mod tests {
         }
     }
 
-    /// Tests R12.26.2: A Ra Nifid is 2 blocks high and 1 block wide
+    /// Tests R12.27.2: A Ra Nifid is 2 blocks high and 1 block wide
     #[test]
     fn a_ra_nifid_is_2_blocks_high_and_1_block_wide() {
         let mut app = play_with(Tile::RaNifid);

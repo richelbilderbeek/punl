@@ -430,7 +430,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.28 | An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high | To do | [1](https://github.com/richelbilderbeek/punl/issues/65) |
+| R12.24 | An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L677) |
 
 ### Kobor Hoot
 
@@ -438,7 +438,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.24 | A Kobor Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L600) |
+| R12.25 | A Kobor Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L604) |
 
 ### Ara Hoot
 
@@ -446,7 +446,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.25 | An Ara Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L610) |
+| R12.26 | An Ara Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L614) |
 
 ### Ra Nifid
 
@@ -454,9 +454,9 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.26 | A Ra Nifid is a neutral mob that does not harm the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L237) |
-| R12.26.1 | Ra Nifid are present in the levels outside of the cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L243) |
-| R12.26.2 | A Ra Nifid is 2 blocks high and 1 block wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L252) |
+| R12.27 | A Ra Nifid is a neutral mob that does not harm the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L237) |
+| R12.27.1 | Ra Nifid are present in the levels outside of the cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L243) |
+| R12.27.2 | A Ra Nifid is 2 blocks high and 1 block wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L252) |
 
 ### Hadmsh Hab
 
@@ -464,9 +464,9 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.27 | A Hadmsh Hab is a neutral mob in the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L620) |
-| R12.27.1 | A Hadmsh Hab is a mob shown in the 'Opening sequence', as there the main character floats over the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L653) |
-| R12.27.2 | A Hadmsh Hab is 1 block wide and 1 block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L661) |
+| R12.28 | A Hadmsh Hab is a neutral mob in the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L624) |
+| R12.28.1 | A Hadmsh Hab is a mob shown in the 'Opening sequence', as there the main character floats over the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L657) |
+| R12.28.2 | A Hadmsh Hab is 1 block wide and 1 block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L665) |
 
 ## 13. Screens
 
@@ -591,19 +591,19 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.23 | The game starts with showing the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L354) |
-| R13.24 | The 'Opening sequence' can be stopped directly by pressing the escape key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L367) |
-| R13.25 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L381) |
-| R13.26 | The 'Opening sequence' is only a stub for now: it plays music that fits an opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L402) |
-| R13.27 | The 'Opening sequence' looks the same as a regular game screen: it only shows [the Ardean View](#6-ardean-view), until [the 2D view](#7-the-2d-view) is made visible too, by a flashbang or F1 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L416) |
-| R13.28 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L435) |
-| R13.29 | In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L487) |
-| R13.30 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L520) |
-| R13.31 | The 'Opening sequence' lasts 15 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L543) |
-| R13.32 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L557) |
-| R13.33 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L577) |
-| R13.34 | In the 'Opening sequence', after 5 seconds, Yendred says 'Tonight I will land in the city of Vanizla...' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L496) |
-| R13.35 | In the 'Opening sequence', after 10 seconds, Yendred says 'then I will sleep and continue the journey in the morning.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L508) |
+| R13.23 | The game starts with showing the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L358) |
+| R13.24 | The 'Opening sequence' can be stopped directly by pressing the escape key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L371) |
+| R13.25 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L385) |
+| R13.26 | The 'Opening sequence' is only a stub for now: it plays music that fits an opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L406) |
+| R13.27 | The 'Opening sequence' looks the same as a regular game screen: it only shows [the Ardean View](#6-ardean-view), until [the 2D view](#7-the-2d-view) is made visible too, by a flashbang or F1 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L420) |
+| R13.28 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L439) |
+| R13.29 | In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L491) |
+| R13.30 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L524) |
+| R13.31 | The 'Opening sequence' lasts 15 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L547) |
+| R13.32 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L561) |
+| R13.33 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L581) |
+| R13.34 | In the 'Opening sequence', after 5 seconds, Yendred says 'Tonight I will land in the city of Vanizla...' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L500) |
+| R13.35 | In the 'Opening sequence', after 10 seconds, Yendred says 'then I will sleep and continue the journey in the morning.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L512) |
 
 ## 14. Tutorial Start Screen
 

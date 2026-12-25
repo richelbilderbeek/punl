@@ -65,13 +65,15 @@ pub const SEA_LIFE: [(&str, f32, f32); 8] = [
 ];
 
 /// The size of an animal or plant of the sea, if it has a size of its own:
-/// a Kobor Hoot and an Ara Hoot are 0.25 by 0.25 blocks, a Hadmsh Hab is one block
+/// a Kobor Hoot and an Ara Hoot are 0.25 by 0.25 blocks, a Hadmsh Hab is one block,
+/// an Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high
 #[must_use]
 pub fn sea_life_size(name: &str) -> Option<Vec2> {
     let tile = crate::level::TILE_SIZE;
     match name {
         "kobor_hoot" | "ara_hoot" => Some(Vec2::splat(0.25 * tile)),
         "hadmsh_hab" => Some(Vec2::splat(tile)),
+        "ilma_kabosh" => Some(Vec2::new(0.5 * tile, 0.25 * tile)),
         _ => None,
     }
 }
@@ -245,7 +247,9 @@ fn add_sea_life(
         .map_or(0.0, |row| (level.0.height() - row) as f32 * tile);
     for view in &views {
         for (name, column, depth) in SEA_LIFE {
-            let position = Vec2::new(column * tile, surface - depth * tile - tile / 2.0);
+            // Its top is at its depth below the surface
+            let height = sea_life_size(name).map_or(tile, |size| size.y);
+            let position = Vec2::new(column * tile, surface - depth * tile - height / 2.0);
             commands.spawn((
                 ChildOf(view),
                 SeaLife(name),
@@ -597,7 +601,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R12.24: A Kobor Hoot is 0.25 x 0.25 blocks big
+    /// Tests R12.25: A Kobor Hoot is 0.25 x 0.25 blocks big
     #[test]
     fn a_kobor_hoot_is_a_quarter_block_big() {
         let mut app = opening_app();
@@ -607,7 +611,7 @@ mod tests {
         assert!(sizes.iter().all(|&s| s == size));
     }
 
-    /// Tests R12.25: An Ara Hoot is 0.25 x 0.25 blocks big
+    /// Tests R12.26: An Ara Hoot is 0.25 x 0.25 blocks big
     #[test]
     fn an_ara_hoot_is_a_quarter_block_big() {
         let mut app = opening_app();
@@ -617,7 +621,7 @@ mod tests {
         assert!(sizes.iter().all(|&s| s == size));
     }
 
-    /// Tests R12.27: A Hadmsh Hab is a neutral mob in the sea
+    /// Tests R12.28: A Hadmsh Hab is a neutral mob in the sea
     #[test]
     fn a_hadmsh_hab_is_a_neutral_mob_in_the_sea() {
         let mut app = opening_app();
@@ -650,7 +654,7 @@ mod tests {
         assert_eq!(bodies, 0);
     }
 
-    /// Tests R12.27.1: A Hadmsh Hab is a mob shown in the 'Opening sequence',
+    /// Tests R12.28.1: A Hadmsh Hab is a mob shown in the 'Opening sequence',
     /// as there the main character floats over the sea
     #[test]
     fn a_hadmsh_hab_is_shown_in_the_opening_sequence() {
@@ -658,7 +662,7 @@ mod tests {
         assert_ne!(sea_life_sizes(&mut app, "hadmsh_hab").len(), 0);
     }
 
-    /// Tests R12.27.2: A Hadmsh Hab is 1 block wide and 1 block high
+    /// Tests R12.28.2: A Hadmsh Hab is 1 block wide and 1 block high
     #[test]
     fn a_hadmsh_hab_is_one_block_big() {
         let mut app = opening_app();
@@ -670,7 +674,7 @@ mod tests {
         );
     }
 
-    /// Tests R12.28: An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high
+    /// Tests R12.24: An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high
     #[test]
     fn an_ilma_kabosh_is_half_a_block_wide_and_a_quarter_block_high() {
         let mut app = opening_app();

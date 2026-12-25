@@ -12,7 +12,7 @@ Changes:
 - The Ra Nifid, a neutral mob of two blocks high, in the levels outside of the cities
 - The Zar Hyet, a tiny worm, crawls the ground in the levels with rain, mostly near the fields of Jirri Basla
 - In the opening sequence, Yendred tells about the journey, and an Escape symbol at the bottom-left closes it. Holding Space triggers a flashbang, as an easter egg
-- In the opening sequence, the Kobor Hoot and Ara Hoot are 0.25 blocks big, and a Hadmsh Hab is one block big
+- In the opening sequence, the Kobor Hoot and Ara Hoot are 0.25 blocks big, an Ilma Kabosh is 0.5 by 0.25 blocks, and a Hadmsh Hab is one block big
 - Players and enemies cannot walk through the shrine of Dahl Radam
 - The Rust crate of the game is called `punl`
 
