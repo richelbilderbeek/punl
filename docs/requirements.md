@@ -397,7 +397,7 @@ Table 1: which enemies are introduced at which level
 | R12.22.1 | When a Tahti Neml moves through the upper layer of the ground, the ground above it shakes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L230) |
 | R12.22.2 | When the player moves on shaking ground, the Tahti Neml digs up and tries to attack the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L256) |
 | R12.22.3 | When a Tahti Neml touches the player, it injects poison into the player: the player is 50% slower for 30 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L279) |
-| R12.22.4 | Tahti Neml mostly live near the fields of Jirri Basla, in levels 3 and 7, and a few in the other levels that are not in a city. Level 2 introduces the Tahti Neml | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L326) |
+| R12.22.4 | As the short-tailed shrew on Earth, which it is most similar to, the Tahti Neml mostly lives in the cities, in levels 4 and 8, and a few live in the other levels. Level 3 introduces the Tahti Neml | To do | [1](https://github.com/richelbilderbeek/punl/issues/44) |
 
 ### Zar Hyet
 
