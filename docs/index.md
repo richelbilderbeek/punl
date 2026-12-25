@@ -7,5 +7,5 @@ that shows the 1D world view of a 2D character.
 
 [Play online](web/index.html)
 
-The game is inspired on the book [The Planiverse](https://en.wikipedia.org/wiki/The_Planiverse)
+The game is inspired by the book [The Planiverse](https://en.wikipedia.org/wiki/The_Planiverse)
 by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).

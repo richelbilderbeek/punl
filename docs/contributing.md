@@ -22,7 +22,7 @@ This GitHub follows the [Contributor Covenant Code of Conduct](code_of_conduct.m
 Punl is not perfect.
 Here are some ways to improve it:
 
-- Help by by playing the game,
+- Help by playing the game,
   see [How to help as a beta tester](help_as_beta_tester.md)
 - Help by writing code,
   see [How to help as a developer](help_as_developer.md)
