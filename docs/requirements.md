@@ -518,6 +518,15 @@ The screen while playing: the player in the Ardean View.
 | R13.22.3 | the 'Game Won' screen displays the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L170), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.22.4 | the 'Game Won' screen displays the game mode, i.e. 'Beginner' or 'Expert' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L181), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 
+### Opening sequence
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R13.23 | The game starts with showing the 'Opening sequence' | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
+| R13.24 | The 'Opening sequence' can be stopped directly by pressing any key | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
+| R13.25 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays the main menu | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
+| R13.26 | The 'Opening sequence' is only a stub for now: it shows the text 'Opening sequence here' and plays music that fits an opening sequence | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
+
 ## 14. Tutorial Start Screen
 
 | ID | Requirement | Status | Proof |
