@@ -8,3 +8,4 @@ journey-bar-prala = A Bar Prala: a mushroom that only grows far away from the ci
 journey-counter-dam = Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants
 journey-more-jirri-basla = More Jirri Basla: Vanizla must be near
 journey-vanizla = There is Vanizla! Our journey is almost over
+journey-shrine = This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine

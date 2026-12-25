@@ -448,8 +448,19 @@ JIRRI_BASLA_LEVELS, JIRRI_BASLAS, JIRRI_BASLA_WIDTH = [3, 7], 9, 3
 JIRRI_BASLA_FIELD = 40
 
 
+# The level of Dahl Radam, in the center of which is its shrine
+SHRINE_LEVEL, SHRINE_WIDTH = 5, 3
+
+
 def add_neutral_mobs(level, number, places, take, tops, rng):
-    """The stationary neutral mobs: Bar Prala far from the cities, a field of Jirri Basla near these"""
+    """The stationary neutral mobs: Bar Prala far from the cities, a field of Jirri Basla near these,
+    and, standing still in the same way, the shrine in the center of Dahl Radam"""
+    if number == SHRINE_LEVEL:
+        # On flat ground, as close to the center of the level as possible
+        center = WIDTH // 2
+        column = min(places(SHRINE_WIDTH, 1), key=lambda column: abs(column - center))
+        level.set(column, tops[column] - 1, SHRINE)
+        take(column - 2, column + SHRINE_WIDTH + 1)
     if number in BAR_PRALA_LEVELS:
         for _ in range(BAR_PRALAS):
             candidates = [column for column in places(1, 2) if 20 < column < FINISH_COLUMN - 10]

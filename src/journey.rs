@@ -19,7 +19,7 @@ pub enum Place {
 
 /// What the main character tells about Arde during the journey: the level, where,
 /// and the key of the text in `assets/locales/<language>/journey.ftl`
-pub const JOURNEY_TALKS: [(usize, Place, &str); 9] = [
+pub const JOURNEY_TALKS: [(usize, Place, &str); 10] = [
     (1, Place::Start, "journey-punl-it-is"),
     (
         3,
@@ -33,6 +33,11 @@ pub const JOURNEY_TALKS: [(usize, Place, &str); 9] = [
         5,
         Place::Mobs(crate::mobs::MobKind::BarPrala),
         "journey-bar-prala",
+    ),
+    (
+        5,
+        Place::Mobs(crate::mobs::MobKind::Shrine),
+        "journey-shrine",
     ),
     (6, Place::Bricks, "journey-counter-dam"),
     (

@@ -8,3 +8,4 @@ journey-bar-prala = En Bar Prala: en svamp som bara växer långt från städern
 journey-counter-dam = För länge sedan byggde vanizlanerna en motdamm på den här platån för att inte översvämmas av punizlanerna. Här är dess rester
 journey-more-jirri-basla = Fler Jirri Basla: Vanizla måste vara nära
 journey-vanizla = Där är Vanizla! Vår resa är nästan över
+journey-shrine = Det här är helgedomen på Dahl Radam. Punizla och Vanizla har länge varit i konflikt om Dahl Radam och dess helgedom
