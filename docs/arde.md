@@ -94,20 +94,20 @@ and there are no veins or arteries.
 Some of the plants and animals of Arde, as drawn in the game.
 The Jirri Basla, the Balat Srar, the Bes Sallur and the Bar Prala are in the game.
 
-| Sprite | Name | Description |
-|:-:|---|---|
-| [![jirri_basla](sprites/jirri_basla.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/jirri_basla.svg) | Jirri Basla | The most common plant, with two long leaves flat on the ground and a bulb in the middle that farmers harvest. Its fibers are used to make rope |
-| [![ilma_kabosh](sprites/ilma_kabosh.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/ilma_kabosh.svg) | Ilma Kabosh | A plant that grows on the sea, eaten by the Ardeans |
-| [![balat_srar](sprites/balat_srar.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/balat_srar.svg) | Balat Srar | An animal in a shell that lives at the bottom of the sea, eaten by the Ardeans. In the game, it lies on the bottom of the water of the lower areas: touching it gives energy and a flashbang |
-| [![mil_dwili](sprites/mil_dwili.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/mil_dwili.svg) | Mil Dwili | A giant carnivorous plant that floats on Fiddib Har and traps fish between its two dangling arms |
-| [![kobor_hoot](sprites/kobor_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/kobor_hoot.svg) | Kobor Hoot | A fish of Fiddib Har |
-| [![ara_hoot](sprites/ara_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/ara_hoot.svg) | Ara Hoot | Another fish of Fiddib Har |
-| [![tahti_neml](sprites/tahti_neml.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/tahti_neml.svg) | Tahti Neml | A small burrowing creature, which helps to dry the soil by moving through it |
-| [![ra_nifid](sprites/ra_nifid.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/ra_nifid.svg) | Ra Nifid | An intelligent animal that walks on three limbs and may be related to the Ardeans |
-| [![bes_sallur](sprites/bes_sallur.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/bes_sallur.svg) | Bes Sallur | A dangerous predator that waits in pits on Dahl Radam. In the game, it hides under the ground in levels 4 to 6, and bursts up to trap the player between its head and its tail |
-| [![zar_hyet](sprites/zar_hyet.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/zar_hyet.svg) | Zar Hyet | A tiny, thread-like creature |
-| [![hadmsh_hab](sprites/hadmsh_hab.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/hadmsh_hab.svg) | Hadmsh Hab | Algae |
-| [![bar_prala](sprites/bar_prala.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/bar_prala.svg) | Bar Prala | A plant shaped like a mushroom |
+| Sprite | Description |
+|:-:|---|
+| [![jirri_basla](sprites/jirri_basla.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/jirri_basla.svg) | The Jirri Basla is a plant that is most similar to the onion on Earth. It is the most common plant, with two long leaves flat on the ground and a bulb in the middle that farmers harvest. Its fibers are used to make rope |
+| [![ilma_kabosh](sprites/ilma_kabosh.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/ilma_kabosh.svg) | The Ilma Kabosh is a plant that is most similar to the water hyacinth on Earth. It grows on the sea, and is eaten by the Ardeans |
+| [![balat_srar](sprites/balat_srar.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/balat_srar.svg) | The Balat Srar is an animal that is most similar to the oyster on Earth. It lives in a shell at the bottom of the sea, and is eaten by the Ardeans. In the game, it lies on the bottom of the water of the lower areas: touching it gives energy and a flashbang |
+| [![mil_dwili](sprites/mil_dwili.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/mil_dwili.svg) | The Mil Dwili is a plant that is most similar to the Venus flytrap on Earth. It is a giant carnivorous plant that floats on Fiddib Har and traps fish between its two dangling arms |
+| [![kobor_hoot](sprites/kobor_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/kobor_hoot.svg) | The Kobor Hoot is an animal that is most similar to the cod on Earth. It is a fish of Fiddib Har |
+| [![ara_hoot](sprites/ara_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/ara_hoot.svg) | The Ara Hoot is an animal that is most similar to the sardine on Earth. It is another, smaller fish of Fiddib Har |
+| [![tahti_neml](sprites/tahti_neml.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/tahti_neml.svg) | The Tahti Neml is an animal that is most similar to the short-tailed shrew on Earth. It is a small burrowing creature, which helps to dry the soil by moving through it |
+| [![ra_nifid](sprites/ra_nifid.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/ra_nifid.svg) | The Ra Nifid is an animal that is most similar to the chimpanzee on Earth. It is an intelligent animal that walks on three limbs and may be related to the Ardeans |
+| [![bes_sallur](sprites/bes_sallur.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/bes_sallur.svg) | The Bes Sallur is an animal that is most similar to the sand boa on Earth. It is a dangerous predator that waits in pits on Dahl Radam. In the game, it hides under the ground in levels 4 to 6, and bursts up to trap the player between its head and its tail |
+| [![zar_hyet](sprites/zar_hyet.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/zar_hyet.svg) | The Zar Hyet is an animal that is most similar to the roundworm on Earth. It is a tiny, thread-like creature |
+| [![hadmsh_hab](sprites/hadmsh_hab.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/hadmsh_hab.svg) | The Hadmsh Hab is an alga that is most similar to kelp on Earth |
+| [![bar_prala](sprites/bar_prala.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/bar_prala.svg) | The Bar Prala is a plant that is most similar to the mushroom on Earth |
 
 Flat-lying plants compete for light by laying their leaves over those of their neighbors,
 which makes the ground shimmer.
