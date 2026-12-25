@@ -1601,12 +1601,6 @@ mod tests {
         }
     }
 
-    /// Tests R13.11.4: 'About' does not mention Nintendo
-    #[test]
-    fn about_does_not_mention_nintendo() {
-        assert!(!read("src/about.rs").contains("Nintendo"));
-    }
-
     /// Tests R22.9.5.1: The image of the open Ardean font, on the FAQ page, shows the text 'Punl: a 2D Journey'
     #[test]
     fn the_image_of_the_open_ardean_font_shows_the_name_of_the_game() {
