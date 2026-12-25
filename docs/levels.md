@@ -69,6 +69,6 @@ The player start tile is where the invisible, flying character is.
 - A **cross crate** looks like a crate, and gives a cross
 - A **key_block_up** is a crate in the ground with the key of a house
 - A **plant_enemy** block is in the ground: a plant comes out of it
-- **Quicksand** is at the bottom of a lower area, **water** fills one,
+- **Quicksand** lies at the same height as the ground, **water** fills a lower area,
   and a **pit_edge** block, marked '|', is a ground block at its edge
 - An **extra life block** looks like a crate, and gives an extra life

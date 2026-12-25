@@ -320,8 +320,8 @@ def build(number, seed=None):
             # Room for five blocks of water, with ground below it
             candidates = [column for column in candidates if tops[column] + 5 < HEIGHT]
         if kind == QUICKSAND:
-            # Room for an empty block and two blocks of quicksand, with ground below it
-            candidates = [column for column in candidates if tops[column] + 3 < HEIGHT]
+            # Room for two blocks of quicksand, with ground below it
+            candidates = [column for column in candidates if tops[column] + 2 < HEIGHT]
         assert candidates, f"No room for a lower area in level {number}"
         column = rng.choice(candidates)
         top = tops[column]
@@ -334,12 +334,11 @@ def build(number, seed=None):
                 for depth in range(3):
                     level.set(column + offset, top + depth, WATER)
             else:
-                # One block deeper than the ground around it,
-                # with quicksand of two blocks deep under a firm-looking crust
-                level.set(column + offset, top, EMPTY)
+                # Quicksand of two blocks deep, under a firm-looking crust,
+                # at the same height as the ground around it
+                level.set(column + offset, top, QUICKSAND)
                 level.set(column + offset, top + 1, QUICKSAND)
-                level.set(column + offset, top + 2, QUICKSAND)
-        # The ground blocks at its edges
+        # The ground blocks at its edges, at which walkers turn around
         level.set(column - 1, top, PIT_EDGE)
         level.set(column + width, top, PIT_EDGE)
         if kind == MIL_DWILI:
