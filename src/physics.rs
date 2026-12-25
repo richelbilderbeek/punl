@@ -97,6 +97,45 @@ pub fn touches_solid(level: &Level, body: &Body) -> bool {
     !solid_tiles_touched(level, body.position, body.size).is_empty()
 }
 
+/// How fast a body sinks into quicksand, in pixels per second
+pub const QUICKSAND_SINK_SPEED: f32 = 12.0;
+
+/// The tile at a point
+#[must_use]
+pub fn tile_at(level: &Level, x: f32, y: f32) -> crate::level::Tile {
+    tile_below(level, x, y + 0.5)
+}
+
+/// Is a body in quicksand: does it stand on quicksand, or is its bottom under its surface?
+#[must_use]
+pub fn in_quicksand(level: &Level, body: &Body) -> bool {
+    let bottom = body.position.y - body.size.y / 2.0;
+    [bottom - 0.5, bottom + 1.0]
+        .iter()
+        .any(|&y| tile_at(level, body.position.x, y) == crate::level::Tile::Quicksand)
+}
+
+/// Is the head of a body under the surface of quicksand?
+#[must_use]
+pub fn head_under_quicksand(level: &Level, body: &Body) -> bool {
+    let top = body.position.y + body.size.y / 2.0;
+    tile_at(level, body.position.x, top - 1.0) == crate::level::Tile::Quicksand
+}
+
+/// Move a body as `step` does, but in quicksand it sinks slowly and cannot jump out of it
+pub fn step_in_quicksand(body: &mut Body, level: &Level, delta_seconds: f32) -> StepResult {
+    let before = body.position.y;
+    let mut result = step(body, level, delta_seconds);
+    if in_quicksand(level, body) {
+        // Sinking slowly: never faster, and never up
+        let deepest = before - QUICKSAND_SINK_SPEED * delta_seconds;
+        body.position.y = body.position.y.clamp(deepest, before);
+        body.velocity.y = -QUICKSAND_SINK_SPEED;
+        result.on_ground = false;
+    }
+    result
+}
+
 /// Let gravity work on a body and move it, stopping at solid tiles
 ///
 /// # Panics
@@ -280,7 +319,7 @@ pub fn walk_step_at(
     delta_seconds: f32,
 ) -> StepResult {
     body.velocity.x = *direction * speed;
-    let result = step(body, level, delta_seconds);
+    let result = step_in_quicksand(body, level, delta_seconds);
     if result.hit_wall {
         *direction = -*direction;
     }

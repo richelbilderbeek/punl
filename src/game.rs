@@ -21,7 +21,7 @@ use crate::level::{LEVEL_COUNT, Level, TILE_SIZE, Tile, level_path, menu_level_p
 use crate::level_start::go_to_level_of;
 use crate::music::Music;
 use crate::physics::{
-    BOUNCE_SPEED, Body, Contact, Controls, apply_controls, contact, step, tile_center, walk_step,
+    BOUNCE_SPEED, Body, Contact, Controls, apply_controls, contact, tile_center, walk_step,
 };
 use crate::plant_enemy::{PLANT_HEIGHT, PLANT_SHY_DISTANCE, PLANT_WIDTH, PlantEnemy, plants_in};
 use crate::players::Players;
@@ -935,7 +935,7 @@ pub fn move_player(
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     for (mut body, mut player) in &mut players {
-        let result = step(&mut body, &level.0, delta_seconds);
+        let result = crate::physics::step_in_quicksand(&mut body, &level.0, delta_seconds);
         player.on_ground = result.on_ground;
         // An invisible wall at the left of the level
         let left = body.size.x / 2.0;
@@ -1132,9 +1132,9 @@ pub fn move_walk_enemies(
                 body.position.x = left;
                 walk_enemy.direction = 1.0;
             }
-            // A walker that falls off the level, or into lava, dies
+            // A walker that falls off the level dies, as does a walker with its head in quicksand
             if body.position.y < DEATH_HEIGHT
-                || crate::physics::touches_tile(&level.0, &body, Tile::Quicksand)
+                || crate::physics::head_under_quicksand(&level.0, &body)
             {
                 commands.entity(entity).try_despawn();
             }
@@ -1265,10 +1265,8 @@ fn check_fall(
     players: Query<&Body, With<Player>>,
 ) {
     for body in &players {
-        // Falling out of the level, or touching lava, kills the player
-        if body.position.y < DEATH_HEIGHT
-            || crate::physics::touches_tile(&level.0, body, Tile::Quicksand)
-        {
+        // Falling out of the level kills the player, as does having its head under quicksand
+        if body.position.y < DEATH_HEIGHT || crate::physics::head_under_quicksand(&level.0, body) {
             commands.insert_resource(Death::new());
         }
     }
@@ -2805,7 +2803,7 @@ mod tests {
         level.set_tile(11, 12, Tile::PitEdge);
         level.set_tile(14, 12, Tile::PitEdge);
         for column in 0..40 {
-            if column < 11 || column > 14 {
+            if !(11..=14).contains(&column) {
                 level.set_tile(column, 12, Tile::Ground);
             }
         }
@@ -2828,16 +2826,17 @@ mod tests {
                 pushed_away = true;
                 break;
             }
-            sinking |= walkers.iter().any(|walker| {
-                crate::physics::touches_tile(
-                    &app.world().resource::<CurrentLevel>().0,
-                    walker,
-                    Tile::Quicksand,
-                )
-            });
-            if player_body(&mut app).position.x > 10.0 * TILE_SIZE {
+            let level = app.world().resource::<CurrentLevel>().0.clone();
+            // The walker falls into the lower area: the player stops pushing
+            if walkers
+                .iter()
+                .any(|walker| walker.position.y - walker.size.y / 2.0 < 3.0 * TILE_SIZE - 1.0)
+            {
                 release(&mut app, KeyCode::ArrowRight);
             }
+            sinking |= walkers
+                .iter()
+                .any(|walker| crate::physics::in_quicksand(&level, walker));
         }
         release(&mut app, KeyCode::ArrowRight);
         assert!(sinking);

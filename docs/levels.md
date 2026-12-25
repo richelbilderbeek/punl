@@ -68,6 +68,6 @@ The player start tile is where the invisible, flying character is.
 - Touching the (white) **finish** tiles clears the level
 - A **cross crate** looks like a crate, and gives a cross
 - A **plant_enemy** block is in the ground: a plant comes out of it
-- **Lava** is at the bottom of a lower area, **water** fills one,
+- **Quicksand** is at the bottom of a lower area, **water** fills one,
   and a **pit_edge** block, marked '|', is a ground block at its edge
 - An **extra life block** looks like a crate, and gives an extra life

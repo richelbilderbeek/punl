@@ -174,7 +174,6 @@ impl Tile {
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
                 | Tile::FlashbangBlockUp
-                | Tile::Quicksand
                 | Tile::PitEdge
                 | Tile::PlantEnemy
                 // A Tahti Neml burrows in a ground block
@@ -517,7 +516,7 @@ mod tests {
         assert!(Tile::Ground.is_solid());
         assert!(Tile::PitEdge.is_solid());
         assert!(Tile::PlantEnemy.is_solid());
-        assert!(Tile::Quicksand.is_solid());
+        assert!(!Tile::Quicksand.is_solid());
         assert!(!Tile::Water.is_solid());
         assert!(!Tile::Empty.is_solid());
         assert!(!Tile::PlayerStart.is_solid());
@@ -1400,6 +1399,10 @@ mod tests {
             }
             for (column, row) in level.find(Tile::Quicksand) {
                 let (column, row) = (column as i32, row as i32 - 1);
+                // From the top block of the quicksand only
+                if level.tile(column, row) == Tile::Quicksand {
+                    continue;
+                }
                 // The edges of the lower area, at the height of the ground around it
                 let mut left = column;
                 while level.tile(left, row) == Tile::Empty {

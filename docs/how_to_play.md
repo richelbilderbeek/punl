@@ -6,7 +6,7 @@ to the right, to the end of the level.
 The level is perceived one dimensionally, similar to how a true 2D character
 would observe it.
 A flashbang shows the 2D view for a while:
-here the player meets an nsana in the rain, next to a pit of lava.
+here the player is in the rain, between a Mil Dwili in a water pit and a pit of quicksand.
 
 [![The game when a flashbang has been triggered](images/how_to_play_flashbang.png)](images/how_to_play_flashbang.png)
 

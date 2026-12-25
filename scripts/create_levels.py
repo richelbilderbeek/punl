@@ -6,7 +6,7 @@ The rules for every level:
 
 - the ground is connected from the start to the end: there are no gaps.
   Instead of pits, there are lower areas, two blocks deeper than the ground around them,
-  with lava at their bottom, or holding water and a balat_srar
+  with quicksand at their bottom, or holding water and a balat_srar
 - the ground blocks at the edges of a lower area are pit_edge blocks,
   at which walker enemies turn around
 - the center of the continent is higher than its edges: levels 1 to 4 go up,
@@ -35,7 +35,7 @@ WALK_ENEMY, FINISH, POWER_UP_BLOCK, EXTRA_LIFE_BLOCK = 4, 5, 6, 7
 HARMLESS_FLOATER = 8
 QUESTION_UP, POWER_UP_BLOCK_UP, EXTRA_LIFE_BLOCK_UP = 9, 10, 11
 FORWARD_WALKER, HORIZONTAL_WALKER, UPWARDS_WALKER, AGGRESSIVE_WALKER = 12, 13, 14, 15
-LAVA, WATER, PIT_EDGE, PLANT_ENEMY, BALAT_SRAR = 16, 17, 18, 19, 20
+QUICKSAND, WATER, PIT_EDGE, PLANT_ENEMY, BALAT_SRAR = 16, 17, 18, 19, 20
 FORWARD_FLOATER, DOWNWARD_FLOATER, UPWARDS_FLOATER, AGGRESSIVE_FLOATER = 21, 22, 23, 24
 CLOSED_DOOR_STAIRS, CLOSED_DOOR = 25, 26
 HARMLESS_BOUNCER, FORWARD_BOUNCER, DOWNWARD_BOUNCER, UPWARDS_BOUNCER, AGGRESSIVE_BOUNCER = (
@@ -293,7 +293,7 @@ def build(number, seed=None):
             column = rng.choice(candidates)
             take(column - 1, column + 1)
         level.set(column, tops[column], TAHTI_NEML)
-    # Lower areas: with lava, or holding water and a balat_srar
+    # Lower areas: with quicksand, or holding water and a balat_srar
     areas = []
     balat_srars = wanted[BALAT_SRAR]
     # A balat_srar is two blocks wide: one fits in a lower area of 3 blocks wide
@@ -302,8 +302,8 @@ def build(number, seed=None):
         balat_srars -= 1
     # A Mil Dwili floats in a water pit of 6 blocks wide and 5 blocks deep
     areas += [(MIL_DWILI, 1)] * wanted[MIL_DWILI]
-    # Every level has lower areas with lava
-    areas += [(LAVA, 0)] * max(3, 6 - len(areas))
+    # Every level has lower areas with quicksand
+    areas += [(QUICKSAND, 0)] * max(3, 6 - len(areas))
     rng.shuffle(areas)
     # The wide water pits of the Mil Dwili first, while there is still room for these
     areas.sort(key=lambda area: area[0] != MIL_DWILI)
@@ -316,6 +316,9 @@ def build(number, seed=None):
         if kind == MIL_DWILI:
             # Room for five blocks of water, with ground below it
             candidates = [column for column in candidates if tops[column] + 5 < HEIGHT]
+        if kind == QUICKSAND:
+            # Room for an empty block and two blocks of quicksand, with ground below it
+            candidates = [column for column in candidates if tops[column] + 3 < HEIGHT]
         assert candidates, f"No room for a lower area in level {number}"
         column = rng.choice(candidates)
         top = tops[column]
@@ -328,8 +331,11 @@ def build(number, seed=None):
                 for depth in range(3):
                     level.set(column + offset, top + depth, WATER)
             else:
+                # One block deeper than the ground around it,
+                # with quicksand of two blocks deep under a firm-looking crust
                 level.set(column + offset, top, EMPTY)
-                level.set(column + offset, top + 1, LAVA)
+                level.set(column + offset, top + 1, QUICKSAND)
+                level.set(column + offset, top + 2, QUICKSAND)
         # The ground blocks at its edges
         level.set(column - 1, top, PIT_EDGE)
         level.set(column + width, top, PIT_EDGE)
@@ -491,10 +497,11 @@ def build_tutorial():
     level.set(START_COLUMN + 4 * ardean_distance, surface, POWER_UP_BLOCK_UP)
     # A harmless walker, 5 Ardean Distances right of the start
     level.set(START_COLUMN + 5 * ardean_distance, surface - 1, WALK_ENEMY)
-    # A pit with lava, 2 blocks wide and 1 block deep, 6 Ardean Distances right of the start
-    lava = START_COLUMN + 6 * ardean_distance
-    for column in range(lava, lava + 2):
-        level.set(column, surface, LAVA)
+    # A pit with quicksand, 2 blocks wide and 2 blocks deep, 6 Ardean Distances right of the start
+    quicksand = START_COLUMN + 6 * ardean_distance
+    for column in range(quicksand, quicksand + 2):
+        level.set(column, surface, QUICKSAND)
+        level.set(column, surface + 1, QUICKSAND)
     return level
 
 if __name__ == "__main__":

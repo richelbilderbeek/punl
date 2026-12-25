@@ -92,14 +92,18 @@ TILES.extend(
     (name, OUTLINES[name][0], tile_shapes(name))
     for name in ["forward_walker", "horizontal_walker", "upwards_walker", "aggressive_walker"]
 )
-# Lava, at the bottom of a lower area: a red zigzag at its top
-LAVA_TOP = "M0 3 L2 1 L4 3 L6 1 L8 3 L10 1 L12 3 L14 1 L16 3"
+# Quicksand, at the bottom of a lower area: a firm-looking crust, as a sandy line at its top,
+# with small dots of sand under it
+QUICKSAND_TOP = "M0 1 L16 1"
+QUICKSAND_DOTS = "M3 4 L4 4 M9 5 L10 5 M13 3 L14 3"
 # Water, in a lower area: a blue wave at its top
 WATER_TOP = "M0 2 Q2 0 4 2 Q6 4 8 2 Q10 0 12 2 Q14 4 16 2"
 # The ground block at the edge of a lower area: in the game, it looks the same as a ground block.
 # The ground from which a plant_enemy comes out: a ground block with a hole in its top
 TILES.extend([
-    ("lava", "#c02000", f'<path class="horizontal" stroke="#ff6020" d="{LAVA_TOP}"/>'),
+    ("quicksand", "#c8a050",
+     f'<path class="horizontal" stroke="#e0c080" d="{QUICKSAND_TOP}"/>'
+     f'<path class="horizontal" stroke="#c8a050" d="{QUICKSAND_DOTS}"/>'),
     ("water", "#1050c0", f'<path class="horizontal" stroke="#4090ff" d="{WATER_TOP}"/>'),
     ("pit_edge", "#7c7c7c", outline("#7c7c7c", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
     # Its vertical lines are at its sides, so that the plant does not overlap with them
@@ -156,7 +160,7 @@ TILES.append(("tahti_neml", OUTLINES["tahti_neml"][0], tile_shapes("tahti_neml")
 # In level design, with Tiled, tiles show what they will be in the game:
 # blocks are filled in, and every kind of crate has its own letter.
 # The game itself only uses the outlines, of tileset.svg
-DESIGN_FILLED = ["ground", "finish", "lava", "water", "pit_edge", "plant_enemy", "brick"]
+DESIGN_FILLED = ["ground", "finish", "quicksand", "water", "pit_edge", "plant_enemy", "brick"]
 DESIGN_LETTERS = {
     "question": "?",
     "power_up_block": "P",
