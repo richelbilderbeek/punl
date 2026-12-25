@@ -3,6 +3,10 @@
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/bar_prala.svg" alt="bar_prala" width="48">
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/jirri_basla.svg" alt="jirri_basla" width="96">
+//!
+//! The Zar Hyet, a neutral mob the size of a roundworm, is still to be added:
+//!
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/zar_hyet.svg" alt="zar_hyet" width="48">
 
 use crate::app_state::AppState;
 use crate::level::{Level, TILE_SIZE, Tile};
