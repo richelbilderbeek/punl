@@ -215,12 +215,9 @@ impl Menu {
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct MenuPlayer(pub usize);
 
-/// The tip 'Tip: hold Space 3 seconds', that flies over the first menu
+/// The tip 'Tip: hold Space 3 seconds', that the nsana says in the first menu
 #[derive(Component, Debug, Default)]
-pub struct MenuHint {
-    /// How far the hint has flown, from 0.0 (at the right) to 1.0 (at the left)
-    pub fraction: f32,
-}
+pub struct MenuHint;
 
 /// The sprites of the players, in the center of the screen
 #[derive(Component)]
@@ -259,7 +256,6 @@ impl Plugin for MenuPlugin {
                     highlight_selected,
                     show_chosen,
                     show_menu_players.run_if(resource_changed::<Menu>),
-                    fly_menu_hint,
                     remove_hint_after_flashbang
                         .run_if(resource_changed::<crate::flashbang::FlashbangShown>),
                 )
@@ -270,25 +266,28 @@ impl Plugin for MenuPlugin {
     }
 }
 
-/// The tip that flies over the menu the first time it is shown: how to trigger a flashbang
-#[must_use]
-pub fn menu_tip(language: crate::locale::Language) -> String {
-    crate::locale::text(language, "menu-tip", &[("action", "[Space]")])
-}
-
-/// The hint that flies over the menu the first time it is shown
+/// The nsana in the center of the screen says the tip, in a text balloon as in-game,
+/// just above its head
 fn spawn_hint(
     commands: &mut Commands,
     images: &mut Assets<Image>,
     language: crate::locale::Language,
+    bindings: &crate::controls::KeyBindings,
 ) {
-    let hint = MenuHint::default();
-    commands.spawn((
-        DespawnOnExit(AppState::Menu),
-        crate::key_text::key_text_in(images, &menu_tip(language), 32.0, hint_node(&hint)),
-        hint,
-        ZIndex(1),
-    ));
+    let (text, parts) = crate::tutorial::talk_parts(language, "menu-tip", bindings);
+    let balloon = crate::tutorial::spawn_text_balloon_in(
+        commands,
+        images,
+        parts,
+        &text,
+        AppState::Menu,
+        Node {
+            bottom: percent(50),
+            margin: UiRect::bottom(px(MENU_PLAYER_SIZE / 2.0)),
+            ..default()
+        },
+    );
+    commands.entity(balloon).insert((MenuHint, ZIndex(1)));
 }
 
 /// A row of buttons, next to each other, or a list, of which the options touch
@@ -328,12 +327,13 @@ fn spawn_menu(
     mut images: ResMut<Assets<Image>>,
     asset_server: Res<AssetServer>,
     language: Res<crate::locale::Language>,
+    bindings: Res<crate::controls::KeyBindings>,
     mut hint_shown: Local<bool>,
 ) {
-    // The first time the menu is shown, a hint flies over it
+    // The first time the menu is shown, the nsana says a tip
     if !*hint_shown {
         *hint_shown = true;
-        spawn_hint(&mut commands, &mut images, *language);
+        spawn_hint(&mut commands, &mut images, *language, &bindings);
     }
     let title = outlined_text(&mut images, "Punl: a 2D Journey", 48.0);
     commands
@@ -525,21 +525,6 @@ pub struct ListOption {
     pub regular: Handle<Image>,
     pub bold: Handle<Image>,
 }
-/// The hint flies from the right of the screen to the left, then starts again
-fn hint_node(hint: &MenuHint) -> Node {
-    Node {
-        position_type: PositionType::Absolute,
-        top: percent(12.0),
-        left: percent(100.0 - 160.0 * hint.fraction),
-        flex_direction: FlexDirection::Column,
-        align_items: AlignItems::Center,
-        ..default()
-    }
-}
-
-/// The speed of the hint in the menu, in fractions of its flight per second
-pub const MENU_HINT_SPEED: f32 = 0.125;
-
 /// After triggering a flashbang, the tip is gone: there is only one tip
 fn remove_hint_after_flashbang(
     mut commands: Commands,
@@ -550,13 +535,6 @@ fn remove_hint_after_flashbang(
         hints
             .iter()
             .for_each(|entity| commands.entity(entity).try_despawn());
-    }
-}
-
-fn fly_menu_hint(time: Res<Time>, mut hints: Query<(&mut MenuHint, &mut Node)>) {
-    for (mut hint, mut node) in &mut hints {
-        hint.fraction = (hint.fraction + MENU_HINT_SPEED * time.delta_secs()) % 1.0;
-        *node = hint_node(&hint);
     }
 }
 
@@ -868,7 +846,12 @@ mod tests {
         let mut query = app
             .world_mut()
             .query_filtered::<&crate::svg::OutlinedText, (Without<crate::developer::DeveloperText>, Without<MenuHint>)>();
-        let mut texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
+        // Without the tip, that the nsana says in a text balloon
+        let mut texts: Vec<_> = query
+            .iter(app.world())
+            .map(|text| text.0.clone())
+            .filter(|text| !text.starts_with("Tip:"))
+            .collect();
         texts.sort();
         assert_eq!(
             texts,
@@ -957,13 +940,13 @@ mod tests {
         let mut app = test_app();
         app.update();
         // A text balloon, as in-game, that is the hint
-        let mut query = app.world_mut().query_filtered::<
-            (&crate::tutorial::TextBalloon, &crate::svg::OutlinedText),
-            With<MenuHint>,
-        >();
-        let (balloon, text) = query.single(app.world()).unwrap();
-        assert_eq!(balloon.0, "Tip: hold [Space] 3 seconds");
-        assert_eq!(text.0, "Tip: hold [Space] 3 seconds");
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&crate::tutorial::TextBalloon, With<MenuHint>>();
+        assert_eq!(
+            query.single(app.world()).unwrap().0,
+            "Tip: hold [Space] 3 seconds"
+        );
         assert!(keys_shown(&mut app).contains(&KeyCode::Space));
         // Just above the head of the nsana, which is in the center of the screen
         let node = app
@@ -983,7 +966,7 @@ mod tests {
     fn hint_texts(app: &mut App) -> Vec<String> {
         let mut query = app
             .world_mut()
-            .query_filtered::<&crate::svg::OutlinedText, With<MenuHint>>();
+            .query_filtered::<&crate::tutorial::TextBalloon, With<MenuHint>>();
         query.iter(app.world()).map(|text| text.0.clone()).collect()
     }
 

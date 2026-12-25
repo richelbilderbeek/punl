@@ -72,7 +72,8 @@ const KEY_VALUES: [(&str, &str); 4] = [
 ];
 
 /// The text of a talk in the tutorial, in a language, as text and the symbols of keys
-fn talk_parts(
+#[must_use]
+pub fn talk_parts(
     language: crate::locale::Language,
     key: &str,
     bindings: &crate::controls::KeyBindings,
@@ -168,21 +169,43 @@ pub fn spawn_text_balloon(
     parts: Vec<crate::key_text::Part>,
     text: &str,
 ) {
+    spawn_text_balloon_in(
+        commands,
+        images,
+        parts,
+        text,
+        AppState::Playing,
+        Node {
+            bottom: percent(TEXT_BALLOON_BOTTOM),
+            ..default()
+        },
+    );
+}
+
+/// A text balloon of an nsana, in a screen, placed by the bottom and margin of `place`,
+/// with a line from the balloon down to the nsana
+pub fn spawn_text_balloon_in(
+    commands: &mut Commands,
+    images: &mut Assets<Image>,
+    parts: Vec<crate::key_text::Part>,
+    text: &str,
+    state: AppState,
+    place: Node,
+) -> Entity {
     let text_of_balloon = text;
     let text =
         crate::key_text::parts_text(images, balloon_lines(parts), text, TEXT_BALLOON_FONT_SIZE);
     commands
         .spawn((
-            DespawnOnExit(AppState::Playing),
+            DespawnOnExit(state),
             TextBalloon(text_of_balloon.to_string()),
             Node {
                 position_type: PositionType::Absolute,
-                bottom: percent(TEXT_BALLOON_BOTTOM),
                 left: px(0),
                 right: px(0),
                 flex_direction: FlexDirection::Column,
                 align_items: AlignItems::Center,
-                ..default()
+                ..place
             },
         ))
         .with_children(|balloon| {
@@ -200,7 +223,7 @@ pub fn spawn_text_balloon(
                 .with_children(|inside| {
                     inside.spawn(text);
                 });
-            // The line from the balloon to the main character
+            // The line from the balloon to the nsana
             balloon.spawn((
                 Node {
                     width: px(2),
@@ -209,7 +232,8 @@ pub fn spawn_text_balloon(
                 },
                 BackgroundColor(Color::WHITE),
             ));
-        });
+        })
+        .id()
 }
 
 /// At the start of the tutorial level, the main character says how to move right
