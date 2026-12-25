@@ -678,13 +678,22 @@ fn setup_level(
     level_path: Res<LevelPath>,
     assets: Res<GameAssets>,
     players: Option<Res<Players>>,
+    number: Res<LevelNumber>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
     // A player that finished the previous level with thick skin keeps it
     let thick_skin = players.is_some_and(|players| players.thick_skin[players.current]);
     match Level::load(&level_path.0) {
         Ok(level) => {
-            spawn_level(&mut commands, &assets, level, AppState::Playing, false);
+            let city = crate::houses::is_city(number.0);
+            spawn_level(
+                &mut commands,
+                &assets,
+                level,
+                AppState::Playing,
+                false,
+                city,
+            );
             if thick_skin {
                 commands.queue(|world: &mut World| {
                     let mut query = world.query_filtered::<Entity, With<Player>>();
@@ -721,7 +730,7 @@ fn setup_menu_level(mut commands: Commands, assets: Res<GameAssets>, state: Res<
         if menu == *state.get() {
             let level =
                 Level::load(menu_level_path(name)).expect("The menu levels are part of the game");
-            spawn_level(&mut commands, &assets, level, menu, true);
+            spawn_level(&mut commands, &assets, level, menu, true, false);
         }
     }
 }
@@ -733,6 +742,7 @@ pub fn spawn_level(
     mut level: Level,
     state: AppState,
     flying: bool,
+    city: bool,
 ) {
     let regular_view = commands
         .spawn((
@@ -813,7 +823,7 @@ pub fn spawn_level(
     }
     spawn_tiles(commands, &level, assets, regular_view);
     if state == AppState::Playing {
-        crate::houses::spawn_houses(commands, assets, &level, regular_view);
+        crate::houses::spawn_houses(commands, assets, &level, city, regular_view);
     }
     commands.insert_resource(CurrentLevel(level));
 }
