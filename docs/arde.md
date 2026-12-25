@@ -143,6 +143,16 @@ Furniture folds away into the floor to make room for walking.
 Houses have batteries for light, a radio, and a bottle of compressed air ('hrabx'),
 for when the house has to be closed while a river passes overhead.
 
+In the game, with a key, [the 2D view](requirements.md#7-the-2d-view) shows the houses below the doors.
+There are three kinds of houses, of 4, 7 and 11 blocks wide:
+a small house, a family house and a city house:
+
+[![A small house, 4 blocks wide](sprites/house_small.svg){ height="96" }](sprites/house_small.svg)
+[![A family house, 7 blocks wide](sprites/house_family.svg){ height="96" }](sprites/house_family.svg)
+[![A city house, 11 blocks wide](sprites/house_city.svg){ height="96" }](sprites/house_city.svg)
+
+[![With a key, the 2D view shows the houses below the doors in level 1](screenshots/2026-12-25_release_0_27/houses.png){ width="384" }](screenshots/2026-12-25_release_0_27/houses.png)
+
 Cities, such as Is Felblt, the capital of Punizla, are also underground.
 Nobody may own a piece of the surface, and nothing on it may be disturbed:
 not plants, not burrows, and no litter.
