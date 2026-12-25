@@ -2492,6 +2492,37 @@ mod tests {
         release(app, key);
     }
 
+    /// Tests R5.7: There is no key for running, i.e. the player character cannot run
+    #[test]
+    fn the_player_cannot_run() {
+        // The only actions are moving, jumping and the action key
+        assert_eq!(
+            crate::controls::Action::ALL,
+            [
+                crate::controls::Action::Left,
+                crate::controls::Action::Right,
+                crate::controls::Action::Up,
+                crate::controls::Action::Down,
+                crate::controls::Action::Act,
+            ]
+        );
+        // Holding Shift or Control, the keys for running in other games, does not go faster
+        let distance = |run_key: Option<KeyCode>| {
+            let mut app = play(&small_level());
+            if let Some(key) = run_key {
+                hold(&mut app, key);
+            }
+            let start = player_body(&mut app).position.x;
+            walk(&mut app, KeyCode::ArrowRight, 10);
+            player_body(&mut app).position.x - start
+        };
+        let walking = distance(None);
+        assert!(walking > 0.0);
+        for key in [KeyCode::ShiftLeft, KeyCode::ControlLeft] {
+            assert!((distance(Some(key)) - walking).abs() < 0.001, "{key:?}");
+        }
+    }
+
     /// Helps to test R9.5: The outline of the player looks like the continuous track of a tank
     #[test]
     fn track_turns_clockwise_when_moving_right() {
