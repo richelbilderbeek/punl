@@ -303,6 +303,8 @@ Table 1: which enemies are introduced at which level
 |----|-------------|--------|-------|
 | R12.14 | A Balat Srar is an animal in a shell that lives at the bottom of the sea, as in the book: it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf, lying down: two blocks wide and one block high. It is a neutral mob: when the player touches it, nothing happens. As with nearly everything in a 2D world, the sprites of the player and a Balat Srar never overlap | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L837), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
 | R12.14.1 | a Balat Srar is completely submerged in water: it lies on the bottom of a lower area with water, which is three blocks deep | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L885), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
+| R12.14.2 | the first time the player touches a Balat Srar, the player gets energy: the player walks 50% faster for 30 seconds. A Balat Srar gives its energy once | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L1321) |
+| R12.14.3 | when a Balat Srar gives its energy, it also triggers a flashbang: the 2D view is shown for 30 seconds, of which it fades out in the last 5 seconds. This does not use up a flashbang of the player. In Expert mode, there is no flashbang | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L1345) |
 
 ### Floating enemies
 
