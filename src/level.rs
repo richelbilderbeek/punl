@@ -1377,6 +1377,40 @@ mod tests {
         }
     }
 
+    /// Tests R10.3.1: Due to the way quicksand comes to be, from water that is trapped in a hollow,
+    /// quicksand is at the same height as the regular ground blocks around it
+    #[test]
+    fn quicksand_is_at_the_same_height_as_the_ground_around_it() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            for (column, row) in level.find(Tile::Quicksand) {
+                let (column, row) = (column as i32, row as i32);
+                // The top block of the quicksand
+                if level.tile(column, row - 1) == Tile::Quicksand {
+                    continue;
+                }
+                // The ground at both sides of the patch of quicksand is at the same height
+                let mut left = column;
+                while level.tile(left, row) == Tile::Quicksand {
+                    left -= 1;
+                }
+                let mut right = column;
+                while level.tile(right, row) == Tile::Quicksand {
+                    right += 1;
+                }
+                assert!(level.tile(left, row).is_solid(), "level {number}: {column}");
+                assert!(
+                    level.tile(right, row).is_solid(),
+                    "level {number}: {column}"
+                );
+                assert!(
+                    !level.tile(left, row - 1).is_solid(),
+                    "level {number}: {column}"
+                );
+            }
+        }
+    }
+
     /// Tests R10.4: Some lower areas hold water instead of quicksand. The player can walk through water
     #[test]
     fn some_lower_areas_hold_water() {
@@ -1407,14 +1441,14 @@ mod tests {
                 );
             }
             for (column, row) in level.find(Tile::Quicksand) {
-                let (column, row) = (column as i32, row as i32 - 1);
+                let (column, row) = (column as i32, row as i32);
                 // From the top block of the quicksand only
-                if level.tile(column, row) == Tile::Quicksand {
+                if level.tile(column, row - 1) == Tile::Quicksand {
                     continue;
                 }
-                // The edges of the lower area, at the height of the ground around it
+                // The edges of the patch of quicksand, at its own height
                 let mut left = column;
-                while level.tile(left, row) == Tile::Empty {
+                while level.tile(left, row) == Tile::Quicksand {
                     left -= 1;
                 }
                 assert_eq!(level.tile(left, row), Tile::PitEdge, "level {number}");
