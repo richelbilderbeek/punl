@@ -326,7 +326,7 @@ mod tests {
     #[test]
     fn the_website_has_an_faq() {
         assert!(read("zensical.toml").contains("\"FAQ\" = \"faq.md\""));
-        assert_eq!(questions().len(), 5);
+        assert_eq!(questions().len(), 6);
     }
 
     /// Tests R22.9.1: 'Why is the game 'a true 2D platformer'?'
@@ -360,6 +360,15 @@ mod tests {
         assert!(questions().contains(&"What is that weird second font?".to_string()));
         let faq = read("docs/faq.md");
         assert!(faq.contains("Ardean font") && faq.contains("font-table"));
+    }
+
+    /// Tests R22.9.6: 'How is the game developed?', answered with that the game has been developed
+    /// using AI-driven software development, as an experiment
+    #[test]
+    fn the_faq_tells_how_the_game_is_developed() {
+        assert!(questions().contains(&"How is the game developed?".to_string()));
+        let faq = read("docs/faq.md");
+        assert!(faq.contains("AI-driven software development") && faq.contains("experiment"));
     }
 
     /// Tests R22.18: The website documents that levels are edited with Tiled

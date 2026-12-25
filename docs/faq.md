@@ -22,7 +22,7 @@ It took me 20 years of waiting for the right moment to finally build it.
 
 The game has been developed using AI-driven software development,
 as an experiment to try to apply evidence-based best practices of
-regular software developent in the context of AI-driven software development.
+regular software development in the context of AI-driven software development.
 
 ## How do I change the font of this website?
 
