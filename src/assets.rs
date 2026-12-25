@@ -20,6 +20,8 @@ pub struct GameAssets {
     pub extra_life: Handle<Image>,
     /// The outlines of the houses, from small to big
     pub houses: Vec<Handle<Image>>,
+    /// The extra stairs to a house that lies deeper
+    pub house_stairs: Handle<Image>,
     pub flashbang: Handle<Image>,
     /// The `plant_enemy`, that lives in its block in the ground
     pub plant_enemy: Handle<Image>,
@@ -226,6 +228,7 @@ pub fn load_assets(
             .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))
             .collect(),
         extra_life: asset_server.load("sprites/extra_life.svg"),
+        house_stairs: asset_server.load("sprites/house_stairs.svg"),
         houses: crate::houses::HouseKind::ALL
             .iter()
             .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))
