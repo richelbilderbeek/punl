@@ -151,7 +151,13 @@ mod tests {
     #[test]
     fn the_game_is_called_punl() {
         assert!(read("src/main.rs").contains("\"Punl: a 2D Journey\""));
-        assert!(read("Cargo.toml").contains("name = \"super_ardean_brothers\""));
+    }
+
+    /// Tests R3.9: The Rust crate of the game is `punl`
+    #[test]
+    fn the_crate_is_punl() {
+        assert!(read("Cargo.toml").contains("name = \"punl\""));
+        assert!(!read("Cargo.toml").contains("super_ardean_brothers"));
     }
 
     /// Tests R3.1: The code is at <https://github.com/richelbilderbeek/punl>
