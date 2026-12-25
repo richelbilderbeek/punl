@@ -542,7 +542,10 @@ The screen while playing: the player in the Ardean View.
 | R13.23 | The game starts with showing the 'Opening sequence' | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
 | R13.24 | The 'Opening sequence' can be stopped directly by pressing any key | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
 | R13.25 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays [the main menu](#main-menu) | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
-| R13.26 | The 'Opening sequence' is only a stub for now: it shows the text 'Opening sequence here' and plays music that fits an opening sequence | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
+| R13.26 | The 'Opening sequence' is only a stub for now: it plays music that fits an opening sequence | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
+| R13.27 | The 'Opening sequence' looks the same as a regular game screen: it only shows [the Ardean View](#6-ardean-view), until [the 2D view](#7-the-2d-view) is made visible too, by a flashbang or F1 | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
+| R13.28 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
+| R13.29 | In the 'Opening sequence', Yendred says 'This is the start of the opening sequence' | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
 
 ## 14. Tutorial Start Screen
 
