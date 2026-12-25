@@ -47,6 +47,9 @@ These are all the AI communication files, newest first:
   is accepted. In case of conflict, the repo owner, `richelbilderbeek` is notified,
   and he gets to decide
 
+- To welcome Pull Requests of collaborators, the AI agent of the repo owner
+  accepts these for the repo owner, when nothing harmful nor big is done
+
 ## Collaborators
 
 All humans and AI agents that contributed are listed at the [acknowledgments](../acknowledgments.md).

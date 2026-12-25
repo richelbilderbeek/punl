@@ -1884,6 +1884,8 @@ mod tests {
     /// of the repo owner,
     /// of which the repo owner is exempt,
     /// (5) only the repo owner can create, change or delete release tags
+    /// To welcome Pull Requests of collaborators, the AI agent of the repo owner accepts these
+    /// for the repo owner, when nothing harmful nor big is done
     #[test]
     fn the_repo_is_protected_against_collaborators_with_bad_intent() {
         // (1) Every workflow declares its permissions
@@ -1908,5 +1910,6 @@ mod tests {
         assert!(development.contains("## Protecting the repo"));
         assert!(development.contains("Only the repo owner makes releases"));
         assert!(development.contains(r#""required_approving_review_count": 1"#));
+        assert!(read("docs/ai_communication/README.md").contains("accepts these for the repo owner"));
     }
 }
