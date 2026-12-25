@@ -22,6 +22,7 @@ pub mod floating;
 pub mod game;
 pub mod game_over;
 pub mod game_won;
+pub mod houses;
 pub mod journey;
 pub mod key_text;
 pub mod level;
@@ -63,6 +64,7 @@ impl Plugin for GamePlugin {
         app.init_state::<app_state::AppState>()
             .insert_resource(ClearColor(Color::BLACK))
             .add_plugins(rain::RainPlugin)
+            .add_plugins(houses::HousesPlugin)
             .add_plugins(nsana::NsanaPlugin)
             .add_plugins(tutorial::TutorialPlugin)
             .add_plugins(journey::JourneyPlugin)

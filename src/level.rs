@@ -88,11 +88,13 @@ pub enum Tile {
     MilDwili,
     /// Where a Tahti Neml burrows through the ground
     TahtiNeml,
+    /// A crate in the ground with the key of a house, triggered by pressing Down on it
+    KeyBlockUp,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 40] = [
+    pub const ALL: [Tile; 41] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -133,6 +135,7 @@ impl Tile {
         Tile::JirriBasla,
         Tile::MilDwili,
         Tile::TahtiNeml,
+        Tile::KeyBlockUp,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -174,6 +177,7 @@ impl Tile {
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
                 | Tile::FlashbangBlockUp
+                | Tile::KeyBlockUp
                 | Tile::PitEdge
                 | Tile::PlantEnemy
                 // A Tahti Neml burrows in a ground block
@@ -225,6 +229,7 @@ impl Tile {
             Tile::JirriBasla => "jirri_basla",
             Tile::MilDwili => "mil_dwili",
             Tile::TahtiNeml => "tahti_neml",
+            Tile::KeyBlockUp => "key_block_up",
         }
     }
 }

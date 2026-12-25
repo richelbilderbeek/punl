@@ -54,6 +54,7 @@ impl Plugin for NsanaPlugin {
                 .after(crate::game::move_player)
                 .run_if(in_state(AppState::Playing))
                 .run_if(resource_exists::<CurrentLevel>)
+                .run_if(not(resource_exists::<crate::houses::InHouse>))
                 .run_if(not(resource_exists::<crate::game::Death>)),
         );
     }

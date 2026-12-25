@@ -8,6 +8,7 @@
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/player_2_solid.svg" alt="player_2_solid" width="48">
 
 use bevy::prelude::*;
+use std::collections::BTreeSet;
 
 /// The number of lives a player starts with
 pub const START_LIVES: usize = 3;
@@ -29,6 +30,10 @@ pub struct Players {
     pub thick_skin: [bool; 2],
     /// The flashbangs of each player, in Beginner mode
     pub flashbangs: [usize; 2],
+    /// The levels in which each player found a key of a house
+    pub keys: [BTreeSet<usize>; 2],
+    /// The houses each player has been in: the level and the column of the door
+    pub houses: [BTreeSet<(usize, usize)>; 2],
 }
 
 impl Default for Players {
@@ -49,6 +54,8 @@ impl Players {
             game_over: [false; 2],
             thick_skin: [false; 2],
             flashbangs: [crate::flashbang::START_FLASHBANGS; 2],
+            keys: Default::default(),
+            houses: Default::default(),
         }
     }
 

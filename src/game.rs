@@ -604,6 +604,7 @@ impl Plugin for GamePlayPlugin {
                         check_finish,
                     )
                         .chain()
+                        .run_if(not(resource_exists::<crate::houses::InHouse>))
                         .run_if(not(resource_exists::<Death>))
                         .run_if(not(resource_exists::<LevelCleared>)),
                     (
@@ -635,6 +636,7 @@ impl Plugin for GamePlayPlugin {
                         plants_push_enemies,
                     )
                         .chain()
+                        .run_if(not(resource_exists::<crate::houses::InHouse>))
                         .run_if(not(resource_exists::<Death>))
                         .run_if(not(resource_exists::<LevelCleared>)),
                     update_tile_sprites.run_if(resource_exists_and_changed::<CurrentLevel>),
@@ -808,6 +810,9 @@ pub fn spawn_level(
         ));
     }
     spawn_tiles(commands, &level, assets, regular_view);
+    if state == AppState::Playing {
+        crate::houses::spawn_houses(commands, assets, &level, regular_view);
+    }
     commands.insert_resource(CurrentLevel(level));
 }
 
@@ -819,6 +824,7 @@ fn remove_level(mut commands: Commands) {
     commands.remove_resource::<CurrentLevel>();
     commands.remove_resource::<Death>();
     commands.remove_resource::<LevelCleared>();
+    commands.remove_resource::<crate::houses::InHouse>();
 }
 
 /// The controls from the keys pressed
@@ -885,6 +891,27 @@ fn spawn_item(commands: &mut Commands, assets: &GameAssets, block: Tile, positio
     }
 }
 
+/// The player found the key of a house, of which there is one in a level:
+/// a player that lost a life and opens the same crate again does not get a second key
+fn find_key(
+    commands: &mut Commands,
+    images: &mut Assets<Image>,
+    language: crate::locale::Language,
+    level: usize,
+    players: &mut Players,
+) {
+    let current = players.current;
+    if !players.keys[current].insert(level) {
+        return;
+    }
+    let text = match players.keys[current].len() {
+        1 => "house-key-1",
+        2 => "house-key-2",
+        _ => "house-key-3",
+    };
+    crate::houses::say(commands, images, language, text, 4.0);
+}
+
 /// A crate of the second kind is triggered by standing on it and pressing Down:
 /// it turns into a regular solid block, and its item appears above it.
 /// A block with a cross is not opened by a player that already has thick skin.
@@ -896,6 +923,10 @@ fn trigger_question_blocks_up(
     bindings: Res<KeyBindings>,
     assets: Res<GameAssets>,
     mut level: ResMut<CurrentLevel>,
+    mut images: ResMut<Assets<Image>>,
+    language: Res<crate::locale::Language>,
+    number: Res<LevelNumber>,
+    mut all_players: ResMut<Players>,
     players: Query<(&Body, &Player, Has<ThickSkin>)>,
 ) {
     if !keys.just_pressed(bindings.key(Action::Down)) {
@@ -915,6 +946,7 @@ fn trigger_question_blocks_up(
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
                 | Tile::FlashbangBlockUp
+                | Tile::KeyBlockUp
         ) || (thick_skin && block == Tile::PowerUpBlockUp)
             || (*mode == crate::flashbang::GameMode::Expert && block == Tile::FlashbangBlockUp)
         {
@@ -923,6 +955,15 @@ fn trigger_question_blocks_up(
         level
             .0
             .set_tile(column as usize, row as usize, Tile::Ground);
+        if block == Tile::KeyBlockUp {
+            find_key(
+                &mut commands,
+                &mut images,
+                *language,
+                number.0,
+                &mut all_players,
+            );
+        }
         let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;
         spawn_item(&mut commands, &assets, block, above);
     }
@@ -1544,6 +1585,7 @@ fn put_items_in_regular_view(
 /// The regular view is shown in developer mode, after triggering a flashbang,
 /// after the player died, and while the level is cleared
 fn show_regular_view(
+    house: Option<Res<crate::houses::InHouse>>,
     two_d_view: Res<TwoDView>,
     flashbang: Option<Res<crate::flashbang::FlashbangShown>>,
     death: Option<Res<Death>>,
@@ -1552,11 +1594,13 @@ fn show_regular_view(
 ) {
     let flashbang = flashbang.is_some_and(|shown| shown.0);
     for mut visibility in &mut views {
-        *visibility = if two_d_view.0 || flashbang || death.is_some() || cleared.is_some() {
-            Visibility::Inherited
-        } else {
-            Visibility::Hidden
-        };
+        *visibility =
+            if two_d_view.0 || flashbang || death.is_some() || cleared.is_some() || house.is_some()
+            {
+                Visibility::Inherited
+            } else {
+                Visibility::Hidden
+            };
     }
 }
 
@@ -1565,6 +1609,7 @@ fn show_regular_view(
 /// This is done when debug mode is turned on or off, also outside of the game,
 /// and when a level starts
 fn zoom_for_two_d_view(
+    house: Option<Res<crate::houses::InHouse>>,
     two_d_view: Res<TwoDView>,
     flashbang: Res<crate::flashbang::FlashbangShown>,
     death: Option<Res<Death>>,
@@ -1574,7 +1619,7 @@ fn zoom_for_two_d_view(
     mut projections: Query<&mut Projection, With<MainCamera>>,
 ) {
     // When the player dies or clears the level, zoom out, so that the player can see the 2D view
-    let dead = death.is_some() || cleared.is_some();
+    let dead = death.is_some() || cleared.is_some() || house.is_some();
     let death_changed = dead != *was_dead;
     *was_dead = dead;
     for (player, added) in &players {

@@ -18,6 +18,8 @@ pub struct GameAssets {
     pub walkers: Vec<Handle<Image>>,
     /// The extra life item
     pub extra_life: Handle<Image>,
+    /// The outlines of the houses, from small to big
+    pub houses: Vec<Handle<Image>>,
     pub flashbang: Handle<Image>,
     /// The `plant_enemy`, that lives in its block in the ground
     pub plant_enemy: Handle<Image>,
@@ -224,6 +226,10 @@ pub fn load_assets(
             .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))
             .collect(),
         extra_life: asset_server.load("sprites/extra_life.svg"),
+        houses: crate::houses::HouseKind::ALL
+            .iter()
+            .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))
+            .collect(),
         flashbang: asset_server.load("sprites/flashbang.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
         floaters: crate::floating::FloaterKind::ALL
@@ -314,6 +320,7 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
                 | Tile::FlashbangBlockUp
+                | Tile::KeyBlockUp
                 | Tile::PitEdge
                 | Tile::PlantEnemy
                 | Tile::Quicksand
@@ -573,8 +580,8 @@ mod tests {
                 attribute_values(content, "stroke").join(",")
             })
             .collect();
-        // Not empty, and three crates of the second kind look as the first one
-        assert_eq!(groups.len(), Tile::ALL.len() - 1 - 3);
+        // Not empty, and four crates of the second kind look as the first one
+        assert_eq!(groups.len(), Tile::ALL.len() - 1 - 4);
     }
 
     /// Tests R8.3: Vertical lines are always darker than horizontal lines, in every sprite and tile,
