@@ -1046,4 +1046,29 @@ mod tests {
             );
         }
     }
+
+    /// Tests R10.3.2: The sprite of quicksand reflects quicksand in a 2D world: only its top line
+    /// is visible. The top line is not perfectly straight, but has a subtle wobble,
+    /// due to the nature of quicksand
+    #[test]
+    fn only_the_wobbly_top_line_of_quicksand_is_visible() {
+        // The sprite is one line, at its top, that wobbles: it is drawn with curves
+        let tileset = include_str!("../assets/levels/tileset.svg");
+        let index = Tile::Quicksand.atlas_index().unwrap();
+        let group = tileset
+            .split("<g ")
+            .nth(index + 1)
+            .unwrap()
+            .split("</g>")
+            .next()
+            .unwrap();
+        assert_eq!(group.matches("<path").count(), 1, "{group}");
+        assert!(group.contains(" Q"), "{group}");
+        // In a patch of quicksand of two blocks deep, only the top block shows its line
+        let mut level = Level::new(1, 3);
+        level.set_tile(0, 1, Tile::Quicksand);
+        level.set_tile(0, 2, Tile::Quicksand);
+        assert_eq!(visibility_at(&level, 0, 1), Visibility::Inherited);
+        assert_eq!(visibility_at(&level, 0, 2), Visibility::Hidden);
+    }
 }
