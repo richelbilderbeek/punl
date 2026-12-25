@@ -549,6 +549,7 @@ The screen while playing: the player in the Ardean View.
 | R13.28 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
 | R13.29 | In the 'Opening sequence', Yendred says 'This is the start of the opening sequence' | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
 | R13.30 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
+| R13.31 | The 'Opening sequence' lasts around 60 seconds. After that, it fades out, in the same way as when a key is pressed | To do | [1](https://github.com/richelbilderbeek/punl/issues/40) |
 
 ## 14. Tutorial Start Screen
 
