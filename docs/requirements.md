@@ -399,6 +399,17 @@ Table 1: which enemies are introduced at which level
 | R12.22.3 | When a Tahti Neml touches the player, it injects poison into the player: the player is 50% slower for 30 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L279) |
 | R12.22.4 | Tahti Neml mostly live near the fields of Jirri Basla, in levels 3 and 7, and a few in the other levels that are not in a city. Level 2 introduces the Tahti Neml | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L326) |
 
+### Zar Hyet
+
+[![zar_hyet](sprites/zar_hyet.svg){ width="48" }](sprites/zar_hyet.svg)
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R12.23 | A Zar Hyet is a neutral mob with the size of a roundworm: about 0.2 blocks wide and 0.01 blocks high | To do | [1](https://github.com/richelbilderbeek/punl/issues/42) |
+| R12.23.1 | Like the roundworm on Earth, a Zar Hyet walks the ground in levels with rain | To do | [1](https://github.com/richelbilderbeek/punl/issues/42) |
+| R12.23.2 | Most Zar Hyet are found close to the fields of Jirri Basla | To do | [1](https://github.com/richelbilderbeek/punl/issues/42) |
+| R12.23.3 | Players and enemies walk over a Zar Hyet | To do | [1](https://github.com/richelbilderbeek/punl/issues/42) |
+
 ## 13. Screens
 
 The rules for all screens, then the rules for each screen.
