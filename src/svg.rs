@@ -138,7 +138,7 @@ pub struct BoldFirstLetter(pub String);
 /// The Ardean font has no bold version: the bold letter gets a thick outline of its own color
 pub fn bold_first_letter_svg(text: &str, font_size: f32, color: &str) -> String {
     let mut letters = text.chars();
-    let first = letters.next().map(String::from).unwrap_or_default();
+    let first: String = letters.next().into_iter().collect();
     let rest: String = letters.collect();
     let plain = format!(">{}</text>", escape_xml(&format!("{first}{rest}")));
     let bold = format!(
