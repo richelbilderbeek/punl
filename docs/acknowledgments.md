@@ -6,6 +6,7 @@ Thanks to all humans and AI agents that contributed to this project.
 
 - [`richelbilderbeek`](https://github.com/richelbilderbeek), the repo owner
 - [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek)
+- [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom)
 
 ## AI agents
 
