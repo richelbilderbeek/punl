@@ -1720,4 +1720,46 @@ mod tests {
         assert!(rules.contains("`https://richelbilderbeek.github.io/punl`"));
         assert!(rules.contains("When the repo named `super_ardean_brothers` is absent"));
     }
+
+    /// Tests R22.12.2: In the tables on the 'Sprites' page, the description of each species of Arde
+    /// starts with its name and the species on Earth it is most similar to, e.g. 'The Balat Srar is
+    /// an animal that is most similar to the oyster on Earth. It is a shell that looks like a long
+    /// leaf, as in the book, lying still on the bottom'
+    #[test]
+    fn the_sprites_page_names_each_species_and_its_earth_counterpart() {
+        let page = read("docs/sprites.md");
+        for (file, name) in [
+            ("balat_srar", "Balat Srar"),
+            ("bes_sallur", "Bes Sallur"),
+            ("bar_prala", "Bar Prala"),
+            ("jirri_basla", "Jirri Basla"),
+            ("mil_dwili", "Mil Dwili"),
+            ("tahti_neml", "Tahti Neml"),
+            ("ilma_kabosh", "Ilma Kabosh"),
+            ("kobor_hoot", "Kobor Hoot"),
+            ("ara_hoot", "Ara Hoot"),
+            ("ra_nifid", "Ra Nifid"),
+            ("zar_hyet", "Zar Hyet"),
+            ("hadmsh_hab", "Hadmsh Hab"),
+        ] {
+            let row = page
+                .lines()
+                .find(|line| line.contains(&format!("[`{file}.svg`]")))
+                .unwrap();
+            let description = row.trim_end_matches(" |").rsplit(" | ").next().unwrap();
+            assert!(
+                description.starts_with(&format!("The {name} is ")),
+                "{description}"
+            );
+            let first_sentence = description.split(". ").next().unwrap();
+            assert!(
+                first_sentence.contains("most similar to") && first_sentence.ends_with("on Earth"),
+                "{first_sentence}"
+            );
+        }
+        assert!(page.contains(
+            "The Balat Srar is an animal that is most similar to the oyster on Earth. \
+             It is a shell that looks like a long leaf, as in the book, lying still on the bottom"
+        ));
+    }
 }
