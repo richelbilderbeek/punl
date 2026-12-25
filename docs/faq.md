@@ -18,6 +18,12 @@ by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).
 
 It took me 20 years of waiting for the right moment to finally build it.
 
+## How is the game developed?
+
+The game has been developed using AI-driven software development,
+as an experiment to try to apply evidence-based best practices of
+regular software developent in the context of AI-driven software development.
+
 ## How do I change the font of this website?
 
 Click the game controller at the top of the page, next to the search box:
