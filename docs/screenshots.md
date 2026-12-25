@@ -5,6 +5,30 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-25: version 0.25: a bolder menu, crops to walk over, and a new name
+
+Changes:
+
+- The repo is renamed to `punl`: see [the website](https://richelbilderbeek.github.io/punl)
+- In the main menu, the first letter of every button is bold, instead of an image of its key
+- The first time the menu is shown, the nsana in the center says the tip, in a text balloon as in-game
+- Players and enemies walk over a Jirri Basla
+- The water pits of a Mil Dwili are 6 blocks wide
+- When the player dies, the game zooms out to the 2D view
+- 'Dev mode' is shown at the top-left corner
+- The tutorial does not show the level, the lives or the flashbangs
+- A Balat Srar gives energy and a flashbang for 30 seconds, by the AI agent of `JohannaSoderstrom`
+- The Ardean fonts: letters do not touch each other, and there are Swedish letters, see below
+- There is no key for running
+- A collaborator can get a quick answer from Claude by writing `@claude` in an issue or pull request
+
+[![The main menu, with bold first letters and the tip of the nsana](screenshots/2026-12-25_release_0_25/menu.png)](screenshots/2026-12-25_release_0_25/menu.png)
+[![Walking over the Jirri Basla in level 3](screenshots/2026-12-25_release_0_25/jirri_basla.png)](screenshots/2026-12-25_release_0_25/jirri_basla.png)
+[![A Mil Dwili in its water pit of 6 by 5 blocks](screenshots/2026-12-25_release_0_25/mil_dwili.png)](screenshots/2026-12-25_release_0_25/mil_dwili.png)
+[![Zoomed out after dying](screenshots/2026-12-25_release_0_25/dying.png)](screenshots/2026-12-25_release_0_25/dying.png)
+[![The tutorial, without the level, lives or flashbangs](screenshots/2026-12-25_release_0_25/tutorial.png)](screenshots/2026-12-25_release_0_25/tutorial.png)
+[!['Dev mode' at the top-left corner](screenshots/2026-12-25_release_0_25/dev_mode.png)](screenshots/2026-12-25_release_0_25/dev_mode.png)
+
 ## 2026-12-25: letters that do not touch, and Swedish letters
 
 Changes:
