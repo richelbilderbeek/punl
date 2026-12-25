@@ -20,6 +20,8 @@ pub const RAIN_SPEED: f32 = 60.0;
 pub struct Raindrop {
     pub x: f32,
     pub y: f32,
+    /// How far a raindrop moves to the east as it falls down: zero without wind
+    pub slant: f32,
 }
 
 pub struct RainPlugin;
@@ -53,6 +55,7 @@ fn start_rain(mut commands: Commands, level: Res<LevelNumber>) {
         let drop = Raindrop {
             x: (index as f32 * 0.754_877_7).fract() * 100.0,
             y: (index as f32 * 0.569_840_3).fract() * 100.0,
+            slant: 0.0,
         };
         commands.spawn((
             DespawnOnExit(AppState::Playing),
