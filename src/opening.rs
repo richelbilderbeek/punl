@@ -25,6 +25,21 @@ pub const OPENING_PATH: &str = "assets/levels/opening.tmx";
 /// How long the opening sequence lasts, in seconds, if no key is pressed
 pub const OPENING_SECONDS: f32 = 60.0;
 
+/// What Yendred says in the opening sequence, as the keys of the texts,
+/// and from how many seconds after the start
+pub const WORDS: [(&str, f32); 3] = [
+    ("opening-punl", 0.0),
+    ("opening-tonight", 5.0),
+    ("opening-sleep", 10.0),
+];
+
+/// What Yendred says now, as the index in `WORDS`, and its text balloon
+#[derive(Resource, Debug)]
+pub struct Said {
+    pub index: usize,
+    pub balloon: Entity,
+}
+
 /// How long the opening sequence takes to fade out, in seconds
 pub const FADE_SECONDS: f32 = 1.0;
 
@@ -85,6 +100,7 @@ impl Plugin for OpeningPlugin {
                     add_sea_life.run_if(resource_exists::<crate::game::CurrentLevel>),
                     float_east,
                     stop_opening,
+                    say_words,
                     fade_out,
                 )
                     .chain()
@@ -111,11 +127,7 @@ fn setup_opening_level(mut commands: Commands, assets: Res<crate::assets::GameAs
 
 /// The opening sequence starts: the level of the sea is loaded by `setup_opening_level`.
 /// Yendred says that this is the start of the opening sequence
-fn start_opening(
-    mut commands: Commands,
-    mut images: ResMut<Assets<Image>>,
-    language: Res<crate::locale::Language>,
-) {
+fn start_opening(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
     commands.insert_resource(OpeningTime::default());
     commands.remove_resource::<OpeningFade>();
     // The symbol of the Escape button, at the bottom-left, to close the opening sequence
@@ -131,8 +143,28 @@ fn start_opening(
             ..default()
         },
     ));
-    let text = crate::locale::text(*language, "opening-start", &[]);
-    crate::tutorial::spawn_text_balloon_in(
+}
+
+/// Yendred says the words that fit the time since the opening sequence started
+fn say_words(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    language: Res<crate::locale::Language>,
+    opening_time: Res<OpeningTime>,
+    said: Option<Res<Said>>,
+) {
+    let index = WORDS
+        .iter()
+        .rposition(|&(_, seconds)| opening_time.0 >= seconds)
+        .unwrap_or_default();
+    if let Some(said) = said {
+        if said.index == index {
+            return;
+        }
+        commands.entity(said.balloon).despawn();
+    }
+    let text = crate::locale::text(*language, WORDS[index].0, &[]);
+    let balloon = crate::tutorial::spawn_text_balloon_in(
         &mut commands,
         &mut images,
         vec![crate::key_text::Part::Text(text.clone())],
@@ -143,9 +175,11 @@ fn start_opening(
             ..default()
         },
     );
+    commands.insert_resource(Said { index, balloon });
 }
 
 fn end_opening(mut commands: Commands) {
+    commands.remove_resource::<Said>();
     commands.remove_resource::<OpeningTime>();
     commands.remove_resource::<OpeningFade>();
 }
@@ -419,18 +453,46 @@ mod tests {
         }
     }
 
-    /// Tests R13.29: In the 'Opening sequence', Yendred says 'This is the start of the opening sequence'
-    #[test]
-    fn yendred_says_this_is_the_start_of_the_opening_sequence() {
-        let mut app = opening_app();
-        let text = app
-            .world_mut()
+    /// What is said, in text balloons
+    fn said(app: &mut App) -> Vec<String> {
+        app.world_mut()
             .query::<&crate::tutorial::TextBalloon>()
-            .single(app.world())
-            .unwrap()
-            .0
-            .clone();
-        assert_eq!(text, "This is the start of the opening sequence");
+            .iter(app.world())
+            .map(|balloon| balloon.0.clone())
+            .collect()
+    }
+
+    /// Tests R13.29: In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds
+    #[test]
+    fn yendred_says_punl_it_is() {
+        let mut app = opening_app();
+        assert_eq!(said(&mut app), vec!["Punl it is".to_string()]);
+        updates(&mut app, 4.5);
+        assert_eq!(said(&mut app), vec!["Punl it is".to_string()]);
+    }
+
+    /// Tests R13.34: In the 'Opening sequence', after 5 seconds,
+    /// Yendred says 'Tonight I will land in the city of Vanizla...'
+    #[test]
+    fn after_5_seconds_yendred_says_where_to_land_tonight() {
+        let mut app = opening_app();
+        updates(&mut app, 5.5);
+        assert_eq!(
+            said(&mut app),
+            vec!["Tonight I will land in the city of Vanizla...".to_string()]
+        );
+    }
+
+    /// Tests R13.35: In the 'Opening sequence', after 10 seconds,
+    /// Yendred says 'then I will sleep and continue the journey in the morning.'
+    #[test]
+    fn after_10_seconds_yendred_says_to_sleep_and_continue_in_the_morning() {
+        let mut app = opening_app();
+        updates(&mut app, 10.5);
+        let words = vec!["then I will sleep and continue the journey in the morning.".to_string()];
+        assert_eq!(said(&mut app), words);
+        updates(&mut app, 20.0);
+        assert_eq!(said(&mut app), words);
     }
 
     /// Tests R13.30: The 'Opening sequence' takes place in the afternoon, when a wind blows
@@ -494,17 +556,8 @@ mod tests {
     #[test]
     fn holding_space_triggers_a_flashbang_as_an_easter_egg() {
         let mut app = opening_app();
-        // Not indicated: the only thing said is the start of the opening sequence
-        let texts: Vec<String> = app
-            .world_mut()
-            .query::<&crate::tutorial::TextBalloon>()
-            .iter(app.world())
-            .map(|balloon| balloon.0.clone())
-            .collect();
-        assert_eq!(
-            texts,
-            vec!["This is the start of the opening sequence".to_string()]
-        );
+        // Not indicated: nothing said mentions it
+        assert_eq!(said(&mut app), vec!["Punl it is".to_string()]);
         hold(&mut app, KeyCode::Space);
         updates(&mut app, crate::flashbang::FLASHBANG_HOLD_SECONDS + 0.2);
         assert!(app.world().resource::<crate::flashbang::FlashbangShown>().0);
