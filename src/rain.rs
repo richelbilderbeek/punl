@@ -2,13 +2,14 @@
 //!
 //! As in the book, on the slopes of Dahl Radam it rains every day, all year round:
 //! in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen.
+//! It also rains in levels 3 and 7, where the fields of Jirri Basla are.
 
 use crate::app_state::AppState;
 use crate::game::LevelNumber;
 use bevy::prelude::*;
 
-/// The levels on the slopes of Dahl Radam, where it rains
-pub const RAIN_LEVELS: [usize; 2] = [4, 6];
+/// The levels where it rains: on the slopes of Dahl Radam, and near the fields of Jirri Basla
+pub const RAIN_LEVELS: [usize; 4] = [3, 4, 6, 7];
 /// The number of raindrops on the screen
 pub const RAINDROP_COUNT: usize = 60;
 /// How fast a raindrop falls, in percent of the height of the screen per second

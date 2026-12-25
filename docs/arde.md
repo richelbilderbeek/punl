@@ -70,7 +70,8 @@ in summer it comes twice as close to Shems as in winter.
 Summers are warm and dry. Winters are cloudy and rainy.
 On the slopes of Dahl Radam it rains every day, all year round.
 
-In the game, it rains in levels 4 and 6, on the slopes of Dahl Radam:
+In the game, it rains in levels 4 and 6, on the slopes of Dahl Radam,
+and in levels 3 and 7, near the fields of Jirri Basla:
 
 [![Rain on the slopes of Dahl Radam, in level 4, with a Bes Sallur hunting](images/arde_rain.png){ width="384" }](images/arde_rain.png)
 
