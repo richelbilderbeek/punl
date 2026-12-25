@@ -1134,7 +1134,7 @@ pub fn move_walk_enemies(
             }
             // A walker that falls off the level, or into lava, dies
             if body.position.y < DEATH_HEIGHT
-                || crate::physics::touches_tile(&level.0, &body, Tile::Lava)
+                || crate::physics::touches_tile(&level.0, &body, Tile::Quicksand)
             {
                 commands.entity(entity).try_despawn();
             }
@@ -1267,7 +1267,7 @@ fn check_fall(
     for body in &players {
         // Falling out of the level, or touching lava, kills the player
         if body.position.y < DEATH_HEIGHT
-            || crate::physics::touches_tile(&level.0, body, Tile::Lava)
+            || crate::physics::touches_tile(&level.0, body, Tile::Quicksand)
         {
             commands.insert_resource(Death::new());
         }
@@ -2792,29 +2792,55 @@ mod tests {
 
     /// Tests R9.7: The player can push a walker enemy, by walking against a side of it without
     /// a spike. This way, the player can push a walker enemy into a lower area.
-    /// A walker enemy that falls into lava dies
+    /// A walker enemy that falls into quicksand sinks into it, and dies when its head is under the quicksand
     #[test]
-    fn the_player_can_push_a_walker_into_lava() {
+    fn the_player_can_push_a_walker_into_quicksand() {
         let mut level = tests_support::flat_level();
-        // A lower area with lava at columns 12 and 13
+        // A lower area with quicksand at columns 12 and 13, two blocks deep
         for column in [12, 13] {
-            level.set_tile(column, 13, Tile::Empty);
-            level.set_tile(column, 14, Tile::Lava);
+            level.set_tile(column, 12, Tile::Empty);
+            level.set_tile(column, 13, Tile::Quicksand);
+            level.set_tile(column, 14, Tile::Quicksand);
         }
-        level.set_tile(11, 13, Tile::PitEdge);
-        level.set_tile(14, 13, Tile::PitEdge);
-        level.set_tile(8, 12, Tile::WalkEnemy);
+        level.set_tile(11, 12, Tile::PitEdge);
+        level.set_tile(14, 12, Tile::PitEdge);
+        for column in 0..40 {
+            if column < 11 || column > 14 {
+                level.set_tile(column, 12, Tile::Ground);
+            }
+        }
+        level.set_tile(2, 11, Tile::PlayerStart);
+        level.set_tile(2, 12, Tile::Ground);
+        level.set_tile(8, 11, Tile::WalkEnemy);
         let mut app = play(&level);
         hold(&mut app, KeyCode::ArrowRight);
+        let mut sinking = false;
         let mut pushed_away = false;
-        for _ in 0..300 {
+        for _ in 0..600 {
             app.update();
-            if count::<WalkEnemy>(&mut app) == 0 {
+            let walkers: Vec<Body> = app
+                .world_mut()
+                .query_filtered::<&Body, With<WalkEnemy>>()
+                .iter(app.world())
+                .copied()
+                .collect();
+            if walkers.is_empty() {
                 pushed_away = true;
                 break;
             }
+            sinking |= walkers.iter().any(|walker| {
+                crate::physics::touches_tile(
+                    &app.world().resource::<CurrentLevel>().0,
+                    walker,
+                    Tile::Quicksand,
+                )
+            });
+            if player_body(&mut app).position.x > 10.0 * TILE_SIZE {
+                release(&mut app, KeyCode::ArrowRight);
+            }
         }
         release(&mut app, KeyCode::ArrowRight);
+        assert!(sinking);
         assert!(pushed_away);
         assert!(!died(&app));
         // A walker against a wall cannot be pushed: the player bounces off it
@@ -2885,16 +2911,62 @@ mod tests {
         assert_eq!(camera_position(&mut app), player_body(&mut app).position);
     }
 
+    /// A level with a lower area with quicksand of two blocks deep, under an empty block,
+    /// at columns 5 to 8, with ground below it
+    fn quicksand_level() -> Level {
+        let mut level = Level::new(40, 15);
+        for column in 0..40 {
+            for row in 10..15 {
+                level.set_tile(column, row, Tile::Ground);
+            }
+        }
+        for column in 5..9 {
+            level.set_tile(column, 10, Tile::Empty);
+            level.set_tile(column, 11, Tile::Quicksand);
+            level.set_tile(column, 12, Tile::Quicksand);
+        }
+        level.set_tile(2, 9, Tile::PlayerStart);
+        level
+    }
+
+    /// Helps to test R10.3: quicksand does not kill the player that touches it: the player sinks
+    /// slowly into it and cannot jump out of it. The player dies when its head is under the quicksand
     #[test]
-    fn touching_lava_kills_the_player() {
-        let mut level = small_level();
-        level.set_tile(5, 13, Tile::Lava);
-        let mut app = play(&level);
+    fn the_player_sinks_into_quicksand_and_dies_when_its_head_is_under_it() {
+        let mut app = play(&quicksand_level());
+        // The surface of the quicksand: row 11 is 4 blocks from the bottom of the level of 15 blocks
+        let surface = 4.0 * TILE_SIZE;
         let mut body = player_body(&mut app);
-        body.position = Vec2::new(5.5 * TILE_SIZE, 2.5 * TILE_SIZE);
+        body.position = Vec2::new(6.5 * TILE_SIZE, surface + body.size.y / 2.0 + 1.0);
+        body.velocity = Vec2::ZERO;
         set_player_body(&mut app, body);
+        // Touching it does not kill the player
         app.update();
-        assert!(died(&app));
+        app.update();
+        assert!(!died(&app));
+        // The player sinks slowly, and cannot jump out of it
+        let before = player_body(&mut app).position.y;
+        hold(&mut app, KeyCode::ArrowUp);
+        for _ in 0..10 {
+            app.update();
+        }
+        release(&mut app, KeyCode::ArrowUp);
+        let after = player_body(&mut app).position.y;
+        assert!(after < before, "{before} {after}");
+        assert!(before - after < TILE_SIZE, "{before} {after}");
+        assert!(!died(&app));
+        // The player dies when its head is under the quicksand
+        let mut dead = false;
+        for _ in 0..600 {
+            app.update();
+            if died(&app) {
+                dead = true;
+                break;
+            }
+            let head = player_body(&mut app).position.y + player_body(&mut app).size.y / 2.0;
+            assert!(head >= surface - 1.0, "{head}");
+        }
+        assert!(dead);
     }
 
     /// Helps to test R15.4: Every level ends with a vertical wall of white finish blocks, at the right

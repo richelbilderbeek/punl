@@ -7,8 +7,8 @@
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/power_up_block_up.svg" alt="power_up_block_up" width="48">
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/extra_life_block_up.svg" alt="extra_life_block_up" width="48">
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/flashbang_block_up.svg" alt="flashbang_block_up" width="48">
-//! <img src="https://richelbilderbeek.github.io/punl/sprites/tiles/lava.svg" alt="lava" width="48">
-//! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/lava.svg" alt="lava" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/tiles/quicksand.svg" alt="quicksand" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/quicksand.svg" alt="quicksand" width="48">
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/tiles/water.svg" alt="water" width="48">
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/water.svg" alt="water" width="48">
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/tiles/pit_edge.svg" alt="pit_edge" width="48">
@@ -48,8 +48,9 @@ pub enum Tile {
     HorizontalWalker,
     UpwardsWalker,
     AggressiveWalker,
-    /// Lava, at the bottom of a lower area: the player that touches it dies
-    Lava,
+    /// Quicksand, at the bottom of a lower area, under a firm-looking crust:
+    /// the player sinks into it, and dies when its head is under it
+    Quicksand,
     /// Water, in a lower area: the player can walk through it
     Water,
     /// A ground block at the edge of a lower area: walker enemies turn around at its edge
@@ -108,7 +109,7 @@ impl Tile {
         Tile::HorizontalWalker,
         Tile::UpwardsWalker,
         Tile::AggressiveWalker,
-        Tile::Lava,
+        Tile::Quicksand,
         Tile::Water,
         Tile::PitEdge,
         Tile::PlantEnemy,
@@ -173,7 +174,7 @@ impl Tile {
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
                 | Tile::FlashbangBlockUp
-                | Tile::Lava
+                | Tile::Quicksand
                 | Tile::PitEdge
                 | Tile::PlantEnemy
                 // A Tahti Neml burrows in a ground block
@@ -201,7 +202,7 @@ impl Tile {
             Tile::HorizontalWalker => "horizontal_walker",
             Tile::UpwardsWalker => "upwards_walker",
             Tile::AggressiveWalker => "aggressive_walker",
-            Tile::Lava => "lava",
+            Tile::Quicksand => "quicksand",
             Tile::Water => "water",
             Tile::PitEdge => "pit_edge",
             Tile::PlantEnemy => "plant_enemy",
@@ -516,7 +517,7 @@ mod tests {
         assert!(Tile::Ground.is_solid());
         assert!(Tile::PitEdge.is_solid());
         assert!(Tile::PlantEnemy.is_solid());
-        assert!(Tile::Lava.is_solid());
+        assert!(Tile::Quicksand.is_solid());
         assert!(!Tile::Water.is_solid());
         assert!(!Tile::Empty.is_solid());
         assert!(!Tile::PlayerStart.is_solid());
@@ -673,7 +674,7 @@ mod tests {
         reached
     }
 
-    /// The row of the top of the ground in a column, not counting lava and water
+    /// The row of the top of the ground in a column, not counting quicksand and water
     fn ground_top(level: &Level, column: i32) -> i32 {
         (0..level.height() as i32)
             .find(|&row| {
@@ -1341,24 +1342,34 @@ mod tests {
         }
     }
 
-    /// Tests R10.3: Instead of pits, a level has lower areas: two blocks deeper than the ground
-    /// around it, with lava at their bottom
+    /// Tests R10.3: Instead of pits, a level has lower areas: one block deeper than the ground
+    /// around it, with quicksand of two blocks deep at their bottom, under a firm-looking crust.
+    /// Unlike lava, quicksand does not kill the player that touches it: the player sinks slowly into it
+    /// and cannot jump out of it. The player dies when its head is under the quicksand
     #[test]
-    fn lower_areas_have_lava_at_their_bottom() {
+    fn lower_areas_have_quicksand_at_their_bottom() {
+        assert!(!Tile::Quicksand.is_solid());
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
-            let lava = level.find(Tile::Lava);
-            assert_ne!(lava, [] as [(usize, usize); 0], "level {number}");
-            for (column, row) in lava {
+            let quicksand = level.find(Tile::Quicksand);
+            assert_ne!(quicksand, [] as [(usize, usize); 0], "level {number}");
+            for (column, row) in quicksand {
                 let (column, row) = (column as i32, row as i32);
-                // On the ground, with nothing above it
-                assert!(level.tile(column, row + 1).is_solid(), "level {number}");
-                assert!(!level.tile(column, row - 1).is_solid(), "level {number}");
+                let above = level.tile(column, row - 1);
+                let below = level.tile(column, row + 1);
+                if above == Tile::Quicksand {
+                    // The bottom block of the quicksand, on the ground
+                    assert!(below.is_solid(), "level {number}: {column}, {row}");
+                } else {
+                    // The top block of the quicksand, under an empty block
+                    assert_eq!(above, Tile::Empty, "level {number}: {column}, {row}");
+                    assert_eq!(below, Tile::Quicksand, "level {number}: {column}, {row}");
+                }
             }
         }
     }
 
-    /// Tests R10.4: Some lower areas hold water instead of lava. The player can walk through water
+    /// Tests R10.4: Some lower areas hold water instead of quicksand. The player can walk through water
     #[test]
     fn some_lower_areas_hold_water() {
         assert!(!Tile::Water.is_solid());
@@ -1387,7 +1398,7 @@ mod tests {
                     "level {number}"
                 );
             }
-            for (column, row) in level.find(Tile::Lava) {
+            for (column, row) in level.find(Tile::Quicksand) {
                 let (column, row) = (column as i32, row as i32 - 1);
                 // The edges of the lower area, at the height of the ground around it
                 let mut left = column;
@@ -1662,7 +1673,7 @@ mod tests {
                         | Tile::Finish
                         | Tile::PlayerStart
                         | Tile::Water
-                        | Tile::Lava
+                        | Tile::Quicksand
                         | Tile::PowerUpBlockUp
                         | Tile::WalkEnemy
                 )

@@ -484,15 +484,15 @@ mod tests {
         let mut level = flat_level();
         level.set_tile(3, 13, Tile::Empty);
         level.set_tile(4, 13, Tile::Empty);
-        level.set_tile(3, 14, Tile::Lava);
-        level.set_tile(4, 14, Tile::Lava);
+        level.set_tile(3, 14, Tile::Quicksand);
+        level.set_tile(4, 14, Tile::Quicksand);
         level.set_tile(5, 13, Tile::PitEdge);
         level.set_tile(8, 12, Tile::WalkEnemy);
         let xs = walk(&level, "pit_edge", 300);
         assert!(xs.iter().all(|&x| x > 5.0 * TILE_SIZE));
         assert!(xs.last().unwrap() > &xs[100]);
         // Without the pit_edge block, the walker walks into the lower area,
-        // here without lava, as lava would kill it
+        // here without quicksand, in which it would sink
         level.set_tile(5, 13, Tile::Ground);
         level.set_tile(3, 14, Tile::Ground);
         level.set_tile(4, 14, Tile::Ground);

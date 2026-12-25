@@ -9,5 +9,5 @@ tutorial-water-pit = We are approaching a pit with water. It is harmless. Try to
 tutorial-well-done = Well done! Understanding the Ardean View makes a beginner into an expert
 tutorial-crate = A crate in the ground! Stand on it and press { $down } to open it
 tutorial-walker = A walker: harmless, without spikes. Jump on it to defeat it
-tutorial-lava = Lava! It is deadly: jump over it
+tutorial-quicksand = Quicksand! It is deadly: jump over it
 tutorial-finish = Touch the white finish blocks to end the tutorial

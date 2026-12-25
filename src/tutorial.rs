@@ -55,7 +55,7 @@ pub const TALKS: [(&str, Moment, Moment); 11] = [
     ("tutorial-well-done", Moment::At(3.2), Moment::At(3.7)),
     ("tutorial-crate", Moment::At(3.8), Moment::At(4.4)),
     ("tutorial-walker", Moment::At(4.5), Moment::At(5.4)),
-    ("tutorial-lava", Moment::At(5.6), Moment::At(6.3)),
+    ("tutorial-quicksand", Moment::At(5.6), Moment::At(6.3)),
     (
         "tutorial-finish",
         Moment::At(14.0),
@@ -390,7 +390,7 @@ mod tests {
     fn move_right(app: &mut App, distances: f32) {
         let blocks = distances * crate::ardean_view::ARDEAN_DISTANCE / crate::level::TILE_SIZE;
         let start = app.world().resource::<TutorialProgress>().start_x.unwrap();
-        // Above the ground, so that the player never touches the lava nor the walker
+        // Above the ground, so that the player never touches the quicksand nor the walker
         let y = 12.0 * crate::level::TILE_SIZE;
         crate::game::tests_support::set_player(
             app,
@@ -629,9 +629,9 @@ mod tests {
     /// Tests R16.11: To introduce the other most important features of the game, the tutorial level also has
     /// (1) a crate with a cross in the ground, 4 AD right from the player's starting position,
     /// (2) a harmless walker, 5 AD right from the player's starting position, and
-    /// (3) a pit with lava, 2 blocks wide and 1 block deep, 6 AD right from the player's starting position
+    /// (3) a pit with quicksand, 2 blocks wide and 2 blocks deep, 6 AD right from the player's starting position
     #[test]
-    fn the_tutorial_has_a_crate_a_walker_and_lava() {
+    fn the_tutorial_has_a_crate_a_walker_and_quicksand() {
         use crate::level::{Level, TILE_SIZE, TUTORIAL_PATH, Tile};
         let level = Level::load(TUTORIAL_PATH).unwrap();
         let (start, start_row) = level.find(Tile::PlayerStart)[0];
@@ -645,11 +645,15 @@ mod tests {
         let walkers = level.find(Tile::WalkEnemy);
         assert_eq!(walkers.len(), 1);
         assert!(at(walkers[0].0, 5.0) && walkers[0].1 + 1 == surface);
-        let lava = level.find(Tile::Lava);
-        assert_eq!(lava.len(), 2);
-        assert!(lava.iter().all(|&(_, row)| row == surface));
+        let quicksand = level.find(Tile::Quicksand);
+        assert_eq!(quicksand.len(), 4);
+        assert!(
+            quicksand
+                .iter()
+                .all(|&(_, row)| row == surface || row == surface + 1)
+        );
         assert!(at(
-            lava.iter().map(|&(column, _)| column).min().unwrap(),
+            quicksand.iter().map(|&(column, _)| column).min().unwrap(),
             6.0
         ));
     }
@@ -679,10 +683,10 @@ mod tests {
     }
 
     /// Tests R16.14: When the player has progressed to 5.6 AD, the main character says
-    /// 'Lava! It is deadly: jump over it', until the player reaches 6.3 AD
+    /// 'Quicksand! It is deadly: jump over it', until the player reaches 6.3 AD
     #[test]
-    fn the_main_character_warns_for_lava() {
-        let text = Some("Lava! It is deadly: jump over it".to_string());
+    fn the_main_character_warns_for_quicksand() {
+        let text = Some("Quicksand! It is deadly: jump over it".to_string());
         assert_eq!(
             texts_at(&[5.65, 6.25, 6.35]),
             vec![text.clone(), text, None]

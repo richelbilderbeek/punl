@@ -316,7 +316,7 @@ pub fn ground_edges(level: &Level, column: i32, row: i32) -> GroundEdges {
                 | Tile::FlashbangBlockUp
                 | Tile::PitEdge
                 | Tile::PlantEnemy
-                | Tile::Lava
+                | Tile::Quicksand
                 | Tile::Finish
                 | Tile::ClosedDoorStairs
                 | Tile::ClosedDoor

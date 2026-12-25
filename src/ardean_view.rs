@@ -577,8 +577,8 @@ mod tests {
         // A pit_edge block looks the same as a regular ground block
         assert_eq!(tile_color(Tile::PitEdge, Side::Vertical), Some(ground));
         // A tile without vertical lines shows the color of its tile at its sides
-        let lava = Color::from(Srgba::hex("#c02000").unwrap());
-        assert_eq!(tile_color(Tile::Lava, Side::Vertical), Some(lava));
+        let quicksand = Color::from(Srgba::hex("#c8a050").unwrap());
+        assert_eq!(tile_color(Tile::Quicksand, Side::Vertical), Some(quicksand));
         assert_eq!(tile_color(Tile::Empty, Side::Vertical), None);
     }
 

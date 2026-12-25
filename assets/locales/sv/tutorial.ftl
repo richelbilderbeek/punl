@@ -9,5 +9,5 @@ tutorial-water-pit = Vi närmar oss en grop med vatten. Den är ofarlig. Försö
 tutorial-well-done = Bra gjort! Att förstå Ardeanvyn gör en nybörjare till en expert
 tutorial-crate = En låda i marken! Stå på den och tryck på { $down } för att öppna den
 tutorial-walker = En vandrare: ofarlig, utan taggar. Hoppa på den för att besegra den
-tutorial-lava = Lava! Den är dödlig: hoppa över den
+tutorial-quicksand = Kvicksand! Den är dödlig: hoppa över den
 tutorial-finish = Rör vid de vita målblocken för att avsluta övningen
