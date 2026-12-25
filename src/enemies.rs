@@ -2,7 +2,7 @@
 //!
 //! - the floating enemies: sink slowly, then dart up towards the player
 //! - the bouncing enemies: stay where they are, and jump up 3 blocks high, again and again
-//! - `balat_srar`: a neutral animal in a shell, that lies on the bottom of the water of a lower area.
+//! - `balat_srar`: a harmless animal in a shell, that gives energy and lies on the bottom of the water of a lower area.
 //!   It cannot be jumped on
 //!
 //! An enemy starts moving when the player comes near.
@@ -689,11 +689,16 @@ fn enemy_contacts(
             } else if enemy.kind == EnemyKind::BesSallur {
                 contact(&player, body)
             } else {
-                // A balat_srar is a neutral mob: touching it does nothing.
+                // A balat_srar does not hurt: it gives energy, see `crate::balat_srar`.
                 // A Mil Dwili only kills a player under it, see `mil_dwilis_strike`
                 Contact::None
             };
             if touch == Contact::None {
+                if enemy.kind == EnemyKind::BalatSrar && player.overlaps(body) {
+                    commands
+                        .entity(player_entity)
+                        .try_insert(crate::balat_srar::TouchesBalatSrar(entity));
+                }
                 // The player bounces off the enemy
                 for part in enemy.parts(body) {
                     crate::physics::bounce_off(&mut player, &part);
@@ -831,10 +836,10 @@ mod tests {
 
     /// Tests R12.14: A `balat_srar` is an animal in a shell that lives at the bottom of the sea,
     /// as in the book: it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf,
-    /// lying down: two blocks wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
+    /// lying down: two blocks wide and one block high. It does not hurt the player.
     /// As with nearly everything in a 2D world, the sprites of the player and a `balat_srar` never overlap
     #[test]
-    fn a_balat_srar_lies_still_and_is_a_neutral_mob() {
+    fn a_balat_srar_lies_still_and_does_not_hurt() {
         let mut app = play_with(EnemyKind::BalatSrar);
         let (_, start) = enemy(&mut app);
         assert_eq!(start.size, Vec2::new(2.0 * TILE_SIZE, TILE_SIZE));
@@ -844,7 +849,7 @@ mod tests {
         assert_eq!(enemy(&mut app).1.position, start.position);
         let svg = std::fs::read_to_string("assets/sprites/balat_srar.svg").unwrap();
         assert!(svg.contains(r#"width="32" height="16""#));
-        // Walking into it from the side, and jumping on it: nothing happens, and no overlap
+        // Walking into it from the side, and jumping on it: the player is not hurt, and no overlap
         for (offset, velocity) in [
             (
                 Vec2::new(
@@ -1248,5 +1253,118 @@ mod tests {
         for kind in EnemyKind::ALL {
             assert_eq!(kind.name(), kind.tile().name());
         }
+    }
+}
+
+#[cfg(test)]
+mod balat_srar_tests {
+    use super::*;
+    use crate::app_state::AppState;
+    use crate::balat_srar::Energized;
+    use crate::flashbang::{FlashbangFlash, FlashbangShown, GameMode, START_FLASHBANGS};
+    use crate::game::tests_support::{died, flat_level, player_body, set_player};
+    use crate::game::{LevelPath, Player};
+    use crate::level::Tile;
+    use crate::physics::Body;
+    use crate::players::Players;
+    use crate::test_utils::*;
+
+    /// A flat level with a Balat Srar on the ground, at column 10
+    fn play_with_a_balat_srar(mode: GameMode) -> App {
+        let mut level = flat_level();
+        level.set_tile(10, 12, Tile::BalatSrar);
+        let mut app = test_app();
+        app.insert_resource(mode);
+        let path = temp_level_path("balat_srar");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        app
+    }
+
+    /// Put the player against the left side of the Balat Srar
+    fn touch(app: &mut App) {
+        let body = *app
+            .world_mut()
+            .query_filtered::<&Body, With<Enemy>>()
+            .single(app.world())
+            .unwrap();
+        let player = player_body(app);
+        let x = body.position.x - f32::midpoint(body.size.x, player.size.x) + 2.0;
+        set_player(app, Vec2::new(x, player.position.y), Vec2::ZERO);
+        for _ in 0..3 {
+            app.update();
+        }
+    }
+
+    /// How fast the player walks, away from the Balat Srar
+    fn speed(app: &mut App) -> f32 {
+        hold(app, KeyCode::ArrowLeft);
+        app.update();
+        let speed = player_body(app).velocity.x.abs();
+        release(app, KeyCode::ArrowLeft);
+        app.update();
+        speed
+    }
+
+    fn shown(app: &App) -> bool {
+        app.world().resource::<FlashbangShown>().0
+    }
+
+    fn wait(app: &mut App, seconds: f32) {
+        for _ in 0..(seconds / 0.02) as usize {
+            app.update();
+        }
+    }
+
+    /// Tests R12.14.2: the first time the player touches a Balat Srar, the player gets energy:
+    /// the player walks 50% faster for 30 seconds. A Balat Srar gives its energy once
+    #[test]
+    fn a_balat_srar_gives_energy_once() {
+        let mut app = play_with_a_balat_srar(GameMode::Beginner);
+        let normal = speed(&mut app);
+        assert!(normal > 0.0);
+        touch(&mut app);
+        assert!(!died(&app));
+        let fast = speed(&mut app);
+        assert!((fast - 1.5 * normal).abs() < 0.01, "{fast} {normal}");
+        // Just before 30 seconds, the player still has energy, after that it has worn off
+        wait(&mut app, 29.0);
+        assert_eq!(count::<Energized>(&mut app), 1);
+        wait(&mut app, 1.5);
+        assert_eq!(count::<Energized>(&mut app), 0);
+        assert!((speed(&mut app) - normal).abs() < 0.01);
+        // Touching it again does nothing
+        touch(&mut app);
+        assert_eq!(count::<Energized>(&mut app), 0);
+        assert!(!shown(&app));
+        assert_eq!(count::<Player>(&mut app), 1);
+    }
+
+    /// Tests R12.14.3: when a Balat Srar gives its energy, it also triggers a flashbang:
+    /// the 2D view is shown for 30 seconds, of which it fades out in the last 5 seconds.
+    /// This does not use up a flashbang of the player. In Expert mode, there is no flashbang
+    #[test]
+    fn a_balat_srar_triggers_a_flashbang_of_30_seconds() {
+        let mut app = play_with_a_balat_srar(GameMode::Beginner);
+        assert!(!shown(&app));
+        touch(&mut app);
+        assert!(shown(&app));
+        assert_eq!(count::<FlashbangFlash>(&mut app), 1);
+        assert_eq!(
+            app.world().resource::<Players>().flashbangs[0],
+            START_FLASHBANGS
+        );
+        wait(&mut app, 29.0);
+        assert!(shown(&app));
+        wait(&mut app, 1.5);
+        assert!(!shown(&app));
+        // In Expert mode, there is only energy
+        let mut app = play_with_a_balat_srar(GameMode::Expert);
+        touch(&mut app);
+        assert_eq!(count::<Energized>(&mut app), 1);
+        assert!(!shown(&app));
+        assert_eq!(count::<FlashbangFlash>(&mut app), 0);
     }
 }

@@ -21,6 +21,9 @@ In the main menu, choose Beginner or Expert mode.
 In Beginner mode, you start with 3 flashbangs and find more in crates.
 In Expert mode, there are no flashbangs: you only have the Ardean View.
 
+Touch a Balat Srar, an animal in a shell at the bottom of the water, to walk faster for 30 seconds.
+In Beginner mode, it also shows the 2D view for 30 seconds.
+
 ## Controls
 
 | Key                          | Action               |

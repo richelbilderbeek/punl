@@ -10,6 +10,7 @@ pub mod about;
 pub mod app_state;
 pub mod ardean_view;
 pub mod assets;
+pub mod balat_srar;
 pub mod bounce;
 pub mod bouncing;
 pub mod controls;
@@ -68,6 +69,7 @@ impl Plugin for GamePlugin {
             .add_plugins(run_time::RunTimePlugin)
             .add_plugins(locale::LocalePlugin)
             .add_plugins(tahti_neml::TahtiNemlPlugin)
+            .add_plugins(balat_srar::BalatSrarPlugin)
             .add_plugins((
                 menu::MenuPlugin,
                 about::AboutPlugin,

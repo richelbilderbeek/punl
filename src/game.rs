@@ -842,11 +842,12 @@ fn player_controls(
         &mut Body,
         &Player,
         Has<crate::tahti_neml::Poisoned>,
+        Has<crate::balat_srar::Energized>,
         Has<crate::nsana::Ducking>,
     )>,
 ) {
     let controls = read_controls(&keys, &bindings);
-    for (mut body, player, poisoned, ducking) in &mut players {
+    for (mut body, player, poisoned, energized, ducking) in &mut players {
         // A main character that ducks can only wait, or use a flashbang
         if ducking {
             body.velocity.x = 0.0;
@@ -856,6 +857,10 @@ fn player_controls(
         // The poison of a Tahti Neml makes the player slower
         if poisoned {
             body.velocity.x *= crate::tahti_neml::POISON_SLOWDOWN;
+        }
+        // The energy of a Balat Srar makes the player faster
+        if energized {
+            body.velocity.x *= crate::balat_srar::ENERGY_SPEEDUP;
         }
     }
 }
