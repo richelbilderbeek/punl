@@ -190,31 +190,46 @@ def extra_life_sound():
 
 
 def key_sound():
-    """A key turning in a lock: the key slides past the pins, the bolt clunks open,
-    and the door handle gives a cheeky squeak that goes up"""
+    """A key turning in a lock: the key scrapes in over the pins, which click one by one,
+    then it turns, and the bolt snaps back with a heavy clack"""
     random = np.random.default_rng(7)
-    total = np.zeros(int(1.0 * SAMPLE_RATE))
+    total = np.zeros(int(1.4 * SAMPLE_RATE))
 
     def add(sound, start):
         first = int(start * SAMPLE_RATE)
         total[first:first + len(sound)] += sound
 
-    def click(pitch, volume):
-        t = np.arange(int(0.05 * SAMPLE_RATE)) / SAMPLE_RATE
-        metal = np.sin(2 * np.pi * pitch * t) + random.uniform(-1, 1, len(t))
-        return metal * np.exp(-t / 0.008) * volume
+    def scrape(duration, volume):
+        """Metal sliding over metal: hiss without its low tones, that rattles"""
+        length = int(duration * SAMPLE_RATE)
+        hiss = np.diff(random.uniform(-1, 1, length + 1)) / 2
+        rattle = np.repeat(random.uniform(0.2, 1.0, length // 160 + 1), 160)[:length]
+        return hiss * rattle * envelope(length, 0.02, 0.04) * volume
 
-    # The key slides in, past the pins
-    for index, start in enumerate([0.0, 0.07, 0.13, 0.18]):
-        add(click(2200 + 250 * index, 0.2), start)
-    # The key turns: the bolt clunks
-    add(click(900, 0.35), 0.36)
-    add(kick(0.2) * 0.5, 0.38)
-    # The handle: a short squeak up
-    t = np.arange(int(0.22 * SAMPLE_RATE)) / SAMPLE_RATE
-    phase = 2 * np.pi * np.cumsum(500 + 700 * (t / 0.22) ** 2) / SAMPLE_RATE
-    add(np.sin(phase) * envelope(len(t), 0.02, 0.08) * 0.3, 0.62)
-    return np.clip(total, -1, 1)
+    def hit(partials, decay, volume):
+        """Metal hitting metal: a burst of noise, that rings at tones that are not in tune"""
+        t = np.arange(int(8 * decay * SAMPLE_RATE)) / SAMPLE_RATE
+        ring = sum(np.sin(2 * np.pi * f * t + random.uniform(0, 6.28))
+                   * np.exp(-t / (decay * random.uniform(0.6, 1.4))) for f in partials)
+        burst = random.uniform(-1, 1, len(t)) * np.exp(-t / 0.002)
+        return (ring / len(partials) + burst) * envelope(len(t), 0.0005, 0.005) * volume
+
+    pin = [2630, 4170, 6890, 9420]
+    # The key slides in, and the pins drop into its teeth, unevenly
+    add(scrape(0.34, 0.16), 0.0)
+    for start, volume in [(0.04, 0.2), (0.095, 0.14), (0.17, 0.24), (0.215, 0.16), (0.29, 0.22)]:
+        add(hit(pin, 0.006, volume), start)
+    # It stops at the end of the lock
+    add(hit([1240, 2710, 4380], 0.012, 0.4), 0.36)
+    # The key turns, against the spring of the lock
+    add(scrape(0.26, 0.07), 0.58)
+    add(hit(pin, 0.005, 0.18), 0.66)
+    add(hit(pin, 0.005, 0.22), 0.75)
+    # The bolt snaps back: a heavy clack, and a smaller one as it comes to rest
+    add(hit([310, 740, 1530, 2890], 0.035, 0.75), 0.86)
+    add(kick(0.15) * 0.3, 0.86)
+    add(hit([520, 1180, 2350, 3900], 0.02, 0.35), 0.93)
+    return total * 0.9 / np.max(np.abs(total))
 
 
 def pling_sound():
