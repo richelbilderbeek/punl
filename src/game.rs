@@ -899,6 +899,7 @@ fn find_key(
     language: crate::locale::Language,
     level: usize,
     players: &mut Players,
+    sound: &Handle<AudioSource>,
 ) {
     let current = players.current;
     if !players.keys[current].insert(level) {
@@ -910,6 +911,7 @@ fn find_key(
         _ => "house-key-3",
     };
     crate::houses::say(commands, images, language, text, 4.0);
+    play_sound(commands, crate::houses::KeySound, sound);
 }
 
 /// A crate of the second kind is triggered by standing on it and pressing Down:
@@ -962,6 +964,7 @@ fn trigger_question_blocks_up(
                 *language,
                 number.0,
                 &mut all_players,
+                &assets.key_sound,
             );
         }
         let above = tile_center(&level.0, column as usize, row as usize) + Vec2::Y * TILE_SIZE;

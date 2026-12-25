@@ -43,6 +43,8 @@ pub struct GameAssets {
     pub game_over_music: Handle<AudioSource>,
     /// The sound played when the player takes an extra life
     pub extra_life_sound: Handle<AudioSource>,
+    /// A key turning in a lock
+    pub key_sound: Handle<AudioSource>,
     /// The animation frames of player 2, Drabk, and of Drabk filled in
     pub player_2_frames: Vec<Handle<Image>>,
     /// The animation frames of player 1 and player 2 with thick skin: a twice as thick outline
@@ -253,6 +255,7 @@ pub fn load_assets(
         jirri_basla: asset_server.load("sprites/jirri_basla.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),
+        key_sound: asset_server.load("sounds/key.ogg"),
         player_2_frames: track_frames(2, &mut images),
         player_thick_frames: track_frames(3, &mut images),
         player_2_thick_frames: track_frames(4, &mut images),

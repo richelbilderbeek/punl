@@ -151,6 +151,10 @@ pub fn houses_in(level: &Level) -> Vec<House> {
     houses
 }
 
+/// Marks the sound of a key turning in a lock, played when the player finds a key
+#[derive(Component)]
+pub struct KeySound;
+
 /// The outline of a house below ground
 #[derive(Component)]
 pub struct HouseOutline;
@@ -574,5 +578,25 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// Tests R10.17: When a player finds a key, the sound of a key turning in a lock is played.
+    /// A crate that gives no new key makes no such sound
+    #[test]
+    fn finding_a_key_sounds_like_a_key_turning_in_a_lock() {
+        let mut app = play(0);
+        press_down_at(&mut app, 5);
+        assert_eq!(count::<KeySound>(&mut app), 1);
+        assert!(std::path::Path::new("assets/sounds/key.ogg").exists());
+        // The same level, again: the player already has this key
+        let mut query = app.world_mut().query_filtered::<Entity, With<KeySound>>();
+        let sound = query.single(app.world()).unwrap();
+        app.world_mut().despawn(sound);
+        app.world_mut()
+            .resource_mut::<CurrentLevel>()
+            .0
+            .set_tile(5, 13, Tile::KeyBlockUp);
+        press_down_at(&mut app, 5);
+        assert_eq!(count::<KeySound>(&mut app), 0);
     }
 }

@@ -5,6 +5,7 @@
 - assets/music/death.ogg: a 5 second song for when the player dies
 - assets/sounds/hit.ogg: a 1 second sound for when the player is hit, yet invincible
 - assets/sounds/grow.ogg: a 1 second sound for when the player takes a cross and grows
+- assets/sounds/key.ogg: a key turning in a lock, for finding the key of a house
 - assets/sounds/extra_life.ogg: a 1 second happy sound for taking an extra life
 - assets/music/game_over.ogg: 5 seconds of sad music, for the 'Game Over' screen
 - assets/sounds/stomp.ogg: a short sound for when the player jumps on an enemy
@@ -188,6 +189,34 @@ def extra_life_sound():
 
 
 
+def key_sound():
+    """A key turning in a lock: the key slides past the pins, the bolt clunks open,
+    and the door handle gives a cheeky squeak that goes up"""
+    random = np.random.default_rng(7)
+    total = np.zeros(int(1.0 * SAMPLE_RATE))
+
+    def add(sound, start):
+        first = int(start * SAMPLE_RATE)
+        total[first:first + len(sound)] += sound
+
+    def click(pitch, volume):
+        t = np.arange(int(0.05 * SAMPLE_RATE)) / SAMPLE_RATE
+        metal = np.sin(2 * np.pi * pitch * t) + random.uniform(-1, 1, len(t))
+        return metal * np.exp(-t / 0.008) * volume
+
+    # The key slides in, past the pins
+    for index, start in enumerate([0.0, 0.07, 0.13, 0.18]):
+        add(click(2200 + 250 * index, 0.2), start)
+    # The key turns: the bolt clunks
+    add(click(900, 0.35), 0.36)
+    add(kick(0.2) * 0.5, 0.38)
+    # The handle: a short squeak up
+    t = np.arange(int(0.22 * SAMPLE_RATE)) / SAMPLE_RATE
+    phase = 2 * np.pi * np.cumsum(500 + 700 * (t / 0.22) ** 2) / SAMPLE_RATE
+    add(np.sin(phase) * envelope(len(t), 0.02, 0.08) * 0.3, 0.62)
+    return np.clip(total, -1, 1)
+
+
 def pling_sound():
     """A short pling: a high bell-like tone that fades out"""
     duration = 0.6
@@ -292,6 +321,7 @@ def main():
     write_ogg(stomp_sound(), "assets/sounds/stomp.ogg")
     write_ogg(extra_life_sound(), "assets/sounds/extra_life.ogg")
     write_ogg(pling_sound(), "assets/sounds/pling.ogg")
+    write_ogg(key_sound(), "assets/sounds/key.ogg")
     write_ogg(flashbang_sound(), "assets/sounds/flashbang.ogg")
     for name, (base, wave, notes, duration, wobble, slide) in ENEMY_SOUNDS.items():
         write_ogg(enemy_sound(base, wave, notes, duration, wobble, slide), f"assets/sounds/{name}.ogg")

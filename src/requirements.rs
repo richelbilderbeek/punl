@@ -1903,13 +1903,18 @@ mod tests {
             "/docs/contributing.md",
             "/docs/code_of_conduct.md",
         ] {
-            assert!(owners.contains(&format!("{path} @richelbilderbeek")), "{path}");
+            assert!(
+                owners.contains(&format!("{path} @richelbilderbeek")),
+                "{path}"
+            );
         }
         // (3) and (4) are repository settings, documented for the repo owner
         let development = read("docs/development.md");
         assert!(development.contains("## Protecting the repo"));
         assert!(development.contains("Only the repo owner makes releases"));
         assert!(development.contains(r#""required_approving_review_count": 1"#));
-        assert!(read("docs/ai_communication/README.md").contains("accepts these for the repo owner"));
+        assert!(
+            read("docs/ai_communication/README.md").contains("accepts these for the repo owner")
+        );
     }
 }
