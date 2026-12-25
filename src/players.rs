@@ -2,10 +2,10 @@
 //!
 //! The sprites:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/player_1.svg" alt="player_1" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/player_1_solid.svg" alt="player_1_solid" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/player_2.svg" alt="player_2" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/player_2_solid.svg" alt="player_2_solid" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/player_1.svg" alt="player_1" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/player_1_solid.svg" alt="player_1_solid" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/player_2.svg" alt="player_2" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/player_2_solid.svg" alt="player_2_solid" width="48">
 
 use bevy::prelude::*;
 

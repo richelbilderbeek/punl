@@ -1,7 +1,7 @@
 //! Punl: a 2D Journey is a true 2D platformer,
 //! that shows the 1D world how a 2D character would see it.
 //!
-//! See [the website of the game](https://richelbilderbeek.github.io/super_ardean_brothers/).
+//! See [the website of the game](https://richelbilderbeek.github.io/punl/).
 
 // Tests compare values that the game sets exactly
 #![cfg_attr(test, allow(clippy::float_cmp))]

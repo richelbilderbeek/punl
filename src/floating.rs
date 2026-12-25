@@ -4,11 +4,11 @@
 //! A compartment with a spike is magenta on the outside, one without is green.
 //! Its front is at the side of the player.
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_floater.svg" alt="harmless_floater" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_floater.svg" alt="forward_floater" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_floater.svg" alt="downward_floater" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_floater.svg" alt="upwards_floater" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/harmless_floater.svg" alt="harmless_floater" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/forward_floater.svg" alt="forward_floater" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/downward_floater.svg" alt="downward_floater" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/upwards_floater.svg" alt="upwards_floater" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/aggressive_floater.svg" alt="aggressive_floater" width="48">
 
 use crate::level::Tile;
 use crate::physics::{Body, Contact};

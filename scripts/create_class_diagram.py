@@ -61,7 +61,7 @@ def types(path):
 
 
 # Where the documentation of the code is, on the website
-CODE = "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/"
+CODE = "https://richelbilderbeek.github.io/punl/code/super_ardean_brothers/"
 
 
 def documentation_of(modules, name):

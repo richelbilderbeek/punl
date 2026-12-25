@@ -2,7 +2,7 @@
 //!
 //! Screenshots:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-24_release_0_24/about.png" alt="About screen" width="384">
+//! <img src="https://richelbilderbeek.github.io/punl/screenshots/2026-12-24_release_0_24/about.png" alt="About screen" width="384">
 
 use crate::app_state::{AppState, return_to_menu, screen};
 use crate::key_text::key_text;
@@ -31,7 +31,7 @@ pub fn about_text(language: crate::locale::Language) -> String {
 pub struct AboutText;
 
 /// The URL of the website of the game
-pub const WEBSITE: &str = "https://richelbilderbeek.github.io/super_ardean_brothers";
+pub const WEBSITE: &str = "https://richelbilderbeek.github.io/punl";
 
 /// The URL of the website, that can be clicked
 #[derive(Component)]
@@ -217,7 +217,7 @@ mod tests {
         assert!(text.contains(
             "Punl: a 2D Journey is a true 2D platformer, that shows the 1D world view of a 2D character"
         ));
-        assert!(text.contains("https://richelbilderbeek.github.io/super_ardean_brothers"));
+        assert!(text.contains("https://richelbilderbeek.github.io/punl"));
         assert!(text.contains("GPL-3.0"));
         assert!(text.contains("Press [Escape] to go back to the main menu"));
         assert!(!text.contains("Options"));

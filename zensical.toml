@@ -1,9 +1,9 @@
 [project]
 site_name = "Punl: a 2D Journey"
 site_description = "A platformer inspired by a famous platform game, made with Rust and Bevy"
-site_url = "https://richelbilderbeek.github.io/super_ardean_brothers/"
-repo_url = "https://github.com/richelbilderbeek/super_ardean_brothers"
-repo_name = "richelbilderbeek/super_ardean_brothers"
+site_url = "https://richelbilderbeek.github.io/punl/"
+repo_url = "https://github.com/richelbilderbeek/punl"
+repo_name = "richelbilderbeek/punl"
 nav = [
   { "Home" = "index.md" },
   { "How to play" = "how_to_play.md" },

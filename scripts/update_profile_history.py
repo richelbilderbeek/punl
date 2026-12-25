@@ -21,7 +21,7 @@ import subprocess
 import sys
 import urllib.request
 
-WEBSITE = "https://richelbilderbeek.github.io/super_ardean_brothers"
+WEBSITE = "https://richelbilderbeek.github.io/punl"
 FRAME_TIMES = "docs/profile/frame_times.json"
 TABLE = "docs/runtime_speed_profiles.csv"
 COLUMNS = ["Commit", "Average frame (ms)", "Median frame (ms)", "Slowest frame (ms)", "Commit message"]

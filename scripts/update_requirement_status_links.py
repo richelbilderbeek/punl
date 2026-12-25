@@ -4,7 +4,7 @@ to the exact line of the test of that requirement.
 
 A requirement that is done is tested by one test, of which the documentation starts with
 `/// Tests Rx.y:`. Its first piece of proof links to that line, such as
-`https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L123`.
+`https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L123`.
 As lines move when the code changes, run this script after changing the code:
 
     python3 scripts/update_requirement_status_links.py
@@ -16,7 +16,7 @@ import glob
 import re
 import sys
 
-CODE = "https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/"
+CODE = "https://github.com/richelbilderbeek/punl/blob/main/"
 REQUIREMENTS = "docs/requirements.md"
 
 

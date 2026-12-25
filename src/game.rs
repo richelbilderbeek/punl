@@ -2,14 +2,14 @@
 //!
 //! Screenshots:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/game.png" alt="Game screen" width="384">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/dying.png" alt="Dying" width="384">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/images/two_d_view.png" alt="The 2D view" width="384">
+//! <img src="https://richelbilderbeek.github.io/punl/screenshots/2026-12-21_screens/game.png" alt="Game screen" width="384">
+//! <img src="https://richelbilderbeek.github.io/punl/screenshots/2026-12-21_screens/dying.png" alt="Dying" width="384">
+//! <img src="https://richelbilderbeek.github.io/punl/images/two_d_view.png" alt="The 2D view" width="384">
 //!
 //! The sprites:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/cross.svg" alt="cross" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/extra_life.svg" alt="extra_life" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/cross.svg" alt="cross" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/extra_life.svg" alt="extra_life" width="48">
 
 use crate::MainCamera;
 use crate::app_state::{AppState, escape_to_menu, screen};

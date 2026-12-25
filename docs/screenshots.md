@@ -3,7 +3,7 @@
 Screenshots of the game in development, with the most recent at the top.
 Each section describes the changes that caused the new screenshots.
 
-The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/take_screenshots.sh).
+The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
 ## 2026-12-25: letters that do not touch, and Swedish letters
 

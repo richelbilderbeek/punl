@@ -4,7 +4,7 @@
 //! In Beginner mode, a player starts with 3 flashbangs.
 //! In Expert mode, the player has no flashbangs and cannot pick up flashbangs.
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/flashbang.svg" alt="flashbang" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/flashbang.svg" alt="flashbang" width="48">
 
 use crate::app_state::AppState;
 use crate::assets::GameAssets;

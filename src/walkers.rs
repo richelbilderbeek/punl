@@ -3,11 +3,11 @@
 //! A compartment with a spike is red on the outside, one without is green.
 //! A spike at the back or front stabs horizontally, a spike in the center stabs upwards.
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_walker.svg" alt="harmless_walker" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_walker.svg" alt="forward_walker" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_walker.svg" alt="upwards_walker" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/harmless_walker.svg" alt="harmless_walker" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/forward_walker.svg" alt="forward_walker" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/horizontal_walker.svg" alt="horizontal_walker" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/upwards_walker.svg" alt="upwards_walker" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/aggressive_walker.svg" alt="aggressive_walker" width="48">
 
 use crate::level::Tile;
 use crate::physics::{Body, Contact};

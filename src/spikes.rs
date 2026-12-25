@@ -5,7 +5,7 @@
 //! This is one of the few exceptions where sprites may overlap:
 //! when the player and a spike overlap, it is clear that the player is hurt.
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/spike_up.svg" alt="spike_up" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/spike_up.svg" alt="spike_up" width="48">
 
 use crate::app_state::AppState;
 use crate::physics::Body;

@@ -26,7 +26,7 @@ h1, h2, h3, h4, h5, h6,
 body {
   border-top: 16px solid transparent;
   border-bottom: 16px solid transparent;
-  border-image: url("https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/ground.svg") 100% 0 round;
+  border-image: url("https://richelbilderbeek.github.io/punl/sprites/design_tiles/ground.svg") 100% 0 round;
 }
 
 /* The sprites are drawn on black, as in the game */

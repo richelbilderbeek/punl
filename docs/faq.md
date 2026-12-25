@@ -37,7 +37,7 @@ The solid Ardean font is a filled-in version of it, that can be chosen on this w
 By default, this website uses a readable font.
 
 It is made from [DejaVu Sans Bold](https://dejavu-fonts.github.io/)
-by the script [`scripts/create_ardean_font.py`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/create_ardean_font.py):
+by the script [`scripts/create_ardean_font.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_ardean_font.py):
 for each character, only the outer contours are kept,
 after which their outline is drawn as a line.
 

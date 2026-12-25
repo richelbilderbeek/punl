@@ -1,8 +1,8 @@
 //! Neutral mobs that are stationary: the Bar Prala, a mushroom, and the Jirri Basla, a crop.
 //! Players and enemies bounce off these.
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/bar_prala.svg" alt="bar_prala" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/jirri_basla.svg" alt="jirri_basla" width="96">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/bar_prala.svg" alt="bar_prala" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/jirri_basla.svg" alt="jirri_basla" width="96">
 
 use crate::app_state::AppState;
 use crate::level::{Level, TILE_SIZE, Tile};

@@ -1,16 +1,16 @@
 # Punl: a 2D Journey
 
-[![Build](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/build.yml/badge.svg)](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/build.yml)
-[![Check code coverage](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_code_coverage.yml/badge.svg)](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_code_coverage.yml)
-[![codecov](https://codecov.io/gh/richelbilderbeek/super_ardean_brothers/branch/main/graph/badge.svg)](https://codecov.io/gh/richelbilderbeek/super_ardean_brothers)
-[![Check spelling](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_spelling.yml/badge.svg)](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_spelling.yml)
-[![Check links](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_links.yml/badge.svg)](https://github.com/richelbilderbeek/super_ardean_brothers/actions/workflows/check_links.yml)
+[![Build](https://github.com/richelbilderbeek/punl/actions/workflows/build.yml/badge.svg)](https://github.com/richelbilderbeek/punl/actions/workflows/build.yml)
+[![Check code coverage](https://github.com/richelbilderbeek/punl/actions/workflows/check_code_coverage.yml/badge.svg)](https://github.com/richelbilderbeek/punl/actions/workflows/check_code_coverage.yml)
+[![codecov](https://codecov.io/gh/richelbilderbeek/punl/branch/main/graph/badge.svg)](https://codecov.io/gh/richelbilderbeek/punl)
+[![Check spelling](https://github.com/richelbilderbeek/punl/actions/workflows/check_spelling.yml/badge.svg)](https://github.com/richelbilderbeek/punl/actions/workflows/check_spelling.yml)
+[![Check links](https://github.com/richelbilderbeek/punl/actions/workflows/check_links.yml/badge.svg)](https://github.com/richelbilderbeek/punl/actions/workflows/check_links.yml)
 
 A platformer inspired by the book 'The Planiverse' by A. K. Dewdney,
 made with [Rust](https://www.rust-lang.org/)
 and the [Bevy](https://bevy.org/) game engine.
 
-Read more on [the website](https://richelbilderbeek.github.io/super_ardean_brothers/).
+Read more on [the website](https://richelbilderbeek.github.io/punl/).
 
 ## Quick start
 
@@ -28,7 +28,7 @@ cargo run --release
 
 ## Releases
 
-Each [release](https://github.com/richelbilderbeek/super_ardean_brothers/releases)
+Each [release](https://github.com/richelbilderbeek/punl/releases)
 has the game for Linux, Windows and macOS.
 Unpack it, then run the game from the unpacked folder,
 so that it can find its `assets` folder.

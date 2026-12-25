@@ -6,7 +6,7 @@
 //!
 //! Screenshots:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/controls.png" alt="Options screen" width="384">
+//! <img src="https://richelbilderbeek.github.io/punl/screenshots/2026-12-21_screens/controls.png" alt="Options screen" width="384">
 
 use crate::app_state::{AppState, screen};
 use crate::key_text::{Part, parts_text};

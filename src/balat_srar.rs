@@ -3,7 +3,7 @@
 //! and triggers a flashbang that lasts for 30 seconds, which does not use up a flashbang of the player.
 //! In Expert mode, there are no flashbangs: it only gives energy.
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/balat_srar.svg" alt="balat_srar" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/balat_srar.svg" alt="balat_srar" width="48">
 
 use crate::flashbang::{FlashbangTime, GameMode};
 use bevy::prelude::*;

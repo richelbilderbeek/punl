@@ -4,11 +4,11 @@
 //! A compartment with a spike is magenta on the outside, one without is green.
 //! Its front is at the side of the player.
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/upwards_bouncer.svg" alt="upwards_bouncer" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/aggressive_bouncer.svg" alt="aggressive_bouncer" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/harmless_bouncer.svg" alt="harmless_bouncer" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/forward_bouncer.svg" alt="forward_bouncer" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/downward_bouncer.svg" alt="downward_bouncer" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/upwards_bouncer.svg" alt="upwards_bouncer" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/aggressive_bouncer.svg" alt="aggressive_bouncer" width="48">
 
 use crate::floating::Compartment;
 use crate::level::{TILE_SIZE, Tile};

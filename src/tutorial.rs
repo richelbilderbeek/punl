@@ -1,7 +1,7 @@
 //! The tutorial level, in which the main character tells the player how to play,
 //! in a text balloon.
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/levels/tutorial.svg" alt="The tutorial level" width="600">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/levels/tutorial.svg" alt="The tutorial level" width="600">
 
 use crate::app_state::AppState;
 use bevy::prelude::*;

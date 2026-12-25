@@ -154,12 +154,13 @@ mod tests {
         assert!(read("Cargo.toml").contains("name = \"super_ardean_brothers\""));
     }
 
-    /// Tests R3.1: The code is at <https://github.com/richelbilderbeek/super_ardean_brothers>
+    /// Tests R3.1: The code is at <https://github.com/richelbilderbeek/punl>
     #[test]
     fn the_code_is_on_github() {
-        assert!(read("Cargo.toml").contains(
-            "repository = \"https://github.com/richelbilderbeek/super_ardean_brothers\""
-        ));
+        assert!(
+            read("Cargo.toml")
+                .contains("repository = \"https://github.com/richelbilderbeek/punl\"")
+        );
     }
 
     /// Tests R3.2: Written in Rust, using the Bevy game engine
@@ -184,8 +185,8 @@ mod tests {
     fn every_requirement_is_a_row_with_its_status() {
         let text = read("docs/requirements.md");
         assert!(text.contains("| ID | Requirement | Status | Proof |"));
-        let code = "https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/";
-        let issues = "https://github.com/richelbilderbeek/super_ardean_brothers/issues/";
+        let code = "https://github.com/richelbilderbeek/punl/blob/main/";
+        let issues = "https://github.com/richelbilderbeek/punl/issues/";
         let mut rows = 0;
         for line in text.lines() {
             assert!(!line.trim_start().starts_with("- ["), "{line}");
@@ -294,7 +295,7 @@ mod tests {
     /// Tests R21.5: The README on GitHub shows the code coverage with a badge
     #[test]
     fn the_readme_has_a_code_coverage_badge() {
-        assert!(read("README.md").contains("codecov.io/gh/richelbilderbeek/super_ardean_brothers"));
+        assert!(read("README.md").contains("codecov.io/gh/richelbilderbeek/punl"));
     }
 
     /// Tests R22.1: A Zensical website that tells about the game, and shows these requirements
@@ -400,9 +401,9 @@ mod tests {
         let text = read("docs/sprites.md");
         assert!(text.contains("| In-game sprite | Filename | Level design sprite | Description |"));
         assert!(text.contains("| [`player_1.svg`](sprites/player_1.svg) |"));
-        assert!(text.contains(
-            "](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/"
-        ));
+        assert!(
+            text.contains("](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/")
+        );
     }
 
     /// Tests R22.24: No image is stored in two places: the CI scripts copy files to the website
@@ -566,7 +567,7 @@ mod tests {
             );
         for name in names {
             let row = format!(
-                "| [`{name}.tmx`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/levels/{name}.tmx) | [![{name}](sprites/levels/{name}.svg)](sprites/levels/{name}.svg) |"
+                "| [`{name}.tmx`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/{name}.tmx) | [![{name}](sprites/levels/{name}.svg)](sprites/levels/{name}.svg) |"
             );
             assert!(text.contains(&row), "{row}");
         }
@@ -632,7 +633,7 @@ mod tests {
             .collect();
         assert!(images.len() > 30);
         for image in images {
-            let url = format!("https://richelbilderbeek.github.io/super_ardean_brothers/{image}");
+            let url = format!("https://richelbilderbeek.github.io/punl/{image}");
             assert!(
                 code.contains(&url),
                 "{image} is not in the code documentation"
@@ -658,7 +659,7 @@ mod tests {
         let enemies = crate::enemies::INTRODUCED_ENEMIES;
         let caption = "Table 1: which enemies are introduced at which level";
         let header = "| Level | Enemy name | Enemy sprite |";
-        let url = "https://richelbilderbeek.github.io/super_ardean_brothers/";
+        let url = "https://richelbilderbeek.github.io/punl/";
         for (text, prefix, site) in [
             (read("docs/requirements.md"), "", ""),
             (read("src/enemies.rs"), "//! ", url),
@@ -711,8 +712,7 @@ mod tests {
     #[test]
     fn classes_and_modules_on_the_documentation_page_link_to_their_documentation() {
         let page = read("docs/documentation.md");
-        let code =
-            "https://richelbilderbeek.github.io/super_ardean_brothers/code/super_ardean_brothers/";
+        let code = "https://richelbilderbeek.github.io/punl/code/super_ardean_brothers/";
         // A class in a diagram
         assert!(page.contains(&format!(
             "click BouncePlugin href \"{code}bounce/struct.BouncePlugin.html\""
@@ -1198,7 +1198,7 @@ mod tests {
                 continue;
             }
             let link = format!(
-                "[`scripts/{name}`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/{name})"
+                "[`scripts/{name}`](https://github.com/richelbilderbeek/punl/blob/main/scripts/{name})"
             );
             for (path, text) in &docs {
                 // Commands in code blocks are not mentions
@@ -1361,7 +1361,7 @@ mod tests {
         assert!(read("zensical.toml").contains("code_of_conduct.md"));
     }
 
-    /// Tests R25.2: Questions can be asked by [creating an Issue](https://github.com/richelbilderbeek/super_ardean_brothers/issues)
+    /// Tests R25.2: Questions can be asked by [creating an Issue](https://github.com/richelbilderbeek/punl/issues)
     #[test]
     fn questions_can_be_asked_in_an_issue() {
         assert!(contributing().contains("For questions, you can create an Issue"));

@@ -2,24 +2,24 @@
 //!
 //! The map of all levels, and the sprites:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/question_up.svg" alt="question_up" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/question_up.svg" alt="question_up" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/power_up_block_up.svg" alt="power_up_block_up" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/extra_life_block_up.svg" alt="extra_life_block_up" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/flashbang_block_up.svg" alt="flashbang_block_up" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/lava.svg" alt="lava" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/lava.svg" alt="lava" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/water.svg" alt="water" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/water.svg" alt="water" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/pit_edge.svg" alt="pit_edge" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/closed_door_stairs.svg" alt="closed_door_stairs" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/tiles/closed_door.svg" alt="closed_door" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/design_tiles/pit_edge.svg" alt="pit_edge" width="48">
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/level_maps.svg" alt="The maps of all levels" width="100%">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/tiles/question_up.svg" alt="question_up" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/question_up.svg" alt="question_up" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/power_up_block_up.svg" alt="power_up_block_up" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/extra_life_block_up.svg" alt="extra_life_block_up" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/flashbang_block_up.svg" alt="flashbang_block_up" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/tiles/lava.svg" alt="lava" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/lava.svg" alt="lava" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/tiles/water.svg" alt="water" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/water.svg" alt="water" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/tiles/pit_edge.svg" alt="pit_edge" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/tiles/closed_door_stairs.svg" alt="closed_door_stairs" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/tiles/closed_door.svg" alt="closed_door" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/design_tiles/pit_edge.svg" alt="pit_edge" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/level_maps.svg" alt="The maps of all levels" width="100%">
 //!
 //! The maps of the special levels: the tutorial level, and the levels of the menu screens:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/sprites/special_level_maps.svg" alt="The maps of the special levels" width="100%">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/special_level_maps.svg" alt="The maps of the special levels" width="100%">
 
 use std::path::Path;
 

@@ -2,7 +2,7 @@
 //!
 //! Screenshots:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/game_won.png" alt="'Game Won' screen" width="384">
+//! <img src="https://richelbilderbeek.github.io/punl/screenshots/2026-12-21_screens/game_won.png" alt="'Game Won' screen" width="384">
 
 use crate::app_state::{AppState, return_to_menu, screen};
 use crate::assets::GameAssets;

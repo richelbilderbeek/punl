@@ -4,7 +4,7 @@
 //!
 //! Screenshots:
 //!
-//! <img src="https://richelbilderbeek.github.io/super_ardean_brothers/screenshots/2026-12-21_screens/level_start.png" alt="'Start level' screen" width="384">
+//! <img src="https://richelbilderbeek.github.io/punl/screenshots/2026-12-21_screens/level_start.png" alt="'Start level' screen" width="384">
 
 use crate::app_state::{AppState, escape_to_menu, screen};
 use crate::game::{LevelNumber, LevelPath};
