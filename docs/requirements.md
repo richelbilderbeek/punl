@@ -416,7 +416,7 @@ The rules for all screens, then the rules for each screen.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.1 | All menu screens (the main menu, 'About' and 'Options') show an Ardean View, bigger than the items of the menu. The Ardean View works the same as in the game, except that the character is invisible and flies. Each menu screen has its own level, that matches its size, with at least one enemy that moves, so that the Ardean View changes. The level of the 'Options' screen has a plant_enemy in the ground. As in the game, the 2D view is only shown in developer mode. The menu screens have no enemies outside their level: the Ardean View shows the enemies of the level only | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L31), [2](screenshots/2026-12-24_release_0_24/options.png) |
+| R13.1 | All menu screens (the main menu, 'About' and 'Options') show an Ardean View, bigger than the items of the menu. The Ardean View works the same as in the game, except that the character is invisible and flies. Each menu screen has its own level, that matches its size, with multiple enemies and friendly mobs that move, so that the Ardean View changes. As in the game, the 2D view is only shown in developer mode. The menu screens have no enemies outside their level: the Ardean View shows the enemies of the level only | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L31), [2](screenshots/2026-12-24_release_0_24/options.png) |
 
 ### Main menu
 
