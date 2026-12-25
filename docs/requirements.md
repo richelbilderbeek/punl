@@ -418,10 +418,10 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.23 | A Zar Hyet is a neutral mob with the size of a roundworm: about 0.2 blocks wide and 0.01 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/zar_hyet.rs#L113) |
-| R12.23.1 | Like the roundworm on Earth, a Zar Hyet walks the ground in levels with rain | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/zar_hyet.rs#L130) |
-| R12.23.2 | Most Zar Hyet are found close to the fields of Jirri Basla | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/zar_hyet.rs#L152) |
-| R12.23.3 | Players and enemies walk over a Zar Hyet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/zar_hyet.rs#L170) |
+| R12.23 | A Zar Hyet is a neutral mob with the size of a roundworm: about 0.2 blocks wide and 0.01 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/zar_hyet.rs#L117) |
+| R12.23.1 | Like the roundworm on Earth, a Zar Hyet walks the ground in levels with rain | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/zar_hyet.rs#L134) |
+| R12.23.2 | Most Zar Hyet are found close to the fields of Jirri Basla | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/zar_hyet.rs#L173) |
+| R12.23.3 | Players and enemies walk over a Zar Hyet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/zar_hyet.rs#L191) |
 
 ### Ilma Kabosh
 

@@ -53,20 +53,24 @@ pub fn spawn_zar_hyets(
     }
 }
 
-/// A Zar Hyet crawls slowly over the ground, and turns around at a wall
+/// A Zar Hyet crawls slowly over the ground. It turns around at a wall, and before an edge:
+/// it is too small for physics, so it stays on the surface of the ground
 fn crawl(
     time: Res<Time>,
     level: Res<crate::game::CurrentLevel>,
     mut zar_hyets: Query<(&mut Body, &mut ZarHyet)>,
 ) {
     for (mut body, mut zar_hyet) in &mut zar_hyets {
-        crate::physics::walk_step_at(
-            &mut body,
-            &mut zar_hyet.direction,
-            ZAR_HYET_SPEED,
-            &level.0,
-            time.delta_secs(),
-        );
+        let next = body.position.x + zar_hyet.direction * ZAR_HYET_SPEED * time.delta_secs();
+        let front = next + zar_hyet.direction * body.size.x / 2.0;
+        let bottom = body.position.y - body.size.y / 2.0;
+        let ground_ahead = crate::physics::tile_below(&level.0, front, bottom).is_solid();
+        let wall_ahead = crate::physics::tile_below(&level.0, front, bottom + 1.0).is_solid();
+        if ground_ahead && !wall_ahead {
+            body.position.x = next;
+        } else {
+            zar_hyet.direction = -zar_hyet.direction;
+        }
     }
 }
 
@@ -138,7 +142,24 @@ mod tests {
         let later = zar_hyet(&mut app);
         assert!((later.position.x - start.position.x).abs() > 1.0);
         // On the ground
-        assert!((later.position.y - start.position.y).abs() < 0.5);
+        assert_eq!(later.position.y, start.position.y);
+        // It turns around at a wall
+        let mut level = flat_level();
+        level.set_tile(10, 12, Tile::ZarHyet);
+        level.set_tile(9, 12, Tile::Ground);
+        level.set_tile(11, 12, Tile::Ground);
+        let path = temp_level_path("zar_hyet_wall");
+        level.save(&path).unwrap();
+        let mut app = test_app();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        let start = zar_hyet(&mut app);
+        for _ in 0..1000 {
+            app.update();
+        }
+        let later = zar_hyet(&mut app);
+        assert!((later.position.x - start.position.x).abs() < TILE_SIZE);
         for number in 1..=LEVEL_COUNT {
             let count = Level::load(level_path(number))
                 .unwrap()
