@@ -8,14 +8,17 @@ pub const WIND_LEVEL: usize = 4;
 
 /// How much faster walking eastwards goes in the wind, and how much slower walking westwards,
 /// in pixels per second
-pub const WIND_SPEED: f32 = 0.0;
+pub const WIND_SPEED: f32 = 0.3 * crate::physics::WALK_SPEED;
 
 /// The wind in a level, in pixels per second: positive when it blows eastwards,
 /// that is from the west. The tutorial level has no wind
 #[must_use]
 pub fn wind_of(level: usize, tutorial: bool) -> f32 {
-    let _ = (level, tutorial);
-    0.0
+    if level == WIND_LEVEL && !tutorial {
+        WIND_SPEED
+    } else {
+        0.0
+    }
 }
 
 #[cfg(test)]

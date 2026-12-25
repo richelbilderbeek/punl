@@ -238,8 +238,9 @@ pub fn walk_step(
     };
     let was_on_edge = front(&before, *direction) == crate::level::Tile::PitEdge;
     let moving = *direction;
-    let _ = wind;
-    walk_step_at(body, direction, WALK_ENEMY_SPEED, level, delta_seconds);
+    // With the wind, faster; against the wind, slower
+    let speed = WALK_ENEMY_SPEED + *direction * wind;
+    walk_step_at(body, direction, speed, level, delta_seconds);
     // A walker turns around at the edge of a pit_edge block, instead of walking off it
     if was_on_edge && !front(body, moving).is_solid() {
         body.position.x = before.position.x;

@@ -835,6 +835,8 @@ pub fn read_controls(keys: &ButtonInput<KeyCode>, bindings: &KeyBindings) -> Con
 fn player_controls(
     keys: Res<ButtonInput<KeyCode>>,
     bindings: Res<KeyBindings>,
+    level_number: Res<LevelNumber>,
+    tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
     mut players: Query<(
         &mut Body,
         &Player,
@@ -844,6 +846,7 @@ fn player_controls(
     )>,
 ) {
     let controls = read_controls(&keys, &bindings);
+    let wind = crate::wind::wind_of(level_number.0, tutorial.is_some());
     for (mut body, player, poisoned, energized, ducking) in &mut players {
         // A main character that ducks can only wait, or use a flashbang
         if ducking {
@@ -858,6 +861,10 @@ fn player_controls(
         // The energy of a Balat Srar makes the player faster
         if energized {
             body.velocity.x *= crate::balat_srar::ENERGY_SPEEDUP;
+        }
+        // The wind makes walking with it faster, and against it slower
+        if body.velocity.x != 0.0 {
+            body.velocity.x += wind;
         }
     }
 }
@@ -1092,6 +1099,8 @@ pub fn move_walk_enemies(
     mut commands: Commands,
     time: Res<Time>,
     level: Res<CurrentLevel>,
+    level_number: Res<LevelNumber>,
+    tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
     players: Query<&Body, With<Player>>,
     mut walk_enemies: Query<
         (
@@ -1104,6 +1113,7 @@ pub fn move_walk_enemies(
     >,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    let wind = crate::wind::wind_of(level_number.0, tutorial.is_some());
     for player in &players {
         for (entity, mut body, mut walk_enemy, lying) in &mut walk_enemies {
             // A walker that lies down does not walk
@@ -1113,7 +1123,7 @@ pub fn move_walk_enemies(
                     &mut walk_enemy.direction,
                     &level.0,
                     delta_seconds,
-                    0.0,
+                    wind,
                 );
             }
             // An invisible wall at the left of the level: a walker turns around there
