@@ -58,7 +58,7 @@ General requirements for the game.
 |----|-------------|--------|-------|
 | R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L312) |
 | R4.2 | The game has three types of game: 'Tutorial', '1 player' and '2 players' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/menu.rs#L1358) |
-| R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3221) |
+| R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3215) |
 | R4.4 | The game supports multiple languages: English, which is the default, and Swedish | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/locale.rs#L165) |
 | R4.4.1 | The texts of the game are kept in [Fluent](https://projectfluent.org/) files, `assets/locales/<language>/<name>.ftl`: one folder per language, with the same files. Each line holds a key and its text, and the code only uses the keys. Every key exists in every language | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/locale.rs#L184) |
 | R4.4.2 | All texts of the game are in these files, in every language | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/locale.rs#L236), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
@@ -68,12 +68,12 @@ General requirements for the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R5.1 | By default, the arrow keys move, the up key (the up arrow) makes the player jump and the action key (Space) makes the player do an action | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/controls.rs#L441) |
-| R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3503) |
-| R5.2 | Escape goes back to the main menu | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3461) |
+| R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3497) |
+| R5.2 | Escape goes back to the main menu | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3455) |
 | R5.3 | Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it. This is so in the game (such as on the 'Options' screen and in the hints of the main menu) and on the website | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/key_text.rs#L299), [2](screenshots/2026-12-24_release_0_24/options.png) |
-| R5.4 | In the menu screens and in the game, the control keys are always shown, only as the images of those keys, so that the game can be played well on a tablet: at the bottom left, the left and right keys, next to each other, with the Escape key above these, with some empty vertical space; at the bottom right, the up and down keys, next to each other, with the action key above these, with some empty vertical space. The left, right, up and down keys are at least twice as big as the other keys. The keys do not overlap with the Ardean View | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2540), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2653), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3543) |
+| R5.4 | In the menu screens and in the game, the control keys are always shown, only as the images of those keys, so that the game can be played well on a tablet: at the bottom left, the left and right keys, next to each other, with the Escape key above these, with some empty vertical space; at the bottom right, the up and down keys, next to each other, with the action key above these, with some empty vertical space. The left, right, up and down keys are at least twice as big as the other keys. The keys do not overlap with the Ardean View | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2534), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2647), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3537) |
 
 ## 6. Ardean View
 
@@ -102,7 +102,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites. It is shown in developer mode (with F1), after triggering a flashbang, after dying, and while a level is cleared. Otherwise, only the Ardean View is shown | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3568), [2](images/two_d_view.png) |
+| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites. It is shown in developer mode (with F1), after triggering a flashbang, after dying, and while a level is cleared. Otherwise, only the Ardean View is shown | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3562), [2](images/two_d_view.png) |
 | R7.2 | The 2D view is shown at the zoom in which the screen is around 20 blocks wide. When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall. This is so wherever the 2D view is shown: in the menu, in the game or elsewhere | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1734), [2](images/two_d_view.png) |
 
 ## 8. Sprites
@@ -121,18 +121,18 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R9.1 | A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms, 2 arms at each side | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2947), [2](sprites/player_1.svg) |
-| R9.2 | The game is zoomed in so that the player fills half of the screen's height | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2939), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R9.3 | The player is always in the center of the screen, and can move left and right | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2842), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R9.4 | At the start of a level there is an invisible wall, so that neither the player nor enemies can fall off the level at its left side | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2806) |
-| R9.5 | The outline of the player looks like the continuous track of a tank, with long parts of alternating colors. When the player moves to the right, the track rotates clockwise; to the left, counter-clockwise, so that the player seems to drive itself. When the player moves 10 pixels to the right, its outline moves 10 pixels clockwise | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2512), [2](sprites/player_1.svg) |
+| R9.1 | A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms, 2 arms at each side | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2941), [2](sprites/player_1.svg) |
+| R9.2 | The game is zoomed in so that the player fills half of the screen's height | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2933), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R9.3 | The player is always in the center of the screen, and can move left and right | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2836), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R9.4 | At the start of a level there is an invisible wall, so that neither the player nor enemies can fall off the level at its left side | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2800) |
+| R9.5 | The outline of the player looks like the continuous track of a tank, with long parts of alternating colors. When the player moves to the right, the track rotates clockwise; to the left, counter-clockwise, so that the player seems to drive itself. When the player moves 10 pixels to the right, its outline moves 10 pixels clockwise | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2506), [2](sprites/player_1.svg) |
 | R9.6 | The player sprite never overlaps with an enemy sprite: the player bounces off an enemy. The only exception is when an enemy stabs the player with a spike | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/walkers.rs#L540) |
-| R9.7 | The player can push a walker enemy, by walking against a side of it without a spike. This way, the player can push a walker enemy into a lower area. A walker enemy that falls into lava dies | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2760) |
+| R9.7 | The player can push a walker enemy, by walking against a side of it without a spike. This way, the player can push a walker enemy into a lower area. A walker enemy that falls into lava dies | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2754) |
 | R9.8 | A player starts with 3 lives | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/players.rs#L120) |
-| R9.9 | When the player touches an extra life, the player gets one more life, with a sound | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2421) |
-| R9.10 | When the player touches a cross, the player gets thick skin, with a 1 second sound effect: its sprite keeps the same size, but its outline is twice as thick. A player can only get thick skin once | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2462) |
-| R9.11 | When a player with thick skin is hit, the player loses its thick skin and is invincible for 5 seconds, with a 1 second sound effect. The player sprite flickers while invincible | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3170) |
-| R9.12 | When a player finishes a level with thick skin, the player starts the next level with thick skin too | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2732) |
+| R9.9 | When the player touches an extra life, the player gets one more life, with a sound | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2415) |
+| R9.10 | When the player touches a cross, the player gets thick skin, with a 1 second sound effect: its sprite keeps the same size, but its outline is twice as thick. A player can only get thick skin once | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2456) |
+| R9.11 | When a player with thick skin is hit, the player loses its thick skin and is invincible for 5 seconds, with a 1 second sound effect. The player sprite flickers while invincible | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3164) |
+| R9.12 | When a player finishes a level with thick skin, the player starts the next level with thick skin too | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2726) |
 | R9.13 | Like all nsana, the main character too ducks for other characters to pass: when the player walks west into an nsana, the player lies down, two blocks wide and one block high, and the nsana walks east over it. When the main character ducks, all it can do is wait or use a flashbang. When the nsana has passed, the main character stands up again | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/nsana.rs#L374) |
 
 ## 10. Blocks
@@ -149,15 +149,15 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.2 | A crate is in the ground. The player opens it by standing on it and pressing Down, after which it turns into a ground block, and its item appears above it. Jumping does not open it. A crate does one of these things: | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2237) |
-| R10.2.1 | turn into a ground block, without an item | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2322) |
-| R10.2.2 | create a cross | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2330) |
-| R10.2.3 | create an extra life | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2338) |
-| R10.2.4 | create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2345) |
+| R10.2 | A crate is in the ground. The player opens it by standing on it and pressing Down, after which it turns into a ground block, and its item appears above it. Jumping does not open it. A crate does one of these things: | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2231) |
+| R10.2.1 | turn into a ground block, without an item | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2316) |
+| R10.2.2 | create a cross | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2324) |
+| R10.2.3 | create an extra life | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2332) |
+| R10.2.4 | create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2339) |
 | R10.2.5 | every level has crates in its ground, among which crates that do each of these things. Their tiles are `question_up`, `power_up_block_up`, `extra_life_block_up` and `flashbang_block_up` | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs#L1163) |
 | R10.2.6 | a crate only shows a line at its top: a simple horizontal dark-yellow line, one block wide. The rest of it is in the ground, hidden from the 2D view. It always has a regular ground block at its left and at its right | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs#L1082) |
 | R10.2.7 | all crates look the same: what is inside a crate is a surprise to the player until opening it | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs#L1057) |
-| R10.2.8 | a crate that creates a cross is not opened when the player already has thick skin. It can be opened once the player has lost its thick skin | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2369) |
+| R10.2.8 | a crate that creates a cross is not opened when the player already has thick skin. It can be opened once the player has lost its thick skin | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2363) |
 
 ### Lower areas: lava, water and their edges
 
@@ -196,7 +196,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R11.1 | Power-ups are never shown on-screen. There are three types of power-ups: crosses, flashbangs and extra lives | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2294) |
+| R11.1 | Power-ups are never shown on-screen. There are three types of power-ups: crosses, flashbangs and extra lives | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2288) |
 
 ### The cross
 
@@ -204,7 +204,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R11.2 | Like the player, the cross is colored in alternating reds. The cross does not move | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2056), [2](sprites/cross.svg) |
+| R11.2 | Like the player, the cross is colored in alternating reds. The cross does not move | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2050), [2](sprites/cross.svg) |
 | R11.3 | The cross, [`cross.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/cross.svg), is the outline of a cross: a vertical and a horizontal bar that cross in the middle, of the same size as a block | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs#L851), [2](sprites/cross.svg) |
 
 ### Extra life
@@ -213,7 +213,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R11.4 | The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2404), [2](sprites/extra_life.svg) |
+| R11.4 | The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2398), [2](sprites/extra_life.svg) |
 
 ### Flashbang
 
@@ -223,7 +223,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 |----|-------------|--------|-------|
 | R11.5 | In Beginner mode, a player starts with 3 flashbangs. In Expert mode, the player has no flashbangs and cannot pick up flashbangs | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L320) |
 | R11.6 | A crate with a flashbang creates a flashbang. A player in Beginner mode that touches a flashbang gets one more flashbang. Each level has 2 crates with a flashbang, of the second kind, in its ground | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L353) |
-| R11.6.1 | In Expert mode, crates with a flashbang are not opened | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2384) |
+| R11.6.1 | In Expert mode, crates with a flashbang are not opened | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2378) |
 | R11.7 | A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu. When a flashbang is triggered, the 2D view is shown for 5 seconds, after which it fades out gradually, in 5 seconds. Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L403) |
 | R11.7.1 | when a flashbang is triggered, a sound is played and the screen flashes white, after which the 2D view is shown | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L472), [2](screenshots/2026-12-23_release_0_21/flashbang.png) |
 | R11.7.2 | a flashbang can also be triggered in the 'About' screen, as in the main menu | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L504) |
@@ -233,7 +233,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/assets.rs#L895), [2](sprites/aggressive_walker.svg) |
-| R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2973) |
+| R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2967) |
 | R12.3 | The outline of an enemy that walks (not one that flies, floats or swims) moves like the player's track: clockwise when it goes right, counter-clockwise when it goes left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L776) |
 | R12.4 | There are 20 enemies each with a unique combination of features | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/level.rs#L797) |
 | R12.5 | Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups. When an enemy walks into a block, it turns around: | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/bounce.rs#L168) |
@@ -288,11 +288,11 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.12 | A plant enemy is always visible, also when it hides in the ground | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2117), [2](screenshots/2026-12-23_release_0_20/cactus.png) |
+| R12.12 | A plant enemy is always visible, also when it hides in the ground | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2111), [2](screenshots/2026-12-23_release_0_20/cactus.png) |
 | R12.13 | A plant enemy lives in a `plant_enemy` block in the ground, between two regular ground blocks. There are no pipes. It hides in the ground for 2 seconds, rises out of it in 1 second, stays up for 1 second, then goes back. It does not come out while the player is next to or on its block. It cannot be jumped on | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/plant_enemy.rs#L144) |
 | R12.13.1 | the outline of a plant_enemy never overlaps with its surroundings: the vertical lines of its block in the ground are at the sides of that block | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/plant_enemy.rs#L190) |
-| R12.13.2 | a plant_enemy that comes out of the ground never overlaps with an enemy: an enemy on top of it is pushed upwards by the plant | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2173) |
-| R12.13.3 | an enemy that walks into a plant_enemy turns around | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2193) |
+| R12.13.2 | a plant_enemy that comes out of the ground never overlaps with an enemy: an enemy on top of it is pushed upwards by the plant | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2167) |
+| R12.13.3 | an enemy that walks into a plant_enemy turns around | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2187) |
 | R12.13.4 | a plant_enemy is 1 block wide and 2 blocks high, and looks like a cactus on a short stem, that is mostly spiky | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/plant_enemy.rs#L228), [2](sprites/plant_enemy.svg) |
 
 ### Balat Srar
@@ -453,9 +453,9 @@ The screen while playing: the player in the Ardean View.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R13.12 | The level is displayed in the top-right corner of the game screen, above the number of lives. The level is displayed as 'Level [level number]', e.g. 'Level 1' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1878), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.13 | In the same corner where the level is displayed, under it, the number of lives is displayed. The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1943), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.14 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen. The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2683), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.15 | In the tutorial, the game screen displays 'Tutorial' instead of the level, and does not display the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1898), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
+| R13.13 | In the same corner where the level is displayed, under it, the number of lives is displayed. The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1937), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.14 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen. The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2677), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.15 | In the tutorial, the corner of the game screen where the level and the number of lives are displayed is empty: it does not display the level, nor the word 'Tutorial', nor the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1898), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
 | R13.16 | Whenever the game is in developer mode, this is displayed by showing the text 'Dev mode' at the top-left corner of the screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L335), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
 
 ### 'Start level' screen
@@ -480,8 +480,8 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.18 | When the player dies, the 2D view is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation. The player loses a life. Then the 'Start level' screen is shown. With two players, the other player then plays: if player 1 just died, player 2 plays next | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3055), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.18.1 | when the player dies, the game zooms out to the zoom of the 2D view, so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3077), [2](screenshots/2026-12-25_zoom_and_dev_mode/playing.png), [3](screenshots/2026-12-25_zoom_and_dev_mode/dying.png) |
+| R13.18 | When the player dies, the 2D view is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation. The player loses a life. Then the 'Start level' screen is shown. With two players, the other player then plays: if player 1 just died, player 2 plays next | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3049), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.18.1 | when the player dies, the game zooms out to the zoom of the 2D view, so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3071), [2](screenshots/2026-12-25_zoom_and_dev_mode/playing.png), [3](screenshots/2026-12-25_zoom_and_dev_mode/dying.png) |
 
 ### 'Game Over' screen
 
@@ -496,10 +496,10 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.21 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3275) |
-| R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as the 2D view is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3327), [2](screenshots/2026-12-23_release_0_21/cleared.png) |
-| R13.21.2 | After the song, the 'Start level' screen is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3342) |
-| R13.21.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3248) |
+| R13.21 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3269) |
+| R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as the 2D view is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3321), [2](screenshots/2026-12-23_release_0_21/cleared.png) |
+| R13.21.2 | After the song, the 'Start level' screen is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3336) |
+| R13.21.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3242) |
 
 ### 'Game Won' screen
 
@@ -507,7 +507,7 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3388), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3382), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.22.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L121), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.22.2 | the 'Game Won' screen shows the map of Arde, as on the 'Start level' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L132), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.22.3 | the 'Game Won' screen displays the total time in the run | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game_won.rs#L163), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
@@ -574,7 +574,7 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R16.13 | When the player has progressed to 4.5 AD, the main character says 'A walker: harmless, without spikes. Jump on it to defeat it', until the player reaches 5.4 AD | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs#L618) |
 | R16.14 | When the player has progressed to 5.6 AD, the main character says 'Lava! It is deadly: jump over it', until the player reaches 6.3 AD | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs#L629) |
 | R16.15 | When the player has progressed to 14 AD, the main character says 'Touch the white finish blocks to end the tutorial' | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/tutorial.rs#L640) |
-| R16.16 | When playing the tutorial level, neither the level, nor the number of lives, nor the number of flashbangs is shown, as these are all irrelevant in that level | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1920), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
+| R16.16 | When playing the tutorial level, neither the level, nor the number of lives, nor the number of flashbangs is shown, as these are all irrelevant in that level | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1914), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
 
 ## 17. Journey
 
@@ -626,9 +626,9 @@ Developer mode is for the developers of the game, to test it.
 | R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L236) |
 | R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L267) |
 | R20.3 | F1 shows the 2D view: pressing it shows the 2D view, pressing it again hides it | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L301) |
-| R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2927) |
-| R20.5 | F4 skips to the next level directly, without delay: without the 'Start level' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3310) |
-| R20.6 | F5 gives the player an extra life | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3289) |
+| R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2921) |
+| R20.5 | F4 skips to the next level directly, without delay: without the 'Start level' screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3304) |
+| R20.6 | F5 gives the player an extra life | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3283) |
 | R20.7 | F6 gives the player an extra flashbang | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/flashbang.rs#L514) |
 | R20.8 | Developer mode can only be triggered by users that have a keyboard | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L319) |
 | R20.9 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L358) |

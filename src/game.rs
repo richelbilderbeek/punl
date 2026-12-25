@@ -1895,10 +1895,11 @@ mod tests {
         assert_ne!(node.right, Val::Auto);
     }
 
-    /// Tests R13.15: In the tutorial, the game screen displays 'Tutorial' instead of the level,
-    /// and does not display the number of lives, as in the tutorial a player has infinite lives
+    /// Tests R13.15: In the tutorial, the corner of the game screen where the level and the number
+    /// of lives are displayed is empty: it does not display the level, nor the word 'Tutorial',
+    /// nor the number of lives, as in the tutorial a player has infinite lives
     #[test]
-    fn the_tutorial_shows_tutorial_and_no_lives() {
+    fn the_tutorial_corner_is_empty() {
         let mut app = test_app();
         let path = temp_level_path("tutorial_hud");
         small_level().save(&path).unwrap();
@@ -1906,14 +1907,7 @@ mod tests {
             .insert_resource(crate::level_start::TutorialPlaying);
         go_to(&mut app, AppState::Playing);
         app.update();
-        let text = app
-            .world_mut()
-            .query_filtered::<&crate::svg::OutlinedText, With<LevelText>>()
-            .single(app.world())
-            .unwrap()
-            .0
-            .clone();
-        assert_eq!(text, "Tutorial");
+        assert_eq!(count::<LevelText>(&mut app), 0);
         assert_eq!(count::<LivesDisplay>(&mut app), 0);
     }
 
