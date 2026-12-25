@@ -1,5 +1,7 @@
 # Changes to these files need the approval of the repo owner, see requirement R26.17:
-# the CI workflows, the rules for AI agents and the rules for collaboration
+# every file, so that every Pull Request needs the approval of the repo owner,
+# and certainly the CI workflows, the rules for AI agents and the rules for collaboration
+* @richelbilderbeek
 /.github/ @richelbilderbeek
 /CLAUDE.md @richelbilderbeek
 /docs/ai_communication/README.md @richelbilderbeek
