@@ -5,7 +5,6 @@
 - assets/music/death.ogg: a 5 second song for when the player dies
 - assets/sounds/hit.ogg: a 1 second sound for when the player is hit, yet invincible
 - assets/sounds/grow.ogg: a 1 second sound for when the player takes a cross and grows
-- assets/sounds/key.ogg: a key turning in a lock, for finding the key of a house
 - assets/sounds/extra_life.ogg: a 1 second happy sound for taking an extra life
 - assets/music/game_over.ogg: 5 seconds of sad music, for the 'Game Over' screen
 - assets/sounds/stomp.ogg: a short sound for when the player jumps on an enemy
@@ -189,49 +188,6 @@ def extra_life_sound():
 
 
 
-def key_sound():
-    """A key turning in a lock: the key scrapes in over the pins, which click one by one,
-    then it turns, and the bolt snaps back with a heavy clack"""
-    random = np.random.default_rng(7)
-    total = np.zeros(int(1.4 * SAMPLE_RATE))
-
-    def add(sound, start):
-        first = int(start * SAMPLE_RATE)
-        total[first:first + len(sound)] += sound
-
-    def scrape(duration, volume):
-        """Metal sliding over metal: hiss without its low tones, that rattles"""
-        length = int(duration * SAMPLE_RATE)
-        hiss = np.diff(random.uniform(-1, 1, length + 1)) / 2
-        rattle = np.repeat(random.uniform(0.2, 1.0, length // 160 + 1), 160)[:length]
-        return hiss * rattle * envelope(length, 0.02, 0.04) * volume
-
-    def hit(partials, decay, volume):
-        """Metal hitting metal: a burst of noise, that rings at tones that are not in tune"""
-        t = np.arange(int(8 * decay * SAMPLE_RATE)) / SAMPLE_RATE
-        ring = sum(np.sin(2 * np.pi * f * t + random.uniform(0, 6.28))
-                   * np.exp(-t / (decay * random.uniform(0.6, 1.4))) for f in partials)
-        burst = random.uniform(-1, 1, len(t)) * np.exp(-t / 0.002)
-        return (ring / len(partials) + burst) * envelope(len(t), 0.0005, 0.005) * volume
-
-    pin = [2630, 4170, 6890, 9420]
-    # The key slides in, and the pins drop into its teeth, unevenly
-    add(scrape(0.34, 0.16), 0.0)
-    for start, volume in [(0.04, 0.2), (0.095, 0.14), (0.17, 0.24), (0.215, 0.16), (0.29, 0.22)]:
-        add(hit(pin, 0.006, volume), start)
-    # It stops at the end of the lock
-    add(hit([1240, 2710, 4380], 0.012, 0.4), 0.36)
-    # The key turns, against the spring of the lock
-    add(scrape(0.26, 0.07), 0.58)
-    add(hit(pin, 0.005, 0.18), 0.66)
-    add(hit(pin, 0.005, 0.22), 0.75)
-    # The bolt snaps back: a heavy clack, and a smaller one as it comes to rest
-    add(hit([310, 740, 1530, 2890], 0.035, 0.75), 0.86)
-    add(kick(0.15) * 0.3, 0.86)
-    add(hit([520, 1180, 2350, 3900], 0.02, 0.35), 0.93)
-    return total * 0.9 / np.max(np.abs(total))
-
-
 def pling_sound():
     """A short pling: a high bell-like tone that fades out"""
     duration = 0.6
@@ -336,7 +292,6 @@ def main():
     write_ogg(stomp_sound(), "assets/sounds/stomp.ogg")
     write_ogg(extra_life_sound(), "assets/sounds/extra_life.ogg")
     write_ogg(pling_sound(), "assets/sounds/pling.ogg")
-    write_ogg(key_sound(), "assets/sounds/key.ogg")
     write_ogg(flashbang_sound(), "assets/sounds/flashbang.ogg")
     for name, (base, wave, notes, duration, wobble, slide) in ENEMY_SOUNDS.items():
         write_ogg(enemy_sound(base, wave, notes, duration, wobble, slide), f"assets/sounds/{name}.ogg")
