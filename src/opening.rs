@@ -684,4 +684,27 @@ mod tests {
         let size = Some(Vec2::new(0.5 * tile, 0.25 * tile));
         assert!(sizes.iter().all(|&s| s == size));
     }
+
+    /// Tests R13.36: In the 'Opening sequence', the player floats only 1 block above the sea.
+    /// This is an easter egg
+    #[test]
+    fn the_player_floats_1_block_above_the_sea() {
+        let mut app = opening_app();
+        let level = crate::level::Level::load(OPENING_PATH).unwrap();
+        let tile = crate::level::TILE_SIZE;
+        let surface_row = level
+            .find(crate::level::Tile::Water)
+            .iter()
+            .map(|&(_, row)| row)
+            .min()
+            .unwrap();
+        let surface = (level.height() - surface_row) as f32 * tile;
+        let player = *app
+            .world_mut()
+            .query_filtered::<&Body, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        let bottom = player.position.y - player.size.y / 2.0;
+        assert!((bottom - surface - tile).abs() < 1.0, "{bottom} {surface}");
+    }
 }

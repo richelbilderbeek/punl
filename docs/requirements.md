@@ -604,6 +604,7 @@ The screen while playing: the player in the Ardean View.
 | R13.33 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L581) |
 | R13.34 | In the 'Opening sequence', after 5 seconds, Yendred says 'Tonight I will land in the city of Vanizla...' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L500) |
 | R13.35 | In the 'Opening sequence', after 10 seconds, Yendred says 'then I will sleep and continue the journey in the morning.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L512) |
+| R13.36 | In the 'Opening sequence', the player floats only 1 block above the sea. This is an easter egg | To do | [1](https://github.com/richelbilderbeek/punl/issues/66) |
 
 ## 14. Tutorial Start Screen
 
