@@ -214,6 +214,13 @@ mod tests {
         assert_eq!(mob(&mut app).size, Vec2::splat(TILE_SIZE));
     }
 
+    /// Tests R8.6: The shrine of Dahl Radam cannot be walked through, neither by players nor the enemy.
+    /// Instead, they either bounce against it and/or have to travel over it
+    #[test]
+    fn players_and_enemies_cannot_walk_through_the_shrine() {
+        bounce_off(Tile::Shrine);
+    }
+
     /// A floating or bouncing enemy that bumps into a mob bounces back
     #[test]
     fn a_flying_enemy_bounces_off_a_mob() {
