@@ -1011,14 +1011,20 @@ mod tests {
     }
 
     /// Tests R2.4: The game is a true 2D platform game, which means that there is no hidden
-    /// third dimension that keeps (e.g. floating) blocks in place
+    /// third dimension that keeps, for example, floating blocks in place,
+    /// nor is there a background possible
     #[test]
     fn there_is_no_hidden_third_dimension() {
         let levels = (1..=LEVEL_COUNT)
             .map(level_path)
-            .chain(MENU_LEVELS.iter().map(|name| menu_level_path(name)));
+            .chain(MENU_LEVELS.iter().map(|name| menu_level_path(name)))
+            .chain(std::iter::once(TUTORIAL_PATH.to_string()));
         for path in levels {
             check_floating_blocks(&Level::load(&path).unwrap(), &path);
+            // No background: one layer of tiles, without images behind it
+            let text = std::fs::read_to_string(&path).unwrap();
+            assert_eq!(text.matches("<layer ").count(), 1, "{path}");
+            assert!(!text.contains("<imagelayer"), "{path}");
         }
     }
 
