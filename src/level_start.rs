@@ -101,6 +101,9 @@ pub struct NewEnemy;
 #[derive(Component)]
 pub struct WorldName;
 
+/// The font size of the names in the world of Arde: the longest name at a side fits on the screen
+const WORLD_NAME_SIZE: f32 = 24.0;
+
 /// A name in the world of Arde, centered at a place in that view, in percentages
 fn world_name(images: &mut Assets<Image>, name: &str, left: f32, top: f32) -> impl Bundle + use<> {
     let width = 400.0;
@@ -116,9 +119,12 @@ fn world_name(images: &mut Assets<Image>, name: &str, left: f32, top: f32) -> im
             align_items: AlignItems::Center,
             ..default()
         },
-        children![(WorldName, outlined_text(images, name, 28.0))],
+        children![(WorldName, outlined_text(images, name, WORLD_NAME_SIZE))],
     )
 }
+
+/// How many times wider than high the view of the world of Arde is
+pub const WORLD_ASPECT_RATIO: f32 = 4.0;
 
 /// The simplified view of the world of Arde, under the journey: the brothers travel
 /// from one side of the continent Ajem Kollosh to the other,
@@ -135,7 +141,7 @@ pub fn world_of_arde(
             left: px(0),
             right: px(0),
             bottom: percent(0),
-            aspect_ratio: Some(4.0),
+            aspect_ratio: Some(WORLD_ASPECT_RATIO),
             ..default()
         },
         Children::spawn((
@@ -370,6 +376,8 @@ fn spawn_level_start(
                     ));
                     row.spawn(Node {
                         flex_direction: FlexDirection::Column,
+                        // A text keeps its own width, instead of being stretched to the widest one
+                        align_items: AlignItems::Start,
                         row_gap: px(16),
                         ..default()
                     })

@@ -129,8 +129,13 @@ pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
     )
 }
 
+/// The empty space around a text in the solid Ardean font, as a fraction of the font size.
+/// Some letters stick out of the box of their line, such as the hook of a 'J' and the dots of an 'Ä':
+/// without this space, these would be cut off
+const TEXT_MARGIN: f32 = 0.1;
+
 /// An image of centered text, of which only the outlines are drawn,
-/// cut to the size of the text
+/// cut to the size of the text, with a small margin
 ///
 /// # Panics
 ///
@@ -142,10 +147,14 @@ pub fn outlined_text_image(text: &str, font_size: f32, color: &str) -> Image {
     let Some(bounds) = tree.root().abs_bounding_box() else {
         return pixmap_to_image(&new_pixmap(1.0, 1.0));
     };
-    let mut pixmap = new_pixmap(bounds.width(), bounds.height());
+    let margin = font_size * TEXT_MARGIN;
+    let mut pixmap = new_pixmap(
+        bounds.width() + 2.0 * margin,
+        bounds.height() + 2.0 * margin,
+    );
     resvg::render(
         &tree,
-        tiny_skia::Transform::from_translate(-bounds.x(), -bounds.y()),
+        tiny_skia::Transform::from_translate(margin - bounds.x(), margin - bounds.y()),
         &mut pixmap.as_mut(),
     );
     pixmap_to_image(&pixmap)
@@ -338,6 +347,108 @@ mod tests {
         for letter in ["I", "O"] {
             let image = outlined_text_image(letter, 200.0, "white");
             assert_eq!(ink_runs(&image, image.height() / 2), 1, "{letter}");
+        }
+    }
+
+    /// The number of separate shapes in an image
+    fn shapes(image: &Image) -> usize {
+        let (width, height) = (image.width(), image.height());
+        let mut to_do: Vec<bool> = (0..height)
+            .flat_map(|y| (0..width).map(move |x| (x, y)))
+            .map(|(x, y)| alpha(image, x, y) > 64)
+            .collect();
+        let mut count = 0;
+        for start in 0..to_do.len() {
+            if !to_do[start] {
+                continue;
+            }
+            count += 1;
+            let mut stack = vec![start];
+            while let Some(index) = stack.pop() {
+                if !std::mem::take(&mut to_do[index]) {
+                    continue;
+                }
+                let (x, y) = (index as u32 % width, index as u32 / width);
+                for next_y in y.saturating_sub(1)..=(y + 1).min(height - 1) {
+                    for next_x in x.saturating_sub(1)..=(x + 1).min(width - 1) {
+                        stack.push((next_y * width + next_x) as usize);
+                    }
+                }
+            }
+        }
+        count
+    }
+
+    /// Tests R19.3.2: In the Ardean fonts, letters do not touch each other: in all texts of the game,
+    /// in English and Swedish, there is empty space between each two letters
+    #[test]
+    fn letters_do_not_touch_each_other() {
+        // All pairs of characters that are next to each other in the texts of the game
+        let mut pairs = std::collections::BTreeSet::new();
+        for language in ["en", "sv"] {
+            for file in ["journey", "menu", "screens", "tutorial"] {
+                let path = format!("assets/locales/{language}/{file}.ftl");
+                let content = std::fs::read_to_string(path).unwrap();
+                for (_, text) in content.lines().filter_map(|line| line.split_once(" = ")) {
+                    let characters: Vec<char> = text.chars().collect();
+                    pairs.extend(
+                        characters
+                            .windows(2)
+                            .filter(|pair| !pair.iter().any(|c| " {}$".contains(*c)))
+                            .map(|pair| (pair[0], pair[1])),
+                    );
+                }
+            }
+        }
+        assert!(pairs.contains(&('T', 'h')) && pairs.contains(&('r', 'ä')));
+        // Letters that touch are one shape together
+        let shapes_of = |text: &str| shapes(&outlined_text_image(text, 48.0, "white"));
+        let touching: Vec<String> = pairs
+            .into_iter()
+            .map(|(left, right)| (left.to_string(), right.to_string()))
+            .filter(|(left, right)| {
+                shapes_of(&format!("{left}{right}")) != shapes_of(left) + shapes_of(right)
+            })
+            .map(|(left, right)| left + &right)
+            .collect();
+        assert_eq!(touching, Vec::<String>::new());
+    }
+
+    /// Tests R19.3.4: No part of a letter is cut off at the edges of a text in the game,
+    /// such as the hook of a 'J' and the dots of an 'Ä'
+    #[test]
+    fn letters_are_not_cut_off() {
+        for letter in ('!'..='~').chain("åäöÅÄÖ".chars()) {
+            let image = outlined_text_image(&letter.to_string(), 48.0, "white");
+            let (right, bottom) = (image.width() - 1, image.height() - 1);
+            let at_an_edge = (0..=right)
+                .flat_map(|x| [(x, 0), (x, bottom)])
+                .chain((0..=bottom).flat_map(|y| [(0, y), (right, y)]))
+                .any(|(x, y)| alpha(&image, x, y) > 0);
+            assert!(!at_an_edge, "{letter}");
+        }
+    }
+
+    /// Tests R19.3.3: The Ardean fonts have the Swedish letters å, ä and ö, and their capitals
+    #[test]
+    fn the_ardean_fonts_have_the_swedish_letters() {
+        // The part of a letter under its ring or dots has no hole in the solid Ardean font.
+        // In the readable font, which is used for a letter that a font does not have, it has a hole
+        for (letter, height) in [
+            ("å", 0.66),
+            ("ä", 0.66),
+            ("ö", 0.66),
+            ("Å", 0.5),
+            ("Ä", 0.5),
+            ("Ö", 0.5),
+        ] {
+            let runs = |font: &str| {
+                let image = letter_in(font, letter);
+                ink_runs(&image, (image.height() as f32 * height) as u32)
+            };
+            assert_eq!(runs("Ardean Solid"), 1, "{letter}");
+            assert_eq!(runs("Ardean"), 2, "{letter}");
+            assert_eq!(runs("DejaVu Sans"), 2, "{letter}");
         }
     }
 

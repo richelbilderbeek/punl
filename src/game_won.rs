@@ -78,6 +78,13 @@ fn spawn_game_won(
         .with_children(|parent| {
             parent.spawn((GameWonText, text));
             parent.spawn(times);
+            // The texts are above the world of Arde, and do not overlap with it
+            parent.spawn(Node {
+                width: percent(100),
+                aspect_ratio: Some(crate::level_start::WORLD_ASPECT_RATIO),
+                flex_shrink: 0.0,
+                ..default()
+            });
             parent.spawn(world);
         });
     commands.spawn((
