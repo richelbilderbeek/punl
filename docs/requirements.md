@@ -377,7 +377,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.21 | A Mil Dwili is an enemy that floats in the many water pits of Arde. It is 2 blocks wide and 3 blocks high | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L926), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
+| R12.21 | A Mil Dwili is an enemy that floats in the many water pits of Arde. It is 2 blocks wide and 3 blocks high | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L926), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
 | R12.21.1 | The water pits in which a Mil Dwili floats are 6 blocks wide and 5 blocks high. Level 6 introduces the Mil Dwili | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L946), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
 | R12.21.2 | When the player is under a Mil Dwili, the Mil Dwili extends its arms and kills the player at once, even when the player has thick skin | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L1010), [2](sprites/mil_dwili_striking.svg) |
 
@@ -479,7 +479,7 @@ The screen while playing: the player in the Ardean View.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R13.18 | When the player dies, the 2D view is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation. The player loses a life. Then the 'Start level' screen is shown. With two players, the other player then plays: if player 1 just died, player 2 plays next | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3029), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.18.1 | when the player dies, the game zooms out to the zoom of the 2D view, so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3051) |
+| R13.18.1 | when the player dies, the game zooms out to the zoom of the 2D view, so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3051), [2](screenshots/2026-12-25_zoom_and_dev_mode/playing.png), [3](screenshots/2026-12-25_zoom_and_dev_mode/dying.png) |
 
 ### 'Game Over' screen
 

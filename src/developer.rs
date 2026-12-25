@@ -76,7 +76,7 @@ pub fn in_developer_mode(developer_mode: Option<Res<DeveloperMode>>) -> bool {
     developer_mode.is_some_and(|mode| mode.0)
 }
 
-/// The developer text, at the top-right of the screen, above the level and everything else
+/// The developer text, at the top-left of the screen, above the level and everything else
 fn spawn_developer_text(
     mut commands: Commands,
     mut images: ResMut<Assets<Image>>,
@@ -88,7 +88,7 @@ fn spawn_developer_text(
         outlined_text(&mut images, &developer_text(language), DEVELOPER_TEXT_SIZE),
         Node {
             position_type: PositionType::Absolute,
-            right: px(8),
+            left: px(8),
             top: px(4),
             ..default()
         },
