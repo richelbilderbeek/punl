@@ -707,4 +707,27 @@ mod tests {
         let bottom = player.position.y - player.size.y / 2.0;
         assert!((bottom - surface - tile).abs() < 1.0, "{bottom} {surface}");
     }
+
+    /// Tests R9.14: The player can hold a balloon with 1 arm, as in the 'Opening sequence'
+    #[test]
+    fn the_player_holds_a_balloon_with_1_arm() {
+        let svg = std::fs::read_to_string("assets/sprites/player_1_balloon.svg").unwrap();
+        assert!(svg.contains("width=\"16\"") && svg.contains("height=\"64\""));
+        let mut app = opening_app();
+        let balloons: Vec<Option<Vec2>> = app
+            .world_mut()
+            .query_filtered::<&Sprite, With<Balloon>>()
+            .iter(app.world())
+            .map(|sprite| sprite.custom_size)
+            .collect();
+        assert_eq!(balloons, vec![Some(Vec2::new(16.0, 64.0))]);
+        // The player itself is drawn by the sprite of the player holding the balloon
+        let color = app
+            .world_mut()
+            .query_filtered::<&Sprite, With<Player>>()
+            .single(app.world())
+            .unwrap()
+            .color;
+        assert_eq!(color.alpha(), 0.0);
+    }
 }

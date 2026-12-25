@@ -138,6 +138,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 | R9.11 | When a player with thick skin is hit, the player loses its thick skin and is invincible for 5 seconds, with a 1 second sound effect. The player sprite flickers while invincible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3335) |
 | R9.12 | When a player finishes a level with thick skin, the player starts the next level with thick skin too | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2824) |
 | R9.13 | Like all nsana, the main character too ducks for other characters to pass: when the player walks west into an nsana, the player lies down, two blocks wide and one block high, and the nsana walks east over it. When the main character ducks, all it can do is wait or use a flashbang. When the nsana has passed, the main character stands up again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L375) |
+| R9.14 | The player can hold a balloon with 1 arm, as in the 'Opening sequence' | To do | [1](https://github.com/richelbilderbeek/punl/issues/67) |
 
 ## 10. Blocks
 
