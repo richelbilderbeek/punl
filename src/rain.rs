@@ -123,7 +123,7 @@ mod tests {
             go_to(&mut app, AppState::Playing);
             assert_eq!(drops(&mut app).len(), RAINDROP_COUNT, "level {number}");
             let level = crate::level::Level::load(crate::level::level_path(number)).unwrap();
-            assert!(!level.find(crate::level::Tile::JirriBasla).is_empty());
+            assert_ne!(level.find(crate::level::Tile::JirriBasla).len(), 0);
         }
     }
 }

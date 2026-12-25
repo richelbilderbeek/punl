@@ -167,3 +167,5 @@ JohannaSoderstrom
 CLI
 BigSoundBank
 Sardin
+BigSoundBank
+Sardin
