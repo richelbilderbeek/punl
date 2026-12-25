@@ -1,6 +1,7 @@
 //! Neutral mobs that are stationary: the Bar Prala, a mushroom, the Jirri Basla, a crop,
 //! the Ra Nifid, and the shrine of Dahl Radam.
-//! Players and enemies bounce off a Bar Prala, a Ra Nifid and the shrine, and walk over a Jirri Basla.
+//! Players and enemies bounce off a Bar Prala, a Ra Nifid and the shrine,
+//! and step onto a Jirri Basla, to walk on top of it.
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/bar_prala.svg" alt="bar_prala" width="48">
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/jirri_basla.svg" alt="jirri_basla" width="96">
@@ -109,12 +110,24 @@ pub fn spawn_mobs(
     }
 }
 
+/// A body that walks into a Jirri Basla, a crop of one block high, steps onto it.
+/// Returns whether it stands on the crop
+fn step_onto(body: &mut Body, crop: &Body) -> bool {
+    if !body.overlaps(crop) {
+        return false;
+    }
+    let top = crop.position.y + crop.size.y / 2.0;
+    body.position.y = top + body.size.y / 2.0 + 0.01;
+    body.velocity.y = body.velocity.y.max(0.0);
+    true
+}
+
 /// Players and enemies bounce off the stationary neutral mobs, which do not move,
-/// such as the shrine of Dahl Radam, except for a Jirri Basla, a crop, which they walk over.
+/// such as the shrine of Dahl Radam, except for a Jirri Basla, a crop, which they walk on top of.
 /// A walking or flying enemy turns around
 fn bounce_off_mobs(
     mobs: Query<(&Body, &Mob)>,
-    mut players: Query<&mut Body, (With<crate::game::Player>, Without<Mob>)>,
+    mut players: Query<(&mut Body, &mut crate::game::Player), Without<Mob>>,
     mut walkers: Query<
         (&mut Body, &mut crate::game::WalkEnemy),
         (Without<Mob>, Without<crate::game::Player>),
@@ -130,9 +143,18 @@ fn bounce_off_mobs(
 ) {
     for (mob, kind) in &mobs {
         if kind.0 == MobKind::JirriBasla {
+            for (mut body, mut player) in &mut players {
+                player.on_ground |= step_onto(&mut body, mob);
+            }
+            for (mut body, _) in &mut walkers {
+                step_onto(&mut body, mob);
+            }
+            for (mut body, _) in &mut enemies {
+                step_onto(&mut body, mob);
+            }
             continue;
         }
-        for mut player in &mut players {
+        for (mut player, _) in &mut players {
             crate::physics::bounce_off(&mut player, mob);
         }
         for (mut body, mut walker) in &mut walkers {
@@ -231,7 +253,47 @@ mod tests {
     /// with a Jirri Basla sprite
     #[test]
     fn players_and_enemies_never_overlap_with_a_jirri_basla() {
-        bounce_off(Tile::JirriBasla);
+        let mut app = play_with(Tile::JirriBasla);
+        app.update();
+        let crop = mob(&mut app);
+        let y = player_body(&mut app).position.y;
+        set_player(&mut app, Vec2::new(4.0 * TILE_SIZE, y), Vec2::ZERO);
+        hold(&mut app, KeyCode::ArrowRight);
+        // Until the player has walked past the crop, and the walker has walked onto it
+        for _ in 0..300 {
+            app.update();
+            assert!(!player_body(&mut app).overlaps(&crop));
+            let walkers: Vec<Body> = app
+                .world_mut()
+                .query_filtered::<&Body, With<crate::game::WalkEnemy>>()
+                .iter(app.world())
+                .copied()
+                .collect();
+            for walker in walkers {
+                assert!(!walker.overlaps(&crop));
+            }
+            if player_body(&mut app).position.x > crop.position.x + crop.size.x {
+                break;
+            }
+        }
+        assert!(player_body(&mut app).position.x > crop.position.x + crop.size.x);
+        // Neither do other enemies, such as a floating one
+        let assets = app.world().resource::<crate::assets::GameAssets>().clone();
+        let kind = crate::enemies::EnemyKind::Floater(crate::floating::FloaterKind::Harmless);
+        crate::enemies::spawn_enemy(
+            &mut app.world_mut().commands(),
+            &assets,
+            kind,
+            crop.position,
+        );
+        app.world_mut().flush();
+        app.update();
+        let enemy = *app
+            .world_mut()
+            .query_filtered::<&Body, With<crate::enemies::Enemy>>()
+            .single(app.world())
+            .unwrap();
+        assert!(!enemy.overlaps(&crop));
     }
 
     /// Tests R8.6: The shrine of Dahl Radam cannot be walked through, neither by players nor the enemy.
