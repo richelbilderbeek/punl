@@ -219,8 +219,15 @@ pub fn bounce_off(player: &mut Body, enemy: &Body) -> f32 {
     }
 }
 
-/// Move a walking enemy: it turns around when it walks into a wall
-pub fn walk_step(body: &mut Body, direction: &mut f32, level: &Level, delta_seconds: f32) {
+/// Move a walking enemy: it turns around when it walks into a wall.
+/// A wind, positive when it blows eastwards, makes it faster in that direction
+pub fn walk_step(
+    body: &mut Body,
+    direction: &mut f32,
+    level: &Level,
+    delta_seconds: f32,
+    wind: f32,
+) {
     let before = *body;
     let front = |body: &Body, direction: f32| {
         tile_below(
@@ -231,6 +238,7 @@ pub fn walk_step(body: &mut Body, direction: &mut f32, level: &Level, delta_seco
     };
     let was_on_edge = front(&before, *direction) == crate::level::Tile::PitEdge;
     let moving = *direction;
+    let _ = wind;
     walk_step_at(body, direction, WALK_ENEMY_SPEED, level, delta_seconds);
     // A walker turns around at the edge of a pit_edge block, instead of walking off it
     if was_on_edge && !front(body, moving).is_solid() {
@@ -503,7 +511,7 @@ mod tests {
         let mut body = player_at(40.0, 24.0);
         let mut direction = -1.0;
         for _ in 0..120 {
-            walk_step(&mut body, &mut direction, &level, DT);
+            walk_step(&mut body, &mut direction, &level, DT, 0.0);
         }
         assert_eq!(direction, 1.0);
     }

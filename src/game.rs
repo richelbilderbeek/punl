@@ -1113,6 +1113,7 @@ pub fn move_walk_enemies(
                     &mut walk_enemy.direction,
                     &level.0,
                     delta_seconds,
+                    0.0,
                 );
             }
             // An invisible wall at the left of the level: a walker turns around there

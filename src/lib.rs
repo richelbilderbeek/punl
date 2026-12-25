@@ -46,6 +46,7 @@ pub mod tahti_neml;
 pub mod test_utils;
 pub mod tutorial;
 pub mod walkers;
+pub mod wind;
 
 use bevy::camera::ScalingMode;
 use bevy::prelude::*;
