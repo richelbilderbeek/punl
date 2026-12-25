@@ -50,6 +50,7 @@ Requirements about the code of the game.
 | R3.6 | The game runs without warnings | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L651) |
 | R3.7 | The code follows the style of the Clippy linter, in the pedantic setting. A CI script checks this | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L536) |
 | R3.8 | The game uses continuous integration scripts to assure quality. The requirements for the continuous integration scripts can be found in the section 'Continuous integration' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1335) |
+| R3.9 | The Rust crate of the game is `punl` | To do | [1](https://github.com/richelbilderbeek/punl/issues/61) |
 
 ## 4. Game
 
