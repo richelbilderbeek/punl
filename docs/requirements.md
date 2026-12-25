@@ -594,6 +594,8 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R17.7 | The journey takes one day: the player starts early in the morning, in level 1, and reaches the other side of the continent in the evening, in level 9. As on [the Arde page](arde.md), the weather is very regular: the mornings are calm, in the afternoon a wind blows from the west, the evenings are calm again, and before dawn a wind blows from the east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L34) |
 | R17.7.1 | Level 4 is reached in the afternoon: in level 4, a wind blows from the west | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L75) |
 | R17.7.2 | Level 8 is reached in the evening, which is calm: in level 8, there is no wind | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L103) |
+| R17.8 | There is a shrine in the center of Dahl Radam, which is level 5 | To do | [1](https://github.com/richelbilderbeek/punl/issues/39) |
+| R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | To do | [1](https://github.com/richelbilderbeek/punl/issues/39) |
 
 Table 2: what the character tells about Arde during the journey
 
