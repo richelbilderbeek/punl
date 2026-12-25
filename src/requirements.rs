@@ -1674,8 +1674,6 @@ mod tests {
         let first = filled.iter().position(|&filled| filled).unwrap();
         let last = filled.iter().rposition(|&filled| filled).unwrap();
         assert!(filled[first..last].iter().any(|filled| !filled));
-        let script = read("scripts/create_ardean_font.py");
-        assert!(script.contains(r#"("J", "o")"#));
     }
 
     /// Tests R25.15: Besides the repo owner, `richelbilderbeek`, the collaborators are `JeanMarcBilderbeek`

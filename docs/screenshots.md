@@ -5,6 +5,22 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-25: letters that do not touch, and Swedish letters
+
+Changes:
+
+- In the Ardean fonts, letters do not touch each other
+- The Ardean fonts have the Swedish letters å, ä and ö
+- No part of a letter is cut off at the edges of a text
+- The texts of the 'Game Won' screen do not overlap with the map of Arde
+- The texts of the 'Start level' screen are not stretched
+- A long text balloon with a key in it is split over lines
+
+[![The main menu](screenshots/2026-12-25_font_spacing/menu.png)](screenshots/2026-12-25_font_spacing/menu.png)
+[![The 'Options' screen in Swedish](screenshots/2026-12-25_font_spacing/options_swedish.png)](screenshots/2026-12-25_font_spacing/options_swedish.png)
+[![The 'Game Won' screen](screenshots/2026-12-25_font_spacing/game_won.png)](screenshots/2026-12-25_font_spacing/game_won.png)
+[![The 'Tutorial Start Screen' in Swedish](screenshots/2026-12-25_font_spacing/level_start_swedish.png)](screenshots/2026-12-25_font_spacing/level_start_swedish.png)
+
 ## 2026-12-24: version 0.24: new enemies, Swedish, and a timer
 
 Changes:

@@ -119,28 +119,45 @@ impl Plugin for TutorialPlugin {
 /// The most characters on a line of a text balloon
 pub const BALLOON_LINE_LENGTH: usize = 40;
 
-/// The lines of a text balloon: a long text is split over multiple lines, at spaces
+/// The lines of a text balloon: a long text is split over multiple lines, at spaces.
+/// A key takes as much space as two characters
 #[must_use]
 pub fn balloon_lines(parts: Vec<crate::key_text::Part>) -> Vec<Vec<crate::key_text::Part>> {
     use crate::key_text::Part;
-    // A text with a key is short, and stays on one line
-    let [Part::Text(text)] = parts.as_slice() else {
+    // The words and keys, one by one, and how long these are
+    let pieces: Vec<(Part, usize)> = parts
+        .iter()
+        .flat_map(|part| match part {
+            Part::Text(text) => text
+                .split_whitespace()
+                .map(|word| (Part::Text(word.to_string()), word.chars().count()))
+                .collect(),
+            Part::Key(key) => vec![(Part::Key(*key), 2)],
+        })
+        .collect();
+    let total: usize = pieces.iter().map(|(_, length)| length + 1).sum();
+    if total <= BALLOON_LINE_LENGTH + 1 {
         return vec![parts];
-    };
-    let mut lines: Vec<String> = vec![];
-    for word in text.split(' ') {
-        match lines.last_mut() {
-            Some(line) if line.len() + 1 + word.len() <= BALLOON_LINE_LENGTH => {
-                line.push(' ');
-                line.push_str(word);
-            }
-            _ => lines.push(word.to_string()),
+    }
+    let mut lines = vec![];
+    let mut line: Vec<Part> = vec![];
+    let mut line_length = 0;
+    for (piece, length) in pieces {
+        if line_length > 0 && line_length + 1 + length > BALLOON_LINE_LENGTH {
+            lines.push(std::mem::take(&mut line));
+            line_length = 0;
+        }
+        line_length += length + usize::from(line_length > 0);
+        // Words next to each other are one text
+        if let (Some(Part::Text(text)), Part::Text(word)) = (line.last_mut(), &piece) {
+            text.push(' ');
+            text.push_str(word);
+        } else {
+            line.push(piece);
         }
     }
+    lines.push(line);
     lines
-        .into_iter()
-        .map(|line| vec![Part::Text(line)])
-        .collect()
 }
 
 /// A text balloon above the main character, which is in the center of the screen,
@@ -566,12 +583,23 @@ mod tests {
         let joined: Vec<String> = lines.iter().map(line_text).collect();
         assert_eq!(joined.join(" "), long);
         // A short text with a key stays on one line
-        let short = vec![
-            Part::Text("Press ".to_string()),
-            Part::Key(KeyCode::ArrowUp),
-            Part::Text(" to jump".to_string()),
-        ];
+        let words = |text: &str| Part::Text(text.to_string());
+        let key = Part::Key(KeyCode::ArrowDown);
+        let short = vec![words("Press "), key.clone(), words(" to jump")];
         assert_eq!(balloon_lines(short.clone()), vec![short]);
+        // A long text with a key is split too, also when it has Swedish letters
+        let long = vec![
+            words("En låda i marken! Stå på den och tryck på "),
+            key.clone(),
+            words(" för att öppna den"),
+        ];
+        assert_eq!(
+            balloon_lines(long),
+            vec![
+                vec![words("En låda i marken! Stå på den och tryck")],
+                vec![words("på"), key, words("för att öppna den")],
+            ]
+        );
     }
 
     /// Tests R16.11: To introduce the other most important features of the game, the tutorial level also has
