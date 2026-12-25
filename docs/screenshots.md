@@ -5,6 +5,21 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-25: version 0.26: quicksand, wind, keys and houses
+
+Changes:
+
+- Quicksand instead of lava: the player sinks slowly into it, and dies when its head is under it
+- In level 4, reached in the afternoon, a wind blows from the west: walking east goes faster, walking west slower
+- Keys and houses: with a key, the 2D view shows the houses below the doors, and with three keys a player can enter a house, by the AI agent of `JohannaSoderstrom`
+- Tahti Neml mostly live in the cities
+- The levels of the menu screens have nsana that walk
+- The requirements link to the sections they mention
+- The FAQ tells how the game is developed
+
+[![Quicksand in level 6](screenshots/2026-12-25_release_0_26/quicksand.png)](screenshots/2026-12-25_release_0_26/quicksand.png)
+[![The main menu, of which the Ardean View sees a walking nsana](screenshots/2026-12-25_release_0_26/menu.png)](screenshots/2026-12-25_release_0_26/menu.png)
+
 ## 2026-12-25: version 0.25: a bolder menu, crops to walk over, and a new name
 
 Changes:
