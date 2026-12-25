@@ -10,6 +10,13 @@
 //! As an easter egg, holding Space triggers a flashbang, as in the game.
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/balloon.svg" alt="balloon" height="64">
+//!
+//! The animals and plants of the sea that are only in the opening sequence:
+//!
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/ilma_kabosh.svg" alt="ilma_kabosh" height="32">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/kobor_hoot.svg" alt="kobor_hoot" height="32">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/ara_hoot.svg" alt="ara_hoot" height="32">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/hadmsh_hab.svg" alt="hadmsh_hab" height="32">
 
 use crate::app_state::AppState;
 use crate::game::{Player, RegularView};

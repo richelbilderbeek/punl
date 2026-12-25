@@ -419,6 +419,34 @@ Table 1: which enemies are introduced at which level
 | R12.23.2 | Most Zar Hyet are found close to the fields of Jirri Basla | To do | [1](https://github.com/richelbilderbeek/punl/issues/42) |
 | R12.23.3 | Players and enemies walk over a Zar Hyet | To do | [1](https://github.com/richelbilderbeek/punl/issues/42) |
 
+### Ilma Kabosh
+
+[![ilma_kabosh](sprites/ilma_kabosh.svg){ width="24" }](sprites/ilma_kabosh.svg)
+
+There are no requirements for this organism yet.
+
+### Kobor Hoot
+
+[![kobor_hoot](sprites/kobor_hoot.svg){ width="24" }](sprites/kobor_hoot.svg)
+
+There are no requirements for this organism yet.
+
+### Ara Hoot
+
+[![ara_hoot](sprites/ara_hoot.svg){ width="24" }](sprites/ara_hoot.svg)
+
+There are no requirements for this organism yet.
+
+### Ra Nifid
+
+There are no requirements for this organism yet.
+
+### Hadmsh Hab
+
+[![hadmsh_hab](sprites/hadmsh_hab.svg){ width="24" }](sprites/hadmsh_hab.svg)
+
+There are no requirements for this organism yet.
+
 ## 13. Screens
 
 The rules for all screens, then the rules for each screen.
