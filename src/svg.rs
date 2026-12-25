@@ -129,6 +129,16 @@ pub fn outlined_text_svg(text: &str, font_size: f32, color: &str) -> String {
     )
 }
 
+/// A text of which the first letter is bold, such as the label of a button in the main menu
+#[derive(Component, Debug, Clone, PartialEq)]
+pub struct BoldFirstLetter(pub String);
+
+/// The SVG document of a single line of text, of which the first letter is bold
+#[must_use]
+pub fn bold_first_letter_svg(text: &str, font_size: f32, color: &str) -> String {
+    outlined_text_svg(text, font_size, color)
+}
+
 /// The empty space around a text in the solid Ardean font, as a fraction of the font size.
 /// Some letters stick out of the box of their line, such as the hook of a 'J' and the dots of an 'Ä':
 /// without this space, these would be cut off

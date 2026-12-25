@@ -1016,73 +1016,47 @@ mod tests {
         app.world().resource::<Menu>().selected()
     }
 
-    /// Tests R13.3: In the main menu, the first letter of every button is an image of its key,
-    /// with 1 pixel horizontally between the image of a key and the text after it
+    /// Tests R13.3: In the main menu, the first letter of every button is written in a bold font,
+    /// to signal to the user that pressing that button means triggering that menu item.
+    /// To fit on the screen, 'Start', the list of the types of game and the list of the modes
+    /// are next to each other, with 'Options', 'About' and 'Quit' next to each other below these
     #[test]
-    fn the_first_letter_of_every_menu_item_is_an_image_of_its_key() {
+    fn the_first_letter_of_every_menu_item_is_bold() {
         let mut app = test_app();
         app.update();
-        let gaps: Vec<Val> = app
+        let labels: Vec<String> = app
             .world_mut()
-            .query::<(&crate::key_text::Part, &ChildOf)>()
+            .query::<&crate::svg::BoldFirstLetter>()
             .iter(app.world())
-            .filter(|(part, _)| matches!(part, crate::key_text::Part::Key(KeyCode::KeyS)))
-            .map(|(_, child_of)| child_of.parent())
-            .collect::<Vec<_>>()
-            .into_iter()
-            .map(|row| app.world().get::<Node>(row).unwrap().column_gap)
+            .map(|label| label.0.clone())
             .collect();
-        assert_eq!(gaps, vec![px(1)]);
-        let keys = keys_shown(&mut app);
-        for item in [
-            MenuItem::Start,
-            MenuItem::Options,
-            MenuItem::About,
-            MenuItem::Quit,
-        ] {
-            assert!(
-                keys.contains(&item.key(crate::locale::Language::English)),
-                "{item:?}"
-            );
+        for label in ["Start", "Options", "About", "Quit"] {
+            assert!(labels.contains(&label.to_string()), "{labels:?}");
         }
-        let texts: Vec<_> = app
-            .world_mut()
-            .query::<&crate::key_text::Part>()
-            .iter(app.world())
-            .cloned()
-            .collect();
-        for text in ["tart", "uit"] {
-            assert!(
-                texts.contains(&crate::key_text::Part::Text(text.to_string())),
-                "{text}"
-            );
-        }
-    }
-
-    #[test]
-    fn the_keys_in_the_menu_are_twice_as_big() {
-        let mut app = test_app();
-        app.update();
-        let handle = app
-            .world_mut()
-            .query::<(&crate::key_text::Part, &ImageNode)>()
-            .iter(app.world())
-            .find(|(part, _)| **part == crate::key_text::Part::Key(KeyCode::KeyS))
-            .unwrap()
-            .1
-            .image
-            .clone();
-        let height = app
-            .world()
-            .resource::<Assets<Image>>()
-            .get(&handle)
-            .unwrap()
-            .height();
-        let normal = crate::key_text::key_image(KeyCode::KeyS, 32.0).height();
-        assert!(
-            height >= 2 * normal - 4 && height <= 2 * normal,
-            "{height} {normal}"
-        );
+        // No images of keys in the buttons
+        assert!(!keys_shown(&mut app).contains(&KeyCode::KeyS));
+        // The first letter is bold, the rest of the text is not
+        let svg = crate::svg::bold_first_letter_svg("Start", 32.0, "white");
+        assert!(svg.contains(r#"font-weight="bold""#));
+        assert!(svg.contains(">S</tspan>tart</text>"));
+        // 'Start' and the lists are in the row above the row with 'Options', 'About' and 'Quit'
+        let row_of = |app: &mut App, item: MenuItem| {
+            app.world_mut()
+                .query::<(&MenuButton, &ChildOf)>()
+                .iter(app.world())
+                .find(|(button, _)| button.0 == item)
+                .unwrap()
+                .1
+                .parent()
+        };
+        let start = row_of(&mut app, MenuItem::Start);
+        let options = row_of(&mut app, MenuItem::Options);
+        assert_eq!(options, row_of(&mut app, MenuItem::About));
+        assert_eq!(options, row_of(&mut app, MenuItem::Quit));
+        let column = app.world().get::<ChildOf>(start).unwrap().parent();
+        let rows: Vec<Entity> = app.world().get::<Children>(column).unwrap().to_vec();
+        let position = |row: Entity| rows.iter().position(|&other| other == row).unwrap();
+        assert!(position(start) < position(options));
     }
 
     #[test]
