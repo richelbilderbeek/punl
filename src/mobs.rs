@@ -1,5 +1,5 @@
 //! Neutral mobs that are stationary: the Bar Prala, a mushroom, and the Jirri Basla, a crop.
-//! Players and enemies bounce off these.
+//! Players and enemies bounce off a Bar Prala, and walk over a Jirri Basla.
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/bar_prala.svg" alt="bar_prala" width="48">
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/jirri_basla.svg" alt="jirri_basla" width="96">
@@ -90,10 +90,11 @@ pub fn spawn_mobs(
     }
 }
 
-/// Players and enemies bounce off the stationary neutral mobs, which do not move.
+/// Players and enemies bounce off the stationary neutral mobs, which do not move,
+/// except for a Jirri Basla, a crop, which they walk over.
 /// A walking or flying enemy turns around
 fn bounce_off_mobs(
-    mobs: Query<&Body, With<Mob>>,
+    mobs: Query<(&Body, &Mob)>,
     mut players: Query<&mut Body, (With<crate::game::Player>, Without<Mob>)>,
     mut walkers: Query<
         (&mut Body, &mut crate::game::WalkEnemy),
@@ -108,7 +109,10 @@ fn bounce_off_mobs(
         ),
     >,
 ) {
-    for mob in &mobs {
+    for (mob, kind) in &mobs {
+        if kind.0 == MobKind::JirriBasla {
+            continue;
+        }
         for mut player in &mut players {
             crate::physics::bounce_off(&mut player, mob);
         }
@@ -248,6 +252,33 @@ mod tests {
     fn players_and_enemies_walk_over_a_jirri_basla() {
         let mut app = play_with(Tile::JirriBasla);
         app.update();
+        // A walker on the crop is not pushed away, and does not turn around
+        let crop_position = mob(&mut app).position;
+        let (start, direction) = {
+            let mut query = app
+                .world_mut()
+                .query::<(&mut Body, &crate::game::WalkEnemy)>();
+            let (mut body, walker) = query.single_mut(app.world_mut()).unwrap();
+            body.position.x = crop_position.x;
+            (body.position.x, walker.direction)
+        };
+        app.update();
+        let (x, new_direction) = app
+            .world_mut()
+            .query::<(&Body, &crate::game::WalkEnemy)>()
+            .single(app.world())
+            .map(|(body, walker)| (body.position.x, walker.direction))
+            .unwrap();
+        assert!((x - start).abs() < TILE_SIZE / 2.0);
+        assert_eq!(new_direction, direction);
+        for entity in app
+            .world_mut()
+            .query_filtered::<Entity, With<crate::game::WalkEnemy>>()
+            .iter(app.world())
+            .collect::<Vec<_>>()
+        {
+            app.world_mut().despawn(entity);
+        }
         let crop = mob(&mut app);
         assert_eq!(crop.size, Vec2::new(3.0 * TILE_SIZE, TILE_SIZE));
         // The player walks from the left of the crop to the right of it
@@ -258,6 +289,9 @@ mod tests {
         for _ in 0..600 {
             app.update();
             over |= player_body(&mut app).overlaps(&mob(&mut app));
+            if player_body(&mut app).position.x > crop.position.x + crop.size.x {
+                break;
+            }
         }
         assert!(over);
         assert!(player_body(&mut app).position.x > crop.position.x + crop.size.x);

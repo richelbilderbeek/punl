@@ -364,8 +364,8 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.19 | A Bar Prala is a mushroom: a neutral mob that is stationary. Players and enemies bounce off it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L198), [2](screenshots/2026-12-23_release_0_23/bar_prala.png) |
-| R12.19.1 | a Bar Prala is only found far away from the cities: level 5, the middle level, has 3 of these, the other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L235) |
+| R12.19 | A Bar Prala is a mushroom: a neutral mob that is stationary. Players and enemies bounce off it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L202), [2](screenshots/2026-12-23_release_0_23/bar_prala.png) |
+| R12.19.1 | a Bar Prala is only found far away from the cities: level 5, the middle level, has 3 of these, the other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L239) |
 
 ### Jirri Basla
 
@@ -373,8 +373,8 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide. Players and enemies walk over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L245), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
-| R12.20.1 | Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7, in a crop field of 9 that are all on the same height. The other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L268), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide. Players and enemies walk over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L249), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R12.20.1 | Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7, in a crop field of 9 that are all on the same height. The other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L302), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
 
 ### Mil Dwili
 
