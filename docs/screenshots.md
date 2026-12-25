@@ -9,7 +9,7 @@ The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.co
 
 Changes:
 
-- The game starts with an opening sequence: Yendred hangs on a balloon over the sea, carried east by the afternoon wind. It stops at any regular key (not the F keys), or after around 60 seconds, then fades out to the main menu
+- The game starts with an opening sequence: Yendred hangs on a balloon over the sea, carried east by the afternoon wind. It stops at the escape key, or after around 60 seconds, then fades out to the main menu
 - The shrine of Dahl Radam, in the center of level 5
 - It rains in levels 3, 4, 6 and 7, and wind from the west blows in level 4
 - Quicksand pits replace the lava pits, flush with the ground, with a wobbly top line

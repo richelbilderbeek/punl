@@ -4,8 +4,10 @@
 //! when a wind blows from the west that takes it eastward. It looks the same as
 //! a regular game screen: only the Ardean View is shown, until the 2D view is made visible too.
 //! In the 2D view, the sea can be seen to contain all animals and plants of Arde
-//! that live in or on the sea. It lasts around 60 seconds, or until any regular key is pressed,
+//! that live in or on the sea. It lasts around 60 seconds, or until the escape key is pressed
+//! or the symbol of the Escape button at the bottom-left is clicked,
 //! after which it fades out and the main menu is shown.
+//! As an easter egg, holding Space triggers a flashbang, as in the game.
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/balloon.svg" alt="balloon" height="64">
 
@@ -88,7 +90,8 @@ impl Plugin for OpeningPlugin {
                     .chain()
                     .run_if(in_state(AppState::Opening)),
             )
-            .add_systems(OnExit(AppState::Opening), end_opening);
+            .add_systems(OnExit(AppState::Opening), end_opening)
+            .add_observer(close_on_click);
     }
 }
 
@@ -108,6 +111,19 @@ fn start_opening(
 ) {
     commands.insert_resource(OpeningTime::default());
     commands.remove_resource::<OpeningFade>();
+    // The symbol of the Escape button, at the bottom-left, to close the opening sequence
+    commands.spawn((
+        DespawnOnExit(AppState::Opening),
+        EscapeSymbol,
+        bevy::ui_widgets::Button,
+        ImageNode::new(images.add(crate::key_text::key_image(KeyCode::Escape, 32.0))),
+        Node {
+            position_type: PositionType::Absolute,
+            left: px(16),
+            bottom: px(16),
+            ..default()
+        },
+    ));
     let text = crate::locale::text(*language, "opening-start", &[]);
     crate::tutorial::spawn_text_balloon_in(
         &mut commands,
@@ -187,8 +203,7 @@ fn float_east(time: Res<Time>, mut players: Query<&mut Body, With<Player>>) {
     }
 }
 
-/// The opening sequence stops when any regular key is pressed, i.e. not the F keys,
-/// or after around 60 seconds
+/// The opening sequence stops when the escape key is pressed, or after around 60 seconds
 fn stop_opening(
     mut commands: Commands,
     time: Res<Time>,
@@ -197,42 +212,41 @@ fn stop_opening(
     fade: Option<Res<OpeningFade>>,
 ) {
     opening_time.0 += time.delta_secs();
-    if fade.is_some() {
-        return;
+    if fade.is_none() && (keys.just_pressed(KeyCode::Escape) || opening_time.0 >= OPENING_SECONDS) {
+        start_fade(&mut commands);
     }
-    let f_keys = [
-        KeyCode::F1,
-        KeyCode::F2,
-        KeyCode::F3,
-        KeyCode::F4,
-        KeyCode::F5,
-        KeyCode::F6,
-        KeyCode::F7,
-        KeyCode::F8,
-        KeyCode::F9,
-        KeyCode::F10,
-        KeyCode::F11,
-        KeyCode::F12,
-    ];
-    let key_pressed = keys.get_just_pressed().any(|key| !f_keys.contains(key));
-    if key_pressed || opening_time.0 >= OPENING_SECONDS {
-        commands.insert_resource(OpeningFade(Timer::from_seconds(
-            FADE_SECONDS,
-            TimerMode::Once,
-        )));
-        commands.spawn((
-            DespawnOnExit(AppState::Opening),
-            FadeOverlay,
-            Node {
-                position_type: PositionType::Absolute,
-                width: percent(100),
-                height: percent(100),
-                ..default()
-            },
-            BackgroundColor(Color::BLACK.with_alpha(0.0)),
-            GlobalZIndex(i32::MAX - 1),
-        ));
+}
+
+/// Clicking the symbol of the Escape button closes the opening sequence
+fn close_on_click(
+    activate: On<bevy::ui_widgets::Activate>,
+    mut commands: Commands,
+    symbols: Query<(), With<EscapeSymbol>>,
+    fade: Option<Res<OpeningFade>>,
+) {
+    if symbols.contains(activate.entity) && fade.is_none() {
+        start_fade(&mut commands);
     }
+}
+
+/// The opening sequence starts to fade out
+fn start_fade(commands: &mut Commands) {
+    commands.insert_resource(OpeningFade(Timer::from_seconds(
+        FADE_SECONDS,
+        TimerMode::Once,
+    )));
+    commands.spawn((
+        DespawnOnExit(AppState::Opening),
+        FadeOverlay,
+        Node {
+            position_type: PositionType::Absolute,
+            width: percent(100),
+            height: percent(100),
+            ..default()
+        },
+        BackgroundColor(Color::BLACK.with_alpha(0.0)),
+        GlobalZIndex(i32::MAX - 1),
+    ));
 }
 
 /// The opening sequence fades to black, after which the main menu is shown
