@@ -92,18 +92,15 @@ TILES.extend(
     (name, OUTLINES[name][0], tile_shapes(name))
     for name in ["forward_walker", "horizontal_walker", "upwards_walker", "aggressive_walker"]
 )
-# Quicksand, at the bottom of a lower area: a firm-looking crust, as a sandy line at its top,
-# with small dots of sand under it
-QUICKSAND_TOP = "M0 1 L16 1"
-QUICKSAND_DOTS = "M3 4 L4 4 M9 5 L10 5 M13 3 L14 3"
+# Quicksand, in a 2D world: only its top line is visible, a firm-looking crust,
+# that is not perfectly straight, but has a subtle wobble, due to the nature of quicksand
+QUICKSAND_TOP = "M0 1 Q2 0.6 4 1 Q6 1.4 8 1 Q10 0.6 12 1 Q14 1.4 16 1"
 # Water, in a lower area: a blue wave at its top
 WATER_TOP = "M0 2 Q2 0 4 2 Q6 4 8 2 Q10 0 12 2 Q14 4 16 2"
 # The ground block at the edge of a lower area: in the game, it looks the same as a ground block.
 # The ground from which a plant_enemy comes out: a ground block with a hole in its top
 TILES.extend([
-    ("quicksand", "#c8a050",
-     f'<path class="horizontal" stroke="#e0c080" d="{QUICKSAND_TOP}"/>'
-     f'<path class="horizontal" stroke="#c8a050" d="{QUICKSAND_DOTS}"/>'),
+    ("quicksand", "#c8a050", f'<path class="horizontal" stroke="#e0c080" d="{QUICKSAND_TOP}"/>'),
     ("water", "#1050c0", f'<path class="horizontal" stroke="#4090ff" d="{WATER_TOP}"/>'),
     ("pit_edge", "#7c7c7c", outline("#7c7c7c", BLOCK_HORIZONTAL, BLOCK_VERTICAL, "#ffffff")),
     # Its vertical lines are at its sides, so that the plant does not overlap with them

@@ -353,6 +353,9 @@ pub fn visibility_at(level: &Level, column: i32, row: i32) -> Visibility {
         && ground_edges(level, column, row) == GroundEdges::default()
     {
         Visibility::Hidden
+    } else if tile == Tile::Quicksand && level.tile(column, row - 1) == Tile::Quicksand {
+        // Of quicksand, only the top line is visible
+        Visibility::Hidden
     } else {
         tile_visibility(tile)
     }
