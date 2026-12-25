@@ -24,7 +24,9 @@ pub struct MusicPlugin;
 impl Plugin for MusicPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(OnEnter(AppState::Playing), play_level_song)
-            .add_systems(OnEnter(AppState::Menu), play_menu_song);
+            .add_systems(OnEnter(AppState::Menu), play_menu_song)
+            // The opening sequence plays the theme of the game, which goes on in the menu
+            .add_systems(OnEnter(AppState::Opening), play_menu_song);
     }
 }
 

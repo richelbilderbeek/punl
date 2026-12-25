@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Create the levels of the menu screens: assets/levels/menu.tmx, about.tmx and controls.tmx.
+"""Create the levels of the menu screens: assets/levels/menu.tmx, about.tmx and controls.tmx,
+and the level of the opening sequence: assets/levels/opening.tmx.
 
 Each level is as wide as the screen at the regular zoom: 20 blocks wide.
 It is 20 blocks high, with a ground of two blocks high. The screen is 18.75 blocks high,
@@ -23,7 +24,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from create_levels import (  # noqa: E402
-    EXTRA_LIFE_BLOCK_UP, FORWARD_WALKER, GROUND, HARD_BLOCK, NSANA, PLANT_ENEMY, PLAYER_START,
+    BALAT_SRAR, EXTRA_LIFE_BLOCK_UP, FORWARD_WALKER, GROUND, HARD_BLOCK, MIL_DWILI, NSANA,
+    PLANT_ENEMY, PLAYER_START, WATER,
     POWER_UP_BLOCK_UP, QUESTION_UP, UPWARDS_WALKER, WALK_ENEMY, Level,
     without_bricks_and_hard_blocks,
 )
@@ -78,8 +80,27 @@ def controls():
     return level
 
 
+def opening():
+    """The sea, over which the character flies, hanging on a balloon, carried east by the wind.
+    The sea is six blocks deep, with Balat Srar on its bottom and Mil Dwili floating at its surface"""
+    width, height, surface, bottom = 120, 20, 12, 17
+    level = Level(width, height)
+    for column in range(width):
+        level.set(column, height - 2, GROUND)
+        level.set(column, height - 1, GROUND)
+        for row in range(surface, bottom + 1):
+            level.set(column, row, WATER)
+    for column in [18, 44, 70, 96]:
+        level.set(column, bottom, BALAT_SRAR)
+    for column in [32, 84]:
+        level.set(column, surface, MIL_DWILI)
+    level.set(6, START_ROW - 3, PLAYER_START)
+    return level
+
+
 def main():
-    for name, create in [("menu", menu), ("about", about), ("controls", controls)]:
+    for name, create in [("menu", menu), ("about", about), ("controls", controls),
+                         ("opening", opening)]:
         level = create()
         without_bricks_and_hard_blocks(level)
         with open(f"assets/levels/{name}.tmx", "w") as file:

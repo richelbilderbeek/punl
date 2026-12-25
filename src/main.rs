@@ -21,5 +21,7 @@ fn main() {
                 }),
         )
         .add_plugins(super_ardean_brothers::GamePlugin)
+        // The game starts with the opening sequence
+        .insert_state(super_ardean_brothers::opening::FIRST_STATE)
         .run();
 }

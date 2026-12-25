@@ -30,3 +30,4 @@ action-right = Right
 action-up = Up
 action-down = Down
 action-act = Action
+opening-start = This is the start of the opening sequence

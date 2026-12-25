@@ -91,6 +91,8 @@ fn main() {
         // 'level:4:180' is level 4, around column 180, in the 2D view, with an invincible player
         other if place_of(other).is_some() => AppState::Playing,
         "about" => AppState::About,
+        // The opening sequence, in the Ardean View, or with the 2D view too
+        "opening" | "opening_2d" => AppState::Opening,
         "playing" | "ardean_view" | "walking" | "dying" | "items" | "level_2"
         | "flashbang_fading" | "tutorial" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
@@ -126,6 +128,9 @@ fn main() {
     // The language, such as `SCREENSHOT_LANGUAGE=sv` for Swedish
     if std::env::var("SCREENSHOT_LANGUAGE").as_deref() == Ok("sv") {
         app.insert_resource(super_ardean_brothers::locale::Language::Swedish);
+    }
+    if arguments[1] == "opening_2d" {
+        app.insert_resource(super_ardean_brothers::developer::TwoDView(true));
     }
     if arguments[1] == "tutorial" {
         app.insert_resource(super_ardean_brothers::level_start::TutorialPlaying)

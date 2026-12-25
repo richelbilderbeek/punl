@@ -589,6 +589,7 @@ impl Plugin for GamePlayPlugin {
             .add_systems(OnExit(AppState::Menu), remove_level)
             .add_systems(OnExit(AppState::About), remove_level)
             .add_systems(OnExit(AppState::Options), remove_level)
+            .add_systems(OnExit(AppState::Opening), remove_level)
             .add_systems(
                 Update,
                 (
@@ -656,13 +657,14 @@ impl Plugin for GamePlayPlugin {
 }
 
 /// Load the level, spawn the player, the enemies and the tiles
-/// The screens that show a level: the game, and the menu screens.
+/// The screens that show a level: the game, the menu screens and the opening sequence.
 /// In the menu screens, the character is invisible and flies
-pub const SCENES: [AppState; 4] = [
+pub const SCENES: [AppState; 5] = [
     AppState::Playing,
     AppState::Menu,
     AppState::About,
     AppState::Options,
+    AppState::Opening,
 ];
 
 /// Is a level shown in the current screen?

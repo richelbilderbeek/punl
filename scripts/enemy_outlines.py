@@ -83,8 +83,10 @@ OUTLINES.update({
     "extra_life": ("#20a020", "#60e060", 16, 16,
         "M8 4 Q10 0.5 13 1.5 Q16 3 14.5 7 L8 14.5 L1.5 7 Q0 3 3 1.5 Q6 0.5 8 4 Z",
         False),
-    # A balloon, two blocks high and one block wide, with a rope at the bottom.
-    # It will hold blocks in the air
+    # A balloon, two blocks high and one block wide, with a rope at the bottom,
+    # on which the character hangs in the opening sequence
+    "balloon": ("#b03030", "#ff7070", 16, 32,
+        "M8 1 Q15 1 15 9 Q15 16 9 19 L8.5 31 L7.5 31 L7 19 Q1 16 1 9 Q1 1 8 1 Z", False),
 })
 # The shrine of Dahl Radam, over which Punizla and Vanizla have a long history of conflict:
 # a small temple of three blocks wide and three blocks high, with a pointed roof and two pillars

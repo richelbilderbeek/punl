@@ -37,10 +37,21 @@ impl Plugin for WindPlugin {
             start_wind_streaks,
         )
         .add_systems(
-            Update,
-            fly_wind_streaks.run_if(in_state(crate::app_state::AppState::Playing)),
-        );
+            OnEnter(crate::app_state::AppState::Opening),
+            start_opening_wind_streaks,
+        )
+        .add_systems(Update, fly_wind_streaks.run_if(shows_wind));
     }
+}
+
+/// Is a screen shown in which the wind can blow: the game, or the opening sequence?
+fn shows_wind(state: Option<Res<State<crate::app_state::AppState>>>) -> bool {
+    state.is_some_and(|state| {
+        matches!(
+            state.get(),
+            crate::app_state::AppState::Playing | crate::app_state::AppState::Opening
+        )
+    })
 }
 
 /// The node of a wind streak: a short, thin, faint white horizontal line
@@ -64,6 +75,11 @@ fn start_wind_streaks(
     if wind_of(level.0, tutorial.is_some()) <= 0.0 {
         return;
     }
+    spawn_wind_streaks(&mut commands, crate::app_state::AppState::Playing);
+}
+
+/// Spread the wind streaks over the screen of a state
+fn spawn_wind_streaks(commands: &mut Commands, state: crate::app_state::AppState) {
     for index in 0..WIND_STREAK_COUNT {
         // Spread evenly, yet not in a grid nor in lines: the R2 sequence
         let streak = WindStreak {
@@ -71,12 +87,17 @@ fn start_wind_streaks(
             y: (index as f32 * 0.569_840_3).fract() * 100.0,
         };
         commands.spawn((
-            DespawnOnExit(crate::app_state::AppState::Playing),
+            DespawnOnExit(state),
             streak,
             wind_streak_node(streak),
             BackgroundColor(Color::srgba(1.0, 1.0, 1.0, 0.35)),
         ));
     }
+}
+
+/// The opening sequence takes place in the afternoon, when a wind blows from the west
+fn start_opening_wind_streaks(mut commands: Commands) {
+    spawn_wind_streaks(&mut commands, crate::app_state::AppState::Opening);
 }
 
 /// Wind streaks fly toward the east, and start again at the west

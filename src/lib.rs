@@ -33,6 +33,7 @@ pub mod menu_view;
 pub mod mobs;
 pub mod music;
 pub mod nsana;
+pub mod opening;
 pub mod outline;
 pub mod physics;
 pub mod plant_enemy;
@@ -65,6 +66,7 @@ impl Plugin for GamePlugin {
             .insert_resource(ClearColor(Color::BLACK))
             .add_plugins(rain::RainPlugin)
             .add_plugins(wind::WindPlugin)
+            .add_plugins(opening::OpeningPlugin)
             .add_plugins(houses::HousesPlugin)
             .add_plugins(nsana::NsanaPlugin)
             .add_plugins(tutorial::TutorialPlugin)

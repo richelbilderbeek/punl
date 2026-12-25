@@ -5,6 +5,21 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-25: version 0.28: an opening sequence, a shrine, rain and wind
+
+Changes:
+
+- The game starts with an opening sequence: Yendred hangs on a balloon over the sea, carried east by the afternoon wind. It stops at any key, or after around 60 seconds, then fades out to the main menu
+- The shrine of Dahl Radam, in the center of level 5
+- It rains in levels 3, 4, 6 and 7, and wind from the west blows in level 4
+- Quicksand pits replace the lava pits, flush with the ground, with a wobbly top line
+
+[![The opening sequence, in the Ardean View](screenshots/2026-12-25_release_0_28/opening.png)](screenshots/2026-12-25_release_0_28/opening.png)
+[![The opening sequence, with the 2D view: the sea with its animals and plants](screenshots/2026-12-25_release_0_28/opening_2d.png)](screenshots/2026-12-25_release_0_28/opening_2d.png)
+[![The shrine in level 5](screenshots/2026-12-25_release_0_28/shrine.png)](screenshots/2026-12-25_release_0_28/shrine.png)
+[![Rain and wind in level 4](screenshots/2026-12-25_release_0_28/wind.png)](screenshots/2026-12-25_release_0_28/wind.png)
+[![Quicksand](screenshots/2026-12-25_release_0_28/quicksand.png)](screenshots/2026-12-25_release_0_28/quicksand.png)
+
 ## 2026-12-25: version 0.27: tidy houses, and a safer repo
 
 Changes:

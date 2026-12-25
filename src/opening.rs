@@ -1,0 +1,445 @@
+//! The opening sequence, with which the game starts.
+//!
+//! For now it is a stub: Yendred hangs on a balloon over the sea, in the afternoon,
+//! when a wind blows from the west that takes it eastward. It looks the same as
+//! a regular game screen: only the Ardean View is shown, until the 2D view is made visible too.
+//! In the 2D view, the sea can be seen to contain all animals and plants of Arde
+//! that live in or on the sea. It lasts around 60 seconds, or until any key is pressed,
+//! after which it fades out and the main menu is shown.
+//!
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/balloon.svg" alt="balloon" height="64">
+
+use crate::app_state::AppState;
+use crate::game::{Player, RegularView};
+use crate::physics::Body;
+use bevy::prelude::*;
+
+/// The screen with which the game starts
+pub const FIRST_STATE: AppState = AppState::Opening;
+
+/// The path of the level of the opening sequence: the sea
+pub const OPENING_PATH: &str = "assets/levels/opening.tmx";
+
+/// How long the opening sequence lasts, in seconds, if no key is pressed
+pub const OPENING_SECONDS: f32 = 60.0;
+
+/// How long the opening sequence takes to fade out, in seconds
+pub const FADE_SECONDS: f32 = 1.0;
+
+/// The animals and plants of Arde that live in or on the sea, which are not in the game itself,
+/// as the name of their sprite, and where they are: their column and how deep below the surface
+/// of the sea, in blocks. The Balat Srar and the Mil Dwili are in the level of the opening sequence
+pub const SEA_LIFE: [(&str, f32, f32); 8] = [
+    ("ilma_kabosh", 14.0, 0.0),
+    ("kobor_hoot", 22.0, 2.0),
+    ("ara_hoot", 30.0, 3.5),
+    ("hadmsh_hab", 38.0, 5.0),
+    ("ilma_kabosh", 52.0, 0.0),
+    ("ara_hoot", 64.0, 1.5),
+    ("kobor_hoot", 76.0, 4.0),
+    ("hadmsh_hab", 88.0, 5.0),
+];
+
+/// The opening sequence is fading out, after which the main menu is shown
+#[derive(Resource, Debug)]
+pub struct OpeningFade(pub Timer);
+
+/// How long the opening sequence has been shown
+#[derive(Resource, Debug, Default)]
+pub struct OpeningTime(pub f32);
+
+/// The black overlay that makes the opening sequence fade out
+#[derive(Component)]
+pub struct FadeOverlay;
+
+/// The balloon on which Yendred hangs
+#[derive(Component)]
+pub struct Balloon;
+
+/// An animal or plant of the sea, shown in the 2D view
+#[derive(Component, Debug)]
+pub struct SeaLife(pub &'static str);
+
+pub struct OpeningPlugin;
+
+impl Plugin for OpeningPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(OnEnter(AppState::Opening), start_opening)
+            .add_systems(
+                Update,
+                setup_opening_level
+                    .run_if(in_state(AppState::Opening))
+                    .run_if(not(resource_exists::<crate::game::CurrentLevel>))
+                    .run_if(resource_exists::<crate::assets::GameAssets>),
+            )
+            .add_systems(
+                Update,
+                (
+                    hang_on_balloon,
+                    add_sea_life,
+                    float_east,
+                    stop_opening,
+                    fade_out,
+                )
+                    .chain()
+                    .run_if(in_state(AppState::Opening)),
+            )
+            .add_systems(OnExit(AppState::Opening), end_opening);
+    }
+}
+
+/// The opening sequence shows the sea, over which the character flies, hanging on a balloon
+fn setup_opening_level(mut commands: Commands, assets: Res<crate::assets::GameAssets>) {
+    let level = crate::level::Level::load(OPENING_PATH)
+        .expect("The level of the opening sequence is part of the game");
+    crate::game::spawn_level(&mut commands, &assets, level, AppState::Opening, true);
+}
+
+/// The opening sequence starts: the level of the sea is loaded by `setup_opening_level`.
+/// Yendred says that this is the start of the opening sequence
+fn start_opening(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    language: Res<crate::locale::Language>,
+) {
+    commands.insert_resource(OpeningTime::default());
+    commands.remove_resource::<OpeningFade>();
+    let text = crate::locale::text(*language, "opening-start", &[]);
+    crate::tutorial::spawn_text_balloon_in(
+        &mut commands,
+        &mut images,
+        vec![crate::key_text::Part::Text(text.clone())],
+        &text,
+        AppState::Opening,
+        Node {
+            bottom: percent(crate::tutorial::TEXT_BALLOON_BOTTOM),
+            ..default()
+        },
+    );
+}
+
+fn end_opening(mut commands: Commands) {
+    commands.remove_resource::<OpeningTime>();
+    commands.remove_resource::<OpeningFade>();
+}
+
+/// Yendred is visible, and hangs on a balloon
+fn hang_on_balloon(
+    mut commands: Commands,
+    asset_server: Res<AssetServer>,
+    players: Query<Entity, Added<Player>>,
+) {
+    for player in &players {
+        commands
+            .entity(player)
+            .insert(Visibility::Inherited)
+            .with_children(|player| {
+                player.spawn((
+                    Balloon,
+                    Sprite {
+                        custom_size: Some(Vec2::new(16.0, 32.0)),
+                        ..Sprite::from_image(asset_server.load("sprites/balloon.svg"))
+                    },
+                    // Above the head of Yendred, who holds its rope
+                    Transform::from_xyz(0.0, crate::game::PLAYER_SIZE.y / 2.0 + 14.0, 0.0),
+                ));
+            });
+    }
+}
+
+/// In the 2D view, the animals and plants of the sea are shown
+fn add_sea_life(
+    mut commands: Commands,
+    asset_server: Res<AssetServer>,
+    level: Option<Res<crate::game::CurrentLevel>>,
+    views: Query<Entity, Added<RegularView>>,
+) {
+    let Some(level) = level else {
+        return;
+    };
+    let tile = crate::level::TILE_SIZE;
+    // The surface of the sea: the top of the highest water
+    let surface = level
+        .0
+        .find(crate::level::Tile::Water)
+        .iter()
+        .map(|&(_, row)| row)
+        .min()
+        .map_or(0.0, |row| (level.0.height() - row) as f32 * tile);
+    for view in &views {
+        for (name, column, depth) in SEA_LIFE {
+            let position = Vec2::new(column * tile, surface - depth * tile - tile / 2.0);
+            commands.spawn((
+                ChildOf(view),
+                SeaLife(name),
+                Sprite::from_image(asset_server.load(format!("sprites/{name}.svg"))),
+                Transform::from_translation(position.extend(0.5)),
+            ));
+        }
+    }
+}
+
+/// The wind from the west takes Yendred eastward
+fn float_east(time: Res<Time>, mut players: Query<&mut Body, With<Player>>) {
+    for mut body in &mut players {
+        body.position.x += crate::wind::WIND_SPEED * time.delta_secs();
+    }
+}
+
+/// The opening sequence stops when any key is pressed, apart from the keys of developer mode,
+/// or after around 60 seconds
+fn stop_opening(
+    mut commands: Commands,
+    time: Res<Time>,
+    keys: Res<ButtonInput<KeyCode>>,
+    mut opening_time: ResMut<OpeningTime>,
+    fade: Option<Res<OpeningFade>>,
+) {
+    opening_time.0 += time.delta_secs();
+    if fade.is_some() {
+        return;
+    }
+    let developer_keys = [
+        KeyCode::F1,
+        KeyCode::F2,
+        KeyCode::F3,
+        KeyCode::F4,
+        KeyCode::F5,
+        KeyCode::F6,
+    ];
+    let key_pressed = keys
+        .get_just_pressed()
+        .any(|key| !developer_keys.contains(key));
+    if key_pressed || opening_time.0 >= OPENING_SECONDS {
+        commands.insert_resource(OpeningFade(Timer::from_seconds(
+            FADE_SECONDS,
+            TimerMode::Once,
+        )));
+        commands.spawn((
+            DespawnOnExit(AppState::Opening),
+            FadeOverlay,
+            Node {
+                position_type: PositionType::Absolute,
+                width: percent(100),
+                height: percent(100),
+                ..default()
+            },
+            BackgroundColor(Color::BLACK.with_alpha(0.0)),
+            GlobalZIndex(i32::MAX - 1),
+        ));
+    }
+}
+
+/// The opening sequence fades to black, after which the main menu is shown
+fn fade_out(
+    time: Res<Time>,
+    fade: Option<ResMut<OpeningFade>>,
+    mut overlays: Query<&mut BackgroundColor, With<FadeOverlay>>,
+    mut next_state: ResMut<NextState<AppState>>,
+) {
+    let Some(mut fade) = fade else {
+        return;
+    };
+    fade.0.tick(time.delta());
+    for mut color in &mut overlays {
+        color.0 = Color::BLACK.with_alpha(fade.0.fraction());
+    }
+    if fade.0.is_finished() {
+        next_state.set(AppState::Menu);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_utils::*;
+
+    /// A game that starts with the opening sequence, as the game itself does
+    fn opening_app() -> App {
+        let mut app = test_app();
+        go_to(&mut app, AppState::Opening);
+        app.update();
+        app.update();
+        app
+    }
+
+    fn updates(app: &mut App, seconds: f32) {
+        for _ in 0..(seconds / 0.02).ceil() as usize {
+            app.update();
+        }
+    }
+
+    /// Tests R13.23: The game starts with showing the 'Opening sequence'
+    #[test]
+    fn the_game_starts_with_the_opening_sequence() {
+        assert_eq!(FIRST_STATE, AppState::Opening);
+        let main = std::fs::read_to_string("src/main.rs").unwrap();
+        assert!(main.contains(".insert_state(super_ardean_brothers::opening::FIRST_STATE)"));
+        // A game that starts in the first state shows the opening sequence
+        let mut app = test_app_without_developer_mode();
+        app.insert_state(FIRST_STATE);
+        app.update();
+        assert_eq!(state(&app), AppState::Opening);
+    }
+
+    /// Tests R13.24: The 'Opening sequence' can be stopped directly by pressing any key
+    #[test]
+    fn the_opening_sequence_can_be_stopped_by_pressing_any_key() {
+        for key in [KeyCode::KeyA, KeyCode::Space, KeyCode::Enter] {
+            let mut app = opening_app();
+            press(&mut app, key);
+            assert!(app.world().contains_resource::<OpeningFade>(), "{key:?}");
+        }
+        // The keys of developer mode, such as F1 to show the 2D view, do not stop it
+        let mut app = opening_app();
+        press(&mut app, KeyCode::F1);
+        assert!(!app.world().contains_resource::<OpeningFade>());
+    }
+
+    /// Tests R13.25: When the 'Opening sequence' is stopped, the opening sequence fades out,
+    /// after which the program displays the main menu
+    #[test]
+    fn the_opening_sequence_fades_out_to_the_main_menu() {
+        let mut app = opening_app();
+        press(&mut app, KeyCode::KeyA);
+        updates(&mut app, FADE_SECONDS / 2.0);
+        assert_eq!(state(&app), AppState::Opening);
+        let alpha = app
+            .world_mut()
+            .query_filtered::<&BackgroundColor, With<FadeOverlay>>()
+            .single(app.world())
+            .unwrap()
+            .0
+            .alpha();
+        assert!(alpha > 0.2 && alpha < 0.8, "{alpha}");
+        updates(&mut app, FADE_SECONDS);
+        assert_eq!(state(&app), AppState::Menu);
+        assert_eq!(count::<FadeOverlay>(&mut app), 0);
+    }
+
+    /// Tests R13.26: The 'Opening sequence' is only a stub for now: it plays music
+    /// that fits an opening sequence
+    #[test]
+    fn the_opening_sequence_plays_music() {
+        let mut app = opening_app();
+        let paths: Vec<String> = app
+            .world_mut()
+            .query_filtered::<&AudioPlayer<AudioSource>, With<crate::music::Music>>()
+            .iter(app.world())
+            .filter_map(|player| player.0.path().map(ToString::to_string))
+            .collect();
+        assert_eq!(paths, vec![crate::music::MUSIC_PATH.to_string()]);
+    }
+
+    /// Tests R13.27: The 'Opening sequence' looks the same as a regular game screen:
+    /// it only shows the Ardean View, until the 2D view is made visible too, by a flashbang or F1
+    #[test]
+    fn the_opening_sequence_looks_like_a_game_screen() {
+        let mut app = opening_app();
+        assert_eq!(count::<crate::ardean_view::ArdeanView>(&mut app), 1);
+        let regular_view = |app: &mut App| {
+            *app.world_mut()
+                .query_filtered::<&Visibility, With<RegularView>>()
+                .single(app.world())
+                .unwrap()
+        };
+        assert_eq!(regular_view(&mut app), Visibility::Hidden);
+        // In developer mode, F1 shows the 2D view
+        press(&mut app, KeyCode::F1);
+        app.update();
+        assert_eq!(regular_view(&mut app), Visibility::Inherited);
+    }
+
+    /// Tests R13.28: The 'Opening sequence' starts with Yendred hanging on a balloon over the sea.
+    /// In the 2D view, the sea can be seen to contain all animals and plants of Arde that live
+    /// in or on the sea
+    #[test]
+    fn yendred_hangs_on_a_balloon_over_the_sea() {
+        let mut app = opening_app();
+        // Yendred is visible, with a balloon
+        let visibility = *app
+            .world_mut()
+            .query_filtered::<&Visibility, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        assert_eq!(visibility, Visibility::Inherited);
+        assert_eq!(count::<Balloon>(&mut app), 1);
+        // Over the sea
+        let level = crate::level::Level::load(OPENING_PATH).unwrap();
+        let water = level.find(crate::level::Tile::Water);
+        let (start, start_row) = level.find(crate::level::Tile::PlayerStart)[0];
+        assert!(
+            water
+                .iter()
+                .any(|&(column, row)| column == start && row > start_row)
+        );
+        // All animals and plants of the sea
+        let enemies: Vec<crate::enemies::EnemyKind> = app
+            .world_mut()
+            .query::<&crate::enemies::Enemy>()
+            .iter(app.world())
+            .map(|enemy| enemy.kind)
+            .collect();
+        assert!(enemies.contains(&crate::enemies::EnemyKind::BalatSrar));
+        assert!(enemies.contains(&crate::enemies::EnemyKind::MilDwili));
+        let sea_life: Vec<&str> = app
+            .world_mut()
+            .query::<&SeaLife>()
+            .iter(app.world())
+            .map(|life| life.0)
+            .collect();
+        for name in ["ilma_kabosh", "kobor_hoot", "ara_hoot", "hadmsh_hab"] {
+            assert!(sea_life.contains(&name), "{name}");
+        }
+    }
+
+    /// Tests R13.29: In the 'Opening sequence', Yendred says 'This is the start of the opening sequence'
+    #[test]
+    fn yendred_says_this_is_the_start_of_the_opening_sequence() {
+        let mut app = opening_app();
+        let text = app
+            .world_mut()
+            .query::<&crate::tutorial::TextBalloon>()
+            .single(app.world())
+            .unwrap()
+            .0
+            .clone();
+        assert_eq!(text, "This is the start of the opening sequence");
+    }
+
+    /// Tests R13.30: The 'Opening sequence' takes place in the afternoon, when a wind blows
+    /// from the west, as in the journey, taking the character floating eastward.
+    /// The blowing wind is shown in the same way as in the regular game
+    #[test]
+    fn the_wind_takes_yendred_eastward() {
+        let mut app = opening_app();
+        let x = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&Body, With<Player>>()
+                .single(app.world())
+                .unwrap()
+                .position
+                .x
+        };
+        let before = x(&mut app);
+        updates(&mut app, 1.0);
+        assert!(x(&mut app) > before + crate::wind::WIND_SPEED * 0.9);
+        assert_eq!(
+            count::<crate::wind::WindStreak>(&mut app),
+            crate::wind::WIND_STREAK_COUNT
+        );
+    }
+
+    /// Tests R13.31: The 'Opening sequence' lasts around 60 seconds. After that, it fades out,
+    /// in the same way as when a key is pressed
+    #[test]
+    fn the_opening_sequence_lasts_around_60_seconds() {
+        let mut app = opening_app();
+        updates(&mut app, OPENING_SECONDS - 1.0);
+        assert!(!app.world().contains_resource::<OpeningFade>());
+        updates(&mut app, 1.5);
+        assert!(app.world().contains_resource::<OpeningFade>());
+        updates(&mut app, FADE_SECONDS + 0.1);
+        assert_eq!(state(&app), AppState::Menu);
+    }
+}

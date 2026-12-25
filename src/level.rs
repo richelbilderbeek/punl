@@ -421,7 +421,7 @@ pub fn level_path(number: usize) -> String {
 pub const TUTORIAL_PATH: &str = "assets/levels/tutorial.tmx";
 
 /// The levels that are part of the game, by their path: in a web browser there are no files
-const EMBEDDED_LEVELS: [(&str, &str); 13] = [
+const EMBEDDED_LEVELS: [(&str, &str); 14] = [
     (
         "assets/levels/level_1.tmx",
         include_str!("../assets/levels/level_1.tmx"),
@@ -473,6 +473,10 @@ const EMBEDDED_LEVELS: [(&str, &str); 13] = [
     (
         "assets/levels/tutorial.tmx",
         include_str!("../assets/levels/tutorial.tmx"),
+    ),
+    (
+        "assets/levels/opening.tmx",
+        include_str!("../assets/levels/opening.tmx"),
     ),
 ];
 

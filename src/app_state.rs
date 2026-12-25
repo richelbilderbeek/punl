@@ -16,6 +16,8 @@ pub enum AppState {
     About,
     /// The 'Options' screen, to set the keys
     Options,
+    /// The opening sequence, with which the game starts, see `crate::opening`
+    Opening,
 }
 
 /// Go back to the main menu when Escape or Enter is pressed.

@@ -30,3 +30,4 @@ action-right = Höger
 action-up = Upp
 action-down = Ner
 action-act = Handling
+opening-start = Det här är början på öppningsscenen
