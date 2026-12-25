@@ -64,17 +64,17 @@ pub const SEA_LIFE: [(&str, f32, f32); 8] = [
     ("hadmsh_hab", 88.0, 5.0),
 ];
 
-/// The size of an animal or plant of the sea, if it has a size of its own:
+/// The size of an animal or plant of the sea:
 /// a Kobor Hoot and an Ara Hoot are 0.25 by 0.25 blocks, a Hadmsh Hab is one block,
 /// an Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high
 #[must_use]
-pub fn sea_life_size(name: &str) -> Option<Vec2> {
+pub fn sea_life_size(name: &str) -> Vec2 {
     let tile = crate::level::TILE_SIZE;
     match name {
-        "kobor_hoot" | "ara_hoot" => Some(Vec2::splat(0.25 * tile)),
-        "hadmsh_hab" => Some(Vec2::splat(tile)),
-        "ilma_kabosh" => Some(Vec2::new(0.5 * tile, 0.25 * tile)),
-        _ => None,
+        "kobor_hoot" | "ara_hoot" => Vec2::splat(0.25 * tile),
+        "ilma_kabosh" => Vec2::new(0.5 * tile, 0.25 * tile),
+        // A Hadmsh Hab
+        _ => Vec2::splat(tile),
     }
 }
 
@@ -250,13 +250,13 @@ fn add_sea_life(
     for view in &views {
         for (name, column, depth) in SEA_LIFE {
             // Its top is at its depth below the surface
-            let height = sea_life_size(name).map_or(tile, |size| size.y);
+            let height = sea_life_size(name).y;
             let position = Vec2::new(column * tile, surface - depth * tile - height / 2.0);
             commands.spawn((
                 ChildOf(view),
                 SeaLife(name),
                 Sprite {
-                    custom_size: sea_life_size(name),
+                    custom_size: Some(sea_life_size(name)),
                     ..Sprite::from_image(asset_server.load(format!("sprites/{name}.svg")))
                 },
                 Transform::from_translation(position.extend(0.5)),
