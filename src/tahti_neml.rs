@@ -354,7 +354,7 @@ mod tests {
                 assert!(tahti_nemls.len() < 3, "level {number}");
             }
         }
-        assert!(in_cities > elsewhere / 2, "{in_cities} {elsewhere}");
+        assert!(in_cities > elsewhere, "{in_cities} {elsewhere}");
         for city in cities {
             let level = Level::load(level_path(city)).unwrap();
             assert!(level.find(Tile::TahtiNeml).len() >= 3, "level {city}");

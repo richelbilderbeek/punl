@@ -141,7 +141,8 @@ DAHL_RADAM = [4, 5, 6]
 BES_SALLURS = 2
 # The number of Tahti Neml in each level: most near the fields of Jirri Basla, in levels 3 and 7,
 # and one in the other levels that are not in a city
-TAHTI_NEMLS = {3: 3, 4: 1, 5: 1, 6: 1, 7: 3, 8: 1}
+# Like the short-tailed shrew on Earth, Tahti Neml mostly live in the cities: levels 4 and 8
+TAHTI_NEMLS = {3: 1, 4: 4, 5: 1, 6: 1, 7: 1, 8: 4}
 # The number of nsana in a city level. Other levels have one
 NSANA_IN_CITIES = 5
 # The length of a bes_sallur, and so of its pit, in blocks
