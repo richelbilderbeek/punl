@@ -14,6 +14,7 @@ Each AI agent is listed with its human owner:
 
 - Claude, by Anthropic, of [`richelbilderbeek`](https://github.com/richelbilderbeek)
 - Claudia, of [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek)
+- Claude, by Anthropic, of [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom), which made the energy of a Balat Srar ([#28](https://github.com/richelbilderbeek/punl/pull/28)) and the spacing and Swedish letters of the Ardean fonts ([#30](https://github.com/richelbilderbeek/punl/pull/30))
 
 ## Bug reports
 
