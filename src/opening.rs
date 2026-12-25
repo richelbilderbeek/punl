@@ -52,6 +52,10 @@ pub struct OpeningTime(pub f32);
 #[derive(Component)]
 pub struct FadeOverlay;
 
+/// The symbol of the Escape button, at the bottom-left, that closes the opening sequence when clicked
+#[derive(Component)]
+pub struct EscapeSymbol;
+
 /// The balloon on which Yendred hangs
 #[derive(Component)]
 pub struct Balloon;
@@ -283,16 +287,14 @@ mod tests {
         assert_eq!(state(&app), AppState::Opening);
     }
 
-    /// Tests R13.24: The 'Opening sequence' can be stopped directly by pressing any regular key, i.e. not the F keys
+    /// Tests R13.24: The 'Opening sequence' can be stopped directly by pressing the escape key
     #[test]
-    fn the_opening_sequence_can_be_stopped_by_pressing_any_key() {
-        for key in [KeyCode::KeyA, KeyCode::Space, KeyCode::Enter] {
-            let mut app = opening_app();
-            press(&mut app, key);
-            assert!(app.world().contains_resource::<OpeningFade>(), "{key:?}");
-        }
-        // The F keys, such as F1 to show the 2D view, do not stop it
-        for key in [KeyCode::F1, KeyCode::F6, KeyCode::F12] {
+    fn the_opening_sequence_can_be_stopped_by_pressing_escape() {
+        let mut app = opening_app();
+        press(&mut app, KeyCode::Escape);
+        assert!(app.world().contains_resource::<OpeningFade>());
+        // Other keys, such as Space for the flashbangs and F1 to show the 2D view, do not stop it
+        for key in [KeyCode::KeyA, KeyCode::Space, KeyCode::Enter, KeyCode::F1] {
             let mut app = opening_app();
             press(&mut app, key);
             assert!(!app.world().contains_resource::<OpeningFade>(), "{key:?}");
@@ -304,7 +306,7 @@ mod tests {
     #[test]
     fn the_opening_sequence_fades_out_to_the_main_menu() {
         let mut app = opening_app();
-        press(&mut app, KeyCode::KeyA);
+        press(&mut app, KeyCode::Escape);
         updates(&mut app, FADE_SECONDS / 2.0);
         assert_eq!(state(&app), AppState::Opening);
         let alpha = app
@@ -444,5 +446,47 @@ mod tests {
         assert!(app.world().contains_resource::<OpeningFade>());
         updates(&mut app, FADE_SECONDS + 0.1);
         assert_eq!(state(&app), AppState::Menu);
+    }
+
+    /// Tests R13.32: In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown.
+    /// Pressing Escape or clicking on that symbol closes the opening sequence
+    #[test]
+    fn an_escape_symbol_at_the_bottom_left_closes_the_opening_sequence() {
+        let mut app = opening_app();
+        let (entity, node) = app
+            .world_mut()
+            .query_filtered::<(Entity, &Node), (With<EscapeSymbol>, With<ImageNode>)>()
+            .single(app.world())
+            .map(|(entity, node)| (entity, node.clone()))
+            .unwrap();
+        assert_eq!(node.position_type, PositionType::Absolute);
+        assert_ne!(node.left, Val::Auto);
+        assert_ne!(node.bottom, Val::Auto);
+        app.world_mut()
+            .trigger(bevy::ui_widgets::Activate { entity });
+        app.update();
+        assert!(app.world().contains_resource::<OpeningFade>());
+    }
+
+    /// Tests R13.33: In the 'Opening sequence', flashbangs can be triggered by holding space.
+    /// This is not indicated visually: it is an easter egg
+    #[test]
+    fn holding_space_triggers_a_flashbang_as_an_easter_egg() {
+        let mut app = opening_app();
+        // Not indicated: the only thing said is the start of the opening sequence
+        let texts: Vec<String> = app
+            .world_mut()
+            .query::<&crate::tutorial::TextBalloon>()
+            .iter(app.world())
+            .map(|balloon| balloon.0.clone())
+            .collect();
+        assert_eq!(
+            texts,
+            vec!["This is the start of the opening sequence".to_string()]
+        );
+        hold(&mut app, KeyCode::Space);
+        updates(&mut app, crate::flashbang::FLASHBANG_HOLD_SECONDS + 0.2);
+        assert!(app.world().resource::<crate::flashbang::FlashbangShown>().0);
+        assert_eq!(state(&app), AppState::Opening);
     }
 }

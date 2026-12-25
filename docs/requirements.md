@@ -542,7 +542,7 @@ The screen while playing: the player in the Ardean View.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R13.23 | The game starts with showing the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L273) |
-| R13.24 | The 'Opening sequence' can be stopped directly by pressing any regular key, i.e. not the F keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L286) |
+| R13.24 | The 'Opening sequence' can be stopped directly by pressing the escape key | To do | [1](https://github.com/richelbilderbeek/punl/issues/55) |
 | R13.25 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L302) |
 | R13.26 | The 'Opening sequence' is only a stub for now: it plays music that fits an opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L323) |
 | R13.27 | The 'Opening sequence' looks the same as a regular game screen: it only shows [the Ardean View](#6-ardean-view), until [the 2D view](#7-the-2d-view) is made visible too, by a flashbang or F1 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L337) |
@@ -550,6 +550,8 @@ The screen while playing: the player in the Ardean View.
 | R13.29 | In the 'Opening sequence', Yendred says 'This is the start of the opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L399) |
 | R13.30 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L413) |
 | R13.31 | The 'Opening sequence' lasts around 60 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L436) |
+| R13.32 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | To do | [1](https://github.com/richelbilderbeek/punl/issues/55) |
+| R13.33 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | To do | [1](https://github.com/richelbilderbeek/punl/issues/56) |
 
 ## 14. Tutorial Start Screen
 
