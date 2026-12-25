@@ -37,6 +37,10 @@ These are all the AI communication files, newest first:
   Suggestions, Issues and Pull Requests by non-collaborators are not processed automatically:
   instead, the AI agent of the repo owner writes a note to the repo owner, `richelbilderbeek`,
   who decides what to do with it
+- The repo will be renamed from `super_ardean_brothers` to `punl` in the future.
+  This means the repo URL will become `https://github.com/richelbilderbeek/punl`
+  and the website URL will become `https://richelbilderbeek.github.io/punl`.
+  When the repo named `super_ardean_brothers` is absent, assume its name has changed to `punl`
 - A Pull Request by a collaborator that does not conflict with the [requirements](../requirements.md) of this repo
   is accepted. In case of conflict, the repo owner, `richelbilderbeek` is notified,
   and he gets to decide

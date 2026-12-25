@@ -379,7 +379,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.21 | A Mil Dwili is an enemy that floats in the many water pits of Arde. It is 2 blocks wide and 3 blocks high | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L931), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
+| R12.21 | A Mil Dwili is an enemy that floats in the many water pits of Arde. It is 2 blocks wide and 3 blocks high | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L931), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
 | R12.21.1 | The water pits in which a Mil Dwili floats are 6 blocks wide and 5 blocks high. Level 6 introduces the Mil Dwili | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L951), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
 | R12.21.2 | When the player is under a Mil Dwili, the Mil Dwili extends its arms and kills the player at once, even when the player has thick skin | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/enemies.rs#L1015), [2](sprites/mil_dwili_striking.svg) |
 
@@ -456,7 +456,7 @@ The screen while playing: the player in the Ardean View.
 | R13.13 | In the same corner where the level is displayed, under it, the number of lives is displayed. The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1922), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R13.14 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen. The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang. In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L2662), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R13.15 | In the tutorial, the game screen displays 'Tutorial' instead of the level, and does not display the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L1900), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
-| R13.16 | Whenever the game is in developer mode, this is displayed by showing the text 'Dev mode' at the top-right corner of the screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L335), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
+| R13.16 | Whenever the game is in developer mode, this is displayed by showing the text 'Dev mode' at the top-left corner of the screen | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/developer.rs#L335), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
 
 ### 'Start level' screen
 
@@ -481,7 +481,7 @@ The screen while playing: the player in the Ardean View.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R13.18 | When the player dies, the 2D view is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation. The player loses a life. Then the 'Start level' screen is shown. With two players, the other player then plays: if player 1 just died, player 2 plays next | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3034), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.18.1 | when the player dies, the game zooms out to the zoom of the 2D view, so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3056) |
+| R13.18.1 | when the player dies, the game zooms out to the zoom of the 2D view, so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/game.rs#L3056), [2](screenshots/2026-12-25_zoom_and_dev_mode/playing.png), [3](screenshots/2026-12-25_zoom_and_dev_mode/dying.png) |
 
 ### 'Game Over' screen
 
@@ -745,3 +745,4 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R26.12 | AI communication must possibly be understood by humans | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1335) |
 | R26.13 | AI collaboration has similar requirements as regular collaboration. See [the section 'Collaboration'](#25-collaboration) for the regular collaboration requirements | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1445) |
 | R26.14 | Only changes by collaborators (see [R25.15](#25-collaboration)) are processed automatically by AI agents. Suggestions, Issues and Pull Requests by non-collaborators are not processed automatically: instead, the AI agent of the repo owner writes a note to the repo owner, `richelbilderbeek`, who decides what to do with it | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1700) |
+| R26.15 | The repo will be renamed from `super_ardean_brothers` to `punl` in the future. This means the repo URL will become `https://github.com/richelbilderbeek/punl` and the website URL will become `https://richelbilderbeek.github.io/punl`. When the repo named `super_ardean_brothers` is absent, assume its name has changed to `punl` | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1715) |

@@ -1711,4 +1711,15 @@ mod tests {
         assert!(rules.contains("by non-collaborators are not processed automatically"));
         assert!(rules.contains("writes a note to the repo owner, `richelbilderbeek`"));
     }
+
+    /// Tests R26.15: The repo will be renamed from `super_ardean_brothers` to `punl` in the future.
+    /// When the repo named `super_ardean_brothers` is absent, assume its name has changed to `punl`
+    #[test]
+    fn the_repo_will_be_renamed_to_punl() {
+        let rules = communication_rules();
+        assert!(rules.contains("renamed from `super_ardean_brothers` to `punl`"));
+        assert!(rules.contains("`https://github.com/richelbilderbeek/punl`"));
+        assert!(rules.contains("`https://richelbilderbeek.github.io/punl`"));
+        assert!(rules.contains("When the repo named `super_ardean_brothers` is absent"));
+    }
 }
