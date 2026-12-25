@@ -401,8 +401,6 @@ Table 1: which enemies are introduced at which level
 
 ### Zar Hyet
 
-[![zar_hyet](sprites/zar_hyet.svg){ width="48" }](sprites/zar_hyet.svg)
-
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R12.23 | A Zar Hyet is a neutral mob with the size of a roundworm: about 0.2 blocks wide and 0.01 blocks high | To do | [1](https://github.com/richelbilderbeek/punl/issues/42) |
