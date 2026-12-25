@@ -243,12 +243,26 @@ mod tests {
     }
 
     /// Tests R12.20: A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
-    /// Players and enemies bounce off it
+    /// Players and enemies walk over it
     #[test]
-    fn players_and_enemies_bounce_off_a_jirri_basla() {
-        bounce_off(Tile::JirriBasla);
+    fn players_and_enemies_walk_over_a_jirri_basla() {
         let mut app = play_with(Tile::JirriBasla);
-        assert_eq!(mob(&mut app).size, Vec2::new(3.0 * TILE_SIZE, TILE_SIZE));
+        app.update();
+        let crop = mob(&mut app);
+        assert_eq!(crop.size, Vec2::new(3.0 * TILE_SIZE, TILE_SIZE));
+        // The player walks from the left of the crop to the right of it
+        let y = player_body(&mut app).position.y;
+        set_player(&mut app, Vec2::new(4.0 * TILE_SIZE, y), Vec2::ZERO);
+        hold(&mut app, KeyCode::ArrowRight);
+        let mut over = false;
+        for _ in 0..600 {
+            app.update();
+            over |= player_body(&mut app).overlaps(&mob(&mut app));
+        }
+        assert!(over);
+        assert!(player_body(&mut app).position.x > crop.position.x + crop.size.x);
+        assert_eq!(mob(&mut app).position, crop.position);
+        assert!(!crate::game::tests_support::died(&app));
     }
 
     /// Tests R12.20.1: Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7,
