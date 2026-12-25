@@ -134,7 +134,7 @@ python3 scripts/create_font_image.py
 To protect the repo against collaborators with bad intent, or a hijacked account
 (requirement R26.17), the repo owner uses these settings,
 with the [GitHub CLI](https://cli.github.com/),
-or at [the settings of the repo](https://github.com/richelbilderbeek/punl/settings).
+or at the settings of the repo, at `https://github.com/richelbilderbeek/punl/settings`.
 
 The history of `main` cannot be rewritten, and `main` cannot be deleted:
 
