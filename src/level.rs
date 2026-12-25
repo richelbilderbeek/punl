@@ -94,11 +94,13 @@ pub enum Tile {
     Shrine,
     /// Where a Zar Hyet, a tiny worm, walks the ground
     ZarHyet,
+    /// Where a Ra Nifid, a neutral mob, stands, at its bottom
+    RaNifid,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 43] = [
+    pub const ALL: [Tile; 44] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -142,6 +144,7 @@ impl Tile {
         Tile::KeyBlockUp,
         Tile::Shrine,
         Tile::ZarHyet,
+        Tile::RaNifid,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -238,6 +241,7 @@ impl Tile {
             Tile::KeyBlockUp => "key_block_up",
             Tile::Shrine => "shrine",
             Tile::ZarHyet => "zar_hyet",
+            Tile::RaNifid => "ra_nifid",
         }
     }
 }

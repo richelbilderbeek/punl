@@ -388,6 +388,7 @@ Table 1: which enemies are introduced at which level
 |----|-------------|--------|-------|
 | R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide. Players and enemies walk over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L262), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
 | R12.20.1 | Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7, in a crop field of 9 that are all on the same height. The other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L315), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R12.20.2 | Similar to most sprites, a player or enemy sprite never overlaps with a Jirri Basla sprite | To do | [1](https://github.com/richelbilderbeek/punl/issues/63) |
 
 ### Mil Dwili
 
@@ -433,23 +434,35 @@ There are no requirements for this organism yet.
 
 [![kobor_hoot](sprites/kobor_hoot.svg){ width="24" }](sprites/kobor_hoot.svg)
 
-There are no requirements for this organism yet.
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R12.24 | A Kobor Hoot is 0.25 x 0.25 blocks big | To do | [1](https://github.com/richelbilderbeek/punl/issues/62) |
 
 ### Ara Hoot
 
 [![ara_hoot](sprites/ara_hoot.svg){ width="24" }](sprites/ara_hoot.svg)
 
-There are no requirements for this organism yet.
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R12.25 | An Ara Hoot is 0.25 x 0.25 blocks big | To do | [1](https://github.com/richelbilderbeek/punl/issues/62) |
 
 ### Ra Nifid
 
-There are no requirements for this organism yet.
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R12.26 | A Ra Nifid is a neutral mob that does not harm the player | To do | [1](https://github.com/richelbilderbeek/punl/issues/62) |
+| R12.26.1 | Ra Nifid are present in the levels outside of the cities | To do | [1](https://github.com/richelbilderbeek/punl/issues/62) |
+| R12.26.2 | A Ra Nifid is 2 blocks high and 1 block wide | To do | [1](https://github.com/richelbilderbeek/punl/issues/62) |
 
 ### Hadmsh Hab
 
 [![hadmsh_hab](sprites/hadmsh_hab.svg){ width="24" }](sprites/hadmsh_hab.svg)
 
-There are no requirements for this organism yet.
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R12.27 | A Hadmsh Hab is a neutral mob in the sea | To do | [1](https://github.com/richelbilderbeek/punl/issues/64) |
+| R12.27.1 | A Hadmsh Hab is a mob shown in the 'Opening sequence', as there the main character floats over the sea | To do | [1](https://github.com/richelbilderbeek/punl/issues/64) |
+| R12.27.2 | A Hadmsh Hab is 1 block wide and 1 block high | To do | [1](https://github.com/richelbilderbeek/punl/issues/64) |
 
 ## 13. Screens
 

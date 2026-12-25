@@ -348,7 +348,7 @@ mod tests {
                 Place::Mobs(crate::mobs::MobKind::JirriBasla) => {
                     "Passing the Jirri Basla".to_string()
                 }
-                Place::Mobs(crate::mobs::MobKind::Shrine) => "Passing the shrine".to_string(),
+                Place::Mobs(_) => "Passing the shrine".to_string(),
                 Place::End => "Near the end".to_string(),
             };
             if number == 1 {

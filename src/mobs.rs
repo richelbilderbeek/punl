@@ -18,6 +18,8 @@ pub enum MobKind {
     JirriBasla,
     /// The shrine of Dahl Radam: not a creature, but it stands still in the same way
     Shrine,
+    /// A neutral mob that does not harm the player, found outside of the cities
+    RaNifid,
 }
 
 impl MobKind {
@@ -28,6 +30,7 @@ impl MobKind {
             MobKind::BarPrala => Tile::BarPrala,
             MobKind::JirriBasla => Tile::JirriBasla,
             MobKind::Shrine => Tile::Shrine,
+            MobKind::RaNifid => Tile::RaNifid,
         }
     }
 
@@ -38,6 +41,7 @@ impl MobKind {
             MobKind::BarPrala => Vec2::splat(TILE_SIZE),
             MobKind::JirriBasla => Vec2::new(3.0 * TILE_SIZE, TILE_SIZE),
             MobKind::Shrine => Vec2::splat(3.0 * TILE_SIZE),
+            MobKind::RaNifid => Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE),
         }
     }
 
@@ -48,11 +52,17 @@ impl MobKind {
             MobKind::BarPrala => include_str!("../assets/sprites/bar_prala.svg"),
             MobKind::JirriBasla => include_str!("../assets/sprites/jirri_basla.svg"),
             MobKind::Shrine => include_str!("../assets/sprites/shrine.svg"),
+            MobKind::RaNifid => include_str!("../assets/sprites/ra_nifid.svg"),
         }
     }
 
     /// All kinds of stationary neutral mobs
-    pub const ALL: [MobKind; 3] = [MobKind::BarPrala, MobKind::JirriBasla, MobKind::Shrine];
+    pub const ALL: [MobKind; 4] = [
+        MobKind::BarPrala,
+        MobKind::JirriBasla,
+        MobKind::Shrine,
+        MobKind::RaNifid,
+    ];
 }
 
 /// A stationary neutral mob
@@ -78,6 +88,7 @@ pub fn spawn_mobs(
                 MobKind::BarPrala => assets.bar_prala.clone(),
                 MobKind::JirriBasla => assets.jirri_basla.clone(),
                 MobKind::Shrine => assets.shrine.clone(),
+                MobKind::RaNifid => assets.ra_nifid.clone(),
             };
             commands.spawn((
                 DespawnOnExit(state),
@@ -219,6 +230,29 @@ mod tests {
     #[test]
     fn players_and_enemies_cannot_walk_through_the_shrine() {
         bounce_off(Tile::Shrine);
+    }
+
+    /// Tests R12.26: A Ra Nifid is a neutral mob that does not harm the player
+    #[test]
+    fn a_ra_nifid_does_not_harm_the_player() {
+        bounce_off(Tile::RaNifid);
+    }
+
+    /// Tests R12.26.1: Ra Nifid are present in the levels outside of the cities
+    #[test]
+    fn ra_nifid_are_in_the_levels_outside_of_the_cities() {
+        for number in 1..=LEVEL_COUNT {
+            let city = number == 4 || number == 8;
+            assert_eq!(count_in(number, Tile::RaNifid) > 0, !city, "level {number}");
+        }
+    }
+
+    /// Tests R12.26.2: A Ra Nifid is 2 blocks high and 1 block wide
+    #[test]
+    fn a_ra_nifid_is_2_blocks_high_and_1_block_wide() {
+        let mut app = play_with(Tile::RaNifid);
+        app.update();
+        assert_eq!(mob(&mut app).size, Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE));
     }
 
     /// A floating or bouncing enemy that bumps into a mob bounces back

@@ -49,7 +49,8 @@ MIL_DWILI, TAHTI_NEML = 38, 39
 KEY_BLOCK_UP = 40
 SHRINE = 41
 ZAR_HYET = 42
-TILE_COUNT = 42
+RA_NIFID = 43
+TILE_COUNT = 43
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -453,6 +454,10 @@ JIRRI_BASLA_FIELD = 40
 ZAR_HYETS = {3: 6, 4: 1, 6: 1, 7: 6}
 
 
+# The Ra Nifid, a neutral mob of one block wide and two blocks high, lives outside of the cities
+RA_NIFID_LEVELS = [1, 2, 3, 5, 6, 7, 9]
+
+
 # The level of Dahl Radam, in the center of which is its shrine
 SHRINE_LEVEL, SHRINE_WIDTH = 5, 3
 
@@ -466,6 +471,13 @@ def add_neutral_mobs(level, number, places, take, tops, rng):
         column = min(places(SHRINE_WIDTH, 1), key=lambda column: abs(column - center))
         level.set(column, tops[column] - 1, SHRINE)
         take(column - 2, column + SHRINE_WIDTH + 1)
+    if number in RA_NIFID_LEVELS:
+        # Not chosen at random, so that the rest of the level stays the same
+        candidates = [column for column in places(1, 2) if 20 < column < FINISH_COLUMN - 10]
+        assert candidates, f"No room for a Ra Nifid in level {number}"
+        column = candidates[len(candidates) // 3]
+        level.set(column, tops[column] - 1, RA_NIFID)
+        take(column - 2, column + 2)
     if number in BAR_PRALA_LEVELS:
         for _ in range(BAR_PRALAS):
             candidates = [column for column in places(1, 2) if 20 < column < FINISH_COLUMN - 10]

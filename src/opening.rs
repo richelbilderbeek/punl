@@ -571,4 +571,87 @@ mod tests {
         assert!(app.world().resource::<crate::flashbang::FlashbangShown>().0);
         assert_eq!(state(&app), AppState::Opening);
     }
+
+    /// The size of the sprites of a kind of sea life
+    fn sea_life_sizes(app: &mut App, name: &str) -> Vec<Option<Vec2>> {
+        app.world_mut()
+            .query::<(&SeaLife, &Sprite)>()
+            .iter(app.world())
+            .filter(|(life, _)| life.0 == name)
+            .map(|(_, sprite)| sprite.custom_size)
+            .collect()
+    }
+
+    /// Tests R12.24: A Kobor Hoot is 0.25 x 0.25 blocks big
+    #[test]
+    fn a_kobor_hoot_is_a_quarter_block_big() {
+        let mut app = opening_app();
+        let sizes = sea_life_sizes(&mut app, "kobor_hoot");
+        assert_ne!(sizes.len(), 0);
+        let size = Some(Vec2::splat(0.25 * crate::level::TILE_SIZE));
+        assert!(sizes.iter().all(|&s| s == size));
+    }
+
+    /// Tests R12.25: An Ara Hoot is 0.25 x 0.25 blocks big
+    #[test]
+    fn an_ara_hoot_is_a_quarter_block_big() {
+        let mut app = opening_app();
+        let sizes = sea_life_sizes(&mut app, "ara_hoot");
+        assert_ne!(sizes.len(), 0);
+        let size = Some(Vec2::splat(0.25 * crate::level::TILE_SIZE));
+        assert!(sizes.iter().all(|&s| s == size));
+    }
+
+    /// Tests R12.27: A Hadmsh Hab is a neutral mob in the sea
+    #[test]
+    fn a_hadmsh_hab_is_a_neutral_mob_in_the_sea() {
+        let mut app = opening_app();
+        let level = crate::level::Level::load(OPENING_PATH).unwrap();
+        let tile = crate::level::TILE_SIZE;
+        let rows: Vec<usize> = level
+            .find(crate::level::Tile::Water)
+            .iter()
+            .map(|&(_, row)| row)
+            .collect();
+        let top = (level.height() - rows.iter().min().unwrap()) as f32 * tile;
+        let bottom = (level.height() - rows.iter().max().unwrap() - 1) as f32 * tile;
+        let positions: Vec<Vec2> = app
+            .world_mut()
+            .query::<(&SeaLife, &Transform)>()
+            .iter(app.world())
+            .filter(|(life, _)| life.0 == "hadmsh_hab")
+            .map(|(_, transform)| transform.translation.truncate())
+            .collect();
+        assert_ne!(positions.len(), 0);
+        for position in positions {
+            assert!(position.y < top && position.y > bottom, "{position}");
+        }
+        // Neutral: it has no body to collide with
+        let bodies = app
+            .world_mut()
+            .query_filtered::<&SeaLife, With<Body>>()
+            .iter(app.world())
+            .count();
+        assert_eq!(bodies, 0);
+    }
+
+    /// Tests R12.27.1: A Hadmsh Hab is a mob shown in the 'Opening sequence',
+    /// as there the main character floats over the sea
+    #[test]
+    fn a_hadmsh_hab_is_shown_in_the_opening_sequence() {
+        let mut app = opening_app();
+        assert_ne!(sea_life_sizes(&mut app, "hadmsh_hab").len(), 0);
+    }
+
+    /// Tests R12.27.2: A Hadmsh Hab is 1 block wide and 1 block high
+    #[test]
+    fn a_hadmsh_hab_is_one_block_big() {
+        let mut app = opening_app();
+        let size = Some(Vec2::splat(crate::level::TILE_SIZE));
+        assert!(
+            sea_life_sizes(&mut app, "hadmsh_hab")
+                .iter()
+                .all(|&s| s == size)
+        );
+    }
 }
