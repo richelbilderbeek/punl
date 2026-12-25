@@ -333,9 +333,9 @@ mod tests {
     }
 
     /// Tests R13.16: Whenever the game is in developer mode, this is displayed by showing the text
-    /// 'Dev mode' at the top-right corner of the screen
+    /// 'Dev mode' at the top-left corner of the screen
     #[test]
-    fn developer_mode_shows_dev_mode_at_the_top_right() {
+    fn developer_mode_shows_dev_mode_at_the_top_left() {
         let mut app = test_app_without_developer_mode();
         assert_eq!(developer_text_visibility(&mut app), Visibility::Hidden);
         type_text(&mut app, "iloverichel");
@@ -347,9 +347,9 @@ mod tests {
             .map(|(text, node)| (text.0.clone(), node.clone()))
             .unwrap();
         assert_eq!(text, "Dev mode");
-        assert_eq!(node.left, Val::Auto);
-        assert_ne!(node.right, Val::Auto);
-        // Above the level, that is at the top-right too
+        assert_ne!(node.left, Val::Auto);
+        assert_eq!(node.right, Val::Auto);
+        // Above the level, that is at the top-left too
         assert!(
             matches!(node.top, Val::Px(top) if top + DEVELOPER_TEXT_SIZE <= crate::game::HUD_TOP)
         );
