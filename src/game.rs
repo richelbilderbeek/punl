@@ -409,11 +409,9 @@ fn spawn_hud(
     language: Res<crate::locale::Language>,
 ) {
     spawn_control_keys(&mut commands, &mut images, &bindings, AppState::Playing);
-    // In the tutorial, a player has infinite lives: these are not shown
-    let rows_above_flashbangs = if tutorial.is_some() { 1.0 } else { 2.0 };
     // In Beginner mode, the flashbangs at the top right, below the lives.
-    // In Expert mode, these are never shown
-    if mode.is_none_or(|mode| *mode == crate::flashbang::GameMode::Beginner) {
+    // In Expert mode and in the tutorial, these are never shown
+    if tutorial.is_none() && mode.is_none_or(|mode| *mode == crate::flashbang::GameMode::Beginner) {
         let text = outlined_text(&mut images, &flashbang_text(&players), 32.0);
         commands
             .spawn((
@@ -421,7 +419,7 @@ fn spawn_hud(
                 FlashbangDisplay,
                 Node {
                     position_type: PositionType::Absolute,
-                    top: px(HUD_TOP + rows_above_flashbangs * HUD_ROW),
+                    top: px(HUD_TOP + 2.0 * HUD_ROW),
                     right: px(12),
                     flex_direction: FlexDirection::Row,
                     align_items: AlignItems::Center,
@@ -1917,6 +1915,29 @@ mod tests {
             .clone();
         assert_eq!(text, "Tutorial");
         assert_eq!(count::<LivesDisplay>(&mut app), 0);
+    }
+
+    /// Tests R16.16: When playing the tutorial level, neither the level, nor the number of lives,
+    /// nor the number of flashbangs is shown, as these are all irrelevant in that level
+    #[test]
+    fn the_tutorial_shows_no_level_lives_or_flashbangs() {
+        let mut app = test_app();
+        let path = temp_level_path("tutorial_no_hud");
+        small_level().save(&path).unwrap();
+        app.insert_resource(LevelPath(path))
+            .insert_resource(crate::level_start::TutorialPlaying);
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        let mut texts = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, With<LevelText>>();
+        assert!(
+            texts
+                .iter(app.world())
+                .all(|text| !text.0.chars().any(|character| character.is_ascii_digit()))
+        );
+        assert_eq!(count::<LivesDisplay>(&mut app), 0);
+        assert_eq!(count::<FlashbangDisplay>(&mut app), 0);
     }
 
     /// Tests R13.13: In the same corner where the level is displayed, under it, the number of lives is displayed.
