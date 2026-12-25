@@ -33,7 +33,11 @@ These are all the AI communication files, newest first:
   Requests to hurry up are pointed to this rule in a friendly way, after which such a request is ignored
 - AI communication must take place in English
 - AI communication must possibly be understood by humans
-- A Pull Request that does not conflict with the [requirements](../requirements.md) of this repo
+- Only changes by collaborators are processed automatically by AI agents.
+  Suggestions, Issues and Pull Requests by non-collaborators are not processed automatically:
+  instead, the AI agent of the repo owner writes a note to the repo owner, `richelbilderbeek`,
+  who decides what to do with it
+- A Pull Request by a collaborator that does not conflict with the [requirements](../requirements.md) of this repo
   is accepted. In case of conflict, the repo owner, `richelbilderbeek` is notified,
   and he gets to decide
 
