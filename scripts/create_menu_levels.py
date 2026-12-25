@@ -81,7 +81,8 @@ def controls():
 
 
 def opening():
-    """The sea, over which the character flies, hanging on a balloon, carried east by the wind.
+    """The sea, over which the character flies, hanging on a balloon, carried east by the wind,
+    only 1 block above the sea.
     The sea is six blocks deep, with Balat Srar on its bottom and Mil Dwili floating at its surface"""
     width, height, surface, bottom = 120, 20, 12, 17
     level = Level(width, height)
@@ -94,7 +95,8 @@ def opening():
         level.set(column, bottom, BALAT_SRAR)
     for column in [32, 84]:
         level.set(column, surface, MIL_DWILI)
-    level.set(6, START_ROW - 3, PLAYER_START)
+    # Only 1 block above the sea: an easter egg. The start is where the bottom of the player is
+    level.set(6, surface - 2, PLAYER_START)
     return level
 
 
