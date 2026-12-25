@@ -949,30 +949,31 @@ mod tests {
         assert_eq!(shown_players(&mut app), vec![1]);
     }
 
-    /// Tests R13.9: The first time the menu is shown, the tip 'Tip: hold Space 3 seconds' flies over it,
-    /// with an image of the Space key. After triggering a flashbang, the tip is gone: there is only one tip
+    /// Tests R13.9: The first time the menu is shown, the nsana in the center of the screen says
+    /// 'Tip: hold [image of the action key] 3 seconds'. The nsana says this in the same way as in-game.
+    /// After triggering a flashbang, the tip is gone: there is only one tip
     #[test]
-    fn the_first_menu_shows_a_flying_tip_to_hold_space() {
+    fn the_nsana_in_the_first_menu_says_a_tip() {
         let mut app = test_app();
-        assert_eq!(count::<MenuHint>(&mut app), 1);
-        let mut query = app
-            .world_mut()
-            .query_filtered::<&crate::svg::OutlinedText, With<MenuHint>>();
-        assert_eq!(
-            query.single(app.world()).unwrap().0,
-            "Tip: hold [Space] 3 seconds"
-        );
         app.update();
+        // A text balloon, as in-game, that is the hint
+        let mut query = app.world_mut().query_filtered::<
+            (&crate::tutorial::TextBalloon, &crate::svg::OutlinedText),
+            With<MenuHint>,
+        >();
+        let (balloon, text) = query.single(app.world()).unwrap();
+        assert_eq!(balloon.0, "Tip: hold [Space] 3 seconds");
+        assert_eq!(text.0, "Tip: hold [Space] 3 seconds");
         assert!(keys_shown(&mut app).contains(&KeyCode::Space));
-        let left = |app: &mut App| {
-            let mut query = app.world_mut().query_filtered::<&Node, With<MenuHint>>();
-            format!("{:?}", query.single(app.world()).unwrap().left)
-        };
-        let before = left(&mut app);
-        for _ in 0..10 {
-            app.update();
-        }
-        assert_ne!(left(&mut app), before);
+        // Just above the head of the nsana, which is in the center of the screen
+        let node = app
+            .world_mut()
+            .query_filtered::<&Node, With<MenuHint>>()
+            .single(app.world())
+            .unwrap()
+            .clone();
+        assert_eq!(node.bottom, percent(50));
+        assert_eq!(node.margin.bottom, px(MENU_PLAYER_SIZE / 2.0));
         // The second time the menu is shown, there is no hint
         go_to(&mut app, AppState::About);
         go_to(&mut app, AppState::Menu);
