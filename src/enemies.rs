@@ -326,9 +326,10 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
                             Vec2::new((BES_SALLUR_LENGTH - TILE_SIZE) / 2.0, 0.0)
                         }
                         EnemyKind::BalatSrar => Vec2::new(TILE_SIZE / 2.0, 0.0),
-                        // A Mil Dwili floats with its top at its tile, two blocks wide and
-                        // three blocks high
-                        EnemyKind::MilDwili => Vec2::new(TILE_SIZE / 2.0, -TILE_SIZE),
+                        // A Mil Dwili floats with its top half a block above the water at its
+                        // tile, so that it can be seen from land: two blocks wide and three
+                        // blocks high
+                        EnemyKind::MilDwili => Vec2::new(TILE_SIZE / 2.0, -TILE_SIZE / 2.0),
                         // A walker is on the bottom of its tile
                         EnemyKind::Walker(_) => Vec2::new(0.0, -TILE_SIZE / 4.0),
                         _ => Vec2::ZERO,
@@ -666,20 +667,18 @@ fn enemy_contacts(
     mut commands: Commands,
     assets: Res<GameAssets>,
     mut spikes: Query<&mut crate::spikes::Spike>,
-    mut players: Query<(Entity, &mut Body, &mut Player)>,
+    mut players: Query<(Entity, &mut Body), With<Player>>,
     enemies: Query<(Entity, &Body, &Enemy), Without<Player>>,
 ) {
-    for (player_entity, mut player, mut player_state) in &mut players {
+    for (player_entity, mut player) in &mut players {
         for (entity, body, enemy) in &enemies {
             // A Tahti Neml poisons the player, see `crate::tahti_neml`
             if enemy.kind == EnemyKind::TahtiNeml {
                 continue;
             }
-            // The player can stand on the top of a Mil Dwili, which floats at the surface
+            // The player bounces on the top of a Mil Dwili, which sticks out of the water
             if enemy.kind == EnemyKind::MilDwili && stands_on(&player, body) {
-                player.position.y = body.position.y + f32::midpoint(body.size.y, player.size.y);
-                player.velocity.y = player.velocity.y.max(0.0);
-                player_state.on_ground = true;
+                bounce(&mut player, body);
                 continue;
             }
             let touch = if let EnemyKind::Floater(kind) = enemy.kind {
