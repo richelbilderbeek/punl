@@ -209,7 +209,7 @@ mod tests {
         // Without wind, raindrops fall straight down, and there are no wind streaks
         let (drops, streaks) = shown(3);
         assert!(drops.iter().all(|drop| drop.slant.abs() < f32::EPSILON));
-        assert!(streaks.is_empty());
+        assert_eq!(streaks.len(), 0);
         // In the wind, raindrops slant toward the east, and wind streaks fly toward the east
         let mut app = test_app();
         app.insert_resource(crate::game::LevelNumber(WIND_LEVEL));
