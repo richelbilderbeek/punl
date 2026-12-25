@@ -439,15 +439,15 @@ fn spawn_hud(
                 ));
             });
     }
-    let level = if tutorial.is_some() {
-        crate::locale::tr(*language, "tutorial")
-    } else {
-        crate::locale::text(
-            *language,
-            "level",
-            &[("level", &crate::players::level_name(level_number.0))],
-        )
-    };
+    // In the tutorial, the level and the lives are not shown
+    if tutorial.is_some() {
+        return;
+    }
+    let level = crate::locale::text(
+        *language,
+        "level",
+        &[("level", &crate::players::level_name(level_number.0))],
+    );
     commands.spawn((
         DespawnOnExit(AppState::Playing),
         LevelText,
@@ -459,9 +459,6 @@ fn spawn_hud(
             ..default()
         },
     ));
-    if tutorial.is_some() {
-        return;
-    }
     let lives = outlined_text(&mut images, &lives_text(&players), 32.0);
     let sprite = asset_server.load(format!("sprites/player_{}.svg", players.number()));
     commands
