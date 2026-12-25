@@ -1,0 +1,75 @@
+# Claude, an AI agent, answers a collaborator that writes '@claude'
+# in an issue, a pull request or a comment, following CLAUDE.md.
+# Only collaborators are processed by AI: when a non-collaborator
+# opens an issue or a pull request, or writes '@claude',
+# the repo owner is notified instead.
+# This workflow starts on issues and comments, never on a change of
+# the AI communication files.
+name: Claude
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [opened]
+  # Without checking out code, so that it is safe for pull requests from forks
+  pull_request_target:
+    types: [opened]
+
+jobs:
+  claude:
+    if: >-
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+        github.event.comment.author_association
+        || github.event.review.author_association
+        || github.event.issue.author_association)
+      && (contains(github.event.comment.body, '@claude')
+        || contains(github.event.review.body, '@claude')
+        || contains(github.event.issue.body, '@claude')
+        || contains(github.event.issue.title, '@claude'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          # One of these two secrets is needed:
+          # an API key from https://console.anthropic.com,
+          # or a token of a Claude subscription, made with 'claude setup-token'
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  notify_the_repo_owner:
+    if: >-
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+        github.event.comment.author_association
+        || github.event.review.author_association
+        || github.event.pull_request.author_association
+        || github.event.issue.author_association)
+      && (github.event_name == 'issues'
+        || github.event_name == 'pull_request_target'
+        || contains(github.event.comment.body, '@claude')
+        || contains(github.event.review.body, '@claude'))
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Write a comment that notifies the repo owner
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+        run: |
+          gh api "repos/$REPOSITORY/issues/$NUMBER/comments" -f body="Thanks for your contribution! As you are not a collaborator (yet), this is not processed automatically by AI. @richelbilderbeek, could you take a look?"

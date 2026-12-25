@@ -969,8 +969,13 @@ mod tests {
                 .split("\njobs:")
                 .next()
                 .unwrap();
-            // A release is only made for a tag, never for an AI communication file
-            if !on.contains("tags:") {
+            // A release is only made for a tag, never for an AI communication file.
+            // A workflow that only starts on issues and comments, never on a change of files,
+            // needs no paths to ignore
+            let on_files = on
+                .lines()
+                .any(|line| line == "  push:" || line == "  pull_request:");
+            if on_files && !on.contains("tags:") {
                 assert!(
                     on.contains("paths-ignore:") && on.contains("docs/ai_communication/**"),
                     "{}",
