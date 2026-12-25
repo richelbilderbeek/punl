@@ -122,7 +122,14 @@ impl Plugin for OpeningPlugin {
 fn setup_opening_level(mut commands: Commands, assets: Res<crate::assets::GameAssets>) {
     let level = crate::level::Level::load(OPENING_PATH)
         .expect("The level of the opening sequence is part of the game");
-    crate::game::spawn_level(&mut commands, &assets, level, AppState::Opening, true);
+    crate::game::spawn_level(
+        &mut commands,
+        &assets,
+        level,
+        AppState::Opening,
+        true,
+        false,
+    );
 }
 
 /// The opening sequence starts: the level of the sea is loaded by `setup_opening_level`.

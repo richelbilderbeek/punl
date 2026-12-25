@@ -69,6 +69,15 @@ impl HouseKind {
     }
 }
 
+/// The levels in which there is a city
+const CITY_LEVELS: [usize; 4] = [1, 4, 8, 9];
+
+/// Is there a city in a level?
+#[must_use]
+pub fn is_city(level_number: usize) -> bool {
+    CITY_LEVELS.contains(&level_number)
+}
+
 /// How many blocks a house can lie deeper than directly below its door
 const MAX_DEPTH: usize = 5;
 
@@ -120,7 +129,13 @@ impl House {
 /// but never overlap with each other or anything else below ground:
 /// a house that would, lies deeper or is smaller
 #[must_use]
-pub fn houses_in(level: &Level) -> Vec<House> {
+pub fn houses_in(level: &Level, city: bool) -> Vec<House> {
+    // A city house is only built in a city
+    let sizes: &[HouseKind] = if city {
+        &HouseKind::ALL
+    } else {
+        &[HouseKind::Small, HouseKind::Family]
+    };
     let mut doors = level.find(Tile::ClosedDoorStairs);
     doors.sort_unstable();
     let mut taken = HashSet::new();
@@ -129,7 +144,7 @@ pub fn houses_in(level: &Level) -> Vec<House> {
         let room = doors
             .get(index + 1)
             .map_or(usize::MAX, |&(next, _)| next - column);
-        let wanted = &HouseKind::ALL[..=index % HouseKind::ALL.len()];
+        let wanted = &sizes[..=index % sizes.len()];
         // A house of the wanted size lies deeper, before it gets smaller
         let house = wanted
             .iter()
@@ -168,8 +183,14 @@ pub struct InHouse(pub Timer);
 pub struct HouseTalk(pub Timer);
 
 /// Spawn the outlines of the houses, which are only shown when the player has a key
-pub fn spawn_houses(commands: &mut Commands, assets: &GameAssets, level: &Level, parent: Entity) {
-    for house in houses_in(level) {
+pub fn spawn_houses(
+    commands: &mut Commands,
+    assets: &GameAssets,
+    level: &Level,
+    city: bool,
+    parent: Entity,
+) {
+    for house in houses_in(level, city) {
         let door = tile_center(level, house.column, house.row);
         let left = door.x - TILE_SIZE / 2.0;
         let bottom_of_door = door.y - TILE_SIZE / 2.0;
@@ -467,7 +488,7 @@ mod tests {
         let mut sizes = std::collections::HashSet::new();
         for number in 1..=9 {
             let level = Level::load(level_path(number)).unwrap();
-            let houses = houses_in(&level);
+            let houses = houses_in(&level, is_city(number));
             assert_eq!(houses.len(), level.find(Tile::ClosedDoor).len());
             sizes.extend(houses.iter().map(|house| house.kind.width()));
             for pair in houses.windows(2) {
@@ -548,7 +569,7 @@ mod tests {
     fn a_house_never_overlaps_with_anything_below_ground() {
         for number in 1..=9 {
             let level = Level::load(level_path(number)).unwrap();
-            let houses = houses_in(&level);
+            let houses = houses_in(&level, is_city(number));
             // Every door has a house
             assert_eq!(houses.len(), level.find(Tile::ClosedDoor).len());
             let mut taken = std::collections::HashSet::new();
@@ -577,6 +598,24 @@ mod tests {
                     );
                 }
             }
+        }
+    }
+
+    /// Tests R10.18: A city house, 11 blocks wide, is only below ground where there is a city:
+    /// in the city levels, levels 1, 4, 8 and 9. Elsewhere, houses are small or family houses
+    #[test]
+    fn city_houses_are_only_in_cities() {
+        for number in 1..=9 {
+            let level = Level::load(level_path(number)).unwrap();
+            let houses = houses_in(&level, is_city(number));
+            assert_eq!(houses.len(), level.find(Tile::ClosedDoor).len());
+            let has_city_house = houses.iter().any(|house| house.kind == HouseKind::City);
+            // Levels 1, 8 and 9 are the cities with doors
+            assert_eq!(
+                has_city_house,
+                [1, 8, 9].contains(&number),
+                "level {number}"
+            );
         }
     }
 
