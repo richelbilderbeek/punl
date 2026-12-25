@@ -46,7 +46,8 @@ NSANA = 34
 BRICK = 35
 BAR_PRALA, JIRRI_BASLA = 36, 37
 MIL_DWILI, TAHTI_NEML = 38, 39
-TILE_COUNT = 39
+KEY_BLOCK_UP = 40
+TILE_COUNT = 40
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -416,7 +417,26 @@ def build(number, seed=None):
         for row in range(0, tops[column]):
             level.set(column, row, FINISH)
     add_dam_remnants(level, number, tops, steps, rng)
+    add_key(level, number, tops, used)
     return level
+
+
+# The levels with a key of a house, each in a crate in the ground.
+# With 3 keys, the houses of the last two levels can be entered
+KEY_LEVELS = [1, 4, 7]
+
+
+def add_key(level, number, tops, used):
+    """A crate with a key, a third into the level. This does not use random numbers,
+    so that the rest of the level does not change"""
+    if number not in KEY_LEVELS:
+        return
+    candidates = [column for column in range(12, FINISH_COLUMN - 12)
+                  if all(other not in used and level.get(other, tops[column]) in (GROUND, BRICK)
+                         and tops[other] == tops[column]
+                         for other in (column - 1, column, column + 1))]
+    column = min(candidates, key=lambda column: abs(column - WIDTH // 3))
+    level.set(column, tops[column], KEY_BLOCK_UP)
 
 
 # The Bar Prala, a mushroom, is only far away from the cities, in the middle level

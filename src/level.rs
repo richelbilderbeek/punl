@@ -88,11 +88,13 @@ pub enum Tile {
     MilDwili,
     /// Where a Tahti Neml burrows through the ground
     TahtiNeml,
+    /// A crate in the ground with the key of a house, triggered by pressing Down on it
+    KeyBlockUp,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 40] = [
+    pub const ALL: [Tile; 41] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -133,6 +135,7 @@ impl Tile {
         Tile::JirriBasla,
         Tile::MilDwili,
         Tile::TahtiNeml,
+        Tile::KeyBlockUp,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -174,6 +177,7 @@ impl Tile {
                 | Tile::PowerUpBlockUp
                 | Tile::ExtraLifeBlockUp
                 | Tile::FlashbangBlockUp
+                | Tile::KeyBlockUp
                 | Tile::PitEdge
                 | Tile::PlantEnemy
                 // A Tahti Neml burrows in a ground block
@@ -225,6 +229,7 @@ impl Tile {
             Tile::JirriBasla => "jirri_basla",
             Tile::MilDwili => "mil_dwili",
             Tile::TahtiNeml => "tahti_neml",
+            Tile::KeyBlockUp => "key_block_up",
         }
     }
 }
@@ -1722,29 +1727,6 @@ mod tests {
                 assert!(!level.tile(column, row - 1).is_solid(), "level {number}");
             }
         }
-    }
-
-    /// Tests R10.10: It is not (yet) told to the player that these sprites indicate the entrance for houses
-    #[test]
-    fn the_player_is_not_told_that_closed_doors_are_entrances_of_houses() {
-        for path in [
-            "src/about.rs",
-            "src/tutorial.rs",
-            "src/controls.rs",
-            "src/level_start.rs",
-        ] {
-            let text = std::fs::read_to_string(path).unwrap();
-            let shown: String = text
-                .lines()
-                .filter(|line| !line.trim_start().starts_with("//"))
-                .collect();
-            assert!(!shown.to_lowercase().contains("house"), "{path}");
-        }
-        assert!(
-            std::fs::read_to_string("docs/requirements.md")
-                .unwrap()
-                .contains("| R10.10 | It is not (yet) told")
-        );
     }
 
     /// Tests R2.7.1: In the online game, every level can be played: the levels of the journey,

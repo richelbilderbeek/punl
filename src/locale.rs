@@ -50,7 +50,7 @@ impl Language {
 }
 
 /// The Fluent files of the game: the code of their language, their name and their text
-pub const FILES: [(&str, &str, &str); 8] = [
+pub const FILES: [(&str, &str, &str); 10] = [
     (
         "en",
         "screens.ftl",
@@ -90,6 +90,16 @@ pub const FILES: [(&str, &str, &str); 8] = [
         "sv",
         "tutorial.ftl",
         include_str!("../assets/locales/sv/tutorial.ftl"),
+    ),
+    (
+        "en",
+        "houses.ftl",
+        include_str!("../assets/locales/en/houses.ftl"),
+    ),
+    (
+        "sv",
+        "houses.ftl",
+        include_str!("../assets/locales/sv/houses.ftl"),
     ),
 ];
 

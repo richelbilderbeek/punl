@@ -155,6 +155,10 @@ TILES.append(("jirri_basla", OUTLINES["jirri_basla"][0], tile_shapes("jirri_basl
 # Where a Mil Dwili floats in a water pit, at its top left, and where a Tahti Neml burrows
 TILES.append(("mil_dwili", OUTLINES["mil_dwili"][0], tile_shapes("mil_dwili")))
 TILES.append(("tahti_neml", OUTLINES["tahti_neml"][0], tile_shapes("tahti_neml")))
+# A crate in the ground with the key of a house: it looks like the other crates
+TILES.append(
+    ("key_block_up", "#b08800",
+     f'<path class="horizontal" stroke="#b08800" stroke-linecap="butt" d="{QUESTION_UP_HORIZONTAL}"/>'))
 
 
 # In level design, with Tiled, tiles show what they will be in the game:
@@ -169,6 +173,7 @@ DESIGN_LETTERS = {
     "power_up_block_up": "vP",
     "extra_life_block_up": "v+",
     "flashbang_block_up": "vF",
+    "key_block_up": "vK",
     "pit_edge": "|",
     "plant_enemy": "pl",
     "closed_door_stairs": "/",
