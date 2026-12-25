@@ -412,18 +412,46 @@ mod tests {
         }
     }
 
-    /// Tests R13.29: In the 'Opening sequence', Yendred says 'This is the start of the opening sequence'
-    #[test]
-    fn yendred_says_this_is_the_start_of_the_opening_sequence() {
-        let mut app = opening_app();
-        let text = app
-            .world_mut()
+    /// What is said, in text balloons
+    fn said(app: &mut App) -> Vec<String> {
+        app.world_mut()
             .query::<&crate::tutorial::TextBalloon>()
-            .single(app.world())
-            .unwrap()
-            .0
-            .clone();
-        assert_eq!(text, "This is the start of the opening sequence");
+            .iter(app.world())
+            .map(|balloon| balloon.0.clone())
+            .collect()
+    }
+
+    /// Tests R13.29: In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds
+    #[test]
+    fn yendred_says_punl_it_is() {
+        let mut app = opening_app();
+        assert_eq!(said(&mut app), vec!["Punl it is".to_string()]);
+        updates(&mut app, 4.5);
+        assert_eq!(said(&mut app), vec!["Punl it is".to_string()]);
+    }
+
+    /// Tests R13.34: In the 'Opening sequence', after 5 seconds,
+    /// Yendred says 'Tonight I will land in the city of Vanizla...'
+    #[test]
+    fn after_5_seconds_yendred_says_where_to_land_tonight() {
+        let mut app = opening_app();
+        updates(&mut app, 5.5);
+        assert_eq!(
+            said(&mut app),
+            vec!["Tonight I will land in the city of Vanizla...".to_string()]
+        );
+    }
+
+    /// Tests R13.35: In the 'Opening sequence', after 10 seconds,
+    /// Yendred says 'then I will sleep and continue the journey in the morning.'
+    #[test]
+    fn after_10_seconds_yendred_says_to_sleep_and_continue_in_the_morning() {
+        let mut app = opening_app();
+        updates(&mut app, 10.5);
+        let words = vec!["then I will sleep and continue the journey in the morning.".to_string()];
+        assert_eq!(said(&mut app), words);
+        updates(&mut app, 20.0);
+        assert_eq!(said(&mut app), words);
     }
 
     /// Tests R13.30: The 'Opening sequence' takes place in the afternoon, when a wind blows
