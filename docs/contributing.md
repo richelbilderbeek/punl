@@ -41,6 +41,8 @@ Submitted code should follow these quality guidelines:
 
 Emails with code will not be accepted.
 
+Whenever a Pull Request is merged, the person that created it is thanked.
+
 ## Submitting bugs
 
 Awesome. These are your options:

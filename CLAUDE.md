@@ -13,3 +13,5 @@
 - Before committing, run `cargo fmt`, `cargo clippy --all-targets -- -D warnings`
   and `cargo test`. The code coverage stays at 100%
 - Be friendly. Collaborators work for fun and in their spare time
+- Whenever a Pull Request is merged, the person that created it is thanked:
+  write a comment at the Pull Request that thanks its creator by GitHub username
