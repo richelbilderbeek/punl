@@ -30,4 +30,6 @@ action-right = Right
 action-up = Up
 action-down = Down
 action-act = Action
-opening-start = This is the start of the opening sequence
+opening-punl = Punl it is
+opening-tonight = Tonight I will land in the city of Vanizla...
+opening-sleep = then I will sleep and continue the journey in the morning.

@@ -30,4 +30,6 @@ action-right = Höger
 action-up = Upp
 action-down = Ner
 action-act = Handling
-opening-start = Det här är början på öppningsscenen
+opening-punl = Punl är det
+opening-tonight = Ikväll landar jag i staden Vanizla...
+opening-sleep = sedan sover jag och fortsätter resan på morgonen.
