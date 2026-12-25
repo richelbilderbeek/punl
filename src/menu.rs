@@ -677,26 +677,18 @@ fn on_button_activated(
     }
 }
 
-/// The images of keys in the menu are twice as big as elsewhere
-pub const MENU_KEY_SCALE: f32 = 2.0;
-
-/// The label of a menu button: the image of its key, as its first letter, and the rest of its text
+/// The label of a menu button: its text, of which the first letter, its key, is bold
 fn button_label(
     images: &mut Assets<Image>,
     item: MenuItem,
     language: crate::locale::Language,
 ) -> impl Bundle + use<> {
     let label = item.label(language);
-    let rest: String = label.chars().skip(1).collect();
-    crate::key_text::parts_text_with_big_keys(
-        images,
-        vec![vec![
-            crate::key_text::Part::Key(item.key(language)),
-            crate::key_text::Part::Text(rest),
-        ]],
-        &label,
-        32.0,
-        MENU_KEY_SCALE,
+    let image = crate::svg::bold_first_letter_image(&label, 32.0, crate::svg::TEXT_COLOR);
+    (
+        crate::svg::BoldFirstLetter(label.clone()),
+        crate::svg::OutlinedText(label),
+        ImageNode::new(images.add(image)),
     )
 }
 

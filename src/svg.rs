@@ -135,8 +135,29 @@ pub struct BoldFirstLetter(pub String);
 
 /// The SVG document of a single line of text, of which the first letter is bold
 #[must_use]
+/// The Ardean font has no bold version: the bold letter gets a thick outline of its own color
 pub fn bold_first_letter_svg(text: &str, font_size: f32, color: &str) -> String {
-    outlined_text_svg(text, font_size, color)
+    let mut letters = text.chars();
+    let first = letters.next().map(String::from).unwrap_or_default();
+    let rest: String = letters.collect();
+    let plain = format!(">{}</text>", escape_xml(&format!("{first}{rest}")));
+    let bold = format!(
+        r#"><tspan font-weight="bold" stroke="{color}" stroke-width="{width}" stroke-linejoin="round">{first}</tspan>{rest}</text>"#,
+        width = font_size * BOLD_STROKE,
+        first = escape_xml(&first),
+        rest = escape_xml(&rest),
+    );
+    outlined_text_svg(text, font_size, color).replacen(&plain, &bold, 1)
+}
+
+/// The width of the extra outline of a bold letter, as a fraction of the font size
+const BOLD_STROKE: f32 = 0.14;
+
+/// An image of a single line of text, of which the first letter is bold,
+/// cut to the size of the text, with a small margin
+#[must_use]
+pub fn bold_first_letter_image(text: &str, font_size: f32, color: &str) -> Image {
+    text_svg_to_image(&bold_first_letter_svg(text, font_size, color), font_size)
 }
 
 /// The empty space around a text in the solid Ardean font, as a fraction of the font size.
@@ -152,7 +173,11 @@ const TEXT_MARGIN: f32 = 0.1;
 /// Never: the SVG document of the text is always valid
 #[must_use]
 pub fn outlined_text_image(text: &str, font_size: f32, color: &str) -> Image {
-    let svg = outlined_text_svg(text, font_size, color);
+    text_svg_to_image(&outlined_text_svg(text, font_size, color), font_size)
+}
+
+/// An image of the SVG document of a text, cut to the size of the text, with a small margin
+fn text_svg_to_image(svg: &str, font_size: f32) -> Image {
     let tree = parse(svg.as_bytes()).expect("The text SVG is valid");
     let Some(bounds) = tree.root().abs_bounding_box() else {
         return pixmap_to_image(&new_pixmap(1.0, 1.0));
