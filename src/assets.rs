@@ -613,7 +613,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R8.2: Every sprite and tile is only an outline, without lines inside it
+    /// Helps to test R8.2: For the Ardean View, every sprite and tile is only an outline, without lines inside it
     #[test]
     fn sprites_have_thick_outlines() {
         // The player has a thin track instead
@@ -628,7 +628,7 @@ mod tests {
         }
     }
 
-    /// Tests R8.2: Every sprite and tile is only an outline, without lines inside it
+    /// Tests R8.2: For the Ardean View, every sprite and tile is only an outline, without lines inside it
     #[test]
     fn every_tile_is_only_an_outline() {
         let svg = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();

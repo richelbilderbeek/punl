@@ -409,12 +409,14 @@ mod tests {
         }
     }
 
-    /// Tests R22.12: A 'Sprites' page with a table with the columns 'In-game sprite',
-    /// 'Level design sprite' and 'Description'
+    /// Tests R22.12: A 'Sprites' page with a table with the columns 'In-game sprite', 'Filename',
+    /// '2D View sprite', '2D View filename', 'Level design sprite' and 'Description'
     #[test]
     fn the_sprites_page_shows_both_kinds_of_sprites_linking_to_github() {
         let text = read("docs/sprites.md");
-        assert!(text.contains("| In-game sprite | Filename | Level design sprite | Description |"));
+        assert!(text.contains(
+            "| In-game sprite | Filename | 2D View sprite | 2D View filename | Level design sprite | Description |"
+        ));
         assert!(text.contains("| [`player_1.svg`](sprites/player_1.svg) |"));
         assert!(
             text.contains("](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/")
@@ -835,17 +837,19 @@ mod tests {
         })
     }
 
-    /// Tests R22.13: The 'Sprites' page has a section 'Unused sprites',
-    /// with a table of the sprites that are not used in the game (yet)
+    /// Tests R22.13: Every sprite is used in the game, and is in the table on the 'Sprites' page
     #[test]
-    fn the_sprites_page_lists_the_unused_sprites() {
+    fn every_sprite_is_used_and_on_the_sprites_page() {
         let page = read("docs/sprites.md");
-        let unused_section = page.split("## Unused sprites").nth(1).unwrap();
+        assert!(!page.contains("Unused sprites"));
         for entry in std::fs::read_dir("assets/sprites").unwrap() {
             let path = entry.unwrap().path();
             let name = path.file_stem().unwrap().to_str().unwrap().to_string();
-            let listed = unused_section.contains(&format!("(sprites/{name}.svg)"));
-            assert_eq!(listed, !is_used_in_the_game(&name), "{name}");
+            assert!(
+                page.contains(&format!("[`{name}.svg`](sprites/{name}.svg)")),
+                "{name}"
+            );
+            assert!(is_used_in_the_game(&name), "{name}");
         }
     }
 
