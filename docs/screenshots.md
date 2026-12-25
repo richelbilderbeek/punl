@@ -5,6 +5,16 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-25: version 0.27: tidy houses, and a safer repo
+
+Changes:
+
+- Houses never overlap with anything else below ground, such as quicksand, water or plants, by the AI agent of `JohannaSoderstrom`
+- The creator of a merged Pull Request is thanked
+- The repo is protected against collaborators with bad intent: Pull Requests need the approval of the repo owner, and only the repo owner makes releases
+
+[![With a key, the 2D view shows the houses below the doors in level 1](screenshots/2026-12-25_release_0_27/houses.png)](screenshots/2026-12-25_release_0_27/houses.png)
+
 ## 2026-12-25: version 0.26: quicksand, wind, keys and houses
 
 Changes:

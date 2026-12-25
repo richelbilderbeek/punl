@@ -73,7 +73,7 @@ struct Target {
 
 /// The place of a screen of a level, such as 'level:4:180': its level number and column
 fn place_of(name: &str) -> Option<(usize, f32)> {
-    let place = ["level:", "ardean:", "flashbang:", "cleared:"]
+    let place = ["level:", "ardean:", "flashbang:", "cleared:", "houses:"]
         .iter()
         .find_map(|prefix| name.strip_prefix(prefix))?;
     let (number, column) = place.split_once(':').expect("Use 'level:number:column'");
@@ -97,7 +97,8 @@ fn main() {
     };
     // In developer mode only when the F keys are needed, to show the 2D view
     let developer_mode = matches!(arguments[1].as_str(), "menu_enter" | "items" | "level_2")
-        || arguments[1].starts_with("level:");
+        || arguments[1].starts_with("level:")
+        || arguments[1].starts_with("houses:");
     let mut app = App::new();
     app.add_plugins(
         DefaultPlugins
@@ -182,8 +183,14 @@ fn take_screenshot(
         if *frame == 16 {
             commands.insert_resource(PlayerInvincible);
         }
+        // With a key, the 2D view shows the houses below the closed doors
+        if name.starts_with("houses:") && *frame == 20 {
+            let mut players = Players::new(1);
+            players.keys[0].insert(0);
+            commands.insert_resource(players);
+        }
         // The 2D view, in developer mode
-        if name.starts_with("level:") && *frame == 60 {
+        if (name.starts_with("level:") || name.starts_with("houses:")) && *frame == 60 {
             keys.press(KeyCode::F1);
         } else if *frame == 61 {
             keys.release(KeyCode::F1);
