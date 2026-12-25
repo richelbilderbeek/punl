@@ -26,7 +26,7 @@ The requirements of these requirements.
 | R2.2 | It is a game inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L1903) |
 | R2.3 | The website properly attributes the book as its source of inspiration | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L244) |
 | R2.4 | The game is a true 2D platform game, which means that there is no hidden third dimension that keeps, for example, floating blocks in place, nor is there a background possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1018) |
-| R2.5 | There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L754) |
+| R2.5 | There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L757) |
 | R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L595) |
 | R2.7 | The game can be played online, on the website. A script converts the game to WebAssembly, which Bevy supports. The home page of the website has the link 'Play online', right after the description of the game, that opens the game on a page of its own, in a new tab. There is no 'Play online' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L253) |
 | R2.7.1 | In the online game, every level can be played: the levels of the journey, [the tutorial level](#16-tutorial-level) and the levels of the menu screens. As a web browser has no files, these levels are part of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1732) |
@@ -47,7 +47,7 @@ Requirements about the code of the game.
 | R3.3 | Developed using test-driven development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L172) |
 | R3.4 | The game finds its levels wherever it is started from, as it finds its images | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L606) |
 | R3.5 | The game builds cleanly: building the game and its tests gives no warnings. The CI script that checks the build fails on a warning | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L530) |
-| R3.6 | The game runs without warnings | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L640) |
+| R3.6 | The game runs without warnings | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L643) |
 | R3.7 | The code follows the style of the Clippy linter, in the pedantic setting. A CI script checks this | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L536) |
 | R3.8 | The game uses continuous integration scripts to assure quality. The requirements for the continuous integration scripts can be found in the section 'Continuous integration' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1335) |
 
@@ -112,9 +112,9 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R8.1 | The images are SVG files, with placeholder outlines of the characters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L496), [2](sprites/player_1.svg) |
-| R8.2 | Every sprite and tile is only an outline, without lines inside it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L616), [2](sprites/harmless_walker.svg) |
-| R8.3 | Vertical lines are always darker than horizontal lines, in every sprite and tile, as vertical lines are more dangerous: these indicate cliffs. The steeper a line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L587), [2](sprites/aggressive_floater.svg) |
-| R8.4 | The players and the power-ups (the cross and the extra life) are original outlines of lines at any angle and curves, darker when steeper, as enemies are. [The Ardean View](#6-ardean-view) sees the outlines of power-ups as they are drawn | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L786), [2](sprites/cross.svg) |
+| R8.2 | Every sprite and tile is only an outline, without lines inside it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L619), [2](sprites/harmless_walker.svg) |
+| R8.3 | Vertical lines are always darker than horizontal lines, in every sprite and tile, as vertical lines are more dangerous: these indicate cliffs. The steeper a line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L590), [2](sprites/aggressive_floater.svg) |
+| R8.4 | The players and the power-ups (the cross and the extra life) are original outlines of lines at any angle and curves, darker when steeper, as enemies are. [The Ardean View](#6-ardean-view) sees the outlines of power-ups as they are drawn | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L789), [2](sprites/cross.svg) |
 | R8.5 | As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension. The exception to this rule is when this rule hurts gameplay too much | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/physics.rs#L567) |
 
 ## 9. The player
@@ -141,7 +141,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.1 | Different tiles have different colors, to distinguish them, apart from the crates of the second kind, of which the contents are a surprise | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L563) |
+| R10.1 | Different tiles have different colors, to distinguish them, apart from the crates of the second kind, of which the contents are a surprise | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L566) |
 
 ### Crates
 
@@ -175,7 +175,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.6 | The ground is shown as its outline only, not its insides: a ground block shows a line only at its sides where there is no ground next to it. For example, a ground block with ground at its left, right and below shows only a line at its top. The sides of the level and what is below the level count as ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L447), [2](images/two_d_view.png) |
+| R10.6 | The ground is shown as its outline only, not its insides: a ground block shows a line only at its sides where there is no ground next to it. For example, a ground block with ground at its left, right and below shows only a line at its top. The sides of the level and what is below the level count as ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L450), [2](images/two_d_view.png) |
 | R10.6.1 | The horizontal lines of the ground are white, its vertical lines are grey | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1218), [2](images/two_d_view.png) |
 | R10.7 | There are ground blocks and brick blocks that serve as the main blocks for the player to walk on | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1243) |
 | R10.7.1 | A brick block is identical to a ground block, except that it is red | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1261), [2](screenshots/2026-12-23_release_0_22/dam.png) |
@@ -191,12 +191,13 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | R10.9 | A closed door marks a house, under the ground. It lies in the ground and is two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`), both white, with a regular ground block at its left and at its right. It has no line at its top, so that it does not look as if there is ground on top of it. The player can walk over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1567), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
 | R10.9.1 | the first and the last level are in cities, and have at least 10 closed doors. The second and the one-but-last level have 5 closed doors | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1625) |
 | R10.9.2 | the left half of a closed door, `closed_door_stairs`, is a swing stairs: it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door, rotated 45 degrees clockwise, so that the staircase is horizontal. The right half, `closed_door`, is the door, between the swing stairs and the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1518), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.10 | Levels 1, 4 and 7 each have one key of a house, in a crate in the ground. Other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L318) |
-| R10.11 | A player that opens a key crate gets its key, and keeps it when dying. Each level gives a player only one key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L333) |
-| R10.12 | With a key, [the 2D view](#7-the-2d-view) shows the houses below the closed doors. Without a key, it does not | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L359) |
-| R10.13 | A house is a staircase above a room of 3 blocks high. Houses are 4, 7 or 11 blocks wide, and never overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L380) |
-| R10.14 | With 3 keys, a player enters a house by standing on its door and pressing Down. The game then shows [the 2D view](#7-the-2d-view) and waits. After 6 seconds, the player is out again. With fewer keys, the player cannot enter | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L403) |
-| R10.15 | The first house that a player enters in a level gives an extra life. Other houses, and a house entered before, tell a story about Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L438) |
+| R10.10 | Levels 1, 4 and 7 each have one key of a house, in a crate in the ground. Other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L397) |
+| R10.11 | A player that opens a key crate gets its key, and keeps it when dying. Each level gives a player only one key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L412) |
+| R10.12 | With a key, [the 2D view](#7-the-2d-view) shows the houses below the closed doors. Without a key, it does not | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L438) |
+| R10.13 | A house is a staircase above a room of 3 blocks high. Houses are 4, 7 or 11 blocks wide, and never overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L459) |
+| R10.14 | With 3 keys, a player enters a house by standing on its door and pressing Down. The game then shows [the 2D view](#7-the-2d-view) and waits. After 6 seconds, the player is out again. With fewer keys, the player cannot enter | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L485) |
+| R10.15 | The first house that a player enters in a level gives an extra life. Other houses, and a house entered before, tell a story about Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L520) |
+| R10.16 | A house never overlaps with anything else below ground, such as quicksand, water, a pit or a plant: around its room is only ground. A house that would, is smaller or deeper, with a longer staircase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L540) |
 
 
 ## 11. Power-ups
@@ -212,7 +213,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R11.2 | Like the player, the cross is colored in alternating reds. The cross does not move | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2101), [2](sprites/cross.svg) |
-| R11.3 | The cross, [`cross.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/cross.svg), is the outline of a cross: a vertical and a horizontal bar that cross in the middle, of the same size as a block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L858), [2](sprites/cross.svg) |
+| R11.3 | The cross, [`cross.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/cross.svg), is the outline of a cross: a vertical and a horizontal bar that cross in the middle, of the same size as a block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L861), [2](sprites/cross.svg) |
 
 ### Extra life
 
@@ -239,7 +240,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L902), [2](sprites/aggressive_walker.svg) |
+| R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L905), [2](sprites/aggressive_walker.svg) |
 | R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3122) |
 | R12.3 | The outline of an enemy that walks (not one that flies, floats or swims) moves like the player's track: clockwise when it goes right, counter-clockwise when it goes left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L776) |
 | R12.4 | There are 20 enemies each with a unique combination of features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L802) |
@@ -579,7 +580,7 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R15.10 | All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_levels.py). All levels are 200 blocks wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L699) |
 | R15.11 | The levels are stored in Tiled maps, read with the [`tiled` crate](https://docs.rs/tiled/latest/tiled/) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L590) |
 | R15.12 | Levels are edited with the [Tiled map editor](https://www.mapeditor.org/); the game has no level editor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1640) |
-| R15.13 | In level design, with Tiled, the tiles show what they will be in the game: blocks and pipes are filled in, and the kinds of crates look different. Enemies are fully filled in, in their own color. This tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L986) |
+| R15.13 | In level design, with Tiled, the tiles show what they will be in the game: blocks and pipes are filled in, and the kinds of crates look different. Enemies are fully filled in, in their own color. This tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L989) |
 
 ## 16. Tutorial level
 

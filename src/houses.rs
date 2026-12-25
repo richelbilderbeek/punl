@@ -16,6 +16,7 @@ use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::{Body, tile_center};
 use crate::players::Players;
 use bevy::prelude::*;
+use std::collections::HashSet;
 
 /// The number of keys needed to enter a house
 pub const KEYS_TO_ENTER: usize = 3;
@@ -68,28 +69,86 @@ impl HouseKind {
     }
 }
 
-/// The houses of a level: the kind, column and row of the stairs of each.
-/// The houses take turns in size, but are never so wide that these overlap
+/// How many blocks a house can lie deeper than directly below its door
+const MAX_DEPTH: usize = 5;
+
+/// A house below ground
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct House {
+    pub kind: HouseKind,
+    /// The column and row of the stairs of its closed door
+    pub column: usize,
+    pub row: usize,
+    /// How many blocks of extra stairs there are between the door and the house
+    pub depth: usize,
+}
+
+impl House {
+    /// The blocks that the house takes up: its room of 4 rows, and its extra stairs
+    fn blocks(self) -> impl Iterator<Item = (usize, usize)> {
+        let top = self.row + self.depth;
+        let room = (self.column..self.column + self.kind.width())
+            .flat_map(move |column| (top + 1..=top + 4).map(move |row| (column, row)));
+        let stairs = (self.row + 1..=top).map(move |row| (self.column + 1, row));
+        room.chain(stairs)
+    }
+
+    /// Is there only ground where the house is, and no other house?
+    /// Below the level is ground too
+    fn fits(self, level: &Level, taken: &HashSet<(usize, usize)>) -> bool {
+        let below_level = |row: usize| row >= level.height();
+        let in_ground = self.blocks().all(|(column, row)| {
+            column < level.width()
+                && !taken.contains(&(column, row))
+                && (below_level(row)
+                    || matches!(
+                        level.tile(column as i32, row as i32),
+                        Tile::Ground | Tile::Brick
+                    ))
+        });
+        // Above its roof is ground, and no plant, that goes down into the block below it
+        let top = self.row + self.depth;
+        let covered = (self.column..self.column + self.kind.width()).all(|column| {
+            let tile = level.tile(column as i32, top as i32);
+            below_level(top) || (tile.is_solid() && tile != Tile::PlantEnemy)
+        });
+        in_ground && covered
+    }
+}
+
+/// The houses of a level, below its closed doors. The houses take turns in size,
+/// but never overlap with each other or anything else below ground:
+/// a house that would, lies deeper or is smaller
 #[must_use]
-pub fn houses_in(level: &Level) -> Vec<(HouseKind, usize, usize)> {
+pub fn houses_in(level: &Level) -> Vec<House> {
     let mut doors = level.find(Tile::ClosedDoorStairs);
     doors.sort_unstable();
-    doors
-        .iter()
-        .enumerate()
-        .map(|(index, &(column, row))| {
-            let room = doors
-                .get(index + 1)
-                .map_or(usize::MAX, |&(next, _)| next - column);
-            let kind = HouseKind::ALL[..=index % HouseKind::ALL.len()]
-                .iter()
-                .rev()
-                .find(|kind| kind.width() <= room)
-                .copied()
-                .unwrap_or(HouseKind::Small);
-            (kind, column, row)
-        })
-        .collect()
+    let mut taken = HashSet::new();
+    let mut houses = vec![];
+    for (index, &(column, row)) in doors.iter().enumerate() {
+        let room = doors
+            .get(index + 1)
+            .map_or(usize::MAX, |&(next, _)| next - column);
+        let wanted = &HouseKind::ALL[..=index % HouseKind::ALL.len()];
+        // A house of the wanted size lies deeper, before it gets smaller
+        let house = wanted
+            .iter()
+            .rev()
+            .flat_map(|&kind| {
+                (0..=MAX_DEPTH).map(move |depth| House {
+                    kind,
+                    column,
+                    row,
+                    depth,
+                })
+            })
+            .find(|house| house.kind.width() <= room && house.fits(level, &taken));
+        if let Some(house) = house {
+            taken.extend(house.blocks());
+            houses.push(house);
+        }
+    }
+    houses
 }
 
 /// The outline of a house below ground
@@ -106,22 +165,42 @@ pub struct HouseTalk(pub Timer);
 
 /// Spawn the outlines of the houses, which are only shown when the player has a key
 pub fn spawn_houses(commands: &mut Commands, assets: &GameAssets, level: &Level, parent: Entity) {
-    for (kind, column, row) in houses_in(level) {
-        let size = Vec2::new(kind.width() as f32, 4.0) * TILE_SIZE;
-        // The stairs start below the door, which is the right half of the closed door
-        let left = tile_center(level, column, row).x - TILE_SIZE / 2.0;
-        let top = tile_center(level, column, row).y - TILE_SIZE / 2.0;
-        let center = Vec2::new(left + size.x / 2.0, top - size.y / 2.0);
-        commands.spawn((
-            ChildOf(parent),
-            HouseOutline,
-            Sprite {
-                custom_size: Some(size),
-                ..Sprite::from_image(assets.houses[kind as usize].clone())
-            },
-            Visibility::Hidden,
-            Transform::from_translation(center.extend(-0.5)),
-        ));
+    for house in houses_in(level) {
+        let door = tile_center(level, house.column, house.row);
+        let left = door.x - TILE_SIZE / 2.0;
+        let bottom_of_door = door.y - TILE_SIZE / 2.0;
+        let size = Vec2::new(house.kind.width() as f32, 4.0) * TILE_SIZE;
+        let top = bottom_of_door - house.depth as f32 * TILE_SIZE;
+        let room = Vec2::new(left + size.x / 2.0, top - size.y / 2.0);
+        let mut outline = |image: Handle<Image>, center: Vec2, size: Vec2, flip_x: bool| {
+            commands.spawn((
+                ChildOf(parent),
+                HouseOutline,
+                Sprite {
+                    custom_size: Some(size),
+                    flip_x,
+                    ..Sprite::from_image(image)
+                },
+                Visibility::Hidden,
+                Transform::from_translation(center.extend(-0.5)),
+            ));
+        };
+        outline(
+            assets.houses[house.kind as usize].clone(),
+            room,
+            size,
+            false,
+        );
+        // A deeper house has a staircase that goes back and forth, below the door
+        for step in 0..house.depth {
+            let center = Vec2::new(
+                left + 1.5 * TILE_SIZE,
+                bottom_of_door - (step as f32 + 0.5) * TILE_SIZE,
+            );
+            let flip_x = (house.depth - step) % 2 == 1;
+            let size = Vec2::splat(TILE_SIZE);
+            outline(assets.house_stairs.clone(), center, size, flip_x);
+        }
     }
 }
 
@@ -386,9 +465,12 @@ mod tests {
             let level = Level::load(level_path(number)).unwrap();
             let houses = houses_in(&level);
             assert_eq!(houses.len(), level.find(Tile::ClosedDoor).len());
-            sizes.extend(houses.iter().map(|(kind, _, _)| kind.width()));
+            sizes.extend(houses.iter().map(|house| house.kind.width()));
             for pair in houses.windows(2) {
-                assert!(pair[0].1 + pair[0].0.width() <= pair[1].1, "level {number}");
+                assert!(
+                    pair[0].column + pair[0].kind.width() <= pair[1].column,
+                    "level {number}"
+                );
             }
         }
         assert_eq!(sizes, [4, 7, 11].into());
@@ -453,5 +535,44 @@ mod tests {
             .map(|key| crate::locale::text(crate::locale::Language::English, key, &[]))
             .collect();
         assert!(said.iter().any(|text| stories.contains(text)), "{said:?}");
+    }
+
+    /// Tests R10.16: A house never overlaps with anything else below ground,
+    /// such as quicksand, water, a pit or a plant: around its room is only ground.
+    /// A house that would, is smaller or deeper, with a longer staircase
+    #[test]
+    fn a_house_never_overlaps_with_anything_below_ground() {
+        for number in 1..=9 {
+            let level = Level::load(level_path(number)).unwrap();
+            let houses = houses_in(&level);
+            // Every door has a house
+            assert_eq!(houses.len(), level.find(Tile::ClosedDoor).len());
+            let mut taken = std::collections::HashSet::new();
+            for house in houses {
+                let top = house.row + house.depth;
+                let room = (house.column..house.column + house.kind.width())
+                    .flat_map(|column| (top + 1..=top + 4).map(move |row| (column, row)));
+                let stairs = (house.row + 1..=top).map(|row| (house.column + 1, row));
+                for (column, row) in room.chain(stairs) {
+                    let tile = level.tile(column as i32, row as i32);
+                    assert!(
+                        row >= level.height() || matches!(tile, Tile::Ground | Tile::Brick),
+                        "level {number}: {tile:?} at column {column}, row {row}"
+                    );
+                    assert!(taken.insert((column, row)), "level {number}");
+                }
+                // The ground goes on above the house: nothing is cut off at its roof
+                for column in house.column..house.column + house.kind.width() {
+                    let tile = level.tile(column as i32, top as i32);
+                    assert!(
+                        !matches!(
+                            tile,
+                            Tile::Empty | Tile::Water | Tile::Quicksand | Tile::PlantEnemy
+                        ),
+                        "level {number}: {tile:?} above column {column}"
+                    );
+                }
+            }
+        }
     }
 }
