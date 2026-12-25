@@ -165,6 +165,18 @@ gh api -X POST repos/richelbilderbeek/punl/rulesets --input - <<'END'
 END
 ```
 
+Only the repo owner can create, change or delete release tags,
+so that nobody else can publish a release:
+
+```bash
+gh api -X POST repos/richelbilderbeek/punl/rulesets --input - <<'END'
+{"name": "Only the repo owner makes releases", "target": "tag", "enforcement": "active",
+ "conditions": {"ref_name": {"include": ["refs/tags/v*"], "exclude": []}},
+ "bypass_actors": [{"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"}],
+ "rules": [{"type": "creation"}, {"type": "update"}, {"type": "deletion"}]}
+END
+```
+
 The workflows only get the permissions they ask for, and cannot approve Pull Requests:
 
 ```bash

@@ -1881,7 +1881,8 @@ mod tests {
     /// the approval of the repo owner, as set in `.github/CODEOWNERS`,
     /// (3) the history of `main` cannot be rewritten and `main` cannot be deleted,
     /// (4) other changes to `main` go via a Pull Request with passing checks,
-    /// of which the repo owner is exempt
+    /// of which the repo owner is exempt,
+    /// (5) only the repo owner can create, change or delete release tags
     #[test]
     fn the_repo_is_protected_against_collaborators_with_bad_intent() {
         // (1) Every workflow declares its permissions
@@ -1904,5 +1905,6 @@ mod tests {
         // (3) and (4) are repository settings, documented for the repo owner
         let development = read("docs/development.md");
         assert!(development.contains("## Protecting the repo"));
+        assert!(development.contains("Only the repo owner makes releases"));
     }
 }
