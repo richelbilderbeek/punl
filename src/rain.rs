@@ -111,4 +111,18 @@ mod tests {
             assert_eq!(drops(&mut app).len(), 0);
         }
     }
+
+    /// Tests R15.9.1: It also rains in levels 3 and 7, where the fields of Jirri Basla are,
+    /// so that the Zar Hyet, which walks the ground in levels with rain, is found close to these fields
+    #[test]
+    fn it_also_rains_in_levels_3_and_7() {
+        for number in [3, 7] {
+            let mut app = test_app();
+            app.insert_resource(LevelNumber(number));
+            go_to(&mut app, AppState::Playing);
+            assert_eq!(drops(&mut app).len(), RAINDROP_COUNT, "level {number}");
+            let level = crate::level::Level::load(crate::level::level_path(number)).unwrap();
+            assert!(!level.find(crate::level::Tile::JirriBasla).is_empty());
+        }
+    }
 }
