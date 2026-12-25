@@ -1880,7 +1880,8 @@ mod tests {
     /// (2) changes to the CI workflows, `CLAUDE.md` and the rules for collaboration need
     /// the approval of the repo owner, as set in `.github/CODEOWNERS`,
     /// (3) the history of `main` cannot be rewritten and `main` cannot be deleted,
-    /// (4) other changes to `main` go via a Pull Request with passing checks,
+    /// (4) other changes to `main` go via a Pull Request with passing checks and the approval
+    /// of the repo owner,
     /// of which the repo owner is exempt,
     /// (5) only the repo owner can create, change or delete release tags
     #[test]
@@ -1906,5 +1907,6 @@ mod tests {
         let development = read("docs/development.md");
         assert!(development.contains("## Protecting the repo"));
         assert!(development.contains("Only the repo owner makes releases"));
+        assert!(development.contains(r#""required_approving_review_count": 1"#));
     }
 }

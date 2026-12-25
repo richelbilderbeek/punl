@@ -146,8 +146,8 @@ gh api -X POST repos/richelbilderbeek/punl/rulesets --input - <<'END'
 END
 ```
 
-Other changes to `main` go via a Pull Request with passing checks,
-and changes to the files in [`.github/CODEOWNERS`](https://github.com/richelbilderbeek/punl/blob/main/.github/CODEOWNERS)
+Other changes to `main` go via a Pull Request with passing checks
+and the approval of the repo owner, and changes to the files in [`.github/CODEOWNERS`](https://github.com/richelbilderbeek/punl/blob/main/.github/CODEOWNERS)
 need the approval of the repo owner. The repo owner (an admin) is exempt:
 
 ```bash
@@ -156,8 +156,8 @@ gh api -X POST repos/richelbilderbeek/punl/rulesets --input - <<'END'
  "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
  "bypass_actors": [{"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"}],
  "rules": [
-  {"type": "pull_request", "parameters": {"required_approving_review_count": 0,
-   "require_code_owner_review": true, "dismiss_stale_reviews_on_push": false,
+  {"type": "pull_request", "parameters": {"required_approving_review_count": 1,
+   "require_code_owner_review": true, "dismiss_stale_reviews_on_push": true,
    "require_last_push_approval": false, "required_review_thread_resolution": false}},
   {"type": "required_status_checks", "parameters": {"strict_required_status_checks_policy": false,
    "required_status_checks": [{"context": "build"}, {"context": "check_code_coverage"},
