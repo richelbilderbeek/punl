@@ -64,6 +64,7 @@ For this page, each tile is put in a file of its own.
 | [![ara_hoot](sprites/ara_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/ara_hoot.svg) | [`ara_hoot.svg`](sprites/ara_hoot.svg) | | The Ara Hoot is an animal that is most similar to the sardine on Earth. It is a fish that is smaller than the Kobor Hoot. Seen in the 2D view of the opening sequence |
 | [![hadmsh_hab](sprites/hadmsh_hab.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/hadmsh_hab.svg) | [`hadmsh_hab.svg`](sprites/hadmsh_hab.svg) | | The Hadmsh Hab is an alga that is most similar to kelp on Earth. It grows in the sea. Seen in the 2D view of the opening sequence |
 | [![balloon](sprites/balloon.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/balloon.svg) | [`balloon.svg`](sprites/balloon.svg) | | The balloon on which Yendred hangs in the opening sequence. A placeholder: a red balloon of one block wide and two blocks high, with a rope at the bottom |
+| [![zar_hyet](sprites/zar_hyet.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/zar_hyet.svg) | [`zar_hyet.svg`](sprites/zar_hyet.svg) | [![zar_hyet in level design](sprites/design_tiles/zar_hyet.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tileset_design.svg) | The Zar Hyet is an animal that is most similar to the roundworm on Earth. It is a tiny, thread-like creature |
 
 </div>
 
@@ -77,6 +78,5 @@ These are plants and animals of Arde, as shown on the [Arde](arde.md) page.
 | Sprite | Filename | Description |
 |:-:|---|---|
 | [![ra_nifid](sprites/ra_nifid.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/ra_nifid.svg) | [`ra_nifid.svg`](sprites/ra_nifid.svg) | The Ra Nifid is an animal that is most similar to the chimpanzee on Earth. It is an intelligent animal that walks on three limbs |
-| [![zar_hyet](sprites/zar_hyet.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/zar_hyet.svg) | [`zar_hyet.svg`](sprites/zar_hyet.svg) | The Zar Hyet is an animal that is most similar to the roundworm on Earth. It is a tiny, thread-like creature |
 
 </div>

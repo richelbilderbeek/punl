@@ -157,6 +157,7 @@ TILES.append(
     ("key_block_up", "#b08800",
      f'<path class="horizontal" stroke="#b08800" stroke-linecap="butt" d="{QUESTION_UP_HORIZONTAL}"/>'))
 TILES.append(("shrine", OUTLINES["shrine"][0], tile_shapes("shrine")))
+TILES.append(("zar_hyet", OUTLINES["zar_hyet"][0], tile_shapes("zar_hyet")))
 
 
 # In level design, with Tiled, tiles show what they will be in the game:

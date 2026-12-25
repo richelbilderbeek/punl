@@ -48,7 +48,8 @@ BAR_PRALA, JIRRI_BASLA = 36, 37
 MIL_DWILI, TAHTI_NEML = 38, 39
 KEY_BLOCK_UP = 40
 SHRINE = 41
-TILE_COUNT = 41
+ZAR_HYET = 42
+TILE_COUNT = 42
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
@@ -447,6 +448,11 @@ JIRRI_BASLA_LEVELS, JIRRI_BASLAS, JIRRI_BASLA_WIDTH = [3, 7], 9, 3
 JIRRI_BASLA_FIELD = 40
 
 
+# The Zar Hyet, a tiny worm, walks the ground in the levels with rain,
+# and most are close to the fields of Jirri Basla, in levels 3 and 7
+ZAR_HYETS = {3: 6, 4: 1, 6: 1, 7: 6}
+
+
 # The level of Dahl Radam, in the center of which is its shrine
 SHRINE_LEVEL, SHRINE_WIDTH = 5, 3
 
@@ -473,6 +479,17 @@ def add_neutral_mobs(level, number, places, take, tops, rng):
         for index in range(JIRRI_BASLAS):
             level.set(first + index * JIRRI_BASLA_WIDTH, tops[first] - 1, JIRRI_BASLA)
         take(first - 1, first + width)
+        # Zar Hyet between the crops
+        for index in range(ZAR_HYETS[number]):
+            level.set(first + index * JIRRI_BASLA_WIDTH + 1, tops[first] - 1, ZAR_HYET)
+    elif number in ZAR_HYETS:
+        for _ in range(ZAR_HYETS[number]):
+            candidates = places(1, 1)
+            assert candidates, f"No room for a Zar Hyet in level {number}"
+            # Not chosen at random, so that the rest of the level stays the same
+            column = candidates[len(candidates) // 2]
+            level.set(column, tops[column] - 1, ZAR_HYET)
+            take(column - 1, column + 1)
 
 
 # The levels where the player enters (level 4) and leaves (level 6) the flat part of the mountain

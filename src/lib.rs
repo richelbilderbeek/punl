@@ -49,6 +49,7 @@ pub mod test_utils;
 pub mod tutorial;
 pub mod walkers;
 pub mod wind;
+pub mod zar_hyet;
 
 use bevy::camera::ScalingMode;
 use bevy::prelude::*;
@@ -67,6 +68,7 @@ impl Plugin for GamePlugin {
             .add_plugins(rain::RainPlugin)
             .add_plugins(wind::WindPlugin)
             .add_plugins(opening::OpeningPlugin)
+            .add_plugins(zar_hyet::ZarHyetPlugin)
             .add_plugins(houses::HousesPlugin)
             .add_plugins(nsana::NsanaPlugin)
             .add_plugins(tutorial::TutorialPlugin)
