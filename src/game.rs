@@ -1914,6 +1914,29 @@ mod tests {
         assert_eq!(count::<LivesDisplay>(&mut app), 0);
     }
 
+    /// Tests R16.16: When playing the tutorial level, neither the level, nor the number of lives,
+    /// nor the number of flashbangs is shown, as these are all irrelevant in that level
+    #[test]
+    fn the_tutorial_shows_no_level_lives_or_flashbangs() {
+        let mut app = test_app();
+        let path = temp_level_path("tutorial_no_hud");
+        small_level().save(&path).unwrap();
+        app.insert_resource(LevelPath(path))
+            .insert_resource(crate::level_start::TutorialPlaying);
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        let mut texts = app
+            .world_mut()
+            .query_filtered::<&crate::svg::OutlinedText, With<LevelText>>();
+        assert!(
+            texts
+                .iter(app.world())
+                .all(|text| !text.0.chars().any(|character| character.is_ascii_digit()))
+        );
+        assert_eq!(count::<LivesDisplay>(&mut app), 0);
+        assert_eq!(count::<FlashbangDisplay>(&mut app), 0);
+    }
+
     /// Tests R13.13: In the same corner where the level is displayed, under it, the number of lives is displayed.
     /// The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player,
     /// e.g. '1x' and an image of Yendred if player 1 has 1 life left
