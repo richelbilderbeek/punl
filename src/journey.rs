@@ -343,6 +343,7 @@ mod tests {
                 Place::Mobs(crate::mobs::MobKind::JirriBasla) => {
                     "Passing the Jirri Basla".to_string()
                 }
+                Place::Mobs(crate::mobs::MobKind::Shrine) => "Passing the shrine".to_string(),
                 Place::End => "Near the end".to_string(),
             };
             if number == 1 {
@@ -387,6 +388,27 @@ mod tests {
         assert_eq!(
             balloon_text(&mut app).as_deref(),
             Some("There is Vanizla! Our journey is almost over")
+        );
+    }
+
+    /// Tests R17.8.1: When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam.
+    /// Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine'
+    #[test]
+    fn at_the_shrine_the_main_character_tells_its_history() {
+        let mut app = start_level(5);
+        // After the talk at the start of the level
+        press(&mut app, KeyCode::ArrowRight);
+        app.update();
+        let shrine = crate::level::Level::load(crate::level::level_path(5))
+            .unwrap()
+            .find(crate::level::Tile::Shrine)[0]
+            .0;
+        put_player_at_column(&mut app, shrine + 1);
+        assert_eq!(
+            balloon_text(&mut app).as_deref(),
+            Some(
+                "This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine"
+            )
         );
     }
 }

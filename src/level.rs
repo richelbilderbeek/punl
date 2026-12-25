@@ -90,11 +90,13 @@ pub enum Tile {
     TahtiNeml,
     /// A crate in the ground with the key of a house, triggered by pressing Down on it
     KeyBlockUp,
+    /// Where the shrine of Dahl Radam is, at its left
+    Shrine,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 41] = [
+    pub const ALL: [Tile; 42] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -136,6 +138,7 @@ impl Tile {
         Tile::MilDwili,
         Tile::TahtiNeml,
         Tile::KeyBlockUp,
+        Tile::Shrine,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -230,6 +233,7 @@ impl Tile {
             Tile::MilDwili => "mil_dwili",
             Tile::TahtiNeml => "tahti_neml",
             Tile::KeyBlockUp => "key_block_up",
+            Tile::Shrine => "shrine",
         }
     }
 }

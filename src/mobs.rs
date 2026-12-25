@@ -16,6 +16,8 @@ pub enum MobKind {
     BarPrala,
     /// A crop, grown near the cities
     JirriBasla,
+    /// The shrine of Dahl Radam: not a creature, but it stands still in the same way
+    Shrine,
 }
 
 impl MobKind {
@@ -25,6 +27,7 @@ impl MobKind {
         match self {
             MobKind::BarPrala => Tile::BarPrala,
             MobKind::JirriBasla => Tile::JirriBasla,
+            MobKind::Shrine => Tile::Shrine,
         }
     }
 
@@ -34,6 +37,7 @@ impl MobKind {
         match self {
             MobKind::BarPrala => Vec2::splat(TILE_SIZE),
             MobKind::JirriBasla => Vec2::new(3.0 * TILE_SIZE, TILE_SIZE),
+            MobKind::Shrine => Vec2::splat(3.0 * TILE_SIZE),
         }
     }
 
@@ -43,11 +47,12 @@ impl MobKind {
         match self {
             MobKind::BarPrala => include_str!("../assets/sprites/bar_prala.svg"),
             MobKind::JirriBasla => include_str!("../assets/sprites/jirri_basla.svg"),
+            MobKind::Shrine => include_str!("../assets/sprites/shrine.svg"),
         }
     }
 
     /// All kinds of stationary neutral mobs
-    pub const ALL: [MobKind; 2] = [MobKind::BarPrala, MobKind::JirriBasla];
+    pub const ALL: [MobKind; 3] = [MobKind::BarPrala, MobKind::JirriBasla, MobKind::Shrine];
 }
 
 /// A stationary neutral mob
@@ -72,6 +77,7 @@ pub fn spawn_mobs(
             let image = match kind {
                 MobKind::BarPrala => assets.bar_prala.clone(),
                 MobKind::JirriBasla => assets.jirri_basla.clone(),
+                MobKind::Shrine => assets.shrine.clone(),
             };
             commands.spawn((
                 DespawnOnExit(state),
@@ -110,7 +116,7 @@ fn bounce_off_mobs(
     >,
 ) {
     for (mob, kind) in &mobs {
-        if kind.0 == MobKind::JirriBasla {
+        if matches!(kind.0, MobKind::JirriBasla | MobKind::Shrine) {
             continue;
         }
         for mut player in &mut players {
@@ -316,5 +322,25 @@ mod tests {
                 assert_eq!(crops.len(), 0, "level {number}");
             }
         }
+    }
+
+    /// Tests R17.8: There is a shrine in the center of Dahl Radam, which is level 5
+    #[test]
+    fn there_is_a_shrine_in_the_center_of_dahl_radam() {
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            let shrines = level.find(Tile::Shrine);
+            if number != 5 {
+                assert!(shrines.is_empty(), "level {number}");
+                continue;
+            }
+            assert_eq!(shrines.len(), 1);
+            let (column, row) = shrines[0];
+            let center = level.width() / 2;
+            assert!(column.abs_diff(center) <= 10, "{column}");
+            // On the ground
+            assert!(level.tile(column as i32, row as i32 + 1).is_solid());
+        }
+        assert_eq!(MobKind::Shrine.size(), Vec2::splat(3.0 * TILE_SIZE));
     }
 }

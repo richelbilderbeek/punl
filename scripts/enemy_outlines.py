@@ -86,6 +86,12 @@ OUTLINES.update({
     # A balloon, two blocks high and one block wide, with a rope at the bottom.
     # It will hold blocks in the air
 })
+# The shrine of Dahl Radam, over which Punizla and Vanizla have a long history of conflict:
+# a small temple of three blocks wide and three blocks high, with a pointed roof and two pillars
+OUTLINES.update({
+    "shrine": ("#7a6a40", "#c8b070", 48, 48,
+        "M1 47 L1 43 L5 43 L5 21 L2 21 L24 3 L46 21 L43 21 L43 43 L47 43 L47 47 Z", False),
+})
 # The plants and animals of Arde, from the book 'The Planiverse', facing to the left.
 # Most are not in the game yet, and are shown on the 'Arde' page of the website
 OUTLINES.update({

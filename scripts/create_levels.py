@@ -47,7 +47,8 @@ BRICK = 35
 BAR_PRALA, JIRRI_BASLA = 36, 37
 MIL_DWILI, TAHTI_NEML = 38, 39
 KEY_BLOCK_UP = 40
-TILE_COUNT = 40
+SHRINE = 41
+TILE_COUNT = 41
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks
