@@ -10,6 +10,10 @@ on:
     paths-ignore:
       - "docs/ai_communication/**"
 
+# The least permissions needed: only reading the code
+permissions:
+  contents: read
+
 jobs:
   check_style:
     runs-on: ubuntu-latest

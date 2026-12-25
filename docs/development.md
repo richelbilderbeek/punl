@@ -129,6 +129,65 @@ The image of the open Ardean font on the FAQ page is created by a Python script,
 python3 scripts/create_font_image.py
 ```
 
+## Protecting the repo
+
+To protect the repo against collaborators with bad intent, or a hijacked account
+(requirement R26.17), the repo owner uses these settings,
+with the [GitHub CLI](https://cli.github.com/),
+or at [the settings of the repo](https://github.com/richelbilderbeek/punl/settings).
+
+The history of `main` cannot be rewritten, and `main` cannot be deleted:
+
+```bash
+gh api -X POST repos/richelbilderbeek/punl/rulesets --input - <<'END'
+{"name": "Protect the history of main", "target": "branch", "enforcement": "active",
+ "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
+ "rules": [{"type": "non_fast_forward"}, {"type": "deletion"}]}
+END
+```
+
+Other changes to `main` go via a Pull Request with passing checks,
+and changes to the files in [`.github/CODEOWNERS`](https://github.com/richelbilderbeek/punl/blob/main/.github/CODEOWNERS)
+need the approval of the repo owner. The repo owner (an admin) is exempt:
+
+```bash
+gh api -X POST repos/richelbilderbeek/punl/rulesets --input - <<'END'
+{"name": "Changes to main go via a Pull Request", "target": "branch", "enforcement": "active",
+ "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
+ "bypass_actors": [{"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"}],
+ "rules": [
+  {"type": "pull_request", "parameters": {"required_approving_review_count": 0,
+   "require_code_owner_review": true, "dismiss_stale_reviews_on_push": false,
+   "require_last_push_approval": false, "required_review_thread_resolution": false}},
+  {"type": "required_status_checks", "parameters": {"strict_required_status_checks_policy": false,
+   "required_status_checks": [{"context": "build"}, {"context": "check_code_coverage"},
+    {"context": "check_spelling"}, {"context": "check_style"}]}}]}
+END
+```
+
+The workflows only get the permissions they ask for, and cannot approve Pull Requests:
+
+```bash
+gh api -X PUT repos/richelbilderbeek/punl/actions/permissions/workflow \
+  -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false
+```
+
+Collaborators have the 'Write' role, not 'Maintain' or 'Admin':
+
+```bash
+gh api repos/richelbilderbeek/punl/collaborators --jq '.[] | "\(.login): \(.role_name)"'
+gh api -X PUT repos/richelbilderbeek/punl/collaborators/JohannaSoderstrom -f permission=push
+```
+
+The branch of a merged Pull Request is deleted:
+
+```bash
+gh api -X PATCH repos/richelbilderbeek/punl -F delete_branch_on_merge=true
+```
+
+The API key of the `@claude` workflow has a spending limit,
+set at [the limits of the Anthropic console](https://console.anthropic.com/settings/limits).
+
 ## Website
 
 This website is made with [Zensical](https://zensical.org/).

@@ -164,3 +164,4 @@ Starta
 Träning
 spelare
 JohannaSoderstrom
+CLI
