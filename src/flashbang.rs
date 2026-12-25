@@ -131,28 +131,32 @@ fn hold_space_for_flashbang(
             let current = players.current;
             players.flashbangs[current] -= 1;
             flashbang_time.0 = FLASHBANG_SECONDS;
-            // A bang and a white flash
-            commands.spawn((
-                FlashbangFlash(FLASH_SECONDS),
-                Node {
-                    position_type: PositionType::Absolute,
-                    left: px(0),
-                    top: px(0),
-                    width: percent(100),
-                    height: percent(100),
-                    ..default()
-                },
-                BackgroundColor(Color::WHITE),
-                GlobalZIndex(i32::MAX - 1),
-            ));
-            if let Some(asset_server) = &asset_server {
-                commands.spawn((
-                    FlashbangSound,
-                    AudioPlayer::<AudioSource>::new(asset_server.load("sounds/flashbang.ogg")),
-                    PlaybackSettings::DESPAWN,
-                ));
-            }
+            bang(&mut commands, asset_server.as_deref());
         }
+    }
+}
+
+/// The bang and the white flash of a flashbang
+pub fn bang(commands: &mut Commands, asset_server: Option<&AssetServer>) {
+    commands.spawn((
+        FlashbangFlash(FLASH_SECONDS),
+        Node {
+            position_type: PositionType::Absolute,
+            left: px(0),
+            top: px(0),
+            width: percent(100),
+            height: percent(100),
+            ..default()
+        },
+        BackgroundColor(Color::WHITE),
+        GlobalZIndex(i32::MAX - 1),
+    ));
+    if let Some(asset_server) = asset_server {
+        commands.spawn((
+            FlashbangSound,
+            AudioPlayer::<AudioSource>::new(asset_server.load("sounds/flashbang.ogg")),
+            PlaybackSettings::DESPAWN,
+        ));
     }
 }
 

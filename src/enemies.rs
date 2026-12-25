@@ -2,7 +2,7 @@
 //!
 //! - the floating enemies: sink slowly, then dart up towards the player
 //! - the bouncing enemies: stay where they are, and jump up 3 blocks high, again and again
-//! - `balat_srar`: a neutral animal in a shell, that lies on the bottom of the water of a lower area.
+//! - `balat_srar`: a harmless animal in a shell, that gives energy and lies on the bottom of the water of a lower area.
 //!   It cannot be jumped on
 //!
 //! An enemy starts moving when the player comes near.
@@ -689,11 +689,16 @@ fn enemy_contacts(
             } else if enemy.kind == EnemyKind::BesSallur {
                 contact(&player, body)
             } else {
-                // A balat_srar is a neutral mob: touching it does nothing.
+                // A balat_srar does not hurt: it gives energy, see `crate::balat_srar`.
                 // A Mil Dwili only kills a player under it, see `mil_dwilis_strike`
                 Contact::None
             };
             if touch == Contact::None {
+                if enemy.kind == EnemyKind::BalatSrar && player.overlaps(body) {
+                    commands
+                        .entity(player_entity)
+                        .try_insert(crate::balat_srar::TouchesBalatSrar(entity));
+                }
                 // The player bounces off the enemy
                 for part in enemy.parts(body) {
                     crate::physics::bounce_off(&mut player, &part);
@@ -831,10 +836,10 @@ mod tests {
 
     /// Tests R12.14: A `balat_srar` is an animal in a shell that lives at the bottom of the sea,
     /// as in the book: it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf,
-    /// lying down: two blocks wide and one block high. It is a neutral mob: when the player touches it, nothing happens.
+    /// lying down: two blocks wide and one block high. It does not hurt the player.
     /// As with nearly everything in a 2D world, the sprites of the player and a `balat_srar` never overlap
     #[test]
-    fn a_balat_srar_lies_still_and_is_a_neutral_mob() {
+    fn a_balat_srar_lies_still_and_does_not_hurt() {
         let mut app = play_with(EnemyKind::BalatSrar);
         let (_, start) = enemy(&mut app);
         assert_eq!(start.size, Vec2::new(2.0 * TILE_SIZE, TILE_SIZE));
@@ -844,7 +849,7 @@ mod tests {
         assert_eq!(enemy(&mut app).1.position, start.position);
         let svg = std::fs::read_to_string("assets/sprites/balat_srar.svg").unwrap();
         assert!(svg.contains(r#"width="32" height="16""#));
-        // Walking into it from the side, and jumping on it: nothing happens, and no overlap
+        // Walking into it from the side, and jumping on it: the player is not hurt, and no overlap
         for (offset, velocity) in [
             (
                 Vec2::new(
