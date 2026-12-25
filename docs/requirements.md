@@ -138,7 +138,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 | R9.11 | When a player with thick skin is hit, the player loses its thick skin and is invincible for 5 seconds, with a 1 second sound effect. The player sprite flickers while invincible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3335) |
 | R9.12 | When a player finishes a level with thick skin, the player starts the next level with thick skin too | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2824) |
 | R9.13 | Like all nsana, the main character too ducks for other characters to pass: when the player walks west into an nsana, the player lies down, two blocks wide and one block high, and the nsana walks east over it. When the main character ducks, all it can do is wait or use a flashbang. When the nsana has passed, the main character stands up again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L375) |
-| R9.14 | The player can hold a balloon with 1 arm, as in the 'Opening sequence' | To do | [1](https://github.com/richelbilderbeek/punl/issues/67) |
+| R9.14 | The player can hold a balloon with 1 arm, as in the 'Opening sequence' [![player_1_balloon](sprites/player_1_balloon.svg){ width="24" }](sprites/player_1_balloon.svg) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L713) |
 
 ## 10. Blocks
 
@@ -431,7 +431,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.24 | An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L677) |
+| R12.24 | An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L679) |
 
 ### Kobor Hoot
 
@@ -439,7 +439,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.25 | A Kobor Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L604) |
+| R12.25 | A Kobor Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L606) |
 
 ### Ara Hoot
 
@@ -447,7 +447,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.26 | An Ara Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L614) |
+| R12.26 | An Ara Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L616) |
 
 ### Ra Nifid
 
@@ -465,9 +465,9 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.28 | A Hadmsh Hab is a neutral mob in the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L624) |
-| R12.28.1 | A Hadmsh Hab is a mob shown in the 'Opening sequence', as there the main character floats over the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L657) |
-| R12.28.2 | A Hadmsh Hab is 1 block wide and 1 block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L665) |
+| R12.28 | A Hadmsh Hab is a neutral mob in the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L626) |
+| R12.28.1 | A Hadmsh Hab is a mob shown in the 'Opening sequence', as there the main character floats over the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L659) |
+| R12.28.2 | A Hadmsh Hab is 1 block wide and 1 block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L667) |
 
 ## 13. Screens
 
@@ -592,20 +592,20 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.23 | The game starts with showing the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L358) |
-| R13.24 | The 'Opening sequence' can be stopped directly by pressing the escape key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L371) |
-| R13.25 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L385) |
-| R13.26 | The 'Opening sequence' is only a stub for now: it plays music that fits an opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L406) |
-| R13.27 | The 'Opening sequence' looks the same as a regular game screen: it only shows [the Ardean View](#6-ardean-view), until [the 2D view](#7-the-2d-view) is made visible too, by a flashbang or F1 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L420) |
-| R13.28 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L439) |
-| R13.29 | In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L491) |
-| R13.30 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L524) |
-| R13.31 | The 'Opening sequence' lasts 15 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L547) |
-| R13.32 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L561) |
-| R13.33 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L581) |
-| R13.34 | In the 'Opening sequence', after 5 seconds, Yendred says 'Tonight I will land in the city of Vanizla...' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L500) |
-| R13.35 | In the 'Opening sequence', after 10 seconds, Yendred says 'then I will sleep and continue the journey in the morning.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L512) |
-| R13.36 | In the 'Opening sequence', the player floats only 1 block above the sea. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L688) |
+| R13.23 | The game starts with showing the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L360) |
+| R13.24 | The 'Opening sequence' can be stopped directly by pressing the escape key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L373) |
+| R13.25 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L387) |
+| R13.26 | The 'Opening sequence' is only a stub for now: it plays music that fits an opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L408) |
+| R13.27 | The 'Opening sequence' looks the same as a regular game screen: it only shows [the Ardean View](#6-ardean-view), until [the 2D view](#7-the-2d-view) is made visible too, by a flashbang or F1 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L422) |
+| R13.28 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L441) |
+| R13.29 | In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L493) |
+| R13.30 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L526) |
+| R13.31 | The 'Opening sequence' lasts 15 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L549) |
+| R13.32 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L563) |
+| R13.33 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L583) |
+| R13.34 | In the 'Opening sequence', after 5 seconds, Yendred says 'Tonight I will land in the city of Vanizla...' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L502) |
+| R13.35 | In the 'Opening sequence', after 10 seconds, Yendred says 'then I will sleep and continue the journey in the morning.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L514) |
+| R13.36 | In the 'Opening sequence', the player floats only 1 block above the sea. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L690) |
 
 ## 14. Tutorial Start Screen
 

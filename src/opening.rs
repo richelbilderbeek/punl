@@ -9,7 +9,7 @@
 //! after which it fades out and the main menu is shown.
 //! As an easter egg, holding Space triggers a flashbang, as in the game.
 //!
-//! <img src="https://richelbilderbeek.github.io/punl/sprites/balloon.svg" alt="balloon" height="64">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/player_1_balloon.svg" alt="player_1_balloon" height="128">
 //!
 //! The animals and plants of the sea that are only in the opening sequence:
 //!
@@ -205,13 +205,15 @@ fn end_opening(mut commands: Commands) {
     commands.remove_resource::<OpeningFade>();
 }
 
-/// Yendred is visible, and hangs on a balloon
+/// Yendred is visible, and holds a balloon with one arm
 fn hang_on_balloon(
     mut commands: Commands,
     asset_server: Res<AssetServer>,
-    players: Query<Entity, Added<Player>>,
+    mut players: Query<(Entity, &mut Sprite), Added<Player>>,
 ) {
-    for player in &players {
+    for (player, mut sprite) in &mut players {
+        // Yendred is drawn by the sprite of Yendred holding the balloon
+        sprite.color = Color::NONE;
         commands
             .entity(player)
             .insert(Visibility::Inherited)
@@ -219,11 +221,11 @@ fn hang_on_balloon(
                 player.spawn((
                     Balloon,
                     Sprite {
-                        custom_size: Some(Vec2::new(16.0, 32.0)),
-                        ..Sprite::from_image(asset_server.load("sprites/balloon.svg"))
+                        custom_size: Some(Vec2::new(16.0, 64.0)),
+                        ..Sprite::from_image(asset_server.load("sprites/player_1_balloon.svg"))
                     },
-                    // Above the head of Yendred, who holds its rope
-                    Transform::from_xyz(0.0, crate::game::PLAYER_SIZE.y / 2.0 + 14.0, 0.0),
+                    // The lower half is Yendred, the upper half the balloon above its raised arm
+                    Transform::from_xyz(0.0, crate::game::PLAYER_SIZE.y / 2.0, 0.0),
                 ));
             });
     }
