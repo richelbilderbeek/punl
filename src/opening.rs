@@ -76,7 +76,7 @@ impl Plugin for OpeningPlugin {
                 Update,
                 (
                     hang_on_balloon,
-                    add_sea_life,
+                    add_sea_life.run_if(resource_exists::<crate::game::CurrentLevel>),
                     float_east,
                     stop_opening,
                     fade_out,
@@ -151,12 +151,9 @@ fn hang_on_balloon(
 fn add_sea_life(
     mut commands: Commands,
     asset_server: Res<AssetServer>,
-    level: Option<Res<crate::game::CurrentLevel>>,
+    level: Res<crate::game::CurrentLevel>,
     views: Query<Entity, Added<RegularView>>,
 ) {
-    let Some(level) = level else {
-        return;
-    };
     let tile = crate::level::TILE_SIZE;
     // The surface of the sea: the top of the highest water
     let surface = level
