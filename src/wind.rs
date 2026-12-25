@@ -13,7 +13,10 @@ pub const WIND_LEVEL: usize = 4;
 pub const WIND_SPEED: f32 = 0.3 * crate::physics::WALK_SPEED;
 
 /// The number of wind streaks on the screen, in a level with wind
-pub const WIND_STREAK_COUNT: usize = 0;
+pub const WIND_STREAK_COUNT: usize = 12;
+
+/// How fast a wind streak flies over the screen, in percent of its width per second
+pub const WIND_STREAK_SPEED: f32 = 45.0;
 
 /// A wind streak: a short horizontal line that flies over the screen toward the east,
 /// at a place on the screen, in percent of its width and height
@@ -21,6 +24,73 @@ pub const WIND_STREAK_COUNT: usize = 0;
 pub struct WindStreak {
     pub x: f32,
     pub y: f32,
+}
+
+/// Shows the wind: wind streaks that fly over the screen toward the east.
+/// The raindrops slant in the wind too, see `crate::rain`
+pub struct WindPlugin;
+
+impl Plugin for WindPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(
+            OnEnter(crate::app_state::AppState::Playing),
+            start_wind_streaks,
+        )
+        .add_systems(
+            Update,
+            fly_wind_streaks.run_if(in_state(crate::app_state::AppState::Playing)),
+        );
+    }
+}
+
+/// The node of a wind streak: a short, thin, faint white horizontal line
+fn wind_streak_node(streak: WindStreak) -> Node {
+    Node {
+        position_type: PositionType::Absolute,
+        left: percent(streak.x),
+        top: percent(streak.y),
+        width: px(28),
+        height: px(1),
+        ..default()
+    }
+}
+
+/// In a level with wind, spread the wind streaks over the screen
+fn start_wind_streaks(
+    mut commands: Commands,
+    level: Res<crate::game::LevelNumber>,
+    tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
+) {
+    if wind_of(level.0, tutorial.is_some()) <= 0.0 {
+        return;
+    }
+    for index in 0..WIND_STREAK_COUNT {
+        // Spread evenly, yet not in a grid nor in lines: the R2 sequence
+        let streak = WindStreak {
+            x: (index as f32 * 0.754_877_7).fract() * 100.0,
+            y: (index as f32 * 0.569_840_3).fract() * 100.0,
+        };
+        commands.spawn((
+            DespawnOnExit(crate::app_state::AppState::Playing),
+            streak,
+            wind_streak_node(streak),
+            BackgroundColor(Color::srgba(1.0, 1.0, 1.0, 0.35)),
+        ));
+    }
+}
+
+/// Wind streaks fly toward the east, and start again at the west
+fn fly_wind_streaks(time: Res<Time>, mut streaks: Query<(&mut WindStreak, &mut Node)>) {
+    for (mut streak, mut node) in &mut streaks {
+        streak.x = (streak.x + WIND_STREAK_SPEED * time.delta_secs()) % 100.0;
+        *node = wind_streak_node(*streak);
+    }
+}
+
+/// How far a raindrop moves to the east as it falls a distance down, in a wind
+#[must_use]
+pub fn rain_slant(wind: f32) -> f32 {
+    wind / WIND_SPEED * 0.4
 }
 
 /// The wind in a level, in pixels per second: positive when it blows eastwards,

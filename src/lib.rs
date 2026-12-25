@@ -64,6 +64,7 @@ impl Plugin for GamePlugin {
         app.init_state::<app_state::AppState>()
             .insert_resource(ClearColor(Color::BLACK))
             .add_plugins(rain::RainPlugin)
+            .add_plugins(wind::WindPlugin)
             .add_plugins(houses::HousesPlugin)
             .add_plugins(nsana::NsanaPlugin)
             .add_plugins(tutorial::TutorialPlugin)

@@ -46,31 +46,42 @@ fn raindrop_node(drop: Raindrop) -> Node {
 }
 
 /// In a level where it rains, spread the raindrops over the screen
-fn start_rain(mut commands: Commands, level: Res<LevelNumber>) {
+fn start_rain(
+    mut commands: Commands,
+    level: Res<LevelNumber>,
+    tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
+) {
     if !RAIN_LEVELS.contains(&level.0) {
         return;
     }
+    // In the wind, raindrops slant toward the east
+    let slant = crate::wind::rain_slant(crate::wind::wind_of(level.0, tutorial.is_some()));
     for index in 0..RAINDROP_COUNT {
         // Spread evenly, yet not in a grid nor in lines: the R2 sequence
         let drop = Raindrop {
             x: (index as f32 * 0.754_877_7).fract() * 100.0,
             y: (index as f32 * 0.569_840_3).fract() * 100.0,
-            slant: 0.0,
+            slant,
         };
         commands.spawn((
             DespawnOnExit(AppState::Playing),
             drop,
             raindrop_node(drop),
+            UiTransform::from_rotation(Rot2::radians(-slant.atan())),
             BackgroundColor(Color::srgba(0.4, 0.6, 1.0, 0.5)),
         ));
     }
 }
 
-/// Raindrops fall down, and start again at the top
-fn fall(time: Res<Time>, mut drops: Query<(&mut Raindrop, &mut Node)>) {
-    for (mut drop, mut node) in &mut drops {
-        drop.y = (drop.y + RAIN_SPEED * time.delta_secs()) % 100.0;
+/// Raindrops fall down, slanting toward the east in the wind, and start again at the top
+fn fall(time: Res<Time>, mut drops: Query<(&mut Raindrop, &mut Node, &mut UiTransform)>) {
+    for (mut drop, mut node, mut transform) in &mut drops {
+        let distance = RAIN_SPEED * time.delta_secs();
+        drop.y = (drop.y + distance) % 100.0;
+        drop.x = (drop.x + drop.slant * distance) % 100.0;
         *node = raindrop_node(*drop);
+        // A slanting raindrop leans toward where it goes
+        *transform = UiTransform::from_rotation(Rot2::radians(-drop.slant.atan()));
     }
 }
 
