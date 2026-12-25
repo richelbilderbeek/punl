@@ -12,6 +12,8 @@ These are all the AI communication files, newest first:
 
 <!-- Add a link to every new AI communication file at the top of this list -->
 
+- [`20261225.md`](20261225.md)
+
 ## Rules
 
 - In an AI communication file, an AI agent is only allowed to add new lines at the bottom.
