@@ -1762,4 +1762,24 @@ mod tests {
              It is a shell that looks like a long leaf, as in the book, lying still on the bottom"
         ));
     }
+
+    /// Tests R26.16: A collaborator gets a quick answer from an AI agent by writing `@claude` in an
+    /// issue, a pull request or a comment: the GitHub Actions workflow `.github/workflows/claude.yml`
+    /// then runs Claude, which follows `CLAUDE.md`. When a non-collaborator opens an issue or a pull
+    /// request, or writes `@claude`, this workflow does not run Claude: instead, it writes a comment
+    /// that notifies the repo owner, `richelbilderbeek`
+    #[test]
+    fn collaborators_get_a_quick_answer_from_claude() {
+        let workflow = read(".github/workflows/claude.yml");
+        assert!(workflow.contains("uses: anthropics/claude-code-action@v1"));
+        assert!(workflow.contains("'@claude'"));
+        // Only collaborators: the owner, members and collaborators
+        assert!(workflow.contains(r#"["OWNER","MEMBER","COLLABORATOR"]"#));
+        // Others result in a note to the repo owner
+        assert!(workflow.contains("notify_the_repo_owner:"));
+        assert!(workflow.contains("@richelbilderbeek"));
+        let rules = read("CLAUDE.md");
+        assert!(rules.contains("docs/requirements.md"));
+        assert!(rules.contains("docs/ai_communication/README.md"));
+    }
 }
