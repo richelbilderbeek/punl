@@ -4,7 +4,7 @@
 //! when a wind blows from the west that takes it eastward. It looks the same as
 //! a regular game screen: only the Ardean View is shown, until the 2D view is made visible too.
 //! In the 2D view, the sea can be seen to contain all animals and plants of Arde
-//! that live in or on the sea. It lasts around 60 seconds, or until the escape key is pressed
+//! that live in or on the sea. It lasts 15 seconds, or until the escape key is pressed
 //! or the symbol of the Escape button at the bottom-left is clicked,
 //! after which it fades out and the main menu is shown.
 //! As an easter egg, holding Space triggers a flashbang, as in the game.
@@ -30,7 +30,7 @@ pub const FIRST_STATE: AppState = AppState::Opening;
 pub const OPENING_PATH: &str = "assets/levels/opening.tmx";
 
 /// How long the opening sequence lasts, in seconds, if no key is pressed
-pub const OPENING_SECONDS: f32 = 60.0;
+pub const OPENING_SECONDS: f32 = 15.0;
 
 /// What Yendred says in the opening sequence, as the keys of the texts,
 /// and from how many seconds after the start
@@ -251,7 +251,7 @@ fn float_east(time: Res<Time>, mut players: Query<&mut Body, With<Player>>) {
     }
 }
 
-/// The opening sequence stops when the escape key is pressed, or after around 60 seconds
+/// The opening sequence stops when the escape key is pressed, or after 15 seconds
 fn stop_opening(
     mut commands: Commands,
     time: Res<Time>,
@@ -498,7 +498,7 @@ mod tests {
         updates(&mut app, 10.5);
         let words = vec!["then I will sleep and continue the journey in the morning.".to_string()];
         assert_eq!(said(&mut app), words);
-        updates(&mut app, 20.0);
+        updates(&mut app, 3.0);
         assert_eq!(said(&mut app), words);
     }
 
@@ -525,10 +525,11 @@ mod tests {
         );
     }
 
-    /// Tests R13.31: The 'Opening sequence' lasts around 60 seconds. After that, it fades out,
+    /// Tests R13.31: The 'Opening sequence' lasts 15 seconds. After that, it fades out,
     /// in the same way as when a key is pressed
     #[test]
-    fn the_opening_sequence_lasts_around_60_seconds() {
+    fn the_opening_sequence_lasts_15_seconds() {
+        assert_eq!(OPENING_SECONDS, 15.0);
         let mut app = opening_app();
         updates(&mut app, OPENING_SECONDS - 1.0);
         assert!(!app.world().contains_resource::<OpeningFade>());
