@@ -1666,6 +1666,18 @@ mod tests {
         assert!(section.contains(&format!("_release_0_{minor}/")));
     }
 
+    /// Tests R25.6: Someone that reported a bug that was good enough to reproduce,
+    /// and that was not reported yet, is mentioned in the acknowledgments
+    #[test]
+    fn bug_reporters_are_mentioned_in_the_acknowledgments() {
+        let page = read("docs/acknowledgments.md");
+        let section = page.split("\n## Bug reports\n").nth(1).unwrap();
+        assert!(section.contains(
+            "Someone that reported a bug that was good enough to reproduce,\nand that was not reported yet, is mentioned here."
+        ));
+        assert!(section.contains("[Contributing](contributing.md)"));
+    }
+
     /// Tests R26.2.1: The page of the AI communication is titled 'AI communication'
     #[test]
     fn the_ai_communication_page_is_titled_ai_communication() {
