@@ -1830,4 +1830,40 @@ mod tests {
             );
         }
     }
+
+    /// Tests R1.4: When a requirement mentions another section, such as the 'Start level' screen,
+    /// the 2D view or the main menu, it links to that section
+    #[test]
+    fn requirements_link_to_the_sections_they_mention() {
+        let mentions = [
+            (
+                "the 'start level' screen",
+                "'Start level' screen",
+                "#start-level-screen",
+            ),
+            ("the 2d view", "7. The 2D View", "#7-the-2d-view"),
+            ("the main menu", "Main menu", "#main-menu"),
+            ("developer mode", "20. Developer mode", "#20-developer-mode"),
+        ];
+        let mut section = String::new();
+        let mut links = 0;
+        for line in read("docs/requirements.md").lines() {
+            if let Some(heading) = line
+                .strip_prefix("## ")
+                .or_else(|| line.strip_prefix("### "))
+            {
+                section = heading.to_string();
+            }
+            let Some((_, text, _, _)) = requirement_row(line) else {
+                continue;
+            };
+            for (mention, heading, anchor) in mentions {
+                if section != heading && text.to_lowercase().contains(mention) {
+                    assert!(text.contains(&format!("]({anchor})")), "{line}");
+                    links += 1;
+                }
+            }
+        }
+        assert!(links > 20);
+    }
 }

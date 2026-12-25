@@ -8,7 +8,7 @@ as low as possible while still being visible,
 and the enemies, when shown in debug mode, do not go through the text of the menu screens.
 In the middle is where the character starts: in the menu screens,
 it is invisible and flies, and the Ardean View looks from there.
-Each level has enemies that move, so that the Ardean View changes.
+Each level has multiple enemies and friendly mobs (nsana) that move, so that the Ardean View changes.
 The levels follow the same principles of level design as the other levels:
 no blocks float, and the crates are of the second kind, in the ground.
 The level of the 'Controls' screen has a plant_enemy in the ground.
@@ -23,7 +23,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from create_levels import (  # noqa: E402
-    EXTRA_LIFE_BLOCK_UP, FORWARD_WALKER, GROUND, HARD_BLOCK, PLANT_ENEMY, PLAYER_START,
+    EXTRA_LIFE_BLOCK_UP, FORWARD_WALKER, GROUND, HARD_BLOCK, NSANA, PLANT_ENEMY, PLAYER_START,
     POWER_UP_BLOCK_UP, QUESTION_UP, UPWARDS_WALKER, WALK_ENEMY, Level,
     without_bricks_and_hard_blocks,
 )
@@ -54,6 +54,7 @@ def menu():
     level.set(12, HEIGHT - 2, POWER_UP_BLOCK_UP)
     level.set(3, HEIGHT - 3, WALK_ENEMY)
     level.set(15, HEIGHT - 3, FORWARD_WALKER)
+    level.set(6, HEIGHT - 3, NSANA)
     return level
 
 
@@ -62,6 +63,7 @@ def about():
     level.set(11, HEIGHT - 2, EXTRA_LIFE_BLOCK_UP)
     level.set(3, HEIGHT - 3, UPWARDS_WALKER)
     level.set(9, HEIGHT - 3, WALK_ENEMY)
+    level.set(14, HEIGHT - 3, NSANA)
     return level
 
 
@@ -72,6 +74,7 @@ def controls():
     level.set(14, HEIGHT - 2, QUESTION_UP)
     level.set(3, HEIGHT - 3, WALK_ENEMY)
     level.set(12, HEIGHT - 3, WALK_ENEMY)
+    level.set(7, HEIGHT - 3, NSANA)
     return level
 
 

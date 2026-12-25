@@ -51,8 +51,10 @@ mod tests {
         }
     }
 
+    /// Helps to test R13.1: Each menu screen has its own level, that matches its size,
+    /// with multiple enemies and friendly mobs that move, so that the Ardean View changes
     #[test]
-    fn every_menu_level_has_a_moving_enemy() {
+    fn every_menu_level_has_moving_enemies_and_friendly_mobs() {
         let mut app = test_app();
         for state in [AppState::Menu, AppState::About, AppState::Options] {
             if state != AppState::Menu {
@@ -60,12 +62,23 @@ mod tests {
             }
             app.update();
             let before = enemy_positions(&mut app);
-            assert_ne!(before, [] as [Vec2; 0]);
+            assert!(before.len() >= 2, "{state:?}");
+            let nsana_before = nsana_positions(&mut app);
+            assert!(!nsana_before.is_empty(), "{state:?}");
             for _ in 0..30 {
                 app.update();
             }
             assert_ne!(enemy_positions(&mut app), before, "{state:?}");
+            assert_ne!(nsana_positions(&mut app), nsana_before, "{state:?}");
         }
+    }
+
+    /// The positions of the friendly mobs that move: the nsana
+    fn nsana_positions(app: &mut App) -> Vec<Vec2> {
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&Body, With<crate::nsana::Nsana>>();
+        query.iter(app.world()).map(|body| body.position).collect()
     }
 
     /// Helps to test R6.10: The Ardean View updates when the character moves

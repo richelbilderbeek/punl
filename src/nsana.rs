@@ -52,7 +52,7 @@ impl Plugin for NsanaPlugin {
             (walk_west, pass_each_other)
                 .chain()
                 .after(crate::game::move_player)
-                .run_if(in_state(AppState::Playing))
+                // In every screen that shows a level, also the menu screens
                 .run_if(resource_exists::<CurrentLevel>)
                 .run_if(not(resource_exists::<crate::houses::InHouse>))
                 .run_if(not(resource_exists::<crate::game::Death>)),

@@ -323,39 +323,42 @@ mod tests {
         assert!(app.world().get::<Poisoned>(player).is_none());
     }
 
-    /// Tests R12.22.4: Tahti Neml mostly live near the fields of Jirri Basla, in levels 3 and 7,
-    /// and a few in the other levels that are not in a city. Level 3 introduces the Tahti Neml
+    /// Tests R12.22.4: As the short-tailed shrew on Earth, which it is most similar to, the Tahti Neml
+    /// mostly lives in the cities, in levels 4 and 8, and a few live in the other levels.
+    /// Level 3 introduces the Tahti Neml
     #[test]
-    fn tahti_neml_mostly_live_near_the_fields_of_jirri_basla() {
-        let mut near_fields = 0;
+    fn tahti_neml_mostly_live_in_the_cities() {
+        let cities = [4, 8];
+        let mut in_cities = 0;
         let mut elsewhere = 0;
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             let tahti_nemls = level.find(Tile::TahtiNeml);
-            let fields = level.find(Tile::JirriBasla);
-            if number < 3 || number == 1 || number == LEVEL_COUNT {
+            if number < 3 || number == LEVEL_COUNT {
                 assert!(tahti_nemls.is_empty(), "level {number}");
                 continue;
             }
             assert!(!tahti_nemls.is_empty(), "level {number}");
-            for (column, row) in tahti_nemls {
+            for &(column, row) in &tahti_nemls {
                 // In the ground
                 assert!(
                     level.tile(column as i32, row as i32 - 1) != Tile::Ground,
                     "level {number}"
                 );
-                let near = fields
-                    .iter()
-                    .any(|&(field, _)| (field as i32 - column as i32).abs() <= 10);
-                if near {
-                    near_fields += 1;
-                } else {
-                    elsewhere += 1;
-                }
+            }
+            if cities.contains(&number) {
+                in_cities += tahti_nemls.len();
+            } else {
+                elsewhere += tahti_nemls.len();
+                // A city has more of these than any other level
+                assert!(tahti_nemls.len() < 3, "level {number}");
             }
         }
-        assert!(near_fields > elsewhere, "{near_fields} {elsewhere}");
-        assert!(elsewhere > 0);
+        assert!(in_cities > elsewhere, "{in_cities} {elsewhere}");
+        for city in cities {
+            let level = Level::load(level_path(city)).unwrap();
+            assert!(level.find(Tile::TahtiNeml).len() >= 3, "level {city}");
+        }
         assert!(crate::enemies::introduced_enemies(3).contains(&"tahti_neml"));
     }
 }
