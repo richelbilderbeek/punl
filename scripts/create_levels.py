@@ -50,7 +50,8 @@ KEY_BLOCK_UP = 40
 SHRINE = 41
 ZAR_HYET = 42
 RA_NIFID = 43
-TILE_COUNT = 43
+ILMA_KABOSH = 44
+TILE_COUNT = 44
 
 # Bricks and hard blocks are only used while a menu level is made: in the end,
 # these become ground blocks

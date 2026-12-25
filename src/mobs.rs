@@ -23,6 +23,8 @@ pub enum MobKind {
     Shrine,
     /// A neutral mob that does not harm the player, found outside of the cities
     RaNifid,
+    /// A plant that floats on the sea, as the water hyacinth on Earth
+    IlmaKabosh,
 }
 
 impl MobKind {
@@ -34,6 +36,7 @@ impl MobKind {
             MobKind::JirriBasla => Tile::JirriBasla,
             MobKind::Shrine => Tile::Shrine,
             MobKind::RaNifid => Tile::RaNifid,
+            MobKind::IlmaKabosh => Tile::IlmaKabosh,
         }
     }
 
@@ -45,6 +48,7 @@ impl MobKind {
             MobKind::JirriBasla => Vec2::new(3.0 * TILE_SIZE, TILE_SIZE),
             MobKind::Shrine => Vec2::splat(3.0 * TILE_SIZE),
             MobKind::RaNifid => Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE),
+            MobKind::IlmaKabosh => Vec2::new(0.5 * TILE_SIZE, 0.25 * TILE_SIZE),
         }
     }
 
@@ -56,15 +60,17 @@ impl MobKind {
             MobKind::JirriBasla => include_str!("../assets/sprites/jirri_basla.svg"),
             MobKind::Shrine => include_str!("../assets/sprites/shrine.svg"),
             MobKind::RaNifid => include_str!("../assets/sprites/ra_nifid.svg"),
+            MobKind::IlmaKabosh => include_str!("../assets/sprites/ilma_kabosh.svg"),
         }
     }
 
     /// All kinds of stationary neutral mobs
-    pub const ALL: [MobKind; 4] = [
+    pub const ALL: [MobKind; 5] = [
         MobKind::BarPrala,
         MobKind::JirriBasla,
         MobKind::Shrine,
         MobKind::RaNifid,
+        MobKind::IlmaKabosh,
     ];
 }
 
@@ -92,6 +98,7 @@ pub fn spawn_mobs(
                 MobKind::JirriBasla => assets.jirri_basla.clone(),
                 MobKind::Shrine => assets.shrine.clone(),
                 MobKind::RaNifid => assets.ra_nifid.clone(),
+                MobKind::IlmaKabosh => assets.ilma_kabosh.clone(),
             };
             commands.spawn((
                 DespawnOnExit(state),

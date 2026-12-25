@@ -96,11 +96,13 @@ pub enum Tile {
     ZarHyet,
     /// Where a Ra Nifid, a neutral mob, stands, at its bottom
     RaNifid,
+    /// Where an Ilma Kabosh floats on the sea, on the bottom of its tile
+    IlmaKabosh,
 }
 
 impl Tile {
     /// All tiles, in the order of their Tiled global tile ID
-    pub const ALL: [Tile; 44] = [
+    pub const ALL: [Tile; 45] = [
         Tile::Empty,
         Tile::Ground,
         Tile::Question,
@@ -145,6 +147,7 @@ impl Tile {
         Tile::Shrine,
         Tile::ZarHyet,
         Tile::RaNifid,
+        Tile::IlmaKabosh,
     ];
 
     /// The Tiled global tile ID, where 0 means 'no tile'
@@ -242,6 +245,7 @@ impl Tile {
             Tile::Shrine => "shrine",
             Tile::ZarHyet => "zar_hyet",
             Tile::RaNifid => "ra_nifid",
+            Tile::IlmaKabosh => "ilma_kabosh",
         }
     }
 }

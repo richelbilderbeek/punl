@@ -25,7 +25,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from create_levels import (  # noqa: E402
     BALAT_SRAR, EXTRA_LIFE_BLOCK_UP, FORWARD_WALKER, GROUND, HARD_BLOCK, MIL_DWILI, NSANA,
-    PLANT_ENEMY, PLAYER_START, WATER,
+    ILMA_KABOSH, PLANT_ENEMY, PLAYER_START, WATER,
     POWER_UP_BLOCK_UP, QUESTION_UP, UPWARDS_WALKER, WALK_ENEMY, Level,
     without_bricks_and_hard_blocks,
 )
@@ -95,6 +95,12 @@ def opening():
         level.set(column, bottom, BALAT_SRAR)
     for column in [32, 84]:
         level.set(column, surface, MIL_DWILI)
+    # Close to the start, a Mil Dwili and an Ilma Kabosh, so that the Ardean View shows these.
+    # The water hides a Mil Dwili that floats as usual, so this one sticks out one block.
+    # It is behind the character, who floats east, away from it
+    level.set(1, surface - 1, MIL_DWILI)
+    for column in [9, 20, 46, 60, 76, 100]:
+        level.set(column, surface - 1, ILMA_KABOSH)
     # Only 1 block above the sea: an easter egg. The start is where the bottom of the player is
     level.set(6, surface - 2, PLAYER_START)
     return level

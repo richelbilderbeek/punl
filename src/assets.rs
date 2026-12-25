@@ -40,6 +40,7 @@ pub struct GameAssets {
     pub shrine: Handle<Image>,
     pub zar_hyet: Handle<Image>,
     pub ra_nifid: Handle<Image>,
+    pub ilma_kabosh: Handle<Image>,
     pub jirri_basla: Handle<Image>,
     /// What enemies throw
     /// The sad music on the 'Game Over' screen
@@ -258,6 +259,7 @@ pub fn load_assets(
         shrine: asset_server.load("sprites/shrine.svg"),
         zar_hyet: asset_server.load("sprites/zar_hyet.svg"),
         ra_nifid: asset_server.load("sprites/ra_nifid.svg"),
+        ilma_kabosh: asset_server.load("sprites/ilma_kabosh.svg"),
         jirri_basla: asset_server.load("sprites/jirri_basla.svg"),
         game_over_music: asset_server.load("music/game_over.ogg"),
         extra_life_sound: asset_server.load("sounds/extra_life.ogg"),

@@ -159,6 +159,7 @@ TILES.append(
 TILES.append(("shrine", OUTLINES["shrine"][0], tile_shapes("shrine")))
 TILES.append(("zar_hyet", OUTLINES["zar_hyet"][0], tile_shapes("zar_hyet")))
 TILES.append(("ra_nifid", OUTLINES["ra_nifid"][0], tile_shapes("ra_nifid")))
+TILES.append(("ilma_kabosh", OUTLINES["ilma_kabosh"][0], tile_shapes("ilma_kabosh")))
 
 
 # In level design, with Tiled, tiles show what they will be in the game:

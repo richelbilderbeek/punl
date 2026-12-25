@@ -50,29 +50,32 @@ pub struct Said {
 /// How long the opening sequence takes to fade out, in seconds
 pub const FADE_SECONDS: f32 = 1.0;
 
-/// The animals and plants of Arde that live in or on the sea, which are not in the game itself,
+/// The animals and plants of Arde that live in the sea, which are only in the 2D view of
+/// the opening sequence, in high abundance, as an easter egg:
 /// as the name of their sprite, and where they are: their column and how deep below the surface
-/// of the sea, in blocks. The Balat Srar and the Mil Dwili are in the level of the opening sequence
-pub const SEA_LIFE: [(&str, f32, f32); 8] = [
-    ("ilma_kabosh", 14.0, 0.0),
-    ("kobor_hoot", 22.0, 2.0),
-    ("ara_hoot", 30.0, 3.5),
-    ("hadmsh_hab", 38.0, 5.0),
-    ("ilma_kabosh", 52.0, 0.0),
-    ("ara_hoot", 64.0, 1.5),
-    ("kobor_hoot", 76.0, 4.0),
-    ("hadmsh_hab", 88.0, 5.0),
-];
+/// of the sea, in blocks. The Balat Srar, the Mil Dwili and the Ilma Kabosh are in the level
+/// of the opening sequence, so that the Ardean View sees these
+#[must_use]
+pub fn sea_life() -> Vec<(&'static str, f32, f32)> {
+    (0..36)
+        .flat_map(|index| {
+            let column = 4.0 + index as f32 * 3.2;
+            [
+                ("kobor_hoot", column, 1.0 + (index % 3) as f32),
+                ("ara_hoot", column + 1.6, 0.5 + (index % 4) as f32 * 0.8),
+                ("hadmsh_hab", column + 0.8, 5.0),
+            ]
+        })
+        .collect()
+}
 
 /// The size of an animal or plant of the sea:
-/// a Kobor Hoot and an Ara Hoot are 0.25 by 0.25 blocks, a Hadmsh Hab is one block,
-/// an Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high
+/// a Kobor Hoot and an Ara Hoot are 0.25 by 0.25 blocks, a Hadmsh Hab is one block
 #[must_use]
 pub fn sea_life_size(name: &str) -> Vec2 {
     let tile = crate::level::TILE_SIZE;
     match name {
         "kobor_hoot" | "ara_hoot" => Vec2::splat(0.25 * tile),
-        "ilma_kabosh" => Vec2::new(0.5 * tile, 0.25 * tile),
         // A Hadmsh Hab
         _ => Vec2::splat(tile),
     }
@@ -248,7 +251,7 @@ fn add_sea_life(
         .min()
         .map_or(0.0, |row| (level.0.height() - row) as f32 * tile);
     for view in &views {
-        for (name, column, depth) in SEA_LIFE {
+        for (name, column, depth) in sea_life() {
             // Its top is at its depth below the surface
             let height = sea_life_size(name).y;
             let position = Vec2::new(column * tile, surface - depth * tile - height / 2.0);
@@ -476,9 +479,16 @@ mod tests {
             .iter(app.world())
             .map(|life| life.0)
             .collect();
-        for name in ["ilma_kabosh", "kobor_hoot", "ara_hoot", "hadmsh_hab"] {
+        for name in ["kobor_hoot", "ara_hoot", "hadmsh_hab"] {
             assert!(sea_life.contains(&name), "{name}");
         }
+        let ilma_kabosh = app
+            .world_mut()
+            .query::<&crate::mobs::Mob>()
+            .iter(app.world())
+            .filter(|mob| mob.0 == crate::mobs::MobKind::IlmaKabosh)
+            .count();
+        assert_ne!(ilma_kabosh, 0);
     }
 
     /// What is said, in text balloons
@@ -680,11 +690,20 @@ mod tests {
     #[test]
     fn an_ilma_kabosh_is_half_a_block_wide_and_a_quarter_block_high() {
         let mut app = opening_app();
-        let sizes = sea_life_sizes(&mut app, "ilma_kabosh");
-        assert_ne!(sizes.len(), 0);
         let tile = crate::level::TILE_SIZE;
-        let size = Some(Vec2::new(0.5 * tile, 0.25 * tile));
-        assert!(sizes.iter().all(|&s| s == size));
+        let sizes: Vec<Vec2> = app
+            .world_mut()
+            .query::<(&Body, &crate::mobs::Mob)>()
+            .iter(app.world())
+            .filter(|(_, mob)| mob.0 == crate::mobs::MobKind::IlmaKabosh)
+            .map(|(body, _)| body.size)
+            .collect();
+        assert_ne!(sizes.len(), 0);
+        assert!(
+            sizes
+                .iter()
+                .all(|&s| s == Vec2::new(0.5 * tile, 0.25 * tile))
+        );
     }
 
     /// Tests R13.36: In the 'Opening sequence', the player floats only 1 block above the sea.
@@ -731,5 +750,87 @@ mod tests {
             .unwrap()
             .color;
         assert_eq!(color.alpha(), 0.0);
+    }
+
+    /// The things that the Ardean View sees in the opening sequence, as in `update_ardean_view`:
+    /// the enemies and the mobs
+    fn things(app: &mut App) -> Vec<(Vec2, crate::ardean_view::Thing)> {
+        let mut things: Vec<(Vec2, crate::ardean_view::Thing)> = app
+            .world_mut()
+            .query::<(&Body, &crate::enemies::Enemy)>()
+            .iter(app.world())
+            .map(|(body, enemy)| (body.position, crate::ardean_view::Thing::Enemy(enemy.kind)))
+            .collect();
+        things.extend(
+            app.world_mut()
+                .query::<(&Body, &crate::mobs::Mob)>()
+                .iter(app.world())
+                .map(|(body, mob)| (body.position, crate::ardean_view::Thing::Mob(mob.0))),
+        );
+        things
+    }
+
+    /// Tests R13.37: The Ardean View works as usual in the 'Opening sequence'
+    #[test]
+    fn the_ardean_view_works_as_usual_in_the_opening_sequence() {
+        let mut app = opening_app();
+        let mesh = app
+            .world_mut()
+            .query_filtered::<&Mesh2d, With<crate::ardean_view::ArdeanView>>()
+            .single(app.world())
+            .unwrap()
+            .0
+            .clone();
+        let vertices = app
+            .world()
+            .resource::<Assets<Mesh>>()
+            .get(&mesh)
+            .unwrap()
+            .count_vertices();
+        assert_ne!(vertices, 0);
+    }
+
+    /// Tests R13.38: The level of the 'Opening sequence' is set up to at least show a Mil Dwili
+    /// and an Ilma Kabosh in the Ardean View
+    #[test]
+    fn the_ardean_view_shows_a_mil_dwili_and_an_ilma_kabosh() {
+        let mut app = opening_app();
+        let level = app
+            .world()
+            .resource::<crate::game::CurrentLevel>()
+            .0
+            .clone();
+        let player = *app
+            .world_mut()
+            .query_filtered::<&Body, With<Player>>()
+            .single(app.world())
+            .unwrap();
+        let things = things(&mut app);
+        let seen = |things: &[(Vec2, crate::ardean_view::Thing)]| {
+            crate::ardean_view::view_colors(
+                &level,
+                things,
+                player.position,
+                crate::ardean_view::SIGHT_DISTANCE,
+            )
+        };
+        let all = seen(&things);
+        for kind in [
+            crate::ardean_view::Thing::Enemy(crate::enemies::EnemyKind::MilDwili),
+            crate::ardean_view::Thing::Mob(crate::mobs::MobKind::IlmaKabosh),
+        ] {
+            let others: Vec<_> = things.iter().copied().filter(|&(_, t)| t != kind).collect();
+            assert_ne!(seen(&others), all, "{kind:?} is not seen");
+        }
+    }
+
+    /// Tests R13.39: In the 2D View of the 'Opening sequence', all other sea creatures
+    /// are shown in high abundance. This is an easter egg
+    #[test]
+    fn the_2d_view_shows_many_sea_creatures() {
+        let mut app = opening_app();
+        for name in ["kobor_hoot", "ara_hoot", "hadmsh_hab"] {
+            assert!(sea_life_sizes(&mut app, name).len() >= 20, "{name}");
+        }
     }
 }
