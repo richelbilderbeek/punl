@@ -27,14 +27,12 @@
 
 use bevy::prelude::*;
 use bevy::render::view::screenshot::{Screenshot, save_to_disk};
-use super_ardean_brothers::app_state::AppState;
-use super_ardean_brothers::assets::GameAssets;
-use super_ardean_brothers::game::{
-    Invincible, LevelNumber, LevelPath, Player, spawn_cross, spawn_extra_life,
-};
-use super_ardean_brothers::level::level_path;
-use super_ardean_brothers::physics::Body;
-use super_ardean_brothers::players::Players;
+use punl::app_state::AppState;
+use punl::assets::GameAssets;
+use punl::game::{Invincible, LevelNumber, LevelPath, Player, spawn_cross, spawn_extra_life};
+use punl::level::level_path;
+use punl::physics::Body;
+use punl::players::Players;
 
 /// The player cannot be hurt, so that a screenshot shows the level with its enemies
 #[derive(Resource)]
@@ -114,10 +112,8 @@ fn main() {
                 ..default()
             }),
     )
-    .add_plugins(super_ardean_brothers::GamePlugin)
-    .insert_resource(super_ardean_brothers::developer::DeveloperMode(
-        developer_mode,
-    ))
+    .add_plugins(punl::GamePlugin)
+    .insert_resource(punl::developer::DeveloperMode(developer_mode))
     .insert_resource(Target {
         state,
         path: arguments[2].clone(),
@@ -127,16 +123,14 @@ fn main() {
     .add_systems(Update, (keep_invincible, hide_player));
     // The language, such as `SCREENSHOT_LANGUAGE=sv` for Swedish
     if std::env::var("SCREENSHOT_LANGUAGE").as_deref() == Ok("sv") {
-        app.insert_resource(super_ardean_brothers::locale::Language::Swedish);
+        app.insert_resource(punl::locale::Language::Swedish);
     }
     if arguments[1] == "opening_2d" {
-        app.insert_resource(super_ardean_brothers::developer::TwoDView(true));
+        app.insert_resource(punl::developer::TwoDView(true));
     }
     if arguments[1] == "tutorial" {
-        app.insert_resource(super_ardean_brothers::level_start::TutorialPlaying)
-            .insert_resource(super_ardean_brothers::game::LevelPath(
-                super_ardean_brothers::level::TUTORIAL_PATH.into(),
-            ));
+        app.insert_resource(punl::level_start::TutorialPlaying)
+            .insert_resource(punl::game::LevelPath(punl::level::TUTORIAL_PATH.into()));
     }
     app.run();
 }
@@ -202,8 +196,8 @@ fn take_screenshot(
         }
         // A flashbang, fully shown
         if name.starts_with("flashbang:") && *frame == 240 {
-            commands.insert_resource(super_ardean_brothers::flashbang::FlashbangTime(
-                super_ardean_brothers::flashbang::FLASHBANG_SECONDS - 1.0,
+            commands.insert_resource(punl::flashbang::FlashbangTime(
+                punl::flashbang::FLASHBANG_SECONDS - 1.0,
             ));
         }
     }
@@ -245,12 +239,12 @@ fn take_screenshot(
     }
     // A flashbang whose 2D view is halfway fading out
     if name == "flashbang_fading" && *frame == 90 {
-        commands.insert_resource(super_ardean_brothers::flashbang::FlashbangTime(
-            super_ardean_brothers::flashbang::FLASHBANG_FADE_SECONDS / 2.0,
+        commands.insert_resource(punl::flashbang::FlashbangTime(
+            punl::flashbang::FLASHBANG_FADE_SECONDS / 2.0,
         ));
     }
     if name == "dying" && *frame == 60 {
-        commands.insert_resource(super_ardean_brothers::game::Death::new());
+        commands.insert_resource(punl::game::Death::new());
     }
     // In level 2, wait until the plant has come out of its pipe
     let screenshot_frame = if name.starts_with("cleared:") {

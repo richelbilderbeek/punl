@@ -15,11 +15,11 @@
 use bevy::prelude::*;
 use bevy::state::app::StatesPlugin;
 use bevy::time::TimeUpdateStrategy;
+use punl::GamePlugin;
+use punl::app_state::AppState;
+use punl::game::{LevelNumber, LevelPath};
+use punl::level::level_path;
 use std::time::{Duration, Instant};
-use super_ardean_brothers::GamePlugin;
-use super_ardean_brothers::app_state::AppState;
-use super_ardean_brothers::game::{LevelNumber, LevelPath};
-use super_ardean_brothers::level::level_path;
 
 /// The number of frames that are measured
 const FRAMES: usize = 3000;

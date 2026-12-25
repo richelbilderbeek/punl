@@ -494,10 +494,7 @@ mod tests {
     use super::*;
 
     fn temp_path(name: &str) -> std::path::PathBuf {
-        std::env::temp_dir().join(format!(
-            "super_ardean_brothers_{}_{name}",
-            std::process::id()
-        ))
+        std::env::temp_dir().join(format!("punl_{}_{name}", std::process::id()))
     }
 
     #[test]

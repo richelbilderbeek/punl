@@ -26,5 +26,5 @@ jobs:
         with:
           # The web version of the game and the documentation of the code
           # are built when the website is deployed
-          args: --verbose --no-progress --exclude 'docs/web/index.html' --exclude 'code/super_ardean_brothers' --exclude 'profile/flame_graph.svg' --exclude 'profile/runtime_speed_profile.svg' --exclude-path 'docs/ai_communication' './*.md' './docs/**/*.md'
+          args: --verbose --no-progress --exclude 'docs/web/index.html' --exclude 'code/punl' --exclude 'profile/flame_graph.svg' --exclude 'profile/runtime_speed_profile.svg' --exclude-path 'docs/ai_communication' './*.md' './docs/**/*.md'
           fail: true

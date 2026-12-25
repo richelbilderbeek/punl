@@ -341,7 +341,7 @@ mod tests {
     fn the_game_starts_with_the_opening_sequence() {
         assert_eq!(FIRST_STATE, AppState::Opening);
         let main = std::fs::read_to_string("src/main.rs").unwrap();
-        assert!(main.contains(".insert_state(super_ardean_brothers::opening::FIRST_STATE)"));
+        assert!(main.contains(".insert_state(punl::opening::FIRST_STATE)"));
         // A game that starts in the first state shows the opening sequence
         let mut app = test_app_without_developer_mode();
         app.insert_state(FIRST_STATE);

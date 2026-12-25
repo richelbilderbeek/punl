@@ -53,7 +53,7 @@ pub fn test_app_without_developer_mode() -> App {
 #[must_use]
 pub fn temp_level_path(name: &str) -> PathBuf {
     std::env::temp_dir().join(format!(
-        "super_ardean_brothers_{}_{name}_{:?}.tmx",
+        "punl_{}_{name}_{:?}.tmx",
         std::process::id(),
         std::thread::current().id()
     ))

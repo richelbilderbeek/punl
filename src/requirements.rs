@@ -157,7 +157,7 @@ mod tests {
     #[test]
     fn the_crate_is_punl() {
         assert!(read("Cargo.toml").contains("name = \"punl\""));
-        assert!(!read("Cargo.toml").contains("super_ardean_brothers"));
+        assert!(!read("Cargo.toml").contains(&["super", "ardean", "brothers"].join("_")));
     }
 
     /// Tests R3.1: The code is at <https://github.com/richelbilderbeek/punl>
@@ -386,7 +386,7 @@ mod tests {
     /// Tests R22.19: A 'Documentation' page shows the documentation generated from the code
     #[test]
     fn the_website_shows_the_documentation_of_the_code() {
-        assert!(read("docs/documentation.md").contains("code/super_ardean_brothers/index.html"));
+        assert!(read("docs/documentation.md").contains("code/punl/index.html"));
         assert!(
             read(".github/workflows/deploy_website.yml").contains("build_code_documentation.sh")
         );
@@ -601,7 +601,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R15.10: All levels are made by the script [`scripts/`create_levels`.py`](https://github.com/richelbilderbeek/`super_ardean_brothers`/blob/main/scripts/`create_levels`.py)
+    /// Helps to test R15.10: All levels are made by the script [`scripts/`create_levels`.py`](https://github.com/richelbilderbeek/`punl`/blob/main/scripts/`create_levels`.py)
     #[test]
     fn all_levels_are_made_by_a_script() {
         let script = read("scripts/create_levels.py");
@@ -727,7 +727,7 @@ mod tests {
     #[test]
     fn classes_and_modules_on_the_documentation_page_link_to_their_documentation() {
         let page = read("docs/documentation.md");
-        let code = "https://richelbilderbeek.github.io/punl/code/super_ardean_brothers/";
+        let code = "https://richelbilderbeek.github.io/punl/code/punl/";
         // A class in a diagram
         assert!(page.contains(&format!(
             "click BouncePlugin href \"{code}bounce/struct.BouncePlugin.html\""
