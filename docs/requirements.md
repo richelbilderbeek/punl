@@ -378,6 +378,8 @@ Table 1: which enemies are introduced at which level
 
 ### Mil Dwili
 
+[![mil_dwili](sprites/mil_dwili.svg){ width="48" }](sprites/mil_dwili.svg)
+
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R12.21 | A Mil Dwili is an enemy that floats in the many water pits of Arde. It is 2 blocks wide and 3 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L931), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
@@ -385,6 +387,8 @@ Table 1: which enemies are introduced at which level
 | R12.21.2 | When the player is under a Mil Dwili, the Mil Dwili extends its arms and kills the player at once, even when the player has thick skin | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1015), [2](sprites/mil_dwili_striking.svg) |
 
 ### Tahti Neml
+
+[![tahti_neml](sprites/tahti_neml.svg){ width="24" }](sprites/tahti_neml.svg)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
