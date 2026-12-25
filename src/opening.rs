@@ -4,7 +4,7 @@
 //! when a wind blows from the west that takes it eastward. It looks the same as
 //! a regular game screen: only the Ardean View is shown, until the 2D view is made visible too.
 //! In the 2D view, the sea can be seen to contain all animals and plants of Arde
-//! that live in or on the sea. It lasts around 60 seconds, or until any key is pressed,
+//! that live in or on the sea. It lasts around 60 seconds, or until any regular key is pressed,
 //! after which it fades out and the main menu is shown.
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/balloon.svg" alt="balloon" height="64">
@@ -183,7 +183,7 @@ fn float_east(time: Res<Time>, mut players: Query<&mut Body, With<Player>>) {
     }
 }
 
-/// The opening sequence stops when any key is pressed, apart from the keys of developer mode,
+/// The opening sequence stops when any regular key is pressed, i.e. not the F keys,
 /// or after around 60 seconds
 fn stop_opening(
     mut commands: Commands,
@@ -196,17 +196,21 @@ fn stop_opening(
     if fade.is_some() {
         return;
     }
-    let developer_keys = [
+    let f_keys = [
         KeyCode::F1,
         KeyCode::F2,
         KeyCode::F3,
         KeyCode::F4,
         KeyCode::F5,
         KeyCode::F6,
+        KeyCode::F7,
+        KeyCode::F8,
+        KeyCode::F9,
+        KeyCode::F10,
+        KeyCode::F11,
+        KeyCode::F12,
     ];
-    let key_pressed = keys
-        .get_just_pressed()
-        .any(|key| !developer_keys.contains(key));
+    let key_pressed = keys.get_just_pressed().any(|key| !f_keys.contains(key));
     if key_pressed || opening_time.0 >= OPENING_SECONDS {
         commands.insert_resource(OpeningFade(Timer::from_seconds(
             FADE_SECONDS,
@@ -279,7 +283,7 @@ mod tests {
         assert_eq!(state(&app), AppState::Opening);
     }
 
-    /// Tests R13.24: The 'Opening sequence' can be stopped directly by pressing any key
+    /// Tests R13.24: The 'Opening sequence' can be stopped directly by pressing any regular key, i.e. not the F keys
     #[test]
     fn the_opening_sequence_can_be_stopped_by_pressing_any_key() {
         for key in [KeyCode::KeyA, KeyCode::Space, KeyCode::Enter] {
@@ -287,10 +291,12 @@ mod tests {
             press(&mut app, key);
             assert!(app.world().contains_resource::<OpeningFade>(), "{key:?}");
         }
-        // The keys of developer mode, such as F1 to show the 2D view, do not stop it
-        let mut app = opening_app();
-        press(&mut app, KeyCode::F1);
-        assert!(!app.world().contains_resource::<OpeningFade>());
+        // The F keys, such as F1 to show the 2D view, do not stop it
+        for key in [KeyCode::F1, KeyCode::F6, KeyCode::F12] {
+            let mut app = opening_app();
+            press(&mut app, key);
+            assert!(!app.world().contains_resource::<OpeningFade>(), "{key:?}");
+        }
     }
 
     /// Tests R13.25: When the 'Opening sequence' is stopped, the opening sequence fades out,
