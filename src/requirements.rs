@@ -1677,4 +1677,23 @@ mod tests {
         let script = read("scripts/create_ardean_font.py");
         assert!(script.contains(r#"("J", "o")"#));
     }
+
+    /// Tests R25.15: Besides the repo owner, `richelbilderbeek`, the collaborators are `JeanMarcBilderbeek`
+    /// and `JohannaSoderstrom`. They are listed on the Acknowledgments page
+    #[test]
+    fn the_collaborators_are_listed_on_the_acknowledgments_page() {
+        let page = read("docs/acknowledgments.md");
+        let humans = page.split("## Humans").nth(1).unwrap();
+        let humans = humans.split("## AI agents").next().unwrap();
+        for user in [
+            "richelbilderbeek",
+            "JeanMarcBilderbeek",
+            "JohannaSoderstrom",
+        ] {
+            assert!(
+                humans.contains(&format!("[`{user}`](https://github.com/{user})")),
+                "{user}"
+            );
+        }
+    }
 }

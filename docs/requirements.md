@@ -722,6 +722,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R25.12 | If a Pull Request does not conflict with the requirements of this repo, it is accepted. In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1016) |
 | R25.13 | All CI scripts must pass for any contribution to be accepted | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1073) |
 | R25.14 | Contributions are not allowed to reduce the amount of testing in CI scripts | Done | [1](https://github.com/richelbilderbeek/super_ardean_brothers/blob/main/src/requirements.rs#L1079) |
+| R25.15 | Besides the repo owner, [`richelbilderbeek`](https://github.com/richelbilderbeek), the collaborators are [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek) and [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom). They are listed on the [Acknowledgments](acknowledgments.md) page | To do | [1](https://github.com/richelbilderbeek/super_ardean_brothers/issues/24) |
 
 ## 26. AI collaboration
 
