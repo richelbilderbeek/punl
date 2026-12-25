@@ -428,7 +428,9 @@ Table 1: which enemies are introduced at which level
 
 [![ilma_kabosh](sprites/ilma_kabosh.svg){ width="24" }](sprites/ilma_kabosh.svg)
 
-There are no requirements for this organism yet.
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R12.28 | An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high | To do | [1](https://github.com/richelbilderbeek/punl/issues/65) |
 
 ### Kobor Hoot
 

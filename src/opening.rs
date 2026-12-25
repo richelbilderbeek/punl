@@ -669,4 +669,15 @@ mod tests {
                 .all(|&s| s == size)
         );
     }
+
+    /// Tests R12.28: An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high
+    #[test]
+    fn an_ilma_kabosh_is_half_a_block_wide_and_a_quarter_block_high() {
+        let mut app = opening_app();
+        let sizes = sea_life_sizes(&mut app, "ilma_kabosh");
+        assert_ne!(sizes.len(), 0);
+        let tile = crate::level::TILE_SIZE;
+        let size = Some(Vec2::new(0.5 * tile, 0.25 * tile));
+        assert!(sizes.iter().all(|&s| s == size));
+    }
 }
