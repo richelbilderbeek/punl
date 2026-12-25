@@ -1255,3 +1255,116 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod balat_srar_tests {
+    use super::*;
+    use crate::app_state::AppState;
+    use crate::balat_srar::Energized;
+    use crate::flashbang::{FlashbangFlash, FlashbangShown, GameMode, START_FLASHBANGS};
+    use crate::game::tests_support::{died, flat_level, player_body, set_player};
+    use crate::game::{LevelPath, Player};
+    use crate::level::Tile;
+    use crate::physics::Body;
+    use crate::players::Players;
+    use crate::test_utils::*;
+
+    /// A flat level with a Balat Srar on the ground, at column 10
+    fn play_with_a_balat_srar(mode: GameMode) -> App {
+        let mut level = flat_level();
+        level.set_tile(10, 12, Tile::BalatSrar);
+        let mut app = test_app();
+        app.insert_resource(mode);
+        let path = temp_level_path("balat_srar");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        app
+    }
+
+    /// Put the player against the left side of the Balat Srar
+    fn touch(app: &mut App) {
+        let body = *app
+            .world_mut()
+            .query_filtered::<&Body, With<Enemy>>()
+            .single(app.world())
+            .unwrap();
+        let player = player_body(app);
+        let x = body.position.x - f32::midpoint(body.size.x, player.size.x) + 2.0;
+        set_player(app, Vec2::new(x, player.position.y), Vec2::ZERO);
+        for _ in 0..3 {
+            app.update();
+        }
+    }
+
+    /// How fast the player walks, away from the Balat Srar
+    fn speed(app: &mut App) -> f32 {
+        hold(app, KeyCode::ArrowLeft);
+        app.update();
+        let speed = player_body(app).velocity.x.abs();
+        release(app, KeyCode::ArrowLeft);
+        app.update();
+        speed
+    }
+
+    fn shown(app: &App) -> bool {
+        app.world().resource::<FlashbangShown>().0
+    }
+
+    fn wait(app: &mut App, seconds: f32) {
+        for _ in 0..(seconds / 0.02) as usize {
+            app.update();
+        }
+    }
+
+    /// Tests R12.14.2: the first time the player touches a Balat Srar, the player gets energy:
+    /// the player walks 50% faster for 30 seconds. A Balat Srar gives its energy once
+    #[test]
+    fn a_balat_srar_gives_energy_once() {
+        let mut app = play_with_a_balat_srar(GameMode::Beginner);
+        let normal = speed(&mut app);
+        assert!(normal > 0.0);
+        touch(&mut app);
+        assert!(!died(&app));
+        let fast = speed(&mut app);
+        assert!((fast - 1.5 * normal).abs() < 0.01, "{fast} {normal}");
+        // Just before 30 seconds, the player still has energy, after that it has worn off
+        wait(&mut app, 29.0);
+        assert_eq!(count::<Energized>(&mut app), 1);
+        wait(&mut app, 1.5);
+        assert_eq!(count::<Energized>(&mut app), 0);
+        assert!((speed(&mut app) - normal).abs() < 0.01);
+        // Touching it again does nothing
+        touch(&mut app);
+        assert_eq!(count::<Energized>(&mut app), 0);
+        assert!(!shown(&app));
+        assert_eq!(count::<Player>(&mut app), 1);
+    }
+
+    /// Tests R12.14.3: when a Balat Srar gives its energy, it also triggers a flashbang:
+    /// the 2D view is shown for 30 seconds, of which it fades out in the last 5 seconds.
+    /// This does not use up a flashbang of the player. In Expert mode, there is no flashbang
+    #[test]
+    fn a_balat_srar_triggers_a_flashbang_of_30_seconds() {
+        let mut app = play_with_a_balat_srar(GameMode::Beginner);
+        assert!(!shown(&app));
+        touch(&mut app);
+        assert!(shown(&app));
+        assert_eq!(count::<FlashbangFlash>(&mut app), 1);
+        assert_eq!(
+            app.world().resource::<Players>().flashbangs[0],
+            START_FLASHBANGS
+        );
+        wait(&mut app, 29.0);
+        assert!(shown(&app));
+        wait(&mut app, 1.5);
+        assert!(!shown(&app));
+        // In Expert mode, there is only energy
+        let mut app = play_with_a_balat_srar(GameMode::Expert);
+        touch(&mut app);
+        assert_eq!(count::<Energized>(&mut app), 1);
+        assert!(!shown(&app));
+        assert_eq!(count::<FlashbangFlash>(&mut app), 0);
+    }
+}
