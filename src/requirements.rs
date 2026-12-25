@@ -1866,4 +1866,12 @@ mod tests {
         }
         assert!(links > 20);
     }
+
+    /// Tests R25.16: Whenever a Pull Request is merged, the person that created it is thanked
+    #[test]
+    fn the_creator_of_a_merged_pull_request_is_thanked() {
+        let rule = "Whenever a Pull Request is merged, the person that created it is thanked";
+        assert!(read("docs/contributing.md").contains(rule));
+        assert!(read("CLAUDE.md").contains(rule));
+    }
 }

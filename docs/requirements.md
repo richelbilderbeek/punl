@@ -766,6 +766,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R25.13 | All CI scripts must pass for any contribution to be accepted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1087) |
 | R25.14 | Contributions are not allowed to reduce the amount of testing in CI scripts | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1093) |
 | R25.15 | Besides the repo owner, [`richelbilderbeek`](https://github.com/richelbilderbeek), the collaborators are [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek) and [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom). They are listed on the [Acknowledgments](acknowledgments.md) page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1687) |
+| R25.16 | Whenever a Pull Request is merged, the person that created it is thanked | To do | [1](https://github.com/richelbilderbeek/punl/issues/46) |
 
 ## 26. AI collaboration
 
