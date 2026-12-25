@@ -164,16 +164,30 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | R10.2.7 | all crates look the same: what is inside a crate is a surprise to the player until opening it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1081) |
 | R10.2.8 | a crate that creates a cross is not opened when the player already has thick skin. It can be opened once the player has lost its thick skin | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2430) |
 
-### Lower areas: quicksand, water and their edges
+### Quicksand
 
-[![quicksand](sprites/tiles/quicksand.svg){ width="48" }](sprites/tiles/quicksand.svg) [![quicksand](sprites/design_tiles/quicksand.svg){ width="48" }](sprites/design_tiles/quicksand.svg) [![water](sprites/tiles/water.svg){ width="48" }](sprites/tiles/water.svg) [![water](sprites/design_tiles/water.svg){ width="48" }](sprites/design_tiles/water.svg) [![pit_edge](sprites/tiles/pit_edge.svg){ width="48" }](sprites/tiles/pit_edge.svg) [![pit_edge](sprites/design_tiles/pit_edge.svg){ width="48" }](sprites/design_tiles/pit_edge.svg)
+[![quicksand](sprites/tiles/quicksand.svg){ width="48" }](sprites/tiles/quicksand.svg) [![quicksand](sprites/design_tiles/quicksand.svg){ width="48" }](sprites/design_tiles/quicksand.svg)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R10.3 | Instead of pits, a level has patches of quicksand, two blocks deep, under a firm-looking crust. Unlike lava, quicksand does not kill the player that touches it: the player sinks slowly into it and cannot jump out of it. The player dies when its head is under the quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1362) |
 | R10.3.1 | Due to the way quicksand comes to be, from water that is trapped in a hollow, quicksand is at the same height as the regular ground blocks around it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1389), [2](screenshots/2026-12-25_release_0_28/quicksand.png) |
 | R10.3.2 | The sprite of quicksand reflects quicksand in a 2D world: only its top line is visible. The top line is not perfectly straight, but has a subtle wobble, due to the nature of quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1057), [2](sprites/tiles/quicksand.svg) |
+
+### Water
+
+[![water](sprites/tiles/water.svg){ width="48" }](sprites/tiles/water.svg) [![water](sprites/design_tiles/water.svg){ width="48" }](sprites/design_tiles/water.svg)
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
 | R10.4 | Some lower areas hold water instead of quicksand. The player can walk through water | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1423) |
+
+### Edges of lower areas
+
+[![pit_edge](sprites/tiles/pit_edge.svg){ width="48" }](sprites/tiles/pit_edge.svg) [![pit_edge](sprites/design_tiles/pit_edge.svg){ width="48" }](sprites/design_tiles/pit_edge.svg)
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
 | R10.5 | The ground blocks at the edges of a lower area are `pit_edge` blocks: these look the same as regular ground blocks, but a walker enemy turns around at the edge of a `pit_edge` block, instead of walking into the lower area. Walker enemies do walk down stairs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1439) |
 
 ### Ground
@@ -700,15 +714,22 @@ Table 2: what the character tells about Arde during the journey
 | 7 | Passing the Jirri Basla | 'More Jirri Basla: Vanizla must be near' |
 | 9 | Near the end | 'There is Vanizla! Our journey is almost over' |
 
-## 18. Music and sound
+## 18. Audio
+
+### Music
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R18.1 | The menu has a piece of retro game music that fits the game. It plays until the game quits, except when another song plays | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L95) |
 | R18.2 | Every level has its own song, which plays when the level starts. The mood of the song fits the kind of level: for example, slow and in minor under the ground, fast and in minor in cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L121) |
-| R18.3 | Every kind of enemy makes its own sound, continuously. The sound of an enemy is different from the sounds of the other kinds of enemies | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L148) |
-| R18.3.1 | The sound of an enemy becomes audible when the player is within 10 blocks of it. The closer the enemy is, the louder its sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L183) |
-| R18.4 | All music fits the tranquil culture of Arde: it has a retro vibe, yet is smooth, mellow, synthy and ambient instead of beeps and blips, without too many high notes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L153) |
+| R18.3 | All music fits the tranquil culture of Arde: it has a retro vibe, yet is smooth, mellow, synthy and ambient instead of beeps and blips, without too many high notes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L153) |
+
+### Sound
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R18.4 | Every kind of enemy makes its own sound, continuously. The sound of an enemy is different from the sounds of the other kinds of enemies | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L148) |
+| R18.4.1 | The sound of an enemy becomes audible when the player is within 10 blocks of it. The closer the enemy is, the louder its sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L183) |
 
 ## 19. Text
 

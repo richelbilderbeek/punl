@@ -150,7 +150,7 @@ mod tests {
         (change / power).sqrt() * sample_rate / (2.0 * std::f64::consts::PI)
     }
 
-    /// Tests R18.4: All music fits the tranquil culture of Arde: it has a retro vibe,
+    /// Tests R18.3: All music fits the tranquil culture of Arde: it has a retro vibe,
     /// yet is smooth, mellow, synthy and ambient instead of beeps and blips,
     /// without too many high notes
     #[test]
