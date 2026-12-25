@@ -1874,4 +1874,35 @@ mod tests {
         assert!(read("docs/contributing.md").contains(rule));
         assert!(read("CLAUDE.md").contains(rule));
     }
+
+    /// Tests R26.17: To protect the repo against collaborators with bad intent, or a hijacked account:
+    /// (1) every GitHub Actions workflow declares the least permissions it needs,
+    /// (2) changes to the CI workflows, `CLAUDE.md` and the rules for collaboration need
+    /// the approval of the repo owner, as set in `.github/CODEOWNERS`,
+    /// (3) the history of `main` cannot be rewritten and `main` cannot be deleted,
+    /// (4) other changes to `main` go via a Pull Request with passing checks,
+    /// of which the repo owner is exempt
+    #[test]
+    fn the_repo_is_protected_against_collaborators_with_bad_intent() {
+        // (1) Every workflow declares its permissions
+        for entry in std::fs::read_dir(".github/workflows").unwrap() {
+            let path = entry.unwrap().path();
+            let workflow = std::fs::read_to_string(&path).unwrap();
+            assert!(workflow.contains("permissions:"), "{}", path.display());
+        }
+        // (2) The repo owner approves changes to the rules and the CI workflows
+        let owners = read(".github/CODEOWNERS");
+        for path in [
+            "/.github/",
+            "/CLAUDE.md",
+            "/docs/ai_communication/README.md",
+            "/docs/contributing.md",
+            "/docs/code_of_conduct.md",
+        ] {
+            assert!(owners.contains(&format!("{path} @richelbilderbeek")), "{path}");
+        }
+        // (3) and (4) are repository settings, documented for the repo owner
+        let development = read("docs/development.md");
+        assert!(development.contains("## Protecting the repo"));
+    }
 }
