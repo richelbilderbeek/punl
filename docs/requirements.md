@@ -74,7 +74,7 @@ General requirements for the game.
 | R5.4 | In the menu screens and in the game, the control keys are always shown, only as the images of those keys, so that the game can be played well on a tablet: at the bottom left, the left and right keys, next to each other, with the Escape key above these, with some empty vertical space; at the bottom right, the up and down keys, next to each other, with the action key above these, with some empty vertical space. The left, right, up and down keys are at least twice as big as the other keys. The keys do not overlap with the Ardean View | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2562), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2675), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3565) |
-| R5.7 | There is no key for running, i.e. the player character cannot run | To do | [1](https://github.com/richelbilderbeek/punl/issues/32) |
+| R5.7 | There is no key for running, i.e. the player character cannot run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2495) |
 
 ## 6. Ardean View
 
