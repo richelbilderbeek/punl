@@ -1,5 +1,5 @@
 //! Neutral mobs that are stationary: the Bar Prala, a mushroom, and the Jirri Basla, a crop.
-//! Players and enemies bounce off a Bar Prala, and walk over a Jirri Basla.
+//! Players and enemies bounce off a Bar Prala and the shrine, and walk over a Jirri Basla.
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/bar_prala.svg" alt="bar_prala" width="48">
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/jirri_basla.svg" alt="jirri_basla" width="96">
@@ -97,7 +97,7 @@ pub fn spawn_mobs(
 }
 
 /// Players and enemies bounce off the stationary neutral mobs, which do not move,
-/// except for a Jirri Basla, a crop, which they walk over.
+/// such as the shrine of Dahl Radam, except for a Jirri Basla, a crop, which they walk over.
 /// A walking or flying enemy turns around
 fn bounce_off_mobs(
     mobs: Query<(&Body, &Mob)>,
@@ -116,7 +116,7 @@ fn bounce_off_mobs(
     >,
 ) {
     for (mob, kind) in &mobs {
-        if matches!(kind.0, MobKind::JirriBasla | MobKind::Shrine) {
+        if kind.0 == MobKind::JirriBasla {
             continue;
         }
         for mut player in &mut players {
