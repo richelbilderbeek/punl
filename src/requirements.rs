@@ -1781,4 +1781,44 @@ mod tests {
         assert!(rules.contains("docs/requirements.md"));
         assert!(rules.contains("docs/ai_communication/README.md"));
     }
+
+    /// Tests R22.8.2: The table of the plants and animals on the 'Arde' page has the columns 'Sprite'
+    /// and 'Description'. The description of each species starts with its name and the species on Earth
+    /// it is most similar to, as on the 'Sprites' page
+    #[test]
+    fn the_arde_page_names_each_species_and_its_earth_counterpart() {
+        let page = read("docs/arde.md");
+        assert!(page.contains("| Sprite | Description |"));
+        for name in LIFE_ON_ARDE {
+            let row = page
+                .lines()
+                .find(|line| {
+                    line.starts_with("| [![") && line.contains(&format!("(sprites/{name}.svg)"))
+                })
+                .unwrap();
+            let description = row.trim_end_matches(" |").rsplit(" | ").next().unwrap();
+            let species: String = name
+                .split('_')
+                .map(|word| {
+                    let mut letters = word.chars();
+                    letters
+                        .next()
+                        .unwrap()
+                        .to_uppercase()
+                        .chain(letters)
+                        .collect::<String>()
+                })
+                .collect::<Vec<_>>()
+                .join(" ");
+            assert!(
+                description.starts_with(&format!("The {species} is ")),
+                "{description}"
+            );
+            let first_sentence = description.split(". ").next().unwrap();
+            assert!(
+                first_sentence.contains("most similar to") && first_sentence.ends_with("on Earth"),
+                "{first_sentence}"
+            );
+        }
+    }
 }
