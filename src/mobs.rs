@@ -1,8 +1,10 @@
-//! Neutral mobs that are stationary: the Bar Prala, a mushroom, and the Jirri Basla, a crop.
-//! Players and enemies bounce off a Bar Prala and the shrine, and walk over a Jirri Basla.
+//! Neutral mobs that are stationary: the Bar Prala, a mushroom, the Jirri Basla, a crop,
+//! the Ra Nifid, and the shrine of Dahl Radam.
+//! Players and enemies bounce off a Bar Prala, a Ra Nifid and the shrine, and walk over a Jirri Basla.
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/bar_prala.svg" alt="bar_prala" width="48">
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/jirri_basla.svg" alt="jirri_basla" width="96">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/ra_nifid.svg" alt="ra_nifid" height="96">
 
 use crate::app_state::AppState;
 use crate::level::{Level, TILE_SIZE, Tile};

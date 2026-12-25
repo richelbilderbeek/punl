@@ -5,6 +5,20 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-25: version 0.30: Ra Nifid, Zar Hyet, and a crate called punl
+
+Changes:
+
+- The Ra Nifid, a neutral mob of two blocks high, in the levels outside of the cities
+- The Zar Hyet, a tiny worm, crawls the ground in the levels with rain, mostly near the fields of Jirri Basla
+- In the opening sequence, Yendred tells about the journey, and an Escape symbol at the bottom-left closes it. Holding Space triggers a flashbang, as an easter egg
+- In the opening sequence, the Kobor Hoot and Ara Hoot are 0.25 blocks big, and a Hadmsh Hab is one block big
+- Players and enemies cannot walk through the shrine of Dahl Radam
+- The Rust crate of the game is called `punl`
+
+[![A Ra Nifid in level 1](screenshots/2026-12-25_release_0_30/ra_nifid.png)](screenshots/2026-12-25_release_0_30/ra_nifid.png)
+[![The opening sequence, with the 2D view](screenshots/2026-12-25_release_0_30/opening_2d.png)](screenshots/2026-12-25_release_0_30/opening_2d.png)
+
 ## 2026-12-25: version 0.28: an opening sequence, a shrine, rain and wind
 
 Changes:

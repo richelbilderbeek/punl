@@ -64,6 +64,18 @@ pub const SEA_LIFE: [(&str, f32, f32); 8] = [
     ("hadmsh_hab", 88.0, 5.0),
 ];
 
+/// The size of an animal or plant of the sea, if it has a size of its own:
+/// a Kobor Hoot and an Ara Hoot are 0.25 by 0.25 blocks, a Hadmsh Hab is one block
+#[must_use]
+pub fn sea_life_size(name: &str) -> Option<Vec2> {
+    let tile = crate::level::TILE_SIZE;
+    match name {
+        "kobor_hoot" | "ara_hoot" => Some(Vec2::splat(0.25 * tile)),
+        "hadmsh_hab" => Some(Vec2::splat(tile)),
+        _ => None,
+    }
+}
+
 /// The opening sequence is fading out, after which the main menu is shown
 #[derive(Resource, Debug)]
 pub struct OpeningFade(pub Timer);
@@ -237,7 +249,10 @@ fn add_sea_life(
             commands.spawn((
                 ChildOf(view),
                 SeaLife(name),
-                Sprite::from_image(asset_server.load(format!("sprites/{name}.svg"))),
+                Sprite {
+                    custom_size: sea_life_size(name),
+                    ..Sprite::from_image(asset_server.load(format!("sprites/{name}.svg")))
+                },
                 Transform::from_translation(position.extend(0.5)),
             ));
         }
