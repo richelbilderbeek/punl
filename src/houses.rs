@@ -315,7 +315,7 @@ mod tests {
         assert!(!inside(app));
     }
 
-    /// Tests R10.11: Levels 1, 4 and 7 each have one key of a house, in a crate in the ground.
+    /// Tests R10.10: Levels 1, 4 and 7 each have one key of a house, in a crate in the ground.
     /// Other levels have none
     #[test]
     fn levels_1_4_and_7_have_a_key() {
@@ -330,7 +330,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.12: A player that opens a key crate gets its key, and keeps it when dying.
+    /// Tests R10.11: A player that opens a key crate gets its key, and keeps it when dying.
     /// Each level gives a player only one key
     #[test]
     fn a_key_is_found_once_per_level_and_kept() {
@@ -356,7 +356,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.13: With a key, the 2D view shows the houses below the closed doors.
+    /// Tests R10.12: With a key, the 2D view shows the houses below the closed doors.
     /// Without a key, it does not
     #[test]
     fn houses_are_only_shown_with_a_key() {
@@ -377,7 +377,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.14: A house is a staircase above a room of 3 blocks high.
+    /// Tests R10.13: A house is a staircase above a room of 3 blocks high.
     /// Houses are 4, 7 or 11 blocks wide, and never overlap
     #[test]
     fn houses_come_in_three_sizes_that_do_not_overlap() {
@@ -400,7 +400,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.15: With 3 keys, a player enters a house by standing on its door
+    /// Tests R10.14: With 3 keys, a player enters a house by standing on its door
     /// and pressing Down. The game then shows the 2D view and waits. After 6 seconds,
     /// the player is out again. With fewer keys, the player cannot enter
     #[test]
@@ -435,7 +435,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.16: The first house that a player enters in a level gives an extra life.
+    /// Tests R10.15: The first house that a player enters in a level gives an extra life.
     /// Other houses, and a house entered before, tell a story about Arde
     #[test]
     fn a_house_gives_an_extra_life_or_a_story() {
