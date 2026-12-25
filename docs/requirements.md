@@ -401,7 +401,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide. Players and enemies walk over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L298), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide. Players and enemies walk on top of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L298), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
 | R12.20.1 | Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7, in a crop field of 9 that are all on the same height. The other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L351), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
 | R12.20.2 | Similar to most sprites, a player or enemy sprite never overlaps with a Jirri Basla sprite | To do | [1](https://github.com/richelbilderbeek/punl/issues/63) |
 

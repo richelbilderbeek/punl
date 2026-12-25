@@ -227,6 +227,13 @@ mod tests {
         assert_eq!(mob(&mut app).size, Vec2::splat(TILE_SIZE));
     }
 
+    /// Tests R12.20.2: Similar to most sprites, a player or enemy sprite never overlaps
+    /// with a Jirri Basla sprite
+    #[test]
+    fn players_and_enemies_never_overlap_with_a_jirri_basla() {
+        bounce_off(Tile::JirriBasla);
+    }
+
     /// Tests R8.6: The shrine of Dahl Radam cannot be walked through, neither by players nor the enemy.
     /// Instead, they either bounce against it and/or have to travel over it
     #[test]
@@ -296,9 +303,9 @@ mod tests {
     }
 
     /// Tests R12.20: A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
-    /// Players and enemies walk over it
+    /// Players and enemies walk on top of it
     #[test]
-    fn players_and_enemies_walk_over_a_jirri_basla() {
+    fn players_and_enemies_walk_on_top_of_a_jirri_basla() {
         let mut app = play_with(Tile::JirriBasla);
         app.update();
         // A walker on the crop is not pushed away, and does not turn around
@@ -334,15 +341,19 @@ mod tests {
         let y = player_body(&mut app).position.y;
         set_player(&mut app, Vec2::new(4.0 * TILE_SIZE, y), Vec2::ZERO);
         hold(&mut app, KeyCode::ArrowRight);
-        let mut over = false;
+        let mut on_top = false;
         for _ in 0..600 {
             app.update();
-            over |= player_body(&mut app).overlaps(&mob(&mut app));
+            let player = player_body(&mut app);
+            let bottom = player.position.y - player.size.y / 2.0;
+            let top = crop.position.y + crop.size.y / 2.0;
+            on_top |= (player.position.x - crop.position.x).abs() < TILE_SIZE
+                && (bottom - top).abs() < 1.0;
             if player_body(&mut app).position.x > crop.position.x + crop.size.x {
                 break;
             }
         }
-        assert!(over);
+        assert!(on_top);
         assert!(player_body(&mut app).position.x > crop.position.x + crop.size.x);
         assert_eq!(mob(&mut app).position, crop.position);
         assert!(!crate::game::tests_support::died(&app));
