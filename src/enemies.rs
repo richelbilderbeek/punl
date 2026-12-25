@@ -941,10 +941,10 @@ mod tests {
             app.update();
         }
         assert_eq!(self::enemy(&mut app).1.position, body.position);
-        // Its top is at the surface of the water, which is at the top of the pit:
+        // Its top is near the surface of the water, which is at the top of the pit:
         // row 6, which is 7 blocks from the bottom of the level of 13 blocks high
         let top = body.position.y + body.size.y / 2.0;
-        assert!((top - 7.0 * TILE_SIZE).abs() < 0.01, "{top}");
+        assert!((top - 7.0 * TILE_SIZE).abs() <= TILE_SIZE, "{top}");
         assert!(EnemyKind::ALL.contains(&EnemyKind::MilDwili));
     }
 
@@ -982,34 +982,33 @@ mod tests {
         assert!(introduced_enemies(6).contains(&"mil_dwili"));
     }
 
-    /// Helps to test R12.21.1: The water pits in which a Mil Dwili floats are 6 blocks wide and
-    /// 5 blocks high: the player crosses a pit by standing on the Mil Dwili, which floats at the surface
+    /// Tests R12.21.3: The Mil Dwili must be visible by the player from land. This means that it
+    /// must be a bit higher than the water level. The player can bounce on the upper part of the Mil Dwili
     #[test]
-    fn the_player_can_stand_on_a_mil_dwili() {
+    fn the_player_bounces_on_a_mil_dwili_that_sticks_out_of_the_water() {
         let mut app = play_with_a_mil_dwili();
         let (_, body) = enemy(&mut app);
+        // Its top sticks out of the water, which is at the top of the pit:
+        // row 6, which is 7 blocks from the bottom of the level of 13 blocks high
         let top = body.position.y + body.size.y / 2.0;
+        let surface = 7.0 * TILE_SIZE;
+        assert!(top > surface && top <= surface + TILE_SIZE, "{top}");
+        // The player that lands on it bounces up
         set_player(
             &mut app,
             Vec2::new(
                 body.position.x,
                 top + crate::game::PLAYER_SIZE.y / 2.0 + 2.0,
             ),
-            Vec2::ZERO,
+            Vec2::new(0.0, -50.0),
         );
-        for _ in 0..20 {
+        let mut bounced = false;
+        for _ in 0..10 {
             app.update();
+            bounced |= player_body(&mut app).velocity.y >= BOUNCE_SPEED * 0.9;
         }
-        let player = player_body(&mut app);
-        assert!((player.position.y - player.size.y / 2.0 - top).abs() < 1.0);
+        assert!(bounced);
         assert!(!died(&app));
-        let on_ground = app
-            .world_mut()
-            .query::<&Player>()
-            .single(app.world())
-            .unwrap()
-            .on_ground;
-        assert!(on_ground);
     }
 
     /// Tests R12.21.2: When the player is under a Mil Dwili, the Mil Dwili extends its arms and
