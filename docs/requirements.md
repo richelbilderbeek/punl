@@ -1088,3 +1088,13 @@ The game takes place during the day, with the sun at different angles, which sho
 | R27.6 | In [the 2D view](#7-the-2d-view), the shadows are shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L294), [2](screenshots/2026-12-26_light/shadows_2d.png) |
 | R27.7 | Both the blocks and the moving creatures (the players, the enemies and the mobs) cast shadows, in [the Ardean View](#6-ardean-view) and in [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L337) |
 | R27.8 | With the light effects, a frame still takes less than the maximum time of a frame, 16.7 milliseconds (see R23.6.4) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L360) |
+
+## 28. Colour-blind support
+
+Players who cannot tell red and green apart can play with colours they can distinguish.
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R28.1 | Punl provides colour-blind support: the colours of the game, including those of the Ardean View, can be remapped from the full spectrum to a colour-blind friendly one (green-blue) | To do | [1](https://github.com/richelbilderbeek/punl/issues/4) |
+| R28.2 | In the 'Options' screen (see R13.10), the player can select regular colours or colour-blind friendly ones | To do | [1](https://github.com/richelbilderbeek/punl/issues/4) |
+| R28.3 | Sprites are provided for both visual spectra | To do | [1](https://github.com/richelbilderbeek/punl/issues/4) |
