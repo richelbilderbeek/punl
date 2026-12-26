@@ -31,11 +31,11 @@ The requirements of these requirements.
 | R2.1 | The game is called 'Punl: a 2D Journey' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L152) |
 | R2.2 | It is a game inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L1921) |
 | R2.3 | The website properly attributes the book as its source of inspiration | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L258) |
-| R2.4 | The game is a true 2D platform game, which means that there is no hidden third dimension that keeps, for example, floating blocks in place, nor is there a background possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1040) |
+| R2.4 | The game is a true 2D platform game, which means that there is no hidden third dimension that keeps, for example, floating blocks in place, nor is there a background possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1054) |
 | R2.5 | There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L774) |
 | R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L601) |
 | R2.7 | The game can be played online, on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L267) |
-| R2.7.1 | In the online game, every level can be played: the levels of the journey, [the tutorial level](#16-tutorial-level) and the levels of the menu screens. As a web browser has no files, these levels are part of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1805) |
+| R2.7.1 | In the online game, every level can be played: the levels of the journey, [the tutorial level](#16-tutorial-level) and the levels of the menu screens. As a web browser has no files, these levels are part of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1819) |
 | R2.7.2 | In the online game, the music and the sounds are heard. As web browsers only allow sound after the player has pressed a key, clicked or touched the page, the sound starts then | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1324) |
 | R2.7.3 | A script converts the game to WebAssembly, which Bevy supports | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L268) |
 | R2.7.4 | The home page of the website has the link 'Play online', right after the description of the game, that opens the game on a page of its own, in a new tab. There is no 'Play online' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L269) |
@@ -55,7 +55,7 @@ Requirements about the code of the game.
 | R3.1 | The code is at <https://github.com/richelbilderbeek/punl> | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L165) |
 | R3.2 | Written in Rust, using the Bevy game engine | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L174) |
 | R3.3 | Developed using test-driven development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L180) |
-| R3.4 | The game finds its levels wherever it is started from, as it finds its images | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L623) |
+| R3.4 | The game finds its levels wherever it is started from, as it finds its images | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L637) |
 | R3.5 | The game builds cleanly: building the game and its tests gives no warnings. The CI script that checks the build fails on a warning | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L566) |
 | R3.6 | The game runs without warnings | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L660) |
 | R3.7 | The code follows the style of the Clippy linter, in the pedantic setting. A CI script checks this | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L572) |
@@ -184,9 +184,9 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | R10.2.2 | create a cross | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2394) |
 | R10.2.3 | create an extra life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2402) |
 | R10.2.4 | create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2409) |
-| R10.2.5 | every level has crates in its ground, among which crates that do each of these things. Their tiles are `question_up`, `power_up_block_up`, `extra_life_block_up` and `flashbang_block_up` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1196) |
-| R10.2.6 | a crate only shows a line at its top: a simple horizontal dark-yellow line, one block wide. The rest of it is in the ground, hidden from [the 2D view](#7-the-2d-view). It always has a regular ground block at its left and at its right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1115) |
-| R10.2.7 | all crates look the same: what is inside a crate is a surprise to the player until opening it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1090) |
+| R10.2.5 | every level has crates in its ground, among which crates that do each of these things. Their tiles are `question_up`, `power_up_block_up`, `extra_life_block_up` and `flashbang_block_up` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1210) |
+| R10.2.6 | a crate only shows a line at its top: a simple horizontal dark-yellow line, one block wide. The rest of it is in the ground, hidden from [the 2D view](#7-the-2d-view). It always has a regular ground block at its left and at its right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1129) |
+| R10.2.7 | all crates look the same: what is inside a crate is a surprise to the player until opening it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1104) |
 | R10.2.8 | a crate that creates a cross is not opened when the player already has thick skin. It can be opened once the player has lost its thick skin | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2433) |
 
 ### Quicksand
@@ -195,11 +195,11 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.3 | Instead of pits, a level has patches of quicksand, two blocks deep, under a firm-looking crust | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1379) |
-| R10.3.1 | Due to the way quicksand comes to be, from water that is trapped in a hollow, quicksand is at the same height as the regular ground blocks around it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1407), [2](screenshots/2026-12-25_release_0_28/quicksand.png) |
+| R10.3 | Instead of pits, a level has patches of quicksand, two blocks deep, under a firm-looking crust | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1393) |
+| R10.3.1 | Due to the way quicksand comes to be, from water that is trapped in a hollow, quicksand is at the same height as the regular ground blocks around it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1421), [2](screenshots/2026-12-25_release_0_28/quicksand.png) |
 | R10.3.2 | The sprite of quicksand reflects quicksand in a 2D world: only its top line is visible. The top line is not perfectly straight, but has a subtle wobble, due to the nature of quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1067), [2](sprites/tiles/quicksand.svg) |
-| R10.3.3 | Unlike lava, quicksand does not kill the player that touches it: the player sinks slowly into it and cannot jump out of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1381) |
-| R10.3.4 | The player dies when its head is under the quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1383) |
+| R10.3.3 | Unlike lava, quicksand does not kill the player that touches it: the player sinks slowly into it and cannot jump out of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1395) |
+| R10.3.4 | The player dies when its head is under the quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1397) |
 
 ### Water
 
@@ -207,7 +207,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.4 | Some lower areas hold water instead of quicksand. The player can walk through water | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1441) |
+| R10.4 | Some lower areas hold water instead of quicksand. The player can walk through water | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1455) |
 
 ### Edges of lower areas
 
@@ -215,23 +215,23 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.5 | The ground blocks at the edges of a lower area are `pit_edge` blocks: these look the same as regular ground blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1457) |
-| R10.5.1 | A walker enemy turns around at the edge of a `pit_edge` block, instead of walking into the lower area | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1459) |
-| R10.5.2 | Walker enemies do walk down stairs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1461) |
+| R10.5 | The ground blocks at the edges of a lower area are `pit_edge` blocks: these look the same as regular ground blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1471) |
+| R10.5.1 | A walker enemy turns around at the edge of a `pit_edge` block, instead of walking into the lower area | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1473) |
+| R10.5.2 | Walker enemies do walk down stairs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1475) |
 
 ### Ground
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R10.6 | The ground is shown as its outline only, not its insides: a ground block shows a line only at its sides where there is no ground next to it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L464), [2](images/two_d_view.png) |
-| R10.6.1 | The horizontal lines of the ground are white, its vertical lines are grey | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1240), [2](images/two_d_view.png) |
+| R10.6.1 | The horizontal lines of the ground are white, its vertical lines are grey | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1254), [2](images/two_d_view.png) |
 | R10.6.2 | For example, a ground block with ground at its left, right and below shows only a line at its top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L466), [2](images/two_d_view.png) |
 | R10.6.3 | The sides of the level and what is below the level count as ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L468), [2](images/two_d_view.png) |
-| R10.7 | There are ground blocks and brick blocks that serve as the main blocks for the player to walk on | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1265) |
-| R10.7.1 | A brick block is identical to a ground block, except that it is red | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1283), [2](screenshots/2026-12-23_release_0_22/dam.png) |
-| R10.7.2 | Brick blocks are only used in levels 4 and 6, where the player enters and leaves the flat part of the mountain | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1317), [2](screenshots/2026-12-23_release_0_22/dam.png) |
-| R10.7.2.1 | The brick blocks are the remnants of a dam that the citizens of each side tried to build, which has been knocked over: there are many bricks that the player walks over where the slope goes over into the flat part | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1319), [2](screenshots/2026-12-23_release_0_22/dam.png) |
-| R10.8 | There are no blocks that float in the air | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1071) |
+| R10.7 | There are ground blocks and brick blocks that serve as the main blocks for the player to walk on | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1279) |
+| R10.7.1 | A brick block is identical to a ground block, except that it is red | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1297), [2](screenshots/2026-12-23_release_0_22/dam.png) |
+| R10.7.2 | Brick blocks are only used in levels 4 and 6, where the player enters and leaves the flat part of the mountain | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1331), [2](screenshots/2026-12-23_release_0_22/dam.png) |
+| R10.7.2.1 | The brick blocks are the remnants of a dam that the citizens of each side tried to build, which has been knocked over: there are many bricks that the player walks over where the slope goes over into the flat part | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1333), [2](screenshots/2026-12-23_release_0_22/dam.png) |
+| R10.8 | There are no blocks that float in the air | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1085) |
 
 ### Houses
 
@@ -239,13 +239,13 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.9 | A closed door marks a house, under the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1637), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.9.1 | the first and the last level are in cities, and have at least 10 closed doors. The second and the one-but-last level have 5 closed doors | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1697) |
-| R10.9.2 | the left half of a closed door, `closed_door_stairs`, is a swing stairs: it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door, rotated 45 degrees clockwise, so that the staircase is horizontal | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1587), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.9.2.1 | the right half of a closed door, `closed_door`, is the door, between the swing stairs and the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1590), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.9.3 | A closed door lies in the ground and is two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`), both white, with a regular ground block at its left and at its right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1638), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.9.4 | A closed door has no line at its top, so that it does not look as if there is ground on top of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1641), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.9.5 | The player can walk over a closed door | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1643), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R10.9 | A closed door marks a house, under the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1651), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R10.9.1 | the first and the last level are in cities, and have at least 10 closed doors. The second and the one-but-last level have 5 closed doors | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1711) |
+| R10.9.2 | the left half of a closed door, `closed_door_stairs`, is a swing stairs: it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door, rotated 45 degrees clockwise, so that the staircase is horizontal | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1601), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R10.9.2.1 | the right half of a closed door, `closed_door`, is the door, between the swing stairs and the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1604), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R10.9.3 | A closed door lies in the ground and is two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`), both white, with a regular ground block at its left and at its right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1652), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R10.9.4 | A closed door has no line at its top, so that it does not look as if there is ground on top of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1655), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R10.9.5 | The player can walk over a closed door | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1657), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
 | R10.10 | Levels 1, 4 and 7 each have one key of a house, in a crate in the ground. Other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L422) |
 | R10.11 | A player that opens a key crate gets its key, and keeps it when dying. Each level gives a player only one key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L437) |
 | R10.12 | With a key, [the 2D view](#7-the-2d-view) shows the houses below the closed doors. Without a key, it does not | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L463) |
@@ -303,7 +303,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L922), [2](sprites/aggressive_walker.svg) |
 | R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3149) |
 | R12.3 | The outline of an enemy that walks (not one that flies, floats or swims) moves like the player's track: clockwise when it goes right, counter-clockwise when it goes left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L784) |
-| R12.4 | There are 20 enemies each with a unique combination of features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L824) |
+| R12.4 | There are 20 enemies each with a unique combination of features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L838) |
 | R12.5 | Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups. When an enemy walks into a block, it turns around: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/bounce.rs#L168) |
 | R12.5.1 | an enemy that bumps into a power-up bounces back | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/bounce.rs#L188) |
 | R12.5.2 | when a walker enemy bumps into a bouncing enemy, the walker enemy turns around. Their sprites do not overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/bounce.rs#L220) |
@@ -314,12 +314,12 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | R12.5.4 | whenever a compartment with a spike is touched by the player, for 500 ms, a spike is drawn that extrudes from that compartment | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/spikes.rs#L296), [2](sprites/spike_up.svg) |
 | R12.5.4.1 | This is one of the few exceptions where sprites may overlap: when the player and a spike overlap, it is clear that the player is hurt | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/spikes.rs#L298), [2](sprites/spike_up.svg) |
 | R12.5.5 | a spike unfolds as in the physiology of [issue #1](https://github.com/richelbilderbeek/punl/issues/1): first muscles pull the red shell of the compartment open, then purple muscles push out the folded, zigzag spike until it is straight, after which the spike folds back again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/spikes.rs#L365) |
-| R12.6 | Each level introduces two or more new types of enemy, as in Table 1. Level 4, the first on Dahl Radam, introduces the bes_sallur. A level has no enemies of a type that a later level introduces. A plant_enemy is in its block in the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L909) |
-| R12.7 | In each level, at least 1 in 4 enemies is of a newly introduced type | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L929) |
-| R12.8 | The number of enemies goes up by 1 per level: level 1 has 6 enemies, level 2 has 7 enemies, etc. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L941) |
-| R12.8.1 | a level never has more than 2 walker enemies per 40 horizontal blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L968) |
-| R12.8.2 | a level never has more than 1 floating enemy per 60 horizontal blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L984) |
-| R12.8.3 | a level never has more than 1 bouncing enemy per 40 horizontal blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L996) |
+| R12.6 | Each level introduces two or more new types of enemy, as in Table 1. Level 4, the first on Dahl Radam, introduces the bes_sallur. A level has no enemies of a type that a later level introduces. A plant_enemy is in its block in the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L923) |
+| R12.7 | In each level, at least 1 in 4 enemies is of a newly introduced type | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L943) |
+| R12.8 | The number of enemies goes up by 1 per level: level 1 has 6 enemies, level 2 has 7 enemies, etc. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L955) |
+| R12.8.1 | a level never has more than 2 walker enemies per 40 horizontal blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L982) |
+| R12.8.2 | a level never has more than 1 floating enemy per 60 horizontal blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L998) |
+| R12.8.3 | a level never has more than 1 bouncing enemy per 40 horizontal blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1010) |
 | R12.9 | The requirements and the documentation of the code show which enemies are introduced at which level, in 'Table 1: which enemies are introduced at which level' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L701) |
 | R12.9.1 | Table 1 has the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L703) |
 | R12.9.2 | For levels that introduce more new enemies, Table 1 shows all of these | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L705) |
@@ -437,13 +437,13 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.17 | A Bes Sallur is a dangerous snake, with a head of one block and a body of five blocks, that lives on Dahl Radam, as in the book | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L775), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
+| R12.17 | A Bes Sallur is a dangerous snake, with a head of one block and a body of five blocks, that lives on Dahl Radam, as in the book | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L789), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
 | R12.17.1 | when the player walks over its pit, a Bes Sallur bursts up out of the ground, to trap the player between its head and its tail, as in the book: after 0.3 seconds, it rises until it lies on top of the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1146), [2](images/arde_rain.png) |
 | R12.17.1.1 | Touching a Bes Sallur that has burst up hurts the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1149), [2](images/arde_rain.png) |
 | R12.17.1.2 | After 3 seconds, a Bes Sallur that has burst up slides back under the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1150), [2](images/arde_rain.png) |
 | R12.17.2 | The Bes Sallur hunting animation does not pass/teleport through ground blocks: the loose gravel above its pit opens while it is up, and closes when it is back under the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1105) |
-| R12.17.3 | Levels 4 to 6 each have 2 Bes Sallur | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L777), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
-| R12.17.4 | A Bes Sallur hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep, under the ground, so that the player can walk over it without seeing it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L778), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
+| R12.17.3 | Levels 4 to 6 each have 2 Bes Sallur | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L791), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
+| R12.17.4 | A Bes Sallur hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep, under the ground, so that the player can walk over it without seeing it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L792), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
 
 ### nsana
 
@@ -451,14 +451,14 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.18 | Besides the players, there are other nsana in the game: neutral mobs, that have the same outline as the player, as the player is an nsana too, but in blues | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1777), [2](screenshots/2026-12-23_release_0_23/nsana.png) |
+| R12.18 | Besides the players, there are other nsana in the game: neutral mobs, that have the same outline as the player, as the player is an nsana too, but in blues | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1791), [2](screenshots/2026-12-23_release_0_23/nsana.png) |
 | R12.18.1 | When the player meets an nsana, they pass each other following the rules of nsana culture, as in Punizla in the book: the one traveling east walks over the one traveling west, who lies down | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L327) |
 | R12.18.1.1 | When the player walks east into an nsana, the nsana lies down, two blocks wide and one block high, and the player walks over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L330) |
 | R12.18.1.2 | When the player has passed, the nsana that lay down stands up again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L332) |
 | R12.18.1.3 | When the player walks west into an nsana, the player ducks, see R9.13 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L333) |
 | R12.18.2 | nsana walk forward until they reach an obstacle or the edge of a pit, after which they turn around | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L282) |
-| R12.18.3 | Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1779), [2](screenshots/2026-12-23_release_0_23/nsana.png) |
-| R12.18.4 | An nsana starts walking to the west | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1781), [2](screenshots/2026-12-23_release_0_23/nsana.png) |
+| R12.18.3 | Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1793), [2](screenshots/2026-12-23_release_0_23/nsana.png) |
+| R12.18.4 | An nsana starts walking to the west | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1795), [2](screenshots/2026-12-23_release_0_23/nsana.png) |
 
 ### Bar Prala
 
@@ -751,30 +751,31 @@ of the main menu, the 'About' screen and the 'Options' screen:
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R15.1 | The game has 9 levels. After completing level 1, the game starts level 2, etc. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L641) |
-| R15.2 | There is a tutorial level, [`tutorial.tmx`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tutorial.tmx). It is flat ground of 200 blocks wide, with only the features described in 'Tutorial level', and then a column of finish blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1733), [2](sprites/levels/tutorial.svg) |
-| R15.3 | The levels used as menu backgrounds follow the same principles of level design as the regular levels | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1531) |
-| R15.3.1 | like all regular levels, the levels behind the menu screens have no ceiling | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1543) |
-| R15.3.2 | the ground of the levels behind the menu screens is as low as possible while still being visible, so that the enemies, when shown in [the 2D view](#7-the-2d-view), do not go through the text of the menu screens | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1554) |
-| R15.4 | Every level ends with a vertical wall of white finish blocks, at the right, one block wide, from the top of the level down to the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L726), [2](sprites/levels/level_1.svg) |
-| R15.4.1 | A finish block is only a white vertical line at its left side, not a square | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L728), [2](sprites/levels/level_1.svg) |
-| R15.4.2 | The top line of the ground stops where the line of the finish blocks starts: the ground under the wall shows no lines | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L729), [2](sprites/levels/level_1.svg) |
-| R15.4.3 | The player that touches the wall of finish blocks from the side clears the level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L731), [2](sprites/levels/level_1.svg) |
-| R15.5 | There are no gaps: the ground is connected from the start to the end of a level. Instead of pits, there are lower areas | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1343) |
-| R15.6 | Levels never have free-floating ceilings, nor blocks that float in the air: every block is connected to the bottom of the level by other blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1058) |
-| R15.7 | Each level has at least 6 cross power-ups and 1 extra life, in crates of the second kind, in its ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L846) |
-| R15.8 | The levels show that the center of the continent is higher than its edges | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1356), [2](sprites/level_maps.svg) |
-| R15.8.1 | In the first half of the levels (levels 1 to 4), a level goes up: the ground where the player starts is at least 5 blocks lower than the ground at the finish | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1357), [2](sprites/level_maps.svg) |
-| R15.8.2 | In the last half of the levels (levels 6 to 9), a level goes down: the ground where the player starts is at least 5 blocks higher than the ground at the finish | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1359), [2](sprites/level_maps.svg) |
-| R15.8.3 | Level 5 is in the middle, in the highest region, Dahl Radam | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1361), [2](sprites/level_maps.svg) |
+| R15.1 | The game has 9 levels. After completing level 1, the game starts level 2, etc. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L655) |
+| R15.2 | There is a tutorial level, [`tutorial.tmx`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tutorial.tmx). It is flat ground of 200 blocks wide, with only the features described in 'Tutorial level', and then a column of finish blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1747), [2](sprites/levels/tutorial.svg) |
+| R15.3 | The levels used as menu backgrounds follow the same principles of level design as the regular levels | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1545) |
+| R15.3.1 | like all regular levels, the levels behind the menu screens have no ceiling | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1557) |
+| R15.3.2 | the ground of the levels behind the menu screens is as low as possible while still being visible, so that the enemies, when shown in [the 2D view](#7-the-2d-view), do not go through the text of the menu screens | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1568) |
+| R15.4 | Every level ends with a vertical wall of white finish blocks, at the right, one block wide, from the top of the level down to the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L740), [2](sprites/levels/level_1.svg) |
+| R15.4.1 | A finish block is only a white vertical line at its left side, not a square | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L742), [2](sprites/levels/level_1.svg) |
+| R15.4.2 | The top line of the ground stops where the line of the finish blocks starts: the ground under the wall shows no lines | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L743), [2](sprites/levels/level_1.svg) |
+| R15.4.3 | The player that touches the wall of finish blocks from the side clears the level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L745), [2](sprites/levels/level_1.svg) |
+| R15.5 | There are no gaps: the ground is connected from the start to the end of a level. Instead of pits, there are lower areas | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1357) |
+| R15.6 | Levels never have free-floating ceilings, nor blocks that float in the air: every block is connected to the bottom of the level by other blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1072) |
+| R15.7 | Each level has at least 6 cross power-ups and 1 extra life, in crates of the second kind, in its ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L860) |
+| R15.8 | The levels show that the center of the continent is higher than its edges | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1370), [2](sprites/level_maps.svg) |
+| R15.8.1 | In the first half of the levels (levels 1 to 4), a level goes up: the ground where the player starts is at least 5 blocks lower than the ground at the finish | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1371), [2](sprites/level_maps.svg) |
+| R15.8.2 | In the last half of the levels (levels 6 to 9), a level goes down: the ground where the player starts is at least 5 blocks higher than the ground at the finish | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1373), [2](sprites/level_maps.svg) |
+| R15.8.3 | Level 5 is in the middle, in the highest region, Dahl Radam | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1375), [2](sprites/level_maps.svg) |
 | R15.9 | On the slopes of Dahl Radam it rains every day, all year round, as in the book: in levels 4 and 6, which go up to and down from the plateau, raindrops fall over the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/rain.rs#L101), [2](images/arde_rain.png) |
 | R15.9.1 | It also rains in levels 3 and 7, where the fields of [Jirri Basla](#jirri-basla) are, so that [the Zar Hyet](#zar-hyet), which walks the ground in levels with rain, is found close to these fields | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/rain.rs#L130) |
-| R15.10 | All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_levels.py). All levels are 200 blocks wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L716) |
-| R15.11 | The levels are stored in Tiled maps, read with the [`tiled` crate](https://docs.rs/tiled/latest/tiled/) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L607) |
-| R15.12 | Levels are edited with the [Tiled map editor](https://www.mapeditor.org/); the game has no level editor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1712) |
+| R15.10 | All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_levels.py). All levels are 200 blocks wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L730) |
+| R15.11 | The levels are stored in Tiled maps, read with the [`tiled` crate](https://docs.rs/tiled/latest/tiled/) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L621) |
+| R15.12 | Levels are edited with the [Tiled map editor](https://www.mapeditor.org/); the game has no level editor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1726) |
 | R15.13 | In level design, with Tiled, the tiles show what they will be in the game: blocks and pipes are filled in, and the kinds of crates look different | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1006) |
 | R15.13.1 | In level design, enemies are fully filled in, in their own color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1008) |
 | R15.13.2 | The tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1009) |
+| R15.14 | Levels do not have checkpoints. Instead, the levels are designed to not need checkpoints | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L508), [2](https://github.com/richelbilderbeek/punl/issues/6) |
 
 ## 16. Tutorial level
 

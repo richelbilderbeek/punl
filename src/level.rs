@@ -505,6 +505,20 @@ pub fn embedded_level(path: &Path) -> Option<&'static str> {
 mod tests {
     use super::*;
 
+    /// Tests R15.14: Levels do not have checkpoints. Instead, the levels are designed to not need
+    /// checkpoints
+    #[test]
+    fn levels_have_no_checkpoints() {
+        for tile in Tile::ALL {
+            assert!(!tile.name().contains("checkpoint"), "{tile:?}");
+        }
+        // A level has one place to start: its start, also after dying
+        for number in 1..=LEVEL_COUNT {
+            let level = Level::load(level_path(number)).unwrap();
+            assert_eq!(level.find(Tile::PlayerStart).len(), 1, "level {number}");
+        }
+    }
+
     fn temp_path(name: &str) -> std::path::PathBuf {
         std::env::temp_dir().join(format!("punl_{}_{name}", std::process::id()))
     }
