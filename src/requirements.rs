@@ -451,6 +451,43 @@ mod tests {
         assert!(insides.contains(r#"class="spike-muscle""#));
     }
 
+    /// Tests R22.28.6: The 'Animations' section of the 'Graphics' page shows the stabbing of every
+    /// walker enemy that has spikes, in every direction it stabs in: the horizontal walker
+    /// forwards and backwards, the upwards walker upwards and the aggressive walker forwards,
+    /// backwards and upwards. Each has a 2D View version too
+    #[test]
+    fn every_stabbing_direction_of_every_walker_is_an_animation() {
+        let rows = animation_rows();
+        for (walker, spikes) in [
+            ("forward_walker", 1),
+            ("horizontal_walker", 2),
+            ("upwards_walker", 1),
+            ("aggressive_walker", 3),
+        ] {
+            for suffix in ["", "_2d"] {
+                let name = format!("{walker}_stabbing{suffix}");
+                assert!(
+                    rows.iter()
+                        .any(|row| row.contains(&format!("](animations/{name}.svg)"))),
+                    "{name}"
+                );
+                let svg = read(&format!("assets/animations/{name}.svg"));
+                assert_eq!(svg.matches(r#"<g class="spike""#).count(), spikes, "{name}");
+                assert_eq!(
+                    svg.matches(r#"<g class="shell""#).count(),
+                    2 * spikes,
+                    "{name}"
+                );
+            }
+        }
+        // The upwards spike comes out of the top, the horizontal spikes out of the sides
+        let upwards = read("assets/animations/upwards_walker_stabbing.svg");
+        assert!(upwards.contains(r#"transform="translate(8 1.471)""#));
+        let horizontal = read("assets/animations/horizontal_walker_stabbing.svg");
+        assert!(horizontal.contains(r#"transform="translate(2.562 4.611)""#));
+        assert!(horizontal.contains(r#"transform="translate(13.438 4.611)""#));
+    }
+
     /// Tests R22.29: The 'Contributing' page asks for playtesters: new players, of whom we watch
     /// where they get stuck or die, to tune the difficulty
     #[test]
