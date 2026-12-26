@@ -1667,11 +1667,12 @@ fn drive_track(
             &assets.player_2_thick_frames,
         ];
         let which = usize::from(drabk) + 2 * usize::from(thick_skin);
-        let frames = match (is_cross, colour_blind) {
-            (true, false) => &assets.cross_frames,
-            (true, true) => &assets.cross_colour_blind_frames,
-            (false, false) => regular[which],
-            (false, true) => &assets.player_colour_blind_frames[which],
+        let crosses = [&assets.cross_frames, &assets.cross_colour_blind_frames];
+        let players = [regular[which], &assets.player_colour_blind_frames[which]];
+        let frames = if is_cross {
+            crosses[usize::from(colour_blind)]
+        } else {
+            players[usize::from(colour_blind)]
         };
         sprite.image = frames[track_frame(track.distance)].clone();
     }
