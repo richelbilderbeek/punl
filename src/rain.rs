@@ -15,6 +15,10 @@ pub const RAINDROP_COUNT: usize = 60;
 /// How fast a raindrop falls, in percent of the height of the screen per second
 pub const RAIN_SPEED: f32 = 60.0;
 
+/// The most that rain slants from going straight down, in degrees, in the strongest wind:
+/// rain never goes horizontally
+pub const MAXIMUM_RAIN_ANGLE: f32 = 0.0;
+
 /// A raindrop, at a place on the screen, in percent of its width and height
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct Raindrop {
@@ -89,6 +93,57 @@ fn fall(time: Res<Time>, mut drops: Query<(&mut Raindrop, &mut Node, &mut UiTran
 mod tests {
     use super::*;
     use crate::test_utils::*;
+
+    /// The direction a raindrop moves in, for a wind, as (east, up)
+    fn direction(wind: f32) -> Vec2 {
+        Vec2::new(crate::wind::rain_slant(wind), -1.0)
+    }
+
+    /// Tests R15.9.2: Rain falls down at a downwards angle, dependent on the wind
+    #[test]
+    fn rain_falls_at_an_angle_that_depends_on_the_wind() {
+        let speed = crate::wind::WIND_SPEED;
+        assert!(direction(0.0).x.abs() < f32::EPSILON);
+        assert!(direction(speed).x > 0.0);
+        assert!(direction(-speed).x < 0.0);
+        assert!(direction(speed).x > direction(speed / 2.0).x);
+    }
+
+    /// Tests R15.9.3: Rain never goes horizontally
+    #[test]
+    fn rain_never_goes_horizontally() {
+        for wind in [0.0, 1.0, 10.0, 100.0, 1000.0, 1.0e6, -1.0e6] {
+            let angle = direction(wind).angle_to(Vec2::NEG_Y).abs().to_degrees();
+            assert!(angle <= MAXIMUM_RAIN_ANGLE + 0.01, "{wind}: {angle}");
+        }
+        assert!(MAXIMUM_RAIN_ANGLE < 90.0);
+    }
+
+    /// Tests R15.9.4: Rain never goes up
+    #[test]
+    fn rain_never_goes_up() {
+        for wind in [0.0, 1.0, 100.0, 1.0e6, -1.0e6] {
+            assert!(direction(wind).y < 0.0);
+        }
+        // The raindrops on the screen move down
+        let mut app = test_app();
+        app.insert_resource(crate::game::LevelNumber(4));
+        go_to(&mut app, crate::app_state::AppState::Playing);
+        app.update();
+        let before = drops(&mut app);
+        assert_ne!(before.len(), 0);
+        app.update();
+        let after = drops(&mut app);
+        for (before, after) in before.iter().zip(&after) {
+            // Down on the screen is a higher percentage from the top, or wrapping to the top
+            assert!(
+                after.y > before.y || after.y < 5.0,
+                "{} {}",
+                before.y,
+                after.y
+            );
+        }
+    }
 
     fn drops(app: &mut App) -> Vec<Raindrop> {
         app.world_mut()
