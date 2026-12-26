@@ -83,6 +83,7 @@ pub const TRACK_DASH: f32 = 6.0;
 pub const PLAYER_SVG: &str = include_str!("../assets/sprites/player_1.svg");
 
 /// The image of the cross item, of which the outline looks like the track of a tank
+#[cfg(test)]
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 
 /// The image of player 2, Drabk
