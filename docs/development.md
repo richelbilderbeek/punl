@@ -211,6 +211,11 @@ python3 scripts/copy_assets_to_website.py
 zensical serve
 ```
 
-The script copies the sprites to `docs/sprites`, for the [sprites](sprites.md) page,
+The script copies the sprites to `docs/sprites` and the animations to `docs/animations`,
+for the [Graphics](graphics.md) page,
 and the open Ardean font to `docs/fonts`.
 This is also done by the CI scripts, so that no file is stored twice.
+
+The animations are made from the sprites by the script
+[`scripts/create_animations.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_animations.py).
+Run it again after changing a sprite with a moving outline.

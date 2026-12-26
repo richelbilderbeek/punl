@@ -77,6 +77,44 @@ mod tests {
         }
     }
 
+    /// Tests R13.1.2: In each menu screen, the menu items fit within the circle of
+    /// [the Ardean View](#6-ardean-view)
+    #[test]
+    fn menu_items_fit_within_the_circle() {
+        for screen in ["menu", "options", "about"] {
+            let path = format!("docs/screenshots/2026-12-26_menu_items/{screen}.png");
+            let image = Image::from_buffer(
+                &std::fs::read(&path).unwrap(),
+                bevy::image::ImageType::Extension("png"),
+                bevy::image::CompressedImageFormats::NONE,
+                true,
+                bevy::image::ImageSampler::Default,
+                bevy::asset::RenderAssetUsages::default(),
+            )
+            .unwrap();
+            let (width, height) = (image.width() as f32, image.height() as f32);
+            let center = Vec2::new(width, height) / 2.0;
+            // The inner edge of the circle of the Ardean View is this far from the center
+            let circle = 0.47 * height;
+            // Between the menu items and the circle, there is a black margin
+            let margin = 15.0;
+            let data = image.data.as_ref().unwrap();
+            let mut touching = 0;
+            for (index, pixel) in data.chunks(4).enumerate() {
+                let x = (index % image.width() as usize) as f32 + 0.5;
+                let y = (index / image.width() as usize) as f32 + 0.5;
+                let distance = Vec2::new(x, y).distance(center);
+                if distance > circle - margin
+                    && distance < circle
+                    && pixel[..3].iter().any(|&c| c > 60)
+                {
+                    touching += 1;
+                }
+            }
+            assert_eq!(touching, 0, "{path}");
+        }
+    }
+
     /// Tests R13.1.9: The menu screens do not display the (infinite) number of flashbangs
     /// the player has
     #[test]

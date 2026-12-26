@@ -162,11 +162,273 @@ mod tests {
         assert!(!read("Cargo.toml").contains(&["super", "ardean", "brothers"].join("_")));
     }
 
+    /// The rows of the table in the 'Animations' section of the 'Graphics' page
+    fn animation_rows() -> Vec<String> {
+        let page = read("docs/graphics.md");
+        let section = page.split("## Animations").nth(1).unwrap_or_default();
+        section
+            .lines()
+            .filter(|line| line.starts_with("| [!["))
+            .map(str::to_string)
+            .collect()
+    }
+
+    /// Tests R22.28: A 'Graphics' page shows all graphics of the game. Its 'Sprites' section has
+    /// what used to be on the 'Sprites' page
+    /// Tests R22.28.1: The 'Graphics' page has an 'Animations' section
+    #[test]
+    fn a_graphics_page_with_sprites_and_animations() {
+        let page = read("docs/graphics.md");
+        assert!(page.starts_with("# Graphics"));
+        assert!(page.contains("\n## Sprites\n"));
+        assert!(page.contains("\n## Animations\n"));
+        assert!(page.contains("[`player_1.svg`](sprites/player_1.svg)"));
+        assert!(!std::path::Path::new("docs/sprites.md").exists());
+        assert!(read("zensical.toml").contains(r#"{ "Graphics" = "graphics.md" }"#));
+    }
+
+    /// Tests R22.28.2: The 'Animations' section of the 'Graphics' page shows all animations in a
+    /// table with the columns 'Animation' and 'Description'
+    #[test]
+    fn the_animations_are_in_a_table() {
+        let page = read("docs/graphics.md");
+        let section = page.split("## Animations").nth(1).unwrap_or_default();
+        assert!(section.contains("| Animation | Description |"));
+        let rows = animation_rows();
+        let names: Vec<String> = std::fs::read_dir("assets/animations")
+            .unwrap()
+            .map(|entry| entry.unwrap().path())
+            .map(|path| path.strip_prefix("assets/").unwrap().display().to_string())
+            .collect();
+        assert!(names.len() >= 9);
+        for name in names {
+            assert!(
+                rows.iter().any(|row| row.contains(&format!("]({name})"))),
+                "{name}"
+            );
+        }
+    }
+
+    /// Tests R22.28.3: In the 'Animations' section of the 'Graphics' page, the 'Animation' column
+    /// shows the animation. Clicking the animation goes to its file in the GitHub repository
+    #[test]
+    fn clicking_an_animation_goes_to_its_file() {
+        let rows = animation_rows();
+        assert!(rows.len() >= 9);
+        for row in rows {
+            let name = row.split("](").nth(1).unwrap().split(')').next().unwrap();
+            assert!(name.starts_with("animations/"), "{row}");
+            assert!(
+                std::path::Path::new(name)
+                    .extension()
+                    .is_some_and(|e| e == "svg"),
+                "{row}"
+            );
+            assert!(std::path::Path::new(&format!("assets/{name}")).exists());
+            let link =
+                format!("(https://github.com/richelbilderbeek/punl/blob/main/assets/{name})");
+            assert!(row.contains(&link), "{row}");
+            let svg = read(&format!("assets/{name}"));
+            assert!(svg.contains("<animate "), "{name}");
+        }
+    }
+
+    /// Tests R22.28.4: In the 'Animations' section of the 'Graphics' page, the 'Description' column
+    /// describes what the animation is about
+    #[test]
+    fn every_animation_has_a_description() {
+        let rows = animation_rows();
+        assert!(rows.len() >= 9);
+        for row in rows {
+            let description = row.trim_end_matches('|').rsplit('|').next().unwrap().trim();
+            assert!(description.split_whitespace().count() >= 8, "{row}");
+        }
+    }
+
+    /// The colors of the lines of the outline of a sprite, as hue (0 to 360), saturation and value
+    /// (0 to 1)
+    fn outline_colors(name: &str) -> Vec<(f32, f32, f32)> {
+        read(&format!("assets/sprites/{name}.svg"))
+            .split("<path")
+            .skip(1)
+            .filter_map(|element| element.split("stroke=\"#").nth(1))
+            .map(|color| {
+                let channel = |index: usize| {
+                    f32::from(u8::from_str_radix(&color[index..index + 2], 16).unwrap()) / 255.0
+                };
+                let (red, green, blue) = (channel(0), channel(2), channel(4));
+                let most = red.max(green).max(blue);
+                let least = red.min(green).min(blue);
+                let range = most - least;
+                let hue = if range == 0.0 {
+                    0.0
+                } else if most == red {
+                    60.0 * ((green - blue) / range).rem_euclid(6.0)
+                } else if most == green {
+                    60.0 * ((blue - red) / range + 2.0)
+                } else {
+                    60.0 * ((red - green) / range + 4.0)
+                };
+                let saturation = if most == 0.0 { 0.0 } else { range / most };
+                (hue, saturation, most)
+            })
+            .collect()
+    }
+
+    /// Is a color bright?
+    fn is_bright(&(_, saturation, value): &(f32, f32, f32)) -> bool {
+        value >= 0.75 && saturation >= 0.4
+    }
+
+    /// Is a hue magenta, red or orange, the colors of danger?
+    fn is_dangerous(&(hue, _, _): &(f32, f32, f32)) -> bool {
+        hue >= 280.0 || hue <= 45.0
+    }
+
+    /// Is a hue green or cyan, the colors of harmless?
+    fn is_harmless(&(hue, _, _): &(f32, f32, f32)) -> bool {
+        (90.0..=200.0).contains(&hue)
+    }
+
+    /// The enemies, of which the outlines have pieces that are dangerous
+    const DANGEROUS_ENEMIES: [&str; 17] = [
+        "forward_walker",
+        "horizontal_walker",
+        "upwards_walker",
+        "aggressive_walker",
+        "forward_floater",
+        "downward_floater",
+        "upwards_floater",
+        "aggressive_floater",
+        "forward_bouncer",
+        "downward_bouncer",
+        "upwards_bouncer",
+        "aggressive_bouncer",
+        "plant_enemy",
+        "bes_sallur",
+        "mil_dwili",
+        "tahti_neml",
+        "spike_up",
+    ];
+
+    /// The enemies without spikes, that are harmless
+    const HARMLESS_ENEMIES: [&str; 3] = ["harmless_walker", "harmless_floater", "harmless_bouncer"];
+
+    /// The neutral mobs, apart from the nsana
+    const NEUTRAL_MOBS: [&str; 9] = [
+        "balat_srar",
+        "bar_prala",
+        "jirri_basla",
+        "ilma_kabosh",
+        "kobor_hoot",
+        "ara_hoot",
+        "ra_nifid",
+        "zar_hyet",
+        "hadmsh_hab",
+    ];
+
+    /// Tests R8.7: All sprite outlines are drawn such that they are maximally distinguishable in
+    /// the Ardean View, using the full color of the rainbow
+    #[test]
+    fn sprite_outlines_are_distinguishable() {
+        // The hue of the brightest line of each neutral mob is far from that of the others
+        let hues: Vec<f32> = NEUTRAL_MOBS
+            .iter()
+            .map(|name| {
+                outline_colors(name)
+                    .into_iter()
+                    .max_by(|a, b| a.2.total_cmp(&b.2))
+                    .unwrap()
+                    .0
+            })
+            .collect();
+        for (index, a) in hues.iter().enumerate() {
+            for b in &hues[index + 1..] {
+                let difference = (a - b).abs().min(360.0 - (a - b).abs());
+                assert!(difference >= 30.0, "{hues:?}");
+            }
+        }
+        // The kinds of enemies have different colors of danger
+        let danger_hue = |name: &str| {
+            let colors: Vec<_> = outline_colors(name)
+                .into_iter()
+                .filter(is_dangerous)
+                .collect();
+            colors.iter().map(|color| color.0).sum::<f32>() / colors.len() as f32
+        };
+        let kinds = [
+            "aggressive_walker",
+            "aggressive_floater",
+            "aggressive_bouncer",
+        ];
+        for (index, a) in kinds.iter().enumerate() {
+            for b in &kinds[index + 1..] {
+                let (a, b) = (danger_hue(a), danger_hue(b));
+                let difference = (a - b).abs().min(360.0 - (a - b).abs());
+                assert!(difference >= 30.0, "{a} {b}");
+            }
+        }
+    }
+
+    /// Tests R8.8: Pieces of enemy sprite outlines that are dangerous to the player are brightly
+    /// colored, in magenta, red or orange
+    #[test]
+    fn dangerous_pieces_are_bright_magenta_red_or_orange() {
+        for name in DANGEROUS_ENEMIES {
+            let colors = outline_colors(name);
+            assert!(colors.iter().any(is_dangerous), "{name}");
+            for color in colors.iter().filter(|color| !is_harmless(color)) {
+                assert!(is_dangerous(color), "{name}: {color:?}");
+                assert!(is_bright(color), "{name}: {color:?}");
+            }
+        }
+    }
+
+    /// Tests R8.9: Pieces of enemy sprite outlines that are harmless to the player are brightly
+    /// colored, in green or cyan
+    #[test]
+    fn harmless_pieces_are_bright_green_or_cyan() {
+        for name in HARMLESS_ENEMIES {
+            for color in outline_colors(name) {
+                assert!(is_harmless(&color), "{name}: {color:?}");
+                assert!(is_bright(&color), "{name}: {color:?}");
+            }
+        }
+        for name in DANGEROUS_ENEMIES {
+            for color in outline_colors(name)
+                .iter()
+                .filter(|color| is_harmless(color))
+            {
+                assert!(is_bright(color), "{name}: {color:?}");
+            }
+        }
+    }
+
+    /// Tests R8.10: Neutral mobs have sprite outlines that are less bright, with the exception of
+    /// the nsana
+    #[test]
+    fn neutral_mobs_are_less_bright() {
+        for name in NEUTRAL_MOBS {
+            for color in outline_colors(name) {
+                assert!(color.2 <= 0.7, "{name}: {color:?}");
+            }
+        }
+    }
+
+    /// Tests R8.11: The sprite outlines of nsana are brightly colored blue
+    #[test]
+    fn nsana_are_bright_blue() {
+        for color in outline_colors("nsana") {
+            assert!((200.0..=250.0).contains(&color.0), "{color:?}");
+            assert!(color.2 >= 0.75, "{color:?}");
+        }
+    }
+
     /// Tests R3.10: All graphics are placeholders, that will be replaced by human-created graphics
     /// in the future
     #[test]
     fn all_graphics_are_placeholders() {
-        assert!(read("docs/sprites.md").contains(
+        assert!(read("docs/graphics.md").contains(
             "All graphics are placeholders, that will be replaced by human-created graphics in the future"
         ));
         assert!(read("docs/help_as_graphical_artist.md").contains('#'));
@@ -446,19 +708,19 @@ mod tests {
         }
     }
 
-    /// Tests R22.12: A 'Sprites' page with a table with the columns 'In-game sprite', 'Filename',
+    /// Tests R22.12: A 'Sprites' section on the 'Graphics' page with a table with the columns 'In-game sprite', 'Filename',
     /// '2D View sprite', '2D View filename', 'Level design sprite' and 'Description'
-    /// Tests R22.12.3: On the 'Sprites' page, the 'Filename' column has the name of the in-game
+    /// Tests R22.12.3: In the 'Sprites' section of the 'Graphics' page, the 'Filename' column has the name of the in-game
     /// sprite, in code markup, linking to the sprite on the website
-    /// Tests R22.12.4: On the 'Sprites' page, the '2D View sprite' and '2D View filename' columns
+    /// Tests R22.12.4: In the 'Sprites' section of the 'Graphics' page, the '2D View sprite' and '2D View filename' columns
     /// have the version of the sprite for [the 2D View](#7-the-2d-view) and its name, if any
-    /// Tests R22.12.5: On the 'Sprites' page, the 'Level design sprite' column has the tile in
+    /// Tests R22.12.5: In the 'Sprites' section of the 'Graphics' page, the 'Level design sprite' column has the tile in
     /// Tiled, if any. A sprite and its level design sprite are in the same row
-    /// Tests R22.12.6: On the 'Sprites' page, clicking a sprite goes to its file in the GitHub
+    /// Tests R22.12.6: In the 'Sprites' section of the 'Graphics' page, clicking a sprite goes to its file in the GitHub
     /// repository
     #[test]
     fn the_sprites_page_shows_both_kinds_of_sprites_linking_to_github() {
-        let text = read("docs/sprites.md");
+        let text = read("docs/graphics.md");
         assert!(text.contains(
             "| In-game sprite | Filename | 2D View sprite | 2D View filename | Level design sprite | Description |"
         ));
@@ -897,7 +1159,7 @@ mod tests {
     /// with its internals having features as well
     #[test]
     fn every_sprite_has_a_version_for_the_2d_view() {
-        let page = read("docs/sprites.md");
+        let page = read("docs/graphics.md");
         for entry in std::fs::read_dir("assets/sprites").unwrap() {
             let path = entry.unwrap().path();
             let name = path.file_stem().unwrap().to_str().unwrap().to_string();
@@ -965,10 +1227,11 @@ mod tests {
         assert!(output.status.success(), "{output:?}");
     }
 
-    /// Tests R22.13: Every sprite is used in the game, and is in the table on the 'Sprites' page
+    /// Tests R22.13: Every sprite is used in the game, and is in the table of the 'Sprites' section of the 'Graphics'
+    /// page
     #[test]
     fn every_sprite_is_used_and_on_the_sprites_page() {
-        let page = read("docs/sprites.md");
+        let page = read("docs/graphics.md");
         assert!(!page.contains("Unused sprites"));
         for entry in std::fs::read_dir("assets/sprites").unwrap() {
             let path = entry.unwrap().path();
@@ -1834,10 +2097,10 @@ mod tests {
         assert!(script.contains("\"Punl: a 2D Journey\""));
     }
 
-    /// Tests R22.12.1: The 'Sprites' page shows all 4 spikes: pointing up, down, left and right
+    /// Tests R22.12.1: The 'Sprites' section of the 'Graphics' page shows all 4 spikes: pointing up, down, left and right
     #[test]
     fn the_sprites_page_shows_all_four_spikes() {
-        let page = read("docs/sprites.md");
+        let page = read("docs/graphics.md");
         for direction in ["up", "down", "left", "right"] {
             assert!(
                 page.contains(&format!("(sprites/spike_{direction}.svg)")),
@@ -1965,14 +2228,14 @@ mod tests {
         assert!(rules.contains("When the repo named `super_ardean_brothers` is absent"));
     }
 
-    /// Tests R22.12.2: In the tables on the 'Sprites' page, the description of each species of Arde
+    /// Tests R22.12.2: In the tables in the 'Sprites' section of the 'Graphics' page, the description of each species of Arde
     /// starts with its name and the species on Earth it is most similar to
-    /// Tests R22.12.2.1: For example, the description of the Balat Srar on the 'Sprites' page
+    /// Tests R22.12.2.1: For example, the description of the Balat Srar in the 'Sprites' section of the 'Graphics' page
     /// starts with 'The Balat Srar is an animal that is most similar to the oyster on Earth. It is
     /// a shell that looks like a long leaf, as in the book, lying still on the bottom'
     #[test]
     fn the_sprites_page_names_each_species_and_its_earth_counterpart() {
-        let page = read("docs/sprites.md");
+        let page = read("docs/graphics.md");
         for (file, name) in [
             ("balat_srar", "Balat Srar"),
             ("bes_sallur", "Bes Sallur"),
@@ -2035,7 +2298,7 @@ mod tests {
     /// Tests R22.8.2: The table of the plants and animals on the 'Arde' page has the columns
     /// 'Sprite' and 'Description'
     /// Tests R22.8.2.1: On the 'Arde' page, the description of each species starts with its name
-    /// and the species on Earth it is most similar to, as on the 'Sprites' page, e.g. 'The Balat
+    /// and the species on Earth it is most similar to, as in the 'Sprites' section of the 'Graphics' page, e.g. 'The Balat
     /// Srar is an animal that is most similar to the oyster on Earth.'
     #[test]
     fn the_arde_page_names_each_species_and_its_earth_counterpart() {

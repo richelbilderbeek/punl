@@ -1,4 +1,8 @@
-# Sprites
+# Graphics
+
+These are all graphics of the game: its [sprites](#sprites) and its [animations](#animations).
+
+## Sprites
 
 These are all sprites of the game.
 Each sprite is an SVG file that is an outline, of which the steeper lines are darker.
@@ -11,6 +15,13 @@ The sprites are created by the script [`scripts/create_placeholder_images.py`](h
 The tiles are all in one file, [`assets/levels/tileset.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tileset.svg),
 which is used by the levels, see [levels](levels.md).
 For this page, each tile is put in a file of its own.
+
+The colors of the outlines are chosen to be as distinguishable as possible in the Ardean View,
+using the full color of the rainbow, see [R8.7](requirements.md#8-sprites):
+the dangerous pieces of enemies are bright magenta, red or orange,
+the harmless pieces of enemies bright green or cyan,
+the neutral mobs less bright, each in its own color,
+and the nsana bright blue.
 
 The Ardean View only sees the outline of a sprite.
 The 2D view can look inside: each sprite that the Ardean View sees has a version for the 2D view,
@@ -85,3 +96,32 @@ plants have veins and cells, and objects show their material.
 | [![arde](sprites/arde.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/arde.svg) | [`arde.svg`](sprites/arde.svg) | | | | The simplified map of the continent of Arde, shown on the 'Start level' screen |
 
 </div>
+
+## Animations
+
+These are all animations of the game.
+The game draws the animation frames itself, from the sprites.
+The animations here are made by the script [`scripts/create_animations.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_animations.py),
+which puts them in [`assets/animations`](https://github.com/richelbilderbeek/punl/tree/main/assets/animations).
+Click an animation to go to its file.
+
+| Animation | Description |
+|-----------|-------------|
+| [![player 1](animations/player_1.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/player_1.svg) | Player 1, Yendred, driving itself: its outline, the track of a tank in two alternating reds, turns clockwise, as when Yendred moves to the right. |
+| [![player 2](animations/player_2.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/player_2.svg) | Player 2, Drabk, driving itself: its outline, the track of a tank in two alternating greens, turns clockwise, as when Drabk moves to the right. |
+| [![cross](animations/cross.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/cross.svg) | The cross, the item that gives thick skin: its outline, the track of a tank in two alternating reds, turns clockwise, as when it moves to the right. |
+| [![nsana](animations/nsana.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/nsana.svg) | An nsana that is not a player, a neutral mob: its outline, the track of a tank in blues, turns clockwise, as when it walks to the right. |
+| [![harmless walker](animations/harmless_walker.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/harmless_walker.svg) | A walker enemy without spikes, walking: its green outline moves like the track of a tank, which shows that it walks. |
+| [![forward walker](animations/forward_walker.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/forward_walker.svg) | A walker enemy with a spike at its front, walking: its outline moves like the track of a tank, which shows that it walks. |
+| [![horizontal walker](animations/horizontal_walker.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/horizontal_walker.svg) | A walker enemy with spikes at its front and back, walking: its outline moves like the track of a tank, which shows that it walks. |
+| [![upwards walker](animations/upwards_walker.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/upwards_walker.svg) | A walker enemy with a spike in its center, walking: its outline moves like the track of a tank, which shows that it walks. |
+| [![aggressive walker](animations/aggressive_walker.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/aggressive_walker.svg) | A walker enemy with three spikes, walking: its outline moves like the track of a tank, which shows that it walks. |
+| [![player 1 in the 2D view](animations/player_1_2d.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/player_1_2d.svg) | Player 1, Yendred, driving itself: its outline, the track of a tank in two alternating reds, turns clockwise, as when Yendred moves to the right. As in [the 2D view](requirements.md#7-the-2d-view), which also shows its insides |
+| [![player 2 in the 2D view](animations/player_2_2d.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/player_2_2d.svg) | Player 2, Drabk, driving itself: its outline, the track of a tank in two alternating greens, turns clockwise, as when Drabk moves to the right. As in [the 2D view](requirements.md#7-the-2d-view), which also shows its insides |
+| [![cross in the 2D view](animations/cross_2d.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/cross_2d.svg) | The cross, the item that gives thick skin: its outline, the track of a tank in two alternating reds, turns clockwise, as when it moves to the right. As in [the 2D view](requirements.md#7-the-2d-view), which also shows its insides |
+| [![nsana in the 2D view](animations/nsana_2d.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/nsana_2d.svg) | An nsana that is not a player, a neutral mob: its outline, the track of a tank in blues, turns clockwise, as when it walks to the right. As in [the 2D view](requirements.md#7-the-2d-view), which also shows its insides |
+| [![harmless walker in the 2D view](animations/harmless_walker_2d.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/harmless_walker_2d.svg) | A walker enemy without spikes, walking: its green outline moves like the track of a tank, which shows that it walks. As in [the 2D view](requirements.md#7-the-2d-view), which also shows its insides |
+| [![forward walker in the 2D view](animations/forward_walker_2d.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/forward_walker_2d.svg) | A walker enemy with a spike at its front, walking: its outline moves like the track of a tank, which shows that it walks. As in [the 2D view](requirements.md#7-the-2d-view), which also shows its insides |
+| [![horizontal walker in the 2D view](animations/horizontal_walker_2d.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/horizontal_walker_2d.svg) | A walker enemy with spikes at its front and back, walking: its outline moves like the track of a tank, which shows that it walks. As in [the 2D view](requirements.md#7-the-2d-view), which also shows its insides |
+| [![upwards walker in the 2D view](animations/upwards_walker_2d.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/upwards_walker_2d.svg) | A walker enemy with a spike in its center, walking: its outline moves like the track of a tank, which shows that it walks. As in [the 2D view](requirements.md#7-the-2d-view), which also shows its insides |
+| [![aggressive walker in the 2D view](animations/aggressive_walker_2d.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/animations/aggressive_walker_2d.svg) | A walker enemy with three spikes, walking: its outline moves like the track of a tank, which shows that it walks. As in [the 2D view](requirements.md#7-the-2d-view), which also shows its insides |
