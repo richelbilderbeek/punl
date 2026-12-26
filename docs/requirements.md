@@ -70,12 +70,12 @@ General requirements for the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R5.1 | By default, the arrow keys move, the up key (the up arrow) makes the player jump and the action key (Space) makes the player do an action | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/controls.rs#L441) |
-| R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3668) |
-| R5.2 | Escape goes back to [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3626) |
+| R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3691) |
+| R5.2 | Escape goes back to [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3649) |
 | R5.3 | Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it. This is so in the game (such as on [the 'Options' screen](#options-screen) and in the hints of [the main menu](#main-menu)) and on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/key_text.rs#L282), [2](screenshots/2026-12-24_release_0_24/options.png) |
 | R5.4 | In the menu screens and in the game, the control keys are always shown, only as the images of those keys, so that the game can be played well on a tablet: at the bottom left, the left and right keys, next to each other, with the Escape key above these, with some empty vertical space; at the bottom right, the up and down keys, next to each other, with the action key above these, with some empty vertical space. The left, right, up and down keys are at least twice as big as the other keys. The keys do not overlap with [the Ardean View](#6-ardean-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2632), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2745), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3708) |
+| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3731) |
 | R5.7 | There is no key for running, i.e. the player character cannot run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2565) |
 
 ## 6. Ardean View
@@ -105,7 +105,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites. It is shown in [developer mode](#20-developer-mode) (with F1), after triggering a flashbang, after dying, and while a level is cleared. Otherwise, only [the Ardean View](#6-ardean-view) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3733), [2](images/two_d_view.png) |
+| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites. It is shown in [developer mode](#20-developer-mode) (with F1), after triggering a flashbang, after dying, and while a level is cleared. Otherwise, only [the Ardean View](#6-ardean-view) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3756), [2](images/two_d_view.png) |
 | R7.2 | The 2D view is shown at the zoom in which the screen is around 20 blocks wide. When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall. This is so wherever the 2D view is shown: in the menu, in the game or elsewhere | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L1801), [2](images/two_d_view.png) |
 
 ## 8. Sprites
@@ -586,10 +586,11 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.21 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3440) |
-| R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as [the 2D view](#7-the-2d-view) is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3492), [2](screenshots/2026-12-23_release_0_21/cleared.png) |
-| R13.21.2 | After the song, [the 'Start level' screen](#start-level-screen) is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3507) |
-| R13.21.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3413) |
+| R13.21 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3463) |
+| R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as [the 2D view](#7-the-2d-view) is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3515), [2](screenshots/2026-12-23_release_0_21/cleared.png) |
+| R13.21.2 | After the song, [the 'Start level' screen](#start-level-screen) is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3530) |
+| R13.21.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3436) |
+| R13.21.4 | The times shown when the level is cleared are readable: these are shown at the size of their font, and are not stretched | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3413), [2](screenshots/2026-12-25_release_0_30/level_cleared_times.png) |
 
 ### 'Game Won' screen
 
@@ -597,7 +598,7 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3553), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3576), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.22.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L128), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.22.2 | the 'Game Won' screen shows the map of Arde, as on [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L139), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.22.3 | the 'Game Won' screen displays the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L170), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
@@ -757,8 +758,8 @@ Developer mode is for the developers of the game, to test it.
 | R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L267) |
 | R20.3 | F1 shows [the 2D view](#7-the-2d-view): pressing it shows the 2D view, pressing it again hides it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L301) |
 | R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3092) |
-| R20.5 | F4 skips to the next level directly, without delay: without [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3475) |
-| R20.6 | F5 gives the player an extra life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3454) |
+| R20.5 | F4 skips to the next level directly, without delay: without [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3498) |
+| R20.6 | F5 gives the player an extra life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3477) |
 | R20.7 | F6 gives the player an extra flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L514) |
 | R20.8 | Developer mode can only be triggered by users that have a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L319) |
 | R20.9 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L358) |

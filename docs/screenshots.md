@@ -15,9 +15,11 @@ Changes:
 - In the opening sequence, the Kobor Hoot and Ara Hoot are 0.25 blocks big, an Ilma Kabosh is 0.5 by 0.25 blocks, and a Hadmsh Hab is one block big
 - Players and enemies cannot walk through the shrine of Dahl Radam
 - The Rust crate of the game is called `punl`
+- The times shown after clearing a level are readable again
 
 [![A Ra Nifid in level 1](screenshots/2026-12-25_release_0_30/ra_nifid.png)](screenshots/2026-12-25_release_0_30/ra_nifid.png)
 [![The opening sequence, with the 2D view](screenshots/2026-12-25_release_0_30/opening_2d.png)](screenshots/2026-12-25_release_0_30/opening_2d.png)
+[![The times after clearing level 2](screenshots/2026-12-25_release_0_30/level_cleared_times.png)](screenshots/2026-12-25_release_0_30/level_cleared_times.png)
 
 ## 2026-12-25: version 0.28: an opening sequence, a shrine, rain and wind
 

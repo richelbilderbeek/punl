@@ -3410,6 +3410,29 @@ mod tests {
         assert!(run_time(&app).total.abs() < f32::EPSILON);
     }
 
+    /// Tests R13.21.4: The times shown when the level is cleared are readable:
+    /// these are shown at the size of their font, and are not stretched
+    #[test]
+    fn the_times_are_shown_at_the_size_of_their_font() {
+        let mut app = play(&level_with_finish());
+        walk(&mut app, KeyCode::ArrowRight, 30);
+        app.update();
+        let (image, node) = app
+            .world_mut()
+            .query_filtered::<(&ImageNode, &Node), With<crate::run_time::RunTimeText>>()
+            .single(app.world())
+            .map(|(image, node)| (image.image.clone(), node.clone()))
+            .unwrap();
+        let size = app
+            .world()
+            .resource::<Assets<Image>>()
+            .get(&image)
+            .unwrap()
+            .size_f32();
+        assert_eq!(node.width, px(size.x));
+        assert_eq!(node.height, px(size.y));
+    }
+
     /// Tests R13.21.3: When the level is cleared, both the time spent in the level is shown,
     /// as well as the total time in the run
     #[test]

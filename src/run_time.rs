@@ -99,9 +99,18 @@ fn show_times(
             },
         ))
         .with_children(|parent| {
+            // At the size of its image, as otherwise the layout may stretch it to many times its size
+            let image = crate::svg::outlined_text_image(&text, 32.0, crate::svg::TEXT_COLOR);
+            let size = image.size_f32();
             parent.spawn((
                 RunTimeText,
-                crate::svg::outlined_text(&mut images, &text, 32.0),
+                crate::svg::OutlinedText(text.clone()),
+                ImageNode::new(images.add(image)),
+                Node {
+                    width: px(size.x),
+                    height: px(size.y),
+                    ..default()
+                },
             ));
         });
 }
