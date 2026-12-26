@@ -19,6 +19,12 @@ pub fn enemy_sound_names() -> Vec<&'static str> {
     names
 }
 
+/// The names of the neutral mobs that make a sound, each its own sound
+#[must_use]
+pub fn mob_sound_names() -> Vec<&'static str> {
+    Vec::new()
+}
+
 /// The path of the sound of an enemy, in the assets folder
 #[must_use]
 pub fn enemy_sound_path(name: &str) -> String {
@@ -178,6 +184,48 @@ mod tests {
         for settings in query.iter(app.world()) {
             assert!(matches!(settings.mode, bevy::audio::PlaybackMode::Loop));
         }
+    }
+
+    /// Tests R18.5: Every kind of neutral mob makes its own soft sound, continuously, in the same
+    /// way as an enemy: the Bar Prala, the Jirri Basla, the Ra Nifid, the Ilma Kabosh, the nsana,
+    /// the Zar Hyet and the shrine of Dahl Radam
+    #[test]
+    fn every_kind_of_neutral_mob_makes_its_own_sound() {
+        let names = mob_sound_names();
+        assert_eq!(
+            names,
+            [
+                "bar_prala",
+                "jirri_basla",
+                "shrine",
+                "ra_nifid",
+                "ilma_kabosh",
+                "nsana",
+                "zar_hyet"
+            ]
+        );
+        // Each has its own sound, different from the others and from the enemies
+        let mut all = names.clone();
+        all.extend(enemy_sound_names());
+        let files: Vec<Vec<u8>> = all
+            .iter()
+            .map(|name| std::fs::read(format!("assets/{}", enemy_sound_path(name))).unwrap())
+            .collect();
+        for (i, a) in files.iter().enumerate() {
+            for b in &files[i + 1..] {
+                assert_ne!(a, b);
+            }
+        }
+        // The neutral mobs play their sounds, over and over again, louder when closer
+        let mut level = flat_level();
+        level.set_tile(6, 12, Tile::BarPrala);
+        level.set_tile(10, 12, Tile::Nsana);
+        level.set_tile(14, 12, Tile::ZarHyet);
+        let mut app = play(&level, "mob_sounds");
+        let mut names: Vec<&str> = sounds(&mut app).iter().map(|(name, _)| *name).collect();
+        names.sort_unstable();
+        assert_eq!(names, ["bar_prala", "nsana", "zar_hyet"]);
+        assert!(sounds(&mut app).iter().any(|(_, volume)| *volume > 0.0));
     }
 
     /// Tests R18.4.1: the sound of an enemy becomes audible when the player is within 10 blocks of it.

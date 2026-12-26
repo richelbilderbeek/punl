@@ -932,6 +932,18 @@ mod tests {
         assert!(harmless.contains("clip-path"));
     }
 
+    /// Tests R18.3.1: For more variety, every song that is composed has two parts, with different
+    /// chords: the second part comes after the first part has been played twice, after which
+    /// the first part returns
+    #[test]
+    fn every_composed_song_has_two_parts() {
+        let output = std::process::Command::new("python3")
+            .args(["scripts/compose.py", "--self-test"])
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{output:?}");
+    }
+
     /// Tests R22.13: Every sprite is used in the game, and is in the table on the 'Sprites' page
     #[test]
     fn every_sprite_is_used_and_on_the_sprites_page() {

@@ -139,3 +139,23 @@ def render(seed, kind):
             if drums == "soft beat" and step in (2, 6):
                 add(total, 0.12 * brush(random_numbers), position)
     return normalize(echo(total, 3 * eighth, feedback=0.3))
+
+
+def self_test():
+    """Test that every song that is composed has two parts, with different chords"""
+    for kind in KINDS:
+        for seed in range(5):
+            _, bars, _ = compose(seed, kind)
+            length = len(bars) // 4
+            chords = [tuple(chord) for chord, _, _ in bars]
+            first, again, second, last = (chords[i * length:(i + 1) * length] for i in range(4))
+            assert first == again == last, kind
+            assert second != first, kind
+    print("Self-test passed")
+
+
+if __name__ == "__main__":
+    import sys
+
+    if "--self-test" in sys.argv:
+        self_test()

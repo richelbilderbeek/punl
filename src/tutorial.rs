@@ -10,6 +10,9 @@ use bevy::prelude::*;
 #[derive(Component, Debug)]
 pub struct TextBalloon(pub String);
 
+/// The sound of a voice that murmurs, when a text balloon appears
+pub const MURMUR_PATH: &str = "sounds/murmur.ogg";
+
 /// The bottom of a text balloon, in percent of the height of the screen from the bottom:
 /// just above the head of the main character, which is in the center of the screen
 pub const TEXT_BALLOON_BOTTOM: f32 = 74.0;
@@ -333,6 +336,29 @@ mod tests {
 
     /// Tests R16.1: In both the tutorial level and the main game, text is displayed via a text balloon
     /// from the main character, making it appear the main character is talking
+    /// Tests R18.6: When a text balloon appears, a short sound plays, as of a voice that murmurs
+    #[test]
+    fn a_text_balloon_plays_a_murmur() {
+        let mut app = crate::test_utils::test_app();
+        crate::test_utils::go_to(&mut app, AppState::Opening);
+        for _ in 0..3 {
+            app.update();
+        }
+        let murmurs = app
+            .world_mut()
+            .query::<&AudioPlayer<AudioSource>>()
+            .iter(app.world())
+            .filter(|player| {
+                player
+                    .0
+                    .path()
+                    .is_some_and(|path| path.to_string() == crate::tutorial::MURMUR_PATH)
+            })
+            .count();
+        assert_eq!(murmurs, 1);
+        assert!(std::path::Path::new(&format!("assets/{}", crate::tutorial::MURMUR_PATH)).exists());
+    }
+
     #[test]
     fn in_the_tutorial_the_main_character_talks_in_a_text_balloon() {
         let mut app = start_tutorial();
