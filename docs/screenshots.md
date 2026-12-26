@@ -5,6 +5,21 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-26: version 0.31: the 2D view shows insides, gamepads, and a Mil Dwili in sight
+
+Changes:
+
+- The 2D view shows the sprites with their insides
+- The Ardean View sees things at their real size, so it sees a Mil Dwili from land
+- The game can be played with a gamepad
+- Players and enemies walk on top of a Jirri Basla
+- The menu screens have an infinite amount of flashbangs
+- The times after clearing a level are readable again
+- The plot of the run-time speed goes up to the maximum time of a frame
+
+[![The 2D view, with the insides of the sprites](screenshots/2026-12-26_release_0_31/sprites_2d.png)](screenshots/2026-12-26_release_0_31/sprites_2d.png)
+[![The Ardean View sees the Mil Dwili, at the right, in purple](screenshots/2026-12-26_release_0_31/mil_dwili_seen.png)](screenshots/2026-12-26_release_0_31/mil_dwili_seen.png)
+
 ## 2026-12-25: version 0.30: Ra Nifid, Zar Hyet, and a crate called punl
 
 Changes:
