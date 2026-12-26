@@ -87,6 +87,7 @@ pub const PLAYER_SVG: &str = include_str!("../assets/sprites/player_1.svg");
 const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 
 /// The image of player 2, Drabk
+#[cfg(test)]
 const PLAYER_2_SVG: &str = include_str!("../assets/sprites/player_2.svg");
 
 /// The images of player 1, the cross and player 2 in the 2D view, which also show their insides,
