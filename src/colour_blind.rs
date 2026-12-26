@@ -193,7 +193,8 @@ mod tests {
         assert_ne!(colour_blind_colors[0], regular[0]);
     }
 
-    /// Tests R28.6: With the colour-blind colours, the 2D view shows the colour-blind sprites
+    /// Tests R28.6: With the colour-blind colours, the 2D view shows the colour-blind sprites of the
+    /// tiles, the enemies, the mobs and the items
     #[test]
     fn the_2d_view_shows_the_colour_blind_sprites() {
         use crate::app_state::AppState;

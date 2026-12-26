@@ -1099,7 +1099,8 @@ but blue and orange are easy to tell apart.
 |----|-------------|--------|-------|
 | R28.1 | Punl provides colour-blind support: the colours of the game, including those of [the Ardean View](#6-ardean-view), can be remapped from the full spectrum (red-green-blue) to a spectrum that colour-blind players can tell apart (orange-blue) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L110) |
 | R28.2 | In [the 'Options' screen](#options-screen), the player can select regular colours or colour-blind friendly ones | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L146), [2](screenshots/2026-12-26_menu_items/options.png) |
-| R28.3 | Sprites are provided for both visual spectra | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L240) |
+| R28.3 | Sprites are provided for both visual spectra | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L241) |
 | R28.4 | With the colour-blind colours, dangerous colours (magenta, red and orange) become orange, harmless colours (green and cyan) become cyan, blues stay blue, and greys stay the same | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L113) |
 | R28.5 | With the colour-blind colours, [the Ardean View](#6-ardean-view) shows the colour-blind colours | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L176) |
-| R28.6 | With the colour-blind colours, [the 2D view](#7-the-2d-view) shows the colour-blind sprites | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L196) |
+| R28.6 | With the colour-blind colours, [the 2D view](#7-the-2d-view) shows the colour-blind sprites of the tiles, the enemies, the mobs and the items | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L196) |
+| R28.7 | With the colour-blind colours, [the 2D view](#7-the-2d-view) also shows the players and the cross in the colour-blind colours | To do | [1](https://github.com/richelbilderbeek/punl/issues/90) |
