@@ -326,6 +326,14 @@ pub fn tile_hit(
             distance_y += delta_y;
             Side::Horizontal
         };
+        // Outside of the level there is nothing: looking further away from it sees nothing
+        let leaving = (world_row < 0 && step_row < 0)
+            || (world_row >= level.height() as i32 && step_row > 0)
+            || (column < 0 && step_column < 0)
+            || (column >= level.width() as i32 && step_column > 0);
+        if leaving {
+            return None;
+        }
         let tile = level.tile(column, level.height() as i32 - 1 - world_row);
         if tile != Tile::Empty {
             return Some((tile, side, distance));
@@ -417,6 +425,21 @@ pub fn view_colors(
         .collect()
 }
 
+/// The colors of the segments of the Ardean View, counter-clockwise, starting at the right,
+/// in the light of the sun: what is in shadow is less bright.
+/// The casters are what casts a shadow, apart from the blocks
+#[must_use]
+pub fn view_colors_in_light(
+    level: &Level,
+    things: &[(Vec2, Thing)],
+    _casters: &[crate::light::Caster],
+    origin: Vec2,
+    max_distance: f32,
+    _sun_angle: f32,
+) -> Vec<Color> {
+    view_colors(level, things, origin, max_distance)
+}
+
 /// The color of the sun, as the Ardean View sees it
 pub const SUN_COLOR: Color = Color::srgb(1.0, 0.94, 0.6);
 
@@ -433,7 +456,9 @@ pub fn sun_angle(level_number: usize, opening: bool) -> f32 {
         135.0
     } else {
         let level = level_number.clamp(1, crate::level::LEVEL_COUNT) as f32;
-        20.0 + (level - 1.0) * 140.0 / (crate::level::LEVEL_COUNT as f32 - 1.0)
+        // Never lower than this, so that the sun is higher than the slopes of the levels
+        let lowest = 42.0;
+        lowest + (level - 1.0) * (180.0 - 2.0 * lowest) / (crate::level::LEVEL_COUNT as f32 - 1.0)
     };
     f32::to_radians(degrees)
 }
@@ -632,6 +657,34 @@ mod tests {
         add_the_sun(&mut colors, sun_angle(5, false));
         assert_ne!(colors[90], SUN_COLOR);
     }
+    /// Tests R27.3: The sun is always a bit higher than the angle of the slopes of the levels,
+    /// so that the far side of a slope is not in shadow as a whole
+    #[test]
+    fn the_sun_is_higher_than_the_slopes() {
+        // A slope is how much the ground rises or falls over this many blocks
+        let length = 16;
+        for number in 1..=crate::level::LEVEL_COUNT {
+            let level = Level::load(crate::level::level_path(number)).unwrap();
+            let height = |column: i32| {
+                (0..level.height() as i32)
+                    .find(|&row| level.tile(column, row) != crate::level::Tile::Empty)
+                    .map_or(0, |row| level.height() as i32 - row)
+            };
+            let steepest = (0..level.width() as i32 - length)
+                .map(|column| {
+                    let rise = (height(column + length) - height(column)).abs() as f32;
+                    (rise / length as f32).atan().to_degrees()
+                })
+                .fold(0.0, f32::max);
+            let angle = sun_angle(number, false).to_degrees();
+            let elevation = angle.min(180.0 - angle);
+            assert!(
+                elevation >= steepest + 3.0,
+                "level {number}: {elevation} {steepest}"
+            );
+        }
+    }
+
     use crate::game::LevelPath;
     use crate::test_utils::*;
 

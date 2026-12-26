@@ -27,6 +27,7 @@ pub mod journey;
 pub mod key_text;
 pub mod level;
 pub mod level_start;
+pub mod light;
 pub mod locale;
 pub mod menu;
 pub mod menu_view;
@@ -81,6 +82,7 @@ impl Plugin for GamePlugin {
             .add_plugins(locale::LocalePlugin)
             .add_plugins(tahti_neml::TahtiNemlPlugin)
             .add_plugins(balat_srar::BalatSrarPlugin)
+            .add_plugins(light::LightPlugin)
             .add_plugins((
                 menu::MenuPlugin,
                 about::AboutPlugin,
