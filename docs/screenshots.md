@@ -5,6 +5,23 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-26: version 0.32: a walking Ra Nifid, the sun and an opening with a balloon
+
+Changes:
+
+- The Ra Nifid walks and jumps, twice as fast as a player
+- The Ardean View shows the sun
+- Mobs, nsana and the Zar Hyet make sounds; text balloons murmur
+- The opening sequence: a player holding a balloon floats over the sea, with more words and an Escape symbol
+- The insides of the main character only show with a flashbang or in the 2D view
+- Rain never goes horizontally nor up
+- All graphics, sound effects and music are placeholders
+- An `AGENTS.md` and `llms.txt` point AI agents to the contributing guide
+
+[![The opening sequence](screenshots/2026-12-26_release_0_32/opening.png)](screenshots/2026-12-26_release_0_32/opening.png)
+[![A flashbang shows the insides](screenshots/2026-12-26_release_0_32/flashbang.png)](screenshots/2026-12-26_release_0_32/flashbang.png)
+[![The Ardean View shows the sun](screenshots/2026-12-26_release_0_32/sun.png)](screenshots/2026-12-26_release_0_32/sun.png)
+
 ## 2026-12-26: version 0.31: the 2D view shows insides, gamepads, and a Mil Dwili in sight
 
 Changes:

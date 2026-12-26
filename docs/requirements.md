@@ -115,7 +115,7 @@ General requirements for the game.
 | R6.10 | The Ardean View updates when the character moves | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L814) |
 | R6.11 | Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View, so that, in the menu screens, it also sees the enemies in the corners of the room | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1020) |
 | R6.12 | How far the player can see is called 1 Ardean Distance, or 1 AD for short | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1158) |
-| R6.13 | The Ardean View shows the position of the sun, when the sun is in view | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L608), [2](screenshots/2026-12-26_release_0_31/sun.png) |
+| R6.13 | The Ardean View shows the position of the sun, when the sun is in view | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L608), [2](screenshots/2026-12-26_release_0_32/sun.png) |
 
 ## 7. The 2D View
 
