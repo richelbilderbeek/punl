@@ -17,7 +17,7 @@ pub const RAIN_SPEED: f32 = 60.0;
 
 /// The most that rain slants from going straight down, in degrees, in the strongest wind:
 /// rain never goes horizontally
-pub const MAXIMUM_RAIN_ANGLE: f32 = 0.0;
+pub const MAXIMUM_RAIN_ANGLE: f32 = 45.0;
 
 /// A raindrop, at a place on the screen, in percent of its width and height
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
@@ -116,7 +116,8 @@ mod tests {
             let angle = direction(wind).angle_to(Vec2::NEG_Y).abs().to_degrees();
             assert!(angle <= MAXIMUM_RAIN_ANGLE + 0.01, "{wind}: {angle}");
         }
-        assert!(MAXIMUM_RAIN_ANGLE < 90.0);
+        let horizontal = 90.0;
+        assert!(MAXIMUM_RAIN_ANGLE.total_cmp(&horizontal).is_lt());
     }
 
     /// Tests R15.9.4: Rain never goes up

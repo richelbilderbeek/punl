@@ -108,10 +108,13 @@ fn fly_wind_streaks(time: Res<Time>, mut streaks: Query<(&mut WindStreak, &mut N
     }
 }
 
-/// How far a raindrop moves to the east as it falls a distance down, in a wind
+/// How far a raindrop moves to the east as it falls a distance down, in a wind.
+/// Rain always falls down: in the strongest wind, it slants at most
+/// `crate::rain::MAXIMUM_RAIN_ANGLE` degrees, so it never goes horizontally
 #[must_use]
 pub fn rain_slant(wind: f32) -> f32 {
-    wind / WIND_SPEED * 0.4
+    let most = crate::rain::MAXIMUM_RAIN_ANGLE.to_radians().tan();
+    (wind / WIND_SPEED * 0.4).clamp(-most, most)
 }
 
 /// The wind in a level, in pixels per second: positive when it blows eastwards,
