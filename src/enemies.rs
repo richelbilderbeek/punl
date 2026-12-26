@@ -255,10 +255,12 @@ fn moving_outline_frame(
     assets: &GameAssets,
     sprite: MovingSprite,
     distance: f32,
+    colour_blind: bool,
 ) -> Option<Handle<Image>> {
+    let index = sprite as usize + usize::from(colour_blind) * MovingSprite::ALL.len();
     assets
         .moving_outline_frames
-        .get(sprite as usize)?
+        .get(index)?
         .get(crate::assets::track_frame(distance))
         .cloned()
 }
@@ -275,11 +277,13 @@ fn move_outlines(
         ),
         Without<Enemy>,
     >,
+    colour_blind: Option<Res<crate::colour_blind::ColourBlind>>,
 ) {
+    let colour_blind = colour_blind.is_some_and(|colour_blind| colour_blind.0);
     for (body, walker, mut sprite, mut outline) in &mut walk_enemies {
         outline.move_to(body.position.x);
         let moving = MovingSprite::walker(walker.kind);
-        if let Some(frame) = moving_outline_frame(&assets, moving, outline.distance) {
+        if let Some(frame) = moving_outline_frame(&assets, moving, outline.distance, colour_blind) {
             sprite.image = frame;
         }
         // A walker enemy faces where it walks to, so that its front is in front

@@ -66,12 +66,23 @@ impl Plugin for ColourBlindPlugin {
     }
 }
 
+/// The tiles, with the regular colours
+pub const REGULAR_TILESET: &str = "levels/tileset.svg";
+
+/// The tiles, with the colour-blind colours
+pub const COLOUR_BLIND_TILESET: &str = "levels/tileset_colour_blind.svg";
+
 /// The path of a sprite, in the colour-blind folder or in the regular one
 #[must_use]
 pub fn sprite_path(path: &str, colour_blind: bool) -> String {
-    let regular = path.replacen("_colour_blind/", "/", 1);
+    let regular =
+        path.replacen("_colour_blind/", "/", 1)
+            .replacen(COLOUR_BLIND_TILESET, REGULAR_TILESET, 1);
     if !colour_blind {
         return regular;
+    }
+    if regular == REGULAR_TILESET {
+        return COLOUR_BLIND_TILESET.to_string();
     }
     for folder in ["sprites_2d", "sprites"] {
         if let Some(name) = regular.strip_prefix(&format!("{folder}/")) {
@@ -236,6 +247,46 @@ mod tests {
             "sprites_2d/nsana.svg"
         );
         assert_eq!(sprite_path("sounds/beep.ogg", true), "sounds/beep.ogg");
+        assert_eq!(sprite_path(REGULAR_TILESET, true), COLOUR_BLIND_TILESET);
+        assert_eq!(sprite_path(COLOUR_BLIND_TILESET, false), REGULAR_TILESET);
+    }
+
+    /// Tests R28.7: With the colour-blind colours, the 2D view also shows the players and the cross
+    /// in the colour-blind colours
+    #[test]
+    fn the_players_are_shown_in_the_colour_blind_colours() {
+        use crate::app_state::AppState;
+        use crate::assets::GameAssets;
+        use crate::game::{Player, PlayerInsides};
+        use crate::test_utils::*;
+        let mut app = test_app();
+        app.insert_resource(ColourBlind(true));
+        app.insert_resource(crate::developer::TwoDView(true));
+        go_to(&mut app, AppState::Playing);
+        for _ in 0..3 {
+            app.update();
+        }
+        let assets = app.world().resource::<GameAssets>().clone();
+        let outline = app
+            .world_mut()
+            .query_filtered::<&Sprite, With<Player>>()
+            .single(app.world())
+            .unwrap()
+            .image
+            .clone();
+        assert!(assets.player_colour_blind_frames[0].contains(&outline));
+        let insides = app
+            .world_mut()
+            .query_filtered::<&Sprite, With<PlayerInsides>>()
+            .single(app.world())
+            .unwrap()
+            .image
+            .clone();
+        assert_eq!(insides, assets.player_insides[2]);
+        assert_eq!(
+            assets.cross_colour_blind_frames.len(),
+            assets.cross_frames.len()
+        );
     }
 
     /// Tests R28.3: Sprites are provided for both visual spectra

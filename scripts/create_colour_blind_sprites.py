@@ -10,7 +10,8 @@ and greys stay the same.
 This is the same remapping as `colour_blind_hue` in src/colour_blind.rs.
 
 The sprites in assets/sprites are written to assets/sprites_colour_blind,
-the sprites in assets/sprites_2d to assets/sprites_2d_colour_blind.
+the sprites in assets/sprites_2d to assets/sprites_2d_colour_blind,
+and the tiles in assets/levels/tileset.svg to assets/levels/tileset_colour_blind.svg.
 
 Usage, from the root of the repository:
 
@@ -51,7 +52,16 @@ def colour_blind(color):
     return "#" + "".join(f"{round(channel * 255):02x}" for channel in (red, green, blue))
 
 
+def remap(svg):
+    """An SVG with all its colours remapped to the colour-blind spectrum"""
+    return re.sub(r"#[0-9a-fA-F]{6}\b", lambda match: colour_blind(match.group(0).lower()), svg)
+
+
 def main():
+    with open("assets/levels/tileset.svg") as file:
+        tileset = file.read()
+    with open("assets/levels/tileset_colour_blind.svg", "w") as file:
+        file.write(remap(tileset))
     for folder in FOLDERS:
         target = f"assets/{folder}_colour_blind"
         os.makedirs(target, exist_ok=True)
@@ -60,7 +70,7 @@ def main():
                 continue
             with open(f"assets/{folder}/{name}") as file:
                 svg = file.read()
-            svg = re.sub(r"#[0-9a-fA-F]{6}\b", lambda match: colour_blind(match.group(0).lower()), svg)
+            svg = remap(svg)
             with open(f"{target}/{name}", "w") as file:
                 file.write(svg)
 

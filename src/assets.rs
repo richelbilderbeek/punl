@@ -53,16 +53,18 @@ pub struct GameAssets {
     pub player_2_frames: Vec<Handle<Image>>,
     /// The animation frames of player 1 and player 2 with thick skin: a twice as thick outline
     pub player_thick_frames: Vec<Handle<Image>>,
-    /// The animation frames of player 1 in the 2D view, which also show its insides
-    pub player_frames_2d: Vec<Handle<Image>>,
-    /// The animation frames of player 2 in the 2D view
-    pub player_2_frames_2d: Vec<Handle<Image>>,
-    /// The animation frames of player 1 with thick skin in the 2D view
-    pub player_thick_frames_2d: Vec<Handle<Image>>,
-    /// The animation frames of player 2 with thick skin in the 2D view
-    pub player_2_thick_frames_2d: Vec<Handle<Image>>,
+    /// The animation frames of the players with the colour-blind colours:
+    /// player 1, player 2, player 1 with thick skin and player 2 with thick skin
+    pub player_colour_blind_frames: Vec<Vec<Handle<Image>>>,
+    /// The animation frames of the cross with the colour-blind colours
+    pub cross_colour_blind_frames: Vec<Handle<Image>>,
+    /// The insides of the players, shown in the 2D view below their outline:
+    /// player 1, player 2, and these two with the colour-blind colours.
+    /// The insides do not move: only the outline of a player needs animation frames
+    pub player_insides: Vec<Handle<Image>>,
     pub player_2_thick_frames: Vec<Handle<Image>>,
-    /// The animation frames of the enemies with a moving outline, per `MovingSprite`
+    /// The animation frames of the enemies with a moving outline, per `MovingSprite`:
+    /// first with the regular colours, then with the colour-blind colours
     pub moving_outline_frames: Vec<Vec<Handle<Image>>>,
     /// The song played when the player died
     pub death_music: Handle<AudioSource>,
@@ -197,29 +199,68 @@ fn draw_track_frames_at(source: &str, scale: f32) -> Vec<Image> {
 }
 
 /// The animation frames of the enemies with a moving outline, drawn only once
+/// The images of the enemies with a moving outline in the 2D view, with the colour-blind colours,
+/// in the order of `MovingSprite::ALL`
+const MOVING_SPRITES_COLOUR_BLIND: [&str; 5] = [
+    include_str!("../assets/sprites_2d_colour_blind/harmless_walker.svg"),
+    include_str!("../assets/sprites_2d_colour_blind/forward_walker.svg"),
+    include_str!("../assets/sprites_2d_colour_blind/horizontal_walker.svg"),
+    include_str!("../assets/sprites_2d_colour_blind/upwards_walker.svg"),
+    include_str!("../assets/sprites_2d_colour_blind/aggressive_walker.svg"),
+];
+
 static MOVING_OUTLINE_IMAGES: std::sync::LazyLock<Vec<Vec<Image>>> =
     std::sync::LazyLock::new(|| {
+        // The regular colours first, then the colour-blind colours
         crate::enemies::MovingSprite::ALL
             .iter()
-            .map(|sprite| draw_track_frames_at(sprite.svg_2d(), SVG_SCALE))
+            .map(|sprite| sprite.svg_2d())
+            .chain(MOVING_SPRITES_COLOUR_BLIND)
+            .map(|svg| draw_track_frames_at(svg, SVG_SCALE))
             .collect()
     });
 
 /// The animation frames of the players and the cross, drawn only once.
 /// The players are shown as their outlines, apart from in the 2D view, which also shows their
 /// insides. The cross is only shown in the 2D view
-static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 9]> = std::sync::LazyLock::new(|| {
+static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 10]> = std::sync::LazyLock::new(|| {
     [
         draw_track_frames(PLAYER_SVG),
         draw_track_frames(TRACK_SOURCES[1]),
         draw_track_frames(PLAYER_2_OUTLINE_SVG),
         draw_track_frames(&thick_svg(PLAYER_SVG)),
         draw_track_frames(&thick_svg(PLAYER_2_OUTLINE_SVG)),
-        draw_track_frames(TRACK_SOURCES[0]),
-        draw_track_frames(TRACK_SOURCES[2]),
-        draw_track_frames(&thick_svg(TRACK_SOURCES[0])),
-        draw_track_frames(&thick_svg(TRACK_SOURCES[2])),
+        draw_track_frames(PLAYER_COLOUR_BLIND_SVG),
+        draw_track_frames(PLAYER_2_COLOUR_BLIND_SVG),
+        draw_track_frames(&thick_svg(PLAYER_COLOUR_BLIND_SVG)),
+        draw_track_frames(&thick_svg(PLAYER_2_COLOUR_BLIND_SVG)),
+        draw_track_frames(CROSS_2D_COLOUR_BLIND_SVG),
     ]
+});
+
+/// The outline of player 1 with the colour-blind colours
+const PLAYER_COLOUR_BLIND_SVG: &str = include_str!("../assets/sprites_colour_blind/player_1.svg");
+
+/// The outline of player 2 with the colour-blind colours
+const PLAYER_2_COLOUR_BLIND_SVG: &str = include_str!("../assets/sprites_colour_blind/player_2.svg");
+
+/// The cross in the 2D view with the colour-blind colours
+const CROSS_2D_COLOUR_BLIND_SVG: &str = include_str!("../assets/sprites_2d_colour_blind/cross.svg");
+
+/// The insides of the players, as one image each, as they do not move:
+/// player 1, player 2, and these two with the colour-blind colours.
+/// These are the images of the 2D view, of which the outline is covered
+/// by the animation frames of the outline
+static INSIDES_IMAGES: std::sync::LazyLock<[Image; 4]> = std::sync::LazyLock::new(|| {
+    [
+        TRACK_SOURCES[0],
+        TRACK_SOURCES[2],
+        include_str!("../assets/sprites_2d_colour_blind/player_1.svg"),
+        include_str!("../assets/sprites_2d_colour_blind/player_2.svg"),
+    ]
+    .map(|source| {
+        crate::svg::svg_to_image(source.as_bytes(), PLAYER_SVG_SCALE).expect("The image is valid")
+    })
 });
 
 /// The outline of player 2, Drabk
@@ -293,10 +334,14 @@ pub fn load_assets(
         key_sound: asset_server.load("sounds/key.ogg"),
         player_2_frames: track_frames(2, &mut images),
         player_thick_frames: track_frames(3, &mut images),
-        player_frames_2d: track_frames(5, &mut images),
-        player_2_frames_2d: track_frames(6, &mut images),
-        player_thick_frames_2d: track_frames(7, &mut images),
-        player_2_thick_frames_2d: track_frames(8, &mut images),
+        player_colour_blind_frames: (5..9)
+            .map(|which| track_frames(which, &mut images))
+            .collect(),
+        cross_colour_blind_frames: track_frames(9, &mut images),
+        player_insides: INSIDES_IMAGES
+            .iter()
+            .map(|image| images.add(image.clone()))
+            .collect(),
         player_2_thick_frames: track_frames(4, &mut images),
         moving_outline_frames: MOVING_OUTLINE_IMAGES
             .iter()

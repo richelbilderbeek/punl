@@ -132,6 +132,10 @@ fn main() {
         app.insert_resource(punl::level_start::TutorialPlaying)
             .insert_resource(punl::game::LevelPath(punl::level::TUTORIAL_PATH.into()));
     }
+    // With PUNL_COLOUR_BLIND=1, the screenshot uses the colour-blind colours
+    if std::env::var("PUNL_COLOUR_BLIND").is_ok_and(|value| value == "1") {
+        app.insert_resource(punl::colour_blind::ColourBlind(true));
+    }
     app.run();
 }
 

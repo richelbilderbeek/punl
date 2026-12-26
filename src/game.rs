@@ -751,6 +751,7 @@ impl Plugin for GamePlayPlugin {
                     follow_player,
                     zoom_for_two_d_view,
                     show_regular_view,
+                    show_player_insides,
                     put_items_in_regular_view,
                 )
                     .chain()
@@ -873,6 +874,16 @@ pub fn spawn_level(
                     ..sprite_of(&assets.player_frames[0])
                 },
                 Transform::from_translation(start.extend(2.0)),
+                children![(
+                    PlayerInsides,
+                    Sprite {
+                        custom_size: Some(PLAYER_SIZE),
+                        ..sprite_of(&assets.player_insides[0])
+                    },
+                    // Below the outline of the player
+                    Transform::from_xyz(0.0, 0.0, -0.01),
+                    Visibility::Hidden,
+                )],
             ))
             .id();
         if flying {
@@ -1640,32 +1651,58 @@ fn drive_track(
     time: Res<Time>,
     assets: Res<GameAssets>,
     players: Res<Players>,
-    insides: Option<Res<ShowsInsides>>,
+    colour_blind: Option<Res<crate::colour_blind::ColourBlind>>,
     mut tracks: Query<(&Body, &mut Track, &mut Sprite, Has<Cross>, Has<ThickSkin>)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
     // Player 1 is Yendred, player 2 is Drabk
     let drabk = players.number() == 2;
+    let colour_blind = colour_blind.is_some_and(|colour_blind| colour_blind.0);
     for (body, mut track, mut sprite, is_cross, thick_skin) in &mut tracks {
         track.distance += body.velocity.x * delta_seconds;
-        // The insides of a player are only shown in the 2D view
-        let insides = insides.as_ref().is_some_and(|insides| insides.0);
-        let players = [
+        let regular = [
             &assets.player_frames,
             &assets.player_2_frames,
             &assets.player_thick_frames,
             &assets.player_2_thick_frames,
-            &assets.player_frames_2d,
-            &assets.player_2_frames_2d,
-            &assets.player_thick_frames_2d,
-            &assets.player_2_thick_frames_2d,
         ];
-        let frames = if is_cross {
-            &assets.cross_frames
-        } else {
-            players[usize::from(drabk) + 2 * usize::from(thick_skin) + 4 * usize::from(insides)]
+        let which = usize::from(drabk) + 2 * usize::from(thick_skin);
+        let frames = match (is_cross, colour_blind) {
+            (true, false) => &assets.cross_frames,
+            (true, true) => &assets.cross_colour_blind_frames,
+            (false, false) => regular[which],
+            (false, true) => &assets.player_colour_blind_frames[which],
         };
         sprite.image = frames[track_frame(track.distance)].clone();
+    }
+}
+
+/// The insides of a player, shown in the 2D view below its outline.
+/// The insides do not move: only the outline of a player needs animation frames
+#[derive(Component)]
+pub struct PlayerInsides;
+
+/// The insides of the players are only shown in the 2D view
+fn show_player_insides(
+    assets: Res<GameAssets>,
+    players: Res<Players>,
+    insides: Option<Res<ShowsInsides>>,
+    colour_blind: Option<Res<crate::colour_blind::ColourBlind>>,
+    mut shown: Query<(&mut Sprite, &mut Visibility), With<PlayerInsides>>,
+) {
+    let visible = insides.is_some_and(|insides| insides.0);
+    let drabk = players.number() == 2;
+    let colour_blind = colour_blind.is_some_and(|colour_blind| colour_blind.0);
+    let image = &assets.player_insides[usize::from(drabk) + 2 * usize::from(colour_blind)];
+    for (mut sprite, mut visibility) in &mut shown {
+        *visibility = if visible {
+            Visibility::Inherited
+        } else {
+            Visibility::Hidden
+        };
+        if sprite.image != *image {
+            sprite.image = image.clone();
+        }
     }
 }
 
@@ -1865,11 +1902,24 @@ mod tests {
         };
         let assets = app.world().resource::<GameAssets>().clone();
         assert!(assets.player_frames.contains(&image(&mut app)));
+        let hidden = *app
+            .world_mut()
+            .query_filtered::<&Visibility, With<PlayerInsides>>()
+            .single(app.world())
+            .unwrap();
+        assert_eq!(hidden, Visibility::Hidden);
         // In 2D view mode, the insides are shown
         press(&mut app, KeyCode::F1);
         app.update();
         app.update();
-        assert!(assets.player_frames_2d.contains(&image(&mut app)));
+        assert!(assets.player_frames.contains(&image(&mut app)));
+        let insides = |app: &mut App| {
+            *app.world_mut()
+                .query_filtered::<&Visibility, With<PlayerInsides>>()
+                .single(app.world())
+                .unwrap()
+        };
+        assert_eq!(insides(&mut app), Visibility::Inherited);
         // In the opening sequence, the main character holding the balloon too
         let mut app = test_app();
         go_to(&mut app, AppState::Opening);
