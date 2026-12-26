@@ -1831,6 +1831,56 @@ pub mod tests_support {
 mod tests {
     use super::*;
 
+    /// Tests R7.3.1: On every screen, also in the 'Opening sequence', the insides of the main
+    /// character are only shown when the 2D view is shown, such as after a flashbang or in 2D
+    /// view mode. Otherwise, the main character is shown as its outline only
+    #[test]
+    fn the_insides_of_the_main_character_are_only_shown_in_the_2d_view() {
+        let mut app = play(&small_level());
+        app.update();
+        let image = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&Sprite, With<Player>>()
+                .single(app.world())
+                .unwrap()
+                .image
+                .clone()
+        };
+        let assets = app.world().resource::<GameAssets>().clone();
+        assert!(assets.player_frames.contains(&image(&mut app)));
+        // In 2D view mode, the insides are shown
+        press(&mut app, KeyCode::F1);
+        app.update();
+        app.update();
+        assert!(assets.player_frames_2d.contains(&image(&mut app)));
+        // In the opening sequence, the main character holding the balloon too
+        let mut app = test_app();
+        go_to(&mut app, AppState::Opening);
+        for _ in 0..3 {
+            app.update();
+        }
+        let balloon = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&Sprite, With<crate::opening::Balloon>>()
+                .single(app.world())
+                .unwrap()
+                .image
+                .path()
+                .map(ToString::to_string)
+        };
+        assert_eq!(
+            balloon(&mut app).as_deref(),
+            Some("sprites/player_1_balloon.svg")
+        );
+        press(&mut app, KeyCode::F1);
+        app.update();
+        app.update();
+        assert_eq!(
+            balloon(&mut app).as_deref(),
+            Some("sprites_2d/player_1_balloon.svg")
+        );
+    }
+
     /// Tests R7.3: The 2D view shows a different version of the sprites. These 2D view sprites
     /// have the same outline, but do have features on the insides
     #[test]

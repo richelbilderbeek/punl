@@ -53,6 +53,8 @@ pub struct GameAssets {
     pub player_2_frames: Vec<Handle<Image>>,
     /// The animation frames of player 1 and player 2 with thick skin: a twice as thick outline
     pub player_thick_frames: Vec<Handle<Image>>,
+    /// The animation frames of player 1 in the 2D view, which also show its insides
+    pub player_frames_2d: Vec<Handle<Image>>,
     pub player_2_thick_frames: Vec<Handle<Image>>,
     /// The animation frames of the enemies with a moving outline, per `MovingSprite`
     pub moving_outline_frames: Vec<Vec<Handle<Image>>>,
@@ -276,6 +278,7 @@ pub fn load_assets(
         key_sound: asset_server.load("sounds/key.ogg"),
         player_2_frames: track_frames(2, &mut images),
         player_thick_frames: track_frames(3, &mut images),
+        player_frames_2d: Vec::new(),
         player_2_thick_frames: track_frames(4, &mut images),
         moving_outline_frames: MOVING_OUTLINE_IMAGES
             .iter()
