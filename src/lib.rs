@@ -38,6 +38,7 @@ pub mod outline;
 pub mod physics;
 pub mod plant_enemy;
 pub mod players;
+pub mod ra_nifid;
 pub mod rain;
 pub mod requirements;
 pub mod run_time;
@@ -69,6 +70,7 @@ impl Plugin for GamePlugin {
             .add_plugins(wind::WindPlugin)
             .add_plugins(opening::OpeningPlugin)
             .add_plugins(zar_hyet::ZarHyetPlugin)
+            .add_plugins(ra_nifid::RaNifidPlugin)
             .add_plugins(game::GamepadAnd2dViewPlugin)
             .add_plugins(houses::HousesPlugin)
             .add_plugins(nsana::NsanaPlugin)
