@@ -34,6 +34,10 @@ def main():
     for name in sorted(os.listdir("assets/sprites")):
         if name.endswith(".svg"):
             shutil.copy(f"assets/sprites/{name}", f"docs/sprites/{name}")
+    # The versions of the sprites for the 2D view, which also show their insides
+    os.makedirs("docs/sprites_2d", exist_ok=True)
+    for name in sorted(os.listdir("assets/sprites_2d")):
+        shutil.copy(f"assets/sprites_2d/{name}", f"docs/sprites_2d/{name}")
     # The tileset for level design, as shown on the 'Editing levels' page
     shutil.copy("assets/levels/tileset_design.svg", "docs/sprites/tileset_design.svg")
     # Every tile in a file of its own: the tiles in the game in docs/sprites/tiles,

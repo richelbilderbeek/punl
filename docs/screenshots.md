@@ -16,6 +16,7 @@ Changes:
 - Players and enemies cannot walk through the shrine of Dahl Radam
 - The Rust crate of the game is called `punl`
 - The times shown after clearing a level are readable again
+- Each sprite has a version for the 2D view, which also shows its insides, on the Sprites page
 
 [![A Ra Nifid in level 1](screenshots/2026-12-25_release_0_30/ra_nifid.png)](screenshots/2026-12-25_release_0_30/ra_nifid.png)
 [![The opening sequence, with the 2D view](screenshots/2026-12-25_release_0_30/opening_2d.png)](screenshots/2026-12-25_release_0_30/opening_2d.png)

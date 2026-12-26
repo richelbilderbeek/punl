@@ -837,6 +837,29 @@ mod tests {
         })
     }
 
+    /// Tests R8.2.1: For the 2D View, every sprite in the Ardean View has a version
+    /// with its internals having features as well
+    #[test]
+    fn every_sprite_has_a_version_for_the_2d_view() {
+        let page = read("docs/sprites.md");
+        for entry in std::fs::read_dir("assets/sprites").unwrap() {
+            let path = entry.unwrap().path();
+            let name = path.file_stem().unwrap().to_str().unwrap().to_string();
+            // The map of the continent and the houses are not seen by the Ardean View
+            if name == "arde" || name.starts_with("house_") {
+                continue;
+            }
+            let svg = read(&format!("assets/sprites_2d/{name}.svg"));
+            // Its insides: filled, and with an organ and a core inside
+            assert!(svg.contains("fill-opacity"), "{name}");
+            assert!(svg.contains("<circle"), "{name}");
+            assert!(
+                page.contains(&format!("[`sprites_2d/{name}.svg`](sprites_2d/{name}.svg)")),
+                "{name}"
+            );
+        }
+    }
+
     /// Tests R22.13: Every sprite is used in the game, and is in the table on the 'Sprites' page
     #[test]
     fn every_sprite_is_used_and_on_the_sprites_page() {

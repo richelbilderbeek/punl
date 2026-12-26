@@ -413,6 +413,37 @@ def enemy_svg(name):
     )
 
 
+def sprite_2d_svg(name):
+    """The version of a sprite for the 2D view, which also shows its insides:
+    its outline, filled in a light color, with organs inside it: a smaller copy of its outline
+    and a round core. The Ardean View only sees the outline, the 2D view also sees the insides"""
+    darker, lighter_color, width, height, outline, walks = OUTLINES[name]
+    corners = points(outline)
+    path = "M" + " L".join(f"{number(x)} {number(y)}" for x, y in corners) + " Z"
+    center_x = sum(x for x, _ in corners) / len(corners)
+    center_y = sum(y for _, y in corners) / len(corners)
+    organ = "M" + " L".join(
+        f"{number(center_x + (x - center_x) * 0.5)} {number(center_y + (y - center_y) * 0.5)}"
+        for x, y in corners
+    ) + " Z"
+    radius = min(width, height) * 0.08
+    insides = (
+        f'<path d="{path}" fill="{lighter_color}" fill-opacity="0.3" stroke="none"/>'
+        f'<path d="{organ}" fill="{lighter_color}" fill-opacity="0.35" stroke="{lighter_color}" '
+        f'stroke-width="0.4" stroke-dasharray="1 0.8"/>'
+        f'<circle cx="{number(center_x)}" cy="{number(center_y)}" r="{number(radius)}" '
+        f'fill="{darker}" stroke="none"/>'
+    )
+    body = (
+        f'<g stroke="{darker}" fill="none" stroke-width="0.75" stroke-linejoin="round" '
+        f'stroke-linecap="round">{segments(name)}{track(name) if walks else ""}</g>'
+    )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{number(width)}" height="{number(height)}" '
+        f'viewBox="0 0 {number(width)} {number(height)}">\n{insides}\n{body}\n</svg>\n'
+    )
+
+
 def tile_fill(name):
     """The shape of an enemy in a tile, fully filled in its own color, for level design"""
     darker, _, width, height, outline, _ = OUTLINES[name]

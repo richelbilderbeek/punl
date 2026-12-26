@@ -11,7 +11,9 @@ Usage, from the root of the repository:
     python3 scripts/create_placeholder_images.py
 """
 
-from enemy_outlines import OUTLINES, TILE_ONLY, enemy_svg, segments, tile_fill, tile_shapes
+import os
+
+from enemy_outlines import OUTLINES, TILE_ONLY, enemy_svg, segments, sprite_2d_svg, tile_fill, tile_shapes
 
 SIZE = 16
 STROKE = 'fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"'
@@ -253,6 +255,11 @@ def main():
     for name in OUTLINES:
         if name not in TILE_ONLY:
             write(f"assets/sprites/{name}.svg", enemy_svg(name))
+    # The versions of the sprites for the 2D view, which also show their insides
+    os.makedirs("assets/sprites_2d", exist_ok=True)
+    for name in OUTLINES:
+        if name not in TILE_ONLY:
+            write(f"assets/sprites_2d/{name}.svg", sprite_2d_svg(name))
 
 
 if __name__ == "__main__":
