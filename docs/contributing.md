@@ -32,6 +32,15 @@ Here are some ways to improve it:
 - Help by improving sound and music,
   see [How to help as an audio artist](help_as_audio_artist.md)
 
+## Playtesting
+
+We are looking for playtesters!
+New players help us most: by watching where they get stuck or die,
+we can tune the difficulty of the levels.
+If you would like to playtest, or know someone who would,
+see [How to help as a beta tester](help_as_beta_tester.md)
+or say hello at the [Issues](https://github.com/richelbilderbeek/punl/issues).
+
 ## Submitting code
 
 Submitted code should follow these quality guidelines:
