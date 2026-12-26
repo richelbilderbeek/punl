@@ -135,9 +135,10 @@ mod tests {
     use crate::test_utils::*;
 
     /// Tests R17.7: The journey takes one day: the player starts early in the morning, in level 1,
-    /// and reaches the other side of the continent in the evening, in level 9. As on the Arde page,
-    /// the weather is very regular: the mornings are calm, in the afternoon a wind blows from the west,
-    /// the evenings are calm again, and before dawn a wind blows from the east
+    /// and reaches the other side of the continent in the evening, in level 9
+    /// Tests R17.7.4: As on [the Arde page](arde.md), the weather is very regular: the mornings are
+    /// calm, in the afternoon a wind blows from the west, the evenings are calm again, and before
+    /// dawn a wind blows from the east
     #[test]
     fn the_journey_takes_one_day_with_wind_in_the_afternoon() {
         let page = std::fs::read_to_string("docs/arde.md").unwrap();

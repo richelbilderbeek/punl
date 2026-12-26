@@ -723,10 +723,13 @@ mod tests {
         }
     }
 
-    /// Tests R15.4: Every level ends with a vertical wall of white finish blocks, at the right,
-    /// one block wide. A finish block is only a white vertical line at its left side, not a square.
-    /// The wall goes from the top of the level down to the ground. The top line of the ground
-    /// stops where the line of the finish blocks starts: the ground under the wall shows no lines
+    /// Tests R15.4: Every level ends with a vertical wall of white finish blocks, at the right, one
+    /// block wide, from the top of the level down to the ground
+    /// Tests R15.4.1: A finish block is only a white vertical line at its left side, not a square
+    /// Tests R15.4.2: The top line of the ground stops where the line of the finish blocks starts:
+    /// the ground under the wall shows no lines
+    /// Tests R15.4.3: The player that touches the wall of finish blocks from the side clears the
+    /// level
     #[test]
     fn every_level_ends_with_a_wall_of_finish_blocks_the_player_can_reach() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -769,10 +772,12 @@ mod tests {
         }
     }
 
-    /// Tests R12.17: A `bes_sallur` is a dangerous snake, with a head of one block and a body of five blocks,
-    /// that lives on Dahl Radam, as in the book: levels 4 to 6 each have 2 of these.
-    /// It hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep,
-    /// under the ground, so that the player can walk over it without seeing it
+    /// Tests R12.17: A Bes Sallur is a dangerous snake, with a head of one block and a body of five
+    /// blocks, that lives on Dahl Radam, as in the book
+    /// Tests R12.17.3: Levels 4 to 6 each have 2 Bes Sallur
+    /// Tests R12.17.4: A Bes Sallur hides under loose gravel: it lies horizontally in a pit of 6
+    /// blocks wide and 1 block deep, under the ground, so that the player can walk over it without
+    /// seeing it
     #[test]
     fn a_bes_sallur_hides_under_the_ground_on_dahl_radam() {
         for number in 1..=LEVEL_COUNT {
@@ -1309,8 +1314,11 @@ mod tests {
         );
     }
 
-    /// Tests R10.7.2: Brick blocks are only used in levels 4 and 6, where the player enters and leaves
-    /// the flat part of the mountain
+    /// Tests R10.7.2: Brick blocks are only used in levels 4 and 6, where the player enters and
+    /// leaves the flat part of the mountain
+    /// Tests R10.7.2.1: The brick blocks are the remnants of a dam that the citizens of each side
+    /// tried to build, which has been knocked over: there are many bricks that the player walks
+    /// over where the slope goes over into the flat part
     #[test]
     fn bricks_are_where_the_slope_meets_the_flat_part_in_levels_4_and_6() {
         for number in 1..=LEVEL_COUNT {
@@ -1346,6 +1354,11 @@ mod tests {
     }
 
     /// Tests R15.8: The levels show that the center of the continent is higher than its edges
+    /// Tests R15.8.1: In the first half of the levels (levels 1 to 4), a level goes up: the ground
+    /// where the player starts is at least 5 blocks lower than the ground at the finish
+    /// Tests R15.8.2: In the last half of the levels (levels 6 to 9), a level goes down: the ground
+    /// where the player starts is at least 5 blocks higher than the ground at the finish
+    /// Tests R15.8.3: Level 5 is in the middle, in the highest region, Dahl Radam
     #[test]
     fn levels_go_up_to_the_center_of_the_continent_and_down_from_it() {
         for number in 1..=LEVEL_COUNT {
@@ -1363,10 +1376,11 @@ mod tests {
         }
     }
 
-    /// Tests R10.3: Instead of pits, a level has lower areas: one block deeper than the ground
-    /// around it, with quicksand of two blocks deep at their bottom, under a firm-looking crust.
-    /// Unlike lava, quicksand does not kill the player that touches it: the player sinks slowly into it
-    /// and cannot jump out of it. The player dies when its head is under the quicksand
+    /// Tests R10.3: Instead of pits, a level has patches of quicksand, two blocks deep, under a
+    /// firm-looking crust
+    /// Tests R10.3.3: Unlike lava, quicksand does not kill the player that touches it: the player
+    /// sinks slowly into it and cannot jump out of it
+    /// Tests R10.3.4: The player dies when its head is under the quicksand
     #[test]
     fn lower_areas_have_quicksand_at_their_bottom() {
         assert!(!Tile::Quicksand.is_solid());
@@ -1440,7 +1454,11 @@ mod tests {
         }
     }
 
-    /// Tests R10.5: The ground blocks at the edges of a lower area are `pit_edge` blocks
+    /// Tests R10.5: The ground blocks at the edges of a lower area are `pit_edge` blocks: these
+    /// look the same as regular ground blocks
+    /// Tests R10.5.1: A walker enemy turns around at the edge of a `pit_edge` block, instead of
+    /// walking into the lower area
+    /// Tests R10.5.2: Walker enemies do walk down stairs
     #[test]
     fn the_edges_of_lower_areas_are_pit_edge_blocks() {
         for number in 1..=LEVEL_COUNT {
@@ -1566,10 +1584,11 @@ mod tests {
             .collect()
     }
 
-    /// Tests R10.9.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs:
-    /// it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door,
-    /// rotated 45 degrees clockwise, so that the staircase is horizontal.
-    /// The right half, `closed_door`, is the door, between the swing stairs and the ground
+    /// Tests R10.9.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs: it
+    /// looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door,
+    /// rotated 45 degrees clockwise, so that the staircase is horizontal
+    /// Tests R10.9.2.1: the right half of a closed door, `closed_door`, is the door, between the
+    /// swing stairs and the ground
     #[test]
     fn the_left_half_of_a_closed_door_is_a_swing_stairs() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();
@@ -1615,11 +1634,13 @@ mod tests {
         assert_eq!(points.last().unwrap().0, 16.0, "{path}");
     }
 
-    /// Tests R10.9: A closed door marks a house, under the ground. It lies in the ground and is
-    /// two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself
-    /// (`closed_door`), both white, with a regular ground block at its left and at its right.
-    /// It has no line at its top, so that it does not look as if there is ground on top of it.
-    /// The player can walk over it
+    /// Tests R10.9: A closed door marks a house, under the ground
+    /// Tests R10.9.3: A closed door lies in the ground and is two blocks wide: a horizontal stairs
+    /// (`closed_door_stairs`) and the closed door itself (`closed_door`), both white, with a
+    /// regular ground block at its left and at its right
+    /// Tests R10.9.4: A closed door has no line at its top, so that it does not look as if there is
+    /// ground on top of it
+    /// Tests R10.9.5: The player can walk over a closed door
     #[test]
     fn a_closed_door_lies_in_the_ground_between_ground_blocks() {
         assert!(Tile::ClosedDoorStairs.is_solid());
@@ -1753,10 +1774,11 @@ mod tests {
         );
     }
 
-    /// Tests R12.18: Besides the players, there are other nsana in the game: neutral mobs,
-    /// that have the same outline as the player, as the player is an nsana too, but in blues.
-    /// Every level has 1 nsana, apart from the city levels, levels 4 and 8, which have 5.
-    /// An nsana starts walking to the west
+    /// Tests R12.18: Besides the players, there are other nsana in the game: neutral mobs, that
+    /// have the same outline as the player, as the player is an nsana too, but in blues
+    /// Tests R12.18.3: Every level has 1 nsana, apart from the city levels, levels 4 and 8, which
+    /// have 5
+    /// Tests R12.18.4: An nsana starts walking to the west
     #[test]
     fn every_level_has_nsana() {
         // In blues

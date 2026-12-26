@@ -28,7 +28,11 @@ mod tests {
         query.iter(app.world()).map(|body| body.position).collect()
     }
 
-    /// Tests R13.1: All menu screens (the main menu, 'About' and 'Options') show an Ardean View,
+    /// Tests R13.1: There are three menu screens: [the main menu](#main-menu), the 'About' screen
+    /// and the 'Options' screen
+    /// Tests R13.1.1: All menu screens show an Ardean View at the same size as in the game
+    /// Tests R13.1.3: In each menu screen, [the Ardean View](#6-ardean-view) works the same as in
+    /// the game, except that in a menu screen, the character is invisible and flies
     #[test]
     fn every_menu_screen_shows_its_level_with_an_invisible_flying_character() {
         let mut app = test_app();
@@ -51,7 +55,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R13.1: Each menu screen has its own level, that matches its size,
+    /// Tests R13.1.6: Each menu screen has its own level, that matches its size,
     /// with multiple enemies and friendly mobs that move, so that the Ardean View changes
     #[test]
     fn every_menu_level_has_moving_enemies_and_friendly_mobs() {
@@ -108,6 +112,8 @@ mod tests {
         }
     }
 
+    /// Tests R13.1.7: Each menu screen, as in the game, has [the 2D view](#7-the-2d-view) only
+    /// shown in [developer mode](#20-developer-mode) or when the player uses a flashbang
     #[test]
     fn the_regular_view_is_only_shown_in_two_d_view() {
         let mut app = test_app();
@@ -125,6 +131,8 @@ mod tests {
         assert!(shown(&mut app));
     }
 
+    /// Tests R13.1.8: The menu screens have no enemies outside their level:
+    /// the Ardean View shows the enemies of the level only
     #[test]
     fn menu_screens_have_no_enemies_outside_their_level() {
         let mut app = test_app();

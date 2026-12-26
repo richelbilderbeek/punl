@@ -293,10 +293,10 @@ mod tests {
             .collect()
     }
 
-    /// Tests R12.5.4: whenever a compartment with a spike is touched by the player, for 500 ms,
-    /// a spike is drawn that extrudes from that compartment. This is one of the few exceptions
-    /// where sprites may overlap: when the player and a spike overlap, it is clear that
-    /// the player is hurt
+    /// Tests R12.5.4: whenever a compartment with a spike is touched by the player, for 500 ms, a
+    /// spike is drawn that extrudes from that compartment
+    /// Tests R12.5.4.1: This is one of the few exceptions where sprites may overlap: when the
+    /// player and a spike overlap, it is clear that the player is hurt
     #[test]
     fn touching_a_spike_draws_it_for_500_ms() {
         // A forward walker, walking to the left, at the left of which is the player

@@ -183,10 +183,15 @@ mod tests {
         }
     }
 
-    /// Tests R12.15.2: a floating enemy has 4 compartments, like 4 pie pieces of the circle:
-    /// at its top, front, bottom and back. The outside of a compartment with a spike is magenta,
-    /// the outside of a compartment without a spike is green. Touching a spike hurts,
-    /// jumping on a compartment without a spike kills the floating enemy
+    /// Tests R12.15.2: a floating enemy has 4 compartments, like 4 pie pieces of the circle: at its
+    /// top, front, bottom and back
+    /// Tests R12.15.2.1: Each compartment of a floating enemy has a spike, or not
+    /// Tests R12.15.2.2: The outside of a compartment of a floating enemy with a spike is magenta,
+    /// the outside of a compartment without a spike is green
+    /// Tests R12.15.2.3: The player that touches a compartment of a floating enemy with a spike is
+    /// hurt
+    /// Tests R12.15.2.4: The player that jumps on a compartment of a floating enemy without a spike
+    /// kills the floating enemy
     #[test]
     fn the_compartments_of_a_floating_enemy_are_magenta_with_a_spike_and_green_without() {
         for kind in FloaterKind::ALL {

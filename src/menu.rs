@@ -712,7 +712,11 @@ mod tests {
             .clone()
     }
 
-    /// Tests R13.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1
+    /// Tests R13.5: With '1 player' or 'Tutorial', the menu shows the sprite of player 1. With '2
+    /// players', it shows the sprites of both players
+    /// Tests R13.5.1: The sprites of the players in the menu are in the center of [the Ardean
+    /// View](#6-ardean-view), with the title above them and the buttons below them, so that these
+    /// do not overlap
     #[test]
     fn the_players_are_in_the_center_of_the_ardean_view_and_the_buttons_below_them() {
         let mut app = test_app();
@@ -870,10 +874,12 @@ mod tests {
         );
     }
 
-    /// Tests R13.4: The list of the types of game always shows 'Tutorial', '1 player' and '2 players',
-    /// of which one is chosen. Pressing 'T', '1' or '2' chooses that type of game.
-    /// The right arrow chooses the next type of game, the left arrow the previous one.
-    /// Activating an option chooses it
+    /// Tests R13.4: The list of the types of game always shows 'Tutorial', '1 player' and '2
+    /// players', of which one is chosen
+    /// Tests R13.4.4: Pressing 'T', '1' or '2' chooses that type of game
+    /// Tests R13.4.5: The right arrow chooses the next type of game, the left arrow the previous
+    /// one
+    /// Tests R13.4.6: Activating an option of a list chooses it
     #[test]
     fn the_list_of_the_types_of_game_has_one_chosen_option() {
         let mut app = test_app();
@@ -993,9 +999,10 @@ mod tests {
     }
 
     /// Tests R13.3: In the main menu, the first letter of every button is written in a bold font,
-    /// to signal to the user that pressing that button means triggering that menu item.
-    /// To fit on the screen, 'Start', the list of the types of game and the list of the modes
-    /// are next to each other, with 'Options', 'About' and 'Quit' next to each other below these
+    /// to signal to the user that pressing that button means triggering that menu item
+    /// Tests R13.3.2: To fit on the screen, 'Start', the list of the types of game and the list of
+    /// the modes are next to each other, with 'Options', 'About' and 'Quit' next to each other
+    /// below these
     #[test]
     fn the_first_letter_of_every_menu_item_is_bold() {
         let mut app = test_app();
@@ -1257,10 +1264,11 @@ mod tests {
         assert_eq!(state(&app), AppState::Menu);
     }
 
-    /// Tests R13.4.2: The options of a list are above each other, in a font that is readable at small sizes,
-    /// three times as small as the font of the buttons, so that the three types of game together
-    /// are as high as one button. The modes use the same font size.
-    /// The chosen option of a list is shown in bold
+    /// Tests R13.4.2: The options of a list are above each other, in a font that is readable at
+    /// small sizes, three times as small as the font of the buttons, so that the three types of
+    /// game together are as high as one button
+    /// Tests R13.4.2.1: The modes use the same font size as the types of game
+    /// Tests R13.4.2.2: The chosen option of a list is shown in bold
     #[test]
     fn the_options_of_the_lists_are_small_and_the_chosen_ones_bold() {
         assert!((LIST_FONT_SIZE * 3.0 - MENU_FONT_SIZE).abs() < 0.01);
@@ -1315,9 +1323,11 @@ mod tests {
         assert_eq!(labels, vec!["Tutorial", "1 player", "2 players"]);
     }
 
-    /// Tests R13.3.1: The texts of the buttons, and so their keys, change with the language:
-    /// in every language, the first letter of every button is its key,
-    /// and no two buttons have the same key
+    /// Tests R13.3.1: The texts of the buttons, and so their keys, change with the language: in
+    /// every language, the first letter of every button is its key, and no two buttons have the
+    /// same key
+    /// Tests R13.3.1.1: In Swedish, the buttons are 'Starta', 'Träning', '1 spelare', '2 spelare',
+    /// 'Nybörjare', 'Expert', 'Inställningar', 'Om' and 'Avsluta'
     #[test]
     fn the_keys_of_the_buttons_change_with_the_language() {
         use crate::locale::Language;

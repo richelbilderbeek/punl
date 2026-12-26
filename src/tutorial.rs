@@ -401,10 +401,12 @@ mod tests {
         app.update();
     }
 
-    /// Tests R16.3: The tutorial level has a minimal set of features to introduce the player
-    /// to the most important game mechanics. These are: (1) 1 ground block that is higher than the main ground.
-    /// It is placed to the right, 1.1 AD right from the player's starting position,
-    /// (2) a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position
+    /// Tests R16.3: The tutorial level has a minimal set of features to introduce the player to the
+    /// most important game mechanics
+    /// Tests R16.3.1: The tutorial level has 1 ground block that is higher than the main ground,
+    /// 1.1 AD right from the player's starting position
+    /// Tests R16.3.2: The tutorial level has a 2-block wide 3-block deep pit with water, 3 AD right
+    /// from the player's starting position
     #[test]
     fn the_tutorial_has_a_higher_block_and_a_pit_with_water() {
         use crate::level::{Level, TILE_SIZE, TUTORIAL_PATH, Tile};
@@ -626,10 +628,12 @@ mod tests {
         );
     }
 
-    /// Tests R16.11: To introduce the other most important features of the game, the tutorial level also has
-    /// (1) a crate with a cross in the ground, 4 AD right from the player's starting position,
-    /// (2) a harmless walker, 5 AD right from the player's starting position, and
-    /// (3) a pit with quicksand, 2 blocks wide and 2 blocks deep, 6 AD right from the player's starting position
+    /// Tests R16.11: To introduce the other most important features of the game, the tutorial level
+    /// has a crate with a cross in the ground, 4 AD right from the player's starting position
+    /// Tests R16.11.1: The tutorial level has a harmless walker, 5 AD right from the player's
+    /// starting position
+    /// Tests R16.11.2: The tutorial level has a pit with quicksand, 2 blocks wide and 2 blocks
+    /// deep, 6 AD right from the player's starting position
     #[test]
     fn the_tutorial_has_a_crate_a_walker_and_quicksand() {
         use crate::level::{Level, TILE_SIZE, TUTORIAL_PATH, Tile};

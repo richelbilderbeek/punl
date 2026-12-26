@@ -226,10 +226,13 @@ mod tests {
     }
 
     /// Tests R12.16.2: a bouncing enemy has 4 compartments, as a floating enemy: at its top, front,
-    /// bottom (its flat side) and back. The outside of a compartment with a spike is magenta,
-    /// the outside of a compartment without a spike is green.
-    /// The player that touches a compartment with a spike is hurt.
-    /// The player that jumps on a compartment without a spike kills the bouncing enemy
+    /// bottom (its flat side) and back
+    /// Tests R12.16.2.1: The outside of a compartment of a bouncing enemy with a spike is magenta,
+    /// the outside of a compartment without a spike is green
+    /// Tests R12.16.2.2: The player that touches a compartment of a bouncing enemy with a spike is
+    /// hurt
+    /// Tests R12.16.2.3: The player that jumps on a compartment of a bouncing enemy without a spike
+    /// kills the bouncing enemy
     #[test]
     fn the_compartments_of_a_bouncing_enemy_are_magenta_with_a_spike_and_green_without() {
         for kind in BouncerKind::ALL {

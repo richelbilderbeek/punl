@@ -400,10 +400,12 @@ mod tests {
         }
     }
 
-    /// Tests R11.7: A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu.
-    /// When a flashbang is triggered, the 2D view is shown for 5 seconds,
-    /// after which it fades out gradually, in 5 seconds.
-    /// Triggering a flashbang uses it up. A player without flashbangs cannot trigger a flashbang
+    /// Tests R11.7: A flashbang is triggered by holding the action key for 3 seconds, in the game
+    /// and in any menu
+    /// Tests R11.7.3: When a flashbang is triggered, [the 2D view](#7-the-2d-view) is shown for 5
+    /// seconds, after which it fades out gradually, in 5 seconds
+    /// Tests R11.7.4: In the game, triggering a flashbang uses it up
+    /// Tests R11.7.5: A player without flashbangs cannot trigger a flashbang
     #[test]
     fn holding_space_for_3_seconds_triggers_a_flashbang() {
         let mut app = play();
@@ -501,14 +503,36 @@ mod tests {
         assert!(shown(&app));
     }
 
+    /// Tests R13.1.4: In each menu screen, the player can use a flashbang
     /// Tests R11.7.2: a flashbang can also be triggered in the 'About' screen, as in the main menu
     #[test]
     fn a_flashbang_can_be_triggered_in_the_about_screen() {
-        let mut app = test_app();
-        go_to(&mut app, AppState::About);
-        hold_space(&mut app, 151);
-        assert!(shown(&app));
-        assert_eq!(state(&app), AppState::About);
+        for menu in [AppState::Menu, AppState::About, AppState::Options] {
+            let mut app = test_app();
+            if menu != AppState::Menu {
+                go_to(&mut app, menu);
+            }
+            hold_space(&mut app, 151);
+            assert!(shown(&app), "{menu:?}");
+            assert_eq!(state(&app), menu);
+        }
+    }
+
+    /// Tests R13.1.5: In each menu screen, the player has an infinite amount of flashbangs
+    #[test]
+    fn menu_screens_have_infinite_flashbangs() {
+        for menu in [AppState::Menu, AppState::About, AppState::Options] {
+            let mut app = test_app();
+            if menu != AppState::Menu {
+                go_to(&mut app, menu);
+            }
+            // Also without flashbangs, and also in Expert mode
+            app.insert_resource(GameMode::Expert);
+            app.world_mut().resource_mut::<Players>().flashbangs = [0, 0];
+            hold_space(&mut app, 151);
+            assert!(shown(&app), "{menu:?}");
+            assert_eq!(app.world().resource::<Players>().flashbangs, [0, 0]);
+        }
     }
 
     /// Tests R20.7: F6 gives the player an extra flashbang

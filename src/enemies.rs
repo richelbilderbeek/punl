@@ -842,10 +842,13 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R12.14: A `balat_srar` is an animal in a shell that lives at the bottom of the sea,
-    /// as in the book: it lies still on the bottom of the water of a lower area. As in the book, it looks like a long leaf,
-    /// lying down: two blocks wide and one block high. It does not hurt the player.
-    /// As with nearly everything in a 2D world, the sprites of the player and a `balat_srar` never overlap
+    /// Tests R12.14: A Balat Srar is an animal in a shell that lives at the bottom of the sea, as
+    /// in the book: it lies still on the bottom of the water of a lower area
+    /// Tests R12.14.4: As in the book, a Balat Srar looks like a long leaf, lying down: two blocks
+    /// wide and one block high
+    /// Tests R12.14.5: A Balat Srar is a neutral mob: when the player touches it, nothing happens
+    /// Tests R12.14.6: As with nearly everything in a 2D world, the sprites of the player and a
+    /// Balat Srar never overlap
     #[test]
     fn a_balat_srar_lies_still_and_does_not_hurt() {
         let mut app = play_with(EnemyKind::BalatSrar);
@@ -1140,10 +1143,12 @@ mod tests {
         assert!(gravel(&app).iter().all(|tile| *tile == Tile::Ground));
     }
 
-    /// Tests R12.17.1: when the player walks over its pit, a `bes_sallur` bursts up out of the ground,
-    /// to trap the player between its head and its tail, as in the book:
-    /// after 0.3 seconds, it rises until it lies on top of the ground. Touching it hurts the player.
-    /// After 3 seconds, it slides back under the ground
+    /// Tests R12.17.1: when the player walks over its pit, a Bes Sallur bursts up out of the
+    /// ground, to trap the player between its head and its tail, as in the book: after 0.3 seconds,
+    /// it rises until it lies on top of the ground
+    /// Tests R12.17.1.1: Touching a Bes Sallur that has burst up hurts the player
+    /// Tests R12.17.1.2: After 3 seconds, a Bes Sallur that has burst up slides back under the
+    /// ground
     #[test]
     fn a_bes_sallur_bursts_up_when_the_player_walks_over_it() {
         let mut app = play_with_a_bes_sallur();
@@ -1373,9 +1378,10 @@ mod balat_srar_tests {
         assert_eq!(count::<Player>(&mut app), 1);
     }
 
-    /// Tests R12.14.3: when a Balat Srar gives its energy, it also triggers a flashbang:
-    /// the 2D view is shown for 30 seconds, of which it fades out in the last 5 seconds.
-    /// This does not use up a flashbang of the player. In Expert mode, there is no flashbang
+    /// Tests R12.14.3: when a Balat Srar gives its energy, it also triggers a flashbang: [the 2D
+    /// view](#7-the-2d-view) is shown for 30 seconds, of which it fades out in the last 5 seconds
+    /// Tests R12.14.3.1: The flashbang of a Balat Srar does not use up a flashbang of the player
+    /// Tests R12.14.3.2: In Expert mode, a Balat Srar gives no flashbang
     #[test]
     fn a_balat_srar_triggers_a_flashbang_of_30_seconds() {
         let mut app = play_with_a_balat_srar(GameMode::Beginner);

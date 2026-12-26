@@ -209,8 +209,11 @@ mod tests {
         );
     }
 
-    /// Tests R13.11: 'About' only shows information about the game, the URL to the website,
-    /// the software license and how to return to the main menu screen
+    /// Tests R13.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical
+    /// pages of the game, (3) the software license and (4) how to return to [the main
+    /// menu](#main-menu) screen
+    /// Tests R13.11.4: The information about the game is 'Punl: a 2D Journey is a true 2D
+    /// platformer, that shows the 1D world view of a 2D character'
     #[test]
     fn about_shows_the_game_its_website_its_license_and_how_to_go_back() {
         let text = about_text(crate::locale::Language::English).replace('\n', " ");

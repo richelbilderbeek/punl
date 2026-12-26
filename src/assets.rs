@@ -461,8 +461,11 @@ mod tests {
     use super::*;
     use crate::test_utils::*;
 
-    /// Tests R10.6: The ground is shown as its outline only, not its insides:
-    /// a ground block shows a line only at its sides where there is no ground next to it
+    /// Tests R10.6: The ground is shown as its outline only, not its insides: a ground block shows
+    /// a line only at its sides where there is no ground next to it
+    /// Tests R10.6.2: For example, a ground block with ground at its left, right and below shows
+    /// only a line at its top
+    /// Tests R10.6.3: The sides of the level and what is below the level count as ground
     #[test]
     fn the_ground_is_shown_as_its_outline_only() {
         let mut level = Level::new(5, 4);
@@ -1000,7 +1003,12 @@ mod tests {
         }
     }
 
-    /// Tests R15.13: In level design, with Tiled, the tiles show what they will be in the game
+    /// Tests R15.13: In level design, with Tiled, the tiles show what they will be in the game:
+    /// blocks and pipes are filled in, and the kinds of crates look different
+    /// Tests R15.13.1: In level design, enemies are fully filled in, in their own color
+    /// Tests R15.13.2: The tileset for level design is
+    /// [`tileset_design.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tileset_design.svg);
+    /// the game itself only uses outlines
     #[test]
     fn the_tileset_for_level_design_has_the_same_tiles_with_information_inside() {
         let tileset = std::fs::read_to_string("assets/levels/tileset.svg").unwrap();

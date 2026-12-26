@@ -191,9 +191,11 @@ mod tests {
         assert_eq!(text(Language::English, "no-such-key", &[]), "no-such-key");
     }
 
-    /// Tests R4.4.1: The texts of the game are kept in Fluent files, `assets/locales/<language>/<name>.ftl`:
-    /// one folder per language, with the same files. Each line holds a key and its text,
-    /// and the code only uses the keys. Every key exists in every language
+    /// Tests R4.4.1: The texts of the game are kept in [Fluent](https://projectfluent.org/) files,
+    /// `assets/locales/<language>/<name>.ftl`: one folder per language, with the same files
+    /// Tests R4.4.1.1: Each line of a Fluent file holds a key and its text, and the code only uses
+    /// the keys
+    /// Tests R4.4.1.2: Every key of the texts exists in every language
     #[test]
     fn every_key_exists_in_every_language() {
         // The files of the game are all files in the folders of the languages

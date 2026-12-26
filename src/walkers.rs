@@ -363,9 +363,15 @@ mod tests {
         }
     }
 
-    /// Tests R12.10.2: a walker enemy has three compartments, like 3 pie pieces over the half circle.
-    /// The outside of a compartment with a spike is red, the outside of one without is green.
-    /// A walker enemy stabs with its spikes
+    /// Tests R12.10.2: a walker enemy has three compartments, like 3 pie pieces over the half
+    /// circle: one at its back, one in its center and one at its front
+    /// Tests R12.10.2.1: Each compartment of a walker enemy has a spike, or not
+    /// Tests R12.10.2.2: The outside of a compartment of a walker enemy with a spike is red, the
+    /// outside of a compartment without a spike is green
+    /// Tests R12.10.2.3: A walker enemy stabs with its spikes: a spike at the back or front stabs
+    /// horizontally, a spike in the center stabs upwards
+    /// Tests R12.10.2.4: The player that touches a spike of a walker enemy is hurt
+    /// Tests R12.10.2.5: A walker enemy that does not stab upwards can be jumped on
     #[test]
     fn the_compartments_of_a_walker_are_red_with_a_spike_and_green_without() {
         for kind in WalkerKind::ALL {
@@ -631,12 +637,14 @@ mod tests {
         assert!(count::<LyingDown>(&mut app) <= 1);
     }
 
-    /// Tests R12.5.3: walker enemies that meet do not bounce back from each other.
-    /// As is the custom of Arde, one walker lies down and the other walks over it:
-    /// the stronger walker, with more spikes, lies down to let the weaker pass.
-    /// When both are equally strong, the walker going down (towards the edges of the continent,
-    /// where it is lower) lies down, as the walker going up already has the tougher walk.
-    /// When the other has passed, the walker that lay down stands up again
+    /// Tests R12.5.3: walker enemies that meet do not bounce back from each other
+    /// Tests R12.5.3.1: As is the custom of Arde, when two walkers meet, one walker lies down and
+    /// the other walks over it: the stronger walker, with more spikes, lies down to let the weaker
+    /// pass
+    /// Tests R12.5.3.2: When two walkers that meet are equally strong, the walker going down
+    /// (towards the edges of the continent, where it is lower) lies down, as the walker going up
+    /// already has the tougher walk
+    /// Tests R12.5.3.3: When the other has passed, the walker that lay down stands up again
     #[test]
     fn walkers_that_meet_walk_over_each_other() {
         // The stronger lies down

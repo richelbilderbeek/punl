@@ -551,7 +551,13 @@ mod tests {
         dots
     }
 
-    /// Tests R13.17.5: at the bottom, the journey of the brothers: a thick white line from left to right,
+    /// Tests R13.17.5: at the bottom, the journey of the brothers: a thick white line from left to
+    /// right, with on it a bigger white dot for every level of the game (not the levels of the
+    /// menus), equally spaced
+    /// Tests R13.17.5.1: The dot of the level that is about to be played is red, bigger, and
+    /// vibrates in color
+    /// Tests R13.17.5.2: Under the left-most dot is the start of the journey, 'Punizla', under the
+    /// right-most dot its destination, 'Vanizla': the brothers travel eastwards
     #[test]
     fn the_journey_shows_a_dot_for_every_level_with_the_current_level_red_and_bigger() {
         for level in [1, 5, crate::level::LEVEL_COUNT] {

@@ -1798,9 +1798,11 @@ mod tests {
         assert_eq!(image, frames[track_frame(outline.distance)]);
     }
 
-    /// Tests R7.2: In debug mode, the 2D view is shown at the zoom in which the screen is around
-    /// 20 blocks wide. When debug mode is turned off, the zoom is set back,
-    /// so that the player is half the screen tall
+    /// Tests R7.2: The 2D view is shown at the zoom in which the screen is around 20 blocks wide
+    /// Tests R7.2.1: When the 2D view is hidden, the zoom is set back, so that the player is half
+    /// the screen tall
+    /// Tests R7.2.2: The zoom of the 2D view is the same wherever the 2D view is shown: in the
+    /// menu, in the game or elsewhere
     #[test]
     fn two_d_view_uses_the_regular_zoom_and_back() {
         let mut app = play(&small_level());
@@ -2001,9 +2003,10 @@ mod tests {
         assert_eq!(count::<FlashbangDisplay>(&mut app), 0);
     }
 
-    /// Tests R13.13: In the same corner where the level is displayed, under it, the number of lives is displayed.
-    /// The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player,
-    /// e.g. '1x' and an image of Yendred if player 1 has 1 life left
+    /// Tests R13.13: In the same corner where the level is displayed, under it, the number of lives
+    /// is displayed
+    /// Tests R13.13.1: The number of lives is displayed as (1) their number, (2) an 'x' and (3) a
+    /// smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left
     #[test]
     fn the_lives_are_shown_under_the_level() {
         let mut app = play(&small_level());
@@ -2601,7 +2604,12 @@ mod tests {
         assert!(track(&mut app).distance > 0.0);
     }
 
-    /// Tests R9.5: The outline of the player looks like the continuous track of a tank,
+    /// Tests R9.5: The outline of the player looks like the continuous track of a tank, with long
+    /// parts of alternating colors
+    /// Tests R9.5.1: When the player moves to the right, the track rotates clockwise; to the left,
+    /// counter-clockwise, so that the player seems to drive itself
+    /// Tests R9.5.2: When the player moves 10 pixels to the right, its outline moves 10 pixels
+    /// clockwise
     #[test]
     fn track_moves_as_far_as_the_player() {
         let mut app = play(&small_level());
@@ -2629,12 +2637,14 @@ mod tests {
         assert_eq!(query.single(app.world()).unwrap().image, expected);
     }
 
-    /// Tests R5.4: In the menu screens and in the game, the control keys are always shown, only as the images
-    /// of those keys, so that the game can be played well on a tablet: at the bottom left, the left and right
-    /// keys, next to each other, with the Escape key above these, with some empty vertical space;
-    /// at the bottom right, the up and down keys, next to each other, with the action key above these,
-    /// with some empty vertical space. The left, right, up and down keys are at least twice as big
-    /// as the other keys. The keys do not overlap with the Ardean View
+    /// Tests R5.4: In the menu screens and in the game, the control keys are always shown, only as
+    /// the images of those keys, so that the game can be played well on a tablet
+    /// Tests R5.4.1: At the bottom left, the left and right keys are shown next to each other, with
+    /// the Escape key above these, with some empty vertical space
+    /// Tests R5.4.2: At the bottom right, the up and down keys are shown next to each other, with
+    /// the action key above these, with some empty vertical space
+    /// Tests R5.4.3: The left, right, up and down keys are at least twice as big as the other keys
+    /// Tests R5.4.4: The keys do not overlap with [the Ardean View](#6-ardean-view)
     #[test]
     fn the_control_keys_are_shown_in_the_bottom_corners() {
         // In the menu screens too
@@ -2772,10 +2782,11 @@ mod tests {
         assert!(!keys.pressed(KeyCode::ArrowRight));
     }
 
-    /// Tests R13.14: In Beginner mode, the number of flashbangs of the player is shown in the same corner
-    /// as where the lives are shown in the game screen. The number of flashbangs is shown below the lives,
-    /// in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang.
-    /// In Expert mode, the number of flashbangs is never shown
+    /// Tests R13.14: In Beginner mode, the number of flashbangs of the player is shown in the same
+    /// corner as where the lives are shown in the game screen
+    /// Tests R13.14.1: The number of flashbangs is shown below the lives, in the same way as the
+    /// lives are displayed: their number, an 'x' and a smaller image of a flashbang
+    /// Tests R13.14.2: In Expert mode, the number of flashbangs is never shown
     #[test]
     fn the_flashbangs_are_shown_below_the_lives_in_beginner_mode() {
         let mut app = play(&small_level());
@@ -3217,7 +3228,13 @@ mod tests {
         assert!(player_body(&mut app).position.x < 10.0 * TILE_SIZE);
     }
 
-    /// Tests R13.18: When the player dies, the 2D view is shown for 5 seconds,
+    /// Tests R13.18: When the player dies, [the 2D view](#7-the-2d-view) is shown for 5 seconds,
+    /// with the text 'You died', and a 5 second song that fits the situation
+    /// Tests R13.18.2: When the player dies, the player loses a life
+    /// Tests R13.18.3: After the player has died, [the 'Start level' screen](#start-level-screen)
+    /// is shown
+    /// Tests R13.18.4: With two players, after a player has died, the other player plays: if player
+    /// 1 just died, player 2 plays next
     #[test]
     fn dying_shows_the_regular_view_and_you_died_and_plays_the_death_song() {
         let mut app = play(&small_level());
@@ -3753,10 +3770,11 @@ mod tests {
         assert_eq!(color_of(&mut app, Action::Act), Color::WHITE);
     }
 
-    /// Tests R7.1: The 2D view shows the level as a regular 2D platform game would:
-    /// its blocks, the players, the enemies and the items as their sprites.
-    /// It is shown in developer mode (with F1), after triggering a flashbang, after dying,
-    /// and while a level is cleared. Otherwise, only the Ardean View is shown
+    /// Tests R7.1: The 2D view shows the level as a regular 2D platform game would: its blocks, the
+    /// players, the enemies and the items as their sprites
+    /// Tests R7.1.1: The 2D view is shown in [developer mode](#20-developer-mode) (with F1), after
+    /// triggering a flashbang, after dying, and while a level is cleared
+    /// Tests R7.1.2: When the 2D view is not shown, only [the Ardean View](#6-ardean-view) is shown
     #[test]
     fn the_2d_view_is_shown_only_at_some_moments() {
         let mut app = play(&small_level());

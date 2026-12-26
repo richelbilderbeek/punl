@@ -149,6 +149,10 @@ mod tests {
     }
 
     /// Tests R13.19: When a player without lives left dies, a 'Game Over' screen is shown
+    /// Tests R13.19.1: The 'Game Over' screen shows which player died, that for this player the
+    /// game is over, and the player's sprite at the bottom-right of the screen
+    /// Tests R13.19.2: The 'Game Over' screen plays 5 seconds of sad music. After 5 seconds, the
+    /// 'Game Over' screen closes
     #[test]
     fn game_over_shows_the_player_and_plays_sad_music_then_goes_to_the_menu() {
         let mut app = test_app();

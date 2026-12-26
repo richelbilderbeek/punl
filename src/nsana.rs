@@ -324,12 +324,13 @@ mod tests {
         assert!(nsana(&mut app).1.position.x > leftmost + TILE_SIZE);
     }
 
-    /// Tests R12.18.1: When the player meets an nsana, they pass each other following the rules
-    /// of nsana culture, as in Punizla in the book: the one traveling east walks over the one
-    /// traveling west, who lies down. When the player walks east into an nsana, the nsana lies down,
-    /// two blocks wide and one block high, and the player walks over it.
-    /// When the player has passed, the nsana stands up again.
-    /// When the player walks west into an nsana, the player ducks, see R9.13
+    /// Tests R12.18.1: When the player meets an nsana, they pass each other following the rules of
+    /// nsana culture, as in Punizla in the book: the one traveling east walks over the one
+    /// traveling west, who lies down
+    /// Tests R12.18.1.1: When the player walks east into an nsana, the nsana lies down, two blocks
+    /// wide and one block high, and the player walks over it
+    /// Tests R12.18.1.2: When the player has passed, the nsana that lay down stands up again
+    /// Tests R12.18.1.3: When the player walks west into an nsana, the player ducks, see R9.13
     #[test]
     fn the_player_traveling_east_walks_over_an_nsana_that_lies_down() {
         let mut app = play_with_an_nsana();
@@ -372,10 +373,11 @@ mod tests {
         assert!(!died(&app));
     }
 
-    /// Tests R9.13: Like all nsana, the main character too ducks for other characters to pass:
-    /// when the player walks west into an nsana, the player lies down, two blocks wide and one block high,
-    /// and the nsana walks east over it. When the main character ducks, all it can do is wait
-    /// or use a flashbang. When the nsana has passed, the main character stands up again
+    /// Tests R9.13: Like all nsana, the main character too ducks for other characters to pass: when
+    /// the player walks west into an nsana, the player lies down, two blocks wide and one block
+    /// high, and the nsana walks east over it
+    /// Tests R9.13.1: When the main character ducks, all it can do is wait or use a flashbang
+    /// Tests R9.13.2: When the nsana has passed, the main character stands up again
     #[test]
     fn the_player_traveling_west_ducks_for_an_nsana_to_pass() {
         let mut app = play_with_an_nsana();

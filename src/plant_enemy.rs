@@ -141,9 +141,12 @@ mod tests {
         }
     }
 
-    /// Tests R12.13: A plant enemy lives in a `plant_enemy` block in the ground,
-    /// between two regular ground blocks. It hides in the ground for 2 seconds,
-    /// rises out of it in 1 second, stays up for 1 second, then goes back
+    /// Tests R12.13: A plant enemy lives in a `plant_enemy` block in the ground, between two
+    /// regular ground blocks. There are no pipes
+    /// Tests R12.13.5: A plant enemy hides in the ground for 2 seconds, rises out of it in 1
+    /// second, stays up for 1 second, then goes back
+    /// Tests R12.13.6: A plant enemy does not come out while the player is next to or on its block
+    /// Tests R12.13.7: A plant enemy cannot be jumped on
     #[test]
     fn a_plant_hides_rises_stays_up_and_goes_back() {
         let mut plant = PlantEnemy::new(100.0);

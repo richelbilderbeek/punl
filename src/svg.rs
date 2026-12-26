@@ -352,8 +352,12 @@ mod tests {
         pixmap_to_image(&pixmap)
     }
 
-    /// Tests R19.2: The website can use the open Ardean font: a font that only shows
-    /// the outer outline of letters
+    /// Tests R19.2: The website can use the open Ardean font: a font that only shows the outer
+    /// outline of letters
+    /// Tests R19.2.1: In the Ardean font, for a letter such as 'A', the triangle inside the 'A' is
+    /// absent
+    /// Tests R19.2.2: In the Ardean font, each letter is drawn as one line that is its outline
+    /// (characters with separate parts, such as 'i', have one outline per part)
     #[test]
     fn letters_of_the_open_ardean_font_are_hollow() {
         // A line through the middle of an 'I' Crosses its two sides,
