@@ -245,6 +245,185 @@ mod tests {
         }
     }
 
+    /// The colors of the lines of the outline of a sprite, as hue (0 to 360), saturation and value
+    /// (0 to 1)
+    fn outline_colors(name: &str) -> Vec<(f32, f32, f32)> {
+        read(&format!("assets/sprites/{name}.svg"))
+            .split("<path")
+            .skip(1)
+            .filter_map(|element| element.split("stroke=\"#").nth(1))
+            .map(|color| {
+                let channel = |index: usize| {
+                    f32::from(u8::from_str_radix(&color[index..index + 2], 16).unwrap()) / 255.0
+                };
+                let (red, green, blue) = (channel(0), channel(2), channel(4));
+                let most = red.max(green).max(blue);
+                let least = red.min(green).min(blue);
+                let range = most - least;
+                let hue = if range == 0.0 {
+                    0.0
+                } else if most == red {
+                    60.0 * ((green - blue) / range).rem_euclid(6.0)
+                } else if most == green {
+                    60.0 * ((blue - red) / range + 2.0)
+                } else {
+                    60.0 * ((red - green) / range + 4.0)
+                };
+                let saturation = if most == 0.0 { 0.0 } else { range / most };
+                (hue, saturation, most)
+            })
+            .collect()
+    }
+
+    /// Is a color bright?
+    fn is_bright(&(_, saturation, value): &(f32, f32, f32)) -> bool {
+        value >= 0.75 && saturation >= 0.4
+    }
+
+    /// Is a hue magenta, red or orange, the colors of danger?
+    fn is_dangerous(&(hue, _, _): &(f32, f32, f32)) -> bool {
+        hue >= 280.0 || hue <= 45.0
+    }
+
+    /// Is a hue green or cyan, the colors of harmless?
+    fn is_harmless(&(hue, _, _): &(f32, f32, f32)) -> bool {
+        (90.0..=200.0).contains(&hue)
+    }
+
+    /// The enemies, of which the outlines have pieces that are dangerous
+    const DANGEROUS_ENEMIES: [&str; 17] = [
+        "forward_walker",
+        "horizontal_walker",
+        "upwards_walker",
+        "aggressive_walker",
+        "forward_floater",
+        "downward_floater",
+        "upwards_floater",
+        "aggressive_floater",
+        "forward_bouncer",
+        "downward_bouncer",
+        "upwards_bouncer",
+        "aggressive_bouncer",
+        "plant_enemy",
+        "bes_sallur",
+        "mil_dwili",
+        "tahti_neml",
+        "spike_up",
+    ];
+
+    /// The enemies without spikes, that are harmless
+    const HARMLESS_ENEMIES: [&str; 3] = ["harmless_walker", "harmless_floater", "harmless_bouncer"];
+
+    /// The neutral mobs, apart from the nsana
+    const NEUTRAL_MOBS: [&str; 9] = [
+        "balat_srar",
+        "bar_prala",
+        "jirri_basla",
+        "ilma_kabosh",
+        "kobor_hoot",
+        "ara_hoot",
+        "ra_nifid",
+        "zar_hyet",
+        "hadmsh_hab",
+    ];
+
+    /// Tests R8.7: All sprite outlines are drawn such that they are maximally distinguishable in
+    /// the Ardean View, using the full color of the rainbow
+    #[test]
+    fn sprite_outlines_are_distinguishable() {
+        // The hue of the brightest line of each neutral mob is far from that of the others
+        let hues: Vec<f32> = NEUTRAL_MOBS
+            .iter()
+            .map(|name| {
+                outline_colors(name)
+                    .into_iter()
+                    .max_by(|a, b| a.2.total_cmp(&b.2))
+                    .unwrap()
+                    .0
+            })
+            .collect();
+        for (index, a) in hues.iter().enumerate() {
+            for b in &hues[index + 1..] {
+                let difference = (a - b).abs().min(360.0 - (a - b).abs());
+                assert!(difference >= 30.0, "{hues:?}");
+            }
+        }
+        // The kinds of enemies have different colors of danger
+        let danger_hue = |name: &str| {
+            let colors: Vec<_> = outline_colors(name)
+                .into_iter()
+                .filter(is_dangerous)
+                .collect();
+            colors.iter().map(|color| color.0).sum::<f32>() / colors.len() as f32
+        };
+        let kinds = [
+            "aggressive_walker",
+            "aggressive_floater",
+            "aggressive_bouncer",
+        ];
+        for (index, a) in kinds.iter().enumerate() {
+            for b in &kinds[index + 1..] {
+                let (a, b) = (danger_hue(a), danger_hue(b));
+                let difference = (a - b).abs().min(360.0 - (a - b).abs());
+                assert!(difference >= 30.0, "{a} {b}");
+            }
+        }
+    }
+
+    /// Tests R8.8: Pieces of enemy sprite outlines that are dangerous to the player are brightly
+    /// colored, in magenta, red or orange
+    #[test]
+    fn dangerous_pieces_are_bright_magenta_red_or_orange() {
+        for name in DANGEROUS_ENEMIES {
+            let colors = outline_colors(name);
+            assert!(colors.iter().any(is_dangerous), "{name}");
+            for color in colors.iter().filter(|color| !is_harmless(color)) {
+                assert!(is_dangerous(color), "{name}: {color:?}");
+                assert!(is_bright(color), "{name}: {color:?}");
+            }
+        }
+    }
+
+    /// Tests R8.9: Pieces of enemy sprite outlines that are harmless to the player are brightly
+    /// colored, in green or cyan
+    #[test]
+    fn harmless_pieces_are_bright_green_or_cyan() {
+        for name in HARMLESS_ENEMIES {
+            for color in outline_colors(name) {
+                assert!(is_harmless(&color), "{name}: {color:?}");
+                assert!(is_bright(&color), "{name}: {color:?}");
+            }
+        }
+        for name in DANGEROUS_ENEMIES {
+            for color in outline_colors(name)
+                .iter()
+                .filter(|color| is_harmless(color))
+            {
+                assert!(is_bright(color), "{name}: {color:?}");
+            }
+        }
+    }
+
+    /// Tests R8.10: Neutral mobs have sprite outlines that are less bright, with the exception of
+    /// the nsana
+    #[test]
+    fn neutral_mobs_are_less_bright() {
+        for name in NEUTRAL_MOBS {
+            for color in outline_colors(name) {
+                assert!(color.2 <= 0.7, "{name}: {color:?}");
+            }
+        }
+    }
+
+    /// Tests R8.11: Nsana sprite outlines are brightly colored blue
+    #[test]
+    fn nsana_are_bright_blue() {
+        for color in outline_colors("nsana") {
+            assert!((200.0..=250.0).contains(&color.0), "{color:?}");
+            assert!(color.2 >= 0.75, "{color:?}");
+        }
+    }
+
     /// Tests R3.10: All graphics are placeholders, that will be replaced by human-created graphics
     /// in the future
     #[test]
