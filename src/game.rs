@@ -353,7 +353,7 @@ pub fn has_a_2d_view_version(path: &str) -> bool {
 /// The Ardean View only uses the outlines, see `crate::ardean_view`
 fn use_2d_view_sprites(
     asset_server: Res<AssetServer>,
-    mut sprites: Query<&mut Sprite, Changed<Sprite>>,
+    mut sprites: Query<&mut Sprite, (Changed<Sprite>, Without<crate::opening::Balloon>)>,
 ) {
     for mut sprite in &mut sprites {
         let Some(path) = sprite.image.path().map(ToString::to_string) else {
@@ -1640,6 +1640,7 @@ fn drive_track(
     time: Res<Time>,
     assets: Res<GameAssets>,
     players: Res<Players>,
+    insides: Option<Res<ShowsInsides>>,
     mut tracks: Query<(&Body, &mut Track, &mut Sprite, Has<Cross>, Has<ThickSkin>)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
@@ -1647,12 +1648,18 @@ fn drive_track(
     let drabk = players.number() == 2;
     for (body, mut track, mut sprite, is_cross, thick_skin) in &mut tracks {
         track.distance += body.velocity.x * delta_seconds;
-        let frames = match (is_cross, drabk, thick_skin) {
-            (true, _, _) => &assets.cross_frames,
-            (false, false, false) => &assets.player_frames,
-            (false, true, false) => &assets.player_2_frames,
-            (false, false, true) => &assets.player_thick_frames,
-            (false, true, true) => &assets.player_2_thick_frames,
+        // The insides of a player are only shown in the 2D view
+        let insides = insides.as_ref().is_some_and(|insides| insides.0);
+        let frames = match (is_cross, drabk, thick_skin, insides) {
+            (true, _, _, _) => &assets.cross_frames,
+            (false, false, false, false) => &assets.player_frames,
+            (false, true, false, false) => &assets.player_2_frames,
+            (false, false, true, false) => &assets.player_thick_frames,
+            (false, true, true, false) => &assets.player_2_thick_frames,
+            (false, false, false, true) => &assets.player_frames_2d,
+            (false, true, false, true) => &assets.player_2_frames_2d,
+            (false, false, true, true) => &assets.player_thick_frames_2d,
+            (false, true, true, true) => &assets.player_2_thick_frames_2d,
         };
         sprite.image = frames[track_frame(track.distance)].clone();
     }
@@ -1713,18 +1720,24 @@ fn show_regular_view(
     death: Option<Res<Death>>,
     cleared: Option<Res<LevelCleared>>,
     mut views: Query<&mut Visibility, With<RegularView>>,
+    mut commands: Commands,
 ) {
     let flashbang = flashbang.is_some_and(|shown| shown.0);
+    let shown =
+        two_d_view.0 || flashbang || death.is_some() || cleared.is_some() || house.is_some();
     for mut visibility in &mut views {
-        *visibility =
-            if two_d_view.0 || flashbang || death.is_some() || cleared.is_some() || house.is_some()
-            {
-                Visibility::Inherited
-            } else {
-                Visibility::Hidden
-            };
+        *visibility = if shown {
+            Visibility::Inherited
+        } else {
+            Visibility::Hidden
+        };
     }
+    commands.insert_resource(ShowsInsides(shown));
 }
+
+/// Is the 2D view shown, so that the insides of the main character are shown?
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
+pub struct ShowsInsides(pub bool);
 
 /// In debug mode, use the regular zoom of a famous platform game.
 /// Else, zoom so that the player fills half of the screen's height

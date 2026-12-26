@@ -121,6 +121,7 @@ impl Plugin for OpeningPlugin {
                 Update,
                 (
                     hang_on_balloon,
+                    show_the_insides_in_the_2d_view,
                     add_sea_life.run_if(resource_exists::<crate::game::CurrentLevel>),
                     float_east,
                     stop_opening,
@@ -231,6 +232,25 @@ fn hang_on_balloon(
                     Transform::from_xyz(0.0, crate::game::PLAYER_SIZE.y / 2.0, 0.0),
                 ));
             });
+    }
+}
+
+/// Yendred holding the balloon shows its insides only in the 2D view
+fn show_the_insides_in_the_2d_view(
+    asset_server: Res<AssetServer>,
+    insides: Option<Res<crate::game::ShowsInsides>>,
+    mut balloons: Query<&mut Sprite, With<Balloon>>,
+) {
+    let folder = if insides.is_some_and(|insides| insides.0) {
+        "sprites_2d"
+    } else {
+        "sprites"
+    };
+    let path = format!("{folder}/player_1_balloon.svg");
+    for mut sprite in &mut balloons {
+        if sprite.image.path().map(ToString::to_string).as_deref() != Some(path.as_str()) {
+            sprite.image = asset_server.load(path.clone());
+        }
     }
 }
 

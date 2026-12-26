@@ -55,6 +55,12 @@ pub struct GameAssets {
     pub player_thick_frames: Vec<Handle<Image>>,
     /// The animation frames of player 1 in the 2D view, which also show its insides
     pub player_frames_2d: Vec<Handle<Image>>,
+    /// The animation frames of player 2 in the 2D view
+    pub player_2_frames_2d: Vec<Handle<Image>>,
+    /// The animation frames of player 1 with thick skin in the 2D view
+    pub player_thick_frames_2d: Vec<Handle<Image>>,
+    /// The animation frames of player 2 with thick skin in the 2D view
+    pub player_2_thick_frames_2d: Vec<Handle<Image>>,
     pub player_2_thick_frames: Vec<Handle<Image>>,
     /// The animation frames of the enemies with a moving outline, per `MovingSprite`
     pub moving_outline_frames: Vec<Vec<Handle<Image>>>,
@@ -90,7 +96,7 @@ const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 
 /// The image of player 2, Drabk
 #[cfg(test)]
-const PLAYER_2_SVG: &str = include_str!("../assets/sprites/player_2.svg");
+const PLAYER_2_SVG: &str = PLAYER_2_OUTLINE_SVG;
 
 /// The images of player 1, the cross and player 2 in the 2D view, which also show their insides,
 /// from which their animation frames are drawn
@@ -199,16 +205,25 @@ static MOVING_OUTLINE_IMAGES: std::sync::LazyLock<Vec<Vec<Image>>> =
             .collect()
     });
 
-/// The animation frames of the player and the cross, drawn only once
-static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 5]> = std::sync::LazyLock::new(|| {
+/// The animation frames of the players and the cross, drawn only once.
+/// The players are shown as their outlines, apart from in the 2D view, which also shows their
+/// insides. The cross is only shown in the 2D view
+static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 9]> = std::sync::LazyLock::new(|| {
     [
-        draw_track_frames(TRACK_SOURCES[0]),
+        draw_track_frames(PLAYER_SVG),
         draw_track_frames(TRACK_SOURCES[1]),
+        draw_track_frames(PLAYER_2_OUTLINE_SVG),
+        draw_track_frames(&thick_svg(PLAYER_SVG)),
+        draw_track_frames(&thick_svg(PLAYER_2_OUTLINE_SVG)),
+        draw_track_frames(TRACK_SOURCES[0]),
         draw_track_frames(TRACK_SOURCES[2]),
         draw_track_frames(&thick_svg(TRACK_SOURCES[0])),
         draw_track_frames(&thick_svg(TRACK_SOURCES[2])),
     ]
 });
+
+/// The outline of player 2, Drabk
+const PLAYER_2_OUTLINE_SVG: &str = include_str!("../assets/sprites/player_2.svg");
 
 /// The image of a player with thick skin: its outline is twice as thick
 #[must_use]
@@ -278,7 +293,10 @@ pub fn load_assets(
         key_sound: asset_server.load("sounds/key.ogg"),
         player_2_frames: track_frames(2, &mut images),
         player_thick_frames: track_frames(3, &mut images),
-        player_frames_2d: Vec::new(),
+        player_frames_2d: track_frames(5, &mut images),
+        player_2_frames_2d: track_frames(6, &mut images),
+        player_thick_frames_2d: track_frames(7, &mut images),
+        player_2_thick_frames_2d: track_frames(8, &mut images),
         player_2_thick_frames: track_frames(4, &mut images),
         moving_outline_frames: MOVING_OUTLINE_IMAGES
             .iter()
