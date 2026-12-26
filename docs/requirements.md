@@ -70,7 +70,7 @@ General requirements for the game.
 |----|-------------|--------|-------|
 | R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L322) |
 | R4.2 | The game has three types of game: 'Tutorial', '1 player' and '2 players' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1316) |
-| R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3628) |
+| R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3640) |
 | R4.4 | The game supports multiple languages: English, which is the default, and Swedish | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L175) |
 | R4.4.1 | The texts of the game are kept in [Fluent](https://projectfluent.org/) files, `assets/locales/<language>/<name>.ftl`: one folder per language, with the same files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L194) |
 | R4.4.1.1 | Each line of a Fluent file holds a key and its text, and the code only uses the keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L196) |
@@ -82,17 +82,17 @@ General requirements for the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R5.1 | By default, the arrow keys move, the up key (the up arrow) makes the player jump and the action key (Space) makes the player do an action | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/controls.rs#L441) |
-| R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3933) |
-| R5.2 | Escape goes back to [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3891) |
+| R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3945) |
+| R5.2 | Escape goes back to [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3903) |
 | R5.3 | Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it. This is so in the game (such as on [the 'Options' screen](#options-screen) and in the hints of [the main menu](#main-menu)) and on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/key_text.rs#L282), [2](screenshots/2026-12-24_release_0_24/options.png) |
-| R5.4 | In the menu screens and in the game, the control keys are always shown, only as the images of those keys, so that the game can be played well on a tablet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2865), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.4.1 | At the bottom left, the left and right keys are shown next to each other, with the Escape key above these, with some empty vertical space | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2867), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.4.2 | At the bottom right, the up and down keys are shown next to each other, with the action key above these, with some empty vertical space | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2869), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.4.3 | The left, right, up and down keys are at least twice as big as the other keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2871), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.4.4 | The keys do not overlap with [the Ardean View](#6-ardean-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2872), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2980), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3973) |
-| R5.7 | There is no key for running, i.e. the player character cannot run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2793) |
+| R5.4 | In the menu screens and in the game, the control keys are always shown, only as the images of those keys, so that the game can be played well on a tablet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2877), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.4.1 | At the bottom left, the left and right keys are shown next to each other, with the Escape key above these, with some empty vertical space | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2879), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.4.2 | At the bottom right, the up and down keys are shown next to each other, with the action key above these, with some empty vertical space | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2881), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.4.3 | The left, right, up and down keys are at least twice as big as the other keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2883), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.4.4 | The keys do not overlap with [the Ardean View](#6-ardean-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2884), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2992), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3985) |
+| R5.7 | There is no key for running, i.e. the player character cannot run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2805) |
 | R5.8 | On a PC, the game can be controlled by keyboard, mouse and gamepad | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2720) |
 
 ## 6. Ardean View
@@ -122,9 +122,9 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3998), [2](images/two_d_view.png) |
-| R7.1.1 | The 2D view is shown in [developer mode](#20-developer-mode) (with F1), after triggering a flashbang, after dying, and while a level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4000), [2](images/two_d_view.png) |
-| R7.1.2 | When the 2D view is not shown, only [the Ardean View](#6-ardean-view) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4002), [2](images/two_d_view.png) |
+| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4010), [2](images/two_d_view.png) |
+| R7.1.1 | The 2D view is shown in [developer mode](#20-developer-mode) (with F1), after triggering a flashbang, after dying, and while a level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4012), [2](images/two_d_view.png) |
+| R7.1.2 | When the 2D view is not shown, only [the Ardean View](#6-ardean-view) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4014), [2](images/two_d_view.png) |
 | R7.2 | The 2D view is shown at the zoom in which the screen is around 20 blocks wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L1953), [2](images/two_d_view.png) |
 | R7.2.1 | When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L1954), [2](images/two_d_view.png) |
 | R7.2.2 | The zoom of the 2D view is the same wherever the 2D view is shown: in the menu, in the game or elsewhere | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L1956), [2](images/two_d_view.png) |
@@ -148,20 +148,20 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R9.1 | A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms, 2 arms at each side | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3348), [2](sprites/player_1.svg) |
-| R9.2 | The game is zoomed in so that the player fills half of the screen's height | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3340), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R9.3 | The player is always in the center of the screen, and can move left and right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3197), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R9.4 | At the start of a level there is an invisible wall, so that neither the player nor enemies can fall off the level at its left side | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3161) |
-| R9.5 | The outline of the player looks like the continuous track of a tank, with long parts of alternating colors | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2832), [2](sprites/player_1.svg) |
-| R9.5.1 | When the player moves to the right, the track rotates clockwise; to the left, counter-clockwise, so that the player seems to drive itself | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2834), [2](sprites/player_1.svg) |
-| R9.5.2 | When the player moves 10 pixels to the right, its outline moves 10 pixels clockwise | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2836), [2](sprites/player_1.svg) |
+| R9.1 | A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms, 2 arms at each side | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3360), [2](sprites/player_1.svg) |
+| R9.2 | The game is zoomed in so that the player fills half of the screen's height | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3352), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R9.3 | The player is always in the center of the screen, and can move left and right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3209), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R9.4 | At the start of a level there is an invisible wall, so that neither the player nor enemies can fall off the level at its left side | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3173) |
+| R9.5 | The outline of the player looks like the continuous track of a tank, with long parts of alternating colors | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2844), [2](sprites/player_1.svg) |
+| R9.5.1 | When the player moves to the right, the track rotates clockwise; to the left, counter-clockwise, so that the player seems to drive itself | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2846), [2](sprites/player_1.svg) |
+| R9.5.2 | When the player moves 10 pixels to the right, its outline moves 10 pixels clockwise | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2848), [2](sprites/player_1.svg) |
 | R9.6 | The player sprite never overlaps with an enemy sprite: the player bounces off an enemy. The only exception is when an enemy stabs the player with a spike | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/walkers.rs#L546) |
-| R9.7 | The player can push a walker enemy, by walking against a side of it without a spike. This way, the player can push a walker enemy into a lower area. A walker enemy that falls into quicksand sinks into it, and dies when its head is under the quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3088) |
+| R9.7 | The player can push a walker enemy, by walking against a side of it without a spike. This way, the player can push a walker enemy into a lower area. A walker enemy that falls into quicksand sinks into it, and dies when its head is under the quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3100) |
 | R9.8 | A player starts with 3 lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/players.rs#L127) |
 | R9.9 | When the player touches an extra life, the player gets one more life, with a sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2637) |
 | R9.10 | When the player touches a cross, the player gets thick skin, with a 1 second sound effect: its sprite keeps the same size, but its outline is twice as thick. A player can only get thick skin once | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2678) |
-| R9.11 | When a player with thick skin is hit, the player loses its thick skin and is invincible for 5 seconds, with a 1 second sound effect. The player sprite flickers while invincible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3577) |
-| R9.12 | When a player finishes a level with thick skin, the player starts the next level with thick skin too | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3060) |
+| R9.11 | When a player with thick skin is hit, the player loses its thick skin and is invincible for 5 seconds, with a 1 second sound effect. The player sprite flickers while invincible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3589) |
+| R9.12 | When a player finishes a level with thick skin, the player starts the next level with thick skin too | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3072) |
 | R9.13 | Like all nsana, the main character too ducks for other characters to pass: when the player walks west into an nsana, the player lies down, two blocks wide and one block high, and the nsana walks east over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L376) |
 | R9.13.1 | When the main character ducks, all it can do is wait or use a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L379) |
 | R9.13.2 | When the nsana has passed, the main character stands up again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L380) |
@@ -303,7 +303,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L932), [2](sprites/aggressive_walker.svg) |
-| R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3374) |
+| R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3386) |
 | R12.3 | The outline of an enemy that walks (not one that flies, floats or swims) moves like the player's track: clockwise when it goes right, counter-clockwise when it goes left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L802) |
 | R12.4 | There are 20 enemies each with a unique combination of features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L838) |
 | R12.5 | Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups. When an enemy walks into a block, it turns around: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/bounce.rs#L168) |
@@ -639,9 +639,9 @@ The screen while playing: the player in the Ardean View.
 | R13.12 | The level is displayed in the top-right corner of the game screen, above the number of lives. The level is displayed as 'Level [level number]', e.g. 'Level 1' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2099), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R13.13 | In the same corner where the level is displayed, under it, the number of lives is displayed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2158), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R13.13.1 | The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2160), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.14 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3010), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.14.1 | The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3012), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.14.2 | In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3014), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.14 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3022), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.14.1 | The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3024), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.14.2 | In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3026), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R13.15 | In the tutorial, the corner of the game screen where the level and the number of lives are displayed is empty: it does not display the level, nor the word 'Tutorial', nor the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2119), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
 | R13.16 | Whenever the game is in [developer mode](#20-developer-mode), this is displayed by showing the text 'Dev mode' at the top-left corner of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L335), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
 
@@ -669,11 +669,11 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.18 | When the player dies, [the 2D view](#7-the-2d-view) is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3456), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.18.1 | when the player dies, the game zooms out to the zoom of [the 2D view](#7-the-2d-view), so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3484), [2](screenshots/2026-12-25_zoom_and_dev_mode/playing.png), [3](screenshots/2026-12-25_zoom_and_dev_mode/dying.png) |
-| R13.18.2 | When the player dies, the player loses a life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3458), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.18.3 | After the player has died, [the 'Start level' screen](#start-level-screen) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3459), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.18.4 | With two players, after a player has died, the other player plays: if player 1 just died, player 2 plays next | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3461), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.18 | When the player dies, [the 2D view](#7-the-2d-view) is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3468), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.18.1 | when the player dies, the game zooms out to the zoom of [the 2D view](#7-the-2d-view), so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3496), [2](screenshots/2026-12-25_zoom_and_dev_mode/playing.png), [3](screenshots/2026-12-25_zoom_and_dev_mode/dying.png) |
+| R13.18.2 | When the player dies, the player loses a life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3470), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.18.3 | After the player has died, [the 'Start level' screen](#start-level-screen) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3471), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.18.4 | With two players, after a player has died, the other player plays: if player 1 just died, player 2 plays next | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3473), [2](screenshots/2026-12-23_release_0_19/dying.png) |
 
 ### 'Game Over' screen
 
@@ -690,11 +690,11 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.21 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3705) |
-| R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as [the 2D view](#7-the-2d-view) is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3757), [2](screenshots/2026-12-23_release_0_21/cleared.png) |
-| R13.21.2 | After the song, [the 'Start level' screen](#start-level-screen) is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3772) |
-| R13.21.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3678) |
-| R13.21.4 | The times shown when the level is cleared are readable: these are shown at the size of their font, and are not stretched | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3655), [2](screenshots/2026-12-25_release_0_30/level_cleared_times.png) |
+| R13.21 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3717) |
+| R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as [the 2D view](#7-the-2d-view) is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3769), [2](screenshots/2026-12-23_release_0_21/cleared.png) |
+| R13.21.2 | After the song, [the 'Start level' screen](#start-level-screen) is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3784) |
+| R13.21.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3690) |
+| R13.21.4 | The times shown when the level is cleared are readable: these are shown at the size of their font, and are not stretched | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3667), [2](screenshots/2026-12-25_release_0_30/level_cleared_times.png) |
 
 ### 'Game Won' screen
 
@@ -702,7 +702,7 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3818), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3830), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.22.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L128), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.22.2 | the 'Game Won' screen shows the map of Arde, as on [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L139), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.22.3 | the 'Game Won' screen displays the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L170), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
@@ -877,9 +877,9 @@ Developer mode is for the developers of the game, to test it.
 | R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L236) |
 | R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L267) |
 | R20.3 | F1 shows [the 2D view](#7-the-2d-view): pressing it shows the 2D view, pressing it again hides it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L301) |
-| R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3328) |
-| R20.5 | F4 skips to the next level directly, without delay: without [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3740) |
-| R20.6 | F5 gives the player an extra life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3719) |
+| R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3340) |
+| R20.5 | F4 skips to the next level directly, without delay: without [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3752) |
+| R20.6 | F5 gives the player an extra life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3731) |
 | R20.7 | F6 gives the player an extra flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L548) |
 | R20.8 | Developer mode can only be triggered by users that have a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L319) |
 | R20.9 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L358) |

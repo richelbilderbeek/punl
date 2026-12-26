@@ -2788,6 +2788,18 @@ mod tests {
             app.update();
         }
         assert!(x(&mut app) > stopped);
+        // Gamepad: Start does the same as Escape
+        let escape = |app: &App| {
+            app.world()
+                .resource::<ButtonInput<KeyCode>>()
+                .pressed(KeyCode::Escape)
+        };
+        press(&mut app, bevy::input::gamepad::GamepadButton::Start, true);
+        app.update();
+        assert!(escape(&app));
+        press(&mut app, bevy::input::gamepad::GamepadButton::Start, false);
+        app.update();
+        assert!(!escape(&app));
     }
 
     /// Tests R5.7: There is no key for running, i.e. the player character cannot run
