@@ -14,8 +14,57 @@ dashes of a lighter color move along their outline, clockwise when walking to th
 All enemies face to the left.
 """
 
+import colorsys
 import math
 import re
+
+
+def hsv(hue, saturation, value):
+    """A color such as '#c06020' from its hue (0 to 360), saturation and value (0 to 1)"""
+    red, green, blue = colorsys.hsv_to_rgb(hue / 360.0, saturation, value)
+    return "#" + "".join(f"{round(channel * 255):02x}" for channel in (red, green, blue))
+
+
+def bright(hue):
+    """The darker and lighter color of an outline that stands out:
+    the pieces of enemies, dangerous or harmless, and the nsana"""
+    return (hsv(hue, 0.9, 0.8), hsv(hue, 0.85, 1.0))
+
+
+def dim(hue):
+    """The darker and lighter color of the less bright outline of a neutral mob"""
+    return (hsv(hue, 0.8, 0.42), hsv(hue, 0.7, 0.62))
+
+
+# The hues of the outlines, chosen to be as distinguishable as possible in the Ardean View.
+# Dangerous pieces of enemies are magenta, red or orange, harmless pieces green or cyan
+HUES = {
+    # Dangerous: each kind of enemy has its own color of danger
+    "walker_danger": 0,
+    "floater_danger": 290,
+    "bouncer_danger": 325,
+    "plant": 345,
+    "bes_sallur": 15,
+    "mil_dwili": 320,
+    "tahti_neml": 42,
+    "spike": 0,
+    # Harmless: each kind of enemy has its own color of harmless
+    "walker_harmless": 120,
+    "floater_harmless": 100,
+    "bouncer_harmless": 135,
+    # The nsana are bright blue
+    "nsana": 225,
+    # Neutral mobs, less bright, spread over the rainbow
+    "ra_nifid": 20,
+    "bar_prala": 60,
+    "jirri_basla": 100,
+    "hadmsh_hab": 140,
+    "ilma_kabosh": 180,
+    "balat_srar": 220,
+    "kobor_hoot": 260,
+    "ara_hoot": 300,
+    "zar_hyet": 340,
+}
 
 # The number of straight lines that a curve is drawn with
 CURVE_LINES = 4
@@ -27,12 +76,12 @@ TRACK_DASH = 6
 OUTLINES = {
     # A balat_srar: a long leaf, as in the book, lying down on the bottom of the water,
     # with a curl at its end
-    "balat_srar": ("#107070", "#30b0b0", 32, 16,
+    "balat_srar": (*dim(HUES["balat_srar"]), 32, 16,
         "M1 7 C7 4 15 4 22 7 Q25 8 27 6 Q28 3.5 30 4 Q31.5 5.5 30.5 8 Q29 11 25 10.5 C20 13 10 15 1 7 Z",
         False),
     # The plant_enemy: a cactus of one block wide and two blocks high, on a short stem,
     # that is mostly spiky
-    "plant_enemy": ("#a02040", "#d04060", 16, 32,
+    "plant_enemy": (*bright(HUES["plant"]), 16, 32,
         "M6.5 31 L6.5 25 L1.5 22.5 L5 20 L1.5 16.5 L4.5 14 L1.5 10.5 L4.5 8.5 L2.5 3 "
         "L6.5 5.5 L8 1 L9.5 5.5 L13.5 3 L11.5 8.5 L14.5 10.5 L11.5 13 L14.5 16.5 "
         "L11.5 18.5 L14.5 23 L9.5 25 L9.5 31 Z",
@@ -64,7 +113,7 @@ OUTLINES.update({
     # The tile that marks where the player starts
     "player_start": ("#c020c0", "#ff40ff", 16, 16, PLAYER_START_OUTLINE, False),
     # An nsana: a neutral mob, with the outline of the player, in blues
-    "nsana": ("#1840d0", "#4080ff", 16, 32, PLAYER_OUTLINE, True),
+    "nsana": (*bright(HUES["nsana"]), 16, 32, PLAYER_OUTLINE, True),
     # A cross: a vertical and a horizontal bar that cross in the middle
     "cross": ("#d02020", "#ff3030", 16, 16,
         "M6.5 1 L9.5 1 L10 1.5 L10 6 L14.5 6 L15 6.5 L15 9.5 L14.5 10 L10 10 L10 14.5 L9.5 15 L6.5 15 "
@@ -76,10 +125,10 @@ OUTLINES.update({
         "Q5 15 5 14 Z",
         False),
     # A spike, that extrudes from a compartment of an enemy, pointing up, down, left or right
-    "spike_up": ("#c01010", "#ff5050", 16, 16, "M3 15 L8 1 L13 15 Z", False),
-    "spike_down": ("#c01010", "#ff5050", 16, 16, "M3 1 L13 1 L8 15 Z", False),
-    "spike_left": ("#c01010", "#ff5050", 16, 16, "M15 3 L15 13 L1 8 Z", False),
-    "spike_right": ("#c01010", "#ff5050", 16, 16, "M1 3 L15 8 L1 13 Z", False),
+    "spike_up": (*bright(HUES["spike"]), 16, 16, "M3 15 L8 1 L13 15 Z", False),
+    "spike_down": (*bright(HUES["spike"]), 16, 16, "M3 1 L13 1 L8 15 Z", False),
+    "spike_left": (*bright(HUES["spike"]), 16, 16, "M15 3 L15 13 L1 8 Z", False),
+    "spike_right": (*bright(HUES["spike"]), 16, 16, "M1 3 L15 8 L1 13 Z", False),
     "extra_life": ("#20a020", "#60e060", 16, 16,
         "M8 4 Q10 0.5 13 1.5 Q16 3 14.5 7 L8 14.5 L1.5 7 Q0 3 3 1.5 Q6 0.5 8 4 Z",
         False),
@@ -105,49 +154,49 @@ OUTLINES.update({
 OUTLINES.update({
     # Jirri basla: the most common plant, with two long leaves flat on the ground
     # and a bulb in the middle
-    "jirri_basla": ("#2a7a20", "#60c040", 48, 16,
+    "jirri_basla": (*dim(HUES["jirri_basla"]), 48, 16,
         "M1 15 Q12 12.5 20 13 Q20 9 24 6 Q28 9 28 13 Q36 12.5 47 15 Z", False),
     # Ilma kabosh: a plant that floats on the sea, with roots that hang in the water
-    "ilma_kabosh": ("#1a7a5a", "#50c090", 32, 16,
+    "ilma_kabosh": (*dim(HUES["ilma_kabosh"]), 32, 16,
         "M1 4 Q16 1 31 4 L31 6 Q25 7 22 8 L21 15 L19 8 Q16 7 13 8 L12 14 L10 8 Q6 7 1 6 Z",
         False),
     # Mil dwili: a giant carnivorous plant that floats on the sea,
     # and traps fish between its two dangling arms
-    "mil_dwili": ("#5a1a6a", "#a050b0", 32, 48,
+    "mil_dwili": (*bright(HUES["mil_dwili"]), 32, 48,
         "M4 6 Q16 0 28 6 Q30 9 26 10 L25 40 Q24 46 18 45 L20 42 Q22 41 22 38 L22 12 L10 12 "
         "L10 38 Q10 41 12 42 L14 45 Q8 46 7 40 L6 10 Q2 9 4 6 Z", False),
     # A Mil Dwili with its arms extended, two blocks further down, to the bottom of its pit
-    "mil_dwili_striking": ("#5a1a6a", "#a050b0", 32, 80,
+    "mil_dwili_striking": (*bright(HUES["mil_dwili"]), 32, 80,
         "M4 6 Q16 0 28 6 Q30 9 26 10 L27 74 Q27 79 21 78 L22 74 Q23 73 22 70 L22 12 L10 12 "
         "L10 70 Q9 73 10 74 L11 78 Q5 79 5 74 L6 10 Q2 9 4 6 Z", False),
     # Kobor hoot: a fish of the sea
-    "kobor_hoot": ("#1a4aa0", "#5090e0", 32, 16,
+    "kobor_hoot": (*dim(HUES["kobor_hoot"]), 32, 16,
         "M1 8 Q8 2 18 4 Q24 5 26 7 L31 3 L30 8 L31 13 L26 9 Q24 11 18 12 Q8 14 1 8 Z", False),
     # Ara hoot: a smaller fish of the sea
-    "ara_hoot": ("#108090", "#40c0d0", 16, 16,
+    "ara_hoot": (*dim(HUES["ara_hoot"]), 16, 16,
         "M1 8 L6 4 Q10 3 12 6 L15 3 L15 13 L12 10 Q10 13 6 12 Z", False),
     # Tahti neml: a small creature that burrows through the soil
-    "tahti_neml": ("#6a4020", "#b08050", 16, 16,
+    "tahti_neml": (*bright(HUES["tahti_neml"]), 16, 16,
         "M1 9 Q3 6 6 6 Q11 4 14 8 Q15 11 12 12 L4 12 Q1 12 1 9 Z", False),
     # Ra nifid: an intelligent animal that walks on three limbs
-    "ra_nifid": ("#b05010", "#f09040", 16, 32,
+    "ra_nifid": (*dim(HUES["ra_nifid"]), 16, 32,
         "M6 1 Q8 0 10 1 Q11 3 10 5 L11 6 Q13 9 12 16 L14 31 L12 31 L10 20 L8 31 L6 31 L6 20 "
         "L4 31 L2 31 L4 16 Q3 9 5 6 L6 5 Q5 3 6 1 Z", False),
     # Bes sallur: a dangerous snake, that hides horizontally under the ground on Dahl Radam:
     # a head of one block, at its left, and a body of five blocks
-    "bes_sallur": ("#907010", "#e0c040", 96, 16,
+    "bes_sallur": (*bright(HUES["bes_sallur"]), 96, 16,
         "M1 8 Q2 2 8 2 Q14 2 16 6 Q24 3 32 6 Q40 9 48 6 Q56 3 64 6 Q72 9 80 6 Q88 3 95 8 "
         "Q88 11 80 10 Q72 13 64 10 Q56 7 48 10 Q40 13 32 10 Q24 7 16 10 Q14 14 8 14 Q2 14 1 8 Z",
         False),
     # Zar hyet: a tiny, thread-like creature
-    "zar_hyet": ("#808070", "#d0d0b0", 16, 16,
+    "zar_hyet": (*dim(HUES["zar_hyet"]), 16, 16,
         "M1 9 Q4 6 7 9 Q10 12 13 9 L15 9 L15 10.5 L13 10.5 Q10 13.5 7 10.5 Q4 7.5 1 10.5 Z",
         False),
     # Hadmsh hab: algae, with wavy fronds
-    "hadmsh_hab": ("#307a10", "#70c030", 16, 16,
+    "hadmsh_hab": (*dim(HUES["hadmsh_hab"]), 16, 16,
         "M2 15 Q1 10 4 7 Q2 4 5 1 Q7 4 6 7 L8 9 Q10 5 13 3 Q14 7 11 10 Q14 12 14 15 Z", False),
     # Bar prala: a plant shaped like a mushroom
-    "bar_prala": ("#8a6a3a", "#d0b080", 16, 16,
+    "bar_prala": (*dim(HUES["bar_prala"]), 16, 16,
         "M1 7 Q2 1 8 1 Q14 1 15 7 L10 7 L10 15 L6 15 L6 7 Z", False),
 })
 # The walker enemies: half a circle, with the flat side at its bottom, facing to the left.
@@ -161,9 +210,11 @@ WALKER_SPIKES = {
     "aggressive_walker": (True, True, True),
 }
 # The colors of a compartment without a spike (green) and with one (red): darker and lighter
-WALKER_GREEN = ("#108a10", "#30c030")
+WALKER_GREEN = bright(HUES["walker_harmless"])
 # All red parts are of the same red
-WALKER_RED = ("#d01818", "#d01818")
+# The steepest red of the outline of the players, of which the dashes stay the same red
+PLAYER_STEEPEST_RED = OUTLINES["player_1"][0]
+WALKER_RED = (bright(HUES["walker_danger"])[1], bright(HUES["walker_danger"])[1])
 # The middle of the flat side, and the radius of the half circle
 WALKER_CENTER = (8.0, 7.75)
 WALKER_RADIUS = 7.25
@@ -217,8 +268,12 @@ FLOATER_SPIKES = {
     "upwards_floater": (True, False, False, False),
     "aggressive_floater": (True, True, True, True),
 }
-# The colors of a compartment with a spike (magenta): darker and lighter
-FLOATER_MAGENTA = ("#a010a0", "#d030d0")
+# The colors of a compartment with a spike (magenta) and without (yellowish green): darker and lighter
+FLOATER_MAGENTA = bright(HUES["floater_danger"])
+FLOATER_GREEN = bright(HUES["floater_harmless"])
+# The colors of a compartment of a bouncing enemy with a spike (pink magenta) and without (spring green)
+BOUNCER_ORANGE = bright(HUES["bouncer_danger"])
+BOUNCER_CYAN = bright(HUES["bouncer_harmless"])
 FLOATING_CENTER = (8.0, 8.0)
 FLOATING_LINES = 6
 
@@ -235,19 +290,19 @@ def floating_outline():
 
 
 for floater, floater_spikes in FLOATER_SPIKES.items():
-    color = FLOATER_MAGENTA[0] if any(floater_spikes) else WALKER_GREEN[0]
+    color = FLOATER_MAGENTA[0] if any(floater_spikes) else FLOATER_GREEN[0]
     OUTLINES[floater] = (color, color, 16, 16, floating_outline(), False)
 
 
 def floating_colors(name, start, end):
     """The darker and lighter color of a line of the outline of a floating enemy:
-    magenta at a compartment with a spike, green elsewhere"""
+    magenta at a compartment with a spike, yellowish green elsewhere"""
     middle = ((start[0] + end[0]) / 2 - FLOATING_CENTER[0], FLOATING_CENTER[1] - (start[1] + end[1]) / 2)
     angle = math.degrees(math.atan2(middle[1], middle[0])) % 360
     top, front, bottom, back = FLOATER_SPIKES[name]
     # Counter-clockwise from the right: back, top, front, bottom
     spike = [back, top, front, bottom][int(((angle + 45) % 360) // 90)]
-    return FLOATER_MAGENTA if spike else WALKER_GREEN
+    return FLOATER_MAGENTA if spike else FLOATER_GREEN
 
 
 # The bouncing enemies: half an ellipse, with the flat side at its bottom, facing to the left,
@@ -276,13 +331,13 @@ def bouncer_outline():
 
 
 for bouncer, bouncer_spikes in BOUNCER_SPIKES.items():
-    color = FLOATER_MAGENTA[0] if any(bouncer_spikes) else WALKER_GREEN[0]
+    color = BOUNCER_ORANGE[0] if any(bouncer_spikes) else BOUNCER_CYAN[0]
     OUTLINES[bouncer] = (color, color, 16, 16, bouncer_outline(), False)
 
 
 def bouncer_colors(name, start, end):
     """The darker and lighter color of a line of the outline of a bouncing enemy:
-    magenta at a compartment with a spike, green elsewhere"""
+    pink magenta at a compartment with a spike, spring green elsewhere"""
     top, front, bottom, back = BOUNCER_SPIKES[name]
     if abs(start[1] - BOUNCER_CENTER[1]) < 0.01 and abs(end[1] - BOUNCER_CENTER[1]) < 0.01:
         spike = bottom
@@ -290,7 +345,7 @@ def bouncer_colors(name, start, end):
         middle = ((start[0] + end[0]) / 2 - BOUNCER_CENTER[0], BOUNCER_CENTER[1] - (start[1] + end[1]) / 2)
         angle = math.degrees(math.atan2(middle[1], middle[0]))
         spike = front if angle > 120 else top if angle > 60 else back
-    return FLOATER_MAGENTA if spike else WALKER_GREEN
+    return BOUNCER_ORANGE if spike else BOUNCER_CYAN
 
 
 # What is drawn only as a tile, not as a sprite of its own
@@ -389,8 +444,8 @@ def track(name):
     distance = 0.0
     for start, end in zip(corners, corners[1:] + corners[:1]):
         color = line_color(name, start, end)
-        # The red of a walker enemy stays the same red
-        dash_color = color if color == WALKER_RED[0] else mix(color, "#ffffff", 0.45)
+        # The red of a walker enemy, and the steepest red of the players, stay the same red
+        dash_color = color if color in (WALKER_RED[0], PLAYER_STEEPEST_RED) else mix(color, "#ffffff", 0.45)
         paths.append(
             f'<path class="track" stroke="{dash_color}" stroke-dasharray="{TRACK_DASH} {TRACK_DASH}" '
             f'stroke-dashoffset="{number(distance % (2 * TRACK_DASH))}" '

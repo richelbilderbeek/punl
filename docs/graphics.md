@@ -16,6 +16,13 @@ The tiles are all in one file, [`assets/levels/tileset.svg`](https://github.com/
 which is used by the levels, see [levels](levels.md).
 For this page, each tile is put in a file of its own.
 
+The colors of the outlines are chosen to be as distinguishable as possible in the Ardean View,
+using the full color of the rainbow, see [R8.7](requirements.md#8-sprites):
+the dangerous pieces of enemies are bright magenta, red or orange,
+the harmless pieces of enemies bright green or cyan,
+the neutral mobs less bright, each in its own color,
+and the nsana bright blue.
+
 The Ardean View only sees the outline of a sprite.
 The 2D view can look inside: each sprite that the Ardean View sees has a version for the 2D view,
 in [`assets/sprites_2d`](https://github.com/richelbilderbeek/punl/tree/main/assets/sprites_2d),

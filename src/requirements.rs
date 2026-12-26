@@ -415,7 +415,7 @@ mod tests {
         }
     }
 
-    /// Tests R8.11: Nsana sprite outlines are brightly colored blue
+    /// Tests R8.11: The sprite outlines of nsana are brightly colored blue
     #[test]
     fn nsana_are_bright_blue() {
         for color in outline_colors("nsana") {
