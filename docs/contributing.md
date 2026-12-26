@@ -25,6 +25,10 @@ Here are some ways to improve it:
 
 - Help by playing the game,
   see [How to help as a beta tester](help_as_beta_tester.md)
+- Help by playtesting: we are looking for new players!
+  Play the game for the first time and tell us where you got stuck or died,
+  so that the difficulty curve can be tuned.
+  See [How to help as a beta tester](help_as_beta_tester.md)
 - Help by writing code,
   see [How to help as a developer](help_as_developer.md)
 - Help by improving artwork,
