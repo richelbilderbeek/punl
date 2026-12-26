@@ -490,6 +490,18 @@ mod tests {
         }
     }
 
+    /// Tests R22.8.2.2: The 'Life on Arde' section of the 'Arde' page mentions that the game does
+    /// not show the true colors of life on Arde: the colors are changed to fit the human spectrum,
+    /// and we will never know how Ardeans perceive their environment
+    #[test]
+    fn the_arde_page_mentions_that_the_colors_are_changed() {
+        let page = read("docs/arde.md");
+        let section = page.split("## Life on Arde").nth(1).unwrap();
+        assert!(section.contains("does not show the true colors of life on Arde"));
+        assert!(section.contains("human spectrum"));
+        assert!(section.contains("how Ardeans perceive their environment"));
+    }
+
     /// Tests R22.29: The 'Contributing' page asks for playtesters: new players, of whom we watch
     /// where they get stuck or die, to tune the difficulty
     #[test]

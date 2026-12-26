@@ -92,6 +92,10 @@ in two dimensions there is little room for life.
 Like Earth's insects, most animals have their skeleton on the outside,
 and there are no veins or arteries.
 
+The game does not show the true colors of life on Arde.
+Instead, the colors are changed to fit the human spectrum:
+we will never know how Ardeans perceive their environment.
+
 Some of the plants and animals of Arde, as drawn in the game.
 The Jirri Basla, the Balat Srar, the Bes Sallur, the Bar Prala, the Mil Dwili, the Tahti Neml and the Zar Hyet are in the game,
 and the animals and plants of the sea are in the opening sequence.
