@@ -503,7 +503,7 @@ mod tests {
         assert!(read("scripts/create_ardean_font.py").contains("ArdeanFontSolid.ttf"));
     }
 
-    /// Tests R22.6: Visitors are counted in a non-intrusive way, using a so-called GoatCounter, at
+    /// Tests R22.6: Visitors are counted in a non-intrusive way, using a so-called `GoatCounter`, at
     /// <https://richelbilderbeek.goatcounter.com>, on every page of the website
     /// Tests R22.6.1: Visitors of the page of the online game are counted too, so that the number
     /// of times the game is played online is counted

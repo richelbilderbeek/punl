@@ -68,7 +68,7 @@ General requirements for the game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L312) |
+| R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L322) |
 | R4.2 | The game has three types of game: 'Tutorial', '1 player' and '2 players' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1316) |
 | R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3403) |
 | R4.4 | The game supports multiple languages: English, which is the default, and Swedish | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L175) |
@@ -286,15 +286,15 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R11.5 | In Beginner mode, a player starts with 3 flashbangs. In Expert mode, the player has no flashbangs and cannot pick up flashbangs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L320) |
-| R11.6 | A crate with a flashbang creates a flashbang. A player in Beginner mode that touches a flashbang gets one more flashbang. Each level has 2 crates with a flashbang, of the second kind, in its ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L353) |
+| R11.5 | In Beginner mode, a player starts with 3 flashbangs. In Expert mode, the player has no flashbangs and cannot pick up flashbangs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L330) |
+| R11.6 | A crate with a flashbang creates a flashbang. A player in Beginner mode that touches a flashbang gets one more flashbang. Each level has 2 crates with a flashbang, of the second kind, in its ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L363) |
 | R11.6.1 | In Expert mode, crates with a flashbang are not opened | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2448) |
-| R11.7 | A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L403) |
-| R11.7.1 | when a flashbang is triggered, a sound is played and the screen flashes white, after which [the 2D view](#7-the-2d-view) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L474), [2](screenshots/2026-12-23_release_0_21/flashbang.png) |
-| R11.7.2 | a flashbang can also be triggered in [the 'About' screen](#about-screen), as in [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L507) |
-| R11.7.3 | When a flashbang is triggered, [the 2D view](#7-the-2d-view) is shown for 5 seconds, after which it fades out gradually, in 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L405) |
-| R11.7.4 | In the game, triggering a flashbang uses it up | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L407) |
-| R11.7.5 | A player without flashbangs cannot trigger a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L408) |
+| R11.7 | A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L413) |
+| R11.7.1 | when a flashbang is triggered, a sound is played and the screen flashes white, after which [the 2D view](#7-the-2d-view) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L484), [2](screenshots/2026-12-23_release_0_21/flashbang.png) |
+| R11.7.2 | a flashbang can also be triggered in [the 'About' screen](#about-screen), as in [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L517) |
+| R11.7.3 | When a flashbang is triggered, [the 2D view](#7-the-2d-view) is shown for 5 seconds, after which it fades out gradually, in 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L415) |
+| R11.7.4 | In the game, triggering a flashbang uses it up | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L417) |
+| R11.7.5 | A player without flashbangs cannot trigger a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L418) |
 
 ## 12. Enemies
 
@@ -570,8 +570,8 @@ The rules for all screens, then the rules for each screen.
 | R13.1.1 | All menu screens show an Ardean View at the same size as in the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L33) |
 | R13.1.2 | In each menu screen, the menu items fit within the circle of the Ardean View | To do | [1](https://github.com/richelbilderbeek/punl/issues/73) |
 | R13.1.3 | In each menu screen, [the Ardean View](#6-ardean-view) works the same as in the game, except that in a menu screen, the character is invisible and flies | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L34) |
-| R13.1.4 | In each menu screen, the player can use a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L506) |
-| R13.1.5 | In each menu screen, the player has an infinite amount of flashbangs | To do | [1](https://github.com/richelbilderbeek/punl/issues/73) |
+| R13.1.4 | In each menu screen, the player can use a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L516) |
+| R13.1.5 | In each menu screen, the player has an infinite amount of flashbangs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L531) |
 | R13.1.6 | Each menu screen has its own level, that matches its size, with multiple enemies and friendly mobs that move, so that the Ardean View changes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L58) |
 | R13.1.7 | Each menu screen, as in the game, has [the 2D view](#7-the-2d-view) only shown in [developer mode](#20-developer-mode) or when the player uses a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L115) |
 | R13.1.8 | The menu screens have no enemies outside their level: the Ardean View shows the enemies of the level only | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L134) |
@@ -876,7 +876,7 @@ Developer mode is for the developers of the game, to test it.
 | R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3103) |
 | R20.5 | F4 skips to the next level directly, without delay: without [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3515) |
 | R20.6 | F5 gives the player an extra life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3494) |
-| R20.7 | F6 gives the player an extra flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L538) |
+| R20.7 | F6 gives the player an extra flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L548) |
 | R20.8 | Developer mode can only be triggered by users that have a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L319) |
 | R20.9 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L358) |
 

@@ -112,10 +112,18 @@ fn hold_space_for_flashbang(
     keys: Res<ButtonInput<KeyCode>>,
     bindings: Option<Res<crate::controls::KeyBindings>>,
     mode: Res<GameMode>,
+    state: Option<Res<State<AppState>>>,
     mut players: ResMut<Players>,
     mut hold: ResMut<FlashbangHold>,
     mut flashbang_time: ResMut<FlashbangTime>,
 ) {
+    // In a menu screen, the player has an infinite amount of flashbangs
+    let in_a_menu = state.is_some_and(|state| {
+        matches!(
+            state.get(),
+            AppState::Menu | AppState::About | AppState::Options
+        )
+    });
     let action = bindings.map_or(KeyCode::Space, |bindings| {
         bindings.key(crate::controls::Action::Act)
     });
@@ -127,9 +135,11 @@ fn hold_space_for_flashbang(
     hold.seconds += time.delta_secs();
     if hold.seconds >= FLASHBANG_HOLD_SECONDS && !hold.triggered {
         hold.triggered = true;
-        if flashbangs(&players, *mode) > 0 {
+        if in_a_menu || flashbangs(&players, *mode) > 0 {
             let current = players.current;
-            players.flashbangs[current] -= 1;
+            if !in_a_menu {
+                players.flashbangs[current] -= 1;
+            }
             flashbang_time.0 = FLASHBANG_SECONDS;
             bang(&mut commands, asset_server.as_deref());
         }
