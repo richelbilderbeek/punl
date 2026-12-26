@@ -23,6 +23,12 @@ the harmless pieces of enemies bright green or cyan,
 the neutral mobs less bright, each in its own color,
 and the nsana bright blue.
 
+For colour-blind players, every sprite has a colour-blind version, in
+[`assets/sprites_colour_blind`](https://github.com/richelbilderbeek/punl/tree/main/assets/sprites_colour_blind)
+and [`assets/sprites_2d_colour_blind`](https://github.com/richelbilderbeek/punl/tree/main/assets/sprites_2d_colour_blind),
+made by the script [`scripts/create_colour_blind_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_colour_blind_sprites.py),
+see [R28.1](requirements.md#28-colour-blind-support).
+
 The Ardean View only sees the outline of a sprite.
 The 2D view can look inside: each sprite that the Ardean View sees has a version for the 2D view,
 in [`assets/sprites_2d`](https://github.com/richelbilderbeek/punl/tree/main/assets/sprites_2d),

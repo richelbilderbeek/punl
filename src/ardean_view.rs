@@ -436,21 +436,6 @@ pub fn view_colors(
         .collect()
 }
 
-/// The colors of the segments of the Ardean View, as `view_colors_in_light`,
-/// with the colour-blind colours or the regular ones
-#[must_use]
-pub fn view_colors_with(
-    level: &Level,
-    things: &[(Vec2, Thing)],
-    casters: &[crate::light::Caster],
-    origin: Vec2,
-    max_distance: f32,
-    sun_angle: f32,
-    _colour_blind: bool,
-) -> Vec<Color> {
-    view_colors_in_light(level, things, casters, origin, max_distance, sun_angle)
-}
-
 /// The colors of the segments of the Ardean View, counter-clockwise, starting at the right,
 /// in the light of the sun: what is in shadow is less bright.
 /// The casters are what casts a shadow, apart from the blocks
@@ -463,12 +448,40 @@ pub fn view_colors_in_light(
     max_distance: f32,
     sun_angle: f32,
 ) -> Vec<Color> {
+    view_colors_with(
+        level,
+        things,
+        casters,
+        origin,
+        max_distance,
+        sun_angle,
+        false,
+    )
+}
+
+/// The colors of the segments of the Ardean View, as `view_colors_in_light`,
+/// with the colour-blind colours or the regular ones
+#[must_use]
+pub fn view_colors_with(
+    level: &Level,
+    things: &[(Vec2, Thing)],
+    casters: &[crate::light::Caster],
+    origin: Vec2,
+    max_distance: f32,
+    sun_angle: f32,
+    colour_blind: bool,
+) -> Vec<Color> {
     (0..SEGMENTS)
         .map(|segment| {
             let angle = (segment as f32 + 0.5) / SEGMENTS as f32 * std::f32::consts::TAU;
             let direction = Vec2::from_angle(angle);
             match first_seen(level, things, origin, direction, max_distance) {
                 Some((distance, Some(color))) => {
+                    let color = if colour_blind {
+                        crate::colour_blind::colour_blind(color)
+                    } else {
+                        color
+                    };
                     // Just in front of what is seen, so that the line to the sun starts outside it
                     let point = origin + direction * (distance - 0.25);
                     if crate::light::is_in_shadow(level, casters, point, sun_angle) {
@@ -608,6 +621,7 @@ fn update_ardean_view(
     nsana: Query<&Body, (With<crate::nsana::Nsana>, Without<Player>)>,
     mobs: Query<(&Body, &crate::mobs::Mob), Without<Player>>,
     bodies: Query<&Body>,
+    colour_blind: Option<Res<crate::colour_blind::ColourBlind>>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -663,13 +677,16 @@ fn update_ardean_view(
                 .iter()
                 .map(|body| (body.position, body.size / 2.0))
                 .collect();
-            let mut colors = view_colors_in_light(
+            let mut colors = view_colors_with(
                 &level.0,
                 &things,
                 &casters,
                 player.position,
                 SIGHT_DISTANCE,
                 sun,
+                colour_blind
+                    .as_ref()
+                    .is_some_and(|colour_blind| colour_blind.0),
             );
             add_the_sun(&mut colors, sun);
             for (mesh, mut transform) in &mut views {

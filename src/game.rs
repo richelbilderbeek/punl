@@ -351,7 +351,7 @@ pub fn has_a_2d_view_version(path: &str) -> bool {
 
 /// The 2D view shows the versions of the sprites for the 2D view, which also show their insides.
 /// The Ardean View only uses the outlines, see `crate::ardean_view`
-fn use_2d_view_sprites(
+pub fn use_2d_view_sprites(
     asset_server: Res<AssetServer>,
     mut sprites: Query<&mut Sprite, (Changed<Sprite>, Without<crate::opening::Balloon>)>,
 ) {

@@ -169,6 +169,28 @@ pub struct LanguageLine;
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct LanguageText;
 
+/// The line on the 'Options' screen to choose the colours: regular or colour-blind
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct ColoursLine;
+
+/// The text on the line on the 'Options' screen to choose the colours
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct ColoursText;
+
+/// The text of the line on the 'Options' screen to choose the colours
+#[must_use]
+pub fn colours_text(language: crate::locale::Language, colour_blind: bool) -> String {
+    let colours = crate::locale::tr(
+        language,
+        if colour_blind {
+            "options-colours-colour-blind"
+        } else {
+            "options-colours-regular"
+        },
+    );
+    crate::locale::text(language, "options-colours", &[("colours", &colours)])
+}
+
 /// A line on the 'Options' screen, for an action
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct ActionLine(pub Action);
@@ -184,8 +206,20 @@ pub fn language_text(language: crate::locale::Language) -> String {
 }
 
 /// The number of lines that can be selected on the 'Options' screen:
-/// one for each action, and one for the language
-const LINE_COUNT: usize = Action::ALL.len() + 1;
+/// one for each action, one for the language and one for the colours
+const LINE_COUNT: usize = Action::ALL.len() + 2;
+
+/// The index of the line on the 'Options' screen to choose the language
+const LANGUAGE_LINE: usize = Action::ALL.len();
+
+/// The index of the line on the 'Options' screen to choose the colours
+const COLOURS_LINE: usize = Action::ALL.len() + 1;
+
+/// The height of a line on the 'Options' screen, in pixels
+const OPTIONS_LINE_HEIGHT: f32 = 42.0;
+
+/// The font size of a line on the 'Options' screen
+const OPTIONS_FONT_SIZE: f32 = 28.0;
 
 pub struct ControlsPlugin;
 
@@ -246,7 +280,7 @@ fn action_line(
         images,
         vec![action_parts(bindings, action, waiting, language)],
         &text,
-        32.0,
+        OPTIONS_FONT_SIZE,
     )
 }
 
@@ -255,9 +289,15 @@ fn spawn_controls(
     mut images: ResMut<Assets<Image>>,
     bindings: Res<KeyBindings>,
     language: Res<crate::locale::Language>,
+    colour_blind: Res<crate::colour_blind::ColourBlind>,
 ) {
     commands.insert_resource(ControlsScreen::default());
-    let language_line = outlined_text(&mut images, &language_text(*language), 32.0);
+    let language_line = outlined_text(&mut images, &language_text(*language), OPTIONS_FONT_SIZE);
+    let colours_line = outlined_text(
+        &mut images,
+        &colours_text(*language, colour_blind.0),
+        OPTIONS_FONT_SIZE,
+    );
     let title = (
         OptionsTitle,
         outlined_text(
@@ -294,7 +334,7 @@ fn spawn_controls(
                         ActionLine(action),
                         Node {
                             width: px(480),
-                            height: px(48),
+                            height: px(OPTIONS_LINE_HEIGHT),
                             border: UiRect::all(px(3)),
                             justify_content: JustifyContent::Center,
                             align_items: AlignItems::Center,
@@ -311,7 +351,7 @@ fn spawn_controls(
                     LanguageLine,
                     Node {
                         width: px(480),
-                        height: px(48),
+                        height: px(OPTIONS_LINE_HEIGHT),
                         border: UiRect::all(px(3)),
                         justify_content: JustifyContent::Center,
                         align_items: AlignItems::Center,
@@ -321,6 +361,22 @@ fn spawn_controls(
                 ))
                 .with_children(|button| {
                     button.spawn((LanguageText, language_line));
+                });
+            parent
+                .spawn((
+                    ColoursLine,
+                    Node {
+                        width: px(480),
+                        height: px(OPTIONS_LINE_HEIGHT),
+                        border: UiRect::all(px(3)),
+                        justify_content: JustifyContent::Center,
+                        align_items: AlignItems::Center,
+                        ..default()
+                    },
+                    BorderColor::all(NORMAL_COLOR),
+                ))
+                .with_children(|button| {
+                    button.spawn((ColoursText, colours_line));
                 });
             parent.spawn(hint);
         });
@@ -332,6 +388,7 @@ fn controls_keyboard(
     mut controls: ResMut<ControlsScreen>,
     mut bindings: ResMut<KeyBindings>,
     mut language: ResMut<crate::locale::Language>,
+    mut colour_blind: ResMut<crate::colour_blind::ColourBlind>,
     mut next_state: ResMut<NextState<AppState>>,
 ) {
     if controls.waiting_for_key {
@@ -352,8 +409,10 @@ fn controls_keyboard(
         controls.selected = (controls.selected + count - 1) % count;
     }
     if keys.just_pressed(KeyCode::Enter) {
-        if controls.selected == Action::ALL.len() {
+        if controls.selected == LANGUAGE_LINE {
             *language = language.next();
+        } else if controls.selected == COLOURS_LINE {
+            colour_blind.0 = !colour_blind.0;
         } else {
             controls.waiting_for_key = true;
         }
@@ -374,8 +433,34 @@ fn show_controls(
     language: Res<crate::locale::Language>,
     mut language_lines: Query<&mut BorderColor, (With<LanguageLine>, Without<ActionLine>)>,
     language_texts: Query<(Entity, &crate::svg::OutlinedText), With<LanguageText>>,
+    colour_blind: Res<crate::colour_blind::ColourBlind>,
+    mut colours_lines: Query<
+        &mut BorderColor,
+        (
+            With<ColoursLine>,
+            Without<ActionLine>,
+            Without<LanguageLine>,
+        ),
+    >,
+    colours_texts: Query<(Entity, &crate::svg::OutlinedText), With<ColoursText>>,
 ) {
-    let selected = controls.selected == Action::ALL.len();
+    let colours_selected = controls.selected == COLOURS_LINE;
+    for mut border in &mut colours_lines {
+        *border = BorderColor::all(if colours_selected {
+            SELECTED_COLOR
+        } else {
+            NORMAL_COLOR
+        });
+    }
+    let text = colours_text(*language, colour_blind.0);
+    for (entity, shown) in &colours_texts {
+        if shown.0 != text {
+            commands
+                .entity(entity)
+                .insert(outlined_text(&mut images, &text, OPTIONS_FONT_SIZE));
+        }
+    }
+    let selected = controls.selected == LANGUAGE_LINE;
     for mut border in &mut language_lines {
         *border = BorderColor::all(if selected {
             SELECTED_COLOR
@@ -388,7 +473,7 @@ fn show_controls(
         if shown.0 != text {
             commands
                 .entity(entity)
-                .insert(outlined_text(&mut images, &text, 32.0));
+                .insert(outlined_text(&mut images, &text, OPTIONS_FONT_SIZE));
         }
     }
     for (line, mut border, children) in &mut lines {
@@ -552,7 +637,8 @@ mod tests {
             language_text(&mut app),
             vec!["Language: English".to_string()]
         );
-        // The language is the line below the actions
+        // The language is the line below the actions, above the colours
+        press(&mut app, KeyCode::ArrowUp);
         press(&mut app, KeyCode::ArrowUp);
         press(&mut app, KeyCode::Enter);
         app.update();

@@ -219,3 +219,7 @@ This is also done by the CI scripts, so that no file is stored twice.
 The animations are made from the sprites by the script
 [`scripts/create_animations.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_animations.py).
 Run it again after changing a sprite with a moving outline.
+
+The colour-blind versions of the sprites are made by the script
+[`scripts/create_colour_blind_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_colour_blind_sprites.py).
+Run it again after changing a sprite.

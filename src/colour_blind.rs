@@ -18,14 +18,34 @@ pub struct ColourBlind(pub bool);
 /// The hue of a colour, from 0 to 360 degrees, remapped to the colour-blind spectrum
 #[must_use]
 pub fn colour_blind_hue(hue: f32) -> f32 {
-    hue
+    let hue = hue.rem_euclid(360.0);
+    if hue >= 280.0 {
+        // Magenta and red: vermilion
+        20.0 + (hue - 280.0) / 80.0 * 10.0
+    } else if hue < 60.0 {
+        // Red, orange and yellow: orange to a yellowish orange
+        30.0 + hue / 60.0 * 20.0
+    } else if hue < 200.0 {
+        // Green and cyan: cyan
+        170.0 + (hue - 60.0) / 140.0 * 25.0
+    } else {
+        // Blue and purple: blue
+        210.0 + (hue - 200.0) / 80.0 * 40.0
+    }
 }
 
 /// A colour, remapped to the colour-blind spectrum: its hue changes,
 /// its saturation and brightness stay the same
 #[must_use]
 pub fn colour_blind(color: Color) -> Color {
-    color
+    let hsva = Hsva::from(color);
+    if hsva.saturation == 0.0 {
+        return color;
+    }
+    Color::from(Hsva {
+        hue: colour_blind_hue(hsva.hue),
+        ..hsva
+    })
 }
 
 /// The folder of the colour-blind version of a folder of sprites
@@ -39,7 +59,42 @@ pub struct ColourBlindPlugin;
 
 impl Plugin for ColourBlindPlugin {
     fn build(&self, app: &mut App) {
-        app.init_resource::<ColourBlind>();
+        app.init_resource::<ColourBlind>().add_systems(
+            PostUpdate,
+            use_colour_blind_sprites.after(crate::game::use_2d_view_sprites),
+        );
+    }
+}
+
+/// The path of a sprite, in the colour-blind folder or in the regular one
+#[must_use]
+pub fn sprite_path(path: &str, colour_blind: bool) -> String {
+    let regular = path.replacen("_colour_blind/", "/", 1);
+    if !colour_blind {
+        return regular;
+    }
+    for folder in ["sprites_2d", "sprites"] {
+        if let Some(name) = regular.strip_prefix(&format!("{folder}/")) {
+            return format!("{}/{name}", colour_blind_folder(folder));
+        }
+    }
+    regular
+}
+
+/// The sprites in the world use the colour-blind colours, or the regular ones
+fn use_colour_blind_sprites(
+    asset_server: Res<AssetServer>,
+    colour_blind: Res<ColourBlind>,
+    mut sprites: Query<&mut Sprite, Changed<Sprite>>,
+) {
+    for mut sprite in &mut sprites {
+        let Some(path) = sprite.image.path().map(ToString::to_string) else {
+            continue;
+        };
+        let wanted = sprite_path(&path, colour_blind.0);
+        if wanted != path {
+            sprite.image = asset_server.load(wanted);
+        }
     }
 }
 
@@ -107,7 +162,7 @@ mod tests {
         assert!(texts(&mut app).contains(&"Colours: Regular".to_string()));
         assert_eq!(*app.world().resource::<ColourBlind>(), ColourBlind(false));
         // The line of the colours is the last line
-        for _ in 0..crate::controls::Action::ALL.len() + 1 {
+        for _ in 0..=crate::controls::Action::ALL.len() {
             press(&mut app, KeyCode::ArrowDown);
         }
         press(&mut app, KeyCode::Enter);
@@ -165,6 +220,23 @@ mod tests {
         );
     }
 
+    #[test]
+    fn sprite_paths_go_to_and_from_the_colour_blind_folders() {
+        assert_eq!(
+            sprite_path("sprites/arde.svg", true),
+            "sprites_colour_blind/arde.svg"
+        );
+        assert_eq!(
+            sprite_path("sprites_2d/nsana.svg", true),
+            "sprites_2d_colour_blind/nsana.svg"
+        );
+        assert_eq!(
+            sprite_path("sprites_2d_colour_blind/nsana.svg", false),
+            "sprites_2d/nsana.svg"
+        );
+        assert_eq!(sprite_path("sounds/beep.ogg", true), "sounds/beep.ogg");
+    }
+
     /// Tests R28.3: Sprites are provided for both visual spectra
     #[test]
     fn sprites_are_provided_for_both_spectra() {
@@ -172,7 +244,11 @@ mod tests {
             let regular: Vec<String> = std::fs::read_dir(format!("assets/{folder}"))
                 .unwrap()
                 .map(|entry| entry.unwrap().file_name().to_string_lossy().to_string())
-                .filter(|name| name.ends_with(".svg"))
+                .filter(|name| {
+                    std::path::Path::new(name)
+                        .extension()
+                        .is_some_and(|extension| extension == "svg")
+                })
                 .collect();
             assert!(!regular.is_empty());
             for name in regular {
