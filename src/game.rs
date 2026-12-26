@@ -2802,6 +2802,39 @@ mod tests {
         assert!(!escape(&app));
     }
 
+    /// Tests R15.15: Progress cannot be saved. Instead, the levels together ensure that the game
+    /// can comfortably be completed in a short amount of time, at a reasonable difficulty
+    #[test]
+    fn progress_cannot_be_saved() {
+        // A new game always starts at level 1, also after having played a later level
+        let mut app = test_app();
+        app.insert_resource(LevelNumber(5));
+        go_to(&mut app, AppState::About);
+        go_to(&mut app, AppState::Menu);
+        app.update();
+        assert_eq!(app.world().resource::<LevelNumber>().0, 1);
+        // Nothing is stored between runs of the game: no files, no browser storage.
+        // Only a level map can be saved, which is for making levels, not for progress
+        for entry in std::fs::read_dir("src").unwrap() {
+            let path = entry.unwrap().path();
+            if path.ends_with("level.rs") {
+                continue;
+            }
+            let code = std::fs::read_to_string(&path).unwrap();
+            let code = code.split("#[cfg(test)]").next().unwrap();
+            for word in [
+                "std::fs::write",
+                "File::create",
+                "local_storage",
+                "localStorage",
+            ] {
+                assert!(!code.contains(word), "{}: {word}", path.display());
+            }
+        }
+        // There are 9 levels, which can be played through in a short amount of time
+        assert_eq!(crate::level::LEVEL_COUNT, 9);
+    }
+
     /// Tests R5.7: There is no key for running, i.e. the player character cannot run
     #[test]
     fn the_player_cannot_run() {
