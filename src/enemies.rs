@@ -982,10 +982,10 @@ mod tests {
         assert!(introduced_enemies(6).contains(&"mil_dwili"));
     }
 
-    /// Tests R12.21.3: The Mil Dwili must be visible by the player from land. This means that it
-    /// must be a bit higher than the water level. The player can bounce on the upper part of the Mil Dwili
+    /// Tests R12.21.3: The Mil Dwili must be visible by the player from land in the Ardean View.
+    /// This means that it must be a bit higher than the water level
     #[test]
-    fn the_player_bounces_on_a_mil_dwili_that_sticks_out_of_the_water() {
+    fn the_ardean_view_sees_a_mil_dwili_from_land() {
         let mut app = play_with_a_mil_dwili();
         let (_, body) = enemy(&mut app);
         // Its top sticks out of the water, which is at the top of the pit:
@@ -993,6 +993,30 @@ mod tests {
         let top = body.position.y + body.size.y / 2.0;
         let surface = 7.0 * TILE_SIZE;
         assert!(top > surface && top <= surface + TILE_SIZE, "{top}");
+        // A player on land, next to the pit, sees it
+        let level = app
+            .world()
+            .resource::<crate::game::CurrentLevel>()
+            .0
+            .clone();
+        let player = Vec2::new(18.5 * TILE_SIZE, surface + crate::game::PLAYER_SIZE.y / 2.0);
+        let thing = [(
+            body.position,
+            crate::ardean_view::Thing::Enemy(EnemyKind::MilDwili),
+        )];
+        let distance = crate::ardean_view::SIGHT_DISTANCE;
+        assert_ne!(
+            crate::ardean_view::view_colors(&level, &thing, player, distance),
+            crate::ardean_view::view_colors(&level, &[], player, distance)
+        );
+    }
+
+    /// Tests R12.21.4: The player can bounce on the upper part of the Mil Dwili
+    #[test]
+    fn the_player_bounces_on_a_mil_dwili_that_sticks_out_of_the_water() {
+        let mut app = play_with_a_mil_dwili();
+        let (_, body) = enemy(&mut app);
+        let top = body.position.y + body.size.y / 2.0;
         // The player that lands on it bounces up
         set_player(
             &mut app,
