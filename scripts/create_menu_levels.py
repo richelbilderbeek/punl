@@ -96,9 +96,8 @@ def opening():
     for column in [32, 84]:
         level.set(column, surface, MIL_DWILI)
     # Close to the start, a Mil Dwili and an Ilma Kabosh, so that the Ardean View shows these.
-    # The water hides a Mil Dwili that floats as usual, so this one sticks out one block.
-    # It is behind the character, who floats east, away from it
-    level.set(1, surface - 1, MIL_DWILI)
+    # The Mil Dwili is behind the character, who floats east, away from it
+    level.set(1, surface, MIL_DWILI)
     for column in [9, 20, 46, 60, 76, 100]:
         level.set(column, surface - 1, ILMA_KABOSH)
     # Only 1 block above the sea: an easter egg. The start is where the bottom of the player is

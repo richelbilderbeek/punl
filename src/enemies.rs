@@ -287,14 +287,22 @@ fn image(assets: &GameAssets, enemy: &Enemy) -> Handle<Image> {
 /// which has a head of one block and a body of five blocks, and the `balat_srar`, two blocks wide
 #[must_use]
 pub fn size(enemy: &Enemy) -> Vec2 {
-    match enemy.kind {
-        EnemyKind::BesSallur => Vec2::new(BES_SALLUR_LENGTH, TILE_SIZE),
-        EnemyKind::BalatSrar => Vec2::new(2.0 * TILE_SIZE, TILE_SIZE),
-        EnemyKind::MilDwili => Vec2::new(2.0 * TILE_SIZE, 3.0 * TILE_SIZE),
-        EnemyKind::TahtiNeml => Vec2::splat(crate::tahti_neml::TAHTI_NEML_SIZE),
-        // Half a circle: as wide as a tile, half as high
-        EnemyKind::Walker(_) => Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
-        _ => Vec2::splat(TILE_SIZE),
+    enemy.kind.size()
+}
+
+impl EnemyKind {
+    /// The size of an enemy of this kind, see `size`
+    #[must_use]
+    pub fn size(self) -> Vec2 {
+        match self {
+            EnemyKind::BesSallur => Vec2::new(BES_SALLUR_LENGTH, TILE_SIZE),
+            EnemyKind::BalatSrar => Vec2::new(2.0 * TILE_SIZE, TILE_SIZE),
+            EnemyKind::MilDwili => Vec2::new(2.0 * TILE_SIZE, 3.0 * TILE_SIZE),
+            EnemyKind::TahtiNeml => Vec2::splat(crate::tahti_neml::TAHTI_NEML_SIZE),
+            // Half a circle: as wide as a tile, half as high
+            EnemyKind::Walker(_) => Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
+            _ => Vec2::splat(TILE_SIZE),
+        }
     }
 }
 

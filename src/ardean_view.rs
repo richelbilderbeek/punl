@@ -59,6 +59,19 @@ pub enum Thing {
     Mob(crate::mobs::MobKind),
 }
 
+/// The longest side of a thing: its outline is that big in the Ardean View,
+/// as it is in the 2D view. Most things are one block, a Mil Dwili is three blocks high
+#[must_use]
+pub fn thing_size(thing: Thing) -> f32 {
+    let size = match thing {
+        Thing::Enemy(kind) => kind.size(),
+        Thing::Mob(kind) => kind.size(),
+        Thing::Nsana => crate::game::PLAYER_SIZE,
+        _ => Vec2::splat(TILE_SIZE),
+    };
+    size.max_element()
+}
+
 /// The image of an enemy or item, of which the Ardean View sees the outline, if it is one
 fn outline_svg(thing: Thing) -> Option<&'static str> {
     match thing {
@@ -372,7 +385,7 @@ pub fn color_seen(
                 } else {
                     (origin, direction)
                 };
-                crate::outline::outline_hit(segments, origin, direction, center, TILE_SIZE)
+                crate::outline::outline_hit(segments, origin, direction, center, thing_size(thing))
                     .map(|(distance, color)| (distance, Some(color)))
             }
             None => box_hit(origin, direction, center, Vec2::splat(TILE_SIZE / 2.0))
