@@ -218,7 +218,12 @@ mod tests {
         for row in rows {
             let name = row.split("](").nth(1).unwrap().split(')').next().unwrap();
             assert!(name.starts_with("animations/"), "{row}");
-            assert!(name.ends_with(".svg"), "{row}");
+            assert!(
+                std::path::Path::new(name)
+                    .extension()
+                    .is_some_and(|e| e == "svg"),
+                "{row}"
+            );
             assert!(std::path::Path::new(&format!("assets/{name}")).exists());
             let link =
                 format!("(https://github.com/richelbilderbeek/punl/blob/main/assets/{name})");

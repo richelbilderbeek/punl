@@ -17,11 +17,11 @@ nav = [
     { "Contributing" = "contributing.md" },
     { "Development" = "development.md" },
     { "Documentation" = "documentation.md" },
+    { "Graphics" = "graphics.md" },
     { "Levels" = "levels.md" },
     { "Requirements" = "requirements.md" },
     { "Run-time speed profile" = "run_time_speed_profile.md" },
     { "Sound" = "sound.md" },
-    { "Sprites" = "sprites.md" },
   ]},
 ]
 extra_css = ["stylesheets/theme.css"]

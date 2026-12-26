@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Copy the sprites and the open Ardean font to the website.
 
-The sprites are copied to docs/sprites, for the 'Sprites' page of the website.
+The sprites are copied to docs/sprites, for the 'Graphics' page of the website.
+The animations are copied to docs/animations, for the same page.
 The open Ardean font is copied to docs/fonts, so that the website uses it.
 
 The tiles in assets/levels/tileset.svg are each put in a file of their own,
@@ -38,6 +39,10 @@ def main():
     os.makedirs("docs/sprites_2d", exist_ok=True)
     for name in sorted(os.listdir("assets/sprites_2d")):
         shutil.copy(f"assets/sprites_2d/{name}", f"docs/sprites_2d/{name}")
+    # The animations, for the 'Graphics' page
+    os.makedirs("docs/animations", exist_ok=True)
+    for name in sorted(os.listdir("assets/animations")):
+        shutil.copy(f"assets/animations/{name}", f"docs/animations/{name}")
     # The tileset for level design, as shown on the 'Editing levels' page
     shutil.copy("assets/levels/tileset_design.svg", "docs/sprites/tileset_design.svg")
     # Every tile in a file of its own: the tiles in the game in docs/sprites/tiles,
