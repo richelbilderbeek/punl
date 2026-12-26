@@ -100,18 +100,29 @@ pub fn spawn_mobs(
                 MobKind::RaNifid => assets.ra_nifid.clone(),
                 MobKind::IlmaKabosh => assets.ilma_kabosh.clone(),
             };
-            commands.spawn((
-                DespawnOnExit(state),
-                ChildOf(parent),
-                Mob(kind),
-                Body::new(position, size),
-                Sprite {
-                    image,
-                    custom_size: Some(size),
-                    ..default()
-                },
-                Transform::from_translation(position.extend(0.9)),
-            ));
+            let entity = commands
+                .spawn((
+                    DespawnOnExit(state),
+                    ChildOf(parent),
+                    Mob(kind),
+                    Body::new(position, size),
+                    Sprite {
+                        image,
+                        custom_size: Some(size),
+                        ..default()
+                    },
+                    Transform::from_translation(position.extend(0.9)),
+                ))
+                .id();
+            if kind == MobKind::RaNifid {
+                // A Ra Nifid walks and jumps, see `crate::ra_nifid`. It starts walking to the west
+                commands
+                    .entity(entity)
+                    .insert(crate::ra_nifid::RaNifidWalk {
+                        direction: -1.0,
+                        jumped_at: None,
+                    });
+            }
             level.set_tile(column, row, Tile::Empty);
         }
     }
@@ -313,7 +324,24 @@ mod tests {
     /// Tests R12.27: A Ra Nifid is a neutral mob that does not harm the player
     #[test]
     fn a_ra_nifid_does_not_harm_the_player() {
-        bounce_off(Tile::RaNifid);
+        let mut level = flat_level();
+        level.set_tile(10, 12, Tile::RaNifid);
+        let mut app = test_app();
+        let path = temp_level_path("ra_nifid_harmless");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        let y = player_body(&mut app).position.y;
+        // The Ra Nifid walks to the west, into the player: nothing harms the player
+        set_player(&mut app, Vec2::new(4.0 * TILE_SIZE, y), Vec2::ZERO);
+        for _ in 0..300 {
+            app.update();
+            assert!(!player_body(&mut app).overlaps(&mob(&mut app)));
+        }
+        assert!(!crate::game::tests_support::died(&app));
+        // It does not push the player away either: it turns around
+        assert!((player_body(&mut app).position.x - 4.0 * TILE_SIZE).abs() < TILE_SIZE);
     }
 
     /// Tests R12.27.1: Ra Nifid are present in the levels outside of the cities

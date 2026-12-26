@@ -1,13 +1,16 @@
 //! The Ra Nifid: a neutral mob, found outside of the cities, that walks and jumps.
 //! It walks at twice the speed of the player, and jumps as high as a player:
 //! when it walks into a wall, it jumps, and when it still cannot pass, it turns around.
+//! It also turns around when it meets a player.
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/ra_nifid.svg" alt="ra_nifid" height="64">
 
+use crate::app_state::AppState;
+use crate::physics::{Body, JUMP_SPEED, WALK_SPEED};
 use bevy::prelude::*;
 
 /// How fast a Ra Nifid walks: twice the speed of the player
-pub const RA_NIFID_SPEED: f32 = 0.0;
+pub const RA_NIFID_SPEED: f32 = 2.0 * WALK_SPEED;
 
 /// The way a Ra Nifid walks: its direction, -1.0 is west and 1.0 is east,
 /// and where it last jumped against a wall, if it did
@@ -20,7 +23,57 @@ pub struct RaNifidWalk {
 pub struct RaNifidPlugin;
 
 impl Plugin for RaNifidPlugin {
-    fn build(&self, _app: &mut App) {}
+    fn build(&self, app: &mut App) {
+        app.add_systems(
+            Update,
+            walk_and_jump
+                .run_if(in_state(AppState::Playing))
+                .run_if(resource_exists::<crate::game::CurrentLevel>),
+        );
+    }
+}
+
+/// A Ra Nifid walks, at twice the speed of the player. When it walks into a wall, it jumps,
+/// as high as a player. When it still cannot pass, it turns around
+fn walk_and_jump(
+    time: Res<Time>,
+    level: Res<crate::game::CurrentLevel>,
+    players: Query<&Body, (With<crate::game::Player>, Without<RaNifidWalk>)>,
+    mut ra_nifids: Query<(&mut Body, &mut RaNifidWalk)>,
+) {
+    for (mut body, mut walk) in &mut ra_nifids {
+        // It turns around when it meets a player, instead of pushing the player away
+        let mut ahead = *body;
+        ahead.position.x += walk.direction;
+        if players.iter().any(|player| ahead.overlaps(player)) {
+            walk.direction = -walk.direction;
+        }
+        body.velocity.x = walk.direction * RA_NIFID_SPEED;
+        // It turns around at the sides of the level
+        let width = level.0.width() as f32 * crate::level::TILE_SIZE;
+        let half = body.size.x / 2.0;
+        if (walk.direction < 0.0 && body.position.x - half <= 0.0)
+            || (walk.direction > 0.0 && body.position.x + half >= width)
+        {
+            walk.direction = -walk.direction;
+            body.velocity.x = walk.direction * RA_NIFID_SPEED;
+        }
+        let result = crate::physics::step_in_quicksand(&mut body, &level.0, time.delta_secs());
+        if result.hit_wall && result.on_ground {
+            let x = body.position.x;
+            if walk
+                .jumped_at
+                .is_some_and(|jumped_at| (jumped_at - x).abs() < 1.0)
+            {
+                // The jump was not high enough: walk the other way
+                walk.direction = -walk.direction;
+                walk.jumped_at = None;
+            } else {
+                body.velocity.y = JUMP_SPEED;
+                walk.jumped_at = Some(x);
+            }
+        }
+    }
 }
 
 #[cfg(test)]
