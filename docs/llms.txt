@@ -1,0 +1,16 @@
+# Punl: a 2D Journey
+
+> A true 2D platform game, written in Rust with the Bevy game engine, that shows the 1D world view of a 2D character. The code is at https://github.com/richelbilderbeek/punl
+
+AI agents that want to contribute: follow the section 'AI-powered contributions' of the 'Contributing' page, which has a prompt that sums up how to contribute.
+
+## Contributing
+
+- [Contributing](https://richelbilderbeek.github.io/punl/contributing/#ai-powered-contributions): how to contribute, also with an AI agent
+- [Requirements](https://richelbilderbeek.github.io/punl/requirements/): all requirements of the game; a change never conflicts with these
+- [AGENTS.md](https://github.com/richelbilderbeek/punl/blob/main/AGENTS.md): the instructions for AI agents in the repository
+
+## The game
+
+- [How to play](https://richelbilderbeek.github.io/punl/how_to_play/): how to play the game
+- [Arde](https://richelbilderbeek.github.io/punl/arde/): the world of the game

@@ -1522,6 +1522,27 @@ mod tests {
         }
     }
 
+    /// Tests R25.17.1: The repository has an `AGENTS.md` file, the standard place for
+    /// instructions for AI agents, that links to the section on AI-powered contributions
+    #[test]
+    fn agents_md_links_to_the_ai_powered_contributions() {
+        let text = read("AGENTS.md");
+        assert!(text.contains("contributing/#ai-powered-contributions"));
+        assert!(text.contains("(docs/contributing.md#ai-powered-contributions)"));
+    }
+
+    /// Tests R25.17.2: The website has an `llms.txt` file, the proposed standard place for
+    /// information for AI agents on a website, that links to the section on AI-powered
+    /// contributions
+    #[test]
+    fn llms_txt_links_to_the_ai_powered_contributions() {
+        let text = read("docs/llms.txt");
+        assert!(text.starts_with("# Punl: a 2D Journey\n\n> "));
+        assert!(text.contains(
+            "(https://richelbilderbeek.github.io/punl/contributing/#ai-powered-contributions)"
+        ));
+    }
+
     /// The guidelines for humans to contribute
     fn contributing() -> String {
         read("docs/contributing.md")
