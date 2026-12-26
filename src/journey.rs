@@ -161,7 +161,7 @@ fn place_of(
 fn tell_about_arde(
     mut commands: Commands,
     mut images: ResMut<Assets<Image>>,
-    keys: Res<ButtonInput<KeyCode>>,
+    keys: crate::gamepad::Input,
     bindings: Res<crate::controls::KeyBindings>,
     mut progress: ResMut<JourneyProgress>,
     level: Res<crate::game::CurrentLevel>,
@@ -170,7 +170,7 @@ fn tell_about_arde(
     balloons: Query<Entity, With<crate::tutorial::TextBalloon>>,
     language: Res<crate::locale::Language>,
 ) {
-    let moved_right = keys.just_pressed(bindings.key(crate::controls::Action::Right));
+    let moved_right = keys.moved_right(&bindings);
     let x = players.iter().map(|player| player.position.x).next();
     for talk in &mut progress.talks {
         if talk.from_x.is_nan() {

@@ -109,7 +109,7 @@ fn hold_space_for_flashbang(
     mut commands: Commands,
     asset_server: Option<Res<AssetServer>>,
     time: Res<Time>,
-    keys: Res<ButtonInput<KeyCode>>,
+    keys: crate::gamepad::Input,
     bindings: Option<Res<crate::controls::KeyBindings>>,
     mode: Res<GameMode>,
     mut players: ResMut<Players>,
@@ -119,7 +119,7 @@ fn hold_space_for_flashbang(
     let action = bindings.map_or(KeyCode::Space, |bindings| {
         bindings.key(crate::controls::Action::Act)
     });
-    if !keys.pressed(action) {
+    if !keys.active(crate::controls::Action::Act, action) {
         hold.seconds = 0.0;
         hold.triggered = false;
         return;

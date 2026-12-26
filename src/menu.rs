@@ -586,7 +586,7 @@ fn activate_item(
 }
 
 fn menu_keyboard(
-    keys: Res<ButtonInput<KeyCode>>,
+    keys: crate::gamepad::Input,
     mut menu: ResMut<Menu>,
     mut mode: ResMut<GameMode>,
     mut next_state: ResMut<NextState<AppState>>,

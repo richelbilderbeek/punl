@@ -34,3 +34,10 @@ In Beginner mode, it also shows the 2D view for 30 seconds.
 | ++arrow-up++                 | Jump                 |
 | Hold ++space++ for 3 seconds | Use a flashbang: see the 2D view for 5 seconds, after which it fades out in 5 seconds (Beginner mode only) |
 | ++escape++                   | Back to the main menu |
+
+With a gamepad, use the directional pad or the left stick to move and to
+choose in the menus. The bottom face button jumps or confirms a choice.
+Hold the left face button for 3 seconds to use a flashbang.
+The right face button goes back or quits from the main menu.
+Start skips the opening sequence, confirms a menu choice or returns
+to the menu from a level.

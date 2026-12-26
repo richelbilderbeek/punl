@@ -22,20 +22,14 @@ pub enum AppState {
 
 /// Go back to the main menu when Escape or Enter is pressed.
 /// Holding Space triggers a flashbang instead
-pub fn return_to_menu(
-    keys: Res<ButtonInput<KeyCode>>,
-    mut next_state: ResMut<NextState<AppState>>,
-) {
-    if keys.any_just_pressed([KeyCode::Escape, KeyCode::Enter]) {
+pub fn return_to_menu(keys: crate::gamepad::Input, mut next_state: ResMut<NextState<AppState>>) {
+    if keys.just_pressed(KeyCode::Escape) || keys.just_pressed(KeyCode::Enter) {
         next_state.set(AppState::Menu);
     }
 }
 
 /// Go back to the main menu when Escape is pressed
-pub fn escape_to_menu(
-    keys: Res<ButtonInput<KeyCode>>,
-    mut next_state: ResMut<NextState<AppState>>,
-) {
+pub fn escape_to_menu(keys: crate::gamepad::Input, mut next_state: ResMut<NextState<AppState>>) {
     if keys.just_pressed(KeyCode::Escape) {
         next_state.set(AppState::Menu);
     }

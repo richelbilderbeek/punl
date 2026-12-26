@@ -297,14 +297,14 @@ fn spawn_menu_control_keys(
     spawn_control_keys(&mut commands, &mut images, &bindings, *state.get());
 }
 
-/// A control key that is active, as it is pressed on the keyboard or clicked, is highlighted
+/// Highlight the active control keys, also when playing with a gamepad
 fn highlight_active_keys(
-    keys: Res<ButtonInput<KeyCode>>,
+    keys: crate::gamepad::Input,
     bindings: Res<KeyBindings>,
     mut control_keys: Query<(&ControlKey, &mut ImageNode)>,
     mut escape_keys: Query<&mut ImageNode, (With<EscapeKey>, Without<ControlKey>)>,
 ) {
-    let color = if keys.pressed(KeyCode::Escape) {
+    let color = if keys.escape_held() {
         ACTIVE_KEY_COLOR
     } else {
         Color::WHITE
@@ -315,7 +315,7 @@ fn highlight_active_keys(
         }
     }
     for (control_key, mut image) in &mut control_keys {
-        let color = if keys.pressed(bindings.key(control_key.0)) {
+        let color = if keys.active(control_key.0, bindings.key(control_key.0)) {
             ACTIVE_KEY_COLOR
         } else {
             Color::WHITE
@@ -852,7 +852,7 @@ pub fn read_controls(keys: &ButtonInput<KeyCode>, bindings: &KeyBindings) -> Con
 }
 
 fn player_controls(
-    keys: Res<ButtonInput<KeyCode>>,
+    keys: crate::gamepad::Input,
     bindings: Res<KeyBindings>,
     level_number: Res<LevelNumber>,
     tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
@@ -864,7 +864,7 @@ fn player_controls(
         Has<crate::nsana::Ducking>,
     )>,
 ) {
-    let controls = read_controls(&keys, &bindings);
+    let controls = keys.controls(&bindings);
     let wind = crate::wind::wind_of(level_number.0, tutorial.is_some());
     for (mut body, player, poisoned, energized, ducking) in &mut players {
         // A main character that ducks can only wait, or use a flashbang
@@ -933,7 +933,7 @@ fn find_key(
 /// In Expert mode, a crate with a flashbang is not opened
 fn trigger_question_blocks_up(
     mut commands: Commands,
-    keys: Res<ButtonInput<KeyCode>>,
+    keys: crate::gamepad::Input,
     mode: Res<crate::flashbang::GameMode>,
     bindings: Res<KeyBindings>,
     assets: Res<GameAssets>,
@@ -944,7 +944,7 @@ fn trigger_question_blocks_up(
     mut all_players: ResMut<Players>,
     players: Query<(&Body, &Player, Has<ThickSkin>)>,
 ) {
-    if !keys.just_pressed(bindings.key(Action::Down)) {
+    if !keys.pressed_down(&bindings) {
         return;
     }
     for (body, player, thick_skin) in &players {

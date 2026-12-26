@@ -328,7 +328,7 @@ fn spawn_controls(
 
 /// Choose an action, start changing its key, or set its key
 fn controls_keyboard(
-    keys: Res<ButtonInput<KeyCode>>,
+    keys: crate::gamepad::Input,
     mut controls: ResMut<ControlsScreen>,
     mut bindings: ResMut<KeyBindings>,
     mut language: ResMut<crate::locale::Language>,
@@ -336,10 +336,10 @@ fn controls_keyboard(
 ) {
     if controls.waiting_for_key {
         // Escape stops changing the key; any other key becomes the key of the action
-        if let Some(&key) = keys.get_just_pressed().next() {
-            if key != KeyCode::Escape {
-                bindings.set(Action::ALL[controls.selected], key);
-            }
+        if keys.just_pressed(KeyCode::Escape) {
+            controls.waiting_for_key = false;
+        } else if let Some(&key) = keys.keyboard.get_just_pressed().next() {
+            bindings.set(Action::ALL[controls.selected], key);
             controls.waiting_for_key = false;
         }
         return;
@@ -576,5 +576,259 @@ mod tests {
             *app.world().resource::<KeyBindings>(),
             KeyBindings::default()
         );
+    }
+}
+
+#[cfg(test)]
+mod gamepad_tests {
+    use super::*;
+    use crate::game::tests_support::{flat_level, player_body};
+    use crate::game::{ACTIVE_KEY_COLOR, ControlKey, CurrentLevel, LevelPath};
+    use crate::level::Tile;
+    use crate::menu::{Menu, MenuItem};
+    use crate::players::Players;
+    use crate::test_utils::*;
+    use bevy::input::InputPlugin;
+    use bevy::input::gamepad::{
+        GamepadConnection, GamepadConnectionEvent, RawGamepadAxisChangedEvent,
+        RawGamepadButtonChangedEvent, RawGamepadEvent,
+    };
+    use bevy::prelude::GamepadButton::{DPadDown, DPadLeft, DPadRight, East, South, Start, West};
+
+    fn connect(app: &mut App) -> Entity {
+        let pad = app.world_mut().spawn_empty().id();
+        app.world_mut().write_message(GamepadConnectionEvent::new(
+            pad,
+            GamepadConnection::Connected {
+                name: "Test".to_string(),
+                vendor_id: None,
+                product_id: None,
+            },
+        ));
+        app.update();
+        pad
+    }
+
+    fn button(app: &mut App, pad: Entity, button: GamepadButton, value: f32) {
+        app.world_mut()
+            .write_message(RawGamepadEvent::Button(RawGamepadButtonChangedEvent::new(
+                pad, button, value,
+            )));
+    }
+
+    fn stick(app: &mut App, pad: Entity, axis: GamepadAxis, value: f32) {
+        app.world_mut()
+            .write_message(RawGamepadEvent::Axis(RawGamepadAxisChangedEvent::new(
+                pad, axis, value,
+            )));
+        app.update();
+    }
+
+    fn tap(app: &mut App, pad: Entity, key: GamepadButton) {
+        button(app, pad, key, 1.0);
+        button(app, pad, key, 0.0);
+        app.update();
+    }
+
+    fn game_with_gamepad() -> (App, Entity) {
+        let mut app = test_app_without_developer_mode();
+        app.add_plugins(InputPlugin);
+        let pad = connect(&mut app);
+        (app, pad)
+    }
+
+    fn control_key(app: &mut App, action: Action) -> Entity {
+        app.world_mut()
+            .query::<(Entity, &ControlKey)>()
+            .iter(app.world())
+            .find(|(_, key)| key.0 == action)
+            .unwrap()
+            .0
+    }
+
+    /// Tests R5.8: The game can be played with a gamepad, including the menus
+    #[test]
+    fn choose_a_game_with_a_gamepad() {
+        let (mut app, pad) = game_with_gamepad();
+        button(&mut app, pad, DPadRight, 1.0);
+        app.update();
+        assert!(app.world().get::<Gamepad>(pad).unwrap().pressed(DPadRight));
+        app.update();
+        assert_eq!(
+            app.world().resource::<Menu>().game_type(),
+            MenuItem::OnePlayer
+        );
+        tap(&mut app, pad, South);
+        app.update();
+        assert_eq!(state(&app), AppState::LevelStart);
+    }
+
+    /// Helps to test R5.8: A gamepad can choose an option, but cannot become a keyboard binding
+    #[test]
+    fn use_the_gamepad_in_options() {
+        let (mut app, pad) = game_with_gamepad();
+        go_to(&mut app, AppState::Options);
+        tap(&mut app, pad, DPadDown);
+        assert_eq!(app.world().resource::<ControlsScreen>().selected, 1);
+        tap(&mut app, pad, South);
+        tap(&mut app, pad, DPadLeft);
+        assert!(app.world().resource::<ControlsScreen>().waiting_for_key);
+        tap(&mut app, pad, East);
+        assert!(!app.world().resource::<ControlsScreen>().waiting_for_key);
+        assert_eq!(
+            *app.world().resource::<KeyBindings>(),
+            KeyBindings::default()
+        );
+        tap(&mut app, pad, East);
+        app.update();
+        assert_eq!(state(&app), AppState::Menu);
+    }
+
+    /// Helps to test R5.8: Walk with the stick, open a crate and jump with the gamepad
+    #[test]
+    fn play_with_a_gamepad() {
+        let (mut app, pad) = game_with_gamepad();
+        let mut level = flat_level();
+        level.set_tile(2, 13, Tile::QuestionUp);
+        let path = temp_level_path("gamepad");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        tap(&mut app, pad, DPadDown);
+        assert_eq!(
+            app.world().resource::<CurrentLevel>().0.tile(2, 13),
+            Tile::Ground
+        );
+        assert!(app.world().resource::<crate::run_time::RunTime>().started);
+        let start = player_body(&mut app).position;
+        stick(&mut app, pad, GamepadAxis::LeftStickX, 0.9);
+        assert!(player_body(&mut app).position.x > start.x);
+        stick(&mut app, pad, GamepadAxis::LeftStickX, 0.1);
+        assert_eq!(player_body(&mut app).velocity.x, 0.0);
+        tap(&mut app, pad, South);
+        assert!(player_body(&mut app).position.y > start.y);
+        tap(&mut app, pad, East);
+        app.update();
+        assert_eq!(state(&app), AppState::Menu);
+    }
+
+    /// Helps to test R5.8: Disconnecting releases only that gamepad's controls
+    #[test]
+    fn a_gamepad_does_not_release_a_key_or_another_gamepad() {
+        let (mut app, pad) = game_with_gamepad();
+        let other = connect(&mut app);
+        go_to(&mut app, AppState::Playing);
+        let right = control_key(&mut app, Action::Right);
+        button(&mut app, pad, DPadRight, 1.0);
+        app.update();
+        assert_eq!(
+            app.world().get::<ImageNode>(right).unwrap().color,
+            ACTIVE_KEY_COLOR
+        );
+        assert!(
+            !app.world()
+                .resource::<ButtonInput<KeyCode>>()
+                .pressed(KeyCode::ArrowRight)
+        );
+        button(&mut app, other, DPadRight, 1.0);
+        app.world_mut().write_message(GamepadConnectionEvent::new(
+            pad,
+            GamepadConnection::Disconnected,
+        ));
+        app.update();
+        assert!(player_body(&mut app).velocity.x > 0.0);
+        hold(&mut app, KeyCode::ArrowRight);
+        app.world_mut().write_message(GamepadConnectionEvent::new(
+            other,
+            GamepadConnection::Disconnected,
+        ));
+        app.update();
+        assert!(player_body(&mut app).velocity.x > 0.0);
+        release(&mut app, KeyCode::ArrowRight);
+        app.update();
+        assert_eq!(player_body(&mut app).velocity.x, 0.0);
+    }
+
+    /// Helps to test R5.8: The stick moves once per tilt and a held button does not close the next screen
+    #[test]
+    fn navigate_without_repeating() {
+        let (mut app, pad) = game_with_gamepad();
+        stick(&mut app, pad, GamepadAxis::LeftStickY, -0.8);
+        stick(&mut app, pad, GamepadAxis::LeftStickY, -0.45);
+        stick(&mut app, pad, GamepadAxis::LeftStickY, -0.6);
+        assert_eq!(
+            app.world().resource::<Menu>().selected(),
+            MenuItem::Beginner
+        );
+        stick(&mut app, pad, GamepadAxis::LeftStickY, 0.8);
+        assert_eq!(app.world().resource::<Menu>().selected(), MenuItem::Start);
+        go_to(&mut app, AppState::Opening);
+        button(&mut app, pad, Start, 1.0);
+        app.update();
+        assert!(
+            app.world()
+                .contains_resource::<crate::opening::OpeningFade>()
+        );
+        for _ in 0..60 {
+            app.update();
+        }
+        assert_eq!(state(&app), AppState::Menu);
+    }
+
+    /// Helps to test R5.8: The stick and the on-screen key can be used together
+    #[test]
+    fn the_gamepad_stops_when_the_window_loses_focus() {
+        let (mut app, pad) = game_with_gamepad();
+        let window = app
+            .world_mut()
+            .spawn((Window::default(), bevy::window::PrimaryWindow))
+            .id();
+        app.world_mut()
+            .resource_mut::<KeyBindings>()
+            .set(Action::Left, KeyCode::F1);
+        go_to(&mut app, AppState::Playing);
+        let left = control_key(&mut app, Action::Left);
+        stick(&mut app, pad, GamepadAxis::LeftStickX, -0.8);
+        assert!(player_body(&mut app).velocity.x < 0.0);
+        assert!(
+            !app.world()
+                .resource::<ButtonInput<KeyCode>>()
+                .pressed(KeyCode::F1)
+        );
+        app.world_mut().entity_mut(left).insert(bevy::ui::Pressed);
+        stick(&mut app, pad, GamepadAxis::LeftStickX, 0.0);
+        assert!(player_body(&mut app).velocity.x < 0.0);
+        stick(&mut app, pad, GamepadAxis::LeftStickX, -0.8);
+        app.world_mut()
+            .entity_mut(left)
+            .remove::<bevy::ui::Pressed>();
+        app.update();
+        assert!(player_body(&mut app).velocity.x < 0.0);
+        app.world_mut().get_mut::<Window>(window).unwrap().focused = false;
+        app.update();
+        assert_eq!(player_body(&mut app).velocity.x, 0.0);
+        app.world_mut().get_mut::<Window>(window).unwrap().focused = true;
+        app.update();
+        assert_eq!(player_body(&mut app).velocity.x, 0.0);
+        stick(&mut app, pad, GamepadAxis::LeftStickX, 0.0);
+        stick(&mut app, pad, GamepadAxis::LeftStickX, -0.8);
+        assert!(player_body(&mut app).velocity.x < 0.0);
+    }
+
+    /// Helps to test R5.8: The left face button must be held for three seconds
+    #[test]
+    fn hold_for_one_flashbang() {
+        let (mut app, pad) = game_with_gamepad();
+        let before = app.world().resource::<Players>().flashbangs[0];
+        button(&mut app, pad, West, 1.0);
+        for _ in 0..149 {
+            app.update();
+        }
+        assert_eq!(app.world().resource::<Players>().flashbangs[0], before);
+        for _ in 0..160 {
+            app.update();
+        }
+        assert_eq!(app.world().resource::<Players>().flashbangs[0], before - 1);
     }
 }

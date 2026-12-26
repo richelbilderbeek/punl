@@ -22,6 +22,7 @@ pub mod floating;
 pub mod game;
 pub mod game_over;
 pub mod game_won;
+mod gamepad;
 pub mod houses;
 pub mod journey;
 pub mod key_text;
@@ -64,6 +65,11 @@ pub struct GamePlugin;
 impl Plugin for GamePlugin {
     fn build(&self, app: &mut App) {
         app.init_state::<app_state::AppState>()
+            .init_resource::<ButtonInput<GamepadButton>>()
+            .add_systems(
+                PreUpdate,
+                gamepad::read_gamepads.after(bevy::input::InputSystems),
+            )
             .insert_resource(ClearColor(Color::BLACK))
             .add_plugins(rain::RainPlugin)
             .add_plugins(wind::WindPlugin)

@@ -54,8 +54,8 @@ fn start_a_new_run(mut run_time: ResMut<RunTime>) {
 }
 
 /// The time in a level counts from the first key pressed in it
-fn count_time(time: Res<Time>, keys: Res<ButtonInput<KeyCode>>, mut run_time: ResMut<RunTime>) {
-    if keys.get_just_pressed().next().is_some() {
+fn count_time(time: Res<Time>, keys: crate::gamepad::Input, mut run_time: ResMut<RunTime>) {
+    if keys.starts_run() {
         run_time.started = true;
     }
     if run_time.started {

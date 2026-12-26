@@ -256,12 +256,12 @@ fn spawn_first_text_balloon(
 /// The text balloon goes away when the player pressed the key to move right
 fn remove_balloon_after_moving_right(
     mut commands: Commands,
-    keys: Res<ButtonInput<KeyCode>>,
+    keys: crate::gamepad::Input,
     bindings: Res<crate::controls::KeyBindings>,
     mut progress: ResMut<TutorialProgress>,
     balloons: Query<Entity, With<TextBalloon>>,
 ) {
-    if progress.step == 0 && keys.just_pressed(bindings.key(crate::controls::Action::Right)) {
+    if progress.step == 0 && keys.moved_right(&bindings) {
         balloons
             .iter()
             .for_each(|balloon| commands.entity(balloon).despawn());

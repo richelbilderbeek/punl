@@ -279,7 +279,7 @@ fn float_east(time: Res<Time>, mut players: Query<&mut Body, With<Player>>) {
 fn stop_opening(
     mut commands: Commands,
     time: Res<Time>,
-    keys: Res<ButtonInput<KeyCode>>,
+    keys: crate::gamepad::Input,
     mut opening_time: ResMut<OpeningTime>,
     fade: Option<Res<OpeningFade>>,
 ) {

@@ -10,7 +10,7 @@
 
 use crate::app_state::AppState;
 use crate::assets::GameAssets;
-use crate::controls::{Action, KeyBindings};
+use crate::controls::KeyBindings;
 use crate::game::{CurrentLevel, Death, LevelCleared, LevelNumber, Player};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::{Body, tile_center};
@@ -300,7 +300,7 @@ fn end_talk(mut commands: Commands, time: Res<Time>, mut talks: Query<(Entity, &
 fn enter_house(
     mut commands: Commands,
     mut images: ResMut<Assets<Image>>,
-    keys: Res<ButtonInput<KeyCode>>,
+    keys: crate::gamepad::Input,
     bindings: Res<KeyBindings>,
     language: Res<crate::locale::Language>,
     level: Res<CurrentLevel>,
@@ -308,7 +308,7 @@ fn enter_house(
     mut all_players: ResMut<Players>,
     mut players: Query<(&mut Body, &Player)>,
 ) {
-    if !keys.just_pressed(bindings.key(Action::Down)) {
+    if !keys.pressed_down(&bindings) {
         return;
     }
     for (mut body, player) in &mut players {
