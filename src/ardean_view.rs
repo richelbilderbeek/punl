@@ -417,6 +417,40 @@ pub fn view_colors(
         .collect()
 }
 
+/// The color of the sun, as the Ardean View sees it
+pub const SUN_COLOR: Color = Color::srgb(1.0, 0.94, 0.6);
+
+/// How many segments of the Ardean View the sun covers
+pub const SUN_SEGMENTS: usize = 5;
+
+/// The angle of the sun, counter-clockwise from the east, in radians.
+/// The journey takes one day: low in the east in the morning, in level 1, high above Dahl Radam,
+/// in level 5, and low in the west in the evening, in level 9. The sun is always a bit higher
+/// than the slopes of the levels. The 'Opening sequence' is in the afternoon
+#[must_use]
+pub fn sun_angle(level_number: usize, opening: bool) -> f32 {
+    let degrees = if opening {
+        135.0
+    } else {
+        let level = level_number.clamp(1, crate::level::LEVEL_COUNT) as f32;
+        20.0 + (level - 1.0) * 140.0 / (crate::level::LEVEL_COUNT as f32 - 1.0)
+    };
+    f32::to_radians(degrees)
+}
+
+/// The sun is seen in the segments of the Ardean View in its direction that see nothing else
+pub fn add_the_sun(colors: &mut [Color], angle: f32) {
+    let count = colors.len();
+    let center = (angle / std::f32::consts::TAU * count as f32).floor() as isize;
+    let half = (SUN_SEGMENTS / 2) as isize;
+    for offset in -half..=half {
+        let segment = (center + offset).rem_euclid(count as isize) as usize;
+        if colors[segment] == NOTHING_COLOR {
+            colors[segment] = SUN_COLOR;
+        }
+    }
+}
+
 /// The inner and outer radius of the Ardean View, in world units, at a camera zoom.
 /// The circle is as big as fits on the screen, and is 10 pixels thick
 #[must_use]
@@ -508,7 +542,11 @@ fn update_ardean_view(
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
+    level_number: Option<Res<crate::game::LevelNumber>>,
+    state: Option<Res<State<AppState>>>,
 ) {
+    let opening = state.is_some_and(|state| *state.get() == AppState::Opening);
+    let sun = sun_angle(level_number.map_or(1, |number| number.0), opening);
     for projection in &cameras {
         for (player, thick_skin) in &players {
             let big = thick_skin;
@@ -550,7 +588,8 @@ fn update_ardean_view(
                     })
                 }))
                 .collect();
-            let colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
+            let mut colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
+            add_the_sun(&mut colors, sun);
             for (mesh, mut transform) in &mut views {
                 transform.translation.x = player.position.x;
                 transform.translation.y = player.position.y;
@@ -565,6 +604,34 @@ fn update_ardean_view(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Tests R6.13: The Ardean View shows the position of the sun, when the sun is in view
+    /// Tests R27.2: The angle of the sun follows the time of day of the journey (see R17.7):
+    /// low in the east in the morning, in level 1, high above Dahl Radam, in level 5, and low in
+    /// the west in the evening, in level 9. The 'Opening sequence' is in the afternoon
+    #[test]
+    fn the_ardean_view_shows_the_sun() {
+        // East is at angle zero, west at half a turn
+        let degrees = |angle: f32| angle.to_degrees();
+        assert!(degrees(sun_angle(1, false)) < 45.0);
+        assert!((degrees(sun_angle(5, false)) - 90.0).abs() < 1.0);
+        assert!(degrees(sun_angle(9, false)) > 135.0);
+        let afternoon = degrees(sun_angle(1, true));
+        assert!(afternoon > 90.0 && afternoon < 180.0);
+        // In an empty sky, the sun is seen where it is
+        let level = Level::new(40, 40);
+        let origin = Vec2::new(20.5 * TILE_SIZE, 20.0 * TILE_SIZE);
+        let mut colors = view_colors(&level, &[], origin, SIGHT_DISTANCE);
+        add_the_sun(&mut colors, sun_angle(5, false));
+        assert_eq!(colors[90], SUN_COLOR);
+        assert_eq!(colors[0], NOTHING_COLOR);
+        // A block in front of the sun hides it
+        let mut level = Level::new(40, 40);
+        level.set_tile(20, 17, crate::level::Tile::Ground);
+        let mut colors = view_colors(&level, &[], origin, SIGHT_DISTANCE);
+        add_the_sun(&mut colors, sun_angle(5, false));
+        assert_ne!(colors[90], SUN_COLOR);
+    }
     use crate::game::LevelPath;
     use crate::test_utils::*;
 

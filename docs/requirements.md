@@ -101,18 +101,19 @@ General requirements for the game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R6.1 | The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L729), [2](images/home_ardean_view.png) |
+| R6.1 | The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L796), [2](images/home_ardean_view.png) |
 | R6.2 | The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L647) |
 | R6.3 | The Ardean View is the only view, unless (1) the player uses a flashbang, or (2) [the 2D view](#7-the-2d-view) is shown in [developer mode](#20-developer-mode) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2016), [2](images/how_to_play_flashbang.png) |
-| R6.4 | The Ardean View is a circle around the character, as big as fits on the screen, drawn over [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L677), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R6.5 | The circle is 20 pixels thick. In the Ardean View, it is visible whether the player has thick skin: the view of a player with thick skin is twice as thick | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L689), [2](screenshots/2026-12-21_screens/ardean_view.png) |
-| R6.6 | At each angle, the circle shows the color of the outline of the first block that the character sees in that direction. The character cannot look behind anything | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L624), [2](images/how_to_play_ardean_view.png) |
-| R6.7 | The Ardean View shows the lighter color when it sees a horizontal outline, and the darker color when it sees a vertical outline | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L786), [2](images/how_to_play_ardean_view.png) |
-| R6.8 | The Ardean View sees the outlines of enemies as they are drawn, at any angle. A slanted line has a color between the lighter and the darker color: the steeper the line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L858), [2](images/how_to_play_ardean_view.png) |
-| R6.9 | The Ardean View sees enemies and power-ups too, with the same rules as tiles. Enemies and power-ups are only shown as images in [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L805), [2](images/how_to_play_ardean_view.png) |
-| R6.10 | The Ardean View updates when the character moves | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L747) |
-| R6.11 | Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View, so that, in the menu screens, it also sees the enemies in the corners of the room | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L953) |
-| R6.12 | How far the player can see is called 1 Ardean Distance, or 1 AD for short | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1091) |
+| R6.4 | The Ardean View is a circle around the character, as big as fits on the screen, drawn over [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L744), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R6.5 | The circle is 20 pixels thick. In the Ardean View, it is visible whether the player has thick skin: the view of a player with thick skin is twice as thick | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L756), [2](screenshots/2026-12-21_screens/ardean_view.png) |
+| R6.6 | At each angle, the circle shows the color of the outline of the first block that the character sees in that direction. The character cannot look behind anything | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L691), [2](images/how_to_play_ardean_view.png) |
+| R6.7 | The Ardean View shows the lighter color when it sees a horizontal outline, and the darker color when it sees a vertical outline | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L853), [2](images/how_to_play_ardean_view.png) |
+| R6.8 | The Ardean View sees the outlines of enemies as they are drawn, at any angle. A slanted line has a color between the lighter and the darker color: the steeper the line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L925), [2](images/how_to_play_ardean_view.png) |
+| R6.9 | The Ardean View sees enemies and power-ups too, with the same rules as tiles. Enemies and power-ups are only shown as images in [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L872), [2](images/how_to_play_ardean_view.png) |
+| R6.10 | The Ardean View updates when the character moves | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L814) |
+| R6.11 | Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View, so that, in the menu screens, it also sees the enemies in the corners of the room | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1020) |
+| R6.12 | How far the player can see is called 1 Ardean Distance, or 1 AD for short | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1158) |
+| R6.13 | The Ardean View shows the position of the sun, when the sun is in view | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L608), [2](screenshots/2026-12-26_release_0_31/sun.png) |
 
 ## 7. The 2D View
 
@@ -1056,7 +1057,7 @@ The game takes place during the day, with the sun at different angles, which sho
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R27.1 | The sun shines on the 2D world of the game, and things cast shadows | To do | [1](https://github.com/richelbilderbeek/punl/issues/79) |
-| R27.2 | The angle of the sun follows the time of day of the journey (see R17.7): low in the east in the morning, in level 1, high above Dahl Radam, in level 5, and low in the west in the evening, in level 9. The 'Opening sequence' is in the afternoon | To do | [1](https://github.com/richelbilderbeek/punl/issues/79) |
+| R27.2 | The angle of the sun follows the time of day of the journey (see R17.7): low in the east in the morning, in level 1, high above Dahl Radam, in level 5, and low in the west in the evening, in level 9. The 'Opening sequence' is in the afternoon | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L609) |
 | R27.3 | The sun is always a bit higher than the angle of the slopes of the levels, so that the far side of a slope is not in shadow as a whole | To do | [1](https://github.com/richelbilderbeek/punl/issues/79) |
 | R27.4 | There is a minimum brightness, as if light is scattered by the sky, so that what is in shadow stays visible | To do | [1](https://github.com/richelbilderbeek/punl/issues/79) |
 | R27.5 | In [the Ardean View](#6-ardean-view), what is in shadow is shown less bright | To do | [1](https://github.com/richelbilderbeek/punl/issues/79) |
