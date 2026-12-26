@@ -81,7 +81,9 @@ fn pixmap_to_image(pixmap: &tiny_skia::Pixmap) -> Image {
 ///
 /// When the SVG document is not valid
 pub fn svg_to_image(svg: &[u8], scale: f32) -> Result<Image, String> {
-    let tree = parse(svg)?;
+    // Dashed lines that show no dash are left out: drawing them gives a warning
+    let svg = crate::assets::track_svg(&String::from_utf8_lossy(svg), 0.0);
+    let tree = parse(svg.as_bytes())?;
     let size = tree.size();
     let mut pixmap = new_pixmap(size.width() * scale, size.height() * scale);
     resvg::render(
@@ -298,6 +300,55 @@ mod tests {
         let image = svg_to_image(svg, 1.0).unwrap();
         assert!(alpha(&image, 2, 8) > 0);
         assert_eq!(alpha(&image, 8, 8), 0);
+    }
+
+    /// A logger that remembers the warnings
+    struct WarningLogger;
+
+    static WARNINGS: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+
+    impl log::Log for WarningLogger {
+        fn enabled(&self, metadata: &log::Metadata) -> bool {
+            metadata.level() <= log::Level::Warn
+        }
+        fn log(&self, record: &log::Record) {
+            // Only the warnings about dashes: some images of the website have text
+            // in a font that is not in the game
+            let warning = record.args().to_string();
+            if warning.contains("dashing") {
+                WARNINGS.lock().unwrap().push(warning);
+            }
+        }
+        fn flush(&self) {}
+    }
+
+    /// The images of the game give no warnings when drawn
+    #[test]
+    fn drawing_svg_files_gives_no_warnings() {
+        // Drawing a dashed line that shows no dash gives the warning 'path dashing failed'
+        log::set_logger(&WarningLogger).unwrap();
+        log::set_max_level(log::LevelFilter::Warn);
+        let mut folders = vec![];
+        for folder in std::fs::read_dir("assets").unwrap() {
+            folders.push(folder.unwrap().path());
+        }
+        let mut drawn = 0;
+        // The animated images of the website are not drawn by the game
+        for folder in folders
+            .iter()
+            .filter(|folder| !folder.ends_with("animations"))
+        {
+            for file in std::fs::read_dir(folder).unwrap() {
+                let path = file.unwrap().path();
+                if path.extension().is_some_and(|extension| extension == "svg") {
+                    let svg = std::fs::read(&path).unwrap();
+                    svg_to_image(&svg, 1.0).unwrap();
+                    drawn += 1;
+                }
+            }
+        }
+        assert!(drawn > 100, "{drawn}");
+        assert_eq!(*WARNINGS.lock().unwrap(), Vec::<String>::new());
     }
 
     #[test]

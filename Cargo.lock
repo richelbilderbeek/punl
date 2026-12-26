@@ -4798,6 +4798,7 @@ dependencies = [
  "bevy",
  "fluent-bundle",
  "getrandom",
+ "log",
  "open",
  "pprof",
  "resvg",
