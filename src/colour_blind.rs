@@ -251,7 +251,7 @@ mod tests {
                         .is_some_and(|extension| extension == "svg")
                 })
                 .collect();
-            assert!(!regular.is_empty());
+            assert_ne!(regular.len(), 0);
             for name in regular {
                 let path = format!("assets/{}/{name}", colour_blind_folder(folder));
                 let svg = std::fs::read_to_string(&path).unwrap_or_default();
