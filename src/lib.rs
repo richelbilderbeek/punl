@@ -13,6 +13,7 @@ pub mod assets;
 pub mod balat_srar;
 pub mod bounce;
 pub mod bouncing;
+pub mod colour_blind;
 pub mod controls;
 pub mod developer;
 pub mod enemies;
@@ -83,6 +84,7 @@ impl Plugin for GamePlugin {
             .add_plugins(tahti_neml::TahtiNemlPlugin)
             .add_plugins(balat_srar::BalatSrarPlugin)
             .add_plugins(light::LightPlugin)
+            .add_plugins(colour_blind::ColourBlindPlugin)
             .add_plugins((
                 menu::MenuPlugin,
                 about::AboutPlugin,

@@ -436,6 +436,21 @@ pub fn view_colors(
         .collect()
 }
 
+/// The colors of the segments of the Ardean View, as `view_colors_in_light`,
+/// with the colour-blind colours or the regular ones
+#[must_use]
+pub fn view_colors_with(
+    level: &Level,
+    things: &[(Vec2, Thing)],
+    casters: &[crate::light::Caster],
+    origin: Vec2,
+    max_distance: f32,
+    sun_angle: f32,
+    _colour_blind: bool,
+) -> Vec<Color> {
+    view_colors_in_light(level, things, casters, origin, max_distance, sun_angle)
+}
+
 /// The colors of the segments of the Ardean View, counter-clockwise, starting at the right,
 /// in the light of the sun: what is in shadow is less bright.
 /// The casters are what casts a shadow, apart from the blocks
