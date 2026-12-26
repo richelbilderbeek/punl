@@ -93,6 +93,7 @@ General requirements for the game.
 | R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2828), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3821) |
 | R5.7 | There is no key for running, i.e. the player character cannot run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2641) |
+| R5.8 | On a PC, the game can be controlled by keyboard, mouse and gamepad | To do | [1](https://github.com/richelbilderbeek/punl/issues/76) |
 
 ## 6. Ardean View
 

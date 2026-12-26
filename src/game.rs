@@ -2638,6 +2638,79 @@ mod tests {
         release(app, key);
     }
 
+    /// Tests R5.8: On a PC, the game can be controlled by keyboard, mouse and gamepad
+    #[test]
+    fn the_game_can_be_controlled_by_keyboard_mouse_and_gamepad() {
+        let x = |app: &mut App| player_body(app).position.x;
+        // Keyboard
+        let mut app = play(&level_with_finish());
+        let start = x(&mut app);
+        walk(&mut app, KeyCode::ArrowRight, 20);
+        assert!(x(&mut app) > start);
+        // Mouse: pressing the image of a control key
+        let mut app = play(&level_with_finish());
+        let start = x(&mut app);
+        let right = app
+            .world_mut()
+            .query::<(Entity, &ControlKey)>()
+            .iter(app.world())
+            .find(|(_, key)| key.0 == Action::Right)
+            .unwrap()
+            .0;
+        app.world_mut().entity_mut(right).insert(bevy::ui::Pressed);
+        for _ in 0..20 {
+            app.update();
+        }
+        assert!(x(&mut app) > start);
+        // Gamepad: the D-pad
+        let mut app = play(&level_with_finish());
+        let start = x(&mut app);
+        let gamepad = app
+            .world_mut()
+            .spawn(bevy::input::gamepad::Gamepad::default())
+            .id();
+        let press = |app: &mut App, button, down: bool| {
+            let mut entity = app.world_mut().entity_mut(gamepad);
+            let mut pad = entity.get_mut::<bevy::input::gamepad::Gamepad>().unwrap();
+            if down {
+                pad.digital_mut().press(button);
+            } else {
+                pad.digital_mut().release(button);
+            }
+        };
+        press(
+            &mut app,
+            bevy::input::gamepad::GamepadButton::DPadRight,
+            true,
+        );
+        for _ in 0..20 {
+            app.update();
+        }
+        assert!(x(&mut app) > start);
+        press(
+            &mut app,
+            bevy::input::gamepad::GamepadButton::DPadRight,
+            false,
+        );
+        app.update();
+        let stopped = x(&mut app);
+        for _ in 0..5 {
+            app.update();
+        }
+        assert!((x(&mut app) - stopped).abs() < 0.5);
+        // Gamepad: the left stick
+        app.world_mut()
+            .entity_mut(gamepad)
+            .get_mut::<bevy::input::gamepad::Gamepad>()
+            .unwrap()
+            .analog_mut()
+            .set(bevy::input::gamepad::GamepadAxis::LeftStickX, -1.0);
+        for _ in 0..20 {
+            app.update();
+        }
+        assert!(x(&mut app) < stopped);
+    }
+
     /// Tests R5.7: There is no key for running, i.e. the player character cannot run
     #[test]
     fn the_player_cannot_run() {
