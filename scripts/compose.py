@@ -21,11 +21,6 @@ The kind of a level sets the mood:
 
 import random
 
-import numpy as np
-
-from synth import (SAMPLE_RATE, add, bass, brush, echo, lead, normalize, pad, pluck,
-                   soft_kick)
-
 SCALES = {
     "lydian": [0, 2, 4, 6, 7, 9, 11],
     "aeolian": [0, 2, 3, 5, 7, 8, 10],
@@ -118,6 +113,11 @@ def compose(seed, kind):
 
 def render(seed, kind):
     """The samples of a song that loops without a gap"""
+    # Only rendering needs numpy, so that composing, and its self-test, need nothing extra
+    import numpy as np
+    from synth import (SAMPLE_RATE, add, bass, brush, echo, lead, normalize, pad, pluck,
+                       soft_kick)
+
     tempo, bars, drums = compose(seed, kind)
     eighth = 60.0 / tempo / 2
     eighth_length = int(eighth * SAMPLE_RATE)
