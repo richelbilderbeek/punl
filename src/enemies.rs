@@ -197,6 +197,24 @@ impl MovingSprite {
         }
     }
 
+    /// The image of the enemy in the 2D view, which also shows its insides
+    #[must_use]
+    pub fn svg_2d(self) -> &'static str {
+        match self {
+            MovingSprite::HarmlessWalker => {
+                include_str!("../assets/sprites_2d/harmless_walker.svg")
+            }
+            MovingSprite::ForwardWalker => include_str!("../assets/sprites_2d/forward_walker.svg"),
+            MovingSprite::HorizontalWalker => {
+                include_str!("../assets/sprites_2d/horizontal_walker.svg")
+            }
+            MovingSprite::UpwardsWalker => include_str!("../assets/sprites_2d/upwards_walker.svg"),
+            MovingSprite::AggressiveWalker => {
+                include_str!("../assets/sprites_2d/aggressive_walker.svg")
+            }
+        }
+    }
+
     /// The SVG image, with the dashes of its moving outline
     #[must_use]
     pub fn svg(self) -> &'static str {

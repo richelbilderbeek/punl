@@ -326,6 +326,32 @@ fn highlight_active_keys(
     }
 }
 
+/// Does a sprite have a version for the 2D view, which also shows its insides?
+/// Every sprite that the Ardean View sees has one, see `assets/sprites_2d`.
+/// The map of the continent and the houses are not seen by the Ardean View
+#[must_use]
+pub fn has_a_2d_view_version(path: &str) -> bool {
+    path.strip_prefix("sprites/")
+        .and_then(|name| name.strip_suffix(".svg"))
+        .is_some_and(|name| name != "arde" && !name.starts_with("house_"))
+}
+
+/// The 2D view shows the versions of the sprites for the 2D view, which also show their insides.
+/// The Ardean View only uses the outlines, see `crate::ardean_view`
+fn use_2d_view_sprites(
+    asset_server: Res<AssetServer>,
+    mut sprites: Query<&mut Sprite, Changed<Sprite>>,
+) {
+    for mut sprite in &mut sprites {
+        let Some(path) = sprite.image.path().map(ToString::to_string) else {
+            continue;
+        };
+        if has_a_2d_view_version(&path) {
+            sprite.image = asset_server.load(path.replacen("sprites/", "sprites_2d/", 1));
+        }
+    }
+}
+
 /// Pressing the image of a control key, with a mouse or on a touch screen,
 /// does the same as pressing that key on a keyboard
 fn press_control_keys(
@@ -565,6 +591,7 @@ impl Plugin for GamePlayPlugin {
                     .run_if(shows_control_keys),
             )
             .add_systems(Update, highlight_active_keys.run_if(shows_control_keys))
+            .add_systems(PostUpdate, use_2d_view_sprites)
             .add_systems(
                 Update,
                 (
@@ -1724,6 +1751,52 @@ pub mod tests_support {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Tests R7.3: The 2D view shows a different version of the sprites. These 2D view sprites
+    /// have the same outline, but do have features on the insides
+    #[test]
+    fn the_2d_view_shows_the_2d_view_sprites() {
+        let mut app = play(&level_with_finish());
+        for _ in 0..3 {
+            app.update();
+        }
+        // The players, the cross and the walkers are drawn from their 2D view sprites
+        for (source, name) in crate::assets::TRACK_SOURCES
+            .iter()
+            .zip(["player_1", "cross", "player_2"])
+        {
+            let file = std::fs::read_to_string(format!("assets/sprites_2d/{name}.svg")).unwrap();
+            assert_eq!(*source, file);
+        }
+        for sprite in crate::enemies::MovingSprite::ALL {
+            assert!(sprite.svg_2d().contains("fill-opacity"), "{sprite:?}");
+        }
+        // Every sprite of the 2D view that has a 2D view version shows that version
+        let paths: Vec<String> = app
+            .world_mut()
+            .query::<&Sprite>()
+            .iter(app.world())
+            .filter_map(|sprite| sprite.image.path().map(ToString::to_string))
+            .collect();
+        assert_ne!(paths.len(), 0);
+        for path in paths {
+            assert!(
+                !path.starts_with("sprites/") || !has_a_2d_view_version(&path),
+                "{path}"
+            );
+        }
+        // These have the same outline, with insides
+        let outline = std::fs::read_to_string("assets/sprites/player_1.svg").unwrap();
+        let insides = std::fs::read_to_string("assets/sprites_2d/player_1.svg").unwrap();
+        let segments = |svg: &str| {
+            svg.lines()
+                .filter(|line| line.contains(r#"class="segment""#))
+                .map(ToString::to_string)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(segments(&outline), segments(&insides));
+        assert!(insides.contains("fill-opacity"));
+    }
     use crate::test_utils::*;
 
     /// A level with a floor, a player start, a `walk_enemy` and a pit.

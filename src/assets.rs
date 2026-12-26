@@ -88,6 +88,14 @@ const CROSS_SVG: &str = include_str!("../assets/sprites/cross.svg");
 /// The image of player 2, Drabk
 const PLAYER_2_SVG: &str = include_str!("../assets/sprites/player_2.svg");
 
+/// The images of player 1, the cross and player 2 in the 2D view, which also show their insides,
+/// from which their animation frames are drawn
+pub const TRACK_SOURCES: [&str; 3] = [
+    include_str!("../assets/sprites_2d/player_1.svg"),
+    include_str!("../assets/sprites_2d/cross.svg"),
+    include_str!("../assets/sprites_2d/player_2.svg"),
+];
+
 /// The distance after which the track looks the same again, in pixels:
 /// a thick dash and a thin dash
 #[must_use]
@@ -183,18 +191,18 @@ static MOVING_OUTLINE_IMAGES: std::sync::LazyLock<Vec<Vec<Image>>> =
     std::sync::LazyLock::new(|| {
         crate::enemies::MovingSprite::ALL
             .iter()
-            .map(|sprite| draw_track_frames_at(sprite.svg(), SVG_SCALE))
+            .map(|sprite| draw_track_frames_at(sprite.svg_2d(), SVG_SCALE))
             .collect()
     });
 
 /// The animation frames of the player and the cross, drawn only once
 static TRACK_FRAME_IMAGES: std::sync::LazyLock<[Vec<Image>; 5]> = std::sync::LazyLock::new(|| {
     [
-        draw_track_frames(PLAYER_SVG),
-        draw_track_frames(CROSS_SVG),
-        draw_track_frames(PLAYER_2_SVG),
-        draw_track_frames(&thick_svg(PLAYER_SVG)),
-        draw_track_frames(&thick_svg(PLAYER_2_SVG)),
+        draw_track_frames(TRACK_SOURCES[0]),
+        draw_track_frames(TRACK_SOURCES[1]),
+        draw_track_frames(TRACK_SOURCES[2]),
+        draw_track_frames(&thick_svg(TRACK_SOURCES[0])),
+        draw_track_frames(&thick_svg(TRACK_SOURCES[2])),
     ]
 });
 
