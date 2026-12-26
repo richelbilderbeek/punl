@@ -573,8 +573,9 @@ The rules for all screens, then the rules for each screen.
 | R13.1.4 | In each menu screen, the player can use a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L516) |
 | R13.1.5 | In each menu screen, the player has an infinite amount of flashbangs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L531) |
 | R13.1.6 | Each menu screen has its own level, that matches its size, with multiple enemies and friendly mobs that move, so that the Ardean View changes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L58) |
-| R13.1.7 | Each menu screen, as in the game, has [the 2D view](#7-the-2d-view) only shown in [developer mode](#20-developer-mode) or when the player uses a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L115) |
-| R13.1.8 | The menu screens have no enemies outside their level: the Ardean View shows the enemies of the level only | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L134) |
+| R13.1.7 | Each menu screen, as in the game, has [the 2D view](#7-the-2d-view) only shown in [developer mode](#20-developer-mode) or when the player uses a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L137) |
+| R13.1.8 | The menu screens have no enemies outside their level: the Ardean View shows the enemies of the level only | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L156) |
+| R13.1.9 | The menu screens do not display the (infinite) number of flashbangs the player has | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L80) |
 
 ### Main menu
 

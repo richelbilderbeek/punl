@@ -77,6 +77,28 @@ mod tests {
         }
     }
 
+    /// Tests R13.1.9: The menu screens do not display the (infinite) number of flashbangs
+    /// the player has
+    #[test]
+    fn menu_screens_do_not_show_the_number_of_flashbangs() {
+        let mut app = test_app();
+        for state in [AppState::Menu, AppState::About, AppState::Options] {
+            if state != AppState::Menu {
+                go_to(&mut app, state);
+            }
+            app.update();
+            assert_eq!(
+                count::<crate::game::FlashbangText>(&mut app),
+                0,
+                "{state:?}"
+            );
+        }
+        // In the game, it is shown
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        assert_eq!(count::<crate::game::FlashbangText>(&mut app), 1);
+    }
+
     /// The positions of the friendly mobs that move: the nsana
     fn nsana_positions(app: &mut App) -> Vec<Vec2> {
         let mut query = app
