@@ -9,6 +9,7 @@ Usage, from the root of the repository, after scripts/update_profile_history.py:
 Each commit is a timepoint, of which the commit is not shown.
 The y-axis shows the time in milliseconds.
 The average, median and slowest frame times are each a line in their own color.
+The y-axis goes up to the maximum time of a frame, 16.7 ms, shown by a dashed line.
 This needs only Python: the plot is written as SVG.
 Use `--self-test` to test this script without touching any files.
 """
@@ -24,6 +25,8 @@ LINES = [
     ("Median frame (ms)", "Median", "#40c040"),
     ("Slowest frame (ms)", "Slowest", "#ff4040"),
 ]
+# The maximum time the calculation of a frame can take, for 60 frames per second
+MAXIMUM_FRAME_MS = 1000.0 / 60.0
 WIDTH, HEIGHT = 640, 360
 LEFT, RIGHT, TOP, BOTTOM = 70, 120, 20, 50
 
@@ -31,7 +34,8 @@ LEFT, RIGHT, TOP, BOTTOM = 70, 120, 20, 50
 def plot(rows):
     """The SVG document of the timeplot of the rows of the table, oldest first"""
     values = [float(row[column]) for row in rows for column, _, _ in LINES]
-    highest = max(values + [1.0]) * 1.1
+    # The y-axis goes up to the maximum time of a frame, or higher if a frame took longer
+    highest = max(values + [MAXIMUM_FRAME_MS])
     count = max(len(rows), 1)
 
     def x(index):
@@ -62,6 +66,17 @@ def plot(rows):
         f'<text x="{(LEFT + WIDTH - RIGHT) / 2}" y="{HEIGHT - 15}" text-anchor="middle">'
         "Commits that changed the runtime speed, oldest at the left</text>"
     )
+    # The maximum time of a frame, as a horizontal dashed line
+    parts.append(
+        f'<line class="maximum" x1="{LEFT}" y1="{y(MAXIMUM_FRAME_MS):.1f}" x2="{WIDTH - RIGHT}" '
+        f'y2="{y(MAXIMUM_FRAME_MS):.1f}" stroke="black" stroke-dasharray="6 4"/>'
+    )
+    legend_y = TOP + 10 + 20 * len(LINES)
+    parts.append(
+        f'<line x1="{WIDTH - RIGHT + 15}" y1="{legend_y}" x2="{WIDTH - RIGHT + 35}" y2="{legend_y}" '
+        f'stroke="black" stroke-dasharray="6 4"/>'
+    )
+    parts.append(f'<text x="{WIDTH - RIGHT + 40}" y="{legend_y + 4}">Maximum</text>')
     # A line for each measure, with a dot at each commit
     for index, (column, name, color) in enumerate(LINES):
         points = " ".join(f"{x(i):.1f},{y(float(row[column])):.1f}" for i, row in enumerate(rows))
@@ -101,6 +116,9 @@ def self_test():
     assert "aaaaaaa" not in svg and "ccccccc" not in svg and "Slower" not in svg
     assert "(ms)" in svg
     assert plot([]).count("<polyline") == 3
+    # The y-axis goes up to the maximum time of a frame, shown by a dashed line
+    assert 'class="maximum"' in svg and "stroke-dasharray" in svg
+    assert f"{MAXIMUM_FRAME_MS:.1f}</text>" in svg
     print("Self-test passed")
 
 

@@ -1520,6 +1520,9 @@ mod tests {
     /// median and slowest) is shown by a differently colored line
     /// Tests R23.6.3: The script to create the timeplot of the runtime speed can be found at
     /// [`docs/scripts/create_runtime_speed_profile_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_runtime_speed_profile_plot.py)
+    /// Tests R23.6.4: The y-axis of the timeplot of the runtime speed goes up to the maximum time
+    /// the calculation of a frame can take, 16.7 milliseconds for 60 frames per second,
+    /// shown by a horizontal dashed line
     #[test]
     fn the_speed_profile_shows_a_timeplot() {
         let output = std::process::Command::new("python3")

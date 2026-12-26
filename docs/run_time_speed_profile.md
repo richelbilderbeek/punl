@@ -31,5 +31,7 @@ by at least 10 percent, compared to the commit before these. The oldest commit i
 
 [![How long a frame takes, per commit](profile/runtime_speed_profile.svg)](profile/runtime_speed_profile.svg)
 
+The dashed line is the maximum time a frame can take: 16.7 milliseconds, for 60 frames per second.
+
 The commits are in [this table](runtime_speed_profiles.csv),
 which is updated when the website is built.
