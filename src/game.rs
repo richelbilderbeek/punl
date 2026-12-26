@@ -1650,16 +1650,20 @@ fn drive_track(
         track.distance += body.velocity.x * delta_seconds;
         // The insides of a player are only shown in the 2D view
         let insides = insides.as_ref().is_some_and(|insides| insides.0);
-        let frames = match (is_cross, drabk, thick_skin, insides) {
-            (true, _, _, _) => &assets.cross_frames,
-            (false, false, false, false) => &assets.player_frames,
-            (false, true, false, false) => &assets.player_2_frames,
-            (false, false, true, false) => &assets.player_thick_frames,
-            (false, true, true, false) => &assets.player_2_thick_frames,
-            (false, false, false, true) => &assets.player_frames_2d,
-            (false, true, false, true) => &assets.player_2_frames_2d,
-            (false, false, true, true) => &assets.player_thick_frames_2d,
-            (false, true, true, true) => &assets.player_2_thick_frames_2d,
+        let players = [
+            &assets.player_frames,
+            &assets.player_2_frames,
+            &assets.player_thick_frames,
+            &assets.player_2_thick_frames,
+            &assets.player_frames_2d,
+            &assets.player_2_frames_2d,
+            &assets.player_thick_frames_2d,
+            &assets.player_2_thick_frames_2d,
+        ];
+        let frames = if is_cross {
+            &assets.cross_frames
+        } else {
+            players[usize::from(drabk) + 2 * usize::from(thick_skin) + 4 * usize::from(insides)]
         };
         sprite.image = frames[track_frame(track.distance)].clone();
     }
