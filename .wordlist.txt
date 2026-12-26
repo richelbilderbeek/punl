@@ -171,3 +171,6 @@ BigSoundBank
 Sardin
 easter
 arde
+Gamepad
+gamepad
+gamepads

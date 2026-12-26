@@ -69,6 +69,7 @@ impl Plugin for GamePlugin {
             .add_plugins(wind::WindPlugin)
             .add_plugins(opening::OpeningPlugin)
             .add_plugins(zar_hyet::ZarHyetPlugin)
+            .add_plugins(game::GamepadAnd2dViewPlugin)
             .add_plugins(houses::HousesPlugin)
             .add_plugins(nsana::NsanaPlugin)
             .add_plugins(tutorial::TutorialPlugin)

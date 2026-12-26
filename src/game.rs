@@ -326,6 +326,19 @@ fn highlight_active_keys(
     }
 }
 
+/// Playing with a gamepad, and showing the 2D view sprites in the 2D view
+pub struct GamepadAnd2dViewPlugin;
+
+impl Plugin for GamepadAnd2dViewPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(
+            PreUpdate,
+            press_gamepad_keys.after(bevy::input::InputSystems),
+        )
+        .add_systems(PostUpdate, use_2d_view_sprites);
+    }
+}
+
 /// Does a sprite have a version for the 2D view, which also shows its insides?
 /// Every sprite that the Ardean View sees has one, see `assets/sprites_2d`.
 /// The map of the continent and the houses are not seen by the Ardean View
@@ -381,6 +394,73 @@ fn press_control_keys(
             held.retain(|other| *other != action);
         }
     }
+}
+
+/// How far an analog stick must be pushed to count as pressing a direction,
+/// so that a gamepad lying on a table does not move the player
+pub const STICK_DEAD_ZONE: f32 = 0.5;
+
+/// The actions that a gamepad presses: the D-pad and the left stick for the directions,
+/// the lower face button (A on most gamepads) for the action key
+fn gamepad_actions(gamepad: &bevy::input::gamepad::Gamepad) -> Vec<Action> {
+    use bevy::input::gamepad::GamepadButton;
+    let stick = gamepad.left_stick();
+    [
+        (
+            Action::Left,
+            GamepadButton::DPadLeft,
+            stick.x < -STICK_DEAD_ZONE,
+        ),
+        (
+            Action::Right,
+            GamepadButton::DPadRight,
+            stick.x > STICK_DEAD_ZONE,
+        ),
+        (Action::Up, GamepadButton::DPadUp, stick.y > STICK_DEAD_ZONE),
+        (
+            Action::Down,
+            GamepadButton::DPadDown,
+            stick.y < -STICK_DEAD_ZONE,
+        ),
+        (Action::Act, GamepadButton::South, false),
+    ]
+    .into_iter()
+    .filter(|&(_, button, stick)| stick || gamepad.pressed(button))
+    .map(|(action, _, _)| action)
+    .collect()
+}
+
+/// Pressing a button of a gamepad does the same as pressing the key of that action on a
+/// keyboard. The Start button does the same as Escape
+fn press_gamepad_keys(
+    mut keys: ResMut<ButtonInput<KeyCode>>,
+    bindings: Res<KeyBindings>,
+    gamepads: Query<&bevy::input::gamepad::Gamepad>,
+    mut held: Local<Vec<Action>>,
+    mut start_held: Local<bool>,
+) {
+    let actions: Vec<Action> = gamepads.iter().flat_map(gamepad_actions).collect();
+    for action in Action::ALL {
+        let key = bindings.key(action);
+        let pressed = actions.contains(&action);
+        let was_held = held.contains(&action);
+        if pressed && !was_held {
+            keys.press(key);
+            held.push(action);
+        } else if !pressed && was_held {
+            keys.release(key);
+            held.retain(|other| *other != action);
+        }
+    }
+    let start = gamepads
+        .iter()
+        .any(|gamepad| gamepad.pressed(bevy::input::gamepad::GamepadButton::Start));
+    if start && !*start_held {
+        keys.press(KeyCode::Escape);
+    } else if !start && *start_held {
+        keys.release(KeyCode::Escape);
+    }
+    *start_held = start;
 }
 
 /// The number of lives left, followed by an 'x'
@@ -591,7 +671,6 @@ impl Plugin for GamePlayPlugin {
                     .run_if(shows_control_keys),
             )
             .add_systems(Update, highlight_active_keys.run_if(shows_control_keys))
-            .add_systems(PostUpdate, use_2d_view_sprites)
             .add_systems(
                 Update,
                 (
@@ -2643,12 +2722,12 @@ mod tests {
     fn the_game_can_be_controlled_by_keyboard_mouse_and_gamepad() {
         let x = |app: &mut App| player_body(app).position.x;
         // Keyboard
-        let mut app = play(&level_with_finish());
+        let mut app = play(&tests_support::flat_level());
         let start = x(&mut app);
         walk(&mut app, KeyCode::ArrowRight, 20);
         assert!(x(&mut app) > start);
         // Mouse: pressing the image of a control key
-        let mut app = play(&level_with_finish());
+        let mut app = play(&tests_support::flat_level());
         let start = x(&mut app);
         let right = app
             .world_mut()
@@ -2663,7 +2742,7 @@ mod tests {
         }
         assert!(x(&mut app) > start);
         // Gamepad: the D-pad
-        let mut app = play(&level_with_finish());
+        let mut app = play(&tests_support::flat_level());
         let start = x(&mut app);
         let gamepad = app
             .world_mut()
@@ -2698,17 +2777,17 @@ mod tests {
             app.update();
         }
         assert!((x(&mut app) - stopped).abs() < 0.5);
-        // Gamepad: the left stick
+        // Gamepad: the left stick, pushed beyond its dead zone
         app.world_mut()
             .entity_mut(gamepad)
             .get_mut::<bevy::input::gamepad::Gamepad>()
             .unwrap()
             .analog_mut()
-            .set(bevy::input::gamepad::GamepadAxis::LeftStickX, -1.0);
+            .set(bevy::input::gamepad::GamepadAxis::LeftStickX, 1.0);
         for _ in 0..20 {
             app.update();
         }
-        assert!(x(&mut app) < stopped);
+        assert!(x(&mut app) > stopped);
     }
 
     /// Tests R5.7: There is no key for running, i.e. the player character cannot run

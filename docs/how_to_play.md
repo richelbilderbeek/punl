@@ -15,6 +15,16 @@ here the player sees, in the rain, an nsana at each side (in blue) and a crate i
 
 [![The Ardean View](images/how_to_play_ardean_view.png)](images/how_to_play_ardean_view.png)
 
+## Controls
+
+Play with the keyboard, the mouse or a gamepad:
+
+- **Keyboard**: the arrow keys to move and jump, Space as the action key, Escape to go back
+- **Mouse or touch screen**: press the images of the keys on the screen
+- **Gamepad**: the D-pad or the left stick to move and jump, the lower face button (A on most gamepads) as the action key, Start to go back
+
+Hold the action key for 3 seconds to trigger a flashbang.
+
 ## Beginner and Expert mode
 
 In the main menu, choose Beginner or Expert mode.
