@@ -5,6 +5,20 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-26: version 0.33: light and shadows, new colors, and a Graphics page
+
+Changes:
+
+- The sun shines on the 2D world, and things cast shadows: the Ardean View shows what is in shadow less bright, the 2D view shows the shadows in a faint sunlight
+- The outlines have new colors: dangerous parts of enemies are bright red or magenta, harmless parts bright green, neutral mobs less bright, each in its own color, and the nsana bright blue
+- The menu items fit within the circle of the Ardean View
+- A 'Graphics' page with the sprites and the animations, among which the stabbing of a walker enemy
+- The 'Contributing' page asks for playtesters
+
+[![The Ardean View and the 2D view with light and shadows](screenshots/2026-12-26_release_0_33/ardean_view_light.png)](screenshots/2026-12-26_release_0_33/ardean_view_light.png)
+[![The shadows in the 2D view](screenshots/2026-12-26_release_0_33/shadows_2d.png)](screenshots/2026-12-26_release_0_33/shadows_2d.png)
+[![The main menu, of which the items fit within the circle](screenshots/2026-12-26_release_0_33/menu.png)](screenshots/2026-12-26_release_0_33/menu.png)
+
 ## 2026-12-26: version 0.32: a walking Ra Nifid, the sun and an opening with a balloon
 
 Changes:

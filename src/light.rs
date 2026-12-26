@@ -242,7 +242,7 @@ mod tests {
         let shadow: Vec<usize> = (0..40)
             .filter(|&column| is_in_shadow(&level, &[], on_the_floor(column as f32 + 0.5), morning))
             .collect();
-        assert!(!shadow.is_empty());
+        assert_ne!(shadow.len(), 0);
         assert!(shadow.iter().all(|&column| column < 20), "{shadow:?}");
     }
 
@@ -303,7 +303,7 @@ mod tests {
         level.set_tile(20, 30, Tile::Ground);
         let center = Vec2::new(20.5, 5.0) * TILE_SIZE;
         let (light, shadow) = light_and_shadow_cells(&level, &[], center, sun_angle(5, false));
-        assert!(!shadow.is_empty());
+        assert_ne!(shadow.len(), 0);
         assert!(light.len() > shadow.len());
         assert!(shadow.iter().all(|cell| !light.contains(cell)));
         // In the game, the sunlight is only shown with the 2D view
