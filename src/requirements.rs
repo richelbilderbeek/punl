@@ -1486,6 +1486,42 @@ mod tests {
         );
     }
 
+    /// Tests R25.17: The 'Contributing' page has a section on AI-powered contributions, with a
+    /// prompt that can be copy-pasted to an AI agent, so that it contributes following the rules
+    /// of this project
+    #[test]
+    fn the_contributing_page_has_a_prompt_for_ai_agents() {
+        let page = contributing();
+        let section = page
+            .split("\n## AI-powered contributions\n")
+            .nth(1)
+            .unwrap()
+            .split("\n## ")
+            .next()
+            .unwrap()
+            .to_string();
+        let prompt = section
+            .split("```text")
+            .nth(1)
+            .unwrap()
+            .split("```")
+            .next()
+            .unwrap();
+        for rule in [
+            "CLAUDE.md",
+            "docs/requirements.md",
+            "/// Tests R",
+            "scripts/update_requirement_status_links.py",
+            "cargo fmt",
+            "cargo clippy --all-targets -- -D warnings",
+            "cargo test",
+            "pyspelling",
+            "Pull Request",
+        ] {
+            assert!(prompt.contains(rule), "{rule}");
+        }
+    }
+
     /// The guidelines for humans to contribute
     fn contributing() -> String {
         read("docs/contributing.md")
