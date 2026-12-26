@@ -162,11 +162,89 @@ mod tests {
         assert!(!read("Cargo.toml").contains(&["super", "ardean", "brothers"].join("_")));
     }
 
+    /// The rows of the table in the 'Animations' section of the 'Graphics' page
+    fn animation_rows() -> Vec<String> {
+        let page = read("docs/graphics.md");
+        let section = page.split("## Animations").nth(1).unwrap_or_default();
+        section
+            .lines()
+            .filter(|line| line.starts_with("| [!["))
+            .map(str::to_string)
+            .collect()
+    }
+
+    /// Tests R22.28: A 'Graphics' page shows all graphics of the game. Its 'Sprites' section has
+    /// what used to be on the 'Sprites' page
+    /// Tests R22.28.1: The 'Graphics' page has an 'Animations' section
+    #[test]
+    fn a_graphics_page_with_sprites_and_animations() {
+        let page = read("docs/graphics.md");
+        assert!(page.starts_with("# Graphics"));
+        assert!(page.contains("\n## Sprites\n"));
+        assert!(page.contains("\n## Animations\n"));
+        assert!(page.contains("[`player_1.svg`](sprites/player_1.svg)"));
+        assert!(!std::path::Path::new("docs/sprites.md").exists());
+        assert!(read("zensical.toml").contains(r#"{ "Graphics" = "graphics.md" }"#));
+    }
+
+    /// Tests R22.28.2: The 'Animations' section of the 'Graphics' page shows all animations in a
+    /// table with the columns 'Animation' and 'Description'
+    #[test]
+    fn the_animations_are_in_a_table() {
+        let page = read("docs/graphics.md");
+        let section = page.split("## Animations").nth(1).unwrap_or_default();
+        assert!(section.contains("| Animation | Description |"));
+        let rows = animation_rows();
+        let names: Vec<String> = std::fs::read_dir("assets/animations")
+            .unwrap()
+            .map(|entry| entry.unwrap().path())
+            .map(|path| path.strip_prefix("assets/").unwrap().display().to_string())
+            .collect();
+        assert!(names.len() >= 9);
+        for name in names {
+            assert!(
+                rows.iter().any(|row| row.contains(&format!("]({name})"))),
+                "{name}"
+            );
+        }
+    }
+
+    /// Tests R22.28.3: In the 'Animations' section of the 'Graphics' page, the 'Animation' column
+    /// shows the animation. Clicking the animation goes to its file in the GitHub repository
+    #[test]
+    fn clicking_an_animation_goes_to_its_file() {
+        let rows = animation_rows();
+        assert!(rows.len() >= 9);
+        for row in rows {
+            let name = row.split("](").nth(1).unwrap().split(')').next().unwrap();
+            assert!(name.starts_with("animations/"), "{row}");
+            assert!(name.ends_with(".svg"), "{row}");
+            assert!(std::path::Path::new(&format!("assets/{name}")).exists());
+            let link =
+                format!("(https://github.com/richelbilderbeek/punl/blob/main/assets/{name})");
+            assert!(row.contains(&link), "{row}");
+            let svg = read(&format!("assets/{name}"));
+            assert!(svg.contains("<animate "), "{name}");
+        }
+    }
+
+    /// Tests R22.28.4: In the 'Animations' section of the 'Graphics' page, the 'Description' column
+    /// describes what the animation is about
+    #[test]
+    fn every_animation_has_a_description() {
+        let rows = animation_rows();
+        assert!(rows.len() >= 9);
+        for row in rows {
+            let description = row.trim_end_matches('|').rsplit('|').next().unwrap().trim();
+            assert!(description.split_whitespace().count() >= 8, "{row}");
+        }
+    }
+
     /// Tests R3.10: All graphics are placeholders, that will be replaced by human-created graphics
     /// in the future
     #[test]
     fn all_graphics_are_placeholders() {
-        assert!(read("docs/sprites.md").contains(
+        assert!(read("docs/graphics.md").contains(
             "All graphics are placeholders, that will be replaced by human-created graphics in the future"
         ));
         assert!(read("docs/help_as_graphical_artist.md").contains('#'));
@@ -446,19 +524,19 @@ mod tests {
         }
     }
 
-    /// Tests R22.12: A 'Sprites' page with a table with the columns 'In-game sprite', 'Filename',
+    /// Tests R22.12: A 'Sprites' section on the 'Graphics' page with a table with the columns 'In-game sprite', 'Filename',
     /// '2D View sprite', '2D View filename', 'Level design sprite' and 'Description'
-    /// Tests R22.12.3: On the 'Sprites' page, the 'Filename' column has the name of the in-game
+    /// Tests R22.12.3: In the 'Sprites' section of the 'Graphics' page, the 'Filename' column has the name of the in-game
     /// sprite, in code markup, linking to the sprite on the website
-    /// Tests R22.12.4: On the 'Sprites' page, the '2D View sprite' and '2D View filename' columns
+    /// Tests R22.12.4: In the 'Sprites' section of the 'Graphics' page, the '2D View sprite' and '2D View filename' columns
     /// have the version of the sprite for [the 2D View](#7-the-2d-view) and its name, if any
-    /// Tests R22.12.5: On the 'Sprites' page, the 'Level design sprite' column has the tile in
+    /// Tests R22.12.5: In the 'Sprites' section of the 'Graphics' page, the 'Level design sprite' column has the tile in
     /// Tiled, if any. A sprite and its level design sprite are in the same row
-    /// Tests R22.12.6: On the 'Sprites' page, clicking a sprite goes to its file in the GitHub
+    /// Tests R22.12.6: In the 'Sprites' section of the 'Graphics' page, clicking a sprite goes to its file in the GitHub
     /// repository
     #[test]
     fn the_sprites_page_shows_both_kinds_of_sprites_linking_to_github() {
-        let text = read("docs/sprites.md");
+        let text = read("docs/graphics.md");
         assert!(text.contains(
             "| In-game sprite | Filename | 2D View sprite | 2D View filename | Level design sprite | Description |"
         ));
@@ -897,7 +975,7 @@ mod tests {
     /// with its internals having features as well
     #[test]
     fn every_sprite_has_a_version_for_the_2d_view() {
-        let page = read("docs/sprites.md");
+        let page = read("docs/graphics.md");
         for entry in std::fs::read_dir("assets/sprites").unwrap() {
             let path = entry.unwrap().path();
             let name = path.file_stem().unwrap().to_str().unwrap().to_string();
@@ -965,10 +1043,11 @@ mod tests {
         assert!(output.status.success(), "{output:?}");
     }
 
-    /// Tests R22.13: Every sprite is used in the game, and is in the table on the 'Sprites' page
+    /// Tests R22.13: Every sprite is used in the game, and is in the table of the 'Sprites' section of the 'Graphics'
+    /// page
     #[test]
     fn every_sprite_is_used_and_on_the_sprites_page() {
-        let page = read("docs/sprites.md");
+        let page = read("docs/graphics.md");
         assert!(!page.contains("Unused sprites"));
         for entry in std::fs::read_dir("assets/sprites").unwrap() {
             let path = entry.unwrap().path();
@@ -1834,10 +1913,10 @@ mod tests {
         assert!(script.contains("\"Punl: a 2D Journey\""));
     }
 
-    /// Tests R22.12.1: The 'Sprites' page shows all 4 spikes: pointing up, down, left and right
+    /// Tests R22.12.1: The 'Sprites' section of the 'Graphics' page shows all 4 spikes: pointing up, down, left and right
     #[test]
     fn the_sprites_page_shows_all_four_spikes() {
-        let page = read("docs/sprites.md");
+        let page = read("docs/graphics.md");
         for direction in ["up", "down", "left", "right"] {
             assert!(
                 page.contains(&format!("(sprites/spike_{direction}.svg)")),
@@ -1965,14 +2044,14 @@ mod tests {
         assert!(rules.contains("When the repo named `super_ardean_brothers` is absent"));
     }
 
-    /// Tests R22.12.2: In the tables on the 'Sprites' page, the description of each species of Arde
+    /// Tests R22.12.2: In the tables in the 'Sprites' section of the 'Graphics' page, the description of each species of Arde
     /// starts with its name and the species on Earth it is most similar to
-    /// Tests R22.12.2.1: For example, the description of the Balat Srar on the 'Sprites' page
+    /// Tests R22.12.2.1: For example, the description of the Balat Srar in the 'Sprites' section of the 'Graphics' page
     /// starts with 'The Balat Srar is an animal that is most similar to the oyster on Earth. It is
     /// a shell that looks like a long leaf, as in the book, lying still on the bottom'
     #[test]
     fn the_sprites_page_names_each_species_and_its_earth_counterpart() {
-        let page = read("docs/sprites.md");
+        let page = read("docs/graphics.md");
         for (file, name) in [
             ("balat_srar", "Balat Srar"),
             ("bes_sallur", "Bes Sallur"),
@@ -2035,7 +2114,7 @@ mod tests {
     /// Tests R22.8.2: The table of the plants and animals on the 'Arde' page has the columns
     /// 'Sprite' and 'Description'
     /// Tests R22.8.2.1: On the 'Arde' page, the description of each species starts with its name
-    /// and the species on Earth it is most similar to, as on the 'Sprites' page, e.g. 'The Balat
+    /// and the species on Earth it is most similar to, as in the 'Sprites' section of the 'Graphics' page, e.g. 'The Balat
     /// Srar is an animal that is most similar to the oyster on Earth.'
     #[test]
     fn the_arde_page_names_each_species_and_its_earth_counterpart() {
