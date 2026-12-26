@@ -1,6 +1,8 @@
 # Sound
 
 All music and sound effects of the game, to play here.
+All sound effects and music are placeholders, that will be replaced by human-created sound effects and music
+in the future: see [How to help as an audio artist](help_as_audio_artist.md).
 All are made by the scripts of the game: [`scripts/create_music.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_music.py)
 and [`scripts/create_level_music.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_level_music.py).
 
@@ -36,6 +38,7 @@ The music of earlier versions of the game. 'Until' is the date that a song was c
 | `death` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/death.ogg"></audio> |
 | `game_over` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/game_over.ogg"></audio> |
 | `game_won` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/game_won.ogg"></audio> |
+| `level_1` | 2026-12-26 | `cf9d62e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cf9d62e84fd529e8b6690ca9facd23b8624d72f1/assets/music/level_1.ogg"></audio> |
 | `level_1` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/level_1.ogg"></audio> |
 | `level_10` | 2026-12-22 | `03e62f0` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@03e62f0552ff744d0a68513ba32813c1e291efda/assets/music/level_10.ogg"></audio> |
 | `level_11` | 2026-12-22 | `03e62f0` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@03e62f0552ff744d0a68513ba32813c1e291efda/assets/music/level_11.ogg"></audio> |
@@ -49,6 +52,7 @@ The music of earlier versions of the game. 'Until' is the date that a song was c
 | `level_17` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_17.ogg"></audio> |
 | `level_18` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_18.ogg"></audio> |
 | `level_19` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_19.ogg"></audio> |
+| `level_2` | 2026-12-26 | `cf9d62e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cf9d62e84fd529e8b6690ca9facd23b8624d72f1/assets/music/level_2.ogg"></audio> |
 | `level_2` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/level_2.ogg"></audio> |
 | `level_20` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_20.ogg"></audio> |
 | `level_21` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_21.ogg"></audio> |
@@ -60,18 +64,26 @@ The music of earlier versions of the game. 'Until' is the date that a song was c
 | `level_27` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_27.ogg"></audio> |
 | `level_28` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_28.ogg"></audio> |
 | `level_29` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_29.ogg"></audio> |
+| `level_3` | 2026-12-26 | `cf9d62e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cf9d62e84fd529e8b6690ca9facd23b8624d72f1/assets/music/level_3.ogg"></audio> |
 | `level_3` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/level_3.ogg"></audio> |
 | `level_30` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_30.ogg"></audio> |
 | `level_31` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_31.ogg"></audio> |
 | `level_32` | 2026-12-21 | `901309d` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@901309d330e8609aeb1a5cb3b09b8dd2869b80aa/assets/music/level_32.ogg"></audio> |
+| `level_4` | 2026-12-26 | `cf9d62e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cf9d62e84fd529e8b6690ca9facd23b8624d72f1/assets/music/level_4.ogg"></audio> |
 | `level_4` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/level_4.ogg"></audio> |
+| `level_5` | 2026-12-26 | `cf9d62e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cf9d62e84fd529e8b6690ca9facd23b8624d72f1/assets/music/level_5.ogg"></audio> |
 | `level_5` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/level_5.ogg"></audio> |
+| `level_6` | 2026-12-26 | `cf9d62e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cf9d62e84fd529e8b6690ca9facd23b8624d72f1/assets/music/level_6.ogg"></audio> |
 | `level_6` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/level_6.ogg"></audio> |
+| `level_7` | 2026-12-26 | `cf9d62e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cf9d62e84fd529e8b6690ca9facd23b8624d72f1/assets/music/level_7.ogg"></audio> |
 | `level_7` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/level_7.ogg"></audio> |
+| `level_8` | 2026-12-26 | `cf9d62e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cf9d62e84fd529e8b6690ca9facd23b8624d72f1/assets/music/level_8.ogg"></audio> |
 | `level_8` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/level_8.ogg"></audio> |
+| `level_9` | 2026-12-26 | `cf9d62e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cf9d62e84fd529e8b6690ca9facd23b8624d72f1/assets/music/level_9.ogg"></audio> |
 | `level_9` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/level_9.ogg"></audio> |
 | `level_cleared` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/level_cleared.ogg"></audio> |
 | `star_power` | 2026-12-22 | `672bacf` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@672bacf80fef9a05769c74e8f716e33f04e3665e/assets/music/star_power.ogg"></audio> |
+| `theme` | 2026-12-26 | `cf9d62e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cf9d62e84fd529e8b6690ca9facd23b8624d72f1/assets/music/theme.ogg"></audio> |
 | `theme` | 2026-12-23 | `045a1dd` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@045a1dd8db8818fa796b61954e0dc6ca8e559cb3/assets/music/theme.ogg"></audio> |
 
 ## Sound effects

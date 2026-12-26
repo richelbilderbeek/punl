@@ -70,6 +70,8 @@ def main():
     page = f"""# Sound
 
 All music and sound effects of the game, to play here.
+All sound effects and music are placeholders, that will be replaced by human-created sound effects and music
+in the future: see [How to help as an audio artist](help_as_audio_artist.md).
 All are made by the scripts of the game: [`scripts/create_music.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_music.py)
 and [`scripts/create_level_music.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_level_music.py).
 

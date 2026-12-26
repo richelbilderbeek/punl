@@ -162,6 +162,27 @@ mod tests {
         assert!(!read("Cargo.toml").contains(&["super", "ardean", "brothers"].join("_")));
     }
 
+    /// Tests R3.10: All graphics are placeholders, that will be replaced by human-created graphics
+    /// in the future
+    #[test]
+    fn all_graphics_are_placeholders() {
+        assert!(read("docs/sprites.md").contains(
+            "All graphics are placeholders, that will be replaced by human-created graphics in the future"
+        ));
+        assert!(read("docs/help_as_graphical_artist.md").contains('#'));
+    }
+
+    /// Tests R3.11: All sound effects and music are placeholders, that will be replaced by
+    /// human-created sound effects and music in the future
+    #[test]
+    fn all_sound_effects_and_music_are_placeholders() {
+        let page = read("docs/sound.md").replace('\n', " ");
+        assert!(page.contains(
+            "All sound effects and music are placeholders, that will be replaced by human-created sound effects and music in the future"
+        ));
+        assert!(read("docs/help_as_audio_artist.md").contains('#'));
+    }
+
     /// Tests R3.1: The code is at <https://github.com/richelbilderbeek/punl>
     #[test]
     fn the_code_is_on_github() {
