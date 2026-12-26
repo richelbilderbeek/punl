@@ -895,6 +895,43 @@ mod tests {
         }
     }
 
+    /// Tests R8.2.2: The insides of a 2D View sprite resemble the insides of what it shows.
+    /// For example, all animals have muscles and organs, and a walker enemy has three
+    /// compartments, separated by harder bone-like tissue
+    #[test]
+    fn the_insides_of_the_2d_view_sprites_resemble_what_is_inside() {
+        let bone = r##"stroke="#efe6cc""##;
+        let muscle = r##"stroke="#c04040""##;
+        let heart = r##"fill="#e02040""##;
+        let spike = r##"stroke="#ff4040""##;
+        // A walker enemy has three compartments, separated by two bone-like walls,
+        // with muscles, and a folded spike in a compartment with a spike
+        let harmless = read("assets/sprites_2d/harmless_walker.svg");
+        assert!(harmless.matches(bone).count() >= 2);
+        assert!(harmless.contains(muscle));
+        assert!(!harmless.contains(spike));
+        assert_eq!(
+            read("assets/sprites_2d/aggressive_walker.svg")
+                .matches(spike)
+                .count(),
+            3
+        );
+        assert_eq!(
+            read("assets/sprites_2d/forward_walker.svg")
+                .matches(spike)
+                .count(),
+            1
+        );
+        // Animals have muscles and organs
+        for name in ["player_1", "nsana", "ra_nifid", "tahti_neml", "mil_dwili"] {
+            let svg = read(&format!("assets/sprites_2d/{name}.svg"));
+            assert!(svg.contains(muscle) || svg.contains(bone), "{name}");
+            assert!(svg.contains(heart), "{name}");
+        }
+        // The insides stay within the outline
+        assert!(harmless.contains("clip-path"));
+    }
+
     /// Tests R22.13: Every sprite is used in the game, and is in the table on the 'Sprites' page
     #[test]
     fn every_sprite_is_used_and_on_the_sprites_page() {

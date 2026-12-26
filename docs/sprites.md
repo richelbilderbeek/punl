@@ -13,7 +13,9 @@ The Ardean View only sees the outline of a sprite.
 The 2D view can look inside: each sprite that the Ardean View sees has a version for the 2D view,
 in [`assets/sprites_2d`](https://github.com/richelbilderbeek/punl/tree/main/assets/sprites_2d),
 which also shows its insides, see [R8.2.1](requirements.md#8-sprites).
-For now, these insides are placeholders: a light fill, a smaller copy of the outline and a round core.
+The insides resemble what is inside: animals have muscles, organs, bones and nerves,
+the enemies have compartments separated by bone-like walls, with folded spikes in some,
+plants have veins and cells, and objects show their material.
 
 <div class="sprite-table" markdown>
 
