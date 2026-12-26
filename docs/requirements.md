@@ -981,6 +981,8 @@ Developer mode is for the developers of the game, to test it.
 | R22.28.2 | The 'Animations' section of the 'Graphics' page shows all animations in a table with the columns 'Animation' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L190) |
 | R22.28.3 | In the 'Animations' section of the 'Graphics' page, the 'Animation' column shows the animation. Clicking the animation goes to its file in the GitHub repository | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L212), [2](animations/player_1.svg) |
 | R22.28.4 | In the 'Animations' section of the 'Graphics' page, the 'Description' column describes what the animation is about | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L236) |
+| R22.28.5 | The 'Animations' section of the 'Graphics' page shows the stabbing of a walker enemy, in the outline of how its physiology unfolds: muscles pull the red outside of the shell away, then other muscles extend the red spike. Its 2D View version shows the bone between the compartments in grey, the muscles that pull the shell in blue and the muscles that extend the spike in purple | To do | [#1](https://github.com/richelbilderbeek/punl/issues/1) |
+| R22.29 | The 'Contributing' page asks for playtesters: new players, of whom we watch where they get stuck or die, to tune the difficulty | To do | [#9](https://github.com/richelbilderbeek/punl/issues/9) |
 
 ## 23. Runtime speed profile
 

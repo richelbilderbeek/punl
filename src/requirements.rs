@@ -424,6 +424,43 @@ mod tests {
         }
     }
 
+    /// Tests R22.28.5: The 'Animations' section of the 'Graphics' page shows the stabbing of a
+    /// walker enemy, in the outline of how its physiology unfolds: muscles pull the red outside of
+    /// the shell away, then other muscles extend the red spike. Its 2D View version shows the bone
+    /// between the compartments in grey, the muscles that pull the shell in blue and the muscles
+    /// that extend the spike in purple
+    #[test]
+    fn the_stabbing_of_a_walker_enemy_is_an_animation() {
+        let rows = animation_rows();
+        for name in ["forward_walker_stabbing", "forward_walker_stabbing_2d"] {
+            assert!(
+                rows.iter()
+                    .any(|row| row.contains(&format!("](animations/{name}.svg)"))),
+                "{name}"
+            );
+            let svg = read(&format!("assets/animations/{name}.svg"));
+            // The red outside of the shell moves away, and the red spike grows
+            assert!(svg.contains(r#"<g class="shell""#), "{name}");
+            assert!(svg.contains(r#"<g class="spike""#), "{name}");
+            assert!(svg.contains(r#"type="translate""#), "{name}");
+            assert!(svg.contains(r#"type="scale""#), "{name}");
+        }
+        let insides = read("assets/animations/forward_walker_stabbing_2d.svg");
+        assert!(insides.contains(r#"class="bone""#));
+        assert!(insides.contains(r#"class="shell-muscle""#));
+        assert!(insides.contains(r#"class="spike-muscle""#));
+    }
+
+    /// Tests R22.29: The 'Contributing' page asks for playtesters: new players, of whom we watch
+    /// where they get stuck or die, to tune the difficulty
+    #[test]
+    fn the_contributing_page_asks_for_playtesters() {
+        let page = read("docs/contributing.md");
+        assert!(page.contains("## Playtesting"));
+        assert!(page.contains("where they get stuck or die"));
+        assert!(page.contains("(help_as_beta_tester.md)"));
+    }
+
     /// Tests R3.10: All graphics are placeholders, that will be replaced by human-created graphics
     /// in the future
     #[test]
