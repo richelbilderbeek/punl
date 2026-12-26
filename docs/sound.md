@@ -82,6 +82,7 @@ The music of earlier versions of the game. 'Until' is the date that a song was c
 | `aggressive_floater` | <audio controls preload="none" src="sounds/aggressive_floater.ogg"></audio> |
 | `aggressive_walker` | <audio controls preload="none" src="sounds/aggressive_walker.ogg"></audio> |
 | `balat_srar` | <audio controls preload="none" src="sounds/balat_srar.ogg"></audio> |
+| `bar_prala` | <audio controls preload="none" src="sounds/bar_prala.ogg"></audio> |
 | `bes_sallur` | <audio controls preload="none" src="sounds/bes_sallur.ogg"></audio> |
 | `downward_bouncer` | <audio controls preload="none" src="sounds/downward_bouncer.ogg"></audio> |
 | `downward_floater` | <audio controls preload="none" src="sounds/downward_floater.ogg"></audio> |
@@ -96,15 +97,22 @@ The music of earlier versions of the game. 'Until' is the date that a song was c
 | `harmless_walker` | <audio controls preload="none" src="sounds/harmless_walker.ogg"></audio> |
 | `hit` | <audio controls preload="none" src="sounds/hit.ogg"></audio> |
 | `horizontal_walker` | <audio controls preload="none" src="sounds/horizontal_walker.ogg"></audio> |
+| `ilma_kabosh` | <audio controls preload="none" src="sounds/ilma_kabosh.ogg"></audio> |
+| `jirri_basla` | <audio controls preload="none" src="sounds/jirri_basla.ogg"></audio> |
 | `key` | <audio controls preload="none" src="sounds/key.ogg"></audio> |
 | `mil_dwili` | <audio controls preload="none" src="sounds/mil_dwili.ogg"></audio> |
+| `murmur` | <audio controls preload="none" src="sounds/murmur.ogg"></audio> |
+| `nsana` | <audio controls preload="none" src="sounds/nsana.ogg"></audio> |
 | `plant_enemy` | <audio controls preload="none" src="sounds/plant_enemy.ogg"></audio> |
 | `pling` | <audio controls preload="none" src="sounds/pling.ogg"></audio> |
+| `ra_nifid` | <audio controls preload="none" src="sounds/ra_nifid.ogg"></audio> |
+| `shrine` | <audio controls preload="none" src="sounds/shrine.ogg"></audio> |
 | `stomp` | <audio controls preload="none" src="sounds/stomp.ogg"></audio> |
 | `tahti_neml` | <audio controls preload="none" src="sounds/tahti_neml.ogg"></audio> |
 | `upwards_bouncer` | <audio controls preload="none" src="sounds/upwards_bouncer.ogg"></audio> |
 | `upwards_floater` | <audio controls preload="none" src="sounds/upwards_floater.ogg"></audio> |
 | `upwards_walker` | <audio controls preload="none" src="sounds/upwards_walker.ogg"></audio> |
+| `zar_hyet` | <audio controls preload="none" src="sounds/zar_hyet.ogg"></audio> |
 
 ## Past sound effects
 
@@ -131,6 +139,8 @@ The sound effects of earlier versions of the game.
 | `flying_shell_enemy` | 2026-12-22 | `b98a66e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@b98a66e88a8edd6333d8f7b54eca90040902fc2b/assets/sounds/flying_shell_enemy.ogg"></audio> |
 | `hammer_enemy` | 2026-12-22 | `cb504da` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@cb504da8fe3634e41ae4a497d7871713e96a70ac/assets/sounds/hammer_enemy.ogg"></audio> |
 | `hammer_enemy` | 2026-12-22 | `b98a66e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@b98a66e88a8edd6333d8f7b54eca90040902fc2b/assets/sounds/hammer_enemy.ogg"></audio> |
+| `key` | 2026-12-25 | `9bc1d61` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@9bc1d61cda9871f7d432bf2acadc79bac45e7627/assets/sounds/key.ogg"></audio> |
+| `key` | 2026-12-25 | `7337fe4` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@7337fe4b269ad6024916bb90cbc28a6111e8c6b6/assets/sounds/key.ogg"></audio> |
 | `lava_ball_enemy` | 2026-12-22 | `1b0f222` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@1b0f2223f39711fe15b072b14effb616d4266da9/assets/sounds/lava_ball_enemy.ogg"></audio> |
 | `lava_ball_enemy` | 2026-12-22 | `b98a66e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@b98a66e88a8edd6333d8f7b54eca90040902fc2b/assets/sounds/lava_ball_enemy.ogg"></audio> |
 | `plant_enemy` | 2026-12-22 | `b98a66e` | <audio controls preload="none" src="https://cdn.jsdelivr.net/gh/richelbilderbeek/punl@b98a66e88a8edd6333d8f7b54eca90040902fc2b/assets/sounds/plant_enemy.ogg"></audio> |

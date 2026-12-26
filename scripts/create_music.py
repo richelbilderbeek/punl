@@ -12,6 +12,8 @@
 - assets/sounds/flashbang.ogg: a bang, for when a flashbang is triggered
 - assets/music/level_cleared.ogg: a 5 second happy song for when a level is cleared
 - assets/music/game_won.ogg: a 10 second happy song for when the game is won
+- assets/sounds/<mob>.ogg: the soft sound of every kind of neutral mob
+- assets/sounds/murmur.ogg: a short murmur, for when a text balloon appears
 
 All music fits the tranquil culture of Arde: it has a retro vibe, yet is
 smooth, mellow, synthy and ambient, without too many high notes.
@@ -267,6 +269,42 @@ ENEMY_SOUNDS = {
 }
 
 
+# The soft sound of every kind of neutral mob: base frequency, wave, notes, duration, wobble, slide.
+# These are softer and calmer than the sounds of the enemies
+MOB_SOUNDS = {
+    # A mushroom that hums softly
+    "bar_prala": (150, "triangle", [0, 0, 2, 0], 1.6, 0.02, 0.0),
+    # A crop that rustles in the wind
+    "jirri_basla": (420, "noise", [0, 0, 0, 0], 1.2, 0.0, 0.0),
+    # The shrine of Dahl Radam: a slow chime
+    "shrine": (262, "triangle", [0, 7, 12, 7], 2.0, 0.01, 0.0),
+    # A Ra Nifid hoots
+    "ra_nifid": (300, "triangle", [0, 5, 0, -3], 1.0, 0.04, 0.0),
+    # An Ilma Kabosh bubbles on the water
+    "ilma_kabosh": (520, "triangle", [0, 4, 0, 7], 0.6, 0.08, 0.2),
+    # An nsana hums a tune while walking
+    "nsana": (247, "triangle", [0, 2, 4, 2], 1.2, 0.0, 0.0),
+    # A Zar Hyet: a tiny high squeak
+    "zar_hyet": (1300, "triangle", [0, 0], 0.4, 0.1, 0.0),
+}
+
+
+def murmur_sound():
+    """A short sound, as of a voice that murmurs, for when a text balloon appears:
+    a few soft syllables, at slightly different heights"""
+    syllables = [0, 3, -2, 2, 0]
+    total = []
+    for step in syllables:
+        n = int(0.07 * SAMPLE_RATE)
+        t = np.arange(n) / SAMPLE_RATE
+        freq = 220 * 2 ** (step / 12) * (1 + 0.03 * np.sin(2 * np.pi * 30 * t))
+        phase = np.cumsum(freq) / SAMPLE_RATE
+        sound = 2 * np.abs(2 * (phase % 1.0) - 1) - 1
+        total.append(sound * envelope(n, release=0.03))
+        total.append(np.zeros(int(0.02 * SAMPLE_RATE)))
+    return np.concatenate(total) * 0.35
+
+
 def write_ogg(samples, target, quality=4):
     """Save samples, between -1 and 1, as an OGG file, of a quality from 0 to 10"""
     samples = (samples * 32767).astype(np.int16)
@@ -295,6 +333,9 @@ def main():
     write_ogg(flashbang_sound(), "assets/sounds/flashbang.ogg")
     for name, (base, wave, notes, duration, wobble, slide) in ENEMY_SOUNDS.items():
         write_ogg(enemy_sound(base, wave, notes, duration, wobble, slide), f"assets/sounds/{name}.ogg")
+    for name, (base, wave, notes, duration, wobble, slide) in MOB_SOUNDS.items():
+        write_ogg(0.6 * enemy_sound(base, wave, notes, duration, wobble, slide), f"assets/sounds/{name}.ogg")
+    write_ogg(murmur_sound(), "assets/sounds/murmur.ogg")
     write_ogg(game_over_song(), "assets/music/game_over.ogg")
     write_ogg(happy_song(LEVEL_CLEARED_CHORDS, LEVEL_CLEARED_MELODY, 5.0), "assets/music/level_cleared.ogg")
     write_ogg(happy_song(GAME_WON_CHORDS, GAME_WON_MELODY, 10.0), "assets/music/game_won.ogg")

@@ -89,6 +89,9 @@ def compose(seed, kind):
     root = 45 + rng.randint(0, 7)  # Between A2 and E3
     tempo = rng.randint(slowest, fastest)
     progression = rng.choice(progressions)
+    # For more variety, a song has two parts with different chords: A, A, B, A
+    others = [other for other in progressions if other != progression]
+    second_part = rng.choice(others) if others else progression[2:] + progression[:2]
     pattern = list(rng.choice(PATTERNS))
     melody_rhythms = [rng.choice(MELODY_RHYTHMS) for _ in progression]
     bars = []
@@ -96,7 +99,8 @@ def compose(seed, kind):
         if cycle > 0:
             # Like a Vanizlan frieze, the pattern changes a little bit every time
             pattern[rng.randint(1, 7)] = rng.randint(0, 3)
-        for bar, degree in enumerate(progression):
+        part = second_part if cycle == 2 else progression
+        for bar, degree in enumerate(part):
             chord = chord_notes(root, scale, degree)
             melody = []
             if cycle > 0:

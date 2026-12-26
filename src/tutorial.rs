@@ -107,9 +107,27 @@ pub fn talk_parts(
 /// The text balloons of the tutorial
 pub struct TutorialPlugin;
 
+/// When a text balloon appears, a short sound plays, as of a voice that murmurs
+fn murmur_at_new_text_balloons(
+    mut commands: Commands,
+    asset_server: Option<Res<AssetServer>>,
+    balloons: Query<(), Added<TextBalloon>>,
+) {
+    let Some(asset_server) = asset_server else {
+        return;
+    };
+    if !balloons.is_empty() {
+        commands.spawn((
+            AudioPlayer::<AudioSource>::new(asset_server.load(MURMUR_PATH)),
+            PlaybackSettings::DESPAWN,
+        ));
+    }
+}
+
 impl Plugin for TutorialPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(OnEnter(AppState::Playing), spawn_first_text_balloon)
+        app.add_systems(Update, murmur_at_new_text_balloons)
+            .add_systems(OnEnter(AppState::Playing), spawn_first_text_balloon)
             .add_systems(
                 Update,
                 (remove_balloon_after_moving_right, follow_progress)
@@ -355,7 +373,8 @@ mod tests {
                     .is_some_and(|path| path.to_string() == crate::tutorial::MURMUR_PATH)
             })
             .count();
-        assert_eq!(murmurs, 1);
+        // The tip in the main menu, then Yendred in the opening sequence
+        assert_eq!(murmurs, 2);
         assert!(std::path::Path::new(&format!("assets/{}", crate::tutorial::MURMUR_PATH)).exists());
     }
 

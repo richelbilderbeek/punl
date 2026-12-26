@@ -1,4 +1,4 @@
-//! The sounds of the enemies: every kind of enemy makes its own sound, continuously,
+//! The sounds of the enemies and the neutral mobs: every kind makes its own sound, continuously,
 //! which is audible when the player is within 10 blocks, and louder when the enemy is closer.
 //! The sounds are created by `scripts/create_music.py`
 
@@ -22,7 +22,12 @@ pub fn enemy_sound_names() -> Vec<&'static str> {
 /// The names of the neutral mobs that make a sound, each its own sound
 #[must_use]
 pub fn mob_sound_names() -> Vec<&'static str> {
-    Vec::new()
+    let mut names: Vec<&'static str> = crate::mobs::MobKind::ALL
+        .iter()
+        .map(|kind| kind.tile().name())
+        .collect();
+    names.extend(["nsana", "zar_hyet"]);
+    names
 }
 
 /// The path of the sound of an enemy, in the assets folder
@@ -74,18 +79,36 @@ fn start_enemy_sounds(
     mut commands: Commands,
     asset_server: Res<AssetServer>,
     enemies: Query<
-        (Entity, Option<&Enemy>, Option<&WalkEnemy>),
         (
-            Or<(With<Enemy>, With<WalkEnemy>, With<PlantEnemy>)>,
+            Entity,
+            Option<&Enemy>,
+            Option<&WalkEnemy>,
+            Option<&crate::mobs::Mob>,
+            Has<crate::nsana::Nsana>,
+            Has<crate::zar_hyet::ZarHyet>,
+        ),
+        (
+            Or<(
+                With<Enemy>,
+                With<WalkEnemy>,
+                With<PlantEnemy>,
+                With<crate::mobs::Mob>,
+                With<crate::nsana::Nsana>,
+                With<crate::zar_hyet::ZarHyet>,
+            )>,
             Without<MakesSound>,
         ),
     >,
 ) {
-    for (entity, enemy, walker) in &enemies {
-        let name = match (enemy, walker) {
-            (Some(enemy), _) => enemy.kind.name(),
-            (None, Some(walker)) => walker.kind.name(),
-            (None, None) => "plant_enemy",
+    for (entity, enemy, walker, mob, nsana, zar_hyet) in &enemies {
+        // The neutral mobs make their sounds too, in the same way
+        let name = match (enemy, walker, mob) {
+            (Some(enemy), _, _) => enemy.kind.name(),
+            (None, Some(walker), _) => walker.kind.name(),
+            (None, None, Some(mob)) => mob.0.tile().name(),
+            (None, None, None) if nsana => "nsana",
+            (None, None, None) if zar_hyet => "zar_hyet",
+            (None, None, None) => "plant_enemy",
         };
         commands.entity(entity).insert(MakesSound);
         commands.spawn((
