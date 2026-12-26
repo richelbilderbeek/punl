@@ -915,6 +915,8 @@ Developer mode is for the developers of the game, to test it.
 | R20.7 | F6 gives the player an extra flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L548) |
 | R20.8 | Developer mode can only be triggered by users that have a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L319) |
 | R20.9 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L358) |
+| R20.10 | F8 makes the player invincible: whenever the player is damaged, it does not die. Pressing F8 again makes the player vulnerable again | To do | [1](https://github.com/richelbilderbeek/punl/issues/91) |
+| R20.11 | F9 makes the player fly: it moves in the direction of the arrow keys, also up and down, without falling, and through blocks. Pressing F9 again makes the player walk again | To do | [1](https://github.com/richelbilderbeek/punl/issues/92) |
 
 ## 21. Continuous integration
 

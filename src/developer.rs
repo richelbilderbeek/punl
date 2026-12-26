@@ -28,6 +28,15 @@ pub struct DeveloperMode(pub bool);
 #[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
 pub struct TwoDView(pub bool);
 
+/// Is the player invincible, in developer mode? Whenever it is damaged, it does not die
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
+pub struct DeveloperInvincible(pub bool);
+
+/// Does the player fly, in developer mode? It moves in the direction of the arrow keys,
+/// also up and down, without falling, and through blocks
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
+pub struct DeveloperFlying(pub bool);
+
 /// The last keys typed, as letters, to see if the developer code is typed
 #[derive(Resource, Debug, Default, Clone, PartialEq)]
 pub struct Typed(pub String);
@@ -236,6 +245,84 @@ mod tests {
     /// Tests R20.1: Developer mode is turned on by typing `iloverichel` anywhere:
     /// all letters in lowercase, without spaces. A pling is heard when developer mode is turned on.
     /// Developer mode cannot be turned off
+    /// Tests R20.10: F8 makes the player invincible: whenever the player is damaged, it does not
+    /// die. Pressing F8 again makes the player vulnerable again
+    #[test]
+    fn f8_makes_the_player_invincible() {
+        let mut app = test_app();
+        go_to(&mut app, crate::app_state::AppState::Playing);
+        app.update();
+        press(&mut app, KeyCode::F8);
+        assert_eq!(
+            *app.world().resource::<DeveloperInvincible>(),
+            DeveloperInvincible(true)
+        );
+        // Damaged, the player does not die
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<crate::game::Player>>()
+            .single(app.world())
+            .unwrap();
+        app.world_mut().entity_mut(player).insert(crate::game::Hurt);
+        app.update();
+        assert!(!app.world().contains_resource::<crate::game::Death>());
+        press(&mut app, KeyCode::F8);
+        assert_eq!(
+            *app.world().resource::<DeveloperInvincible>(),
+            DeveloperInvincible(false)
+        );
+        app.world_mut().entity_mut(player).insert(crate::game::Hurt);
+        app.update();
+        assert!(app.world().contains_resource::<crate::game::Death>());
+    }
+
+    /// Tests R20.11: F9 makes the player fly: it moves in the direction of the arrow keys, also up
+    /// and down, without falling, and through blocks. Pressing F9 again makes the player walk again
+    #[test]
+    fn f9_makes_the_player_fly() {
+        let mut app = test_app();
+        go_to(&mut app, crate::app_state::AppState::Playing);
+        app.update();
+        let height = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&crate::physics::Body, With<crate::game::Player>>()
+                .single(app.world())
+                .unwrap()
+                .position
+                .y
+        };
+        press(&mut app, KeyCode::F9);
+        assert_eq!(
+            *app.world().resource::<DeveloperFlying>(),
+            DeveloperFlying(true)
+        );
+        // Up goes up, without falling back
+        let start = height(&mut app);
+        hold(&mut app, KeyCode::ArrowUp);
+        for _ in 0..20 {
+            app.update();
+        }
+        release(&mut app, KeyCode::ArrowUp);
+        let up = height(&mut app);
+        assert!(up > start + 1.0);
+        for _ in 0..20 {
+            app.update();
+        }
+        assert!((height(&mut app) - up).abs() < 0.01);
+        // Down goes down, also through the ground
+        hold(&mut app, KeyCode::ArrowDown);
+        for _ in 0..60 {
+            app.update();
+        }
+        release(&mut app, KeyCode::ArrowDown);
+        assert!(height(&mut app) < start - 1.0);
+        press(&mut app, KeyCode::F9);
+        assert_eq!(
+            *app.world().resource::<DeveloperFlying>(),
+            DeveloperFlying(false)
+        );
+    }
+
     #[test]
     fn typing_iloverichel_turns_on_developer_mode() {
         let mut app = test_app_without_developer_mode();
