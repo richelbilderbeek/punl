@@ -1,14 +1,15 @@
 //! The light of the sun, that shines on the 2D world of the game: things cast shadows.
 //!
 //! A point is in shadow when the line from it towards the sun hits a block,
-//! or one of the moving creatures: the players, the enemies and the mobs.
+//! or something with a body: a player, an enemy, a mob or an item.
 //! What is in shadow is less bright, but never darker than a minimum brightness,
 //! as if light is scattered by the sky.
-//! The Ardean View shows what is in shadow less bright,
-//! the 2D view shows the shadows as dark areas.
+//! The Ardean View shows what is in shadow less bright.
+//! The 2D view shows the sunlight as a faint light in the sky, so that the shadows,
+//! where there is no sunlight, are seen.
 
 use crate::app_state::AppState;
-use crate::ardean_view::{SIGHT_DISTANCE, box_hit, tile_hit};
+use crate::ardean_view::{SIGHT_DISTANCE, SUN_COLOR, box_hit, tile_hit};
 use crate::game::{CurrentLevel, LevelNumber, Player, ShowsInsides};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
@@ -23,16 +24,19 @@ pub const SHADOW_BRIGHTNESS: f32 = 0.45;
 /// How far a shadow can reach: the line towards the sun is followed this far
 pub const SHADOW_DISTANCE: f32 = SIGHT_DISTANCE;
 
-/// The size of a square of the shadows in the 2D view: half a block
+/// The size of a square of the light and the shadows in the 2D view: half a block
 pub const SHADOW_CELL: f32 = TILE_SIZE / 2.0;
 
-/// The shadows in the 2D view are drawn above the tiles and the sprites,
-/// below the Ardean View
-pub const SHADOW_Z: f32 = 5.0;
+/// The sunlight in the 2D view is drawn behind everything
+pub const SUNLIGHT_Z: f32 = -1.0;
 
-/// How far the shadows in the 2D view are drawn around the player, in blocks:
+/// How strong the sunlight in the 2D view is, mixed in linear light: a faint light,
+/// as the sky of the 2D view is black
+pub const SUNLIGHT_ALPHA: f32 = 0.03;
+
+/// How far the light and shadows in the 2D view are drawn around the player, in blocks:
 /// a bit more than half the width and half the height of what is shown
-pub const SHADOW_REACH: Vec2 = Vec2::new(10.0, 9.0);
+pub const SHADOW_REACH: Vec2 = Vec2::new(11.0, 10.0);
 
 /// Something that casts a shadow: the center and half the size of its box
 pub type Caster = (Vec2, Vec2);
@@ -67,33 +71,50 @@ pub fn in_shadow(color: Color) -> Color {
     )
 }
 
-/// The color of the shadows in the 2D view: black, that lets through as much light
-/// as the minimum brightness
+/// The color of the sunlight in the 2D view: a faint light, of the color of the sun
 #[must_use]
-pub fn shadow_color() -> Color {
-    Color::srgba(0.0, 0.0, 0.0, 1.0 - SHADOW_BRIGHTNESS)
+pub fn sunlight_color() -> Color {
+    SUN_COLOR.with_alpha(SUNLIGHT_ALPHA)
 }
 
-/// The squares of the 2D view, around a center, that are in shadow.
-/// Only the squares that are not in a block: the blocks are drawn themselves
+/// The squares of the 2D view around a center that are not in a block:
+/// the ones in the light of the sun, and the ones in shadow
 #[must_use]
-pub fn shadow_cells(level: &Level, casters: &[Caster], center: Vec2, sun_angle: f32) -> Vec<Vec2> {
+pub fn light_and_shadow_cells(
+    level: &Level,
+    casters: &[Caster],
+    center: Vec2,
+    sun_angle: f32,
+) -> (Vec<Vec2>, Vec<Vec2>) {
     let reach = SHADOW_REACH * TILE_SIZE;
     let first = ((center - reach) / SHADOW_CELL).floor();
     let last = ((center + reach) / SHADOW_CELL).ceil();
-    let mut cells = Vec::new();
+    let mut light = Vec::new();
+    let mut shadow = Vec::new();
     for row in first.y as i32..last.y as i32 {
         for column in first.x as i32..last.x as i32 {
             let cell = Vec2::new(column as f32 + 0.5, row as f32 + 0.5) * SHADOW_CELL;
             let tile_column = (cell.x / TILE_SIZE).floor() as i32;
             let world_row = (cell.y / TILE_SIZE).floor() as i32;
             let tile = level.tile(tile_column, level.height() as i32 - 1 - world_row);
-            if tile == Tile::Empty && is_in_shadow(level, casters, cell, sun_angle) {
-                cells.push(cell);
+            if tile != Tile::Empty {
+                continue;
+            }
+            if is_in_shadow(level, casters, cell, sun_angle) {
+                shadow.push(cell);
+            } else {
+                light.push(cell);
             }
         }
     }
-    cells
+    (light, shadow)
+}
+
+/// The squares of the 2D view, around a center, that are in shadow.
+/// Only the squares that are not in a block
+#[must_use]
+pub fn shadow_cells(level: &Level, casters: &[Caster], center: Vec2, sun_angle: f32) -> Vec<Vec2> {
+    light_and_shadow_cells(level, casters, center, sun_angle).1
 }
 
 /// A mesh of squares, one at each center
@@ -117,59 +138,60 @@ pub fn squares_mesh(centers: &[Vec2], size: f32) -> Mesh {
     .with_inserted_indices(Indices::U32(indices))
 }
 
-/// The shadows in the 2D view
+/// The sunlight in the 2D view: the squares in the light of the sun.
+/// Where there is no sunlight, there is a shadow
 #[derive(Component)]
-pub struct Shadows;
+pub struct Sunlight;
 
-/// Shows the shadows in the 2D view
+/// Shows the light and the shadows in the 2D view
 pub struct LightPlugin;
 
 impl Plugin for LightPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(OnEnter(AppState::Playing), spawn_shadows)
-            .add_systems(Update, update_shadows.run_if(in_state(AppState::Playing)));
+        app.add_systems(OnEnter(AppState::Playing), spawn_sunlight)
+            .add_systems(Update, update_sunlight.run_if(in_state(AppState::Playing)));
     }
 }
 
-/// The shadows in the 2D view, which are only shown with the 2D view
-fn spawn_shadows(
+/// The sunlight in the 2D view, which is only shown with the 2D view
+fn spawn_sunlight(
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<ColorMaterial>>,
 ) {
     commands.spawn((
         DespawnOnExit(AppState::Playing),
-        Shadows,
+        Sunlight,
         Visibility::Hidden,
         Mesh2d(meshes.add(squares_mesh(&[], SHADOW_CELL))),
-        MeshMaterial2d(materials.add(ColorMaterial::from_color(shadow_color()))),
-        Transform::from_xyz(0.0, 0.0, SHADOW_Z),
+        MeshMaterial2d(materials.add(ColorMaterial::from_color(sunlight_color()))),
+        Transform::from_xyz(0.0, 0.0, SUNLIGHT_Z),
     ));
 }
 
-/// The shadows around the main character, cast by the blocks and by all that has a body:
-/// the moving creatures, and the items
-fn update_shadows(
-    level: Res<CurrentLevel>,
+/// The sunlight around the main character, with the shadows cast by the blocks and by all
+/// that has a body: the moving creatures, and the items
+fn update_sunlight(
+    level: Option<Res<CurrentLevel>>,
     level_number: Option<Res<LevelNumber>>,
     players: Query<&Body, With<Player>>,
     creatures: Query<&Body, Without<Player>>,
     shows_insides: Option<Res<ShowsInsides>>,
-    mut shadows: Query<(&Mesh2d, &mut Visibility), With<Shadows>>,
+    mut sunlights: Query<(&Mesh2d, &mut Visibility), With<Sunlight>>,
     mut meshes: ResMut<Assets<Mesh>>,
 ) {
-    let Some(main) = players.iter().next() else {
+    let (Some(level), Some(main)) = (level, players.iter().next()) else {
         return;
     };
+    // Only drawn when the 2D view is shown
+    let shown = shows_insides.is_some_and(|shows| shows.0);
     let sun = crate::ardean_view::sun_angle(level_number.map_or(1, |number| number.0), false);
     let casters: Vec<Caster> = players
         .iter()
         .chain(creatures.iter())
         .map(|body| (body.position, body.size / 2.0))
         .collect();
-    // Only drawn when the 2D view is shown
-    let shown = shows_insides.is_some_and(|shows| shows.0);
-    for (mesh, mut visibility) in &mut shadows {
+    for (mesh, mut visibility) in &mut sunlights {
         *visibility = if shown {
             Visibility::Inherited
         } else {
@@ -178,9 +200,9 @@ fn update_shadows(
         if !shown {
             continue;
         }
-        let cells = shadow_cells(&level.0, &casters, main.position, sun);
+        let (light, _) = light_and_shadow_cells(&level.0, &casters, main.position, sun);
         meshes
-            .insert(&mesh.0, squares_mesh(&cells, SHADOW_CELL))
+            .insert(&mesh.0, squares_mesh(&light, SHADOW_CELL))
             .unwrap();
     }
 }
@@ -230,8 +252,8 @@ mod tests {
     fn what_is_in_shadow_stays_visible() {
         let white = in_shadow(Color::WHITE).to_srgba();
         assert!((white.red - SHADOW_BRIGHTNESS).abs() < 0.001);
-        assert!(SHADOW_BRIGHTNESS >= 0.4);
-        assert!(shadow_color().alpha() <= 0.6);
+        assert!(white.red >= 0.4);
+        assert!(sunlight_color().alpha() > 0.0);
         // Being in shadow twice does not make it darker: a point is in shadow or not
         let mut level = level_with_a_floor();
         level.set_tile(20, 30, Tile::Ground);
@@ -273,26 +295,43 @@ mod tests {
     #[test]
     fn the_2d_view_shows_the_shadows() {
         use crate::test_utils::*;
+        // The sunlight is where there is no shadow: the shadows are seen where it is missing
+        let mut level = Level::new(40, 40);
+        for column in 0..40 {
+            level.set_tile(column, 39, Tile::Ground);
+        }
+        level.set_tile(20, 30, Tile::Ground);
+        let center = Vec2::new(20.5, 5.0) * TILE_SIZE;
+        let (light, shadow) = light_and_shadow_cells(&level, &[], center, sun_angle(5, false));
+        assert!(!shadow.is_empty());
+        assert!(light.len() > shadow.len());
+        assert!(shadow.iter().all(|cell| !light.contains(cell)));
+        // In the game, the sunlight is only shown with the 2D view
         let mut app = test_app();
         go_to(&mut app, AppState::Playing);
         app.insert_resource(crate::developer::TwoDView(false));
         app.update();
         app.update();
-        // Without the 2D view, the shadows are hidden
         let mut shown = app
             .world_mut()
-            .query_filtered::<&Visibility, With<Shadows>>();
+            .query_filtered::<&Visibility, With<Sunlight>>();
         assert_eq!(*shown.single(app.world()).unwrap(), Visibility::Hidden);
         app.insert_resource(crate::developer::TwoDView(true));
         app.update();
         app.update();
-        let mut shadows = app
+        let mut sunlights = app
             .world_mut()
-            .query_filtered::<(&Mesh2d, &Visibility), With<Shadows>>();
-        let (mesh, visibility) = shadows.single(app.world()).unwrap();
+            .query_filtered::<(&Mesh2d, &Visibility), With<Sunlight>>();
+        let (mesh, visibility) = sunlights.single(app.world()).unwrap();
         assert_ne!(*visibility, Visibility::Hidden);
-        let mesh = app.world().resource::<Assets<Mesh>>().get(&mesh.0).unwrap();
-        assert!(mesh.count_vertices() > 0);
+        let mesh = mesh.0.clone();
+        let vertices = app
+            .world()
+            .resource::<Assets<Mesh>>()
+            .get(&mesh)
+            .unwrap()
+            .count_vertices();
+        assert!(vertices > 0);
     }
 
     /// Tests R27.7: Both the blocks and the moving creatures (the players, the enemies and the
@@ -322,7 +361,7 @@ mod tests {
     /// frame, 16.7 milliseconds (see R23.6.4)
     #[test]
     fn the_light_effects_are_fast_enough() {
-        let level = crate::level::Level::load(&crate::level::level_path(9)).unwrap();
+        let level = crate::level::Level::load(crate::level::level_path(9)).unwrap();
         let center = Vec2::new(100.0, 5.0) * TILE_SIZE;
         let casters: Vec<Caster> = (0..20)
             .map(|index| {

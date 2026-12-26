@@ -378,6 +378,18 @@ pub fn color_seen(
     direction: Vec2,
     max_distance: f32,
 ) -> Option<Color> {
+    first_seen(level, things, origin, direction, max_distance).and_then(|(_, color)| color)
+}
+
+/// The distance to the first thing seen, a tile, an enemy or an item, and its color
+#[must_use]
+pub fn first_seen(
+    level: &Level,
+    things: &[(Vec2, Thing)],
+    origin: Vec2,
+    direction: Vec2,
+    max_distance: f32,
+) -> Option<(f32, Option<Color>)> {
     let tile = tile_hit(level, origin, direction, max_distance)
         .map(|(tile, side, distance)| (distance, tile_color(tile, side)));
     let thing = things
@@ -405,7 +417,6 @@ pub fn color_seen(
         .into_iter()
         .flatten()
         .min_by(|a, b| a.0.total_cmp(&b.0))
-        .and_then(|(_, color)| color)
 }
 
 /// The colors of the segments of the Ardean View, counter-clockwise, starting at the right
@@ -432,12 +443,29 @@ pub fn view_colors(
 pub fn view_colors_in_light(
     level: &Level,
     things: &[(Vec2, Thing)],
-    _casters: &[crate::light::Caster],
+    casters: &[crate::light::Caster],
     origin: Vec2,
     max_distance: f32,
-    _sun_angle: f32,
+    sun_angle: f32,
 ) -> Vec<Color> {
-    view_colors(level, things, origin, max_distance)
+    (0..SEGMENTS)
+        .map(|segment| {
+            let angle = (segment as f32 + 0.5) / SEGMENTS as f32 * std::f32::consts::TAU;
+            let direction = Vec2::from_angle(angle);
+            match first_seen(level, things, origin, direction, max_distance) {
+                Some((distance, Some(color))) => {
+                    // Just in front of what is seen, so that the line to the sun starts outside it
+                    let point = origin + direction * (distance - 0.25);
+                    if crate::light::is_in_shadow(level, casters, point, sun_angle) {
+                        crate::light::in_shadow(color)
+                    } else {
+                        color
+                    }
+                }
+                _ => NOTHING_COLOR,
+            }
+        })
+        .collect()
 }
 
 /// The color of the sun, as the Ardean View sees it
@@ -564,6 +592,7 @@ fn update_ardean_view(
     enemies: Query<(&Body, &crate::enemies::Enemy), Without<Player>>,
     nsana: Query<&Body, (With<crate::nsana::Nsana>, Without<Player>)>,
     mobs: Query<(&Body, &crate::mobs::Mob), Without<Player>>,
+    bodies: Query<&Body>,
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -613,7 +642,20 @@ fn update_ardean_view(
                     })
                 }))
                 .collect();
-            let mut colors = view_colors(&level.0, &things, player.position, SIGHT_DISTANCE);
+            // Everything with a body casts a shadow: the players, the enemies, the mobs and the
+            // items
+            let casters: Vec<crate::light::Caster> = bodies
+                .iter()
+                .map(|body| (body.position, body.size / 2.0))
+                .collect();
+            let mut colors = view_colors_in_light(
+                &level.0,
+                &things,
+                &casters,
+                player.position,
+                SIGHT_DISTANCE,
+                sun,
+            );
             add_the_sun(&mut colors, sun);
             for (mesh, mut transform) in &mut views {
                 transform.translation.x = player.position.x;
