@@ -335,7 +335,7 @@ fn spawn_menu(
         *hint_shown = true;
         spawn_hint(&mut commands, &mut images, *language, &bindings);
     }
-    let title = outlined_text(&mut images, "Punl: a 2D Journey", 48.0);
+    let title = outlined_text(&mut images, "Punl: a 2D Journey", 40.0);
     commands
         .spawn(screen(AppState::Menu, Color::NONE))
         .with_children(|parent| {
@@ -448,9 +448,9 @@ fn menu_button(item: MenuItem) -> impl Bundle {
 }
 
 /// The height of a button of the main menu, in pixels
-pub const MENU_BUTTON_HEIGHT: f32 = 88.0;
+pub const MENU_BUTTON_HEIGHT: f32 = 80.0;
 /// The font size of the text of a button of the main menu
-pub const MENU_FONT_SIZE: f32 = 32.0;
+pub const MENU_FONT_SIZE: f32 = 28.0;
 /// The font size of an option of a list in the main menu
 pub const LIST_FONT_SIZE: f32 = MENU_FONT_SIZE / 3.0;
 /// The height of an option of a list in the main menu, in pixels

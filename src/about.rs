@@ -60,7 +60,7 @@ impl Plugin for AboutPlugin {
 }
 
 /// The size of the text on the About screen
-const ABOUT_FONT_SIZE: f32 = 22.0;
+const ABOUT_FONT_SIZE: f32 = 19.0;
 
 /// The About text, with the URL of the website as a link: in the color of a link, and underlined
 fn spawn_about(
