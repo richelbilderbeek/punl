@@ -552,8 +552,8 @@ Table 1: which enemies are introduced at which level
 | R12.27.1 | Ra Nifid are present in the levels outside of the cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L347) |
 | R12.27.2 | A Ra Nifid is 2 blocks high and 1 block wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L356) |
 | R12.27.3 | A Ra Nifid can walk and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L111) |
-| R12.27.4 | A Ra Nifid walks at twice the speed of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L129) |
-| R12.27.5 | A Ra Nifid jumps as high as a player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L140) |
+| R12.27.4 | A Ra Nifid walks at twice the speed of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L153) |
+| R12.27.5 | A Ra Nifid jumps as high as a player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L164) |
 
 ### Hadmsh Hab
 

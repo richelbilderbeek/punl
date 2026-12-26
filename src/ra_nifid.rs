@@ -124,6 +124,30 @@ mod tests {
         assert!(moved);
         // It jumped, at the wall
         assert!(highest > start.position.y + TILE_SIZE / 2.0);
+        // A wall that is too high to jump over makes it turn around
+        let mut level = flat_level();
+        level.set_tile(10, 12, Tile::RaNifid);
+        for row in 4..13 {
+            level.set_tile(6, row, Tile::Ground);
+        }
+        let mut app = test_app();
+        let path = temp_level_path("ra_nifid_turns");
+        level.save(&path).unwrap();
+        app.insert_resource(LevelPath(path));
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        let mut turned = false;
+        for _ in 0..300 {
+            app.update();
+            turned |= app
+                .world_mut()
+                .query::<&RaNifidWalk>()
+                .single(app.world())
+                .unwrap()
+                .direction
+                > 0.0;
+        }
+        assert!(turned);
     }
 
     /// Tests R12.27.4: A Ra Nifid walks at twice the speed of the player
