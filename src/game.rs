@@ -1105,9 +1105,27 @@ fn trigger_question_blocks_up(
 pub fn move_player(
     time: Res<Time>,
     level: Res<CurrentLevel>,
+    keys: Res<ButtonInput<KeyCode>>,
+    bindings: Res<KeyBindings>,
+    flying: Option<Res<crate::developer::DeveloperFlying>>,
     mut players: Query<(&mut Body, &mut Player)>,
 ) {
     let delta_seconds = time.delta_secs().min(MAX_DELTA_SECONDS);
+    // In developer mode, F9 makes the player fly: in the direction of the arrow keys,
+    // without falling, and through blocks
+    if flying.is_some_and(|flying| flying.0) {
+        let vertical = f32::from(
+            i8::from(keys.pressed(bindings.key(Action::Up)))
+                - i8::from(keys.pressed(bindings.key(Action::Down))),
+        );
+        for (mut body, mut player) in &mut players {
+            body.velocity.y = vertical * crate::physics::WALK_SPEED;
+            let step = body.velocity * delta_seconds;
+            body.position += step;
+            player.on_ground = false;
+        }
+        return;
+    }
     for (mut body, mut player) in &mut players {
         let result = crate::physics::step_in_quicksand(&mut body, &level.0, delta_seconds);
         player.on_ground = result.on_ground;
@@ -1410,11 +1428,14 @@ pub fn play_sound(commands: &mut Commands, marker: impl Component, sound: &Handl
 fn hurt_players(
     mut commands: Commands,
     assets: Res<GameAssets>,
+    developer_invincible: Option<Res<crate::developer::DeveloperInvincible>>,
     players: Query<(Entity, Has<Invincible>, Has<ThickSkin>), (With<Player>, With<Hurt>)>,
 ) {
+    // In developer mode, F8 makes the player invincible
+    let always = developer_invincible.is_some_and(|invincible| invincible.0);
     for (player_entity, invincible, thick_skin) in &players {
         commands.entity(player_entity).try_remove::<Hurt>();
-        if invincible {
+        if invincible || always {
             continue;
         }
         if !thick_skin {
@@ -1436,8 +1457,13 @@ fn hurt_players(
 fn check_fall(
     mut commands: Commands,
     level: Res<CurrentLevel>,
+    flying: Option<Res<crate::developer::DeveloperFlying>>,
     players: Query<&Body, With<Player>>,
 ) {
+    // A flying player, in developer mode, does not fall
+    if flying.is_some_and(|flying| flying.0) {
+        return;
+    }
     for body in &players {
         // Falling out of the level kills the player, as does having its head under quicksand
         if body.position.y < DEATH_HEIGHT || crate::physics::head_under_quicksand(&level.0, body) {

@@ -20,6 +20,26 @@ pub const DEVELOPER_TEXT_SIZE: f32 = 20.0;
 /// What to type, anywhere, to turn on developer mode: all letters in lowercase, without spaces
 pub const DEVELOPER_CODE: &str = "iloverichel";
 
+/// The F key to make the player invincible, or vulnerable again
+pub const INVINCIBLE_KEY: KeyCode = KeyCode::F8;
+
+/// The F key to make the player fly, or walk again
+pub const FLYING_KEY: KeyCode = KeyCode::F9;
+
+/// In developer mode, F8 makes the player invincible, and F9 makes it fly
+fn toggle_invincible_and_flying(
+    keys: Res<ButtonInput<KeyCode>>,
+    mut invincible: ResMut<DeveloperInvincible>,
+    mut flying: ResMut<DeveloperFlying>,
+) {
+    if keys.just_pressed(INVINCIBLE_KEY) {
+        invincible.0 = !invincible.0;
+    }
+    if keys.just_pressed(FLYING_KEY) {
+        flying.0 = !flying.0;
+    }
+}
+
 /// Is the game in developer mode? Once on, it cannot be turned off
 #[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
 pub struct DeveloperMode(pub bool);
@@ -63,6 +83,8 @@ impl Plugin for DeveloperPlugin {
                 no_developer_mode_in_expert_mode,
             )
             .init_resource::<TwoDView>()
+            .init_resource::<DeveloperInvincible>()
+            .init_resource::<DeveloperFlying>()
             .init_resource::<Typed>()
             .add_systems(Startup, spawn_developer_text)
             .add_systems(
@@ -70,6 +92,7 @@ impl Plugin for DeveloperPlugin {
                 (
                     type_developer_code,
                     toggle_two_d_view.run_if(in_developer_mode),
+                    toggle_invincible_and_flying.run_if(in_developer_mode),
                     show_developer_text.run_if(resource_changed::<DeveloperMode>),
                     translate_developer_text
                         .run_if(resource_exists_and_changed::<crate::locale::Language>),

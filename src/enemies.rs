@@ -647,6 +647,7 @@ pub const MIL_DWILI_REACH: f32 = 2.0 * TILE_SIZE;
 fn mil_dwilis_strike(
     mut commands: Commands,
     assets: Res<GameAssets>,
+    developer_invincible: Option<Res<crate::developer::DeveloperInvincible>>,
     players: Query<&Body, With<Player>>,
     mut enemies: Query<(Entity, &mut Enemy, &Body, &mut Sprite), Without<Player>>,
 ) {
@@ -662,7 +663,13 @@ fn mil_dwilis_strike(
         });
         if under {
             enemy.state = EnemyState::Striking;
-            commands.insert_resource(crate::game::Death::new());
+            // In developer mode, F8 makes the player invincible
+            if !developer_invincible
+                .as_ref()
+                .is_some_and(|invincible| invincible.0)
+            {
+                commands.insert_resource(crate::game::Death::new());
+            }
             // With its arms extended, it is two blocks longer, at its bottom
             sprite.image = image(&assets, &enemy);
             let height = body.size.y + MIL_DWILI_REACH;
