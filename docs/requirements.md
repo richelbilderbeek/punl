@@ -573,12 +573,13 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.27 | A Ra Nifid is a neutral mob that does not harm the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L324) |
+| R12.27 | As in the book, a Ra Nifid is a dangerous animal: touching it hurts the player | To do | [#121](https://github.com/richelbilderbeek/punl/issues/121) |
 | R12.27.1 | Ra Nifid are present in the levels outside of the cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L347) |
 | R12.27.2 | A Ra Nifid is 2 blocks high and 1 block wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L356) |
-| R12.27.3 | A Ra Nifid can walk and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L111) |
-| R12.27.4 | A Ra Nifid walks at twice the speed of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L153) |
-| R12.27.5 | A Ra Nifid jumps as high as a player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L164) |
+| R12.27.3 | A Ra Nifid waits in its burrow: a vertical shaft of 1 block wide and 3 blocks deep, in which it stands with its head 1 block below the surface | To do | [#121](https://github.com/richelbilderbeek/punl/issues/121) |
+| R12.27.4 | When a player comes within 4 blocks of its burrow, a Ra Nifid climbs out and dashes at the player, at twice the speed of the player | To do | [#121](https://github.com/richelbilderbeek/punl/issues/121) |
+| R12.27.5 | While dashing, a Ra Nifid jumps over walls, as high as a player | To do | [#121](https://github.com/richelbilderbeek/punl/issues/121) |
+| R12.27.6 | After dashing for 3 seconds, a Ra Nifid walks back to its burrow and climbs down into it | To do | [#121](https://github.com/richelbilderbeek/punl/issues/121) |
 
 ### Hadmsh Hab
 

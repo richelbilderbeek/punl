@@ -121,6 +121,7 @@ pub fn spawn_mobs(
                     .insert(crate::ra_nifid::RaNifidWalk {
                         direction: -1.0,
                         jumped_at: None,
+                        state: crate::ra_nifid::RaNifidState::Waiting,
                     });
             }
             level.set_tile(column, row, Tile::Empty);
@@ -321,27 +322,37 @@ mod tests {
         bounce_off(Tile::Shrine);
     }
 
-    /// Tests R12.27: A Ra Nifid is a neutral mob that does not harm the player
+    /// Tests R12.27: As in the book, a Ra Nifid is a dangerous animal: touching it hurts the
+    /// player
     #[test]
-    fn a_ra_nifid_does_not_harm_the_player() {
-        let mut level = flat_level();
-        level.set_tile(10, 12, Tile::RaNifid);
+    fn a_ra_nifid_hurts_the_player() {
+        let mut level = Level::new(40, 18);
+        for column in 0..40 {
+            for row in 13..18 {
+                level.set_tile(column, row, Tile::Ground);
+            }
+        }
+        level.set_tile(2, 12, Tile::PlayerStart);
+        for row in 13..15 {
+            level.set_tile(20, row, Tile::Empty);
+        }
+        level.set_tile(20, 15, Tile::RaNifid);
         let mut app = test_app();
-        let path = temp_level_path("ra_nifid_harmless");
+        let path = temp_level_path("ra_nifid_hurts");
         level.save(&path).unwrap();
         app.insert_resource(LevelPath(path));
         go_to(&mut app, AppState::Playing);
         app.update();
         let y = player_body(&mut app).position.y;
-        // The Ra Nifid walks to the west, into the player: nothing harms the player
-        set_player(&mut app, Vec2::new(4.0 * TILE_SIZE, y), Vec2::ZERO);
+        let mut died = false;
         for _ in 0..300 {
+            if !died {
+                set_player(&mut app, Vec2::new(23.0 * TILE_SIZE, y), Vec2::ZERO);
+            }
             app.update();
-            assert!(!player_body(&mut app).overlaps(&mob(&mut app)));
+            died |= crate::game::tests_support::died(&app);
         }
-        assert!(!crate::game::tests_support::died(&app));
-        // It does not push the player away either: it turns around
-        assert!((player_body(&mut app).position.x - 4.0 * TILE_SIZE).abs() < TILE_SIZE);
+        assert!(died);
     }
 
     /// Tests R12.27.1: Ra Nifid are present in the levels outside of the cities

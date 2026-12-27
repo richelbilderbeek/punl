@@ -12,12 +12,28 @@ use bevy::prelude::*;
 /// How fast a Ra Nifid walks: twice the speed of the player
 pub const RA_NIFID_SPEED: f32 = 2.0 * WALK_SPEED;
 
+/// What a Ra Nifid does
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RaNifidState {
+    /// It waits in its burrow
+    Waiting,
+    /// It climbs out of its burrow
+    Climbing,
+    /// It dashes at the player
+    Dashing,
+    /// It walks back to its burrow
+    Returning,
+    /// It climbs down into its burrow
+    Descending,
+}
+
 /// The way a Ra Nifid walks: its direction, -1.0 is west and 1.0 is east,
 /// and where it last jumped against a wall, if it did
 #[derive(Component, Debug)]
 pub struct RaNifidWalk {
     pub direction: f32,
     pub jumped_at: Option<f32>,
+    pub state: RaNifidState,
 }
 
 pub struct RaNifidPlugin;
@@ -81,22 +97,40 @@ mod tests {
     use super::*;
     use crate::app_state::AppState;
     use crate::game::LevelPath;
-    use crate::game::tests_support::flat_level;
-    use crate::level::{TILE_SIZE, Tile};
+    use crate::game::tests_support::set_player;
+    use crate::level::{Level, TILE_SIZE, Tile};
     use crate::mobs::Mob;
     use crate::physics::{Body, GRAVITY, JUMP_SPEED, WALK_SPEED};
     use crate::test_utils::{go_to, temp_level_path, test_app};
 
-    /// Play a level with a Ra Nifid at column 10, and a wall of one block high at column 6
-    fn play_with_a_ra_nifid() -> App {
-        let mut level = flat_level();
-        level.set_tile(10, 12, Tile::RaNifid);
-        level.set_tile(6, 12, Tile::Ground);
+    /// The top of the ground of `burrow_level`, in pixels
+    const SURFACE: f32 = 5.0 * TILE_SIZE;
+
+    /// A flat level of 18 rows, with the top of the ground at row 13, and the burrow of a
+    /// Ra Nifid at column 20, from row 13 to 15
+    fn burrow_level() -> Level {
+        let mut level = Level::new(40, 18);
+        for column in 0..40 {
+            for row in 13..18 {
+                level.set_tile(column, row, Tile::Ground);
+            }
+        }
+        level.set_tile(2, 12, Tile::PlayerStart);
+        for row in 13..15 {
+            level.set_tile(20, row, Tile::Empty);
+        }
+        level.set_tile(20, 15, Tile::RaNifid);
+        level
+    }
+
+    /// Play a level, with an invincible player
+    fn play(level: &Level, name: &str) -> App {
         let mut app = test_app();
-        let path = temp_level_path("ra_nifid_walks");
+        let path = temp_level_path(name);
         level.save(&path).unwrap();
         app.insert_resource(LevelPath(path));
         go_to(&mut app, AppState::Playing);
+        app.insert_resource(crate::developer::DeveloperInvincible(true));
         app.update();
         app
     }
@@ -108,68 +142,74 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R12.27.3: A Ra Nifid can walk and jump
+    fn state(app: &mut App) -> RaNifidState {
+        app.world_mut()
+            .query::<&RaNifidWalk>()
+            .single(app.world())
+            .unwrap()
+            .state
+    }
+
+    /// Where a player stands on the ground, at a column
+    fn on_the_ground(column: f32) -> Vec2 {
+        Vec2::new(
+            column * TILE_SIZE,
+            SURFACE + crate::game::PLAYER_SIZE.y / 2.0,
+        )
+    }
+
+    /// Tests R12.27.3: A Ra Nifid waits in its burrow: a vertical shaft of 1 block wide and
+    /// 3 blocks deep, in which it stands with its head 1 block below the surface
     #[test]
-    fn a_ra_nifid_walks_and_jumps() {
-        let mut app = play_with_a_ra_nifid();
+    fn a_ra_nifid_waits_in_its_burrow() {
+        let mut app = play(&burrow_level(), "ra_nifid_waits");
         let start = ra_nifid(&mut app);
-        let mut highest = start.position.y;
-        let mut moved = false;
-        for _ in 0..200 {
+        assert_eq!(start.position.x, 20.5 * TILE_SIZE);
+        assert_eq!(start.position.y + start.size.y / 2.0, SURFACE - TILE_SIZE);
+        for _ in 0..100 {
+            set_player(&mut app, on_the_ground(4.0), Vec2::ZERO);
+            app.update();
+        }
+        assert_eq!(ra_nifid(&mut app).position, start.position);
+        assert_eq!(state(&mut app), RaNifidState::Waiting);
+    }
+
+    /// Tests R12.27.4: When a player comes within 4 blocks of its burrow, a Ra Nifid climbs out
+    /// and dashes at the player, at twice the speed of the player
+    #[test]
+    fn a_ra_nifid_dashes_at_a_player_near_its_burrow() {
+        assert!((RA_NIFID_SPEED - 2.0 * WALK_SPEED).abs() < f32::EPSILON);
+        let mut app = play(&burrow_level(), "ra_nifid_dashes");
+        let mut out = false;
+        let mut fastest: f32 = 0.0;
+        for _ in 0..120 {
+            set_player(&mut app, on_the_ground(24.0), Vec2::ZERO);
             app.update();
             let body = ra_nifid(&mut app);
-            moved |= (body.position.x - start.position.x).abs() > TILE_SIZE;
-            highest = highest.max(body.position.y);
+            out |= body.position.y - body.size.y / 2.0 >= SURFACE - 0.01;
+            if state(&mut app) == RaNifidState::Dashing {
+                fastest = fastest.max(body.velocity.x);
+            }
         }
-        assert!(moved);
-        // It jumped, at the wall
-        assert!(highest > start.position.y + TILE_SIZE / 2.0);
-        // A wall that is too high to jump over makes it turn around
-        let mut level = flat_level();
-        level.set_tile(10, 12, Tile::RaNifid);
-        for row in 4..13 {
-            level.set_tile(6, row, Tile::Ground);
-        }
-        let mut app = test_app();
-        let path = temp_level_path("ra_nifid_turns");
-        level.save(&path).unwrap();
-        app.insert_resource(LevelPath(path));
-        go_to(&mut app, AppState::Playing);
-        app.update();
-        let mut turned = false;
-        for _ in 0..300 {
-            app.update();
-            turned |= app
-                .world_mut()
-                .query::<&RaNifidWalk>()
-                .single(app.world())
-                .unwrap()
-                .direction
-                > 0.0;
-        }
-        assert!(turned);
+        assert!(out);
+        // To the east, at the player
+        assert!((fastest - 2.0 * WALK_SPEED).abs() < 0.01, "{fastest}");
     }
 
-    /// Tests R12.27.4: A Ra Nifid walks at twice the speed of the player
+    /// Tests R12.27.5: While dashing, a Ra Nifid jumps over walls, as high as a player
     #[test]
-    fn a_ra_nifid_walks_at_twice_the_speed_of_the_player() {
-        assert!((RA_NIFID_SPEED - 2.0 * WALK_SPEED).abs() < f32::EPSILON);
-        let mut app = play_with_a_ra_nifid();
-        for _ in 0..3 {
-            app.update();
-        }
-        assert!((ra_nifid(&mut app).velocity.x.abs() - 2.0 * WALK_SPEED).abs() < 0.01);
-    }
-
-    /// Tests R12.27.5: A Ra Nifid jumps as high as a player
-    #[test]
-    fn a_ra_nifid_jumps_as_high_as_a_player() {
-        let mut app = play_with_a_ra_nifid();
-        let ground = ra_nifid(&mut app).position.y;
+    fn a_dashing_ra_nifid_jumps_over_walls() {
+        let mut level = burrow_level();
+        level.set_tile(22, 12, Tile::Ground);
+        let mut app = play(&level, "ra_nifid_jumps");
+        let ground = SURFACE + TILE_SIZE;
         let mut highest = ground;
-        for _ in 0..300 {
+        for _ in 0..180 {
+            set_player(&mut app, on_the_ground(24.0), Vec2::ZERO);
             app.update();
-            highest = highest.max(ra_nifid(&mut app).position.y);
+            if state(&mut app) == RaNifidState::Dashing {
+                highest = highest.max(ra_nifid(&mut app).position.y);
+            }
         }
         // As high as a jump of the player: with the same speed, against the same gravity
         let player_jump = JUMP_SPEED * JUMP_SPEED / (2.0 * -GRAVITY);
@@ -178,5 +218,29 @@ mod tests {
             "{}",
             highest - ground
         );
+    }
+
+    /// Tests R12.27.6: After dashing for 3 seconds, a Ra Nifid walks back to its burrow and
+    /// climbs down into it
+    #[test]
+    fn a_ra_nifid_goes_back_into_its_burrow() {
+        let mut app = play(&burrow_level(), "ra_nifid_returns");
+        let start = ra_nifid(&mut app);
+        for _ in 0..60 {
+            set_player(&mut app, on_the_ground(23.0), Vec2::ZERO);
+            app.update();
+        }
+        assert_ne!(state(&mut app), RaNifidState::Waiting);
+        // The player is far away now
+        let mut returned = false;
+        for _ in 0..900 {
+            set_player(&mut app, on_the_ground(37.0), Vec2::ZERO);
+            app.update();
+            returned |= state(&mut app) == RaNifidState::Returning;
+        }
+        assert!(returned);
+        assert_eq!(state(&mut app), RaNifidState::Waiting);
+        let back = ra_nifid(&mut app);
+        assert!((back.position - start.position).length() < 0.01);
     }
 }
