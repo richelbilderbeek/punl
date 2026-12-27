@@ -1158,3 +1158,14 @@ but blue and orange are easy to tell apart.
 | R28.5 | With the colour-blind colours, [the Ardean View](#6-ardean-view) shows the colour-blind colours | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L187) |
 | R28.6 | With the colour-blind colours, [the 2D view](#7-the-2d-view) shows the colour-blind sprites of the tiles, the enemies, the mobs and the items | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L207) |
 | R28.7 | With the colour-blind colours, [the 2D view](#7-the-2d-view) also shows the players and the cross in the colour-blind colours | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L254) |
+
+## 29. File sizes
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R29.1 | The website has a page called 'File sizes' | To do | [1](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.2 | The 'File sizes' page shows how much storage the project takes | To do | [1](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.3 | The 'File sizes' page shows this by showing (1) how much storage the project takes for the current version, (2) a per-commit history of how much storage some parts of the project take | To do | [1](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.4 | How much storage the project takes is shown for the current version: the size of the full repo (including version history), the size of a shallow copy of the repo (i.e. without version history) and the size of the files needed to build the executable | To do | [1](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.5 | It links to a table that is stored as a CSV called [`docs/file_sizes.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/file_sizes.csv), that shows the commits that changed the file sizes | To do | [1](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.6 | The per-commit history of the file sizes is shown as a graph | To do | [1](https://github.com/richelbilderbeek/punl/issues/109) |
