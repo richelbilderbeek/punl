@@ -268,7 +268,7 @@ mod tests {
     /// Tests R20.1: Developer mode is turned on by typing `iloverichel` anywhere:
     /// all letters in lowercase, without spaces. A pling is heard when developer mode is turned on.
     /// Developer mode cannot be turned off
-    /// Tests R20.10: F8 makes the player invincible: whenever the player is damaged, it does not
+    /// Tests R20.9: F8 makes the player invincible: whenever the player is damaged, it does not
     /// die. Pressing F8 again makes the player vulnerable again
     #[test]
     fn f8_makes_the_player_invincible() {
@@ -299,7 +299,7 @@ mod tests {
         assert!(app.world().contains_resource::<crate::game::Death>());
     }
 
-    /// Tests R20.11: F9 makes the player fly: it moves in the direction of the arrow keys, also up
+    /// Tests R20.10: F9 makes the player fly: it moves in the direction of the arrow keys, also up
     /// and down, without falling, and through blocks. Pressing F9 again makes the player walk again
     #[test]
     fn f9_makes_the_player_fly() {
@@ -426,7 +426,7 @@ mod tests {
         assert_eq!(*app.world().resource::<TwoDView>(), TwoDView(true));
     }
 
-    /// Tests R20.8: Developer mode can only be triggered by users that have a keyboard
+    /// Tests R20.7: Developer mode can only be triggered by users that have a keyboard
     #[test]
     fn developer_mode_needs_a_keyboard() {
         // The keys that can be pressed on the screen are the control keys, of which none is a letter
@@ -465,7 +465,7 @@ mod tests {
         );
     }
 
-    /// Tests R20.9: Developer mode is disabled whenever the user starts a game in Expert mode
+    /// Tests R20.8: Developer mode is disabled whenever the user starts a game in Expert mode
     #[test]
     fn developer_mode_is_disabled_in_expert_mode() {
         let mut app = test_app();
