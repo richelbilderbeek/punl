@@ -11,6 +11,7 @@ pub mod app_state;
 pub mod ardean_view;
 pub mod assets;
 pub mod balat_srar;
+pub mod balloon_nsana;
 pub mod bounce;
 pub mod bouncing;
 pub mod colour_blind;
@@ -72,6 +73,7 @@ impl Plugin for GamePlugin {
             .insert_resource(ClearColor(Color::BLACK))
             .add_plugins(rain::RainPlugin)
             .add_plugins(river::RiverPlugin)
+            .add_plugins(balloon_nsana::BalloonNsanaPlugin)
             .add_plugins(opening::OpeningPlugin)
             .add_plugins(zar_hyet::ZarHyetPlugin)
             .add_plugins(ra_nifid::RaNifidPlugin)
