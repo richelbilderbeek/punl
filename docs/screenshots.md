@@ -5,6 +5,17 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-27: version 0.36: temporary rivers, developer mode on tablets, and a 'File sizes' page
+
+Changes:
+
+- Temporary rivers flow in levels 4 and 6, on the slopes of Dahl Radam, thanks to [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom)
+- On a tablet, holding a player in the main menu for 10 seconds turns on developer mode, with a countdown while the player is held
+- The website has a ['File sizes'](file_sizes.md) page, that shows how much storage the project takes, per commit
+
+[![A temporary river in level 4](screenshots/2026-12-27_release_0_36/river.png)](screenshots/2026-12-27_release_0_36/river.png)
+[![The file sizes per commit](screenshots/2026-12-27_release_0_36/file_sizes.png)](screenshots/2026-12-27_release_0_36/file_sizes.png)
+
 ## 2026-12-27: version 0.35: houses with floors, the Tba Kryd, and stabbing in every direction
 
 Changes:

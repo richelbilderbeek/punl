@@ -76,6 +76,12 @@ fn keep_invincible(
     }
 }
 
+/// Another frame for the screenshot, such as `PUNL_SCREENSHOT_FRAME=160`
+/// to show the first temporary river in level 4
+fn chosen_frame() -> Option<u32> {
+    std::env::var("PUNL_SCREENSHOT_FRAME").ok()?.parse().ok()
+}
+
 #[derive(Resource)]
 struct Target {
     state: AppState,
@@ -277,6 +283,7 @@ fn take_screenshot(
     } else {
         100
     };
+    let screenshot_frame = chosen_frame().unwrap_or(screenshot_frame);
     if *frame == screenshot_frame {
         commands
             .spawn(Screenshot::primary_window())
