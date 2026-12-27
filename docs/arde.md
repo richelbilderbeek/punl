@@ -127,6 +127,8 @@ which makes the ground shimmer.
 
 The Ardeans call themselves the nsana.
 The players of the game, Yendred (in reds) and Drabk (in greens), are nsana too.
+Tba Kryd and Yendred are nsana too.
+In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur (pages 191-195).
 Only about 38,000 of them live on all of Arde.
 An Ardean has two legs and four arms, two on each side,
 and an eye on each side of its head, so that it can look east and west.
