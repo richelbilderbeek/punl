@@ -79,7 +79,7 @@ fn is_solid(level: &Level, column: i32, world_row: i32) -> bool {
 }
 
 /// The columns and world rows of the solid tiles that overlap with a body
-fn solid_tiles_touched(level: &Level, position: Vec2, size: Vec2) -> Vec<(i32, i32)> {
+pub(crate) fn solid_tiles_touched(level: &Level, position: Vec2, size: Vec2) -> Vec<(i32, i32)> {
     let half = size / 2.0;
     let first_column = ((position.x - half.x) / TILE_SIZE).floor() as i32;
     let last_column = ((position.x + half.x - 0.001) / TILE_SIZE).floor() as i32;
