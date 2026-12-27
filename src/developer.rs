@@ -25,6 +25,9 @@ pub const DEVELOPER_CODE: &str = "iloverichel";
 /// How many seconds a player character in the main menu is held to turn on developer mode
 pub const DEVELOPER_HOLD_SECONDS: f32 = 10.0;
 
+/// The height of the countdown shown while a player character is held
+pub const COUNTDOWN_TEXT_SIZE: f32 = 40.0;
+
 /// The F keys that are shown on the screen after holding, in rows that get shorter,
 /// so that these stay clear of the round Ardean View
 pub const HELD_KEYS: [&[KeyCode]; 3] = [
@@ -95,6 +98,10 @@ pub struct TurnedOnByHolding(pub bool);
 #[derive(Component)]
 pub struct FunctionKeys;
 
+/// The countdown shown while a player character is held in the main menu
+#[derive(Component)]
+pub struct HoldCountdown;
+
 /// An F key on the screen: pressing it does the same as pressing that key
 #[derive(Component)]
 pub struct FunctionKey(pub KeyCode);
@@ -123,7 +130,10 @@ impl Plugin for DeveloperPlugin {
                 PreUpdate,
                 press_function_keys.after(bevy::input::InputSystems),
             )
-            .add_systems(Update, (hold_developer_mode, show_function_keys).chain())
+            .add_systems(
+                Update,
+                (hold_developer_mode, show_countdown, show_function_keys).chain(),
+            )
             .add_systems(
                 Update,
                 (
@@ -249,6 +259,56 @@ fn hold_developer_mode(
             pling(&mut commands, asset_server.as_deref());
         }
     }
+}
+
+/// While a player character is held, the seconds to go are counted down, near the top of
+/// the screen, where the finger does not cover these
+fn show_countdown(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    language: Option<Res<crate::locale::Language>>,
+    held: Res<HeldSeconds>,
+    by_holding: Res<TurnedOnByHolding>,
+    countdowns: Query<Entity, With<HoldCountdown>>,
+    mut shown: Local<u32>,
+) {
+    let seconds = if held.0 > 0.0 && !by_holding.0 {
+        (DEVELOPER_HOLD_SECONDS - held.0).ceil() as u32
+    } else {
+        0
+    };
+    if seconds == *shown {
+        return;
+    }
+    *shown = seconds;
+    for entity in &countdowns {
+        commands.entity(entity).despawn();
+    }
+    if seconds == 0 {
+        return;
+    }
+    let language = language.as_deref().copied().unwrap_or_default();
+    let text = format!("{}: {seconds}", developer_text(language));
+    commands
+        .spawn((
+            HoldCountdown,
+            Node {
+                position_type: PositionType::Absolute,
+                left: px(0),
+                right: px(0),
+                top: percent(12),
+                justify_content: JustifyContent::Center,
+                // As big as its image, not stretched
+                align_items: AlignItems::FlexStart,
+                ..default()
+            },
+            GlobalZIndex(i32::MAX),
+            bevy::picking::Pickable::IGNORE,
+        ))
+        .with_child((
+            outlined_text(&mut images, &text, COUNTDOWN_TEXT_SIZE),
+            bevy::picking::Pickable::IGNORE,
+        ));
 }
 
 /// After holding, the F keys are shown at the top left, below the developer text
@@ -689,5 +749,47 @@ mod tests {
         app.insert_resource(crate::flashbang::GameMode::Expert);
         go_to(&mut app, AppState::LevelStart);
         assert!(!app.world().resource::<DeveloperMode>().0);
+    }
+
+    /// Tests R20.12: While a player character is held in the main menu, the seconds to go until
+    /// developer mode is triggered are counted down near the top of the screen
+    #[test]
+    fn holding_a_player_counts_down() {
+        let mut app = test_app_without_developer_mode();
+        let frame = std::time::Duration::from_millis(250);
+        app.insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(frame));
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<crate::menu::MenuPlayer>>()
+            .iter(app.world())
+            .next()
+            .unwrap();
+        let shown = |app: &mut App| {
+            app.world_mut()
+                .query_filtered::<&Children, With<HoldCountdown>>()
+                .iter(app.world())
+                .map(|children| children[0])
+                .collect::<Vec<_>>()
+                .into_iter()
+                .map(|child| app.world().get::<OutlinedText>(child).unwrap().0.clone())
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(shown(&mut app), Vec::<String>::new());
+        app.world_mut().entity_mut(player).insert(bevy::ui::Pressed);
+        app.update();
+        assert_eq!(shown(&mut app), ["Dev mode: 10"]);
+        for _ in 0..4 {
+            app.update();
+        }
+        assert_eq!(shown(&mut app), ["Dev mode: 9"]);
+        // Letting go takes it away
+        app.world_mut()
+            .entity_mut(player)
+            .remove::<bevy::ui::Pressed>();
+        app.update();
+        assert_eq!(shown(&mut app), Vec::<String>::new());
+        // And it is gone once developer mode is on
+        hold_player(&mut app, DEVELOPER_HOLD_SECONDS);
+        assert_eq!(shown(&mut app), Vec::<String>::new());
     }
 }

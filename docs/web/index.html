@@ -7,6 +7,9 @@
     html, body { margin: 0; height: 100%; background: black; }
     #game { width: 100%; height: 100%; }
     canvas { display: block; outline: none; }
+    /* A finger held on the game is for the game, not for the browser, such as Safari on an iPad */
+    body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    canvas { touch-action: none; }
     #status { position: absolute; top: 8px; left: 8px; color: white; font-family: sans-serif; white-space: pre-wrap; }
   </style>
   <!-- Count the times the game is played online, non-intrusively, with GoatCounter -->
