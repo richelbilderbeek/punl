@@ -182,7 +182,7 @@ OUTLINES.update({
     "ra_nifid": (*dim(HUES["ra_nifid"]), 16, 32,
         "M6 1 Q8 0 10 1 Q11 3 10 5 L11 6 Q13 9 12 16 L14 31 L12 31 L10 20 L8 31 L6 31 L6 20 "
         "L4 31 L2 31 L4 16 Q3 9 5 6 L6 5 Q5 3 6 1 Z", False),
-    # Bes sallur: a dangerous snake, that hides horizontally under the ground on Dahl Radam:
+    # Bes sallur: a dangerous flying snake, that swoops down on its prey on Dahl Radam:
     # a head of one block, at its left, and a body of five blocks
     "bes_sallur": (*bright(HUES["bes_sallur"]), 96, 16,
         "M1 8 Q2 2 8 2 Q14 2 16 6 Q24 3 32 6 Q40 9 48 6 Q56 3 64 6 Q72 9 80 6 Q88 3 95 8 "

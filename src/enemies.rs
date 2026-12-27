@@ -119,7 +119,7 @@ impl EnemyKind {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum EnemyState {
     Walking,
-    /// A `bes_sallur` that bursts up out of the ground, to trap the player
+    /// A `bes_sallur` that swoops down, to trap the player
     Striking,
 }
 
@@ -330,14 +330,14 @@ impl EnemyKind {
 
 /// The length of a `bes_sallur`, in pixels
 pub const BES_SALLUR_LENGTH: f32 = 6.0 * TILE_SIZE;
-/// How far a `bes_sallur` bursts up, from under the ground onto the ground, in pixels,
-/// and how fast it moves, in pixels per second, when bursting up and when sliding back
-pub const BES_SALLUR_STRIKE: f32 = 2.0 * TILE_SIZE;
-pub const BES_SALLUR_STRIKE_SPEED: f32 = 240.0;
-pub const BES_SALLUR_BACK_SPEED: f32 = 32.0;
-/// How long a `bes_sallur` waits before it bursts up, and how long it stays up, in seconds
+/// How fast a `bes_sallur` moves, in pixels per second: when it dives, when it flies up again,
+/// and when it glides towards the player
+pub const BES_SALLUR_DIVE_SPEED: f32 = 240.0;
+pub const BES_SALLUR_UP_SPEED: f32 = 64.0;
+pub const BES_SALLUR_GLIDE_SPEED: f32 = 40.0;
+/// How long a `bes_sallur` waits before it dives, and how long it stays on the ground, in seconds
 pub const BES_SALLUR_WAIT_SECONDS: f32 = 0.3;
-pub const BES_SALLUR_UP_SECONDS: f32 = 3.0;
+pub const BES_SALLUR_DOWN_SECONDS: f32 = 3.0;
 
 /// The enemies of a level, with where they start
 #[must_use]
@@ -349,7 +349,7 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
                 .find(kind.tile())
                 .into_iter()
                 .map(move |(column, row)| {
-                    // A bes_sallur stands upright in its pit, with its head at its tile.
+                    // A bes_sallur flies with its head at its tile.
                     // A balat_srar lies on its tile and the one at its right
                     let offset = match kind {
                         EnemyKind::BesSallur => {
@@ -445,7 +445,6 @@ impl Plugin for EnemiesPlugin {
             Update,
             (
                 move_enemies,
-                open_gravel,
                 enemy_contacts,
                 move_outlines,
                 face_floaters,
@@ -487,71 +486,6 @@ fn move_enemies(
             }
             move_flying(&mut enemy, &mut body, player, &level.0, delta_seconds);
         }
-    }
-}
-
-/// The loose gravel above the pit of a `bes_sallur`, while it is open: the blocks that were there
-#[derive(Component, Debug, Clone, PartialEq)]
-pub struct OpenGravel(pub Vec<(usize, usize, Tile)>);
-
-/// The blocks of loose gravel above the pit of a `bes_sallur`: its columns and row in the level
-fn gravel_above(level: &Level, enemy: &Enemy) -> Vec<(usize, usize)> {
-    let first = ((enemy.start.x - BES_SALLUR_LENGTH / 2.0) / TILE_SIZE).round() as usize;
-    let pit_row = level.height() - 1 - (enemy.start.y / TILE_SIZE).floor() as usize;
-    let count = (BES_SALLUR_LENGTH / TILE_SIZE).round() as usize;
-    (first..first + count)
-        .map(|column| (column, pit_row - 1))
-        .collect()
-}
-
-/// A `bes_sallur` does not pass through ground blocks: the loose gravel above its pit opens
-/// before it rises, and closes when it is back under the ground, unless the player is in the way
-fn open_gravel(
-    mut commands: Commands,
-    mut level: ResMut<CurrentLevel>,
-    players: Query<&Body, With<Player>>,
-    snakes: Query<(Entity, &Enemy, Option<&OpenGravel>)>,
-    mut tiles: Query<(&crate::assets::TileCell, &mut Sprite, &mut Visibility)>,
-) {
-    let mut changed = false;
-    for (entity, enemy, open) in &snakes {
-        if enemy.kind != EnemyKind::BesSallur {
-            continue;
-        }
-        let up =
-            enemy.state == EnemyState::Striking && enemy.jump_seconds >= BES_SALLUR_WAIT_SECONDS;
-        match open {
-            None if up => {
-                let gravel: Vec<(usize, usize, Tile)> = gravel_above(&level.0, enemy)
-                    .into_iter()
-                    .map(|(column, row)| (column, row, level.0.tile(column as i32, row as i32)))
-                    .collect();
-                for &(column, row, _) in &gravel {
-                    level.0.set_tile(column, row, Tile::Empty);
-                }
-                commands.entity(entity).try_insert(OpenGravel(gravel));
-                changed = true;
-            }
-            Some(gravel) if enemy.state == EnemyState::Walking => {
-                let in_the_way = players.iter().any(|player| {
-                    gravel.0.iter().any(|&(column, row, _)| {
-                        let center = crate::physics::tile_center(&level.0, column, row);
-                        player.overlaps(&Body::new(center, Vec2::splat(TILE_SIZE)))
-                    })
-                });
-                if !in_the_way {
-                    for &(column, row, tile) in &gravel.0 {
-                        level.0.set_tile(column, row, tile);
-                    }
-                    commands.entity(entity).remove::<OpenGravel>();
-                    changed = true;
-                }
-            }
-            _ => {}
-        }
-    }
-    if changed {
-        crate::assets::refresh_tiles(&level.0, &mut tiles);
     }
 }
 
@@ -601,42 +535,67 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
             enemy.seconds = 0.0;
         }
     } else if enemy.kind == EnemyKind::BesSallur {
-        move_bes_sallur(enemy, body, player, seconds);
+        move_bes_sallur(enemy, body, player, level, seconds);
     } else if enemy.kind == EnemyKind::TahtiNeml {
         crate::tahti_neml::move_tahti_neml(enemy, body, player, seconds);
     }
     // A balat_srar lies still on the bottom of the water
 }
 
-/// A `bes_sallur` hides under the ground. When the player walks over it, it bursts up,
-/// onto the ground, to trap the player between its head and its tail.
-/// After a while, it slides back under the ground
-fn move_bes_sallur(enemy: &mut Enemy, body: &mut Body, player: &Body, seconds: f32) {
-    let surface = enemy.start.y + 1.5 * TILE_SIZE;
-    let on_it = (player.position.x - enemy.start.x).abs() <= BES_SALLUR_LENGTH / 2.0
-        && player.position.y - player.size.y / 2.0 <= surface + 4.0;
+/// A `bes_sallur` flies high above the ground, gliding towards the player.
+/// When the player is under it, between its head and its tail, it swoops down,
+/// onto the ground, to trap the player. After a while, it flies up again
+fn move_bes_sallur(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level, seconds: f32) {
     if enemy.state == EnemyState::Walking {
-        if on_it {
+        let under = (player.position.x - body.position.x).abs()
+            <= BES_SALLUR_LENGTH / 2.0 - TILE_SIZE
+            && player.position.y < body.position.y;
+        if under {
             enemy.state = EnemyState::Striking;
             enemy.jump_seconds = 0.0;
+            enemy.seconds = 0.0;
+        } else {
+            let step = BES_SALLUR_GLIDE_SPEED * seconds;
+            body.position.x += (player.position.x - body.position.x).clamp(-step, step);
         }
         return;
     }
     enemy.jump_seconds += seconds;
+    let ground = ground_under(level, body) + body.size.y / 2.0;
+    let landed = (body.position.y - ground).abs() < f32::EPSILON;
+    if landed {
+        enemy.seconds += seconds;
+    }
     let (target, speed) = if enemy.jump_seconds < BES_SALLUR_WAIT_SECONDS {
-        (enemy.start.y, 0.0)
-    } else if enemy.jump_seconds < BES_SALLUR_WAIT_SECONDS + BES_SALLUR_UP_SECONDS {
-        (enemy.start.y + BES_SALLUR_STRIKE, BES_SALLUR_STRIKE_SPEED)
+        (body.position.y, 0.0)
+    } else if enemy.seconds < BES_SALLUR_DOWN_SECONDS {
+        (ground, BES_SALLUR_DIVE_SPEED)
     } else {
-        (enemy.start.y, BES_SALLUR_BACK_SPEED)
+        (enemy.start.y, BES_SALLUR_UP_SPEED)
     };
     let step = speed * seconds;
     body.position.y += (target - body.position.y).clamp(-step, step);
-    // Back under the ground, it hides again
-    if speed == BES_SALLUR_BACK_SPEED && (body.position.y - enemy.start.y).abs() < f32::EPSILON {
-        body.position.y = enemy.start.y;
+    // Back at its height, it flies again
+    if enemy.seconds >= BES_SALLUR_DOWN_SECONDS
+        && (body.position.y - enemy.start.y).abs() < f32::EPSILON
+    {
         enemy.state = EnemyState::Walking;
     }
+}
+
+/// The y coordinate of the highest top of the ground under a body, in pixels
+fn ground_under(level: &Level, body: &Body) -> f32 {
+    let bottom = body.position.y - body.size.y / 2.0;
+    let first = ((body.position.x - body.size.x / 2.0) / TILE_SIZE).floor() as i32;
+    let last = ((body.position.x + body.size.x / 2.0) / TILE_SIZE).ceil() as i32 - 1;
+    (first..=last)
+        .flat_map(|column| {
+            (0..level.height() as i32)
+                .filter(move |&row| level.tile(column, row).is_solid())
+                .map(move |row| (level.height() as i32 - row) as f32 * TILE_SIZE)
+        })
+        .filter(|&top| top <= bottom + 0.01)
+        .fold(0.0, f32::max)
 }
 
 /// How far the arms of a Mil Dwili reach under it, in pixels: to the bottom of its pit
@@ -1109,8 +1068,8 @@ mod tests {
         assert_eq!(self::enemy(&mut app).0.state, EnemyState::Striking);
     }
 
-    /// A flat level, with the top of the ground at row 13, and a `bes_sallur` flying 6 blocks
-    /// above it, in row 7, from column 20 to 25
+    /// A flat level, with the top of the ground at row 13, and a `bes_sallur` flying in the top
+    /// row, from column 20 to 25
     fn play_with_a_bes_sallur() -> App {
         let mut level = Level::new(40, 16);
         for column in 0..40 {
@@ -1119,7 +1078,7 @@ mod tests {
             }
         }
         level.set_tile(2, 12, Tile::PlayerStart);
-        level.set_tile(20, 7, Tile::BesSallur);
+        level.set_tile(20, 0, Tile::BesSallur);
         let mut app = test_app();
         let path = temp_level_path("bes_sallur");
         level.save(&path).unwrap();
@@ -1141,9 +1100,11 @@ mod tests {
     #[test]
     fn a_bes_sallur_never_passes_through_ground_blocks() {
         let mut app = play_with_a_bes_sallur();
+        set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
+        app.update();
         let mut landed = false;
-        for _ in 0..600 {
-            set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
+        for _ in 0..300 {
+            set_player(&mut app, on_the_ground(8.0 * TILE_SIZE), Vec2::ZERO);
             app.update();
             let (_, body) = enemy(&mut app);
             let level = &app.world().resource::<CurrentLevel>().0;
@@ -1206,16 +1167,17 @@ mod tests {
         assert!(died(&app));
     }
 
-    /// Tests R12.17.4: A Bes Sallur flies 6 blocks above the ground. While flying, it glides
-    /// towards the player, as in the book it searches the ground for prey
+    /// Tests R12.17.4: A Bes Sallur flies in the top row of the level, high above the ground.
+    /// While flying, it glides towards the player, as in the book it searches the ground for prey
     #[test]
     fn a_flying_bes_sallur_glides_towards_the_player() {
         let mut app = play_with_a_bes_sallur();
         let (_, start) = enemy(&mut app);
-        // 6 blocks above the ground: its bottom is 6 blocks above the surface
+        // In the top row of the level
+        let level = &app.world().resource::<CurrentLevel>().0;
         assert_eq!(
-            start.position.y - TILE_SIZE / 2.0,
-            SURFACE + 6.0 * TILE_SIZE
+            start.position.y,
+            crate::physics::tile_center(level, 20, 0).y
         );
         for _ in 0..30 {
             set_player(&mut app, on_the_ground(12.0 * TILE_SIZE), Vec2::ZERO);

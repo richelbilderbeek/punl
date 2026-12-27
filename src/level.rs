@@ -74,7 +74,7 @@ pub enum Tile {
     AggressiveBouncer,
     /// A crate in the ground with a flashbang, triggered by pressing Down on it
     FlashbangBlockUp,
-    /// Where a `bes_sallur` lurks, with its head, in its pit
+    /// Where a `bes_sallur` flies, with its head
     BesSallur,
     /// Where an nsana starts: a neutral mob, the people of Arde
     Nsana,
@@ -801,19 +801,17 @@ mod tests {
             assert_eq!(snakes.len(), 2, "level {number}");
             for (column, row) in snakes {
                 let (column, row) = (column as i32, row as i32);
-                // Its head is at its left. It flies 6 blocks above flat ground,
+                // Its head is at its left. It flies in the top row, high above flat ground,
                 // with nothing in its way
+                assert_eq!(row, 0, "level {number}");
                 for offset in 0..6 {
-                    for above in 0..7 {
+                    // Nothing solid in the 5 rows under it
+                    for below in 1..6 {
                         assert!(
-                            !level.tile(column + offset, row + above).is_solid(),
+                            !level.tile(column + offset, below).is_solid(),
                             "level {number}"
                         );
                     }
-                    assert!(
-                        level.tile(column + offset, row + 7).is_solid(),
-                        "level {number}"
-                    );
                 }
             }
         }

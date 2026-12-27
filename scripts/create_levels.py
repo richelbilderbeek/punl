@@ -141,7 +141,7 @@ def without_bricks_and_hard_blocks(level):
                 level.set(column, row, GROUND)
 
 
-# The levels on Dahl Radam, which each have pits in which a bes_sallur lurks, and how many
+# The levels on Dahl Radam, over which bes_sallurs fly, and how many
 DAHL_RADAM = [4, 5, 6]
 BES_SALLURS = 2
 # The number of Tahti Neml in each level: most near the fields of Jirri Basla, in levels 3 and 7,
@@ -150,7 +150,7 @@ BES_SALLURS = 2
 TAHTI_NEMLS = {3: 1, 4: 4, 5: 1, 6: 1, 7: 1, 8: 4}
 # The number of nsana in a city level. Other levels have one
 NSANA_IN_CITIES = 5
-# The length of a bes_sallur, and so of its pit, in blocks
+# The length of a bes_sallur, in blocks
 BES_SALLUR_LENGTH = 6
 
 
@@ -194,7 +194,7 @@ def wanted_enemies(number, rng):
     There are never more walkers or floating enemies than fit in a level"""
     total = number_of_enemies(number)
     wanted = {kind: 0 for kind in ENEMY_ORDER}
-    # The bes_sallurs only lurk on Dahl Radam, in a fixed number of pits
+    # The bes_sallurs only fly over Dahl Radam, with a fixed number of them
     wanted[BES_SALLUR] = BES_SALLURS if number in DAHL_RADAM else 0
     # The Tahti Neml mostly burrow near the fields of Jirri Basla, a few in the other levels
     wanted[TAHTI_NEML] = TAHTI_NEMLS.get(number, 0)
@@ -275,18 +275,14 @@ def build(number, seed=None):
 
     add_neutral_mobs(level, number, places, take, tops, rng)
     wanted = wanted_enemies(number, rng)
-    # On Dahl Radam: bes_sallurs, that hide horizontally under the ground,
-    # in a pit of 6 blocks wide and 1 block deep, just below the surface.
-    # The head of a bes_sallur is at the left of its pit
+    # On Dahl Radam: bes_sallurs, that fly in the top row, high above flat ground, as in the book.
+    # The head of a bes_sallur is at its left
     for _ in range(wanted[BES_SALLUR]):
         candidates = [column for column in places(BES_SALLUR_LENGTH, 1)
                       if tops[column] + 2 < HEIGHT]
         assert candidates, f"No room for a bes_sallur in level {number}"
         column = rng.choice(candidates)
-        top = tops[column]
-        for offset in range(BES_SALLUR_LENGTH):
-            level.set(column + offset, top + 1, EMPTY)
-        level.set(column, top + 1, BES_SALLUR)
+        level.set(column, 0, BES_SALLUR)
         take(column - 1, column + BES_SALLUR_LENGTH)
     # Tahti Neml, that burrow in the upper layer of the ground: under the field of Jirri Basla,
     # or elsewhere
