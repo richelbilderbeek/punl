@@ -5,6 +5,22 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-27: version 0.37: following the book: a flying Bes Sallur, a Ra Nifid in its burrow, and the shrine
+
+Changes, which follow the book 'The Planiverse', as the book is true:
+
+- A Bes Sallur flies over Dahl Radam, and swoops down to trap the player between its head and its tail
+- A Ra Nifid waits in its burrow, and dashes out at a player that comes near. Touching it hurts
+- The flying snake in the main menu is a small Bes Sallur: Tba Kryd and Yendred are nsana
+- The shrine of Dahl Radam looks as drawn in the book, and its opening lets the sunlight through
+- The requirements have a table of the organisms of Arde
+- The 2D view shows the shadows only in developer mode
+- In level 1, the first key lies beyond the first closed doors
+
+[![A Bes Sallur that has swooped down on the player](screenshots/2026-12-27_release_0_37/bes_sallur.png)](screenshots/2026-12-27_release_0_37/bes_sallur.png)
+[![A Ra Nifid waiting in its burrow](screenshots/2026-12-27_release_0_37/ra_nifid.png)](screenshots/2026-12-27_release_0_37/ra_nifid.png)
+[![The shrine of Dahl Radam](screenshots/2026-12-27_release_0_37/shrine.png)](screenshots/2026-12-27_release_0_37/shrine.png)
+
 ## 2026-12-27: version 0.36: temporary rivers, developer mode on tablets, and a 'File sizes' page
 
 Changes:
