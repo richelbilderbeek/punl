@@ -599,6 +599,7 @@ Table 1: which enemies are introduced at which level
 | R12.29 | A Tba Kryd is an enemy: a flying creature that resembles an Earth snake. It is 1 block long. Its head is its widest part, 0.1 blocks wide, and its body gets thinner towards its tail | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tba_kryd.rs#L80), [2](https://github.com/richelbilderbeek/punl/issues/101) |
 | R12.29.1 | A Tba Kryd has air trapped in its body, so that it can fly: it floats in the air and does not fall | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tba_kryd.rs#L113), [2](https://github.com/richelbilderbeek/punl/issues/101) |
 | R12.29.2 | For now, a Tba Kryd is only shown in [the main menu](#main-menu), to see what it looks like | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tba_kryd.rs#L134), [2](https://github.com/richelbilderbeek/punl/issues/101) |
+| R12.29.3 | As in the book, the flying snake in [the main menu](#main-menu) is a small Bes Sallur: in the book, Tba Kryd is an Ardean philosopher, not an animal. Its sprite is `small_bes_sallur.svg` | To do | [#119](https://github.com/richelbilderbeek/punl/issues/119) |
 
 ## 13. Screens
 

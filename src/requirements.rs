@@ -2649,4 +2649,27 @@ mod tests {
             assert!(page.contains(style), "{style}");
         }
     }
+
+    /// Tests R12.29.3: As in the book, the flying snake in [the main menu](#main-menu) is a small
+    /// Bes Sallur: in the book, Tba Kryd is an Ardean philosopher, not an animal.
+    /// Its sprite is `small_bes_sallur.svg`
+    #[test]
+    fn the_flying_snake_in_the_main_menu_is_a_small_bes_sallur() {
+        for folder in [
+            "sprites",
+            "sprites_2d",
+            "sprites_colour_blind",
+            "sprites_2d_colour_blind",
+        ] {
+            assert!(
+                std::path::Path::new(&format!("assets/{folder}/small_bes_sallur.svg")).exists(),
+                "{folder}"
+            );
+            assert!(
+                !std::path::Path::new(&format!("assets/{folder}/tba_kryd.svg")).exists(),
+                "{folder}"
+            );
+        }
+        assert!(!read("docs/arde.md").contains("Tba Kryd is an animal"));
+    }
 }
