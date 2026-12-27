@@ -55,8 +55,8 @@ pub enum Thing {
     Enemy(crate::enemies::EnemyKind),
     /// An nsana: a neutral mob, that looks like the player
     Nsana,
-    /// A Tba Kryd: a flying snake
-    TbaKryd,
+    /// A small Bes Sallur: a flying snake
+    SmallBesSallur,
     /// A stationary neutral mob: a Bar Prala or a Jirri Basla
     Mob(crate::mobs::MobKind),
 }
@@ -137,7 +137,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::Enemy(crate::enemies::EnemyKind::MilDwili) => MIL_DWILI_SVG,
         Thing::Enemy(crate::enemies::EnemyKind::TahtiNeml) => TAHTI_NEML_SVG,
         Thing::Nsana => NSANA_SVG,
-        Thing::TbaKryd => crate::tba_kryd::TBA_KRYD_SVG,
+        Thing::SmallBesSallur => crate::small_bes_sallur::SMALL_BES_SALLUR_SVG,
         Thing::Mob(kind) => kind.svg(),
     }
 }
@@ -622,9 +622,12 @@ fn update_ardean_view(
     plants: Query<(&Body, &crate::plant_enemy::PlantEnemy), Without<Player>>,
     enemies: Query<(&Body, &crate::enemies::Enemy), Without<Player>>,
     nsana: Query<
-        (&Body, Has<crate::tba_kryd::TbaKryd>),
+        (&Body, Has<crate::small_bes_sallur::SmallBesSallur>),
         (
-            Or<(With<crate::nsana::Nsana>, With<crate::tba_kryd::TbaKryd>)>,
+            Or<(
+                With<crate::nsana::Nsana>,
+                With<crate::small_bes_sallur::SmallBesSallur>,
+            )>,
             Without<Player>,
         ),
     >,
@@ -672,10 +675,10 @@ fn update_ardean_view(
                         .map(|part| (part.position, Thing::Enemy(enemy.kind)))
                         .collect::<Vec<_>>()
                 }))
-                // An nsana, or a Tba Kryd
-                .chain(nsana.iter().map(|(body, tba_kryd)| {
-                    let thing = if tba_kryd {
-                        Thing::TbaKryd
+                // An nsana, or a small Bes Sallur
+                .chain(nsana.iter().map(|(body, small_bes_sallur)| {
+                    let thing = if small_bes_sallur {
+                        Thing::SmallBesSallur
                     } else {
                         Thing::Nsana
                     };

@@ -1,11 +1,11 @@
-//! The Tba Kryd: a flying creature that resembles an Earth snake, an enemy.
+//! The small Bes Sallur: a flying creature that resembles an Earth snake, an enemy.
 //!
 //! It is 1 block long. Its head is its widest part, 0.1 blocks wide,
 //! and its body gets thinner towards its tail.
 //! It has air trapped in its body, so that it can fly: it floats in the air.
 //! For now, it is only shown in the main menu, to see what it looks like.
 //!
-//! <img src="https://richelbilderbeek.github.io/punl/sprites/tba_kryd.svg" alt="tba_kryd" width="48">
+//! <img src="https://richelbilderbeek.github.io/punl/sprites/small_bes_sallur.svg" alt="small_bes_sallur" width="48">
 
 use crate::app_state::AppState;
 use crate::assets::GameAssets;
@@ -13,37 +13,37 @@ use crate::level::TILE_SIZE;
 use crate::physics::Body;
 use bevy::prelude::*;
 
-/// The size of a Tba Kryd: 1 block long. Its body is at most 0.25 blocks high,
+/// The size of a small Bes Sallur: 1 block long. Its body is at most 0.25 blocks high,
 /// as it is wavy, while its head is only 0.1 blocks wide
-pub const TBA_KRYD_SIZE: Vec2 = Vec2::new(TILE_SIZE, 0.25 * TILE_SIZE);
+pub const SMALL_BES_SALLUR_SIZE: Vec2 = Vec2::new(TILE_SIZE, 0.25 * TILE_SIZE);
 
-/// The width of the head of a Tba Kryd, its widest part: 0.1 blocks
-pub const TBA_KRYD_HEAD_WIDTH: f32 = 0.1 * TILE_SIZE;
+/// The width of the head of a small Bes Sallur, its widest part: 0.1 blocks
+pub const SMALL_BES_SALLUR_HEAD_WIDTH: f32 = 0.1 * TILE_SIZE;
 
-/// How far a Tba Kryd bobs up and down in the air, in pixels
+/// How far a small Bes Sallur bobs up and down in the air, in pixels
 const BOB_HEIGHT: f32 = 2.0;
 
-/// How fast a Tba Kryd bobs up and down, in radians per second
+/// How fast a small Bes Sallur bobs up and down, in radians per second
 const BOB_SPEED: f32 = 2.0;
 
-/// The image of a Tba Kryd, of which the Ardean View sees the outline
-pub const TBA_KRYD_SVG: &str = include_str!("../assets/sprites/tba_kryd.svg");
+/// The image of a small Bes Sallur, of which the Ardean View sees the outline
+pub const SMALL_BES_SALLUR_SVG: &str = include_str!("../assets/sprites/small_bes_sallur.svg");
 
-/// A Tba Kryd, which floats in the air at a height
+/// A small Bes Sallur, which floats in the air at a height
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
-pub struct TbaKryd {
+pub struct SmallBesSallur {
     /// The height around which it bobs
     pub height: f32,
 }
 
-/// Spawn a Tba Kryd, in the air at a position, in the main menu
-pub fn spawn_tba_kryd(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
+/// Spawn a small Bes Sallur, in the air at a position, in the main menu
+pub fn spawn_small_bes_sallur(commands: &mut Commands, assets: &GameAssets, position: Vec2) {
     commands.spawn((
         DespawnOnExit(AppState::Menu),
-        TbaKryd { height: position.y },
-        Body::new(position, TBA_KRYD_SIZE),
+        SmallBesSallur { height: position.y },
+        Body::new(position, SMALL_BES_SALLUR_SIZE),
         Sprite {
-            image: assets.tba_kryd.clone(),
+            image: assets.small_bes_sallur.clone(),
             custom_size: Some(Vec2::splat(TILE_SIZE)),
             ..default()
         },
@@ -51,16 +51,17 @@ pub fn spawn_tba_kryd(commands: &mut Commands, assets: &GameAssets, position: Ve
     ));
 }
 
-/// With the air trapped in its body, a Tba Kryd does not fall: it floats, bobbing up and down
-fn float(time: Res<Time>, mut tba_kryds: Query<(&mut Body, &TbaKryd)>) {
-    for (mut body, tba_kryd) in &mut tba_kryds {
-        body.position.y = tba_kryd.height + BOB_HEIGHT * (BOB_SPEED * time.elapsed_secs()).sin();
+/// With the air trapped in its body, a small Bes Sallur does not fall: it floats, bobbing up and down
+fn float(time: Res<Time>, mut small_bes_sallurs: Query<(&mut Body, &SmallBesSallur)>) {
+    for (mut body, small_bes_sallur) in &mut small_bes_sallurs {
+        body.position.y =
+            small_bes_sallur.height + BOB_HEIGHT * (BOB_SPEED * time.elapsed_secs()).sin();
     }
 }
 
-pub struct TbaKrydPlugin;
+pub struct SmallBesSallurPlugin;
 
-impl Plugin for TbaKrydPlugin {
+impl Plugin for SmallBesSallurPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(Update, float);
     }
@@ -71,26 +72,28 @@ mod tests {
     use super::*;
     use crate::test_utils::*;
 
-    /// The positions of all Tba Kryds
+    /// The positions of all small Bes Sallurs
     fn bodies(app: &mut App) -> Vec<Body> {
-        let mut query = app.world_mut().query_filtered::<&Body, With<TbaKryd>>();
+        let mut query = app
+            .world_mut()
+            .query_filtered::<&Body, With<SmallBesSallur>>();
         query.iter(app.world()).copied().collect()
     }
 
-    /// Tests R12.29: A Tba Kryd is an enemy: a flying creature that resembles an Earth snake.
+    /// Tests R12.29: A small Bes Sallur is an enemy: a flying creature that resembles an Earth snake.
     /// It is 1 block long. Its head is its widest part, 0.1 blocks wide, and its body gets
     /// thinner towards its tail
     #[test]
-    fn a_tba_kryd_is_a_snake_that_is_one_block_long() {
+    fn a_small_bes_sallur_is_a_snake_that_is_one_block_long() {
         let mut app = test_app();
         app.update();
         let bodies = bodies(&mut app);
         assert_eq!(bodies.len(), 1);
         assert_eq!(bodies[0].size.x, TILE_SIZE);
-        assert_eq!(TBA_KRYD_HEAD_WIDTH, 0.1 * TILE_SIZE);
+        assert_eq!(SMALL_BES_SALLUR_HEAD_WIDTH, 0.1 * TILE_SIZE);
         // The head is at the left of its image, and is its widest part: the outline of
         // the sprite is thickest there, and gets thinner towards the tail
-        let segments = crate::outline::outline_segments(TBA_KRYD_SVG);
+        let segments = crate::outline::outline_segments(SMALL_BES_SALLUR_SVG);
         let thickness_at = |from: f32, to: f32| {
             let ys: Vec<f32> = segments
                 .iter()
@@ -110,10 +113,10 @@ mod tests {
         }));
     }
 
-    /// Tests R12.29.1: A Tba Kryd has air trapped in its body, so that it can fly:
+    /// Tests R12.29.1: A small Bes Sallur has air trapped in its body, so that it can fly:
     /// it floats in the air and does not fall
     #[test]
-    fn a_tba_kryd_floats_in_the_air() {
+    fn a_small_bes_sallur_floats_in_the_air() {
         let mut app = test_app();
         app.update();
         let start = bodies(&mut app)[0];
@@ -131,20 +134,20 @@ mod tests {
         assert!((bodies(&mut app)[0].position.x - start.position.x).abs() < 0.01);
     }
 
-    /// Tests R12.29.2: For now, a Tba Kryd is only shown in [the main menu](#main-menu),
+    /// Tests R12.29.2: For now, a small Bes Sallur is only shown in [the main menu](#main-menu),
     /// to see what it looks like
     #[test]
-    fn a_tba_kryd_is_only_in_the_main_menu() {
+    fn a_small_bes_sallur_is_only_in_the_main_menu() {
         let mut app = test_app();
         app.update();
-        assert_eq!(count::<TbaKryd>(&mut app), 1);
+        assert_eq!(count::<SmallBesSallur>(&mut app), 1);
         for state in [AppState::About, AppState::Options, AppState::Playing] {
             go_to(&mut app, state);
             app.update();
-            assert_eq!(count::<TbaKryd>(&mut app), 0, "{state:?}");
+            assert_eq!(count::<SmallBesSallur>(&mut app), 0, "{state:?}");
         }
         go_to(&mut app, AppState::Menu);
         app.update();
-        assert_eq!(count::<TbaKryd>(&mut app), 1);
+        assert_eq!(count::<SmallBesSallur>(&mut app), 1);
     }
 }
