@@ -7,6 +7,7 @@ Thanks to all humans and AI agents that contributed to this project.
 - [`richelbilderbeek`](https://github.com/richelbilderbeek), the repo owner
 - [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek)
 - [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom), who added the houses and keys to the game: keys in crates, houses below the doors, and entering a house with three keys ([#43](https://github.com/richelbilderbeek/punl/pull/43)), houses that never overlap with anything below ground ([#48](https://github.com/richelbilderbeek/punl/pull/48)), the sound of a key turning in a lock ([#49](https://github.com/richelbilderbeek/punl/pull/49), [#51](https://github.com/richelbilderbeek/punl/pull/51)), city houses only in cities ([#59](https://github.com/richelbilderbeek/punl/pull/59)), walking into the houses ([#94](https://github.com/richelbilderbeek/punl/pull/94)), gentler sounds ([#96](https://github.com/richelbilderbeek/punl/pull/96)), straight stairs into the houses ([#99](https://github.com/richelbilderbeek/punl/pull/99)), houses with floors, swing stairs and fold-away furniture ([#102](https://github.com/richelbilderbeek/punl/pull/102)) and temporary rivers ([#106](https://github.com/richelbilderbeek/punl/pull/106))
+- [`controller-plus`](https://github.com/controller-plus), who found that the player stopped when only one of the keyboard and the D-pad was released, while the other was still held ([#129](https://github.com/richelbilderbeek/punl/issues/129))
 
 ## AI agents
 
