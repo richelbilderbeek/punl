@@ -534,10 +534,25 @@ mod tests {
         assert_ne!(shaded[below], NOTHING_COLOR);
     }
 
-    /// Tests R27.6: In the 2D view, the shadows are shown
+    /// Tests R27.6: In the 2D view, the shadows are shown, when in developer mode
     #[test]
     fn the_2d_view_shows_the_shadows() {
         use crate::test_utils::*;
+        // Only in developer mode
+        let overlay_shown = |developer_mode: bool| {
+            let mut app = test_app();
+            go_to(&mut app, AppState::Playing);
+            app.insert_resource(crate::developer::DeveloperMode(developer_mode));
+            app.insert_resource(crate::developer::TwoDView(true));
+            app.update();
+            app.update();
+            let mut overlays = app
+                .world_mut()
+                .query_filtered::<&Visibility, With<ShadowOverlay>>();
+            *overlays.single(app.world()).unwrap() != Visibility::Hidden
+        };
+        assert!(overlay_shown(true));
+        assert!(!overlay_shown(false));
         // The shadows are seen in the faint sunlight of the sky: the shadow of a block, and
         // the sky next to it
         let mut level = level_with_a_floor();
