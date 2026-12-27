@@ -1182,3 +1182,32 @@ Requirements to track how much storage the project takes, from [#109](https://gi
 | R29.6.1 | On the y-axis, the timeplot of the file sizes shows the size in megabytes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2623) |
 | R29.6.2 | In the timeplot of the file sizes, each of the three sizes is shown by a differently colored line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2624) |
 | R29.6.3 | The script to create the timeplot of the file sizes can be found at [`docs/scripts/create_file_sizes_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_file_sizes_plot.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2626) |
+
+## 30. Organisms
+
+Requirements about the organisms of Arde, from [#117](https://github.com/richelbilderbeek/punl/issues/117).
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R30.1 | The organisms of Arde in the game follow the book, as in Table 3. Where the book and the game differ, the book is right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2690) |
+| R30.2 | Table 3 shows, for each organism in the game, its name (linking to its sprite), how it looks, the organism on Earth it is most similar to, and its size (width × height) in meters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2692) |
+| R30.3 | Every organism in Table 3 is described on [the 'Arde' page](arde.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2718) |
+
+Table 3: the organisms of Arde in the game.
+The book gives the size of the Bes Sallur only; the other sizes, marked with ~, are estimates.
+
+| Organism | How it looks | Most similar on Earth | Size (width × height, in meters) |
+|----------|--------------|-----------------------|----------------------------------|
+| [Ardean (the players and the nsana)](sprites/player_1.svg) | Upright, with two arms on each side and two legs | Human | ~0.4 × 1.0 |
+| [Jirri Basla](sprites/jirri_basla.svg) | Two long leaves flat on the ground, with a bulb of wrapped leaves in the middle | Onion | ~1.0 × 0.1 |
+| [Ilma Kabosh](sprites/ilma_kabosh.svg) | A floating sea plant without a stalk: branched roots below and four pairs of leaves, some of which form air chambers and sails | Water hyacinth | ~0.6 × 0.15 |
+| [Balat Srar](sprites/balat_srar.svg) | A shellfish between two curved, hinged shells that spiral at the hinge | Lamp shell (brachiopod) | ~0.03 × 0.1 |
+| [Mil Dwili](sprites/mil_dwili.svg) | A giant floating carnivorous plant with air chambers on top and two long dangling arms | Portuguese man o' war | ~1.5 × 3 |
+| [Kobor Hoot](sprites/kobor_hoot.svg) | The larger fish: three body segments with jointed inner bones and fins with gills | Cod | ~0.5 × 0.15 |
+| [Ara Hoot](sprites/ara_hoot.svg) | The smaller fish: four to eight bony segments; like a cross between a centipede and a fish | Sardine | ~0.2 × 0.05 |
+| [Tahti Neml](sprites/tahti_neml.svg) | A small creature that burrows through wet soil | Short-tailed shrew | ~0.1 × 0.04 |
+| [Bes Sallur](sprites/bes_sallur.svg) | A long, thin, scaly flying snake that swoops down and traps its prey between its head and tail | Flying snake | 0.9 × 0.1, some are gigantic |
+| [Ra Nifid](sprites/ra_nifid.svg) | An intelligent animal on three legs, with claws, that waits in a burrow next to a pond it dams up | Chimpanzee | ~1.0 × 0.8 |
+| [Zar Hyet](sprites/zar_hyet.svg) | Very small, thread-like creatures in water | Roundworm | ~0.005 × 0.0005 |
+| [Hadmsh Hab](sprites/hadmsh_hab.svg) | Algae-like organisms floating near the surface of the water | Kelp | ~0.05 × 0.01 |
+| [Bar Prala](sprites/bar_prala.svg) | A mushroom-shaped plant at the bottom of the water | Mushroom | ~0.03 × 0.04 |

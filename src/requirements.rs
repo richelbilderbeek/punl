@@ -2672,4 +2672,62 @@ mod tests {
         }
         assert!(!read("docs/arde.md").contains("Tba Kryd is an animal"));
     }
+
+    /// The rows of Table 3, the organisms of Arde in the game
+    fn organism_rows() -> Vec<String> {
+        let page = read("docs/requirements.md");
+        let table = page
+            .split("Table 3: the organisms of Arde in the game.")
+            .nth(1)
+            .unwrap();
+        table
+            .lines()
+            .filter(|line| line.starts_with("| ["))
+            .map(str::to_string)
+            .collect()
+    }
+
+    /// Tests R30.1: The organisms of Arde in the game follow the book, as in Table 3.
+    /// Where the book and the game differ, the book is right
+    /// Tests R30.2: Table 3 shows, for each organism in the game, its name (linking to its
+    /// sprite), how it looks, the organism on Earth it is most similar to, and its size
+    /// (width × height) in meters
+    #[test]
+    fn the_organisms_are_in_a_table() {
+        let rows = organism_rows();
+        assert_eq!(rows.len(), 13);
+        for row in &rows {
+            // Five columns, with a size in meters
+            assert_eq!(row.matches(" | ").count(), 3, "{row}");
+            assert!(row.contains(" × "), "{row}");
+            let sprite = row.split("](").nth(1).unwrap().split(')').next().unwrap();
+            assert!(
+                std::path::Path::new(&format!("docs/{sprite}")).exists()
+                    || std::path::Path::new(&format!("assets/{sprite}")).exists(),
+                "{row}"
+            );
+        }
+        // As in the book: the flying snake is a Bes Sallur, and Tba Kryd is not an organism
+        assert!(
+            rows.iter()
+                .any(|row| row.contains("Bes Sallur") && row.contains("Flying snake"))
+        );
+        assert!(!rows.iter().any(|row| row.contains("Tba Kryd")));
+    }
+
+    /// Tests R30.3: Every organism in Table 3 is described on [the 'Arde' page](arde.md)
+    #[test]
+    fn every_organism_is_on_the_arde_page() {
+        let arde = read("docs/arde.md");
+        for row in organism_rows() {
+            let sprite = row
+                .split("](sprites/")
+                .nth(1)
+                .unwrap()
+                .split(".svg")
+                .next()
+                .unwrap();
+            assert!(arde.contains(&format!("sprites/{sprite}.svg")), "{sprite}");
+        }
+    }
 }
