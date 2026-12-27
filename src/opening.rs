@@ -570,10 +570,6 @@ mod tests {
         let before = x(&mut app);
         updates(&mut app, 1.0);
         assert!(x(&mut app) > before + crate::wind::WIND_SPEED * 0.9);
-        assert_eq!(
-            count::<crate::wind::WindStreak>(&mut app),
-            crate::wind::WIND_STREAK_COUNT
-        );
     }
 
     /// Tests R13.31: The 'Opening sequence' lasts 15 seconds. After that, it fades out,

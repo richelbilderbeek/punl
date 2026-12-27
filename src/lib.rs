@@ -71,7 +71,6 @@ impl Plugin for GamePlugin {
         app.init_state::<app_state::AppState>()
             .insert_resource(ClearColor(Color::BLACK))
             .add_plugins(rain::RainPlugin)
-            .add_plugins(wind::WindPlugin)
             .add_plugins(river::RiverPlugin)
             .add_plugins(opening::OpeningPlugin)
             .add_plugins(zar_hyet::ZarHyetPlugin)
