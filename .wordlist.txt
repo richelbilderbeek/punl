@@ -184,3 +184,7 @@ colours
 Colours
 greys
 pentatonic
+Kryd
+Tba
+kryd
+tba
