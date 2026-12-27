@@ -789,11 +789,8 @@ mod tests {
     /// Tests R12.17: A Bes Sallur is a dangerous snake, with a head of one block and a body of five
     /// blocks, that lives on Dahl Radam, as in the book
     /// Tests R12.17.3: Levels 4 to 6 each have 2 Bes Sallur
-    /// Tests R12.17.4: A Bes Sallur hides under loose gravel: it lies horizontally in a pit of 6
-    /// blocks wide and 1 block deep, under the ground, so that the player can walk over it without
-    /// seeing it
     #[test]
-    fn a_bes_sallur_hides_under_the_ground_on_dahl_radam() {
+    fn a_bes_sallur_flies_over_dahl_radam() {
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
             let snakes = level.find(Tile::BesSallur);
@@ -804,31 +801,20 @@ mod tests {
             assert_eq!(snakes.len(), 2, "level {number}");
             for (column, row) in snakes {
                 let (column, row) = (column as i32, row as i32);
-                // Its head is at the left of its pit, which has ground above and below it
+                // Its head is at its left. It flies 6 blocks above flat ground,
+                // with nothing in its way
                 for offset in 0..6 {
+                    for above in 0..7 {
+                        assert!(
+                            !level.tile(column + offset, row + above).is_solid(),
+                            "level {number}"
+                        );
+                    }
                     assert!(
-                        !level.tile(column + offset, row).is_solid(),
-                        "level {number}"
-                    );
-                    assert!(
-                        matches!(
-                            level.tile(column + offset, row - 1),
-                            Tile::Ground | Tile::Brick
-                        ),
-                        "level {number}"
-                    );
-                    assert!(
-                        level.tile(column + offset, row + 1).is_solid(),
-                        "level {number}"
-                    );
-                    // The ground above it is the surface
-                    assert!(
-                        !level.tile(column + offset, row - 2).is_solid(),
+                        level.tile(column + offset, row + 7).is_solid(),
                         "level {number}"
                     );
                 }
-                assert!(level.tile(column - 1, row).is_solid(), "level {number}");
-                assert!(level.tile(column + 6, row).is_solid(), "level {number}");
             }
         }
         let svg = std::fs::read_to_string("assets/sprites/bes_sallur.svg").unwrap();

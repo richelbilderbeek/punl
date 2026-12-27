@@ -466,12 +466,12 @@ Table 1: which enemies are introduced at which level
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R12.17 | A Bes Sallur is a dangerous snake, with a head of one block and a body of five blocks, that lives on Dahl Radam, as in the book | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L789), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
-| R12.17.1 | when the player walks over its pit, a Bes Sallur bursts up out of the ground, to trap the player between its head and its tail, as in the book: after 0.3 seconds, it rises until it lies on top of the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1175), [2](images/arde_rain.png) |
-| R12.17.1.1 | Touching a Bes Sallur that has burst up hurts the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1178), [2](images/arde_rain.png) |
-| R12.17.1.2 | After 3 seconds, a Bes Sallur that has burst up slides back under the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1179), [2](images/arde_rain.png) |
-| R12.17.2 | The Bes Sallur hunting animation does not pass/teleport through ground blocks: the loose gravel above its pit opens while it is up, and closes when it is back under the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1134) |
+| R12.17.1 | As in the book, a Bes Sallur flies high above the ground. When a player is under it, between its head and its tail, it swoops down to trap the player: after 0.3 seconds, it dives until it lies on top of the ground | To do | [#120](https://github.com/richelbilderbeek/punl/issues/120) |
+| R12.17.1.1 | Touching a Bes Sallur hurts the player | To do | [#120](https://github.com/richelbilderbeek/punl/issues/120) |
+| R12.17.1.2 | After 3 seconds on the ground, a Bes Sallur flies up again, back to its height | To do | [#120](https://github.com/richelbilderbeek/punl/issues/120) |
+| R12.17.2 | A Bes Sallur does not pass through ground blocks: it lands on top of the ground | To do | [#120](https://github.com/richelbilderbeek/punl/issues/120) |
 | R12.17.3 | Levels 4 to 6 each have 2 Bes Sallur | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L791), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
-| R12.17.4 | A Bes Sallur hides under loose gravel: it lies horizontally in a pit of 6 blocks wide and 1 block deep, under the ground, so that the player can walk over it without seeing it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L792), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
+| R12.17.4 | A Bes Sallur flies 6 blocks above the ground. While flying, it glides towards the player, as in the book it searches the ground for prey | To do | [#120](https://github.com/richelbilderbeek/punl/issues/120) |
 
 ### nsana
 

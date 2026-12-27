@@ -1109,8 +1109,8 @@ mod tests {
         assert_eq!(self::enemy(&mut app).0.state, EnemyState::Striking);
     }
 
-    /// A flat level, with the top of the ground at row 13, and a `bes_sallur` under it,
-    /// in row 14, from column 20 to 25
+    /// A flat level, with the top of the ground at row 13, and a `bes_sallur` flying 6 blocks
+    /// above it, in row 7, from column 20 to 25
     fn play_with_a_bes_sallur() -> App {
         let mut level = Level::new(40, 16);
         for column in 0..40 {
@@ -1119,10 +1119,7 @@ mod tests {
             }
         }
         level.set_tile(2, 12, Tile::PlayerStart);
-        for column in 20..26 {
-            level.set_tile(column, 14, Tile::Empty);
-        }
-        level.set_tile(20, 14, Tile::BesSallur);
+        level.set_tile(20, 7, Tile::BesSallur);
         let mut app = test_app();
         let path = temp_level_path("bes_sallur");
         level.save(&path).unwrap();
@@ -1131,26 +1128,23 @@ mod tests {
         app
     }
 
-    /// Tests R12.17.2: The Bes Sallur hunting animation does not pass/teleport through ground blocks:
-    /// the loose gravel above its pit opens while it is up, and closes when it is back under the ground
+    /// The top of the ground of `play_with_a_bes_sallur`, in pixels
+    const SURFACE: f32 = 3.0 * TILE_SIZE;
+
+    /// Where a player stands on the ground, at an x coordinate
+    fn on_the_ground(x: f32) -> Vec2 {
+        Vec2::new(x, SURFACE + crate::game::PLAYER_SIZE.y / 2.0)
+    }
+
+    /// Tests R12.17.2: A Bes Sallur does not pass through ground blocks: it lands on top of the
+    /// ground
     #[test]
     fn a_bes_sallur_never_passes_through_ground_blocks() {
         let mut app = play_with_a_bes_sallur();
-        let surface = 3.0 * TILE_SIZE;
-        let player_at = |x: f32| Vec2::new(x, surface + crate::game::PLAYER_SIZE.y / 2.0);
-        set_player(&mut app, player_at(23.0 * TILE_SIZE), Vec2::ZERO);
-        app.update();
-        set_player(&mut app, player_at(12.0 * TILE_SIZE), Vec2::ZERO);
-        let gravel = |app: &App| {
-            let level = &app.world().resource::<CurrentLevel>().0;
-            (20..26)
-                .map(|column| level.tile(column, 13))
-                .collect::<Vec<_>>()
-        };
-        let mut opened = false;
-        for _ in 0..400 {
+        let mut landed = false;
+        for _ in 0..600 {
+            set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
             app.update();
-            set_player(&mut app, player_at(12.0 * TILE_SIZE), Vec2::ZERO);
             let (_, body) = enemy(&mut app);
             let level = &app.world().resource::<CurrentLevel>().0;
             // No part of it is ever in a solid block
@@ -1165,58 +1159,72 @@ mod tests {
                     }
                 }
             }
-            opened |= gravel(&app).iter().all(|tile| *tile == Tile::Empty);
+            landed |= (body.position.y - (SURFACE + TILE_SIZE / 2.0)).abs() < 0.01;
         }
-        assert!(opened);
-        // Back under the ground, the gravel is closed again
-        assert!(gravel(&app).iter().all(|tile| *tile == Tile::Ground));
+        assert!(landed);
     }
 
-    /// Tests R12.17.1: when the player walks over its pit, a Bes Sallur bursts up out of the
-    /// ground, to trap the player between its head and its tail, as in the book: after 0.3 seconds,
-    /// it rises until it lies on top of the ground
-    /// Tests R12.17.1.1: Touching a Bes Sallur that has burst up hurts the player
-    /// Tests R12.17.1.2: After 3 seconds, a Bes Sallur that has burst up slides back under the
-    /// ground
+    /// Tests R12.17.1: As in the book, a Bes Sallur flies high above the ground. When a player
+    /// is under it, between its head and its tail, it swoops down to trap the player: after 0.3
+    /// seconds, it dives until it lies on top of the ground
+    /// Tests R12.17.1.1: Touching a Bes Sallur hurts the player
+    /// Tests R12.17.1.2: After 3 seconds on the ground, a Bes Sallur flies up again, back to its
+    /// height
     #[test]
-    fn a_bes_sallur_bursts_up_when_the_player_walks_over_it() {
+    fn a_bes_sallur_swoops_down_when_the_player_is_under_it() {
         let mut app = play_with_a_bes_sallur();
-        let (_, hidden) = enemy(&mut app);
-        assert_eq!(hidden.size, Vec2::new(6.0 * TILE_SIZE, TILE_SIZE));
-        // Hidden under the ground: its top is one block below the surface
-        let surface = 3.0 * TILE_SIZE;
-        assert_eq!(hidden.position.y + TILE_SIZE / 2.0, surface - TILE_SIZE);
-        assert_eq!(hidden.position.x, 23.0 * TILE_SIZE);
-        let on_the_ground = |x: f32| Vec2::new(x, surface + crate::game::PLAYER_SIZE.y / 2.0);
-        // The player next to its pit: it stays hidden
-        set_player(&mut app, on_the_ground(18.0 * TILE_SIZE), Vec2::ZERO);
-        for _ in 0..50 {
-            app.update();
-        }
-        assert_eq!(enemy(&mut app).1.position, hidden.position);
-        // The player walks over it, and away again: it bursts up, onto the ground
+        let (_, flying) = enemy(&mut app);
+        assert_eq!(flying.size, Vec2::new(6.0 * TILE_SIZE, TILE_SIZE));
+        assert_eq!(flying.position.x, 23.0 * TILE_SIZE);
+        // The player is under it, and walks away at once: it swoops down, onto the ground
         set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
         app.update();
-        assert_eq!(enemy(&mut app).1.position, hidden.position);
-        set_player(&mut app, on_the_ground(12.0 * TILE_SIZE), Vec2::ZERO);
-        for _ in 0..40 {
+        assert_eq!(enemy(&mut app).0.state, EnemyState::Striking);
+        assert_eq!(enemy(&mut app).1.position.y, flying.position.y);
+        set_player(&mut app, on_the_ground(8.0 * TILE_SIZE), Vec2::ZERO);
+        for _ in 0..60 {
             app.update();
+            set_player(&mut app, on_the_ground(8.0 * TILE_SIZE), Vec2::ZERO);
         }
-        let (_, risen) = enemy(&mut app);
-        assert!((risen.position.y - (surface + TILE_SIZE / 2.0)).abs() < 0.01);
+        let (_, landed) = enemy(&mut app);
+        assert!((landed.position.y - (SURFACE + TILE_SIZE / 2.0)).abs() < 0.01);
         assert!(!died(&app));
-        // After 3 seconds, it slides back under the ground
-        for _ in 0..250 {
+        // After 3 seconds, it flies up again, back to its height
+        for _ in 0..400 {
             app.update();
+            set_player(&mut app, on_the_ground(8.0 * TILE_SIZE), Vec2::ZERO);
         }
-        assert_eq!(enemy(&mut app).1.position, hidden.position);
-        // A player that stays on it is hurt
+        let (snake, back) = enemy(&mut app);
+        assert_eq!(snake.state, EnemyState::Walking);
+        assert!((back.position.y - flying.position.y).abs() < 0.01);
+        // A player that stays under it is trapped and hurt
         let mut app = play_with_a_bes_sallur();
-        set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
-        for _ in 0..40 {
+        for _ in 0..60 {
+            set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
             app.update();
         }
         assert!(died(&app));
+    }
+
+    /// Tests R12.17.4: A Bes Sallur flies 6 blocks above the ground. While flying, it glides
+    /// towards the player, as in the book it searches the ground for prey
+    #[test]
+    fn a_flying_bes_sallur_glides_towards_the_player() {
+        let mut app = play_with_a_bes_sallur();
+        let (_, start) = enemy(&mut app);
+        // 6 blocks above the ground: its bottom is 6 blocks above the surface
+        assert_eq!(
+            start.position.y - TILE_SIZE / 2.0,
+            SURFACE + 6.0 * TILE_SIZE
+        );
+        for _ in 0..30 {
+            set_player(&mut app, on_the_ground(12.0 * TILE_SIZE), Vec2::ZERO);
+            app.update();
+        }
+        let (snake, glided) = enemy(&mut app);
+        assert_eq!(snake.state, EnemyState::Walking);
+        assert!(glided.position.x < start.position.x);
+        assert_eq!(glided.position.y, start.position.y);
     }
 
     #[test]
