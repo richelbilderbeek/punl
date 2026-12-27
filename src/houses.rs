@@ -681,6 +681,20 @@ mod tests {
         }
     }
 
+    /// Tests R10.10.1: In level 1, the crate with the key lies beyond at least three closed
+    /// doors, so that the player has noticed these entries before finding the first key
+    #[test]
+    fn the_first_key_comes_after_three_doors() {
+        let level = Level::load(level_path(1)).unwrap();
+        let (key, _) = level.find(Tile::KeyBlockUp)[0];
+        let passed = level
+            .find(Tile::ClosedDoor)
+            .into_iter()
+            .filter(|&(door, _)| door < key)
+            .count();
+        assert!(passed >= 3, "{passed} doors before the key");
+    }
+
     /// Tests R10.11: A player that opens a key crate gets its key, and keeps it when dying.
     /// Each level gives a player only one key
     #[test]

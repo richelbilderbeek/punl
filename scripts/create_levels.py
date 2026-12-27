@@ -463,11 +463,13 @@ def space_doors(level, tops):
 # The levels with a key of a house, each in a crate in the ground.
 # With 3 keys, the houses of the last two levels can be entered
 KEY_LEVELS = [1, 4, 7]
+# The player passes this many closed doors before the first key, so as to have noticed these
+DOORS_BEFORE_FIRST_KEY = 3
 
 
 def add_key(level, number, tops, used):
-    """A crate with a key, a third into the level. This does not use random numbers,
-    so that the rest of the level does not change"""
+    """A crate with a key, a third into the level. In the first level, it lies beyond the first
+    closed doors. This does not use random numbers, so that the rest of the level does not change"""
     if number not in KEY_LEVELS:
         return
     candidates = [column for column in range(12, FINISH_COLUMN - 12)
@@ -475,6 +477,13 @@ def add_key(level, number, tops, used):
                          and tops[other] == tops[column]
                          for other in (column - 1, column, column + 1))]
     column = min(candidates, key=lambda column: abs(column - WIDTH // 3))
+    if number == KEY_LEVELS[0]:
+        # The level is crowded, so the key changes places with a crate beyond the first doors
+        doors = [other for other in range(WIDTH) if level.get(other, tops[other]) == CLOSED_DOOR]
+        crate = next(other for other in range(doors[DOORS_BEFORE_FIRST_KEY - 1] + 1, FINISH_COLUMN)
+                     if level.get(other, tops[other]) == POWER_UP_BLOCK_UP)
+        level.set(column, tops[column], POWER_UP_BLOCK_UP)
+        column = crate
     level.set(column, tops[column], KEY_BLOCK_UP)
 
 
