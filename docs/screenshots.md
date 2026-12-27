@@ -5,6 +5,22 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-27: version 0.35: houses with floors, the Tba Kryd, and stabbing in every direction
+
+Changes:
+
+- Houses have floors, joined by swing stairs, with fold-away furniture, thanks to [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom)
+- The Tba Kryd, a flying snake, is in the main menu
+- An nsana walks over a walker enemy, so that their sprites never overlap
+- The 'Graphics' page shows the stabbing of every walker enemy in every direction
+- In developer mode, F5 gives an extra life, an extra flashbang and an extra key, F8 makes the player invincible and F9 makes the player fly
+- The Arde page mentions that the colors of life on Arde are changed to fit the human spectrum
+- No more 'path dashing failed' warnings
+
+[![Houses with floors](screenshots/2026-12-27_release_0_35/houses.png)](screenshots/2026-12-27_release_0_35/houses.png)
+[![The Tba Kryd](screenshots/2026-12-27_release_0_35/tba_kryd.png)](screenshots/2026-12-27_release_0_35/tba_kryd.png)
+[![Stabbing in every direction](screenshots/2026-12-27_release_0_35/stabbings.png)](screenshots/2026-12-27_release_0_35/stabbings.png)
+
 ## 2026-12-26: version 0.34: colour-blind support, better lighting, and straight stairs into the houses
 
 Changes:
