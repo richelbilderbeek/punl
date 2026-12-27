@@ -1,7 +1,9 @@
-//! The Ra Nifid: a neutral mob, found outside of the cities, that walks and jumps.
-//! It walks at twice the speed of the player, and jumps as high as a player:
-//! when it walks into a wall, it jumps, and when it still cannot pass, it turns around.
-//! It also turns around when it meets a player.
+//! The Ra Nifid: a dangerous animal, as in the book, found outside of the cities.
+//! It waits in its burrow, a vertical shaft of 1 block wide and 3 blocks deep.
+//! When a player comes within 4 blocks of its burrow, it climbs out and dashes at the player,
+//! at twice the speed of the player, jumping over walls as high as a player.
+//! After 3 seconds, it walks back to its burrow and climbs down into it.
+//! Touching it hurts the player.
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/ra_nifid.svg" alt="ra_nifid" height="64">
 
@@ -11,6 +13,18 @@ use bevy::prelude::*;
 
 /// How fast a Ra Nifid walks: twice the speed of the player
 pub const RA_NIFID_SPEED: f32 = 2.0 * WALK_SPEED;
+
+/// How close a player must come to its burrow for a Ra Nifid to come out: 4 blocks
+pub const RA_NIFID_REACH: f32 = 4.0 * crate::level::TILE_SIZE;
+
+/// How deep the burrow of a Ra Nifid is: 3 blocks
+pub const RA_NIFID_BURROW_DEPTH: f32 = 3.0 * crate::level::TILE_SIZE;
+
+/// How fast a Ra Nifid climbs in its burrow, in pixels per second
+pub const RA_NIFID_CLIMB_SPEED: f32 = 96.0;
+
+/// How long a Ra Nifid dashes at the player, in seconds
+pub const RA_NIFID_DASH_SECONDS: f32 = 3.0;
 
 /// What a Ra Nifid does
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -27,13 +41,16 @@ pub enum RaNifidState {
     Descending,
 }
 
-/// The way a Ra Nifid walks: its direction, -1.0 is west and 1.0 is east,
-/// and where it last jumped against a wall, if it did
+/// The way a Ra Nifid walks: its direction, -1.0 is west and 1.0 is east, what it does,
+/// and where its burrow is
 #[derive(Component, Debug)]
 pub struct RaNifidWalk {
     pub direction: f32,
-    pub jumped_at: Option<f32>,
     pub state: RaNifidState,
+    /// Where it waits in its burrow
+    pub home: Vec2,
+    /// How long it has been dashing, in seconds
+    pub seconds: f32,
 }
 
 pub struct RaNifidPlugin;
@@ -42,51 +59,93 @@ impl Plugin for RaNifidPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(
             Update,
-            walk_and_jump
+            (walk_and_jump, hurt_players)
+                .chain()
                 .run_if(in_state(AppState::Playing))
                 .run_if(resource_exists::<crate::game::CurrentLevel>),
         );
     }
 }
 
-/// A Ra Nifid walks, at twice the speed of the player. When it walks into a wall, it jumps,
-/// as high as a player. When it still cannot pass, it turns around
+/// A Ra Nifid waits in its burrow. When a player comes near, it climbs out and dashes at the
+/// player, jumping over walls. After a while, it walks back and climbs down into its burrow
 fn walk_and_jump(
     time: Res<Time>,
     level: Res<crate::game::CurrentLevel>,
     players: Query<&Body, (With<crate::game::Player>, Without<RaNifidWalk>)>,
     mut ra_nifids: Query<(&mut Body, &mut RaNifidWalk)>,
 ) {
+    let seconds = time.delta_secs();
     for (mut body, mut walk) in &mut ra_nifids {
-        // It turns around when it meets a player, instead of pushing the player away
-        let mut ahead = *body;
-        ahead.position.x += walk.direction;
-        if players.iter().any(|player| ahead.overlaps(player)) {
-            walk.direction = -walk.direction;
+        let home = walk.home;
+        let surface = home.y + RA_NIFID_BURROW_DEPTH;
+        let nearest = players.iter().min_by(|a, b| {
+            (a.position.x - body.position.x)
+                .abs()
+                .total_cmp(&(b.position.x - body.position.x).abs())
+        });
+        let climb = RA_NIFID_CLIMB_SPEED * seconds;
+        match walk.state {
+            RaNifidState::Waiting => {
+                if nearest
+                    .is_some_and(|player| (player.position.x - home.x).abs() <= RA_NIFID_REACH)
+                {
+                    walk.state = RaNifidState::Climbing;
+                }
+            }
+            RaNifidState::Climbing => {
+                body.position.y = (body.position.y + climb).min(surface);
+                if body.position.y >= surface {
+                    walk.state = RaNifidState::Dashing;
+                    walk.seconds = 0.0;
+                }
+            }
+            RaNifidState::Dashing | RaNifidState::Returning => {
+                walk.seconds += seconds;
+                if walk.state == RaNifidState::Dashing && walk.seconds >= RA_NIFID_DASH_SECONDS {
+                    walk.state = RaNifidState::Returning;
+                }
+                let target = match (walk.state, nearest) {
+                    (RaNifidState::Dashing, Some(player)) => player.position.x,
+                    _ => home.x,
+                };
+                walk.direction = if target >= body.position.x { 1.0 } else { -1.0 };
+                body.velocity.x = walk.direction * RA_NIFID_SPEED;
+                let back = walk.state == RaNifidState::Returning
+                    && (target - body.position.x).abs() <= RA_NIFID_SPEED * seconds;
+                if back {
+                    body.position.x = home.x;
+                    body.velocity = Vec2::ZERO;
+                    walk.state = RaNifidState::Descending;
+                    continue;
+                }
+                let result = crate::physics::step_in_quicksand(&mut body, &level.0, seconds);
+                if result.hit_wall && result.on_ground {
+                    body.velocity.y = JUMP_SPEED;
+                }
+            }
+            RaNifidState::Descending => {
+                body.position.y = (body.position.y - climb).max(home.y);
+                if body.position.y <= home.y {
+                    walk.state = RaNifidState::Waiting;
+                }
+            }
         }
-        body.velocity.x = walk.direction * RA_NIFID_SPEED;
-        // It turns around at the sides of the level
-        let width = level.0.width() as f32 * crate::level::TILE_SIZE;
-        let half = body.size.x / 2.0;
-        if (walk.direction < 0.0 && body.position.x - half <= 0.0)
-            || (walk.direction > 0.0 && body.position.x + half >= width)
-        {
-            walk.direction = -walk.direction;
-            body.velocity.x = walk.direction * RA_NIFID_SPEED;
-        }
-        let result = crate::physics::step_in_quicksand(&mut body, &level.0, time.delta_secs());
-        if result.hit_wall && result.on_ground {
-            let x = body.position.x;
-            if walk
-                .jumped_at
-                .is_some_and(|jumped_at| (jumped_at - x).abs() < 1.0)
-            {
-                // The jump was not high enough: walk the other way
-                walk.direction = -walk.direction;
-                walk.jumped_at = None;
-            } else {
-                body.velocity.y = JUMP_SPEED;
-                walk.jumped_at = Some(x);
+    }
+}
+
+/// Touching a Ra Nifid hurts the player
+fn hurt_players(
+    mut commands: Commands,
+    players: Query<(Entity, &Body), With<crate::game::Player>>,
+    ra_nifids: Query<&Body, With<RaNifidWalk>>,
+) {
+    for ra_nifid in &ra_nifids {
+        // Players bounce off it, so it is touched when it is less than a pixel away
+        let reach = Body::new(ra_nifid.position, ra_nifid.size + Vec2::splat(2.0));
+        for (entity, player) in &players {
+            if reach.overlaps(player) {
+                commands.entity(entity).try_insert(crate::game::Hurt);
             }
         }
     }

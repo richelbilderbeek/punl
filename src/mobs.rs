@@ -115,13 +115,14 @@ pub fn spawn_mobs(
                 ))
                 .id();
             if kind == MobKind::RaNifid {
-                // A Ra Nifid walks and jumps, see `crate::ra_nifid`. It starts walking to the west
+                // A Ra Nifid waits in its burrow, see `crate::ra_nifid`
                 commands
                     .entity(entity)
                     .insert(crate::ra_nifid::RaNifidWalk {
                         direction: -1.0,
-                        jumped_at: None,
                         state: crate::ra_nifid::RaNifidState::Waiting,
+                        home: position,
+                        seconds: 0.0,
                     });
             }
             level.set_tile(column, row, Tile::Empty);

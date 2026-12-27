@@ -496,7 +496,9 @@ JIRRI_BASLA_FIELD = 40
 ZAR_HYETS = {3: 6, 4: 1, 6: 1, 7: 6}
 
 
-# The Ra Nifid, a neutral mob of one block wide and two blocks high, lives outside of the cities
+# The Ra Nifid, a dangerous animal of one block wide and two blocks high, lives outside of the cities,
+# in a burrow of this depth, in blocks
+RA_NIFID_BURROW_DEPTH = 3
 RA_NIFID_LEVELS = [1, 2, 3, 5, 6, 7, 9]
 
 
@@ -515,10 +517,15 @@ def add_neutral_mobs(level, number, places, take, tops, rng):
         take(column - 2, column + SHRINE_WIDTH + 1)
     if number in RA_NIFID_LEVELS:
         # Not chosen at random, so that the rest of the level stays the same
-        candidates = [column for column in places(1, 2) if 20 < column < FINISH_COLUMN - 10]
+        candidates = [column for column in places(1, 2) if 20 < column < FINISH_COLUMN - 10
+                      and tops[column] + RA_NIFID_BURROW_DEPTH < HEIGHT]
         assert candidates, f"No room for a Ra Nifid in level {number}"
         column = candidates[len(candidates) // 3]
-        level.set(column, tops[column] - 1, RA_NIFID)
+        # It waits in its burrow, a shaft of 1 block wide and 3 blocks deep, as in the book
+        top = tops[column]
+        for row in range(top, top + RA_NIFID_BURROW_DEPTH):
+            level.set(column, row, EMPTY)
+        level.set(column, top + RA_NIFID_BURROW_DEPTH - 1, RA_NIFID)
         take(column - 2, column + 2)
     if number in BAR_PRALA_LEVELS:
         for _ in range(BAR_PRALAS):

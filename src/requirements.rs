@@ -291,7 +291,7 @@ mod tests {
     }
 
     /// The enemies, of which the outlines have pieces that are dangerous
-    const DANGEROUS_ENEMIES: [&str; 17] = [
+    const DANGEROUS_ENEMIES: [&str; 18] = [
         "forward_walker",
         "horizontal_walker",
         "upwards_walker",
@@ -308,6 +308,7 @@ mod tests {
         "bes_sallur",
         "mil_dwili",
         "tahti_neml",
+        "ra_nifid",
         "spike_up",
     ];
 
@@ -315,14 +316,13 @@ mod tests {
     const HARMLESS_ENEMIES: [&str; 3] = ["harmless_walker", "harmless_floater", "harmless_bouncer"];
 
     /// The neutral mobs, apart from the nsana
-    const NEUTRAL_MOBS: [&str; 9] = [
+    const NEUTRAL_MOBS: [&str; 8] = [
         "balat_srar",
         "bar_prala",
         "jirri_basla",
         "ilma_kabosh",
         "kobor_hoot",
         "ara_hoot",
-        "ra_nifid",
         "zar_hyet",
         "hadmsh_hab",
     ];

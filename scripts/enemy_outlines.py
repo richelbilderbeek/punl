@@ -179,7 +179,7 @@ OUTLINES.update({
     "tahti_neml": (*bright(HUES["tahti_neml"]), 16, 16,
         "M1 9 Q3 6 6 6 Q11 4 14 8 Q15 11 12 12 L4 12 Q1 12 1 9 Z", False),
     # Ra nifid: an intelligent animal that walks on three limbs
-    "ra_nifid": (*dim(HUES["ra_nifid"]), 16, 32,
+    "ra_nifid": (*bright(HUES["ra_nifid"]), 16, 32,
         "M6 1 Q8 0 10 1 Q11 3 10 5 L11 6 Q13 9 12 16 L14 31 L12 31 L10 20 L8 31 L6 31 L6 20 "
         "L4 31 L2 31 L4 16 Q3 9 5 6 L6 5 Q5 3 6 1 Z", False),
     # Bes sallur: a dangerous flying snake, that swoops down on its prey on Dahl Radam:
