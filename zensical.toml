@@ -17,11 +17,11 @@ nav = [
     { "Contributing" = "contributing.md" },
     { "Development" = "development.md" },
     { "Documentation" = "documentation.md" },
+    { "File sizes" = "file_sizes.md" },
     { "Graphics" = "graphics.md" },
     { "Levels" = "levels.md" },
     { "Requirements" = "requirements.md" },
     { "Run-time speed profile" = "run_time_speed_profile.md" },
-    { "File sizes" = "file_sizes.md" },
     { "Sound" = "sound.md" },
   ]},
 ]

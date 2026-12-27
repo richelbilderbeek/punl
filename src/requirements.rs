@@ -512,6 +512,24 @@ mod tests {
         assert!(page.contains("(help_as_beta_tester.md)"));
     }
 
+    /// Tests R22.30: The website has a section called 'Misc', that is visible in the main menu.
+    /// Its subsections are ordered alphabetically
+    #[test]
+    fn the_misc_section_is_ordered_alphabetically() {
+        let config = read("zensical.toml");
+        let misc = config.split("{ \"Misc\" = [").nth(1).unwrap();
+        let misc = misc.split("]}").next().unwrap();
+        let names: Vec<String> = misc
+            .lines()
+            .filter_map(|line| line.split('"').nth(1))
+            .map(str::to_lowercase)
+            .collect();
+        assert!(names.len() > 1);
+        let mut sorted = names.clone();
+        sorted.sort();
+        assert_eq!(names, sorted);
+    }
+
     /// Tests R3.10: All graphics are placeholders, that will be replaced by human-created graphics
     /// in the future
     #[test]
