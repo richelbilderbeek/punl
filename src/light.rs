@@ -411,6 +411,7 @@ fn update_sunlight(
     players: Query<&Body, With<Player>>,
     creatures: Query<&Body, Without<Player>>,
     shows_insides: Option<Res<ShowsInsides>>,
+    developer_mode: Option<Res<crate::developer::DeveloperMode>>,
     mut sunlights: Query<(&mut Transform, &mut Visibility), With<Sunlight>>,
     mut overlays: Query<(&Mesh2d, &mut Visibility), (With<ShadowOverlay>, Without<Sunlight>)>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -437,10 +438,16 @@ fn update_sunlight(
         // Below the level is ground, where the sun does not shine
         transform.translation.y = main.position.y.max(SHADOW_REACH.y * TILE_SIZE);
     }
+    // The shadows are only shown in developer mode
+    let shadows_shown = shown && developer_mode.is_some_and(|mode| mode.0);
     for (_, mut visibility) in &mut overlays {
-        *visibility = visible;
+        *visibility = if shadows_shown {
+            Visibility::Inherited
+        } else {
+            Visibility::Hidden
+        };
     }
-    if !shown {
+    if !shadows_shown {
         return;
     }
     let rows = shadow_rows(&level.0, &casters, main.position, sun);

@@ -2749,4 +2749,15 @@ mod tests {
 and encounter a gigantic Bes Sallur (pages 191-195)"
         ));
     }
+
+    /// Tests R2.15: Whenever there is a disagreement between the book 'The Planiverse' by
+    /// A. K. Dewdney and the game, it is the book that is true
+    /// Tests R2.16: The game is allowed to take some liberty from the book to make the game
+    /// more fun to play
+    #[test]
+    fn the_book_is_true_with_some_liberty_for_fun() {
+        let arde = read("docs/arde.md");
+        assert!(arde.contains("Whenever the book and the game disagree, the book is true"));
+        assert!(arde.contains("the game takes some liberty from the book"));
+    }
 }

@@ -48,6 +48,8 @@ The requirements of these requirements.
 | R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2734) |
 | R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2735) |
 | R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2742) |
+| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | To do | [#118](https://github.com/richelbilderbeek/punl/issues/118) |
+| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | To do | [#118](https://github.com/richelbilderbeek/punl/issues/118) |
 
 ## 3. Technical
 
@@ -1144,7 +1146,7 @@ The pictures are made by the script [`scripts/create_lighting_images.py`](https:
 | R27.3 | The sun is always a bit higher than the angle of the slopes of the levels, so that the far side of a slope is not in shadow as a whole | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L761) |
 | R27.4 | There is a minimum brightness, as if light is scattered by the sky, so that what is in shadow stays visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L491) |
 | R27.5 | In [the Ardean View](#6-ardean-view), what is in shadow is shown less bright | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L517) |
-| R27.6 | In [the 2D view](#7-the-2d-view), the shadows are shown, when in developer mode | To do | [#116](https://github.com/richelbilderbeek/punl/issues/116) |
+| R27.6 | In [the 2D view](#7-the-2d-view), the shadows are shown, when in developer mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L1) |
 | R27.7 | Both the blocks and the moving creatures (the players, the enemies and the mobs) cast shadows, in [the Ardean View](#6-ardean-view) and in [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L569) |
 | R27.8 | With the light effects, a frame still takes less than the maximum time of a frame, 16.7 milliseconds (see R23.6.4) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L739) |
 | R27.9 | In [the 2D view](#7-the-2d-view), what is in shadow darkens all sprites, not only the background, as in [the Ardean View](#6-ardean-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L598), [2](screenshots/2026-12-26_light/sprites_in_shadow.png) |
