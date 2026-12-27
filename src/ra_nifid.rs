@@ -79,11 +79,11 @@ fn walk_and_jump(
     for (mut body, mut walk) in &mut ra_nifids {
         let home = walk.home;
         let surface = home.y + RA_NIFID_BURROW_DEPTH;
-        let nearest = players.iter().min_by(|a, b| {
-            (a.position.x - body.position.x)
-                .abs()
-                .total_cmp(&(b.position.x - body.position.x).abs())
-        });
+        // The nearest player, by its distance in whole pixels
+        let x = body.position.x;
+        let nearest = players
+            .iter()
+            .min_by_key(|player| (player.position.x - x).abs() as i64);
         let climb = RA_NIFID_CLIMB_SPEED * seconds;
         match walk.state {
             RaNifidState::Waiting => {
