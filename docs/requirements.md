@@ -181,7 +181,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 | R9.13 | Like all nsana, the main character too ducks for other characters to pass: when the player walks west into an nsana, the player lies down, two blocks wide and one block high, and the nsana walks east over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L432) |
 | R9.13.1 | When the main character ducks, all it can do is wait or use a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L435) |
 | R9.13.2 | When the nsana has passed, the main character stands up again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L436) |
-| R9.14 | The player can hold a balloon with 1 arm, as in the 'Opening sequence' [![player_1_balloon](sprites/player_1_balloon.svg){ width="24" }](sprites/player_1_balloon.svg) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L752) |
+| R9.14 | The player can hold a balloon with 1 arm, as in the 'Opening sequence' [![player_1_balloon](sprites/player_1_balloon.svg){ width="24" }](sprites/player_1_balloon.svg) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L748) |
 
 ## 10. Blocks
 
@@ -554,7 +554,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.24 | An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L709) |
+| R12.24 | An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L705) |
 
 ### Kobor Hoot
 
@@ -562,7 +562,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.25 | A Kobor Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L636) |
+| R12.25 | A Kobor Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L632) |
 
 ### Ara Hoot
 
@@ -570,7 +570,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.26 | An Ara Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L646) |
+| R12.26 | An Ara Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L642) |
 
 ### Ra Nifid
 
@@ -592,9 +592,9 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.28 | A Hadmsh Hab is a neutral mob in the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L656) |
-| R12.28.1 | A Hadmsh Hab is a mob shown in the 'Opening sequence', as there the main character floats over the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L689) |
-| R12.28.2 | A Hadmsh Hab is 1 block wide and 1 block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L697) |
+| R12.28 | A Hadmsh Hab is a neutral mob in the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L652) |
+| R12.28.1 | A Hadmsh Hab is a mob shown in the 'Opening sequence', as there the main character floats over the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L685) |
+| R12.28.2 | A Hadmsh Hab is 1 block wide and 1 block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L693) |
 
 ### Small Bes Sallur
 
@@ -766,15 +766,15 @@ The screen while playing: the player in the Ardean View.
 | R13.28 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L464) |
 | R13.29 | In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L523) |
 | R13.30 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L556) |
-| R13.31 | The 'Opening sequence' lasts 15 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L579) |
-| R13.32 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L593) |
-| R13.33 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L613) |
+| R13.31 | The 'Opening sequence' lasts 15 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L575) |
+| R13.32 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L589) |
+| R13.33 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L609) |
 | R13.34 | In the 'Opening sequence', after 5 seconds, Yendred says 'Tonight I will land in the city of Vanizla...' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L532) |
 | R13.35 | In the 'Opening sequence', after 10 seconds, Yendred says 'then I will sleep and continue the journey in the morning.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L544) |
-| R13.36 | In the 'Opening sequence', the player floats only 1 block above the sea. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L729) |
-| R13.37 | The Ardean View works as usual in the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L793) |
-| R13.38 | The level of the 'Opening sequence' is set up to at least show a Mil Dwili and an Ilma Kabosh in the Ardean View | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L813) |
-| R13.39 | In [the 2D View](#7-the-2d-view) of the 'Opening sequence', all other sea creatures are shown in high abundance. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L847) |
+| R13.36 | In the 'Opening sequence', the player floats only 1 block above the sea. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L725) |
+| R13.37 | The Ardean View works as usual in the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L789) |
+| R13.38 | The level of the 'Opening sequence' is set up to at least show a Mil Dwili and an Ilma Kabosh in the Ardean View | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L809) |
+| R13.39 | In [the 2D View](#7-the-2d-view) of the 'Opening sequence', all other sea creatures are shown in high abundance. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L843) |
 
 ## 14. Tutorial Start Screen
 
@@ -867,12 +867,11 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R17.4 | When the character passes the remains of the dam at the Punizla side of Dahl Radam, it says: 'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L296), [2](screenshots/2026-12-23_release_0_22/dam.png) |
 | R17.5 | When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says: 'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L318), [2](screenshots/2026-12-23_release_0_22/counter_dam.png) |
 | R17.6 | During the journey, the character also tells about Arde, as in Table 2. A text at the start of a level is said until the player presses the right arrow key. A text at a place is said while the character passes that place | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L336), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
-| R17.7 | The journey takes one day: the player starts early in the morning, in level 1, and reaches the other side of the continent in the evening, in level 9 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L149) |
-| R17.7.1 | Level 4 is reached in the afternoon: in level 4, a wind blows from the west | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L191) |
-| R17.7.2 | Level 8 is reached in the evening, which is calm: in level 8, there is no wind | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L219) |
-| R17.7.3 | The wind is shown in two ways: the raindrops fall slanting toward the east, and wind streaks, short lines that slant as the raindrops do, fly over the screen toward the east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L239), [2](screenshots/2026-12-25_release_0_28/wind.png) |
-| R17.7.4 | As on [the Arde page](arde.md), the weather is very regular: the mornings are calm, in the afternoon a wind blows from the west, the evenings are calm again, and before dawn a wind blows from the east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L151) |
-| R17.7.5 | Wind streaks are never horizontal, also not in the 'Opening sequence': they slant as the raindrops do | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L278), [2](screenshots/2026-12-26_light/opening_wind.png) |
+| R17.7 | The journey takes one day: the player starts early in the morning, in level 1, and reaches the other side of the continent in the evening, in level 9 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L44) |
+| R17.7.1 | Level 4 is reached in the afternoon: in level 4, a wind blows from the west | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L86) |
+| R17.7.2 | Level 8 is reached in the evening, which is calm: in level 8, there is no wind | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L114) |
+| R17.7.3 | Wind is shown in only 1 way, by slanted raindrops. The raindrops are slanted along the wind direction | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L131) |
+| R17.7.4 | As on [the Arde page](arde.md), the weather is very regular: the mornings are calm, in the afternoon a wind blows from the west, the evenings are calm again, and before dawn a wind blows from the east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L46) |
 | R17.8 | There is a shrine in the center of Dahl Radam, which is level 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L490), [2](screenshots/2026-12-25_release_0_28/shrine.png) |
 | R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L399) |
 | R17.8.2 | The shrine looks as drawn in the book: two pillars of bricks, with between them an opening that is wide at the top and narrow at the bottom, like a vase, open at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L510), [2](screenshots/2026-12-27_shrine/shrine.png) |
