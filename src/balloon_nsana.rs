@@ -64,8 +64,9 @@ fn spawn_balloons(
         let position = player.position + Vec2::new(start, BALLOON_HEIGHT);
         let image = asset_server
             .as_ref()
-            .map(|server| server.load("sprites/player_1_balloon.svg"))
-            .unwrap_or_default();
+            .map_or_else(Handle::default, |server| {
+                server.load("sprites/player_1_balloon.svg")
+            });
         commands.spawn((
             BalloonNsana,
             DespawnOnExit(AppState::Playing),

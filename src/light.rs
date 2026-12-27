@@ -957,7 +957,7 @@ mod tests {
         let sun = sun_angle(9, false);
         // The fastest of a few runs, so that other tests that run at the same time,
         // on the same computer, do not make it seem slower
-        let milliseconds = (0..10)
+        let milliseconds = (0..30)
             .map(|_| {
                 let start = std::time::Instant::now();
                 let _ = view_colors_in_light(&level, &[], &casters, center, SIGHT_DISTANCE, sun);
