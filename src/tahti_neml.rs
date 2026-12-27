@@ -182,6 +182,8 @@ mod tests {
         let mut level = flat_level();
         level.set_tile(10, 13, Tile::TahtiNeml);
         let mut app = test_app();
+        // Level 2 has no wind, that would change the walking speed
+        app.insert_resource(crate::game::LevelNumber(2));
         let path = temp_level_path("tahti_neml");
         level.save(&path).unwrap();
         app.insert_resource(LevelPath(path));

@@ -1,5 +1,5 @@
 //! Nsana on balloons, that travel high above the player along the direction of the wind,
-//! in the levels with wind. Like everything with a body, they cast shadows:
+//! in every level with wind: toward the west in level 1, toward the east in levels 5 to 8. Like everything with a body, they cast shadows:
 //! the player sees these shadows move over the ground, in the same direction as the wind.
 //!
 //! <img src="https://richelbilderbeek.github.io/punl/sprites/player_1_balloon.svg" alt="player_1_balloon" height="128">
@@ -145,14 +145,33 @@ mod tests {
 
     /// Tests R17.7.5: In the levels with wind, there are nsana on balloon travelling high above
     /// the player, along the direction of the wind. Due to this, the player can see shadows move
-    /// on the ground, in the same direction as the wind
+    /// on the ground, in the same direction as the wind. They travel in every level with wind,
+    /// toward the west in level 1, toward the east in levels 5 to 8
     #[test]
     fn nsana_on_balloons_travel_with_the_wind() {
         // Not in a level without wind
-        let mut app = play_level(1);
+        let mut app = play_level(4);
         assert_eq!(balloons(&mut app).len(), 0);
-        // High above the player, in the level with wind
-        let mut app = play_level(crate::wind::WIND_LEVEL);
+        // In level 1, toward the west
+        let mut app = play_level(1);
+        let start = balloons(&mut app);
+        assert_ne!(start.len(), 0);
+        for _ in 0..30 {
+            app.update();
+        }
+        assert!(balloons(&mut app)[0].position.x < start[0].position.x);
+        // In levels 5 to 8, toward the east
+        for number in 5..=8 {
+            let mut app = play_level(number);
+            let start = balloons(&mut app);
+            assert_ne!(start.len(), 0, "level {number}");
+            for _ in 0..30 {
+                app.update();
+            }
+            assert!(balloons(&mut app)[0].position.x > start[0].position.x);
+        }
+        // High above the player, in a level with wind
+        let mut app = play_level(6);
         let start = balloons(&mut app);
         assert_ne!(start.len(), 0);
         let player = player(&mut app);
@@ -166,8 +185,8 @@ mod tests {
         let later = balloons(&mut app);
         assert!(later[0].position.x > start[0].position.x);
         // Their shadows move over the ground, with them
-        let level = crate::level::Level::load(level_path(crate::wind::WIND_LEVEL)).unwrap();
-        let sun = crate::ardean_view::sun_angle(crate::wind::WIND_LEVEL, false);
+        let level = crate::level::Level::load(level_path(6)).unwrap();
+        let sun = crate::ardean_view::sun_angle(6, false);
         let shadow_of = |balloon: &Body| {
             let caster = [(balloon.position, balloon.size / 2.0)];
             let with = crate::light::shadow_rows(&level, &caster, player.position, sun);

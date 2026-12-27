@@ -1309,6 +1309,8 @@ mod balat_srar_tests {
         let mut level = flat_level();
         level.set_tile(10, 12, Tile::BalatSrar);
         let mut app = test_app();
+        // Level 2 has no wind, that would change the walking speed
+        app.insert_resource(crate::game::LevelNumber(2));
         app.insert_resource(mode);
         let path = temp_level_path("balat_srar");
         level.save(&path).unwrap();

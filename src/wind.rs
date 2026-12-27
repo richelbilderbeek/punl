@@ -1,14 +1,23 @@
 //! The wind on Arde. The weather is very regular: the mornings are calm, in the afternoon a wind
 //! blows from the west, the evenings are calm again, and before dawn a wind blows from the east.
-//! The journey takes one day, so only level 4, reached in the afternoon, has wind:
-//! it pushes the player and the enemies eastwards
+//! The journey takes one day, from the early morning in level 1 to the evening in level 9,
+//! so the wind follows the time of day, as in the book:
+//!
+//!  * level 1, early morning: the easterly of the night dies away, a mild wind from the east
+//!  * levels 2 to 4, morning: no wind
+//!  * level 5, around noon: the westerly begins, a mild wind from the west
+//!  * levels 6 and 7, afternoon: a strong wind from the west
+//!  * level 8, evening: the westerly dies down, a mild wind from the west
+//!  * level 9, after sunset: no wind
+//!
+//! The wind pushes the player and the enemies
 
-/// The level that is reached in the afternoon, in which a wind blows from the west
-pub const WIND_LEVEL: usize = 4;
-
-/// How much faster walking eastwards goes in the wind, and how much slower walking westwards,
+/// How much faster walking eastwards goes in a strong wind, and how much slower walking westwards,
 /// in pixels per second
 pub const WIND_SPEED: f32 = 0.3 * crate::physics::WALK_SPEED;
+
+/// A mild wind is half as strong as a strong wind
+pub const MILD_WIND_SPEED: f32 = WIND_SPEED / 2.0;
 
 /// How far a raindrop moves to the east as it falls a distance down, in a wind.
 /// Rain always falls down: in the strongest wind, it slants at most
@@ -20,13 +29,18 @@ pub fn rain_slant(wind: f32) -> f32 {
 }
 
 /// The wind in a level, in pixels per second: positive when it blows eastwards,
-/// that is from the west. The tutorial level has no wind
+/// that is from the west, negative when it blows westwards, that is from the east.
+/// The tutorial level has no wind
 #[must_use]
 pub fn wind_of(level: usize, tutorial: bool) -> f32 {
-    if level == WIND_LEVEL && !tutorial {
-        WIND_SPEED
-    } else {
-        0.0
+    if tutorial {
+        return 0.0;
+    }
+    match level {
+        1 => -MILD_WIND_SPEED,
+        5 | 8 => MILD_WIND_SPEED,
+        6 | 7 => WIND_SPEED,
+        _ => 0.0,
     }
 }
 
@@ -50,16 +64,93 @@ mod tests {
         let page = std::fs::read_to_string("docs/arde.md").unwrap();
         assert!(page.contains("in the afternoon a wind blows from the west"));
         assert_eq!(LEVEL_COUNT, 9);
-        // Only the level in the afternoon has wind: from the west, so blowing eastwards
-        for level in 1..=LEVEL_COUNT {
-            let wind = wind_of(level, false);
-            if level == WIND_LEVEL {
-                assert!(wind > 0.0, "level {level}");
-            } else {
-                assert!(wind.abs() < f32::EPSILON, "level {level}");
-            }
+    }
+
+    /// Tests R17.7.1: In level 1, in the early morning, the easterly of the night dies away:
+    /// a mild wind blows from the east
+    #[test]
+    fn in_level_1_a_mild_wind_blows_from_the_east() {
+        // From the east, so blowing westwards
+        assert!((wind_of(1, false) + MILD_WIND_SPEED).abs() < f32::EPSILON);
+        // The player walks faster westwards, and slower eastwards
+        assert!(walked(1, KeyCode::ArrowLeft) > walked(3, KeyCode::ArrowLeft) + 1.0);
+        assert!(walked(1, KeyCode::ArrowRight) + 1.0 < walked(3, KeyCode::ArrowRight));
+    }
+
+    /// Tests R17.7.2: In levels 2 to 4, in the morning, there is no wind
+    #[test]
+    fn in_levels_2_to_4_there_is_no_wind() {
+        for level in 2..=4 {
+            assert!(wind_of(level, false).abs() < f32::EPSILON, "level {level}");
         }
-        assert!(wind_of(WIND_LEVEL, true).abs() < f32::EPSILON);
+        assert!((walked(4, KeyCode::ArrowRight) - walked(3, KeyCode::ArrowRight)).abs() < 0.01);
+    }
+
+    /// Tests R17.7.6: In level 5, around noon, the westerly begins: a mild wind blows from the west
+    #[test]
+    fn in_level_5_a_mild_wind_blows_from_the_west() {
+        assert!((wind_of(5, false) - MILD_WIND_SPEED).abs() < f32::EPSILON);
+    }
+
+    /// Tests R17.7.7: In levels 6 and 7, in the afternoon, the westerly is strongest:
+    /// a strong wind blows from the west
+    #[test]
+    fn in_levels_6_and_7_a_strong_wind_blows_from_the_west() {
+        for level in 6..=7 {
+            assert!((wind_of(level, false) - WIND_SPEED).abs() < f32::EPSILON);
+        }
+        // The player walks faster eastwards, and slower westwards
+        assert!(walked(6, KeyCode::ArrowRight) > walked(3, KeyCode::ArrowRight) + 1.0);
+        assert!(walked(6, KeyCode::ArrowLeft) + 1.0 < walked(3, KeyCode::ArrowLeft));
+        // So do the walking enemies
+        let mut level = crate::level::Level::new(40, 5);
+        for column in 0..40 {
+            level.set_tile(column, 4, crate::level::Tile::Ground);
+        }
+        let walk = |direction: f32, wind: f32| {
+            let mut body = crate::physics::Body::new(
+                Vec2::new(20.0 * TILE_SIZE, TILE_SIZE * 1.5),
+                Vec2::splat(TILE_SIZE),
+            );
+            let mut moving = direction;
+            let start = body.position.x;
+            for _ in 0..20 {
+                crate::physics::walk_step(&mut body, &mut moving, &level, 1.0 / 60.0, wind);
+            }
+            (body.position.x - start).abs()
+        };
+        let wind = wind_of(6, false);
+        assert!(walk(1.0, wind) > walk(1.0, 0.0) + 1.0);
+        assert!(walk(-1.0, wind) + 1.0 < walk(-1.0, 0.0));
+    }
+
+    /// Tests R17.7.8: In level 8, in the evening, the westerly dies down:
+    /// a mild wind blows from the west
+    #[test]
+    fn in_level_8_a_mild_wind_blows_from_the_west() {
+        assert!((wind_of(8, false) - MILD_WIND_SPEED).abs() < f32::EPSILON);
+    }
+
+    /// Tests R17.7.9: In level 9, after sunset, there is no wind
+    #[test]
+    fn in_level_9_there_is_no_wind() {
+        assert!(wind_of(9, false).abs() < f32::EPSILON);
+    }
+
+    /// Tests R17.7.10: A mild wind is half as strong as a strong wind. The strong wind is as strong
+    /// as the former wind of level 4, 0.3 times the walking speed
+    #[test]
+    fn a_mild_wind_is_half_a_strong_wind() {
+        assert!((MILD_WIND_SPEED * 2.0 - WIND_SPEED).abs() < f32::EPSILON);
+        assert!((WIND_SPEED - 0.3 * crate::physics::WALK_SPEED).abs() < f32::EPSILON);
+    }
+
+    /// Tests R17.7.11: The tutorial level has no wind
+    #[test]
+    fn the_tutorial_level_has_no_wind() {
+        for level in 1..=LEVEL_COUNT {
+            assert!(wind_of(level, true).abs() < f32::EPSILON, "level {level}");
+        }
     }
 
     /// How far the player walks in a level, in pixels, from the middle of a flat level
@@ -82,41 +173,6 @@ mod tests {
         (player_body(&mut app).position.x - start).abs()
     }
 
-    /// Tests R17.7.1: Level 4 is reached in the afternoon: in level 4, a wind blows from the west
-    #[test]
-    fn in_level_4_a_wind_blows_from_the_west() {
-        // The player walks faster eastwards, and slower westwards
-        assert!(walked(4, KeyCode::ArrowRight) > walked(3, KeyCode::ArrowRight) + 1.0);
-        assert!(walked(4, KeyCode::ArrowLeft) + 1.0 < walked(3, KeyCode::ArrowLeft));
-        // So do the walking enemies
-        let mut level = crate::level::Level::new(40, 5);
-        for column in 0..40 {
-            level.set_tile(column, 4, crate::level::Tile::Ground);
-        }
-        let walk = |direction: f32, wind: f32| {
-            let mut body = crate::physics::Body::new(
-                Vec2::new(20.0 * TILE_SIZE, TILE_SIZE * 1.5),
-                Vec2::splat(TILE_SIZE),
-            );
-            let mut moving = direction;
-            let start = body.position.x;
-            for _ in 0..20 {
-                crate::physics::walk_step(&mut body, &mut moving, &level, 1.0 / 60.0, wind);
-            }
-            (body.position.x - start).abs()
-        };
-        let wind = wind_of(WIND_LEVEL, false);
-        assert!(walk(1.0, wind) > walk(1.0, 0.0) + 1.0);
-        assert!(walk(-1.0, wind) + 1.0 < walk(-1.0, 0.0));
-    }
-
-    /// Tests R17.7.2: Level 8 is reached in the evening, which is calm: in level 8, there is no wind
-    #[test]
-    fn in_level_8_there_is_no_wind() {
-        assert!(wind_of(8, false).abs() < f32::EPSILON);
-        assert!((walked(8, KeyCode::ArrowRight) - walked(3, KeyCode::ArrowRight)).abs() < 0.01);
-    }
-
     /// The raindrops on the screen, a while after starting a level
     fn shown(level: usize) -> Vec<crate::rain::Raindrop> {
         let mut app = test_app();
@@ -128,14 +184,16 @@ mod tests {
     }
 
     /// Tests R17.7.3: Wind is shown in only 1 way, by slanted raindrops. The raindrops are slanted
-    /// along the wind direction
+    /// along the wind direction: in level 4 (calm) the rain falls straight down, and in level 6
+    /// (strong westerly) it slants toward the east
     #[test]
     fn the_wind_is_shown_only_by_slanting_rain() {
-        // Without wind, raindrops fall straight down
-        assert!(shown(3).iter().all(|drop| drop.slant.abs() < f32::EPSILON));
-        // In the wind, raindrops slant toward the east, the direction the wind blows to
+        // Without wind, in level 4, raindrops fall straight down
+        assert!(shown(4).iter().all(|drop| drop.slant.abs() < f32::EPSILON));
+        // In the strong westerly of level 6, raindrops slant toward the east,
+        // the direction the wind blows to
         let mut app = test_app();
-        app.insert_resource(crate::game::LevelNumber(WIND_LEVEL));
+        app.insert_resource(crate::game::LevelNumber(6));
         go_to(&mut app, AppState::Playing);
         app.update();
         let drops = |app: &mut App| -> Vec<crate::rain::Raindrop> {
