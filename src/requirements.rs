@@ -2551,4 +2551,87 @@ mod tests {
             read("docs/ai_communication/README.md").contains("accepts these for the repo owner")
         );
     }
+
+    /// Tests R29.1: The website has a page called ['File sizes'](file_sizes.md),
+    /// that shows how much storage the project takes
+    #[test]
+    fn the_website_has_a_file_sizes_page() {
+        let page = read("docs/file_sizes.md");
+        assert!(page.starts_with("# File sizes\n"));
+        assert!(page.contains("How much storage the project takes"));
+        assert!(read("zensical.toml").contains("\"File sizes\" = \"file_sizes.md\""));
+    }
+
+    /// Tests R29.2: The 'File sizes' page shows (1) how much storage the current version takes,
+    /// (2) a per-commit history of how much storage the project takes
+    #[test]
+    fn the_file_sizes_page_has_the_current_version_and_a_history() {
+        let page = read("docs/file_sizes.md");
+        let current = page.find("## The current version").unwrap();
+        let history = page.find("## History").unwrap();
+        assert!(current < history);
+    }
+
+    /// Tests R29.3: For the current version, the 'File sizes' page shows the size of the full
+    /// repository (including its version history), of the repository without version history
+    /// (such as a shallow copy) and of the files needed to build the executable
+    #[test]
+    fn the_file_sizes_page_shows_three_sizes() {
+        let script = read("scripts/update_file_sizes.py");
+        for size in [
+            "The full repository, including its version history",
+            "The repository without version history, such as a shallow copy",
+            "The files needed to build the executable",
+        ] {
+            assert!(script.contains(size), "{size}");
+        }
+        assert!(read("docs/file_sizes.md").contains("<!-- The results start here -->"));
+    }
+
+    /// Tests R29.4: The 'File sizes' page links to a table that is stored as a CSV called
+    /// [`docs/file_sizes.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/file_sizes.csv),
+    /// that shows the commits that changed the file sizes
+    /// Tests R29.4.1: The column names of the table of file sizes are 'Commit', 'Full repository
+    /// (MB)', 'Without version history (MB)', 'Files to build (MB)' and 'Commit message'
+    #[test]
+    fn the_file_sizes_page_links_to_a_table_of_commits() {
+        let header = "Commit,Full repository (MB),Without version history (MB),Files to build (MB),Commit message";
+        assert_eq!(read("docs/file_sizes.csv").lines().next(), Some(header));
+        assert!(read("docs/file_sizes.md").contains("(file_sizes.csv)"));
+        let output = std::process::Command::new("python3")
+            .args(["scripts/update_file_sizes.py", "--self-test"])
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{output:?}");
+    }
+
+    /// Tests R29.5: The 'File sizes' page is updated by the CI script that builds the website
+    #[test]
+    fn the_file_sizes_are_updated_when_the_website_is_built() {
+        let workflow = read(".github/workflows/deploy_website.yml");
+        assert!(workflow.contains("fetch-depth: 0"));
+        let sizes = workflow.find("scripts/update_file_sizes.py").unwrap();
+        let plot = workflow
+            .find("docs/scripts/create_file_sizes_plot.py")
+            .unwrap();
+        let build = workflow.find("zensical build").unwrap();
+        assert!(sizes < plot && plot < build);
+    }
+
+    /// Tests R29.6: The table that contains the commits that changed the file sizes is displayed
+    /// as a timeplot, where each commit is a timepoint. The commit numbers are not visible
+    /// Tests R29.6.1: On the y-axis, the timeplot of the file sizes shows the size in megabytes
+    /// Tests R29.6.2: In the timeplot of the file sizes, each of the three sizes is shown by a
+    /// differently colored line
+    /// Tests R29.6.3: The script to create the timeplot of the file sizes can be found at
+    /// [`docs/scripts/create_file_sizes_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_file_sizes_plot.py)
+    #[test]
+    fn the_file_sizes_are_shown_as_a_timeplot() {
+        let output = std::process::Command::new("python3")
+            .args(["docs/scripts/create_file_sizes_plot.py", "--self-test"])
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{output:?}");
+        assert!(read("docs/file_sizes.md").contains("(file_sizes/file_sizes.svg)"));
+    }
 }

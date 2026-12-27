@@ -1159,3 +1159,20 @@ but blue and orange are easy to tell apart.
 | R28.5 | With the colour-blind colours, [the Ardean View](#6-ardean-view) shows the colour-blind colours | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L187) |
 | R28.6 | With the colour-blind colours, [the 2D view](#7-the-2d-view) shows the colour-blind sprites of the tiles, the enemies, the mobs and the items | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L207) |
 | R28.7 | With the colour-blind colours, [the 2D view](#7-the-2d-view) also shows the players and the cross in the colour-blind colours | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/colour_blind.rs#L254) |
+
+## 29. File sizes
+
+Requirements to track how much storage the project takes, from [#109](https://github.com/richelbilderbeek/punl/issues/109).
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R29.1 | The website has a page called ['File sizes'](file_sizes.md), that shows how much storage the project takes | To do | [#109](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.2 | The 'File sizes' page shows (1) how much storage the current version takes, (2) a per-commit history of how much storage the project takes | To do | [#109](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.3 | For the current version, the 'File sizes' page shows the size of the full repository (including its version history), of the repository without version history (such as a shallow copy) and of the files needed to build the executable | To do | [#109](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.4 | The 'File sizes' page links to a table that is stored as a CSV called [`docs/file_sizes.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/file_sizes.csv), that shows the commits that changed the file sizes | To do | [#109](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.4.1 | The column names of the table of file sizes are 'Commit', 'Full repository (MB)', 'Without version history (MB)', 'Files to build (MB)' and 'Commit message' | To do | [#109](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.5 | The 'File sizes' page is updated by the CI script that builds the website | To do | [#109](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.6 | The table that contains the commits that changed the file sizes is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible | To do | [#109](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.6.1 | On the y-axis, the timeplot of the file sizes shows the size in megabytes | To do | [#109](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.6.2 | In the timeplot of the file sizes, each of the three sizes is shown by a differently colored line | To do | [#109](https://github.com/richelbilderbeek/punl/issues/109) |
+| R29.6.3 | The script to create the timeplot of the file sizes can be found at [`docs/scripts/create_file_sizes_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_file_sizes_plot.py) | To do | [#109](https://github.com/richelbilderbeek/punl/issues/109) |
