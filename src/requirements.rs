@@ -512,8 +512,8 @@ mod tests {
         assert!(page.contains("(help_as_beta_tester.md)"));
     }
 
-    /// Tests R22.30: The website has a section called 'Misc', that is visible in the main menu.
-    /// Its subsections are ordered alphabetically
+    /// Tests R22.30: The website has a section called 'Misc', that is visible in the navigation
+    /// of the website. Its subsections are ordered alphabetically
     #[test]
     fn the_misc_section_is_ordered_alphabetically() {
         let config = read("zensical.toml");

@@ -178,7 +178,7 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R13.11.2: The URL of the game must look clickable,
+    /// Tests R13.10.2: The URL of the game must look clickable,
     /// similar to how other HTML elements indicate that they are clickable
     #[test]
     fn the_url_looks_clickable() {
@@ -193,7 +193,7 @@ mod tests {
         assert_ne!(LINK_COLOR, crate::svg::TEXT_COLOR);
     }
 
-    /// Tests R13.11.3: When the user clicks on the URL of the game's Zensical homepage,
+    /// Tests R13.10.3: When the user clicks on the URL of the game's Zensical homepage,
     /// the game opens a web browser at that page
     #[test]
     fn clicking_the_url_opens_a_web_browser_at_that_page() {
@@ -209,10 +209,10 @@ mod tests {
         );
     }
 
-    /// Tests R13.11: 'About' only shows (1) information about the game, (2) the URL to the Zensical
+    /// Tests R13.10: 'About' only shows (1) information about the game, (2) the URL to the Zensical
     /// pages of the game, (3) the software license and (4) how to return to [the main
     /// menu](#main-menu) screen
-    /// Tests R13.11.4: The information about the game is 'Punl: a 2D Journey is a true 2D
+    /// Tests R13.10.4: The information about the game is 'Punl: a 2D Journey is a true 2D
     /// platformer, that shows the 1D world view of a 2D character'
     #[test]
     fn about_shows_the_game_its_website_its_license_and_how_to_go_back() {
@@ -230,7 +230,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.11.1: 'About' shows the version of the game, as in `Cargo.toml`
+    /// Tests R13.10.1: 'About' shows the version of the game, as in `Cargo.toml`
     #[test]
     fn about_shows_the_version_of_the_game() {
         let version = env!("CARGO_PKG_VERSION");

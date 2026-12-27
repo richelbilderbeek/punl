@@ -373,8 +373,8 @@ mod tests {
                     .is_some_and(|path| path.to_string() == crate::tutorial::MURMUR_PATH)
             })
             .count();
-        // The tip in the main menu, then Yendred in the opening sequence
-        assert_eq!(murmurs, 2);
+        // Yendred in the opening sequence
+        assert_eq!(murmurs, 1);
         assert!(std::path::Path::new(&format!("assets/{}", crate::tutorial::MURMUR_PATH)).exists());
     }
 

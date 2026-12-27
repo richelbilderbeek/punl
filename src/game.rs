@@ -2251,7 +2251,7 @@ mod tests {
         assert_eq!(texts, vec!["3x", "3x", "Level 1"]);
     }
 
-    /// Tests R13.12: The level is displayed in the top-right corner of the game screen, above the number of lives.
+    /// Tests R13.11: The level is displayed in the top-right corner of the game screen, above the number of lives.
     /// The level is displayed as 'Level [level number]', e.g. 'Level 1'
     #[test]
     fn the_level_is_shown_at_the_top_right() {
@@ -2271,7 +2271,7 @@ mod tests {
         assert_ne!(node.right, Val::Auto);
     }
 
-    /// Tests R13.15: In the tutorial, the corner of the game screen where the level and the number
+    /// Tests R13.14: In the tutorial, the corner of the game screen where the level and the number
     /// of lives are displayed is empty: it does not display the level, nor the word 'Tutorial',
     /// nor the number of lives, as in the tutorial a player has infinite lives
     #[test]
@@ -2310,9 +2310,9 @@ mod tests {
         assert_eq!(count::<FlashbangDisplay>(&mut app), 0);
     }
 
-    /// Tests R13.13: In the same corner where the level is displayed, under it, the number of lives
+    /// Tests R13.12: In the same corner where the level is displayed, under it, the number of lives
     /// is displayed
-    /// Tests R13.13.1: The number of lives is displayed as (1) their number, (2) an 'x' and (3) a
+    /// Tests R13.12.1: The number of lives is displayed as (1) their number, (2) an 'x' and (3) a
     /// smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left
     #[test]
     fn the_lives_are_shown_under_the_level() {
@@ -3207,11 +3207,11 @@ mod tests {
         assert!(!keys.pressed(KeyCode::ArrowRight));
     }
 
-    /// Tests R13.14: In Beginner mode, the number of flashbangs of the player is shown in the same
+    /// Tests R13.13: In Beginner mode, the number of flashbangs of the player is shown in the same
     /// corner as where the lives are shown in the game screen
-    /// Tests R13.14.1: The number of flashbangs is shown below the lives, in the same way as the
+    /// Tests R13.13.1: The number of flashbangs is shown below the lives, in the same way as the
     /// lives are displayed: their number, an 'x' and a smaller image of a flashbang
-    /// Tests R13.14.2: In Expert mode, the number of flashbangs is never shown
+    /// Tests R13.13.2: In Expert mode, the number of flashbangs is never shown
     #[test]
     fn the_flashbangs_are_shown_below_the_lives_in_beginner_mode() {
         let mut app = play(&small_level());
@@ -3604,7 +3604,7 @@ mod tests {
         assert_eq!(state(app), AppState::Playing);
     }
 
-    /// Helps to test R13.19: When a player without lives left dies, a 'Game Over' screen is shown
+    /// Helps to test R13.18: When a player without lives left dies, a 'Game Over' screen is shown
     #[test]
     fn dying_costs_a_life_and_without_lives_left_the_game_is_over() {
         let mut app = play(&small_level());
@@ -3653,12 +3653,12 @@ mod tests {
         assert!(player_body(&mut app).position.x < 10.0 * TILE_SIZE);
     }
 
-    /// Tests R13.18: When the player dies, [the 2D view](#7-the-2d-view) is shown for 5 seconds,
+    /// Tests R13.17: When the player dies, [the 2D view](#7-the-2d-view) is shown for 5 seconds,
     /// with the text 'You died', and a 5 second song that fits the situation
-    /// Tests R13.18.2: When the player dies, the player loses a life
-    /// Tests R13.18.3: After the player has died, [the 'Start level' screen](#start-level-screen)
+    /// Tests R13.17.2: When the player dies, the player loses a life
+    /// Tests R13.17.3: After the player has died, [the 'Start level' screen](#start-level-screen)
     /// is shown
-    /// Tests R13.18.4: With two players, after a player has died, the other player plays: if player
+    /// Tests R13.17.4: With two players, after a player has died, the other player plays: if player
     /// 1 just died, player 2 plays next
     #[test]
     fn dying_shows_the_regular_view_and_you_died_and_plays_the_death_song() {
@@ -3681,7 +3681,7 @@ mod tests {
         assert_eq!(count::<DeathMusic>(&mut app), 1);
     }
 
-    /// Tests R13.18.1: when the player dies, the game zooms out to the zoom of the 2D view,
+    /// Tests R13.17.1: when the player dies, the game zooms out to the zoom of the 2D view,
     /// so that the player can see what happened to the character
     #[test]
     fn dying_zooms_out() {
@@ -3852,7 +3852,7 @@ mod tests {
         assert!(run_time(&app).total.abs() < f32::EPSILON);
     }
 
-    /// Tests R13.21.4: The times shown when the level is cleared are readable:
+    /// Tests R13.20.4: The times shown when the level is cleared are readable:
     /// these are shown at the size of their font, and are not stretched
     #[test]
     fn the_times_are_shown_at_the_size_of_their_font() {
@@ -3875,7 +3875,7 @@ mod tests {
         assert_eq!(node.height, px(size.y));
     }
 
-    /// Tests R13.21.3: When the level is cleared, both the time spent in the level is shown,
+    /// Tests R13.20.3: When the level is cleared, both the time spent in the level is shown,
     /// as well as the total time in the run
     #[test]
     fn clearing_a_level_shows_the_times() {
@@ -3902,7 +3902,7 @@ mod tests {
         assert!(text.contains("Level") && text.contains("Total"), "{text}");
     }
 
-    /// Tests R13.21: When the player touches a finish block, the level is cleared
+    /// Tests R13.20: When the player touches a finish block, the level is cleared
     #[test]
     fn standing_on_a_finish_block_clears_the_level() {
         let mut app = play(&level_with_finish());
@@ -3964,7 +3964,7 @@ mod tests {
         assert_eq!(count::<Player>(&mut app), 1);
     }
 
-    /// Tests R13.21.1: To indicate that the level is cleared, a 5 second happy song is played,
+    /// Tests R13.20.1: To indicate that the level is cleared, a 5 second happy song is played,
     /// as well as the 2D view is shown for these 5 seconds
     #[test]
     fn clearing_a_level_plays_a_happy_song_and_shows_the_2d_view() {
@@ -3979,7 +3979,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
     }
 
-    /// Tests R13.21.2: After the song, the 'Start level' screen is shown for the next level.
+    /// Tests R13.20.2: After the song, the 'Start level' screen is shown for the next level.
     /// With two players, it is shown for the other player, if that player has lives left
     #[test]
     fn clearing_a_level_starts_the_next_level() {
@@ -4025,7 +4025,7 @@ mod tests {
         );
     }
 
-    /// Tests R13.22: Clearing the last level shows the 'Game Won' screen: it shows that the player
+    /// Tests R13.21: Clearing the last level shows the 'Game Won' screen: it shows that the player
     #[test]
     fn clearing_the_last_level_wins_the_game() {
         let mut app = play(&level_with_finish());

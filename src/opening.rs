@@ -380,7 +380,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.23: The game starts with showing the 'Opening sequence'
+    /// Tests R13.22: The game starts with showing the 'Opening sequence'
     #[test]
     fn the_game_starts_with_the_opening_sequence() {
         assert_eq!(FIRST_STATE, AppState::Opening);
@@ -393,7 +393,7 @@ mod tests {
         assert_eq!(state(&app), AppState::Opening);
     }
 
-    /// Tests R13.24: The 'Opening sequence' can be stopped directly by pressing the escape key
+    /// Tests R13.23: The 'Opening sequence' can be stopped directly by pressing the escape key
     #[test]
     fn the_opening_sequence_can_be_stopped_by_pressing_escape() {
         let mut app = opening_app();
@@ -407,7 +407,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.25: When the 'Opening sequence' is stopped, the opening sequence fades out,
+    /// Tests R13.24: When the 'Opening sequence' is stopped, the opening sequence fades out,
     /// after which the program displays the main menu
     #[test]
     fn the_opening_sequence_fades_out_to_the_main_menu() {
@@ -428,7 +428,7 @@ mod tests {
         assert_eq!(count::<FadeOverlay>(&mut app), 0);
     }
 
-    /// Tests R13.26: The 'Opening sequence' is only a stub for now: it plays music
+    /// Tests R13.25: The 'Opening sequence' is only a stub for now: it plays music
     /// that fits an opening sequence
     #[test]
     fn the_opening_sequence_plays_music() {
@@ -442,7 +442,7 @@ mod tests {
         assert_eq!(paths, vec![crate::music::MUSIC_PATH.to_string()]);
     }
 
-    /// Tests R13.27: The 'Opening sequence' looks the same as a regular game screen:
+    /// Tests R13.26: The 'Opening sequence' looks the same as a regular game screen:
     /// it only shows the Ardean View, until the 2D view is made visible too, by a flashbang or F1
     #[test]
     fn the_opening_sequence_looks_like_a_game_screen() {
@@ -461,7 +461,7 @@ mod tests {
         assert_eq!(regular_view(&mut app), Visibility::Inherited);
     }
 
-    /// Tests R13.28: The 'Opening sequence' starts with Yendred hanging on a balloon over the sea.
+    /// Tests R13.27: The 'Opening sequence' starts with Yendred hanging on a balloon over the sea.
     /// In the 2D view, the sea can be seen to contain all animals and plants of Arde that live
     /// in or on the sea
     #[test]
@@ -520,7 +520,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R13.29: In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds
+    /// Tests R13.28: In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds
     #[test]
     fn yendred_says_punl_it_is() {
         let mut app = opening_app();
@@ -529,7 +529,7 @@ mod tests {
         assert_eq!(said(&mut app), vec!["Punl it is".to_string()]);
     }
 
-    /// Tests R13.34: In the 'Opening sequence', after 5 seconds,
+    /// Tests R13.33: In the 'Opening sequence', after 5 seconds,
     /// Yendred says 'Tonight I will land in the city of Vanizla...'
     #[test]
     fn after_5_seconds_yendred_says_where_to_land_tonight() {
@@ -541,7 +541,7 @@ mod tests {
         );
     }
 
-    /// Tests R13.35: In the 'Opening sequence', after 10 seconds,
+    /// Tests R13.34: In the 'Opening sequence', after 10 seconds,
     /// Yendred says 'then I will sleep and continue the journey in the morning.'
     #[test]
     fn after_10_seconds_yendred_says_to_sleep_and_continue_in_the_morning() {
@@ -553,7 +553,7 @@ mod tests {
         assert_eq!(said(&mut app), words);
     }
 
-    /// Tests R13.30: The 'Opening sequence' takes place in the afternoon, when a wind blows
+    /// Tests R13.29: The 'Opening sequence' takes place in the afternoon, when a wind blows
     /// from the west, as in the journey, taking the character floating eastward.
     /// The blowing wind is shown in the same way as in the regular game, by slanted raindrops
     #[test]
@@ -572,7 +572,7 @@ mod tests {
         assert!(x(&mut app) > before + crate::wind::WIND_SPEED * 0.9);
     }
 
-    /// Tests R13.31: The 'Opening sequence' lasts 15 seconds. After that, it fades out,
+    /// Tests R13.30: The 'Opening sequence' lasts 15 seconds. After that, it fades out,
     /// in the same way as when a key is pressed
     #[test]
     fn the_opening_sequence_lasts_15_seconds() {
@@ -586,7 +586,7 @@ mod tests {
         assert_eq!(state(&app), AppState::Menu);
     }
 
-    /// Tests R13.32: In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown.
+    /// Tests R13.31: In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown.
     /// Pressing Escape or clicking on that symbol closes the opening sequence
     #[test]
     fn an_escape_symbol_at_the_bottom_left_closes_the_opening_sequence() {
@@ -606,7 +606,7 @@ mod tests {
         assert!(app.world().contains_resource::<OpeningFade>());
     }
 
-    /// Tests R13.33: In the 'Opening sequence', flashbangs can be triggered by holding space.
+    /// Tests R13.32: In the 'Opening sequence', flashbangs can be triggered by holding space.
     /// This is not indicated visually: it is an easter egg
     #[test]
     fn holding_space_triggers_a_flashbang_as_an_easter_egg() {
@@ -722,7 +722,7 @@ mod tests {
         );
     }
 
-    /// Tests R13.36: In the 'Opening sequence', the player floats only 1 block above the sea.
+    /// Tests R13.35: In the 'Opening sequence', the player floats only 1 block above the sea.
     /// This is an easter egg
     #[test]
     fn the_player_floats_1_block_above_the_sea() {
@@ -786,7 +786,7 @@ mod tests {
         things
     }
 
-    /// Tests R13.37: The Ardean View works as usual in the 'Opening sequence'
+    /// Tests R13.36: The Ardean View works as usual in the 'Opening sequence'
     #[test]
     fn the_ardean_view_works_as_usual_in_the_opening_sequence() {
         let mut app = opening_app();
@@ -806,7 +806,7 @@ mod tests {
         assert_ne!(vertices, 0);
     }
 
-    /// Tests R13.38: The level of the 'Opening sequence' is set up to at least show a Mil Dwili
+    /// Tests R13.37: The level of the 'Opening sequence' is set up to at least show a Mil Dwili
     /// and an Ilma Kabosh in the Ardean View
     #[test]
     fn the_ardean_view_shows_a_mil_dwili_and_an_ilma_kabosh() {
@@ -840,7 +840,7 @@ mod tests {
         }
     }
 
-    /// Tests R13.39: In the 2D View of the 'Opening sequence', all other sea creatures
+    /// Tests R13.38: In the 2D View of the 'Opening sequence', all other sea creatures
     /// are shown in high abundance. This is an easter egg
     #[test]
     fn the_2d_view_shows_many_sea_creatures() {

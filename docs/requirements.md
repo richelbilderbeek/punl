@@ -659,8 +659,8 @@ The rules for all screens, then the rules for each screen.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.10 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1016), [2](screenshots/2026-12-24_release_0_24/options.png) |
-| R13.10.1 | In 'Options', the player can change the language of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/controls.rs#L624), [2](screenshots/2026-12-24_release_0_24/options.png) |
+| R13.9 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1016), [2](screenshots/2026-12-24_release_0_24/options.png) |
+| R13.9.1 | In 'Options', the player can change the language of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/controls.rs#L624), [2](screenshots/2026-12-24_release_0_24/options.png) |
 
 ### About screen
 
@@ -668,11 +668,11 @@ The rules for all screens, then the rules for each screen.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.11 | 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game, (3) the software license and (4) how to return to [the main menu](#main-menu) screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L212), [2](screenshots/2026-12-24_release_0_24/about.png) |
-| R13.11.1 | 'About' shows the version of the game, as in [`Cargo.toml`](https://github.com/richelbilderbeek/punl/blob/main/Cargo.toml) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L233), [2](screenshots/2026-12-24_release_0_24/about.png) |
-| R13.11.2 | The URL of the game must look clickable, similar to how other HTML elements indicate that they are clickable | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L181), [2](screenshots/2026-12-24_release_0_24/about.png) |
-| R13.11.3 | When the user clicks on the URL of the game's Zensical homepage, the game opens a web browser at that page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L196) |
-| R13.11.4 | The information about the game is 'Punl: a 2D Journey is a true 2D platformer, that shows the 1D world view of a 2D character' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L215), [2](screenshots/2026-12-24_release_0_24/about.png) |
+| R13.10 | 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game, (3) the software license and (4) how to return to [the main menu](#main-menu) screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L212), [2](screenshots/2026-12-24_release_0_24/about.png) |
+| R13.10.1 | 'About' shows the version of the game, as in [`Cargo.toml`](https://github.com/richelbilderbeek/punl/blob/main/Cargo.toml) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L233), [2](screenshots/2026-12-24_release_0_24/about.png) |
+| R13.10.2 | The URL of the game must look clickable, similar to how other HTML elements indicate that they are clickable | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L181), [2](screenshots/2026-12-24_release_0_24/about.png) |
+| R13.10.3 | When the user clicks on the URL of the game's Zensical homepage, the game opens a web browser at that page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L196) |
+| R13.10.4 | The information about the game is 'Punl: a 2D Journey is a true 2D platformer, that shows the 1D world view of a 2D character' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L215), [2](screenshots/2026-12-24_release_0_24/about.png) |
 
 ### Game screen
 
@@ -682,14 +682,14 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.12 | The level is displayed in the top-right corner of the game screen, above the number of lives. The level is displayed as 'Level [level number]', e.g. 'Level 1' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2254), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.13 | In the same corner where the level is displayed, under it, the number of lives is displayed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2313), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.13.1 | The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2315), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.14 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3210), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.14.1 | The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3212), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.14.2 | In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3214), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.15 | In the tutorial, the corner of the game screen where the level and the number of lives are displayed is empty: it does not display the level, nor the word 'Tutorial', nor the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2274), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
-| R13.16 | Whenever the game is in [developer mode](#20-developer-mode), this is displayed by showing the text 'Dev mode' at the top-left corner of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L718), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
+| R13.11 | The level is displayed in the top-right corner of the game screen, above the number of lives. The level is displayed as 'Level [level number]', e.g. 'Level 1' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2254), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.12 | In the same corner where the level is displayed, under it, the number of lives is displayed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2313), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.12.1 | The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2315), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.13 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3210), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.13.1 | The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3212), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.13.2 | In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3214), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.14 | In the tutorial, the corner of the game screen where the level and the number of lives are displayed is empty: it does not display the level, nor the word 'Tutorial', nor the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2274), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
+| R13.15 | Whenever the game is in [developer mode](#20-developer-mode), this is displayed by showing the text 'Dev mode' at the top-left corner of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L718), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
 
 ### 'Start level' screen
 
@@ -697,17 +697,17 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.17 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L446), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.17.1 | which player is playing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L428), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.17.2 | how many lives the player has left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L461), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.17.3 | which level, by its number, e.g. 'Level 5' for the fifth level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/players.rs#L118), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.17.4 | the player's sprite, left of the text | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L473), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.17.5 | at the bottom, the journey of the brothers: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L554), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.17.5.1 | The dot of the level that is about to be played is red, bigger, and vibrates in color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L557), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.17.5.2 | Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': the brothers travel eastwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L559), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.17.6 | under the journey, a simplified view of the world of Arde: the brothers travel from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L628), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.17.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L679), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.17.8 | if the level introduces new types of enemy, their sprites at the top-right corner | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L511) |
+| R13.16 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L446), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.1 | which player is playing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L428), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.2 | how many lives the player has left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L461), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.3 | which level, by its number, e.g. 'Level 5' for the fifth level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/players.rs#L118), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.4 | the player's sprite, left of the text | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L473), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5 | at the bottom, the journey of the brothers: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L554), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5.1 | The dot of the level that is about to be played is red, bigger, and vibrates in color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L557), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5.2 | Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': the brothers travel eastwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L559), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.6 | under the journey, a simplified view of the world of Arde: the brothers travel from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L628), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L679), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.8 | if the level introduces new types of enemy, their sprites at the top-right corner | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L511) |
 
 ### Dying
 
@@ -715,11 +715,11 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.18 | When the player dies, [the 2D view](#7-the-2d-view) is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3656), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.18.1 | when the player dies, the game zooms out to the zoom of [the 2D view](#7-the-2d-view), so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3684), [2](screenshots/2026-12-25_zoom_and_dev_mode/playing.png), [3](screenshots/2026-12-25_zoom_and_dev_mode/dying.png) |
-| R13.18.2 | When the player dies, the player loses a life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3658), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.18.3 | After the player has died, [the 'Start level' screen](#start-level-screen) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3659), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.18.4 | With two players, after a player has died, the other player plays: if player 1 just died, player 2 plays next | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3661), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.17 | When the player dies, [the 2D view](#7-the-2d-view) is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3656), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.17.1 | when the player dies, the game zooms out to the zoom of [the 2D view](#7-the-2d-view), so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3684), [2](screenshots/2026-12-25_zoom_and_dev_mode/playing.png), [3](screenshots/2026-12-25_zoom_and_dev_mode/dying.png) |
+| R13.17.2 | When the player dies, the player loses a life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3658), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.17.3 | After the player has died, [the 'Start level' screen](#start-level-screen) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3659), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.17.4 | With two players, after a player has died, the other player plays: if player 1 just died, player 2 plays next | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3661), [2](screenshots/2026-12-23_release_0_19/dying.png) |
 
 ### 'Game Over' screen
 
@@ -727,20 +727,20 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.19 | When a player without lives left dies, a 'Game Over' screen is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L151), [2](screenshots/2026-12-21_screens/game_over.png) |
-| R13.19.1 | The 'Game Over' screen shows which player died, that for this player the game is over, and the player's sprite at the bottom-right of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L152), [2](screenshots/2026-12-21_screens/game_over.png) |
-| R13.19.2 | The 'Game Over' screen plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L154), [2](screenshots/2026-12-21_screens/game_over.png) |
-| R13.20 | When the 'Game Over' screen closes and no other player has lives left, the game goes back to [the main menu](#main-menu). Else, [the 'Start level' screen](#start-level-screen) is shown for the other player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L187) |
+| R13.18 | When a player without lives left dies, a 'Game Over' screen is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L151), [2](screenshots/2026-12-21_screens/game_over.png) |
+| R13.18.1 | The 'Game Over' screen shows which player died, that for this player the game is over, and the player's sprite at the bottom-right of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L152), [2](screenshots/2026-12-21_screens/game_over.png) |
+| R13.18.2 | The 'Game Over' screen plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L154), [2](screenshots/2026-12-21_screens/game_over.png) |
+| R13.19 | When the 'Game Over' screen closes and no other player has lives left, the game goes back to [the main menu](#main-menu). Else, [the 'Start level' screen](#start-level-screen) is shown for the other player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L187) |
 
 ### Level cleared
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.21 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3905) |
-| R13.21.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as [the 2D view](#7-the-2d-view) is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3967), [2](screenshots/2026-12-23_release_0_21/cleared.png) |
-| R13.21.2 | After the song, [the 'Start level' screen](#start-level-screen) is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3982) |
-| R13.21.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3878) |
-| R13.21.4 | The times shown when the level is cleared are readable: these are shown at the size of their font, and are not stretched | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3855), [2](screenshots/2026-12-25_release_0_30/level_cleared_times.png) |
+| R13.20 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3905) |
+| R13.20.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as [the 2D view](#7-the-2d-view) is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3967), [2](screenshots/2026-12-23_release_0_21/cleared.png) |
+| R13.20.2 | After the song, [the 'Start level' screen](#start-level-screen) is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3982) |
+| R13.20.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3878) |
+| R13.20.4 | The times shown when the level is cleared are readable: these are shown at the size of their font, and are not stretched | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3855), [2](screenshots/2026-12-25_release_0_30/level_cleared_times.png) |
 
 ### 'Game Won' screen
 
@@ -748,33 +748,33 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.22 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4028), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
-| R13.22.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L128), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
-| R13.22.2 | the 'Game Won' screen shows the map of Arde, as on [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L139), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
-| R13.22.3 | the 'Game Won' screen displays the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L170), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
-| R13.22.4 | the 'Game Won' screen displays the game mode, i.e. 'Beginner' or 'Expert' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L181), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4028), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L128), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21.2 | the 'Game Won' screen shows the map of Arde, as on [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L139), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21.3 | the 'Game Won' screen displays the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L170), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21.4 | the 'Game Won' screen displays the game mode, i.e. 'Beginner' or 'Expert' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L181), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 
 ### Opening sequence
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.23 | The game starts with showing the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L383) |
-| R13.24 | The 'Opening sequence' can be stopped directly by pressing the escape key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L396) |
-| R13.25 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L410) |
-| R13.26 | The 'Opening sequence' is only a stub for now: it plays music that fits an opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L431) |
-| R13.27 | The 'Opening sequence' looks the same as a regular game screen: it only shows [the Ardean View](#6-ardean-view), until [the 2D view](#7-the-2d-view) is made visible too, by a flashbang or F1 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L445) |
-| R13.28 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L464) |
-| R13.29 | In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L523) |
-| R13.30 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L556) |
-| R13.31 | The 'Opening sequence' lasts 15 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L575) |
-| R13.32 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L589) |
-| R13.33 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L609) |
-| R13.34 | In the 'Opening sequence', after 5 seconds, Yendred says 'Tonight I will land in the city of Vanizla...' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L532) |
-| R13.35 | In the 'Opening sequence', after 10 seconds, Yendred says 'then I will sleep and continue the journey in the morning.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L544) |
-| R13.36 | In the 'Opening sequence', the player floats only 1 block above the sea. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L725) |
-| R13.37 | The Ardean View works as usual in the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L789) |
-| R13.38 | The level of the 'Opening sequence' is set up to at least show a Mil Dwili and an Ilma Kabosh in the Ardean View | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L809) |
-| R13.39 | In [the 2D View](#7-the-2d-view) of the 'Opening sequence', all other sea creatures are shown in high abundance. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L843) |
+| R13.22 | The game starts with showing the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L383) |
+| R13.23 | The 'Opening sequence' can be stopped directly by pressing the escape key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L396) |
+| R13.24 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L410) |
+| R13.25 | The 'Opening sequence' is only a stub for now: it plays music that fits an opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L431) |
+| R13.26 | The 'Opening sequence' looks the same as a regular game screen: it only shows [the Ardean View](#6-ardean-view), until [the 2D view](#7-the-2d-view) is made visible too, by a flashbang or F1 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L445) |
+| R13.27 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L464) |
+| R13.28 | In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L523) |
+| R13.29 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L556) |
+| R13.30 | The 'Opening sequence' lasts 15 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L575) |
+| R13.31 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L589) |
+| R13.32 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L609) |
+| R13.33 | In the 'Opening sequence', after 5 seconds, Yendred says 'Tonight I will land in the city of Vanizla...' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L532) |
+| R13.34 | In the 'Opening sequence', after 10 seconds, Yendred says 'then I will sleep and continue the journey in the morning.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L544) |
+| R13.35 | In the 'Opening sequence', the player floats only 1 block above the sea. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L725) |
+| R13.36 | The Ardean View works as usual in the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L789) |
+| R13.37 | The level of the 'Opening sequence' is set up to at least show a Mil Dwili and an Ilma Kabosh in the Ardean View | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L809) |
+| R13.38 | In [the 2D View](#7-the-2d-view) of the 'Opening sequence', all other sea creatures are shown in high abundance. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L843) |
 
 ## 14. Tutorial Start Screen
 
@@ -867,11 +867,11 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R17.4 | When the character passes the remains of the dam at the Punizla side of Dahl Radam, it says: 'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L296), [2](screenshots/2026-12-23_release_0_22/dam.png) |
 | R17.5 | When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says: 'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L318), [2](screenshots/2026-12-23_release_0_22/counter_dam.png) |
 | R17.6 | During the journey, the character also tells about Arde, as in Table 2. A text at the start of a level is said until the player presses the right arrow key. A text at a place is said while the character passes that place | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L336), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
-| R17.7 | The journey takes one day: the player starts early in the morning, in level 1, and reaches the other side of the continent in the evening, in level 9 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L44) |
-| R17.7.1 | Level 4 is reached in the afternoon: in level 4, a wind blows from the west | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L86) |
-| R17.7.2 | Level 8 is reached in the evening, which is calm: in level 8, there is no wind | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L114) |
-| R17.7.3 | Wind is shown in only 1 way, by slanted raindrops. The raindrops are slanted along the wind direction | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L131) |
-| R17.7.4 | As on [the Arde page](arde.md), the weather is very regular: the mornings are calm, in the afternoon a wind blows from the west, the evenings are calm again, and before dawn a wind blows from the east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L46) |
+| R17.7 | The journey takes one day: the player starts early in the morning, in level 1, and reaches the other side of the continent in the evening, in level 9 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L43) |
+| R17.7.1 | Level 4 is reached in the afternoon: in level 4, a wind blows from the west | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L85) |
+| R17.7.2 | Level 8 is reached in the evening, which is calm: in level 8, there is no wind | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L113) |
+| R17.7.3 | Wind is shown in only 1 way, by slanted raindrops. The raindrops are slanted along the wind direction | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L130) |
+| R17.7.4 | As on [the Arde page](arde.md), the weather is very regular: the mornings are calm, in the afternoon a wind blows from the west, the evenings are calm again, and before dawn a wind blows from the east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L45) |
 | R17.7.5 | In the levels with wind, there are nsana on balloon travelling high above the player, along the direction of the wind. Due to this, the player can see shadows move on the ground, in the same direction as the wind | To do | [1](https://github.com/richelbilderbeek/punl/issues/127) |
 | R17.8 | There is a shrine in the center of Dahl Radam, which is level 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L490), [2](screenshots/2026-12-25_release_0_28/shrine.png) |
 | R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L399) |
@@ -1026,7 +1026,7 @@ Developer mode is for the developers of the game, to test it.
 | R22.28.5 | The 'Animations' section of the 'Graphics' page shows the stabbing of a walker enemy, in the outline of how its physiology unfolds: muscles pull the red outside of the shell away, then other muscles extend the red spike. Its 2D View version shows the bone between the compartments in grey, the muscles that pull the shell in blue and the muscles that extend the spike in purple | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L427), [2](animations/forward_walker_stabbing.svg), [3](animations/forward_walker_stabbing_2d.svg) |
 | R22.28.6 | The 'Animations' section of the 'Graphics' page shows the stabbing of every kind of walker enemy with a spike, in every direction it stabs in: forwards, backwards and upwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L464) |
 | R22.29 | The 'Contributing' page asks for playtesters: new players, of whom we watch where they get stuck or die, to tune the difficulty | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L505) |
-| R22.30 | The website has a section called 'Misc', that is visible in the main menu. Its subsections are ordered alphabetically | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L515), [2](https://github.com/richelbilderbeek/punl/issues/128) |
+| R22.30 | The website has a section called 'Misc', that is visible in the navigation of the website. Its subsections are ordered alphabetically | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L515), [2](https://github.com/richelbilderbeek/punl/issues/128) |
 
 ## 23. Runtime speed profile
 

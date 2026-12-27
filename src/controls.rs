@@ -553,7 +553,7 @@ mod tests {
         assert_eq!(key_name(KeyCode::Space), "Space");
     }
 
-    /// Helps to test R13.10: 'Options' shows the 'Options' screen, in which the player can set the keys
+    /// Helps to test R13.9: 'Options' shows the 'Options' screen, in which the player can set the keys
     #[test]
     fn the_controls_screen_shows_the_key_of_every_action() {
         let mut app = test_app();
@@ -584,7 +584,7 @@ mod tests {
         }
     }
 
-    /// Helps to test R13.10: 'Options' shows the 'Options' screen, in which the player can set the keys
+    /// Helps to test R13.9: 'Options' shows the 'Options' screen, in which the player can set the keys
     #[test]
     fn the_key_of_an_action_can_be_changed() {
         let mut app = test_app();
@@ -621,7 +621,7 @@ mod tests {
         assert_eq!(state(&app), AppState::Menu);
     }
 
-    /// Tests R13.10.1: In 'Options', the player can change the language of the game
+    /// Tests R13.9.1: In 'Options', the player can change the language of the game
     #[test]
     fn the_language_can_be_changed_in_options() {
         let mut app = test_app();

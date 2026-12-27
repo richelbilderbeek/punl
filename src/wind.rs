@@ -3,8 +3,6 @@
 //! The journey takes one day, so only level 4, reached in the afternoon, has wind:
 //! it pushes the player and the enemies eastwards
 
-use bevy::prelude::*;
-
 /// The level that is reached in the afternoon, in which a wind blows from the west
 pub const WIND_LEVEL: usize = 4;
 
@@ -40,6 +38,7 @@ mod tests {
     use crate::game::tests_support::{flat_level, player_body, set_player};
     use crate::level::{LEVEL_COUNT, TILE_SIZE};
     use crate::test_utils::*;
+    use bevy::prelude::*;
 
     /// Tests R17.7: The journey takes one day: the player starts early in the morning, in level 1,
     /// and reaches the other side of the continent in the evening, in level 9

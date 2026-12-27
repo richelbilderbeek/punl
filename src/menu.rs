@@ -1013,7 +1013,7 @@ mod tests {
         );
     }
 
-    /// Tests R13.10: 'Options' shows the 'Options' screen, in which the player can set the keys
+    /// Tests R13.9: 'Options' shows the 'Options' screen, in which the player can set the keys
     #[test]
     fn options_shows_the_options_screen() {
         let mut app = test_app();

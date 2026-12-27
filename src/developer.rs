@@ -715,7 +715,7 @@ mod tests {
         assert_eq!(count::<FunctionKey>(&mut app), 0);
     }
 
-    /// Tests R13.16: Whenever the game is in developer mode, this is displayed by showing the text
+    /// Tests R13.15: Whenever the game is in developer mode, this is displayed by showing the text
     /// 'Dev mode' at the top-left corner of the screen
     #[test]
     fn developer_mode_shows_dev_mode_at_the_top_left() {
