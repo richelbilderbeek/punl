@@ -79,6 +79,7 @@ Rain cannot soak into the ground, because the grains of soil touch each other
 and form a barrier. Instead, the water runs downhill as temporary rivers.
 These rivers flow over the underground houses, whose inhabitants close their hatches
 and wait until the river has passed.
+In the game, shallow rivers flow in levels 4 and 6, on the slopes of Dahl Radam.
 
 [![A temporary river flows over a closed house, and ends in a hollow with quicksand](images/arde_river.svg){ width="480" }](images/arde_river.svg)
 

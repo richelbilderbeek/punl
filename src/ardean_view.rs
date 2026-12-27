@@ -630,7 +630,10 @@ fn update_ardean_view(
     >,
     mobs: Query<(&Body, &crate::mobs::Mob), Without<Player>>,
     bodies: Query<&Body>,
-    colour_blind: Option<Res<crate::colour_blind::ColourBlind>>,
+    (colour_blind, river): (
+        Option<Res<crate::colour_blind::ColourBlind>>,
+        Option<Res<crate::river::River>>,
+    ),
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -705,6 +708,10 @@ fn update_ardean_view(
                     .as_ref()
                     .is_some_and(|colour_blind| colour_blind.0),
             );
+            if let Some(river) = &river {
+                let (origin, far) = (player.position, SIGHT_DISTANCE);
+                crate::river::see_water(&mut colors, &level.0, river, &things, origin, far);
+            }
             add_the_sun(&mut colors, sun);
             for (mesh, mut transform) in &mut views {
                 transform.translation.x = player.position.x;

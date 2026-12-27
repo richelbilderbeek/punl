@@ -9,3 +9,4 @@ journey-counter-dam = För länge sedan byggde vanizlanerna en motdamm på den h
 journey-more-jirri-basla = Fler Jirri Basla: Vanizla måste vara nära
 journey-vanizla = Där är Vanizla! Vår resa är nästan över
 journey-shrine = Det här är helgedomen på Dahl Radam. Punizla och Vanizla har länge varit i konflikt om Dahl Radam och dess helgedom
+river-comes = Det kommer en flod!

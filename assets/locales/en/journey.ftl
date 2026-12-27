@@ -9,3 +9,4 @@ journey-counter-dam = Long ago, the Vanizlans built a counter-dam on this platea
 journey-more-jirri-basla = More Jirri Basla: Vanizla must be near
 journey-vanizla = There is Vanizla! Our journey is almost over
 journey-shrine = This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine
+river-comes = A river is coming!

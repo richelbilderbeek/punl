@@ -14,6 +14,7 @@
 - assets/music/game_won.ogg: a 10 second happy song for when the game is won
 - assets/sounds/<mob>.ogg: the soft sound of every kind of neutral mob
 - assets/sounds/murmur.ogg: a short murmur, for when a text balloon appears
+- assets/sounds/river.ogg: the rush of water, for when a temporary river comes
 
 All music fits the tranquil culture of Arde: it has a retro vibe, yet is
 smooth, mellow, synthy and ambient, without too many high notes.
@@ -267,6 +268,16 @@ def murmur_sound():
     return np.concatenate(total) * 0.35
 
 
+def river_sound():
+    """Four seconds of rushing water: soft noise that swells and ebbs away"""
+    duration = 4.0
+    t = np.arange(int(duration * SAMPLE_RATE)) / SAMPLE_RATE
+    random = np.random.default_rng(7)
+    water = low_noise(random.uniform(-1.0, 1.0, len(t)), 700)
+    swell = np.sin(np.pi * t / duration) * (1 + 0.25 * np.sin(2 * np.pi * 3 * t))
+    return 0.35 * water * swell
+
+
 def write_ogg(samples, target, quality=4):
     """Save samples, between -1 and 1, as an OGG file, of a quality from 0 to 10"""
     samples = (samples * 32767).astype(np.int16)
@@ -300,6 +311,7 @@ def main():
         sound = 0.6 * enemy_sound(frequency(note), wave, notes, duration, wobble, slide)
         write_ogg(sound, f"assets/sounds/{name}.ogg")
     write_ogg(murmur_sound(), "assets/sounds/murmur.ogg")
+    write_ogg(river_sound(), "assets/sounds/river.ogg")
     write_ogg(game_over_song(), "assets/music/game_over.ogg")
     write_ogg(happy_song(LEVEL_CLEARED_CHORDS, LEVEL_CLEARED_MELODY, 5.0), "assets/music/level_cleared.ogg")
     write_ogg(happy_song(GAME_WON_CHORDS, GAME_WON_MELODY, 10.0), "assets/music/game_won.ogg")
