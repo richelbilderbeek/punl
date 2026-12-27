@@ -6,14 +6,105 @@
 
 use bevy::prelude::*;
 
+use crate::app_state::AppState;
+use crate::game::{LevelNumber, Player};
+use crate::level::TILE_SIZE;
+use crate::physics::Body;
+
 /// An nsana on a balloon, travelling with the wind
 #[derive(Component, Debug)]
 pub struct BalloonNsana;
 
+/// How high above the player the nsana on balloons travel: 7 blocks
+pub const BALLOON_HEIGHT: f32 = 7.0 * TILE_SIZE;
+
+/// How far from the player, to the west and the east, the nsana on balloons travel:
+/// one that passed the player this far, comes back at the other side
+pub const BALLOON_RANGE: f32 = 16.0 * TILE_SIZE;
+
+/// The size of an nsana on a balloon: the nsana below, and the balloon above it
+pub const BALLOON_SIZE: Vec2 = Vec2::new(TILE_SIZE, 4.0 * TILE_SIZE);
+
+/// Where the nsana on balloons start, compared to the player, along the wind: two of them
+const STARTS: [f32; 2] = [-6.0 * TILE_SIZE, 6.0 * TILE_SIZE];
+
 pub struct BalloonNsanaPlugin;
 
 impl Plugin for BalloonNsanaPlugin {
-    fn build(&self, _app: &mut App) {}
+    fn build(&self, app: &mut App) {
+        app.add_systems(
+            Update,
+            (spawn_balloons, travel_with_the_wind)
+                .chain()
+                .run_if(in_state(AppState::Playing)),
+        );
+    }
+}
+
+/// In a level with wind, nsana on balloons travel high above the player
+fn spawn_balloons(
+    mut commands: Commands,
+    asset_server: Option<Res<AssetServer>>,
+    level_number: Option<Res<LevelNumber>>,
+    tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
+    players: Query<&Body, With<Player>>,
+    balloons: Query<(), With<BalloonNsana>>,
+) {
+    let wind = crate::wind::wind_of(
+        level_number.map_or(1, |number| number.0),
+        tutorial.is_some(),
+    );
+    let wanted = wind != 0.0 && balloons.is_empty();
+    for (player, start) in players
+        .iter()
+        .take(1)
+        .filter(|_| wanted)
+        .flat_map(|player| STARTS.map(|start| (player, start)))
+    {
+        let position = player.position + Vec2::new(start, BALLOON_HEIGHT);
+        let image = asset_server
+            .as_ref()
+            .map(|server| server.load("sprites/player_1_balloon.svg"))
+            .unwrap_or_default();
+        commands.spawn((
+            BalloonNsana,
+            DespawnOnExit(AppState::Playing),
+            Body::new(position, BALLOON_SIZE),
+            Sprite {
+                image,
+                custom_size: Some(BALLOON_SIZE),
+                ..default()
+            },
+            Transform::from_translation(position.extend(0.5)),
+        ));
+    }
+}
+
+/// The nsana on balloons travel with the wind, at the speed of the wind.
+/// One that passed the player far enough, comes back at the other side
+fn travel_with_the_wind(
+    time: Res<Time>,
+    level_number: Option<Res<LevelNumber>>,
+    tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
+    players: Query<&Body, (With<Player>, Without<BalloonNsana>)>,
+    mut balloons: Query<(&mut Body, &mut Transform), With<BalloonNsana>>,
+) {
+    let wind = crate::wind::wind_of(
+        level_number.map_or(1, |number| number.0),
+        tutorial.is_some(),
+    );
+    // Where the player is, or else nowhere to travel around
+    let player = players.iter().next().map(|player| player.position.x);
+    for (mut body, mut transform) in balloons.iter_mut().filter(|_| player.is_some()) {
+        let player_x = player.unwrap_or_default();
+        body.position.x += wind * time.delta_secs();
+        let away = body.position.x - player_x;
+        if away.abs() > BALLOON_RANGE {
+            body.position.x = player_x - away.signum() * BALLOON_RANGE;
+        }
+        transform.translation.x = body.position.x;
+        transform.translation.y = body.position.y;
+    }
 }
 
 #[cfg(test)]
@@ -89,5 +180,13 @@ mod tests {
             ground(&with) > ground(&without)
         };
         assert!(shadow_of(&start[0]));
+        // When the player goes on to the east, they come back at the west side
+        let far = player.position + Vec2::new(40.0 * TILE_SIZE, 0.0);
+        crate::game::tests_support::set_player(&mut app, far, Vec2::ZERO);
+        app.update();
+        let player_x = crate::game::tests_support::player_body(&mut app).position.x;
+        for balloon in balloons(&mut app) {
+            assert!((balloon.position.x - player_x).abs() <= BALLOON_RANGE + 1.0);
+        }
     }
 }
