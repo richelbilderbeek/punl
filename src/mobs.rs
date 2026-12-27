@@ -506,4 +506,34 @@ mod tests {
         }
         assert_eq!(MobKind::Shrine.size(), Vec2::splat(3.0 * TILE_SIZE));
     }
+
+    /// Tests R17.8.2: The shrine looks as drawn in the book: two pillars of bricks, with between
+    /// them an opening that is wide at the top and narrow at the bottom, like a vase, open at
+    /// the top
+    #[test]
+    fn the_shrine_looks_as_in_the_book() {
+        let segments = crate::outline::outline_segments(MobKind::Shrine.svg());
+        // The left side of the opening, at a height, from -0.5 at the bottom to 0.5 at the top
+        let opening_at = |y: f32| {
+            segments
+                .iter()
+                .filter(|segment| (segment.start.y - y) * (segment.end.y - y) <= 0.0)
+                .filter(|segment| segment.start.y != segment.end.y)
+                .map(|segment| {
+                    let fraction = (y - segment.start.y) / (segment.end.y - segment.start.y);
+                    segment.start.x + fraction * (segment.end.x - segment.start.x)
+                })
+                .filter(|&x| x < 0.0 && x > -0.45)
+                .fold(f32::MIN, f32::max)
+        };
+        // Open at the top: no line crosses the middle there
+        assert!(!segments.iter().any(|segment| {
+            segment.start.y > 0.45
+                && segment.end.y > 0.45
+                && segment.start.x.min(segment.end.x) < 0.0
+                && segment.start.x.max(segment.end.x) > 0.0
+        }));
+        // Wide high up, narrow at the bottom
+        assert!(opening_at(0.1) < opening_at(-0.35));
+    }
 }

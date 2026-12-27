@@ -871,6 +871,7 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R17.7.5 | Wind streaks are never horizontal, also not in the 'Opening sequence': they slant as the raindrops do | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L278), [2](screenshots/2026-12-26_light/opening_wind.png) |
 | R17.8 | There is a shrine in the center of Dahl Radam, which is level 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L490), [2](screenshots/2026-12-25_release_0_28/shrine.png) |
 | R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L399) |
+| R17.8.2 | The shrine looks as drawn in the book: two pillars of bricks, with between them an opening that is wide at the top and narrow at the bottom, like a vase, open at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L510), [2](screenshots/2026-12-27_shrine/shrine.png) |
 
 Table 2: what the character tells about Arde during the journey
 

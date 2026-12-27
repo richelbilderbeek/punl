@@ -143,11 +143,13 @@ OUTLINES.update({
         "L6 44 L2.5 47.5 L1.5 46.5 L5.5 42 "
         "L7 41.5 L7 40 Q5 39.5 5 36.5 Q5 33 8 33 Z", False),
 })
-# The shrine of Dahl Radam, over which Punizla and Vanizla have a long history of conflict:
-# a small temple of three blocks wide and three blocks high, with a pointed roof and two pillars
+# The shrine of Dahl Radam, over which Punizla and Vanizla have a long history of conflict,
+# as drawn in the book: three blocks wide and three blocks high, two brick pillars on the ground,
+# with between them an opening that is wide at the top and narrow at the bottom, like a vase
 OUTLINES.update({
     "shrine": ("#7a6a40", "#c8b070", 48, 48,
-        "M1 47 L1 43 L5 43 L5 21 L2 21 L24 3 L46 21 L43 21 L43 43 L47 43 L47 47 Z", False),
+        "M1 47 L1 1 L13 1 Q4 5 8 18 L19 43 L19 47 L29 47 L29 43 L40 18 Q44 5 35 1 "
+        "L47 1 L47 47 Z", False),
 })
 # The plants and animals of Arde, from the book 'The Planiverse', facing to the left.
 # Most are not in the game yet, and are shown on the 'Arde' page of the website

@@ -376,16 +376,35 @@ def spike(direction):
     return f'<g transform="rotate({rotation} 8 8)">{"".join(parts)}</g>'
 
 
+def shrine_inner_edges(y):
+    """Where the opening of the shrine is, at a height: its left and right side.
+    The opening follows the curves of the outline of the shrine"""
+    def bezier(a, control, b, t):
+        return tuple((1 - t) ** 2 * a[i] + 2 * (1 - t) * t * control[i] + t ** 2 * b[i]
+                     for i in range(2))
+    curve = [bezier((13, 1), (4, 5), (8, 18), t / 20) for t in range(21)]
+    curve += [bezier((8, 18), (13.5, 30.5), (19, 43), t / 20) for t in range(1, 21)]
+    curve += [(19, 47)]
+    left = min(curve, key=lambda point: abs(point[1] - y))[0]
+    return left, 48 - left
+
+
 def shrine():
-    """The shrine of Dahl Radam: built of stone blocks, with a room inside"""
+    """The shrine of Dahl Radam, as drawn in the book: two pillars of bricks"""
     parts = []
-    for y in range(23, 43, 4):
-        parts.append(line(5, y, 43, y, STONE, 0.4))
-        offset = 0 if (y // 4) % 2 else 3
-        for x in range(5 + offset, 43, 6):
-            parts.append(line(x, y, x, y + 4, STONE, 0.4))
-    parts.append(path("M18 43 L18 32 Q24 27 30 32 L30 43", STONE, 0.6))
-    parts.append(circle(24, 14, 2, NERVE, 0.7))
+    for row, y in enumerate(range(5, 45, 4)):
+        left, right = shrine_inner_edges(y)
+        parts.append(line(1, y, left, y, STONE, 0.4))
+        parts.append(line(right, y, 47, y, STONE, 0.4))
+        # The joints between the bricks, in every other place on each row
+        top = y - 4
+        for x in range(4 if row % 2 else 7, 48, 6):
+            top_left, top_right = shrine_inner_edges(top)
+            if x < min(left, top_left) - 0.5 or x > max(right, top_right) + 0.5:
+                parts.append(line(x, top, x, y, STONE, 0.4))
+    # Pebbles of the gravel in the opening, as in the drawing in the book
+    for x in (21, 24.5, 27):
+        parts.append(circle(x, 45.5, 0.8, STONE, 0.6))
     return "".join(parts)
 
 
