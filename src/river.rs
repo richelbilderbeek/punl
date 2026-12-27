@@ -252,16 +252,16 @@ fn show_water(
     for entity in &old {
         commands.entity(entity).despawn();
     }
-    let Some(view) = views.iter().next() else {
-        return;
-    };
-    for center in water(&level.0, &river) {
-        commands.spawn((
-            Water,
-            ChildOf(view),
-            Sprite::from_color(WATER_COLOR.with_alpha(0.5), WATER_SIZE),
-            Transform::from_translation(center.extend(5.0)),
-        ));
+    let centers = water(&level.0, &river);
+    for view in &views {
+        for center in &centers {
+            commands.spawn((
+                Water,
+                ChildOf(view),
+                Sprite::from_color(WATER_COLOR.with_alpha(0.5), WATER_SIZE),
+                Transform::from_translation(center.extend(5.0)),
+            ));
+        }
     }
 }
 
@@ -370,6 +370,8 @@ mod tests {
     /// A jumping player is not pushed
     #[test]
     fn a_river_pushes_a_standing_player_a_little() {
+        use bevy::ecs::system::RunSystemOnce;
+
         const { assert!(RIVER_PUSH < WALK_SPEED / 2.0) };
         let level = flat();
         assert_eq!(
@@ -395,6 +397,12 @@ mod tests {
             app.update();
         }
         assert!(x(&mut app) < before);
+        // A player that is in a house is below the river, so is not pushed
+        app.world_mut()
+            .insert_resource(crate::houses::InHouse::for_tests());
+        let inside = x(&mut app);
+        app.world_mut().run_system_once(wade).unwrap();
+        assert_eq!(x(&mut app), inside);
     }
 
     /// Tests R10.30: A river never pushes a player into quicksand
