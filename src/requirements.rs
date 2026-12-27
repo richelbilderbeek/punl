@@ -2634,4 +2634,19 @@ mod tests {
         assert!(output.status.success(), "{output:?}");
         assert!(read("docs/file_sizes.md").contains("(file_sizes/file_sizes.svg)"));
     }
+
+    /// Tests R5.9: On a tablet, holding a finger on the game in the web browser does not select,
+    /// zoom, scroll or open a menu of the browser
+    #[test]
+    fn a_finger_held_on_the_web_game_is_left_to_the_game() {
+        let page = read("docs/web/index.html");
+        for style in [
+            "touch-action: none;",
+            "user-select: none;",
+            "-webkit-user-select: none;",
+            "-webkit-touch-callout: none;",
+        ] {
+            assert!(page.contains(style), "{style}");
+        }
+    }
 }

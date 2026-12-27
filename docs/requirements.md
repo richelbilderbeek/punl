@@ -96,6 +96,7 @@ General requirements for the game.
 | R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4183) |
 | R5.7 | There is no key for running, i.e. the player character cannot run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2993) |
 | R5.8 | On a PC, the game can be controlled by keyboard, mouse and gamepad | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2875) |
+| R5.9 | On a tablet, holding a finger on the game in the web browser does not select, zoom, scroll or open a menu of the browser | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2638) |
 
 ## 6. Ardean View
 
@@ -681,7 +682,7 @@ The screen while playing: the player in the Ardean View.
 | R13.14.1 | The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3212), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R13.14.2 | In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3214), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R13.15 | In the tutorial, the corner of the game screen where the level and the number of lives are displayed is empty: it does not display the level, nor the word 'Tutorial', nor the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2274), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
-| R13.16 | Whenever the game is in [developer mode](#20-developer-mode), this is displayed by showing the text 'Dev mode' at the top-left corner of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L658), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
+| R13.16 | Whenever the game is in [developer mode](#20-developer-mode), this is displayed by showing the text 'Dev mode' at the top-left corner of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L718), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
 
 ### 'Start level' screen
 
@@ -923,17 +924,18 @@ Developer mode is for the developers of the game, to test it.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L410) |
-| R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L519) |
-| R20.3 | F1 shows [the 2D view](#7-the-2d-view): pressing it shows the 2D view, pressing it again hides it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L553) |
+| R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L470) |
+| R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L579) |
+| R20.3 | F1 shows [the 2D view](#7-the-2d-view): pressing it shows the 2D view, pressing it again hides it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L613) |
 | R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3528) |
 | R20.5 | F4 skips to the next level directly, without delay: without [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3950) |
 | R20.6 | F5 gives the player an extra life, an extra flashbang and an extra key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3919) |
-| R20.7 | Developer mode can be triggered by users that have a keyboard, or, for now, by holding a player character for 10 seconds in [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L571) |
-| R20.8 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L681) |
-| R20.9 | F8 makes the player invincible: whenever the player is damaged, it does not die. Pressing F8 again makes the player vulnerable again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L413) |
-| R20.10 | F9 makes the player fly: it moves in the direction of the arrow keys, also up and down, without falling, and through blocks. Pressing F9 again makes the player walk again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L444) |
-| R20.11 | After developer mode is triggered by holding, the F keys F1 to F5, F8 and F9 are shown as images of keys at the top left, and pressing one does the same as pressing that key. This is temporary, for tablets | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L638) |
+| R20.7 | Developer mode can be triggered by users that have a keyboard, or, for now, by holding a player character for 10 seconds in [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L631) |
+| R20.8 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L741) |
+| R20.9 | F8 makes the player invincible: whenever the player is damaged, it does not die. Pressing F8 again makes the player vulnerable again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L473) |
+| R20.10 | F9 makes the player fly: it moves in the direction of the arrow keys, also up and down, without falling, and through blocks. Pressing F9 again makes the player walk again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L504) |
+| R20.11 | After developer mode is triggered by holding, the F keys F1 to F5, F8 and F9 are shown as images of keys at the top left, and pressing one does the same as pressing that key. This is temporary, for tablets | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L698) |
+| R20.12 | While a player character is held in [the main menu](#main-menu), the seconds to go until developer mode is triggered are counted down near the top of the screen. This is temporary, for tablets | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L754) |
 
 ## 21. Continuous integration
 
