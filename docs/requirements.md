@@ -45,6 +45,9 @@ The requirements of these requirements.
 | R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala', 'Mil Dwili' and 'Tahti Neml' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2055) |
 | R2.11.1 | Filenames of species stay in lowercase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2057) |
 | R2.11.2 | The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2058) |
+| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/issues/122) |
+| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/issues/122) |
+| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/issues/122) |
 
 ## 3. Technical
 

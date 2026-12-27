@@ -2672,4 +2672,23 @@ mod tests {
         }
         assert!(!read("docs/arde.md").contains("Tba Kryd is an animal"));
     }
+
+    /// Tests R2.12: Tba Kryd is an Ardean nsana
+    /// Tests R2.13: Yendred is an Ardean nsana
+    #[test]
+    fn tba_kryd_and_yendred_are_ardean_nsana() {
+        let arde = read("docs/arde.md");
+        assert!(arde.contains("Tba Kryd and Yendred are nsana"));
+    }
+
+    /// Tests R2.14: In the book, Yendred and Tba Kryd take a balloon together and encounter a
+    /// gigantic Bes Sallur. This is described at pages 191-195
+    #[test]
+    fn yendred_and_tba_kryd_meet_a_gigantic_bes_sallur_in_a_balloon() {
+        let arde = read("docs/arde.md");
+        assert!(arde.contains(
+            "In the book, Yendred and Tba Kryd take a balloon together \
+and encounter a gigantic Bes Sallur (pages 191-195)"
+        ));
+    }
 }
