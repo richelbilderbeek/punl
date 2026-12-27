@@ -5,6 +5,19 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-27: version 0.38: nsana on balloons show the wind, and no tip in the main menu
+
+Changes:
+
+- In the level with wind, nsana on balloons travel high above the player with the wind: their shadows move over the ground
+- The wind is shown in only one way, by the slanted raindrops: the wind streaks are gone
+- The main menu no longer gives away that flashbangs work there
+- Holding right on both the keyboard and the D-pad, and releasing one, keeps the player moving, thanks to [`controller-plus`](https://github.com/controller-plus)
+- The 'Misc' pages of the website are in alphabetical order
+
+[![Nsana on a balloon, with its shadow on the ground](screenshots/2026-12-27_release_0_38/balloons.png)](screenshots/2026-12-27_release_0_38/balloons.png)
+[![The main menu, without the tip](screenshots/2026-12-27_release_0_38/menu.png)](screenshots/2026-12-27_release_0_38/menu.png)
+
 ## 2026-12-27: version 0.37: following the book: a flying Bes Sallur, a Ra Nifid in its burrow, and the shrine
 
 Changes, which follow the book 'The Planiverse', as the book is true:
