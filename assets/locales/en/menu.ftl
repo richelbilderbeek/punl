@@ -8,4 +8,3 @@ menu-two-players = 2 players
 menu-options = Options
 menu-about = About
 menu-quit = Quit
-menu-tip = Tip: hold { $action } 3 seconds

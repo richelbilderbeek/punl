@@ -8,4 +8,3 @@ menu-two-players = 2 spelare
 menu-options = Inställningar
 menu-about = Om
 menu-quit = Avsluta
-menu-tip = Tips: håll in { $action } i 3 sekunder

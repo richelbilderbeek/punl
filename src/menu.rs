@@ -215,10 +215,6 @@ impl Menu {
 #[derive(Component, Debug, Clone, Copy, PartialEq)]
 pub struct MenuPlayer(pub usize);
 
-/// The tip 'Tip: hold Space 3 seconds', that the nsana says in the first menu
-#[derive(Component, Debug, Default)]
-pub struct MenuHint;
-
 /// The sprites of the players, in the center of the screen
 #[derive(Component)]
 pub struct MenuPlayers;
@@ -256,38 +252,12 @@ impl Plugin for MenuPlugin {
                     highlight_selected,
                     show_chosen,
                     show_menu_players.run_if(resource_changed::<Menu>),
-                    remove_hint_after_flashbang
-                        .run_if(resource_changed::<crate::flashbang::FlashbangShown>),
                 )
                     .chain()
                     .run_if(in_state(AppState::Menu)),
             )
             .add_observer(on_button_activated);
     }
-}
-
-/// The nsana in the center of the screen says the tip, in a text balloon as in-game,
-/// just above its head
-fn spawn_hint(
-    commands: &mut Commands,
-    images: &mut Assets<Image>,
-    language: crate::locale::Language,
-    bindings: &crate::controls::KeyBindings,
-) {
-    let (text, parts) = crate::tutorial::talk_parts(language, "menu-tip", bindings);
-    let balloon = crate::tutorial::spawn_text_balloon_in(
-        commands,
-        images,
-        parts,
-        &text,
-        AppState::Menu,
-        Node {
-            bottom: percent(50),
-            margin: UiRect::bottom(px(MENU_PLAYER_SIZE / 2.0)),
-            ..default()
-        },
-    );
-    commands.entity(balloon).insert((MenuHint, ZIndex(1)));
 }
 
 /// A row of buttons, next to each other, or a list, of which the options touch
@@ -327,14 +297,7 @@ fn spawn_menu(
     mut images: ResMut<Assets<Image>>,
     asset_server: Res<AssetServer>,
     language: Res<crate::locale::Language>,
-    bindings: Res<crate::controls::KeyBindings>,
-    mut hint_shown: Local<bool>,
 ) {
-    // The first time the menu is shown, the nsana says a tip
-    if !*hint_shown {
-        *hint_shown = true;
-        spawn_hint(&mut commands, &mut images, *language, &bindings);
-    }
     let title = outlined_text(&mut images, "Punl: a 2D Journey", 40.0);
     commands
         .spawn(screen(AppState::Menu, Color::NONE))
@@ -526,19 +489,6 @@ pub struct ListOption {
     pub regular: Handle<Image>,
     pub bold: Handle<Image>,
 }
-/// After triggering a flashbang, the tip is gone: there is only one tip
-fn remove_hint_after_flashbang(
-    mut commands: Commands,
-    flashbang: Res<crate::flashbang::FlashbangShown>,
-    hints: Query<Entity, With<MenuHint>>,
-) {
-    if flashbang.0 {
-        hints
-            .iter()
-            .for_each(|entity| commands.entity(entity).try_despawn());
-    }
-}
-
 /// The sprite of a player is shown only if the game is for that many players
 fn menu_player_node(player: usize, player_count: usize) -> Node {
     Node {
@@ -850,13 +800,9 @@ mod tests {
         let mut app = test_app();
         let mut query = app
             .world_mut()
-            .query_filtered::<&crate::svg::OutlinedText, (Without<crate::developer::DeveloperText>, Without<MenuHint>)>();
-        // Without the tip, that the nsana says in a text balloon
-        let mut texts: Vec<_> = query
-            .iter(app.world())
-            .map(|text| text.0.clone())
-            .filter(|text| !text.starts_with("Tip:"))
-            .collect();
+            .query_filtered::<&crate::svg::OutlinedText, Without<crate::developer::DeveloperText>>(
+            );
+        let mut texts: Vec<_> = query.iter(app.world()).map(|text| text.0.clone()).collect();
         texts.sort();
         assert_eq!(
             texts,
@@ -937,62 +883,6 @@ mod tests {
         assert_eq!(shown_players(&mut app), vec![1, 2]);
         press(&mut app, KeyCode::ArrowLeft);
         assert_eq!(shown_players(&mut app), vec![1]);
-    }
-
-    /// Tests R13.9: The first time the menu is shown, the nsana in the center of the screen says
-    /// 'Tip: hold [image of the action key] 3 seconds'. The nsana says this in the same way as in-game.
-    /// After triggering a flashbang, the tip is gone: there is only one tip
-    #[test]
-    fn the_nsana_in_the_first_menu_says_a_tip() {
-        let mut app = test_app();
-        app.update();
-        // A text balloon, as in-game, that is the hint
-        let mut query = app
-            .world_mut()
-            .query_filtered::<&crate::tutorial::TextBalloon, With<MenuHint>>();
-        assert_eq!(
-            query.single(app.world()).unwrap().0,
-            "Tip: hold [Space] 3 seconds"
-        );
-        assert!(keys_shown(&mut app).contains(&KeyCode::Space));
-        // Just above the head of the nsana, which is in the center of the screen
-        let node = app
-            .world_mut()
-            .query_filtered::<&Node, With<MenuHint>>()
-            .single(app.world())
-            .unwrap()
-            .clone();
-        assert_eq!(node.bottom, percent(50));
-        assert_eq!(node.margin.bottom, px(MENU_PLAYER_SIZE / 2.0));
-        // The second time the menu is shown, there is no hint
-        go_to(&mut app, AppState::About);
-        go_to(&mut app, AppState::Menu);
-        assert_eq!(count::<MenuHint>(&mut app), 0);
-    }
-
-    fn hint_texts(app: &mut App) -> Vec<String> {
-        let mut query = app
-            .world_mut()
-            .query_filtered::<&crate::tutorial::TextBalloon, With<MenuHint>>();
-        query.iter(app.world()).map(|text| text.0.clone()).collect()
-    }
-
-    #[test]
-    fn after_triggering_a_flashbang_the_tip_is_gone() {
-        let mut app = test_app();
-        assert_eq!(hint_texts(&mut app), vec!["Tip: hold [Space] 3 seconds"]);
-        hold(&mut app, KeyCode::Space);
-        for _ in 0..155 {
-            app.update();
-        }
-        release(&mut app, KeyCode::Space);
-        app.update();
-        assert_eq!(count::<MenuHint>(&mut app), 0);
-        // After the flashbang, it does not come back
-        for _ in 0..200 {
-            app.update();
-        }
-        assert_eq!(count::<MenuHint>(&mut app), 0);
     }
 
     fn selected_item(app: &App) -> MenuItem {
