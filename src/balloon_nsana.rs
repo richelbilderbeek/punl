@@ -81,6 +81,12 @@ fn spawn_balloons(
     }
 }
 
+/// Where an nsana on a balloon is after a time in the wind: to the right in a westerly,
+/// to the left in an easterly
+fn moved_by_wind(x: f32, wind: f32, delta_seconds: f32) -> f32 {
+    x + wind * delta_seconds
+}
+
 /// The nsana on balloons travel with the wind, at the speed of the wind.
 /// One that passed the player far enough, comes back at the other side
 fn travel_with_the_wind(
@@ -98,7 +104,7 @@ fn travel_with_the_wind(
     let player = players.iter().next().map(|player| player.position.x);
     for (mut body, mut transform) in balloons.iter_mut().filter(|_| player.is_some()) {
         let player_x = player.unwrap_or_default();
-        body.position.x += wind * time.delta_secs();
+        body.position.x = moved_by_wind(body.position.x, wind, time.delta_secs());
         let away = body.position.x - player_x;
         if away.abs() > BALLOON_RANGE {
             body.position.x = player_x - away.signum() * BALLOON_RANGE;
@@ -189,5 +195,13 @@ mod tests {
         for balloon in balloons(&mut app) {
             assert!((balloon.position.x - player_x).abs() <= BALLOON_RANGE + 1.0);
         }
+    }
+
+    /// Tests R17.7.13: The nsana on balloons travel toward where the wind blows: to the right in
+    /// a westerly, to the left in an easterly
+    #[test]
+    fn nsana_on_balloons_travel_toward_where_the_wind_blows() {
+        assert!(moved_by_wind(0.0, crate::wind::wind_at(15.0), 1.0) > 0.0);
+        assert!(moved_by_wind(0.0, crate::wind::wind_at(3.0), 1.0) < 0.0);
     }
 }
