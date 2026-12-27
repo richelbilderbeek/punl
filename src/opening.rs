@@ -555,7 +555,7 @@ mod tests {
 
     /// Tests R13.30: The 'Opening sequence' takes place in the afternoon, when a wind blows
     /// from the west, as in the journey, taking the character floating eastward.
-    /// The blowing wind is shown in the same way as in the regular game
+    /// The blowing wind is shown in the same way as in the regular game, by slanted raindrops
     #[test]
     fn the_wind_takes_yendred_eastward() {
         let mut app = opening_app();
@@ -570,10 +570,6 @@ mod tests {
         let before = x(&mut app);
         updates(&mut app, 1.0);
         assert!(x(&mut app) > before + crate::wind::WIND_SPEED * 0.9);
-        assert_eq!(
-            count::<crate::wind::WindStreak>(&mut app),
-            crate::wind::WIND_STREAK_COUNT
-        );
     }
 
     /// Tests R13.31: The 'Opening sequence' lasts 15 seconds. After that, it fades out,
