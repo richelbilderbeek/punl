@@ -2552,7 +2552,7 @@ mod tests {
         );
     }
 
-    /// Tests R29.1: The website has a page called ['File sizes'](file_sizes.md),
+    /// Tests R29.1: The website has a ['File sizes' page](file_sizes.md),
     /// that shows how much storage the project takes
     #[test]
     fn the_website_has_a_file_sizes_page() {

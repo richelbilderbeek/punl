@@ -27,6 +27,9 @@ jobs:
     steps:
       - uses: actions/configure-pages@v6
       - uses: actions/checkout@v7
+        with:
+          # The full version history, for the 'File sizes' page
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: 3.x
@@ -56,6 +59,10 @@ jobs:
         run: python3 scripts/update_profile_history.py
       - name: Plot the frame times per commit, for the 'Run-time speed profile' page
         run: python3 docs/scripts/create_runtime_speed_profile_plot.py
+      - name: Measure the file sizes per commit, for the 'File sizes' page
+        run: python3 scripts/update_file_sizes.py
+      - name: Plot the file sizes per commit, for the 'File sizes' page
+        run: python3 docs/scripts/create_file_sizes_plot.py
       - name: Copy the sprites and the font to the website
         run: python3 scripts/copy_assets_to_website.py
       - run: zensical build --clean

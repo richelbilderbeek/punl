@@ -1,0 +1,155 @@
+Commit,Full repository (MB),Without version history (MB),Files to build (MB),Commit message
+190195ff203575757243fb7fc73e562879ff08a7,0.013,0.035,0.000,Initial commit
+836960fff97e6b1b71b1e02fbf3fa8edaba5d4ae,0.017,0.203,0.165,"Add placeholder images, level 1-1 Tiled map and failing Tile tests"
+1eb6d7e26a4b5a352ed0533c326c3d94604ea570,0.018,0.203,0.166,Implement Tile global tile IDs
+c4eadfa94a19014648ab30d06e87fc95fc1be873,0.018,0.208,0.171,"Add failing tests for Level: tile properties, loading and saving Tiled maps"
+5aac9111ff8923059ea0fd133f98807bc7824e42,0.019,0.212,0.174,"Implement Level: tile properties, loading and saving Tiled maps"
+fb87407158a72ed3b26ba16e61753c32e399b1f1,0.020,0.221,0.183,"Add failing tests for physics: gravity, collisions, controls and enemies"
+4d4cfa4ad900c26a2fe592f32ac5e672318f6e34,0.021,0.224,0.187,"Implement physics: gravity, collisions, controls and enemies"
+5664e7b94ab3a932bc831eab749effd7b0d8b403,0.024,0.237,0.187,"Add requirements, website with outline-only fonts, and CI workflows"
+acdd73cc4ae3a5fdbb9fbec976f1e2db2554c622,0.387,1.012,0.960,Add failing tests for 10 levels (2-10 empty) and an SVG outline tileset
+14aa2bdc77f156177216fbcfa4cfce5d173b13a9,0.390,1.065,1.013,"Add failing tests for the game: SVG images, outlined text, menu (Start, About, Quit), About screen and playing level 1"
+e06e4a7f4862a60b3152dc413fa7e0fcb35b10db,0.395,1.072,1.019,"Implement the game: SVG images, outlined text, menu (Start, About, Quit), About screen and playing level 1"
+f8d0159f3b928dccb3331fe53f99349037042326,0.517,1.346,1.019,"Add screenshots of the menu, About screen and level 1, with a script to take them"
+4de16e1795ec0325d3d2e6aa8ad938e357debdb7,0.540,1.422,1.057,"Rename goomba to walk_enemy in tests, remove names of the famous platform game"
+f5368543151aa061b09e77429b6afe45bcf12ad7,0.548,1.404,1.048,"Implement the Nsana font: only the outer outlines of letters, used for all text in the game"
+7c52bfcfdc254841873791ccabcd67f568eea2ab,0.594,1.452,1.048,Use the Nsana font on the website; add the font question with all characters to the FAQ
+3b3a37cd4b3e77eb10cae71938b163d973bbe338,0.710,1.664,1.049,"Add screenshots of the Nsana font and simpler sprites, most recent at the top"
+1b81dccd9795a42c3f9859a1ac1c486d9578ca8a,0.720,1.647,1.049,Copy the Nsana font to the website in CI instead of storing it twice
+2d9fc841c3e67a229143a85ff3ba9fc3de3a9ee9,0.730,1.862,1.050,Add screenshots of the one-outline tiles
+2da70ca2b8a18980432cc3bcb03ce8e74893d6dd,0.743,1.856,1.045,"Implement: no score, coins, flag and castle; player in the center; nothing left of the level; Q and E zoom"
+99341639f2f0b27db4110c8de95b775f7292111d,0.752,1.867,1.054,Add failing test: the player's track has one thin line width
+4074fa72e9e0d689f5c6ea469df423417b8a094b,1.014,2.150,1.331,Add failing tests for the music
+680620ca516666c4d8a0aed837cbdae22b5081b0,1.057,2.151,1.332,Add music tools to the spellcheck word list
+ceff9eb39b8449f6dd458f7d9799c86546a5306c,1.060,2.165,1.346,Implement the Nsana View
+8aa02ba7b4ffeb0fcae9b4e15ebf5270b1934cce,1.083,2.203,1.346,"Document the Nsana View, with a screenshot"
+56ee4bafb19d9f5bd82dfb389552ef62e426b95e,1.113,2.245,1.353,"Implement: the Nsana View is the only view, the regular view only in debug mode"
+7be2755ae6c74770b76980a9e2e24efe7673ff86,1.125,2.260,1.365,Add failing tests for the cross item
+90e35a83e7091688d4d2861410a2f10e1cb95683,1.139,2.266,1.371,Speed up tests: optimize the SVG crates and draw the track frames only once; longer coverage timeout
+190ac15fbe05898196db5fbbe78e0a49a9f26a1a,1.164,2.272,1.376,"Add failing tests: dying shows the regular view and 'You died' with a death song, a big player hit becomes small and invincible, sounds"
+62e7d527696c81ae0de67d5b81a309e07ad4e7b1,1.249,2.366,1.467,"Implement dying with the regular view, 'You died' and a death song; a big player hit becomes small and invincible; hit and grow sounds"
+36c18c69f533b7ce5763474c7c603f2994331704,1.267,2.377,1.475,Implement the star item: a big player bumping a question block gets a star
+805d393dcaac1aed925d84e068cde3b36c2e44c2,1.282,2.378,1.477,"Implement: items are only shown in the regular view, outside of debug mode only by the Nsana View"
+3765af5791aca60db63dcb1e8614f3fea40f49c6,1.363,2.509,1.477,"Add screenshots of items, dying and zooming in, with a screenshot mode for dying"
+30e8111c77a021e14234d7abf2e05ab5eae67819,1.395,2.544,1.477,Add the logo and make the sprites part of the website theme
+4ff123ab12296abef7cdd8a82aff7dffc7426138,1.562,2.727,1.658,"Implement finish blocks that clear the level, and the Game Won screen, with happy songs"
+e4c2c9bac87217dfebb422246294d08294ed7eef,1.578,2.737,1.662,"Add failing tests: player_1 Yendred in red, player_2 Drabk in green, the fire flower, the stomp sound"
+35f74b0f217d3545522c4e71bab9f32cb304d2bb,1.596,2.759,1.679,Implement 'Start 1 player game' and 'Start 2 player game' in the menu; add new requirements
+e0a4672ebfe7852aca947045ebfe41ce1e3366c5,1.650,2.865,1.687,"Add screenshots of the new question blocks, items and the 2 player menu option"
+c0f22d0854f98fc9fe4e263406a24b50cd80f783,1.662,2.896,1.710,"Add the sprites of 13 enemies, not used yet"
+5940183e1749b67574d845523ee43dd2dc87143c,1.720,3.000,1.713,Implement: the menu shows the sprites of the players above the title
+168afe6c242412fba32de19932a8296cc045433f,1.736,3.175,1.873,"Implement 32 levels, one for each level of a famous platform game, each ending with reachable finish blocks"
+35620920c62878b7398fa7c92b6a7c20e394cea2,1.746,3.238,1.876,Implement: a flying hint on the first menu; debug mode zooms out wherever it is turned on
+b4260ee3efdda9b8c961fc9c6f56e51a51997a20,1.780,3.285,1.880,Implement: solid players keep their moving outline; add the solid sprite of player 2
+7a8daf2f520874b0eec308025de3115ec859087c,1.801,3.310,1.902,"Implement extra lives: from extra life blocks, moving like a cross, giving one more life"
+4517f140f45e43f0c756c218793374cf83b89af2,5.512,7.413,5.961,"Implement: every level has its own song, which plays when the level starts"
+e02b13815d47723fed6880d4c728415151f9879f,5.645,7.629,6.173,"Implement: touching a star makes the player invincible for 30 seconds, with music, a bright flicker, and enemies dying"
+8ef78272edecbc60f65ae5b859cd7a2da14f62ab,5.736,7.786,6.174,"Add screenshots of star power, extra lives, pipes with an enemy and the Enter hint"
+66d926fa7bce3ae8d3609f04d755332c2a8fc81c,5.798,7.863,6.250,"Add failing tests: the 'Start level' screen before every level, lives, two players, and the 'Game Over' screen"
+621823644190e341e7796589bd1902a78cc6a8be,5.827,7.946,6.269,"Update the screenshots of the 'Start level' and 'Game Over' screens, with the player's sprite"
+ef174630ef7b7e128c0135e95c782273efd7587d,5.977,8.143,6.283,Add failing test: a plant out of its pipe touches its pipe
+fd37694c6cae7df6c7e83cc9021ae8f453ba9cdb,6.040,8.231,6.359,"Add failing tests: hammer, cloud and boss enemies, behaving as in a famous platform game"
+e1ece561adc4d556c71632e51bcf803f17086bb4,6.163,8.432,6.372,Implement an Ardean View in all menu screens
+a8375d9d63ccacd1dfc2fb660b96b6349b403a01,6.335,8.692,6.373,Add screenshots of the enemies in the levels; version 0.7.0
+a4df75fb4dc3188612bfd18cd981e38cb8363071,6.502,8.983,6.377,"Implement: the menu screens show their own level, in the same Ardean View as the game"
+aa134d43b3b74f18a6eb1726134c8dd15c765e2a,6.883,9.236,6.402,Merge branch 'main' of https://github.com/richelbilderbeek/super_ardean_brothers
+ac2b6d459600b89dc87a5413acc00d73aa72b8c1,7.097,9.502,6.421,Add screenshots of keys as images and the plant in its pipe; version 0.9.0
+4559538f6371af57fd877ac162ad28bd945d06e0,7.149,9.638,6.506,"Add tests: enemies are original outlines at any angle, seen by the Ardean View in their colors; walking enemies have a moving outline"
+f0a334d92ff5a353bd2be8bdc27c4fddeb18912a,7.191,9.718,6.575,"The game builds and runs without warnings, and follows Clippy in the pedantic setting"
+70c963212522f4c898d171c1f15db59e8e159b66,7.431,10.110,6.584,"Add screenshots of the outlines at any angle, the menu, the journey and the About screen; version 0.10.0"
+a19a40f6295ddec790496ec15a591f7d326a5d81,7.530,10.307,6.596,"Requirements: a section per screen, with an example; R1.6 names both inspirations; R9.7 on balloons"
+2a4d03bf3ea4ad60e223aca8a05599ea5a69fe75,7.539,8.222,4.511,"The game has 16 levels; bullet launchers from world 3 on, so that all enemies are in the levels"
+2c984dbb530bedf7571bdbe7ce44d753cafb8b01,7.643,8.386,4.512,Show the maps of all levels in the requirements; screenshot of the About screen; version 0.11.0
+ae67f9ef1fad3e19a4366bf116e6f1bdfdd2584c,7.757,8.789,4.514,"Requirements: all screens under Screens, with a screenshot of each, the game screen too; a screenshot of only the Ardean View"
+b9c4449407f5908af90198fcaf9b3340c89c2fd8,7.884,9.019,4.542,Screenshots and version 0.12
+1feddff17c658ac01e8e16680f10c3c38be0e918,8.140,9.491,4.571,Screenshots and version 0.13
+88792a7aee68c83d51da9cdef7653bc1e2a7465a,8.442,9.560,4.607,"A fire_bar_enemy hangs from a block on a balloon and swings like a pendulum, only in cities. Levels 11 and 12 are swapped"
+bceb3cb34d1b76088a96a7335dbca099f862345d,8.660,9.912,4.617,Screenshots and version 0.14
+2877124e5608b300701e2a06b20bcbee6816f0b7,8.729,9.648,4.362,"No brick blocks, no hard blocks, no fire flower and no star: ground blocks are used instead of bricks and hard blocks"
+02bd914e91d99654932af97892986dcc301fa00e,8.802,9.756,4.467,"Every kind of enemy makes its own sound, louder when closer to the player"
+5f50016561c13efc3c6911c2fd5e2e338df97021,8.929,9.930,4.468,"Release v0.15: screenshots of question blocks that open upwards, cannons and items"
+fa3a4c4dc9e2ae73ab4f95d98fdb42d2670026c6,9.065,10.031,4.567,"Enemies make their sound continuously: audible within 10 blocks, louder when closer"
+8958ab4780164b7ea38127628a596a98e732afb6,9.106,9.829,4.380,"WIP: remove shell, beetle, flying shell, hammer, bullet and fire bar enemies"
+380f50978f40e2061431c10fa8f5f80232ef373f,9.211,9.829,4.383,Merge branch 'main' of https://github.com/richelbilderbeek/super_ardean_brothers
+da37deffdb8e377201a5fd53a5bdfa6d761b2d26,9.393,10.111,4.383,Merge branch 'main' of https://github.com/richelbilderbeek/super_ardean_brothers
+2ec7b048968476a4dae9210be690de88ee4fe2a0,9.416,9.118,3.394,"9 levels, named by their number"
+7763133db782fd32359b68ea453eb5c46c691f4f,9.448,9.129,3.428,Add R7.2.8 (no Cross block opened with thick skin) with a failing test
+3a850713140726f0a1a6698855a6b5a6cf0b1891,9.672,9.512,3.410,"Version 0.17, with screenshots"
+12b18554a5a697a30fc6a3c6579205a98c339bfe,9.767,9.605,3.500,WIP floaters
+986cce0c380ac276048268ed5d82dcb265ca18af,9.844,9.736,3.614,"Five bouncing enemies, with the spikes of the floating enemies, that jump up 3 blocks high; levels 5 to 9 introduce them"
+e5d047c40774f0e07fedf1580706ceecaf04154e,10.210,10.290,3.649,"Version 0.18, with screenshots"
+ad25bd66f58a44bcf7bc8ecc747eb061b03fb33f,11.307,9.765,3.110,"Redesign all music: mellow, synthy and ambient, fitting the culture of Arde"
+1762d6ff390033828331913c3ffb6b75437716a7,11.410,9.943,3.110,R2.1: the game is called 'Punl: a 2D Journey'; failing test. Also a screenshot of a fading flashbang
+e1664f3740420d7a4cd3069a6d1609c45b4ad7fb,11.597,10.168,3.111,"Release v0.19: Punl: a 2D Journey, with screenshots"
+dc59017c90b0cc68d5e17eeeaa5de027d2957d25,11.629,10.238,3.143,R11.13.4: a plant_enemy is a cactus of 1 by 2 blocks; failing test
+79b6cf105f4da23a2543b2243ade566fb9eebae7,11.893,10.632,3.157,"Release v0.20: the players are nsana, with screenshots"
+08e11bf06a96df3391749cb5fd88532bbcf0a33f,11.911,10.696,3.194,"A bes_sallur lurks upright in pits on Dahl Radam, and strikes when the player comes near"
+a4705fee44a6514e9986cebfc60a920ab15b37d8,11.935,10.735,3.226,"R11.18: nsana, as neutral mobs; failing tests"
+d93260b8315c7dbc006a4ac725cf2cf9c66facf3,12.019,10.860,3.240,"The home page shows the current Ardean View, in the rain, and the game with a flashbang"
+e32c0185548eb77c0218e887a3571759147e34ef,12.471,11.660,4.019,"The lists of the main menu are small, in DejaVu Sans, with the chosen option in bold"
+dce1b7b6e7882627adbeb9d8d4b4be5ebe9a9fc7,12.701,12.028,4.028,"Version 0.21: a tutorial, a calmer main menu and clearing levels in 2D; R19.1 and R19.16 on collaboration"
+036bd84896936d9748e6a74e9711b1e05fe97141,12.847,12.139,4.081,Merge branch 'main' of https://github.com/richelbilderbeek/super_ardean_brothers
+ab0f167a5326520d3c612943c5f58277b6d18747,13.176,12.648,4.093,"Version 0.22: the journey, bricks of old dams, and controls for tablets; R23.6 links to its script"
+212d79859ab6b8c51de09499a041b51ae5350ca4,13.198,12.698,4.137,The Bar Prala and the Jirri Basla: stationary neutral mobs that players and enemies bounce off
+620c803f7dc586a0124db16aa49ad913e41ecd5e,13.466,13.059,4.157,R13.15: the tutorial shows 'Tutorial' and no lives in the game screen; failing test
+3ee133789f3c70db12a072ddc05ee44fd1d1d17b,13.636,13.290,4.158,Every section of the Arde page has an image; more screenshots for v0.23
+b7e6ad3c5d8e60e11a6ca018e2d1069456859ec8,13.693,13.381,4.204,The main menu in English and Swedish: the keys of the buttons change with the language
+dcc11303550c1eddb8d4b59b7f679a1608f2c3ce,13.797,13.454,4.270,"Add the Tahti Neml: an enemy that burrows in the ground, which shakes, and whose poison slows the player down"
+ab87a526683e9edf386e82c00aab614a092bd6d3,14.091,13.887,4.270,Release v0.24: screenshots of the new features
+a327cc087b4d54c72ddacb9d7768a137e8cc6139,14.242,14.083,4.291,'Dev mode' is shown at the top-left corner; screenshot proofs of R13.16 and R13.18.1
+658b4bb131cb0751ddc093054565d346c3151dfc,14.387,14.156,4.301,The Sprites page names each species and its most similar species on Earth
+f56a322e84c00c1fda2e685f106eaa73b7f78ba8,14.676,14.441,4.311,Merge pull request #30 from richelbilderbeek/claude/font-spacing
+331c1ec1b34241b1de1ed588f0aa41778149ceb4,15.019,14.432,4.310,The repo is renamed to punl: use its new URLs
+213961536c526112474f219a5f60b8fbc3bad047,15.222,14.498,4.311,The first letter of every button in the main menu is bold
+687691fa804853647d38bf7a63886655033ddd2b,15.392,14.501,4.314,Players and enemies walk over a Jirri Basla
+690049c57d052abcd035d075442725a057e95bd6,15.563,14.503,4.314,"The nsana in the first menu says the tip, in a text balloon as in-game"
+d5df0c2dd420b16f64e3dfefe9589534d43716db,15.779,14.822,4.314,"Version 0.25, with screenshots of its new features"
+70c93b18115fa4d2ab71640d9f970051a979127e,16.035,14.911,4.316,"The Mil Dwili sticks out of the water, and the player bounces on it"
+b40afc1f81a7be199a394cb133842bbcba2f1d8a,16.213,14.918,4.322,"In level 4, a wind blows from the west, pushing the player and enemies eastwards"
+8abf30a72cacd220c7c348b958f7ae9f951ea65a,16.545,14.936,4.328,"Quicksand instead of lava: the player sinks into it, and dies when its head is under it"
+2facbb9bda2a2f59ad2ab53d9b950d654124edaa,16.743,14.939,4.329,R13.1: the menu levels have multiple enemies and friendly mobs that move; failing test
+e8eb83269c3ae719267d48cf8af2ccd7be63c182,17.179,14.967,4.352,Merge pull request #43 from richelbilderbeek/keys-and-houses
+ccca8174ba6ffad70d5e43a02347a553a4c4846d,17.382,15.101,4.353,R25.16: thank the creator of a merged Pull Request; failing test
+4b30264068718db7bde2a5fe69b034c336658449,17.578,15.108,4.355,R26.17: only the repo owner can make release tags
+a43d53cb0b4d46e95902235f829a5fc6f9d401b8,17.788,15.115,4.360,Merge pull request #48 from richelbilderbeek/houses-no-overlap
+9bc1d61cda9871f7d432bf2acadc79bac45e7627,18.035,15.188,4.374,Merge pull request #49 from richelbilderbeek/key-sound
+545f9f07d7d9f6d6abf3a192174ea4eb45ea3a2f,18.285,15.196,4.382,R17.8: a shrine in the center of Dahl Radam; failing tests
+21150ee719b24b1355b82ed8ae92b96bc7b10e2b,18.544,15.331,4.388,The wind is shown by slanting rain and wind streaks
+786b8de1e6597c3541bc2594cccb072e87a6a796,18.755,15.402,4.391,R10.3.2: only the wobbly top line of quicksand is visible; failing test
+5d75ad2e630765fd24bae336ea3f46cb0b3d448e,19.123,15.560,4.416,"Add the opening sequence (R13.23-R13.31, #40)"
+1758930e926f3d8ef7720ab243cc3701ffca4e49,19.382,15.565,4.419,"Stop the opening sequence with Escape or its symbol, keep flashbangs as an easter egg (R13.24, R13.32, R13.33)"
+719f6c0a9e50d24bcc369d3a4ef685c465340385,19.600,15.568,4.421,Add a failing test for R8.6 (#60)
+ee4ec0859d7c6cac31e6ac21e52ca96d9bbccb53,19.880,15.571,4.424,Merge pull request #59 from richelbilderbeek/city-houses
+559c9330330d60dec29602f55f1982df70b963ef,20.138,15.568,4.424,Rename the Rust crate to punl (R3.9)
+aa7978534ff97a50e9ebc0caea43b5e6f4e7c0f0,20.369,15.580,4.435,"Set the version to 0.30.0, as the tag v0.29 did not match the version"
+eb0d9a9cfd173882d1baeaf11f8c18621223d581,20.634,15.723,4.445,"Sizes of the Kobor Hoot, Ara Hoot and Hadmsh Hab (R12.24, R12.25, R12.27), and the screenshots of v0.30"
+b9a091e2726775205baf7ecc5476fd047f0d3f1b,20.877,15.726,4.448,"In the opening sequence, the player floats only 1 block above the sea (R13.36)"
+79c485b1d68a5c4ba431bfbbc198d92d13e4ef3c,21.089,15.746,4.451,Cover all lines of the sizes of sea life
+7165a6b3913c01793a259f675905dc2015ad96d1,21.387,15.761,4.462,"Opening sequence: the Ardean View shows a Mil Dwili and an Ilma Kabosh, and the 2D View many sea creatures (R13.37-R13.39); the Ilma Kabosh is a mob"
+6074bcd69d169838f8842c840552ecdb2f08a92b,21.635,15.951,4.584,"Every sprite in the Ardean View has a version for the 2D View, shown on the 'Sprites' page (R8.2.1)"
+839a55ad98a2f262899c25baec6e2878713697a6,22.041,16.072,4.598,Split long requirements into shorter ones; add a failing test for R13.1.5 (#73)
+84ae6daebcdba6982a833148ee1265120bb81551,22.275,16.076,4.600,Levels do not have checkpoints (R15.14)
+c0f484f7b7609660ff9b2217a6c9e9175a306616,22.500,16.166,4.604,Only the tests use the outline of the cross
+93052524501f1260b16ed395eccac618748e4b64,22.781,16.172,4.610,Test that the Start button of a gamepad does the same as Escape
+e121571bf4b934cb19364db9917bdf92b84f0e53,23.026,16.262,4.682,The insides of the 2D View sprites resemble what is really inside (R8.2.2)
+5dd9b7a4c77dca3ed6830f89e1eba0f3ba9ccac2,24.345,16.380,4.793,"More sound: two-part songs, sounds of the neutral mobs and a murmur for text balloons (R18.3.1, R18.5, R18.6)"
+6dd8adf0705ae5ce80cf4a41295c6202d9ab33e3,24.609,16.462,4.805,The Ra Nifid walks and jumps (R12.27.3-R12.27.5)
+a1ecd77c22d177bf04cddfba7e0b4a236a78f2ff,24.932,16.468,4.810,"Pick the frames of a player by index, so that every line is covered"
+f7db7252ad13523e2e2133be02ea8a0f9bc61455,25.336,16.584,4.814,Version 0.32
+fe5c2c4604f23843923cb65bc0c5740b6960c636,25.515,16.749,4.968,A Graphics page with the sprites and the animations (R22.28-R22.28.4)
+c44a588153886de65c2f642b7241db8e8b265532,25.906,16.983,4.977,Add a failing test that the menu items fit within the circle (R13.1.2)
+be4c2688719136de643bb93632baed24ae198ae0,26.185,16.990,4.983,"A stabbing animation of a walker enemy, and asking for playtesters (R22.28.5, R22.29)"
+3986bac694c0ddbf6c54e40fb9d9cbfd121c89ec,26.486,17.286,5.003,Version 0.33
+7f25d439b9d632b358309c4103cfb7b96bb241db,26.814,17.629,5.305,"Colour-blind support: an option for colour-blind colours, and colour-blind sprites (R28.1-R28.6)"
+81c9c184ea3f30aa3b0b74a5bcfb7cf766cbc6a0,27.106,17.840,5.370,"Colour-blind colours for the players, the cross, the walkers and the tiles in the 2D view (R28.7)"
+461226db6fe2f8338d9549e5081b1a00e4b1eb42,27.392,17.897,5.374,"Shadows darken all sprites in the 2D view, also in tiles (R27.9)"
+c0c996efac3d6b8392d266288259082c4f7c4020,27.798,18.020,5.387,Merge branch 'main' of https://github.com/richelbilderbeek/super_ardean_brothers
+fdb45e8ec67716fac5eb26ded730cb614c634bca,28.181,18.329,5.393,Shadows in the 2D view have straight edges (R27.13)
+a030f70ce0f5135e0fd4f60758ac33fc6cbf4c74,28.792,18.279,5.339,Merge branch 'main' of https://github.com/richelbilderbeek/super_ardean_brothers
+51e05e09a2ffc65bc17a22176033970dd4b9a300,29.080,18.357,5.342,"Screenshots always show the invincible player, so that its shadow is understood"
+201a6f0dfc17e6f1a41127977567553ae418fb92,29.623,18.365,5.347,Merge pull request #99 from richelbilderbeek/straight-stairs
+125780d074c210d2b31c29eddbc1cabf7b34b5de,29.724,18.601,5.346,Version 0.34
+eff860f9630410ae110dbed27a02295255173574,30.029,18.702,5.390,Add a failing test: an nsana walks over a walker (R12.18.5)
+e9422761a596d29d0b2658a61c0eb62b385c4a50,30.623,18.821,5.417,Merge the Tba Kryd from the @claude workflow branch for #101
+c7b569abf81dfd66557b11bcdfb6af638df0b243,30.953,18.823,5.419,"Merge F5 giving an extra life, flashbang and key from the @claude workflow branch for #104 (R20.6)"
+9f6aec3b57acf633b09fabf3ae8aac0f40583225,31.274,19.005,5.462,Merge pull request #107 from richelbilderbeek/river-coverage

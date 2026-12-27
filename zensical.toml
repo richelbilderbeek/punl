@@ -21,6 +21,7 @@ nav = [
     { "Levels" = "levels.md" },
     { "Requirements" = "requirements.md" },
     { "Run-time speed profile" = "run_time_speed_profile.md" },
+    { "File sizes" = "file_sizes.md" },
     { "Sound" = "sound.md" },
   ]},
 ]
