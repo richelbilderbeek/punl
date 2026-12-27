@@ -71,7 +71,7 @@ General requirements for the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L311) |
-| R4.2 | The game has three types of game: 'Tutorial', '1 player' and '2 players' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1316) |
+| R4.2 | The game has three types of game: 'Tutorial', '1 player' and '2 players' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1317) |
 | R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3828) |
 | R4.4 | The game supports multiple languages: English, which is the default, and Swedish | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L175) |
 | R4.4.1 | The texts of the game are kept in [Fluent](https://projectfluent.org/) files, `assets/locales/<language>/<name>.ftl`: one folder per language, with the same files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L194) |
@@ -623,27 +623,27 @@ The rules for all screens, then the rules for each screen.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.2 | The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'), a list of the modes ('Beginner' and 'Expert'), 'Options', 'About' and 'Quit' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L800), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.3 | In the main menu, the first letter of every button is written in a bold font, to signal to the user that pressing that button means triggering that menu item | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1001), [2](screenshots/2026-12-25_release_0_25/menu.png) |
-| R13.3.1 | The texts of the buttons, and so their keys, change with the language: in every language, the first letter of every button is its key, and no two buttons have the same key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1326), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
-| R13.3.1.1 | In Swedish, the buttons are 'Starta', 'Träning', '1 spelare', '2 spelare', 'Nybörjare', 'Expert', 'Inställningar', 'Om' and 'Avsluta' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1329), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
-| R13.3.2 | To fit on the screen, 'Start', the list of the types of game and the list of the modes are next to each other, with 'Options', 'About' and 'Quit' next to each other below these | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1003), [2](screenshots/2026-12-25_release_0_25/menu.png) |
-| R13.4 | The list of the types of game always shows 'Tutorial', '1 player' and '2 players', of which one is chosen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L877), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.4.1 | The list of the modes always shows 'Beginner' and 'Expert', of which one is chosen. Pressing 'B' or 'E' chooses that mode. Activating an option chooses it. A game is played in the mode that the menu shows | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1237), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.4.2 | The options of a list are above each other, in a font that is readable at small sizes, three times as small as the font of the buttons, so that the three types of game together are as high as one button | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1267), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.4.2.1 | The modes use the same font size as the types of game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1270), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.4.2.2 | The chosen option of a list is shown in bold | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1271), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.4.3 | At startup, the game type is 'Tutorial' and the game mode is 'Beginner' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1305) |
-| R13.4.4 | Pressing 'T', '1' or '2' chooses that type of game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L879), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.4.5 | The right arrow chooses the next type of game, the left arrow the previous one | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L880), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.4.6 | Activating an option of a list chooses it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L882), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.5 | With '1 player' or 'Tutorial', the menu shows the sprite of player 1. With '2 players', it shows the sprites of both players | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L715), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.5.1 | The sprites of the players in the menu are in the center of [the Ardean View](#6-ardean-view), with the title above them and the buttons below them, so that these do not overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L717), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.6 | 'Start' starts a game at level 1: for one player with '1 player', for two players with '2 players'. With 'Tutorial', it starts [the tutorial level](#16-tutorial-level), for one player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1069) |
-| R13.6.1 | Finishing [the tutorial level](#16-tutorial-level) goes back to the main menu, with '1 player' as the chosen type of game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1105) |
-| R13.7 | 'Quit' quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1176) |
-| R13.8 | In the menu, in English, pressing 'S' starts the game, 'O' shows [the 'Options' screen](#options-screen), 'A' shows [the 'About' screen](#about-screen) and 'Q' or Escape quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1151) |
-| R13.9 | The first time the menu is shown, the nsana in the center of the screen says 'Tip: hold [image of the action key] 3 seconds'. The nsana says this in the same way as in-game. After triggering a flashbang, the tip is gone: there is only one tip | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L941), [2](screenshots/2026-12-25_release_0_25/menu.png) |
+| R13.2 | The main menu has 'Start', a list of the types of game ('Tutorial', '1 player' and '2 players'), a list of the modes ('Beginner' and 'Expert'), 'Options', 'About' and 'Quit' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L801), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.3 | In the main menu, the first letter of every button is written in a bold font, to signal to the user that pressing that button means triggering that menu item | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1002), [2](screenshots/2026-12-25_release_0_25/menu.png) |
+| R13.3.1 | The texts of the buttons, and so their keys, change with the language: in every language, the first letter of every button is its key, and no two buttons have the same key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1327), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
+| R13.3.1.1 | In Swedish, the buttons are 'Starta', 'Träning', '1 spelare', '2 spelare', 'Nybörjare', 'Expert', 'Inställningar', 'Om' and 'Avsluta' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1330), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
+| R13.3.2 | To fit on the screen, 'Start', the list of the types of game and the list of the modes are next to each other, with 'Options', 'About' and 'Quit' next to each other below these | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1004), [2](screenshots/2026-12-25_release_0_25/menu.png) |
+| R13.4 | The list of the types of game always shows 'Tutorial', '1 player' and '2 players', of which one is chosen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L878), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.4.1 | The list of the modes always shows 'Beginner' and 'Expert', of which one is chosen. Pressing 'B' or 'E' chooses that mode. Activating an option chooses it. A game is played in the mode that the menu shows | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1238), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.4.2 | The options of a list are above each other, in a font that is readable at small sizes, three times as small as the font of the buttons, so that the three types of game together are as high as one button | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1268), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.4.2.1 | The modes use the same font size as the types of game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1271), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.4.2.2 | The chosen option of a list is shown in bold | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1272), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.4.3 | At startup, the game type is 'Tutorial' and the game mode is 'Beginner' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1306) |
+| R13.4.4 | Pressing 'T', '1' or '2' chooses that type of game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L880), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.4.5 | The right arrow chooses the next type of game, the left arrow the previous one | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L881), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.4.6 | Activating an option of a list chooses it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L883), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.5 | With '1 player' or 'Tutorial', the menu shows the sprite of player 1. With '2 players', it shows the sprites of both players | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L716), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.5.1 | The sprites of the players in the menu are in the center of [the Ardean View](#6-ardean-view), with the title above them and the buttons below them, so that these do not overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L718), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.6 | 'Start' starts a game at level 1: for one player with '1 player', for two players with '2 players'. With 'Tutorial', it starts [the tutorial level](#16-tutorial-level), for one player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1070) |
+| R13.6.1 | Finishing [the tutorial level](#16-tutorial-level) goes back to the main menu, with '1 player' as the chosen type of game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1106) |
+| R13.7 | 'Quit' quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1177) |
+| R13.8 | In the menu, in English, pressing 'S' starts the game, 'O' shows [the 'Options' screen](#options-screen), 'A' shows [the 'About' screen](#about-screen) and 'Q' or Escape quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1152) |
+| R13.9 | The first time the menu is shown, the nsana in the center of the screen says 'Tip: hold [image of the action key] 3 seconds'. The nsana says this in the same way as in-game. After triggering a flashbang, the tip is gone: there is only one tip | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L942), [2](screenshots/2026-12-25_release_0_25/menu.png) |
 
 ### Options screen
 
@@ -651,7 +651,7 @@ The rules for all screens, then the rules for each screen.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.10 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1125), [2](screenshots/2026-12-24_release_0_24/options.png) |
+| R13.10 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1126), [2](screenshots/2026-12-24_release_0_24/options.png) |
 | R13.10.1 | In 'Options', the player can change the language of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/controls.rs#L624), [2](screenshots/2026-12-24_release_0_24/options.png) |
 
 ### About screen
@@ -681,7 +681,7 @@ The screen while playing: the player in the Ardean View.
 | R13.14.1 | The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3212), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R13.14.2 | In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3214), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R13.15 | In the tutorial, the corner of the game screen where the level and the number of lives are displayed is empty: it does not display the level, nor the word 'Tutorial', nor the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2274), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
-| R13.16 | Whenever the game is in [developer mode](#20-developer-mode), this is displayed by showing the text 'Dev mode' at the top-left corner of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L445), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
+| R13.16 | Whenever the game is in [developer mode](#20-developer-mode), this is displayed by showing the text 'Dev mode' at the top-left corner of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L658), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
 
 ### 'Start level' screen
 
@@ -923,16 +923,17 @@ Developer mode is for the developers of the game, to test it.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L268) |
-| R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L377) |
-| R20.3 | F1 shows [the 2D view](#7-the-2d-view): pressing it shows the 2D view, pressing it again hides it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L411) |
+| R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L410) |
+| R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L519) |
+| R20.3 | F1 shows [the 2D view](#7-the-2d-view): pressing it shows the 2D view, pressing it again hides it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L553) |
 | R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3528) |
 | R20.5 | F4 skips to the next level directly, without delay: without [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3950) |
 | R20.6 | F5 gives the player an extra life, an extra flashbang and an extra key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3919) |
-| R20.7 | Developer mode can only be triggered by users that have a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L429) |
-| R20.8 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L468) |
-| R20.9 | F8 makes the player invincible: whenever the player is damaged, it does not die. Pressing F8 again makes the player vulnerable again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L271) |
-| R20.10 | F9 makes the player fly: it moves in the direction of the arrow keys, also up and down, without falling, and through blocks. Pressing F9 again makes the player walk again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L302) |
+| R20.7 | Developer mode can be triggered by users that have a keyboard, or, for now, by holding a player character for 10 seconds in [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L571) |
+| R20.8 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L681) |
+| R20.9 | F8 makes the player invincible: whenever the player is damaged, it does not die. Pressing F8 again makes the player vulnerable again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L413) |
+| R20.10 | F9 makes the player fly: it moves in the direction of the arrow keys, also up and down, without falling, and through blocks. Pressing F9 again makes the player walk again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L444) |
+| R20.11 | After developer mode is triggered by holding, the F keys F1 to F5, F8 and F9 are shown as images of keys at the top left, and pressing one does the same as pressing that key. This is temporary, for tablets | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L638) |
 
 ## 21. Continuous integration
 

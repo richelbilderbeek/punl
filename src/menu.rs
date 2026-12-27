@@ -377,6 +377,7 @@ fn spawn_menu(
                     for player in [1, 2] {
                         row.spawn((
                             MenuPlayer(player),
+                            bevy::ui_widgets::Button,
                             ImageNode::new(
                                 asset_server.load(format!("sprites/player_{player}.svg")),
                             ),

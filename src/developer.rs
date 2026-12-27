@@ -1,5 +1,7 @@
 //! Developer mode, for the developers of the game, to test it.
 //! Developer mode is turned on by typing `iloverichel` anywhere, and cannot be turned off.
+//! For now, on a tablet, holding a player character in the main menu for 10 seconds turns it on too,
+//! and then shows the F keys on the screen.
 //! All F keys are part of developer mode: F1 shows and hides the 2D view.
 
 use crate::svg::outlined_text;
@@ -19,6 +21,17 @@ pub const DEVELOPER_TEXT_SIZE: f32 = 20.0;
 
 /// What to type, anywhere, to turn on developer mode: all letters in lowercase, without spaces
 pub const DEVELOPER_CODE: &str = "iloverichel";
+
+/// How many seconds a player character in the main menu is held to turn on developer mode
+pub const DEVELOPER_HOLD_SECONDS: f32 = 10.0;
+
+/// The F keys that are shown on the screen after holding, in rows that get shorter,
+/// so that these stay clear of the round Ardean View
+pub const HELD_KEYS: [&[KeyCode]; 3] = [
+    &[KeyCode::F1, KeyCode::F2, KeyCode::F3],
+    &[KeyCode::F4, KeyCode::F5],
+    &[KeyCode::F8, KeyCode::F9],
+];
 
 /// The F key to make the player invincible, or vulnerable again
 pub const INVINCIBLE_KEY: KeyCode = KeyCode::F8;
@@ -69,6 +82,23 @@ pub struct DeveloperText;
 #[derive(Component)]
 pub struct PlingSound;
 
+/// How many seconds a player character in the main menu has been held
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
+pub struct HeldSeconds(pub f32);
+
+/// Was developer mode turned on by holding? Then the F keys are shown on the screen.
+/// This is temporary, for tablets
+#[derive(Resource, Debug, Default, Clone, Copy, PartialEq)]
+pub struct TurnedOnByHolding(pub bool);
+
+/// The F keys on the screen
+#[derive(Component)]
+pub struct FunctionKeys;
+
+/// An F key on the screen: pressing it does the same as pressing that key
+#[derive(Component)]
+pub struct FunctionKey(pub KeyCode);
+
 pub struct DeveloperPlugin;
 
 impl Plugin for DeveloperPlugin {
@@ -86,7 +116,14 @@ impl Plugin for DeveloperPlugin {
             .init_resource::<DeveloperInvincible>()
             .init_resource::<DeveloperFlying>()
             .init_resource::<Typed>()
+            .init_resource::<HeldSeconds>()
+            .init_resource::<TurnedOnByHolding>()
             .add_systems(Startup, spawn_developer_text)
+            .add_systems(
+                PreUpdate,
+                press_function_keys.after(bevy::input::InputSystems),
+            )
+            .add_systems(Update, (hold_developer_mode, show_function_keys).chain())
             .add_systems(
                 Update,
                 (
@@ -174,13 +211,118 @@ fn type_developer_code(
         }
         if typed.0 == DEVELOPER_CODE && !developer_mode.0 {
             developer_mode.0 = true;
-            if let Some(asset_server) = &asset_server {
+            pling(&mut commands, asset_server.as_deref());
+        }
+    }
+}
+
+/// The sound of developer mode being turned on
+fn pling(commands: &mut Commands, asset_server: Option<&AssetServer>) {
+    if let Some(asset_server) = asset_server {
+        commands.spawn((
+            PlingSound,
+            AudioPlayer::<AudioSource>::new(asset_server.load("sounds/pling.ogg")),
+            PlaybackSettings::DESPAWN,
+        ));
+    }
+}
+
+/// Holding a player character in the main menu for 10 seconds turns on developer mode
+fn hold_developer_mode(
+    mut commands: Commands,
+    asset_server: Option<Res<AssetServer>>,
+    time: Res<Time>,
+    players: Query<Has<bevy::ui::Pressed>, With<crate::menu::MenuPlayer>>,
+    mut held: ResMut<HeldSeconds>,
+    mut by_holding: ResMut<TurnedOnByHolding>,
+    mut developer_mode: ResMut<DeveloperMode>,
+) {
+    if !players.iter().any(|pressed| pressed) {
+        held.0 = 0.0;
+        return;
+    }
+    held.0 += time.delta_secs();
+    if held.0 >= DEVELOPER_HOLD_SECONDS {
+        by_holding.0 = true;
+        if !developer_mode.0 {
+            developer_mode.0 = true;
+            pling(&mut commands, asset_server.as_deref());
+        }
+    }
+}
+
+/// After holding, the F keys are shown at the top left, below the developer text
+fn show_function_keys(
+    mut commands: Commands,
+    mut images: ResMut<Assets<Image>>,
+    developer_mode: Res<DeveloperMode>,
+    by_holding: Res<TurnedOnByHolding>,
+    shown: Query<Entity, With<FunctionKeys>>,
+) {
+    let wanted = developer_mode.0 && by_holding.0;
+    if !wanted {
+        for entity in &shown {
+            commands.entity(entity).despawn();
+        }
+    } else if shown.is_empty() {
+        let keys = commands
+            .spawn((
+                FunctionKeys,
+                Node {
+                    position_type: PositionType::Absolute,
+                    left: px(4),
+                    top: px(32),
+                    flex_direction: FlexDirection::Column,
+                    row_gap: px(4),
+                    ..default()
+                },
+                GlobalZIndex(i32::MAX),
+            ))
+            .id();
+        for row in HELD_KEYS {
+            let row_entity = commands
+                .spawn((
+                    ChildOf(keys),
+                    Node {
+                        column_gap: px(4),
+                        ..default()
+                    },
+                ))
+                .id();
+            for &key in row {
+                let image = crate::key_text::key_image(key, crate::game::CONTROL_KEY_SIZE);
+                let size = image.size_f32();
                 commands.spawn((
-                    PlingSound,
-                    AudioPlayer::<AudioSource>::new(asset_server.load("sounds/pling.ogg")),
-                    PlaybackSettings::DESPAWN,
+                    ChildOf(row_entity),
+                    FunctionKey(key),
+                    bevy::ui_widgets::Button,
+                    ImageNode::new(images.add(image)),
+                    Node {
+                        width: px(size.x),
+                        height: px(size.y),
+                        ..default()
+                    },
                 ));
             }
+        }
+    }
+}
+
+/// Pressing an F key on the screen does the same as pressing it on a keyboard
+fn press_function_keys(
+    mut keys: ResMut<ButtonInput<KeyCode>>,
+    function_keys: Query<(&FunctionKey, Has<bevy::ui::Pressed>)>,
+    mut held: Local<Vec<KeyCode>>,
+) {
+    for (function_key, pressed) in &function_keys {
+        let key = function_key.0;
+        let was_held = held.contains(&key);
+        if pressed && !was_held {
+            keys.press(key);
+            held.push(key);
+        } else if !pressed && was_held {
+            keys.release(key);
+            held.retain(|&other| other != key);
         }
     }
 }
@@ -426,9 +568,10 @@ mod tests {
         assert_eq!(*app.world().resource::<TwoDView>(), TwoDView(true));
     }
 
-    /// Tests R20.7: Developer mode can only be triggered by users that have a keyboard
+    /// Tests R20.7: Developer mode can be triggered by users that have a keyboard, or, for now,
+    /// by holding a player character for 10 seconds in the main menu
     #[test]
-    fn developer_mode_needs_a_keyboard() {
+    fn developer_mode_needs_a_keyboard_or_a_long_hold() {
         // The keys that can be pressed on the screen are the control keys, of which none is a letter
         let bindings = crate::controls::KeyBindings::default();
         for action in crate::controls::Action::ALL {
@@ -440,6 +583,76 @@ mod tests {
                 .chars()
                 .all(|letter| letter.is_ascii_lowercase())
         );
+        // Or holding a player character for 10 seconds
+        let mut app = test_app_without_developer_mode();
+        hold_player(&mut app, 9.0);
+        assert!(!developer_mode(&app));
+        // Letting go starts again
+        hold_player(&mut app, 9.0);
+        assert!(!developer_mode(&app));
+        hold_player(&mut app, 10.0);
+        assert!(developer_mode(&app));
+    }
+
+    /// Hold the first player character of the main menu for some seconds, then let go
+    fn hold_player(app: &mut App, seconds: f32) {
+        // A frame is never longer than a quarter of a second
+        let frame = std::time::Duration::from_millis(250);
+        app.insert_resource(bevy::time::TimeUpdateStrategy::ManualDuration(frame));
+        let player = app
+            .world_mut()
+            .query_filtered::<Entity, With<crate::menu::MenuPlayer>>()
+            .iter(app.world())
+            .next()
+            .unwrap();
+        app.world_mut().entity_mut(player).insert(bevy::ui::Pressed);
+        for _ in 0..(seconds * 4.0) as usize {
+            app.update();
+        }
+        app.world_mut()
+            .entity_mut(player)
+            .remove::<bevy::ui::Pressed>();
+        app.update();
+    }
+
+    /// Press and let go of the first of the buttons of a kind that is wanted
+    fn tap<C: Component>(app: &mut App, wanted: impl Fn(&C) -> bool) {
+        let mut query = app.world_mut().query::<(Entity, &C)>();
+        let entity = query
+            .iter(app.world())
+            .find(|(_, button)| wanted(button))
+            .unwrap()
+            .0;
+        app.world_mut().entity_mut(entity).insert(bevy::ui::Pressed);
+        app.update();
+        // In the game, this is done at the start of every frame
+        app.world_mut()
+            .resource_mut::<ButtonInput<KeyCode>>()
+            .clear();
+        app.world_mut()
+            .entity_mut(entity)
+            .remove::<bevy::ui::Pressed>();
+        app.update();
+    }
+
+    /// Tests R20.11: After developer mode is triggered by holding, the F keys F1 to F5, F8 and F9
+    /// are shown as images of keys at the top left, and pressing one does the same as pressing that key.
+    /// This is temporary, for tablets
+    #[test]
+    fn after_holding_the_f_keys_are_on_the_screen() {
+        let mut app = test_app_without_developer_mode();
+        type_text(&mut app, "iloverichel");
+        assert_eq!(count::<FunctionKey>(&mut app), 0);
+        // Typing may have left the main menu
+        go_to(&mut app, AppState::Menu);
+        hold_player(&mut app, DEVELOPER_HOLD_SECONDS);
+        assert_eq!(count::<FunctionKey>(&mut app), 7);
+        tap::<FunctionKey>(&mut app, |key| key.0 == KeyCode::F1);
+        assert_eq!(*app.world().resource::<TwoDView>(), TwoDView(true));
+        // Without developer mode, as in Expert mode, they are gone
+        app.insert_resource(DeveloperMode(false));
+        app.update();
+        assert_eq!(count::<FunctionKey>(&mut app), 0);
     }
 
     /// Tests R13.16: Whenever the game is in developer mode, this is displayed by showing the text
