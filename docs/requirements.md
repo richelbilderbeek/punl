@@ -277,7 +277,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | R10.19 | A player that enters a house walks down its stairs to its lowest floor, and is inside the house, which is big enough for it. The extra life or the story only appear once the player is inside | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L947) |
 | R10.20 | A house has one straight flight of stairs, from its door down to the left, with 2 blocks of headroom, into the top floor of the house, which lies to the left of its door | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L982) |
 | R10.21 | Both halves of a door are open while a player is on its way into its house, in it, or on its way out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1016) |
-| R10.22 | In [the 2D view](#7-the-2d-view), the sun does not shine below the level, where a deep house can be | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L790) |
+| R10.22 | In [the 2D view](#7-the-2d-view), the sun does not shine below the level, where a deep house can be | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L972) |
 | R10.23 | The floors of a house are joined by swing stairs, that a player walks down, floor by floor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1041) |
 | R10.24 | The stairs inside a house swing: they are down while a player walks into or out of the house, else they are swung up against the ceiling | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1071) |
 | R10.25 | In a house, furniture is folded into the floor and other things hang on the side walls, so that nothing on a floor blocks the way | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1099) |
@@ -1137,23 +1137,30 @@ and is in its own shadow deeper inside, away from the sun.
 
 [![A block casts a shadow on part of a sprite](images/lighting/sprite_in_shadow.svg)](images/lighting/sprite_in_shadow.svg)
 
+The pillars of a shrine block the light, and the opening between them lets it through.
+With the sun above it, the light falls through the opening at the top, between the dashed lines:
+the bottom of the opening is lit, and below the lips of the pillars it is in shadow.
+
+[![The lighting of the shrine](images/lighting/shrine_lighting.svg)](images/lighting/shrine_lighting.svg)
+
 The pictures are made by the script [`scripts/create_lighting_images.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_lighting_images.py).
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R27.1 | The sun shines on the 2D world of the game, and things cast shadows | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L478) |
+| R27.1 | The sun shines on the 2D world of the game, and things cast shadows | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L582) |
 | R27.2 | The angle of the sun follows the time of day of the journey (see R17.7): low in the east in the morning, in level 1, high above Dahl Radam, in level 5, and low in the west in the evening, in level 9. The 'Opening sequence' is in the afternoon | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L735) |
 | R27.3 | The sun is always a bit higher than the angle of the slopes of the levels, so that the far side of a slope is not in shadow as a whole | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L761) |
-| R27.4 | There is a minimum brightness, as if light is scattered by the sky, so that what is in shadow stays visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L498) |
-| R27.5 | In [the Ardean View](#6-ardean-view), what is in shadow is shown less bright | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L524) |
-| R27.6 | In [the 2D view](#7-the-2d-view), the shadows are shown, when in [developer mode](#20-developer-mode) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L544) |
-| R27.7 | Both the blocks and the moving creatures (the players, the enemies and the mobs) cast shadows, in [the Ardean View](#6-ardean-view) and in [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L591) |
-| R27.8 | With the light effects, a frame still takes less than the maximum time of a frame, 16.7 milliseconds (see R23.6.4) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L761) |
-| R27.9 | In [the 2D view](#7-the-2d-view), what is in shadow darkens all sprites, not only the background, as in [the Ardean View](#6-ardean-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L620), [2](screenshots/2026-12-26_light/sprites_in_shadow.png) |
-| R27.10 | Something is in the light of the sun when nothing is between it and the sun, else it is in shadow. The surface of the ground is lit as a whole: what is on top of a block is in the light or in shadow as the point just above it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L677) |
-| R27.11 | The ground is bright in the light and dark in the shadow, never dashed: on flat ground, a shadow is one dark part, and the ground at both sides of it is bright | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L680), [2](screenshots/2026-12-26_light/ground_lit_as_a_whole.png) |
-| R27.12 | A sprite is lit on its sides toward the sun, such as its roof when the sun is high, and is in its own shadow deeper inside, away from the sun, in [the Ardean View](#6-ardean-view) and in [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L701) |
-| R27.13 | In [the 2D view](#7-the-2d-view), the edges of the shadows are straight lines, not blocky | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L737) |
+| R27.4 | There is a minimum brightness, as if light is scattered by the sky, so that what is in shadow stays visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L602) |
+| R27.5 | In [the Ardean View](#6-ardean-view), what is in shadow is shown less bright | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L628) |
+| R27.6 | In [the 2D view](#7-the-2d-view), the shadows are shown, when in [developer mode](#20-developer-mode) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L648) |
+| R27.7 | Both the blocks and the moving creatures (the players, the enemies and the mobs) cast shadows, in [the Ardean View](#6-ardean-view) and in [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L695) |
+| R27.8 | With the light effects, a frame still takes less than the maximum time of a frame, 16.7 milliseconds (see R23.6.4) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L943) |
+| R27.9 | In [the 2D view](#7-the-2d-view), what is in shadow darkens all sprites, not only the background, as in [the Ardean View](#6-ardean-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L724), [2](screenshots/2026-12-26_light/sprites_in_shadow.png) |
+| R27.10 | Something is in the light of the sun when nothing is between it and the sun, else it is in shadow. The surface of the ground is lit as a whole: what is on top of a block is in the light or in shadow as the point just above it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L781) |
+| R27.11 | The ground is bright in the light and dark in the shadow, never dashed: on flat ground, a shadow is one dark part, and the ground at both sides of it is bright | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L784), [2](screenshots/2026-12-26_light/ground_lit_as_a_whole.png) |
+| R27.12 | A sprite is lit on its sides toward the sun, such as its roof when the sun is high, and is in its own shadow deeper inside, away from the sun, in [the Ardean View](#6-ardean-view) and in [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L805) |
+| R27.13 | In [the 2D view](#7-the-2d-view), the edges of the shadows are straight lines, not blocky | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L919) |
+| R27.14 | The pillars of the shrine of Dahl Radam block the sunlight, and the opening between them lets it through: with the sun above it, the bottom of the opening is in the light, while the inside of the pillars, below their lips, is in shadow. This is drawn in the image of [the lighting of the shrine](images/lighting/shrine_lighting.svg) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L841) |
 
 ## 28. Colour-blind support
 

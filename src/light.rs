@@ -16,6 +16,10 @@
 //! on its side away from the sun:
 //!
 //! ![A block casts a shadow on part of a sprite](https://richelbilderbeek.github.io/punl/images/lighting/sprite_in_shadow.svg)
+//!
+//! The pillars of a shrine block the light, and the opening between them lets it through:
+//!
+//! ![The lighting of the shrine](https://richelbilderbeek.github.io/punl/images/lighting/shrine_lighting.svg)
 
 use crate::app_state::AppState;
 use crate::ardean_view::{SIGHT_DISTANCE, SUN_COLOR, box_hit, tile_hit};
@@ -273,6 +277,78 @@ pub fn shadow_rows(
     center: Vec2,
     sun_angle: f32,
 ) -> Vec<ShadowRow> {
+    shadow_rows_with_pillars(level, casters, &[], center, sun_angle)
+}
+
+/// The number of slices in which the pillars of a shrine are cut, from top to bottom
+const SHRINE_SLICES: usize = 16;
+
+/// How far the inner edge of the pillars of a shrine is from its center, per slice, as a
+/// fraction of its width: the opening between the pillars is as wide as that, at most,
+/// so that the pillars block the light as they are drawn
+fn shrine_inner_edges() -> &'static [f32] {
+    static EDGES: std::sync::OnceLock<Vec<f32>> = std::sync::OnceLock::new();
+    EDGES.get_or_init(|| {
+        let segments = crate::outline::outline_segments(crate::mobs::MobKind::Shrine.svg());
+        // The left side of the opening, at a height, as its distance from the center
+        let edge_at = |y: f32| {
+            segments
+                .iter()
+                .filter(|segment| (segment.start.y - y) * (segment.end.y - y) <= 0.0)
+                .filter(|segment| (segment.start.y - segment.end.y).abs() > f32::EPSILON)
+                .map(|segment| {
+                    let fraction = (y - segment.start.y) / (segment.end.y - segment.start.y);
+                    segment.start.x + fraction * (segment.end.x - segment.start.x)
+                })
+                .filter(|&x| x < 0.0 && x > -0.45)
+                .fold(f32::MIN, f32::max)
+        };
+        // The outline is drawn between these heights: above it, the edge of the lip is used
+        let highest = 0.47;
+        (0..SHRINE_SLICES)
+            .map(|slice| {
+                let top = 0.5 - slice as f32 / SHRINE_SLICES as f32;
+                let bottom = top - 1.0 / SHRINE_SLICES as f32;
+                // The most inward edge in the slice, as the pillars block light from there
+                [top, f32::midpoint(top, bottom), bottom]
+                    .into_iter()
+                    .map(|y| -edge_at(y.clamp(-highest, highest)))
+                    .fold(f32::MAX, f32::min)
+            })
+            .collect()
+    })
+}
+
+/// The pillars of a shrine, that block the sunlight, as boxes: the opening between them
+/// lets the light through. The shrine is given by its center and its size
+#[must_use]
+pub fn shrine_pillars(center: Vec2, size: Vec2) -> Vec<Caster> {
+    let slice_height = size.y / SHRINE_SLICES as f32;
+    shrine_inner_edges()
+        .iter()
+        .enumerate()
+        .flat_map(|(slice, &edge)| {
+            // A bit taller, so that the slices overlap and the pillar does not shade itself
+            let half_size = Vec2::new((0.5 - edge) * size.x / 2.0, slice_height / 2.0 + 0.01);
+            let y = center.y + size.y / 2.0 - (slice as f32 + 0.5) * slice_height;
+            let from_center = (0.5 + edge) * size.x / 2.0;
+            [-from_center, from_center]
+                .into_iter()
+                .map(move |x| (Vec2::new(center.x + x, y), half_size))
+        })
+        .collect()
+}
+
+/// The shadows of the 2D view, as `shadow_rows`, with the pillars of shrines that block the
+/// sunlight as they are drawn. The sides of the pillars are in the light
+#[must_use]
+pub fn shadow_rows_with_pillars(
+    level: &Level,
+    casters: &[Caster],
+    pillars: &[Caster],
+    center: Vec2,
+    sun_angle: f32,
+) -> Vec<ShadowRow> {
     let direction = sun_direction(sun_angle);
     let reach = SHADOW_REACH * TILE_SIZE;
     // Blocks further away, toward the sun, can cast a shadow into what is shown too
@@ -284,6 +360,19 @@ pub fn shadow_rows(
     let overlaps = |a: (Vec2, Vec2), b: (Vec2, Vec2)| a.0.cmplt(b.1).all() && b.0.cmplt(a.1).all();
     let shadow_casters: Vec<ShadowCaster> = surface_blocks(level, center, reach, toward_the_sun)
         .into_iter()
+        .chain(pillars.iter().map(|&(center, half_size)| {
+            let own = (center - half_size, center + half_size);
+            ShadowCaster {
+                center,
+                half_size,
+                is_sprite: false,
+                not_on: pillars
+                    .iter()
+                    .map(|&(center, half_size)| (center - half_size, center + half_size))
+                    .filter(|&other| overlaps(own, other))
+                    .collect(),
+            }
+        }))
         .chain(
             casters
                 .iter()
@@ -409,7 +498,7 @@ fn update_sunlight(
     level: Option<Res<CurrentLevel>>,
     level_number: Option<Res<LevelNumber>>,
     players: Query<&Body, With<Player>>,
-    creatures: Query<&Body, Without<Player>>,
+    creatures: Query<(&Body, Option<&crate::mobs::Mob>), Without<Player>>,
     shows_insides: Option<Res<ShowsInsides>>,
     developer_mode: Option<Res<crate::developer::DeveloperMode>>,
     mut sunlights: Query<(&mut Transform, &mut Visibility), With<Sunlight>>,
@@ -422,10 +511,24 @@ fn update_sunlight(
     // Only drawn when the 2D view is shown
     let shown = shows_insides.is_some_and(|shows| shows.0);
     let sun = crate::ardean_view::sun_angle(level_number.map_or(1, |number| number.0), false);
+    let is_shrine = |mob: Option<&crate::mobs::Mob>| {
+        mob.is_some_and(|mob| mob.0 == crate::mobs::MobKind::Shrine)
+    };
+    // A shrine blocks the light with its pillars only
     let casters: Vec<Caster> = players
         .iter()
-        .chain(creatures.iter())
         .map(|body| (body.position, body.size / 2.0))
+        .chain(
+            creatures
+                .iter()
+                .filter(|&(_, mob)| !is_shrine(mob))
+                .map(|(body, _)| (body.position, body.size / 2.0)),
+        )
+        .collect();
+    let pillars: Vec<Caster> = creatures
+        .iter()
+        .filter(|&(_, mob)| is_shrine(mob))
+        .flat_map(|(body, _)| shrine_pillars(body.position, body.size))
         .collect();
     let visible = if shown {
         Visibility::Inherited
@@ -450,7 +553,7 @@ fn update_sunlight(
     if !shadows_shown {
         return;
     }
-    let rows = shadow_rows(&level.0, &casters, main.position, sun);
+    let rows = shadow_rows_with_pillars(&level.0, &casters, &pillars, main.position, sun);
     for (mesh, _) in &overlays {
         meshes.insert(&mesh.0, rows_mesh(&rows)).unwrap();
     }
@@ -460,6 +563,7 @@ fn update_sunlight(
 mod tests {
     use super::*;
     use crate::ardean_view::{NOTHING_COLOR, sun_angle, view_colors, view_colors_in_light};
+    use std::fmt::Write;
 
     /// A level of 40x40 empty tiles, with a floor at its bottom row
     fn level_with_a_floor() -> Level {
@@ -732,6 +836,84 @@ mod tests {
             assert!(is_in_shadow(&level, &[temple], bottom, noon));
             assert!(is_in_2d_shadow(&rows, bottom));
         }
+    }
+
+    /// Tests R27.14: The pillars of a shrine block the sunlight, and the opening between them
+    /// lets it through: with the sun above it, the bottom of the opening is lit, and the inside
+    /// of the pillars, below their lips, is in shadow. The lighting is drawn in an image
+    #[test]
+    fn the_opening_of_a_shrine_lets_the_light_through() {
+        let level = level_with_a_floor();
+        let size = Vec2::splat(3.0 * TILE_SIZE);
+        let shrine = Vec2::new(20.5 * TILE_SIZE, TILE_SIZE + size.y / 2.0);
+        let noon = sun_angle(5, false);
+        let pillars = shrine_pillars(shrine, size);
+        let rows = shadow_rows_with_pillars(&level, &[], &pillars, shrine, noon);
+        // A point of the sprite, in pixels from its left top, as in the SVG
+        let at = |x: f32, y: f32| shrine + Vec2::new(x - 24.0, 24.0 - y);
+        // The bottom of the opening is lit, between the lips
+        for x in [20.0, 24.0, 28.0] {
+            assert!(!is_in_2d_shadow(&rows, at(x, 42.0)), "{x}");
+        }
+        // The opening is lit below the opening at the top
+        assert!(!is_in_2d_shadow(&rows, at(24.0, 10.0)));
+        // The inside of the pillars, below their lips, is in shadow
+        for (x, y) in [(10.0, 20.0), (38.0, 20.0), (8.0, 14.0), (40.0, 14.0)] {
+            assert!(is_in_2d_shadow(&rows, at(x, y)), "{x} {y}");
+        }
+        // The top of the pillars is in the light
+        for x in [3.0, 8.0, 40.0, 45.0] {
+            assert!(!is_in_2d_shadow(&rows, at(x, 0.5)), "{x}");
+        }
+        // Without the opening, the whole shrine would shade it
+        let solid = shadow_rows(&level, &[(shrine, size / 2.0)], shrine, noon);
+        assert!(is_in_2d_shadow(&solid, at(24.0, 42.0)));
+        // The image
+        let mut svg = String::new();
+        let scale = 6.0;
+        let (width, height) = (size.x * scale, size.y * scale);
+        let _ = writeln!(
+            svg,
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{width}\" height=\"{height}\" viewBox=\"0 0 {width} {height}\">"
+        );
+        let _ = writeln!(
+            svg,
+            "<rect width=\"{width}\" height=\"{height}\" fill=\"#ffffff\"/>"
+        );
+        for row in &rows {
+            let (x1, x2) = (
+                (row.from - (shrine.x - size.x / 2.0)).max(0.0) * scale,
+                (row.to - (shrine.x - size.x / 2.0)).min(size.x) * scale,
+            );
+            let y = (shrine.y + size.y / 2.0 - row.y - SHADOW_ROW / 2.0) * scale;
+            if x2 > x1 && y >= 0.0 && y < height {
+                let _ = writeln!(
+                    svg,
+                    "<rect x=\"{x1:.1}\" y=\"{y:.1}\" width=\"{:.1}\" height=\"{:.1}\" fill=\"#737373\"/>",
+                    x2 - x1,
+                    SHADOW_ROW * scale
+                );
+            }
+        }
+        for segment in crate::outline::outline_segments(crate::mobs::MobKind::Shrine.svg()) {
+            let to = |point: Vec2| ((point.x + 0.5) * width, (0.5 - point.y) * height);
+            let (start, end) = (to(segment.start), to(segment.end));
+            let _ = writeln!(
+                svg,
+                "<line x1=\"{:.1}\" y1=\"{:.1}\" x2=\"{:.1}\" y2=\"{:.1}\" stroke=\"#000000\" stroke-width=\"3\"/>",
+                start.0, start.1, end.0, end.1
+            );
+        }
+        // The rays of the sun, that fall through the opening at the top
+        for x in [13.0, 35.0] {
+            let _ = writeln!(
+                svg,
+                "<line x1=\"{0}\" y1=\"0\" x2=\"{0}\" y2=\"{height}\" stroke=\"#e6b800\" stroke-width=\"3\" stroke-dasharray=\"12 8\"/>",
+                x * scale
+            );
+        }
+        svg.push_str("</svg>");
+        std::fs::write("docs/images/lighting/shrine_lighting.svg", svg).unwrap();
     }
 
     /// Tests R27.13: In the 2D view, the edges of the shadows are straight lines, not blocky
