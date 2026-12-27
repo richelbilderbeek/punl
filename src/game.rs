@@ -437,6 +437,7 @@ fn press_gamepad_keys(
     bindings: Res<KeyBindings>,
     gamepads: Query<&bevy::input::gamepad::Gamepad>,
     mut held: Local<Vec<Action>>,
+    mut shared: Local<Vec<Action>>,
     mut start_held: Local<bool>,
 ) {
     let actions: Vec<Action> = gamepads.iter().flat_map(gamepad_actions).collect();
@@ -445,10 +446,22 @@ fn press_gamepad_keys(
         let pressed = actions.contains(&action);
         let was_held = held.contains(&action);
         if pressed && !was_held {
-            keys.press(key);
+            // If the keyboard already holds this key, the keyboard stays in charge of releasing it
+            if keys.pressed(key) {
+                shared.push(action);
+            } else {
+                keys.press(key);
+            }
             held.push(action);
+        } else if pressed && !keys.pressed(key) {
+            // The keyboard released the key, while the gamepad still holds it
+            keys.press(key);
+            shared.retain(|other| *other != action);
         } else if !pressed && was_held {
-            keys.release(key);
+            if !shared.contains(&action) {
+                keys.release(key);
+            }
+            shared.retain(|other| *other != action);
             held.retain(|other| *other != action);
         }
     }
@@ -2955,6 +2968,59 @@ mod tests {
         press(&mut app, bevy::input::gamepad::GamepadButton::Start, false);
         app.update();
         assert!(!escape(&app));
+    }
+
+    /// Tests R5.10: If a user presses Right on both the keyboard and the D-pad, the player moves
+    /// to the right. When 1 of these is released, the player must keep moving to right
+    #[test]
+    fn right_on_keyboard_and_dpad_keeps_moving_when_one_is_released() {
+        use bevy::input::gamepad::GamepadButton;
+        let x = |app: &mut App| player_body(app).position.x;
+        for release_keyboard_first in [true, false] {
+            let mut app = play(&tests_support::flat_level());
+            let gamepad = app
+                .world_mut()
+                .spawn(bevy::input::gamepad::Gamepad::default())
+                .id();
+            let dpad = |app: &mut App, down: bool| {
+                let mut entity = app.world_mut().entity_mut(gamepad);
+                let mut pad = entity.get_mut::<bevy::input::gamepad::Gamepad>().unwrap();
+                if down {
+                    pad.digital_mut().press(GamepadButton::DPadRight);
+                } else {
+                    pad.digital_mut().release(GamepadButton::DPadRight);
+                }
+            };
+            hold(&mut app, KeyCode::ArrowRight);
+            dpad(&mut app, true);
+            for _ in 0..5 {
+                app.update();
+            }
+            if release_keyboard_first {
+                release(&mut app, KeyCode::ArrowRight);
+            } else {
+                dpad(&mut app, false);
+            }
+            app.update();
+            let before = x(&mut app);
+            for _ in 0..20 {
+                app.update();
+            }
+            assert!(x(&mut app) > before + 0.5);
+            // Releasing the other one stops the player
+            if release_keyboard_first {
+                dpad(&mut app, false);
+            } else {
+                release(&mut app, KeyCode::ArrowRight);
+            }
+            app.update();
+            app.update();
+            let stopped = x(&mut app);
+            for _ in 0..5 {
+                app.update();
+            }
+            assert!((x(&mut app) - stopped).abs() < 0.5);
+        }
     }
 
     /// Tests R15.15: Progress cannot be saved. Instead, the levels together ensure that the game
