@@ -290,6 +290,21 @@ pub struct InHouse {
     row: usize,
 }
 
+#[cfg(test)]
+impl InHouse {
+    /// A player in a house, for the tests of other modules
+    pub(crate) fn for_tests() -> InHouse {
+        InHouse {
+            path: Vec::new(),
+            next: 0,
+            stay: Timer::from_seconds(1.0, TimerMode::Once),
+            leaving: false,
+            door: 0,
+            row: 0,
+        }
+    }
+}
+
 /// What the character says about keys and houses
 #[derive(Component)]
 pub struct HouseTalk(pub Timer);
