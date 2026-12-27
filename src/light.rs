@@ -541,7 +541,7 @@ mod tests {
         assert_ne!(shaded[below], NOTHING_COLOR);
     }
 
-    /// Tests R27.6: In the 2D view, the shadows are shown, when in developer mode
+    /// Tests R27.6: In the 2D view, the shadows are shown, when in [developer mode](#20-developer-mode)
     #[test]
     fn the_2d_view_shows_the_shadows() {
         use crate::test_utils::*;

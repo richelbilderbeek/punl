@@ -6,6 +6,8 @@ building on his earlier work that Martin Gardner wrote about in the essay
 'The Wonders of a Planiverse'.
 This page summarizes, in our own words, what is known about Arde:
 its geography, its weather, its life and the customs of its inhabitants.
+Whenever the book and the game disagree, the book is true,
+although the game takes some liberty from the book to make the game more fun to play.
 
 ## A world in two dimensions
 
