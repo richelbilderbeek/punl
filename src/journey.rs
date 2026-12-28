@@ -274,10 +274,17 @@ mod tests {
         );
     }
 
-    /// Tests R17.2: The player character is eager to tell about the features of its planet
+    /// Tests R17.2: The player character is eager to tell about the features of its planet.
+    /// The features that are described, as well as their exact texts can be found at the
+    /// requirement section 'Geological events encountered in the journey'
     #[test]
     fn the_main_character_tells_about_arde() {
         assert!(JOURNEY_TALKS.len() >= 3);
+        assert!(
+            std::fs::read_to_string("docs/requirements.md")
+                .unwrap()
+                .contains("### Geological events encountered in the journey")
+        );
     }
 
     /// Tests R17.3: At the start of level 1, the character says 'Punl it is'

@@ -888,11 +888,11 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R17.1 | The game is a journey from Punizla to Vanizla on the planet Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L265) |
-| R17.2 | The player character is eager to tell about the features of its planet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L277) |
-| R17.3 | At the start of level 1, the character says 'Punl it is' until the player presses the right arrow key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L283), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R17.4 | When the character passes the remains of the dam at the Punizla side of Dahl Radam, it says: 'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L296), [2](screenshots/2026-12-23_release_0_22/dam.png) |
-| R17.5 | When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says: 'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L318), [2](screenshots/2026-12-23_release_0_22/counter_dam.png) |
-| R17.6 | During the journey, the character also tells about Arde, as in Table 2. A text at the start of a level is said until the player presses the right arrow key. A text at a place is said while the character passes that place | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L336), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R17.2 | The player character is eager to tell about the features of its planet. The features that are described, as well as their exact texts can be found at the requirement section 'Geological events encountered in the journey' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L277) |
+| R17.3 | At the start of level 1, the character says 'Punl it is' until the player presses the right arrow key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L290), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R17.4 | When the character passes the remains of the dam at the Punizla side of Dahl Radam, it says: 'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L303), [2](screenshots/2026-12-23_release_0_22/dam.png) |
+| R17.5 | When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says: 'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L325), [2](screenshots/2026-12-23_release_0_22/counter_dam.png) |
+| R17.6 | During the journey, the character also tells about Arde, as in Table 2. A text at the start of a level is said until the player presses the right arrow key. A text at a place is said while the character passes that place | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L343), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
 | R17.7 | The journey takes one day: the player starts early in the morning, in level 1, and reaches the other side of the continent in the evening, in level 9 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L89) |
 | R17.7.1 | In level 1, in the early morning, the easterly of the night dies away: a mild wind blows from the east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L101), [2](https://github.com/richelbilderbeek/punl/issues/130) |
 | R17.7.2 | In levels 2 to 4, in the morning, there is no wind | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L112), [2](https://github.com/richelbilderbeek/punl/issues/130) |
@@ -914,8 +914,11 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R17.7.18 | The raindrops slant toward where the wind blows: toward the right in a westerly, toward the left in an easterly | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L350) |
 | R17.7.19 | The nsana on balloons travel toward where the wind blows: to the right in a westerly, to the left in an easterly | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/balloon_nsana.rs#L219) |
 | R17.8 | There is a shrine in the center of Dahl Radam, which is level 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L490), [2](screenshots/2026-12-25_release_0_28/shrine.png) |
-| R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L399) |
+| R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L406) |
 | R17.8.2 | The shrine looks as drawn in the book: two pillars of bricks, with between them an opening that is wide at the top and narrow at the bottom, like a vase, open at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L510), [2](screenshots/2026-12-27_shrine/shrine.png) |
+| R17.9 | The player character is eager to tell about his fellow nsana. The nsana that are described, as well as their exact texts can be found at the requirement section 'Nsana encountered in the journey', from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+
+### Geological events encountered in the journey
 
 Table 2: what the character tells about Arde during the journey
 
@@ -928,6 +931,25 @@ Table 2: what the character tells about Arde during the journey
 | 5 | Passing the shrine | 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' |
 | 7 | Passing the Jirri Basla | 'More Jirri Basla: Vanizla must be near' |
 | 9 | Near the end | 'There is Vanizla! Our journey is almost over' |
+
+### Nsana encountered in the journey
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R17.9.1 | Yendred: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.2 | Yendred's father: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.3 | Tssil: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.4 | Drabk: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.5 | Tba Kryd: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.6 | Ladrd: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.7 | Tba Shrin: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.8 | Tba Hlyak: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.9 | The Rdidn brothers: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.10 | Na: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.11 | Trab: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.12 | Dar Jisbo: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.13 | Fls Bwit: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.9.14 | Ajemsana: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
 
 ## 18. Audio
 
