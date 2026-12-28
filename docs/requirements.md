@@ -613,6 +613,31 @@ Table 1: which enemies are introduced at which level
 
 The rules for all screens, then the rules for each screen.
 
+The screens and how they are connected:
+
+```mermaid
+flowchart TD
+    Opening["Opening sequence"] -->|"15 seconds or Escape"| Menu["Main menu"]
+    Menu -->|"Options"| Options["Options screen"]
+    Options -->|"return"| Menu
+    Menu -->|"About"| About["About screen"]
+    About -->|"return"| Menu
+    Menu -->|"Quit"| Quit(["Quit"])
+    Menu -->|"Start with Tutorial"| TutorialStart["Tutorial start screen"]
+    Menu -->|"Start with 1 or 2 players"| LevelStart["Start level screen"]
+    TutorialStart --> Playing["Game screen"]
+    LevelStart -->|"2 seconds"| Playing
+    Playing -->|"player dies"| Dying["Dying"]
+    Dying -->|"player has lives left"| LevelStart
+    Dying -->|"player has no lives left"| GameOver["Game Over screen"]
+    GameOver -->|"other player has lives left"| LevelStart
+    GameOver -->|"no player has lives left"| Menu
+    Playing -->|"touches finish block"| Cleared["Level cleared"]
+    Cleared -->|"next level"| LevelStart
+    Cleared -->|"last level"| Won["Game Won screen"]
+    Cleared -->|"tutorial level"| Menu
+```
+
 ### Menu screens
 
 | ID | Requirement | Status | Proof |
