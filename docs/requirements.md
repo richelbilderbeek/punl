@@ -32,7 +32,7 @@ The requirements of these requirements.
 | R2.2 | It is a game inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2238) |
 | R2.3 | The website properly attributes the book as its source of inspiration | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L647) |
 | R2.4 | The game is a true 2D platform game, which means that there is no hidden third dimension that keeps, for example, floating blocks in place, nor is there a background possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1038) |
-| R2.5 | The game is a 1-player game, in which the player controls the Ardean called Yendred | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L857) |
+| R2.5 | The game is a 1-player game, in which the player controls the Ardean called Yendred | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L864) |
 | R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L591) |
 | R2.7 | The game can be played online, on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L656) |
 | R2.7.1 | In the online game, every level can be played: the levels of the journey, [the tutorial level](#16-tutorial-level) and the levels of the menu screens. As a web browser has no files, these levels are part of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1803) |
@@ -77,7 +77,7 @@ General requirements for the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L311) |
-| R4.2 | The game has three game modes: 'Tutorial', 'Beginner' and 'Expert' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1124) |
+| R4.2 | The game has three game modes: 'Tutorial', 'Beginner' and 'Expert' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1131) |
 | R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3889) |
 | R4.4 | The game supports multiple languages: English, which is the default, and Swedish | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L175) |
 | R4.4.1 | The texts of the game are kept in [Fluent](https://projectfluent.org/) files, `assets/locales/<language>/<name>.ftl`: one folder per language, with the same files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L194) |
@@ -660,20 +660,20 @@ flowchart TD
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R13.2 | The main menu has 'Start', a list of game modes ('Tutorial', 'Beginner' and 'Expert'), 'Options', 'About' and 'Quit' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L699) |
-| R13.3 | In the main menu, the first letter of every button is written in a bold font, to signal to the user that pressing that button means triggering that menu item | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L787), [2](screenshots/2026-12-25_release_0_25/menu.png) |
-| R13.3.1 | The texts of the buttons, and so their keys, change with the language: in every language, the first letter of every button is its key, and no two buttons have the same key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1134), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
-| R13.3.1.1 | In Swedish, the buttons are 'Starta', 'Träning', 'Nybörjare', 'Expert', 'Inställningar', 'Om' and 'Avsluta' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1137) |
-| R13.3.2 | To fit on the screen, 'Start' and the list of the game modes are next to each other, with 'Options', 'About' and 'Quit' next to each other below these | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L789) |
-| R13.4 | The list of the modes always shows 'Tutorial', 'Beginner' and 'Expert', of which one is chosen. Pressing 'T', 'B' or 'E' chooses that mode. Activating an option chooses it. A game is played in the mode that the menu shows | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1043) |
-| R13.4.1 | The options of a list are above each other, in a font that is readable at small sizes, three times as small as the font of the buttons, so that the three modes together are as high as one button | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1078) |
-| R13.4.1.1 | The chosen option of a list is shown in bold | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1081), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.4.2 | At startup, the game mode is 'Tutorial' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1114) |
-| R13.4.3 | The right arrow chooses the next game mode, the left arrow the previous one | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L762) |
+| R13.3 | In the main menu, the first letter of every button is written in a bold font, to signal to the user that pressing that button means triggering that menu item | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L794), [2](screenshots/2026-12-25_release_0_25/menu.png) |
+| R13.3.1 | The texts of the buttons, and so their keys, change with the language: in every language, the first letter of every button is its key, and no two buttons have the same key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1141), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
+| R13.3.1.1 | In Swedish, the buttons are 'Starta', 'Träning', 'Nybörjare', 'Expert', 'Inställningar', 'Om' and 'Avsluta' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1144) |
+| R13.3.2 | To fit on the screen, 'Start' and the list of the game modes are next to each other, with 'Options', 'About' and 'Quit' next to each other below these | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L796) |
+| R13.4 | The list of the modes always shows 'Tutorial', 'Beginner' and 'Expert', of which one is chosen. Pressing 'T', 'B' or 'E' chooses that mode. Activating an option chooses it. A game is played in the mode that the menu shows | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1050) |
+| R13.4.1 | The options of a list are above each other, in a font that is readable at small sizes, three times as small as the font of the buttons, so that the three modes together are as high as one button | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1085) |
+| R13.4.1.1 | The chosen option of a list is shown in bold | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1088), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.4.2 | At startup, the game mode is 'Tutorial' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1121) |
+| R13.4.3 | The right arrow chooses the next game mode, the left arrow the previous one | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L769) |
 | R13.5 | The sprite of the player in the menu is in the center of [the Ardean View](https://richelbilderbeek.github.io/punl/requirements/#6-ardean-view), with the title above him and the buttons below him, so that these do not overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L623) |
-| R13.6 | 'Start' starts a game at the correct level. For the 'Tutorial' game mode, [the tutorial level](#16-tutorial-level) is started, for the 'Beginner' or 'Expert' mode the regular levels are started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L854) |
-| R13.6.1 | Finishing [the tutorial level](#16-tutorial-level) goes back to the main menu, with 'Beginner' as the chosen game mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L886) |
-| R13.7 | 'Quit' quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L982) |
-| R13.8 | In the menu, in English, pressing 'S' starts the game, 'O' shows [the 'Options' screen](#options-screen), 'A' shows [the 'About' screen](#about-screen) and 'Q' or Escape quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L957) |
+| R13.6 | 'Start' starts a game at the correct level. For the 'Tutorial' game mode, [the tutorial level](#16-tutorial-level) is started, for the 'Beginner' or 'Expert' mode the regular levels are started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L861) |
+| R13.6.1 | Finishing [the tutorial level](#16-tutorial-level) goes back to the main menu, with 'Beginner' as the chosen game mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L893) |
+| R13.7 | 'Quit' quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L989) |
+| R13.8 | In the menu, in English, pressing 'S' starts the game, 'O' shows [the 'Options' screen](#options-screen), 'A' shows [the 'About' screen](#about-screen) and 'Q' or Escape quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L964) |
 
 ### Options screen
 
@@ -681,7 +681,7 @@ flowchart TD
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.9 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L931), [2](screenshots/2026-12-24_release_0_24/options.png) |
+| R13.9 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L938), [2](screenshots/2026-12-24_release_0_24/options.png) |
 | R13.9.1 | In 'Options', the player can change the language of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/controls.rs#L624), [2](screenshots/2026-12-24_release_0_24/options.png) |
 
 ### About screen
@@ -878,7 +878,7 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R16.15 | When the player has progressed to 14 AD, the main character says 'Touch the white finish blocks to end the tutorial' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L746) |
 | R16.16 | When playing the tutorial level, neither the level, nor the number of lives, nor the number of flashbangs is shown, as these are all irrelevant in that level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2300), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
 | R16.17 | When the player has progressed to 12.5 AD, near the end of the tutorial level, the main character says 'You can always press Escape to end the tutorial', until the player reaches 13.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L754) |
-| R16.18 | When the tutorial is ended, either by finishing it or by pressing Escape, the game mode is set to 'Beginner' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L908) |
+| R16.18 | When the tutorial is ended, either by finishing it or by pressing Escape, the game mode is set to 'Beginner' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L915) |
 
 ## 17. Journey
 

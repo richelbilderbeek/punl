@@ -713,6 +713,13 @@ mod tests {
     }
 
     #[test]
+    fn the_key_of_a_letter_or_digit_is_found() {
+        assert_eq!(key_of('s'), Some(KeyCode::KeyS));
+        assert_eq!(key_of('1'), Some(KeyCode::Digit1));
+        assert_eq!(key_of('-'), None);
+    }
+
+    #[test]
     fn first_item_is_selected_at_start() {
         assert_eq!(Menu::default().selected(), MenuItem::Start);
     }
