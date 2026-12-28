@@ -5,6 +5,18 @@ newest first. Since version 0.41, every version can be played in your browser
 on [the Punl page on itch.io](https://richelbilderbeek.itch.io/punl).
 See [Screenshots](screenshots.md) for the screenshots of each version.
 
+## Version 0.43: a devlog, and a better itch.io page
+
+2026-12-28. [This post on itch.io](https://richelbilderbeek.itch.io/punl/devlog/1928586/version-043-a-devlog-and-a-better-itchio-page)
+
+Version 0.43 is about telling what changes, more than about the game itself.
+
+- Punl has a devlog, with a post for each version since 0.39, the first version on itch.io
+- This website has this Devlog page with the same posts
+- [The Punl page](https://richelbilderbeek.itch.io/punl) on itch.io has the colors of this website, a banner, a description, the controls and current screenshots
+
+Downloads for Linux, Windows and macOS are at [the release on GitHub](https://github.com/richelbilderbeek/punl/releases/tag/v0.43).
+
 ## Version 0.42: a dark flashbang
 
 2026-12-28. [This post on itch.io](https://richelbilderbeek.itch.io/punl/devlog/1928216/version-042-a-dark-flashbang)

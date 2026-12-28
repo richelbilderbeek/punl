@@ -5,6 +5,15 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-28: version 0.43: a devlog, and a better page on itch.io
+
+Changes:
+
+- The website has a [Devlog](devlog.md) page, with the same posts as [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog)
+- [The page on itch.io](https://richelbilderbeek.itch.io/punl) has the colors of the website, a banner, a description, the controls and current screenshots
+
+[![The banner of the page on itch.io](screenshots/2026-12-28_release_0_43/itch_io_banner.png)](screenshots/2026-12-28_release_0_43/itch_io_banner.png)
+
 ## 2026-12-28: version 0.42: a dark flashbang, and current images on the website
 
 Changes:
