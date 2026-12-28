@@ -655,6 +655,10 @@ flowchart TD
 | R13.1.7 | Each menu screen, as in the game, has [the 2D view](#7-the-2d-view) only shown in [developer mode](#20-developer-mode) or when the player uses a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L175) |
 | R13.1.8 | The menu screens have no enemies outside their level: the Ardean View shows the enemies of the level only | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L194) |
 | R13.1.9 | The menu screens do not display the (infinite) number of flashbangs the player has | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L118) |
+| R13.1.10 | All menu screens have a sun | To do | [1](https://github.com/richelbilderbeek/punl/issues/144) |
+| R13.1.10.1 | [The main menu](#main-menu) has the same sun position as at the start of the journey, i.e. in level 1 | To do | [1](https://github.com/richelbilderbeek/punl/issues/144) |
+| R13.1.10.2 | [The 'About' screen](#about-screen) has the same sun position as at the halfway of the journey, i.e. in level 5 | To do | [1](https://github.com/richelbilderbeek/punl/issues/144) |
+| R13.1.10.3 | [The 'Options' screen](#options-screen) has the same sun position as at the end of the journey, i.e. in level 9 | To do | [1](https://github.com/richelbilderbeek/punl/issues/144) |
 
 ### Main menu
 
