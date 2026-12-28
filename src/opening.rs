@@ -70,15 +70,14 @@ pub fn sea_life() -> Vec<(&'static str, f32, f32)> {
 }
 
 /// The size of an animal or plant of the sea:
-/// a Kobor Hoot and an Ara Hoot as in Table 3 (see `Organism`), a Hadmsh Hab is one block
+/// as in Table 3 (see `Organism`)
 #[must_use]
 pub fn sea_life_size(name: &str) -> Vec2 {
-    let tile = crate::level::TILE_SIZE;
     match name {
         "kobor_hoot" => crate::organisms::Organism::KoborHoot.size(),
         "ara_hoot" => crate::organisms::Organism::AraHoot.size(),
         // A Hadmsh Hab
-        _ => Vec2::splat(tile),
+        _ => crate::organisms::Organism::HadmshHab.size(),
     }
 }
 
@@ -284,6 +283,12 @@ fn add_sea_life(
                     ..Sprite::from_image(asset_server.load(format!("sprites/{name}.svg")))
                 },
                 Transform::from_translation(position.extend(0.5)),
+                // A Hadmsh Hab is too small to be shown
+                if name == "hadmsh_hab" {
+                    crate::organisms::Organism::HadmshHab.visibility()
+                } else {
+                    Visibility::Inherited
+                },
             ));
         }
     }
@@ -683,19 +688,27 @@ mod tests {
         assert_eq!(bodies, 0);
     }
 
-    /// Tests R12.28.1: A Hadmsh Hab is a mob shown in the 'Opening sequence',
-    /// as there the main character floats over the sea
+    /// Tests R12.28.1: A Hadmsh Hab is a mob in the 'Opening sequence', as there the main
+    /// character floats over the sea
     #[test]
     fn a_hadmsh_hab_is_shown_in_the_opening_sequence() {
         let mut app = opening_app();
         assert_ne!(sea_life_sizes(&mut app, "hadmsh_hab").len(), 0);
     }
 
-    /// Tests R12.28.2: A Hadmsh Hab is 1 block wide and 1 block high
+    /// Tests R12.28.2: A Hadmsh Hab is 0.1 blocks wide and 0.02 blocks high (as in Table 3),
+    /// too small to be shown
     #[test]
-    fn a_hadmsh_hab_is_one_block_big() {
+    fn a_hadmsh_hab_is_too_small_to_be_shown() {
         let mut app = opening_app();
-        let size = Some(Vec2::splat(crate::level::TILE_SIZE));
+        let mut visibilities = app.world_mut().query::<(&SeaLife, &Visibility)>();
+        assert!(
+            visibilities
+                .iter(app.world())
+                .filter(|(life, _)| life.0 == "hadmsh_hab")
+                .all(|(_, visibility)| *visibility == Visibility::Hidden)
+        );
+        let size = Some(Vec2::new(0.1, 0.02) * crate::level::TILE_SIZE);
         assert!(
             sea_life_sizes(&mut app, "hadmsh_hab")
                 .iter()

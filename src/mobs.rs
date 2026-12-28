@@ -41,12 +41,12 @@ impl MobKind {
         }
     }
 
-    /// The size of a mob: a Bar Prala is one block, the others are as in Table 3 (see
+    /// The size of a mob: a shrine is 3 by 3 blocks, the others are as in Table 3 (see
     /// `Organism`)
     #[must_use]
     pub fn size(self) -> Vec2 {
         match self {
-            MobKind::BarPrala => Vec2::splat(TILE_SIZE),
+            MobKind::BarPrala => Organism::BarPrala.size(),
             MobKind::JirriBasla => Organism::JirriBasla.size(),
             MobKind::Shrine => Vec2::splat(3.0 * TILE_SIZE),
             MobKind::RaNifid => Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE),
@@ -262,13 +262,45 @@ mod tests {
         assert!(!crate::game::tests_support::died(&app));
     }
 
-    /// Tests R12.19: A Bar Prala is a mushroom: a neutral mob that is stationary.
-    /// The player and enemies bounce off it
+    /// Tests R12.19: A Bar Prala is a mushroom: a neutral mob that is stationary. As it is only
+    /// 0.08 blocks high (as in Table 3), the player steps over it. A walker enemy turns around at
+    /// it, as at any obstacle. Neither overlaps it
     #[test]
-    fn players_and_enemies_bounce_off_a_bar_prala() {
-        bounce_off(Tile::BarPrala);
+    fn players_and_enemies_step_over_a_bar_prala() {
         let mut app = play_with(Tile::BarPrala);
-        assert_eq!(mob(&mut app).size, Vec2::splat(TILE_SIZE));
+        app.update();
+        let mushroom = mob(&mut app);
+        assert_eq!(mushroom.size, Vec2::new(0.06, 0.08) * TILE_SIZE);
+        let y = player_body(&mut app).position.y;
+        set_player(&mut app, Vec2::new(4.0 * TILE_SIZE, y), Vec2::ZERO);
+        hold(&mut app, KeyCode::ArrowRight);
+        // The player walks from the left of it to the right of it
+        while player_body(&mut app).position.x < mushroom.position.x + TILE_SIZE {
+            app.update();
+            assert!(!player_body(&mut app).overlaps(&mob(&mut app)));
+        }
+        assert_eq!(mob(&mut app).position, mushroom.position);
+        // A walker walks towards it from the right, while the player stands still, at its left,
+        // and turns around at it
+        let mut app = play_with(Tile::BarPrala);
+        let mut turned = false;
+        for _ in 0..600 {
+            set_player(&mut app, Vec2::new(6.0 * TILE_SIZE, y), Vec2::ZERO);
+            app.update();
+            let walkers: Vec<(Body, f32)> = app
+                .world_mut()
+                .query::<(&Body, &crate::game::WalkEnemy)>()
+                .iter(app.world())
+                .map(|(body, walker)| (*body, walker.direction))
+                .collect();
+            for (walker, direction) in walkers {
+                assert!(!walker.overlaps(&mob(&mut app)));
+                assert!(walker.position.x > mushroom.position.x);
+                turned |= direction > 0.0;
+            }
+        }
+        assert!(turned);
+        assert_eq!(mob(&mut app).position, mushroom.position);
     }
 
     /// Tests R12.20.2: Similar to most sprites, a player or enemy sprite never overlaps
@@ -378,7 +410,7 @@ mod tests {
     /// A floating or bouncing enemy that bumps into a mob bounces back
     #[test]
     fn a_flying_enemy_bounces_off_a_mob() {
-        let mut app = play_with(Tile::BarPrala);
+        let mut app = play_with(Tile::Shrine);
         app.update();
         let mushroom = mob(&mut app);
         let assets = app.world().resource::<crate::assets::GameAssets>().clone();

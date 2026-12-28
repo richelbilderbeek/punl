@@ -10,8 +10,8 @@ use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
 use bevy::prelude::*;
 
-/// The size of a Zar Hyet: about 0.2 blocks wide and 0.01 blocks high
-pub const ZAR_HYET_SIZE: Vec2 = Vec2::new(0.2 * TILE_SIZE, 0.01 * TILE_SIZE);
+/// The size of a Zar Hyet, as in Table 3 (see `Organism`)
+pub const ZAR_HYET_SIZE: Vec2 = crate::organisms::Organism::ZarHyet.size();
 
 /// How fast a Zar Hyet crawls, in pixels per second: slowly
 pub const ZAR_HYET_SPEED: f32 = 4.0;
@@ -48,6 +48,8 @@ pub fn spawn_zar_hyets(
                 ..default()
             },
             Transform::from_translation(position.extend(0.9)),
+            // It is too small to be shown
+            crate::organisms::Organism::ZarHyet.visibility(),
         ));
         level.set_tile(column, row, Tile::Empty);
     }
@@ -114,13 +116,21 @@ mod tests {
             .unwrap()
     }
 
-    /// Tests R12.23: A Zar Hyet is a neutral mob with the size of a roundworm:
-    /// about 0.2 blocks wide and 0.01 blocks high
+    /// Tests R12.23: A Zar Hyet is a neutral mob with the size of a roundworm: 0.01 blocks wide
+    /// and 0.001 blocks high (as in Table 3), too small to be shown
     #[test]
     fn a_zar_hyet_has_the_size_of_a_roundworm() {
         let mut app = play_with_zar_hyet();
         assert_eq!(zar_hyet(&mut app).size, ZAR_HYET_SIZE);
-        assert_eq!(ZAR_HYET_SIZE, Vec2::new(0.2 * TILE_SIZE, 0.01 * TILE_SIZE));
+        assert_eq!(ZAR_HYET_SIZE, Vec2::new(0.01, 0.001) * TILE_SIZE);
+        let mut visibilities = app
+            .world_mut()
+            .query_filtered::<&Visibility, With<ZarHyet>>();
+        assert!(
+            visibilities
+                .iter(app.world())
+                .all(|visibility| *visibility == Visibility::Hidden)
+        );
         // It is neutral: it does not harm the player
         let position = zar_hyet(&mut app).position;
         let y = player_body(&mut app).position.y;

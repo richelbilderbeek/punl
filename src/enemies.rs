@@ -318,7 +318,7 @@ impl EnemyKind {
     pub fn size(self) -> Vec2 {
         match self {
             EnemyKind::BesSallur => crate::organisms::Organism::BesSallur.size(),
-            EnemyKind::BalatSrar => Vec2::new(2.0 * TILE_SIZE, TILE_SIZE),
+            EnemyKind::BalatSrar => crate::organisms::Organism::BalatSrar.size(),
             EnemyKind::MilDwili => Vec2::new(2.0 * TILE_SIZE, 3.0 * TILE_SIZE),
             EnemyKind::TahtiNeml => crate::tahti_neml::TAHTI_NEML_SIZE,
             // Half a circle: as wide as a tile, half as high
@@ -350,12 +350,15 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
                 .into_iter()
                 .map(move |(column, row)| {
                     // A bes_sallur flies with its head at its tile.
-                    // A balat_srar lies on its tile and the one at its right
+                    // A balat_srar lies on the bottom of its tile
                     let offset = match kind {
                         EnemyKind::BesSallur => {
                             Vec2::new((BES_SALLUR_LENGTH - TILE_SIZE) / 2.0, 0.0)
                         }
-                        EnemyKind::BalatSrar => Vec2::new(TILE_SIZE / 2.0, 0.0),
+                        EnemyKind::BalatSrar => Vec2::new(
+                            0.0,
+                            (crate::organisms::Organism::BalatSrar.size().y - TILE_SIZE) / 2.0,
+                        ),
                         // A Mil Dwili floats with its top half a block above the water at its
                         // tile, so that it can be seen from land: two blocks wide and three
                         // blocks high
@@ -833,8 +836,8 @@ mod tests {
 
     /// Tests R12.14: A Balat Srar is an animal in a shell that lives at the bottom of the sea, as
     /// in the book: it lies still on the bottom of the water of a lower area
-    /// Tests R12.14.4: As in the book, a Balat Srar looks like a long leaf, lying down: two blocks
-    /// wide and one block high
+    /// Tests R12.14.4: As in the book, a Balat Srar is a shellfish, lying on the bottom: 0.06
+    /// blocks wide and 0.2 blocks high (as in Table 3)
     /// Tests R12.14.5: A Balat Srar is a neutral mob: when the player touches it, nothing happens
     /// Tests R12.14.6: As with nearly everything in a 2D world, the sprites of the player and a
     /// Balat Srar never overlap
@@ -842,7 +845,7 @@ mod tests {
     fn a_balat_srar_lies_still_and_does_not_hurt() {
         let mut app = play_with(EnemyKind::BalatSrar);
         let (_, start) = enemy(&mut app);
-        assert_eq!(start.size, Vec2::new(2.0 * TILE_SIZE, TILE_SIZE));
+        assert_eq!(start.size, Vec2::new(0.06, 0.2) * TILE_SIZE);
         for _ in 0..100 {
             app.update();
         }
