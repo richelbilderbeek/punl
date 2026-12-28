@@ -734,6 +734,7 @@ The screen while playing: the player in the Ardean View.
 | R13.16.6 | under the journey, a simplified view of the world of Arde: Yendred travels from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L621), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
 | R13.16.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L672), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
 | R13.16.8 | if the level introduces new types of enemy, their sprites at the top-right corner | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L504) |
+| R13.16.9 | where the sun is in that level. The goal of this is to give the player a sense of time, i.e. to be able to answer the question what time it is, from [#149](https://github.com/richelbilderbeek/punl/issues/149) | To do | [1](https://github.com/richelbilderbeek/punl/issues/149) |
 
 ### Dying
 
