@@ -132,9 +132,10 @@ impl CastShadow {
         inside && sides[0] != 0.0
     }
 
-    /// Where, at a height, this shadow is, from left to right
+    /// Where, at a height, this shadow is, from left to right: nowhere when the left is not
+    /// left of the right
     #[must_use]
-    fn row(&self, y: f32) -> Option<(f32, f32)> {
+    fn row(&self, y: f32) -> (f32, f32) {
         let (mut from, mut to) = (f32::INFINITY, f32::NEG_INFINITY);
         for index in 0..4 {
             let (start, end) = (self.corners[index], self.corners[(index + 1) % 4]);
@@ -145,7 +146,7 @@ impl CastShadow {
             from = from.min(x);
             to = to.max(x);
         }
-        (to > from).then_some((from, to))
+        (from, to)
     }
 
     /// The lowest and highest heights of this shadow
@@ -230,9 +231,7 @@ fn cut(parts: Vec<(f32, f32)>, from: f32, to: f32) -> Vec<(f32, f32)> {
 
 /// Where, at a height, the shadow of a caster is, without what it does not fall on
 fn caster_row(caster: &ShadowCaster, y: f32, parts: &mut Vec<(f32, f32)>) {
-    let Some(part) = caster.shadow.row(y) else {
-        return;
-    };
+    let part = caster.shadow.row(y);
     let cuts = caster
         .not_on
         .iter()
