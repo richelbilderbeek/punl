@@ -337,7 +337,6 @@ mod tests {
 
     fn start_tutorial() -> App {
         let mut app = test_app();
-        press(&mut app, KeyCode::KeyT);
         press(&mut app, KeyCode::KeyS);
         go_to(&mut app, AppState::Playing);
         app.update();
@@ -768,7 +767,6 @@ mod tests {
     fn the_main_character_talks_in_the_chosen_language() {
         let mut app = test_app();
         app.insert_resource(crate::locale::Language::Swedish);
-        press(&mut app, KeyCode::KeyT);
         press(&mut app, KeyCode::KeyS);
         go_to(&mut app, AppState::Playing);
         app.update();

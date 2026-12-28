@@ -32,8 +32,8 @@ The requirements of these requirements.
 | R2.2 | It is a game inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2238) |
 | R2.3 | The website properly attributes the book as its source of inspiration | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L647) |
 | R2.4 | The game is a true 2D platform game, which means that there is no hidden third dimension that keeps, for example, floating blocks in place, nor is there a background possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1038) |
-| R2.5 | The game is a 1-player game, in which the player controls the Ardean called Yendred | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L864) |
-| R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L591) |
+| R2.5 | The game is a 1-player game, in which the player controls the Ardean called Yendred | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L660) |
+| R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L594) |
 | R2.7 | The game can be played online, on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L656) |
 | R2.7.1 | In the online game, every level can be played: the levels of the journey, [the tutorial level](#16-tutorial-level) and the levels of the menu screens. As a web browser has no files, these levels are part of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1803) |
 | R2.7.2 | In the online game, the music and the sounds are heard. As web browsers only allow sound after the player has pressed a key, clicked or touched the page, the sound starts then | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1783) |
@@ -77,7 +77,7 @@ General requirements for the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L311) |
-| R4.2 | The game has three game modes: 'Tutorial', 'Beginner' and 'Expert' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1131) |
+| R4.2 | The game keeps track of the game mode. The first time the game is started, the tutorial is started. When the player leaves or finishes the tutorial, the game is in Beginner mode. When the player finishes Beginner mode, the game is in Expert mode. When the player finishes Expert mode, the game stays in Expert mode ([issue 136](https://github.com/richelbilderbeek/punl/issues/136)) | Done | |
 | R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3889) |
 | R4.4 | The game supports multiple languages: English, which is the default, and Swedish | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L175) |
 | R4.4.1 | The texts of the game are kept in [Fluent](https://projectfluent.org/) files, `assets/locales/<language>/<name>.ftl`: one folder per language, with the same files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L194) |
@@ -659,21 +659,17 @@ flowchart TD
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.2 | The main menu has 'Start', a list of game modes ('Tutorial', 'Beginner' and 'Expert'), 'Options', 'About' and 'Quit' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L699) |
-| R13.3 | In the main menu, the first letter of every button is written in a bold font, to signal to the user that pressing that button means triggering that menu item | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L794), [2](screenshots/2026-12-25_release_0_25/menu.png) |
-| R13.3.1 | The texts of the buttons, and so their keys, change with the language: in every language, the first letter of every button is its key, and no two buttons have the same key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1141), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
-| R13.3.1.1 | In Swedish, the buttons are 'Starta', 'Träning', 'Nybörjare', 'Expert', 'Inställningar', 'Om' and 'Avsluta' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1144) |
-| R13.3.2 | To fit on the screen, 'Start' and the list of the game modes are next to each other, with 'Options', 'About' and 'Quit' next to each other below these | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L796) |
-| R13.4 | The list of the modes always shows 'Tutorial', 'Beginner' and 'Expert', of which one is chosen. Pressing 'T', 'B' or 'E' chooses that mode. Activating an option chooses it. A game is played in the mode that the menu shows | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1050) |
-| R13.4.1 | The options of a list are above each other, in a font that is readable at small sizes, three times as small as the font of the buttons, so that the three modes together are as high as one button | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1085) |
-| R13.4.1.1 | The chosen option of a list is shown in bold | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1088), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.4.2 | At startup, the game mode is 'Tutorial' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1121) |
-| R13.4.3 | The right arrow chooses the next game mode, the left arrow the previous one | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L769) |
-| R13.5 | The sprite of the player in the menu is in the center of [the Ardean View](https://richelbilderbeek.github.io/punl/requirements/#6-ardean-view), with the title above him and the buttons below him, so that these do not overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L623) |
-| R13.6 | 'Start' starts a game at the correct level. For the 'Tutorial' game mode, [the tutorial level](#16-tutorial-level) is started, for the 'Beginner' or 'Expert' mode the regular levels are started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L861) |
-| R13.6.1 | Finishing [the tutorial level](#16-tutorial-level) goes back to the main menu, with 'Beginner' as the chosen game mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L893) |
-| R13.7 | 'Quit' quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L989) |
-| R13.8 | In the menu, in English, pressing 'S' starts the game, 'O' shows [the 'Options' screen](#options-screen), 'A' shows [the 'About' screen](#about-screen) and 'Q' or Escape quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L964) |
+| R13.2 | The main menu has 'Start', 'Options', 'About' and 'Quit' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L533) |
+| R13.3 | In the main menu, the first letter of every button is written in a bold font, to signal to the user that pressing that button means triggering that menu item | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L592), [2](screenshots/2026-12-25_release_0_25/menu.png) |
+| R13.3.1 | The texts of the buttons, and so their keys, change with the language: in every language, the first letter of every button is its key, and no two buttons have the same key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L850), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
+| R13.3.1.1 | In Swedish, the buttons are 'Starta', 'Inställningar', 'Om' and 'Avsluta' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L853) |
+| R13.3.2 | To fit on the screen, 'Start' is above 'Options', 'About' and 'Quit', which are next to each other | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L496) |
+| R13.4 | The main menu has no selection of game modes. Instead, the game keeps track of the game mode, see R4.2 | Done | |
+| R13.5 | The sprite of the player in the menu is in the center of [the Ardean View](https://richelbilderbeek.github.io/punl/requirements/#6-ardean-view), with the title above him and the buttons below him, so that these do not overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L470) |
+| R13.6 | 'Start' starts a game at the correct level. As long as the tutorial is not left or finished, [the tutorial level](#16-tutorial-level) is started, after that the regular levels are started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L657) |
+| R13.6.1 | Finishing [the tutorial level](#16-tutorial-level) goes back to the main menu, in Beginner mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L691) |
+| R13.7 | 'Quit' quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L777) |
+| R13.8 | In the menu, in English, pressing 'S' starts the game, 'O' shows [the 'Options' screen](#options-screen), 'A' shows [the 'About' screen](#about-screen) and 'Q' or Escape quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L752) |
 
 ### Options screen
 
@@ -681,7 +677,7 @@ flowchart TD
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.9 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L938), [2](screenshots/2026-12-24_release_0_24/options.png) |
+| R13.9 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L726), [2](screenshots/2026-12-24_release_0_24/options.png) |
 | R13.9.1 | In 'Options', the player can change the language of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/controls.rs#L624), [2](screenshots/2026-12-24_release_0_24/options.png) |
 
 ### About screen
@@ -719,17 +715,17 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.16 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L445), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L448), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
 | R13.16.1 | which player is playing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L427), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.2 | how many lives the player has left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L451), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.2 | how many lives the player has left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L454), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
 | R13.16.3 | which level, by its number, e.g. 'Level 5' for the fifth level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/players.rs#L118), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.4 | the player's sprite, left of the text | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L463), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.5 | at the bottom, the journey of Yendred: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L544), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.5.1 | The dot of the level that is about to be played is red, bigger, and vibrates in color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L547), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.5.2 | Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': Yendred travels eastwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L549), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.6 | under the journey, a simplified view of the world of Arde: Yendred travels from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L618), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L669), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.8 | if the level introduces new types of enemy, their sprites at the top-right corner | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L501) |
+| R13.16.4 | the player's sprite, left of the text | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L466), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5 | at the bottom, the journey of Yendred: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L547), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5.1 | The dot of the level that is about to be played is red, bigger, and vibrates in color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L550), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5.2 | Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': Yendred travels eastwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L552), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.6 | under the journey, a simplified view of the world of Arde: Yendred travels from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L621), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L672), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.8 | if the level introduces new types of enemy, their sprites at the top-right corner | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L504) |
 
 ### Dying
 
@@ -770,10 +766,10 @@ The screen while playing: the player in the Ardean View.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R13.21 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4088), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
-| R13.21.1 | the 'Game Won' screen shows the story of the game: Yendred travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L128), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
-| R13.21.2 | the 'Game Won' screen shows the map of Arde, as on [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L139), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
-| R13.21.3 | the 'Game Won' screen displays the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L170), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
-| R13.21.4 | the 'Game Won' screen displays the game mode, i.e. 'Beginner' or 'Expert' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L181), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21.1 | the 'Game Won' screen shows the story of the game: Yendred travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L134), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21.2 | the 'Game Won' screen shows the map of Arde, as on [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L145), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21.3 | the 'Game Won' screen displays the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L176), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21.4 | the 'Game Won' screen displays the game mode, i.e. 'Beginner' or 'Expert' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L187), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 
 ### Opening sequence
 
@@ -801,11 +797,11 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R14.1 | The 'Tutorial Start Screen' is similar to [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L750) |
-| R14.2 | The 'Tutorial Start Screen' shows that [the tutorial level](#16-tutorial-level) will be started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L758) |
-| R14.3 | The 'Tutorial Start Screen' does not show how many lives a player has, as in the tutorial, a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L770) |
-| R14.4 | The 'Tutorial Start Screen' does not show the journey progress bar | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L794) |
-| R14.5 | The 'Tutorial Start Screen' does not show new enemies introduced in the level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L802) |
+| R14.1 | The 'Tutorial Start Screen' is similar to [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L753) |
+| R14.2 | The 'Tutorial Start Screen' shows that [the tutorial level](#16-tutorial-level) will be started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L761) |
+| R14.3 | The 'Tutorial Start Screen' does not show how many lives a player has, as in the tutorial, a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L773) |
+| R14.4 | The 'Tutorial Start Screen' does not show the journey progress bar | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L797) |
+| R14.5 | The 'Tutorial Start Screen' does not show new enemies introduced in the level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L805) |
 
 ## 15. Levels
 
@@ -856,29 +852,29 @@ of the main menu, the 'About' screen and the 'Options' screen:
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R16.1 | In both the tutorial level and the main game, text is displayed via a text balloon from the main character, making it appear the main character is talking | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L356), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
-| R16.1.1 | A long text is split over multiple lines, so that the text balloon fits on the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L632), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
-| R16.2 | At the start of the tutorial level, the main character says 'Press [→] to move right', with the symbol of the key to move right. The text balloon goes away when the player pressed the key to move right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L402), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
-| R16.3 | The tutorial level has a minimal set of features to introduce the player to the most important game mechanics | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L450), [2](sprites/levels/tutorial.svg) |
-| R16.3.1 | The tutorial level has 1 ground block that is higher than the main ground, 1.1 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L452), [2](sprites/levels/tutorial.svg) |
-| R16.3.2 | The tutorial level has a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L454), [2](sprites/levels/tutorial.svg) |
-| R16.4 | When the player has moved 0.5 AD to the right, the main character says 'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L486) |
-| R16.5 | When the player has moved 1.0 AD to the right, the main character says 'Hold [Space] to use a flashbang', with the symbol of the action key. This text is visible until a flashbang has been used | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L509) |
-| R16.6 | When the player has used a flashbang, the main character says 'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L529) |
-| R16.7 | When the player has progressed to 1.3 AD, the main character says 'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L583) |
-| R16.8 | When the player has progressed to 2.0 AD, the main character says 'The circle, called [the Ardean View](#6-ardean-view), shows how I see the world', until the player reaches 2.5 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L595) |
-| R16.9 | When the player has progressed to 2.5 AD, the main character says 'We are approaching a pit with water. It is harmless. Try to jump over it using [the Ardean View](#6-ardean-view)', until the player reaches 2.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L604) |
-| R16.10 | When the player has progressed to 3.2 AD, the main character says 'Well done! Understanding [the Ardean View](#6-ardean-view) makes a beginner into an expert', until the player reaches 3.7 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L619) |
-| R16.11 | To introduce the other most important features of the game, the tutorial level has a crate with a cross in the ground, 4 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L677) |
-| R16.11.1 | The tutorial level has a harmless walker, 5 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L679) |
-| R16.11.2 | The tutorial level has a pit with quicksand, 2 blocks wide and 2 blocks deep, 6 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L681) |
-| R16.12 | When the player has progressed to 3.8 AD, the main character says 'A crate in the ground! Stand on it and press [Down] to open it', with the symbol of the down key, until the player reaches 4.4 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L711) |
-| R16.13 | When the player has progressed to 4.5 AD, the main character says 'A walker: harmless, without spikes. Jump on it to defeat it', until the player reaches 5.4 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L724) |
-| R16.14 | When the player has progressed to 5.6 AD, the main character says 'Quicksand! It is deadly: jump over it', until the player reaches 6.3 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L735) |
-| R16.15 | When the player has progressed to 14 AD, the main character says 'Touch the white finish blocks to end the tutorial' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L746) |
+| R16.1 | In both the tutorial level and the main game, text is displayed via a text balloon from the main character, making it appear the main character is talking | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L355), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
+| R16.1.1 | A long text is split over multiple lines, so that the text balloon fits on the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L631), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R16.2 | At the start of the tutorial level, the main character says 'Press [→] to move right', with the symbol of the key to move right. The text balloon goes away when the player pressed the key to move right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L401), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
+| R16.3 | The tutorial level has a minimal set of features to introduce the player to the most important game mechanics | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L449), [2](sprites/levels/tutorial.svg) |
+| R16.3.1 | The tutorial level has 1 ground block that is higher than the main ground, 1.1 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L451), [2](sprites/levels/tutorial.svg) |
+| R16.3.2 | The tutorial level has a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L453), [2](sprites/levels/tutorial.svg) |
+| R16.4 | When the player has moved 0.5 AD to the right, the main character says 'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L485) |
+| R16.5 | When the player has moved 1.0 AD to the right, the main character says 'Hold [Space] to use a flashbang', with the symbol of the action key. This text is visible until a flashbang has been used | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L508) |
+| R16.6 | When the player has used a flashbang, the main character says 'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L528) |
+| R16.7 | When the player has progressed to 1.3 AD, the main character says 'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L582) |
+| R16.8 | When the player has progressed to 2.0 AD, the main character says 'The circle, called [the Ardean View](#6-ardean-view), shows how I see the world', until the player reaches 2.5 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L594) |
+| R16.9 | When the player has progressed to 2.5 AD, the main character says 'We are approaching a pit with water. It is harmless. Try to jump over it using [the Ardean View](#6-ardean-view)', until the player reaches 2.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L603) |
+| R16.10 | When the player has progressed to 3.2 AD, the main character says 'Well done! Understanding [the Ardean View](#6-ardean-view) makes a beginner into an expert', until the player reaches 3.7 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L618) |
+| R16.11 | To introduce the other most important features of the game, the tutorial level has a crate with a cross in the ground, 4 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L676) |
+| R16.11.1 | The tutorial level has a harmless walker, 5 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L678) |
+| R16.11.2 | The tutorial level has a pit with quicksand, 2 blocks wide and 2 blocks deep, 6 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L680) |
+| R16.12 | When the player has progressed to 3.8 AD, the main character says 'A crate in the ground! Stand on it and press [Down] to open it', with the symbol of the down key, until the player reaches 4.4 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L710) |
+| R16.13 | When the player has progressed to 4.5 AD, the main character says 'A walker: harmless, without spikes. Jump on it to defeat it', until the player reaches 5.4 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L723) |
+| R16.14 | When the player has progressed to 5.6 AD, the main character says 'Quicksand! It is deadly: jump over it', until the player reaches 6.3 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L734) |
+| R16.15 | When the player has progressed to 14 AD, the main character says 'Touch the white finish blocks to end the tutorial' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L745) |
 | R16.16 | When playing the tutorial level, neither the level, nor the number of lives, nor the number of flashbangs is shown, as these are all irrelevant in that level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2300), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
-| R16.17 | When the player has progressed to 12.5 AD, near the end of the tutorial level, the main character says 'You can always press Escape to end the tutorial', until the player reaches 13.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L754) |
-| R16.18 | When the tutorial is ended, either by finishing it or by pressing Escape, the game mode is set to 'Beginner' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L915) |
+| R16.17 | When the player has progressed to 12.5 AD, near the end of the tutorial level, the main character says 'You can always press Escape to end the tutorial', until the player reaches 13.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L753) |
+| R16.18 | When the tutorial is ended, either by finishing it or by pressing Escape, the game mode is set to 'Beginner' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L708) |
 
 ## 17. Journey
 
@@ -944,7 +940,7 @@ Table 2: what the character tells about Arde during the journey
 | R18.4 | Every kind of enemy makes its own sound, continuously. The sound of an enemy is different from the sounds of the other kinds of enemies | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L177) |
 | R18.4.1 | The sound of an enemy becomes audible when the player is within 10 blocks of it. The closer the enemy is, the louder its sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L254) |
 | R18.5 | Every kind of neutral mob makes its own soft sound, continuously, in the same way as an enemy: the Bar Prala, the Jirri Basla, the Ra Nifid, the Ilma Kabosh, the nsana, the Zar Hyet and the shrine of Dahl Radam | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L212) |
-| R18.6 | When a text balloon appears, a short sound plays, as of a voice that murmurs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L358) |
+| R18.6 | When a text balloon appears, a short sound plays, as of a voice that murmurs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L357) |
 | R18.7 | The sounds of the enemies and neutral mobs are musical notes of one scale, C major pentatonic, so that they sound well together | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1335) |
 | R18.8 | No sound is harsh or distorted: no sound is louder than the maximum, and the sounds of the enemies and neutral mobs have no high hiss | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L181) |
 | R18.9 | No song has a diminished chord, which sounds tense | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1346) |
