@@ -45,16 +45,16 @@ The requirements of these requirements.
 | R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala', 'Mil Dwili' and 'Tahti Neml' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2098) |
 | R2.11.1 | Filenames of species stay in lowercase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2100) |
 | R2.11.2 | The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2101) |
-| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2830) |
-| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2831) |
-| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2838) |
-| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2849) |
-| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2851) |
-| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2891) |
-| R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2860) |
-| R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2915) |
+| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2855) |
+| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2856) |
+| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2863) |
+| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2874) |
+| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2876) |
+| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2916) |
+| R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2885) |
+| R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2940) |
 | R2.20 | The game is true 2D: sprites do not overlap, as they cannot in a 2D world. The only exceptions are when overlap improves the gameplay, e.g. when a player is hit by a spike | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2063) |
-| R2.21 | At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after 'Wind', that shows at which angle the sun is above the horizon, for each time of the day | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2872) |
+| R2.21 | At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after 'Wind', that shows at which angle the sun is above the horizon, for each time of the day | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2897) |
 
 ## 3. Technical
 
@@ -1046,7 +1046,7 @@ Developer mode is for the developers of the game, to test it.
 | R22.8.2.1 | On the 'Arde' page, the description of each species starts with its name and the species on Earth it is most similar to, as in the 'Sprites' section of the 'Graphics' page, e.g. 'The Balat Srar is an animal that is most similar to the oyster on Earth.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2471) |
 | R22.8.2.2 | The 'Life on Arde' section of the 'Arde' page mentions that the game does not show the true colors of life on Arde: the colors are changed to fit the human spectrum, and we will never know how Ardeans perceive their environment | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L493) |
 | R22.8.2.3 | On the 'Arde' page, the size of each species is the size in Table 3 of [the 'Organisms' section](#30-organisms), from [#139](https://github.com/richelbilderbeek/punl/issues/139) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2511) |
-| R22.8.2.4 | The 'Life on Arde' section of the 'Arde' page does not describe at which level the organisms are found. The requirements section of each of those organisms does, from [#151](https://github.com/richelbilderbeek/punl/issues/151) | To do | [1](https://github.com/richelbilderbeek/punl/issues/151) |
+| R22.8.2.4 | The 'Life on Arde' section of the 'Arde' page does not describe at which level the organisms are found. The requirements section of each of those organisms does, from [#151](https://github.com/richelbilderbeek/punl/issues/151) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2809) |
 | R22.8.3 | The 'Arde' page shows the map of Arde of [the 'Start level' screen](#start-level-screen) and an image of the planet Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1222) |
 | R22.8.4 | The 'Arde' page shows the sprite of the player (who is an nsana) and the sprite of a closed door (the swing stairs and the door together) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1224) |
 | R22.8.5 | The 'Arde' page shows the sprite of every plant and animal that it describes. Plants and animals that are not in the game yet have a sprite too | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1226) |
@@ -1312,7 +1312,7 @@ Requirements about the page about Arde, from [#152](https://github.com/richelbil
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R31.1 | [The 'Arde' page](arde.md) does not tell in which level things are encountered. This information is in Table 4 instead | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2809) |
+| R31.1 | [The 'Arde' page](arde.md) does not tell in which level things are encountered. This information is in Table 4 instead | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2834) |
 
 Table 4: in which level things of Arde are encountered in the game.
 

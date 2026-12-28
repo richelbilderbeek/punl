@@ -2806,6 +2806,31 @@ mod tests {
         }
     }
 
+    /// Tests R22.8.2.4: The 'Life on Arde' section of the 'Arde' page does not describe at which
+    /// level the organisms are found. The requirements section of each of those organisms does,
+    /// from [#151](https://github.com/richelbilderbeek/punl/issues/151)
+    #[test]
+    fn life_on_arde_does_not_tell_levels() {
+        let arde = read("docs/arde.md");
+        let life = arde.split("## Life on Arde").nth(1).unwrap();
+        let life = life.split("\n## ").next().unwrap();
+        assert!(!life.to_lowercase().contains("level"));
+        // The requirements of the organisms do tell where these are found
+        let requirements = read("docs/requirements.md");
+        for (name, level) in [
+            ("Bar Prala", "level 5"),
+            ("Mil Dwili", "Level 6"),
+            ("Bes Sallur", "Levels 4 to 6"),
+        ] {
+            assert!(
+                requirements
+                    .lines()
+                    .any(|line| line.contains(name) && line.contains(level)),
+                "{name}"
+            );
+        }
+    }
+
     /// Tests R31.1: The 'Arde' page does not tell in which level things are encountered.
     /// This information is in Table 4 instead
     #[test]
@@ -2884,7 +2909,7 @@ and encounter a gigantic Bes Sallur (pages 191-195)"
         };
         let morning = degrees_above_the_horizon(crate::ardean_view::sun_angle(1, false));
         let afternoon = degrees_above_the_horizon(crate::ardean_view::sun_angle(1, true));
-        assert!(weather.contains(&format!("from {morning}° above the horizon (level 1)")));
+        assert!(weather.contains(&format!("from {morning}° above the horizon")));
         assert!(weather.contains(&format!("at {afternoon}° above the horizon (the opening")));
     }
 
