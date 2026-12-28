@@ -2396,7 +2396,7 @@ mod tests {
                 .lines()
                 .find(|line| line.contains(&format!("[`{file}.svg`]")))
                 .unwrap();
-            let description = row.trim_end_matches(" |").rsplit(" | ").next().unwrap();
+            let description = row.trim_end_matches(" |").rsplit(" | ").nth(1).unwrap();
             assert!(
                 description.starts_with(&format!("The {name} is ")),
                 "{description}"
@@ -2438,14 +2438,14 @@ mod tests {
     }
 
     /// Tests R22.8.2: The table of the plants and animals on the 'Arde' page has the columns
-    /// 'Sprite' and 'Description'
+    /// 'Sprite', 'Description' and 'Size (width × height, in meters)'
     /// Tests R22.8.2.1: On the 'Arde' page, the description of each species starts with its name
     /// and the species on Earth it is most similar to, as in the 'Sprites' section of the 'Graphics' page, e.g. 'The Balat
     /// Srar is an animal that is most similar to the oyster on Earth.'
     #[test]
     fn the_arde_page_names_each_species_and_its_earth_counterpart() {
         let page = read("docs/arde.md");
-        assert!(page.contains("| Sprite | Description |"));
+        assert!(page.contains("| Sprite | Description | Size (width × height, in meters) |"));
         for name in LIFE_ON_ARDE {
             let row = page
                 .lines()
@@ -2453,7 +2453,7 @@ mod tests {
                     line.starts_with("| [![") && line.contains(&format!("(sprites/{name}.svg)"))
                 })
                 .unwrap();
-            let description = row.trim_end_matches(" |").rsplit(" | ").next().unwrap();
+            let description = row.trim_end_matches(" |").rsplit(" | ").nth(1).unwrap();
             let species: String = name
                 .split('_')
                 .map(|word| {
@@ -2476,6 +2476,28 @@ mod tests {
                 first_sentence.contains("most similar to") && first_sentence.ends_with("on Earth"),
                 "{first_sentence}"
             );
+        }
+    }
+
+    /// Tests R22.8.2.3: On the 'Arde' page, the size of each species is the size in Table 3 of
+    /// [the 'Organisms' section](#30-organisms)
+    #[test]
+    fn the_arde_page_gives_the_sizes_of_the_species() {
+        let page = read("docs/arde.md");
+        let organisms = organism_rows();
+        for name in LIFE_ON_ARDE {
+            let row = page
+                .lines()
+                .find(|line| {
+                    line.starts_with("| [![") && line.contains(&format!("(sprites/{name}.svg)"))
+                })
+                .unwrap();
+            let size = row.trim_end_matches(" |").rsplit(" | ").next().unwrap();
+            let table_row = organisms
+                .iter()
+                .find(|row| row.contains(&format!("](sprites/{name}.svg)")))
+                .unwrap();
+            assert!(table_row.ends_with(&format!(" | {size} |")), "{name}");
         }
     }
 
