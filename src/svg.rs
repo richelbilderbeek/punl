@@ -197,35 +197,6 @@ fn text_svg_to_image(svg: &str, font_size: f32) -> Image {
     pixmap_to_image(&pixmap)
 }
 
-/// An image of small text, in a font that is readable at small sizes, cut to the size of the text.
-/// The text is drawn at `SVG_SCALE` pixels per pixel, to stay sharp when the game is shown bigger
-///
-/// # Panics
-///
-/// Never: the SVG document of the text is always valid
-#[must_use]
-pub fn small_text_image(text: &str, font_size: f32, bold: bool) -> Image {
-    let size = font_size * SVG_SCALE;
-    let svg = format!(
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"><text x="0" y="{size}" font-family="DejaVu Sans" font-weight="{weight}" font-size="{size}" fill="{TEXT_COLOR}">{text}</text></svg>"#,
-        width = size * text.chars().count() as f32,
-        height = size * 1.5,
-        weight = if bold { "bold" } else { "normal" },
-        text = escape_xml(text),
-    );
-    let tree = parse(svg.as_bytes()).expect("The text SVG is valid");
-    let Some(bounds) = tree.root().abs_bounding_box() else {
-        return pixmap_to_image(&new_pixmap(1.0, 1.0));
-    };
-    let mut pixmap = new_pixmap(bounds.width(), bounds.height());
-    resvg::render(
-        &tree,
-        tiny_skia::Transform::from_translate(-bounds.x(), -bounds.y()),
-        &mut pixmap.as_mut(),
-    );
-    pixmap_to_image(&pixmap)
-}
-
 /// Text that is shown as outlines
 #[derive(Component, Debug, Clone, PartialEq)]
 pub struct OutlinedText(pub String);
