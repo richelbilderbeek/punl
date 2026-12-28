@@ -27,7 +27,7 @@ Hold the action key for 3 seconds to trigger a flashbang.
 
 ## Beginner and Expert mode
 
-In the main menu, choose Beginner or Expert mode.
+The game keeps track of the mode: the first time, you play the tutorial. After the tutorial, you play in Beginner mode. After finishing Beginner mode, you play in Expert mode.
 In Beginner mode, you start with 3 flashbangs and find more in crates.
 In Expert mode, there are no flashbangs: you only have the Ardean View.
 

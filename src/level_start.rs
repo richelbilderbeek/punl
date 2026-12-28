@@ -281,7 +281,7 @@ fn start_new_game(mut commands: Commands, menu: Res<Menu>) {
     let players = Players::new(1);
     go_to_level_of(&players, &mut commands);
     commands.insert_resource(players);
-    if menu.chosen_mode() == crate::menu::MenuItem::Tutorial {
+    if !menu.tutorial_done() {
         commands.insert_resource(LevelPath(PathBuf::from(crate::level::TUTORIAL_PATH)));
         commands.insert_resource(TutorialPlaying);
     } else {
@@ -428,7 +428,10 @@ mod tests {
     #[test]
     fn starting_a_game_shows_player_1_with_3_lives_at_level_1_without_music() {
         let mut app = test_app();
-        press(&mut app, KeyCode::KeyB);
+        let mut mode = crate::flashbang::GameMode::Beginner;
+        app.world_mut()
+            .resource_mut::<Menu>()
+            .finish_tutorial(&mut mode);
         press(&mut app, KeyCode::KeyS);
         app.update();
         assert_eq!(state(&app), AppState::LevelStart);
@@ -729,7 +732,7 @@ mod tests {
         assert_eq!(state(&app), AppState::Menu);
     }
 
-    /// The 'Tutorial Start Screen', after choosing 'Tutorial' and 'Start' in the main menu
+    /// The 'Tutorial Start Screen', after choosing 'Start' in the main menu, when the tutorial is not done yet
     fn tutorial_start_screen() -> App {
         let mut app = test_app();
         press(&mut app, KeyCode::KeyT);
