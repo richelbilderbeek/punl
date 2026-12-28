@@ -26,7 +26,8 @@ import random
 
 # The width and height of every level, in blocks
 WIDTH = 200
-HEIGHT = 15
+# High enough for the pit of a Mil Dwili, which is 6 blocks high, see MIL_DWILI_PIT_DEPTH
+HEIGHT = 21
 
 # The Tiled global tile IDs, as in Tile::ALL in src/level.rs
 EMPTY, GROUND, QUESTION, PLAYER_START = 0, 1, 2, 3
@@ -46,6 +47,9 @@ NSANA = 34
 BRICK = 35
 BAR_PRALA, JIRRI_BASLA = 36, 37
 MIL_DWILI, TAHTI_NEML = 38, 39
+# How deep the water pit of a Mil Dwili is: it is 6 blocks high, floating half a block above
+# the water, with 2.5 blocks under it
+MIL_DWILI_PIT_DEPTH = 8
 KEY_BLOCK_UP = 40
 SHRINE = 41
 ZAR_HYET = 42
@@ -302,7 +306,7 @@ def build(number, seed=None):
     while balat_srars > 0:
         areas.append((WATER, 1))
         balat_srars -= 1
-    # A Mil Dwili floats in a water pit of 6 blocks wide and 5 blocks deep
+    # A Mil Dwili floats in a water pit of 6 blocks wide and MIL_DWILI_PIT_DEPTH deep
     areas += [(MIL_DWILI, 1)] * wanted[MIL_DWILI]
     # Every level has lower areas with quicksand
     areas += [(QUICKSAND, 0)] * max(3, 6 - len(areas))
@@ -316,8 +320,9 @@ def build(number, seed=None):
             # Room for three blocks of water, with ground below it
             candidates = [column for column in candidates if tops[column] + 3 < HEIGHT]
         if kind == MIL_DWILI:
-            # Room for five blocks of water, with ground below it
-            candidates = [column for column in candidates if tops[column] + 5 < HEIGHT]
+            # Room for the water, with ground below it
+            candidates = [column for column in candidates
+                          if tops[column] + MIL_DWILI_PIT_DEPTH < HEIGHT]
         if kind == QUICKSAND:
             # Room for two blocks of quicksand, with ground below it
             candidates = [column for column in candidates if tops[column] + 2 < HEIGHT]
@@ -326,7 +331,7 @@ def build(number, seed=None):
         top = tops[column]
         for offset in range(width):
             if kind == MIL_DWILI:
-                for depth in range(5):
+                for depth in range(MIL_DWILI_PIT_DEPTH):
                     level.set(column + offset, top + depth, WATER)
             elif kind == WATER:
                 # Three blocks deep, so that a balat_srar is completely submerged
@@ -575,10 +580,14 @@ def add_dam_remnants(level, number, tops, steps, rng):
                 level.set(column, row, BRICK)
 
 
+# The seeds of the levels for which the default seed gives a level in which not all houses fit
+SEEDS = {9: 2009}
+
+
 def main():
     for number in range(1, len(LEVELS) + 2):
         with open(f"assets/levels/level_{number}.tmx", "w") as file:
-            file.write(build(number).to_tmx())
+            file.write(build(number, SEEDS.get(number)).to_tmx())
     # The tutorial level
     with open("assets/levels/tutorial.tmx", "w") as file:
         file.write(build_tutorial().to_tmx())

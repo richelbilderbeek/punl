@@ -659,7 +659,7 @@ mod tests {
         assert!(!std::path::Path::new(&level_path(10)).exists());
         for number in 1..=LEVEL_COUNT {
             let level = Level::load(level_path(number)).unwrap();
-            assert_eq!(level.height(), 15);
+            assert_eq!(level.height(), 21);
         }
     }
 

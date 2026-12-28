@@ -319,7 +319,7 @@ impl EnemyKind {
         match self {
             EnemyKind::BesSallur => crate::organisms::Organism::BesSallur.size(),
             EnemyKind::BalatSrar => crate::organisms::Organism::BalatSrar.size(),
-            EnemyKind::MilDwili => Vec2::new(2.0 * TILE_SIZE, 3.0 * TILE_SIZE),
+            EnemyKind::MilDwili => crate::organisms::Organism::MilDwili.size(),
             EnemyKind::TahtiNeml => crate::tahti_neml::TAHTI_NEML_SIZE,
             // Half a circle: as wide as a tile, half as high
             EnemyKind::Walker(_) => Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
@@ -360,9 +360,11 @@ pub fn enemies_in(level: &Level) -> Vec<(EnemyKind, Vec2)> {
                             (crate::organisms::Organism::BalatSrar.size().y - TILE_SIZE) / 2.0,
                         ),
                         // A Mil Dwili floats with its top half a block above the water at its
-                        // tile, so that it can be seen from land: two blocks wide and three
-                        // blocks high
-                        EnemyKind::MilDwili => Vec2::new(TILE_SIZE / 2.0, -TILE_SIZE / 2.0),
+                        // tile, so that it can be seen from land, in the middle of its pit
+                        EnemyKind::MilDwili => Vec2::new(
+                            TILE_SIZE / 2.0,
+                            TILE_SIZE - crate::organisms::Organism::MilDwili.size().y / 2.0,
+                        ),
                         // A walker is on the bottom of its tile
                         EnemyKind::Walker(_) => Vec2::new(0.0, -TILE_SIZE / 4.0),
                         _ => Vec2::ZERO,
@@ -603,7 +605,7 @@ fn ground_under(level: &Level, body: &Body) -> f32 {
 }
 
 /// How far the arms of a Mil Dwili reach under it, in pixels: to the bottom of its pit
-pub const MIL_DWILI_REACH: f32 = 2.0 * TILE_SIZE;
+pub const MIL_DWILI_REACH: f32 = 2.5 * TILE_SIZE;
 
 /// When a player is under a Mil Dwili, it extends its arms and kills the player at once,
 /// even when the player has thick skin
@@ -908,17 +910,17 @@ mod tests {
     }
 
     /// A flat level, with the top of the ground at row 6, and a water pit of 6 blocks wide
-    /// and 5 blocks deep, from column 20, with a Mil Dwili floating at its top, in its middle
+    /// and 8 blocks deep, from column 20, with a Mil Dwili floating at its top, in its middle
     fn play_with_a_mil_dwili() -> App {
-        let mut level = Level::new(40, 13);
+        let mut level = Level::new(40, 16);
         for column in 0..40 {
-            for row in 6..13 {
+            for row in 6..16 {
                 level.set_tile(column, row, Tile::Ground);
             }
         }
         level.set_tile(2, 5, Tile::PlayerStart);
         for column in 20..26 {
-            for row in 6..11 {
+            for row in 6..14 {
                 level.set_tile(column, row, Tile::Water);
             }
         }
@@ -932,26 +934,28 @@ mod tests {
     }
 
     /// Tests R12.21: A Mil Dwili is an enemy that floats in the many water pits of Arde.
-    /// It is 2 blocks wide and 3 blocks high
+    /// It is 3 blocks wide and 6 blocks high (as in Table 3)
     #[test]
     fn a_mil_dwili_floats_in_a_water_pit() {
         let mut app = play_with_a_mil_dwili();
         let (enemy, body) = enemy(&mut app);
         assert_eq!(enemy.kind, EnemyKind::MilDwili);
-        assert_eq!(body.size, Vec2::new(2.0 * TILE_SIZE, 3.0 * TILE_SIZE));
+        assert_eq!(body.size, Vec2::new(3.0 * TILE_SIZE, 6.0 * TILE_SIZE));
+        // In the middle of its pit
+        assert_eq!(body.position.x, 23.0 * TILE_SIZE);
         // It floats: it stays where it is
         for _ in 0..30 {
             app.update();
         }
         assert_eq!(self::enemy(&mut app).1.position, body.position);
         // Its top is near the surface of the water, which is at the top of the pit:
-        // row 6, which is 7 blocks from the bottom of the level of 13 blocks high
+        // row 6, which is 10 blocks from the bottom of the level of 16 blocks high
         let top = body.position.y + body.size.y / 2.0;
-        assert!((top - 7.0 * TILE_SIZE).abs() <= TILE_SIZE, "{top}");
+        assert!((top - 10.0 * TILE_SIZE).abs() <= TILE_SIZE, "{top}");
         assert!(EnemyKind::ALL.contains(&EnemyKind::MilDwili));
     }
 
-    /// Tests R12.21.1: The water pits in which a Mil Dwili floats are 6 blocks wide and 5 blocks high.
+    /// Tests R12.21.1: The water pits in which a Mil Dwili floats are 6 blocks wide and 8 blocks high.
     /// Level 6 introduces the Mil Dwili
     #[test]
     fn a_mil_dwili_floats_in_a_water_pit_of_6_by_5_blocks() {
@@ -963,7 +967,7 @@ mod tests {
                 let (column, row) = (column as i32, row as i32);
                 // The pit: two blocks at the left of the Mil Dwili, two under it, two at its right
                 for x in column - 2..column + 4 {
-                    for y in row..row + 5 {
+                    for y in row..row + 8 {
                         let tile = level.tile(x, y);
                         assert!(
                             tile == Tile::Water || (x, y) == (column, row),
@@ -971,10 +975,10 @@ mod tests {
                         );
                     }
                     // Ground under it
-                    assert!(level.tile(x, row + 5).is_solid(), "level {number}");
+                    assert!(level.tile(x, row + 8).is_solid(), "level {number}");
                 }
                 // Ground at both sides
-                for y in row..row + 5 {
+                for y in row..row + 8 {
                     assert!(level.tile(column - 3, y).is_solid(), "level {number}");
                     assert!(level.tile(column + 4, y).is_solid(), "level {number}");
                 }
@@ -992,9 +996,9 @@ mod tests {
         let mut app = play_with_a_mil_dwili();
         let (_, body) = enemy(&mut app);
         // Its top sticks out of the water, which is at the top of the pit:
-        // row 6, which is 7 blocks from the bottom of the level of 13 blocks high
+        // row 6, which is 10 blocks from the bottom of the level of 16 blocks high
         let top = body.position.y + body.size.y / 2.0;
-        let surface = 7.0 * TILE_SIZE;
+        let surface = 10.0 * TILE_SIZE;
         assert!(top > surface && top <= surface + TILE_SIZE, "{top}");
         // A player on land, next to the pit, sees it
         let level = app
@@ -1063,7 +1067,11 @@ mod tests {
             .insert(crate::game::ThickSkin);
         set_player(
             &mut app,
-            body.position - Vec2::new(0.0, 2.5 * TILE_SIZE),
+            body.position
+                - Vec2::new(
+                    0.0,
+                    f32::midpoint(body.size.y, crate::game::PLAYER_SIZE.y) + 1.0,
+                ),
             Vec2::ZERO,
         );
         app.update();

@@ -2297,7 +2297,7 @@ mod tests {
         go_to(&mut app, AppState::Playing);
         assert_eq!(count::<Player>(&mut app), 1);
         assert_eq!(count::<WalkEnemy>(&mut app), 3);
-        assert_eq!(count::<TileCell>(&mut app), 200 * 15);
+        assert_eq!(count::<TileCell>(&mut app), 200 * 21);
     }
 
     #[test]
