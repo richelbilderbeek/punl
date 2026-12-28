@@ -221,7 +221,7 @@ mod tests {
     #[test]
     fn every_mob_has_an_outline() {
         for kind in MobKind::ALL {
-            assert!(!crate::outline::outline_segments(kind.svg()).is_empty());
+            assert_ne!(crate::outline::outline_segments(kind.svg()).len(), 0);
         }
     }
 
