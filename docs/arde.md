@@ -186,7 +186,7 @@ and a city house with three:
 [![A family house, 7 blocks wide](sprites/house_family.svg){ height="168" }](sprites/house_family.svg)
 [![A city house, 11 blocks wide](sprites/house_city.svg){ height="240" }](sprites/house_city.svg)
 
-[![With a key, the 2D view shows the houses below the doors in level 1](screenshots/2026-12-25_release_0_27/houses.png){ width="384" }](screenshots/2026-12-25_release_0_27/houses.png)
+[![With a key, the 2D view shows the houses below the doors in level 1](images/arde_houses.png){ width="384" }](images/arde_houses.png)
 
 Cities, such as Is Felblt, the capital of Punizla, are also underground.
 Nobody may own a piece of the surface, and nothing on it may be disturbed:
@@ -223,8 +223,8 @@ but the Vanizlans had secretly built a counter-dam and survived.
 
 In the game, the remains of both dams are bricks, where the slopes meet Dahl Radam:
 
-[![The remains of the dam of the Punizlans, in level 4](screenshots/2026-12-23_release_0_22/dam.png){ width="384" }](screenshots/2026-12-23_release_0_22/dam.png)
-[![The remains of the counter-dam of the Vanizlans, in level 6](screenshots/2026-12-23_release_0_22/counter_dam.png){ width="384" }](screenshots/2026-12-23_release_0_22/counter_dam.png)
+[![The remains of the dam of the Punizlans, in level 4](images/arde_dam.png){ width="384" }](images/arde_dam.png)
+[![The remains of the counter-dam of the Vanizlans, in level 6](images/arde_counter_dam.png){ width="384" }](images/arde_counter_dam.png)
 
 ### Culture
 
