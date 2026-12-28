@@ -57,6 +57,8 @@ with the journey from Punizla in the west to Vanizla in the east:
 
 ### Weather
 
+[![Rain on the slopes of Dahl Radam](images/arde_rain.png){ width="384" }](images/arde_rain.png)
+
 The weather is very regular, as it is every day. On the slopes of Dahl Radam it rains
 every day, all year round:
 

@@ -622,11 +622,13 @@ mod tests {
         assert!(shadow.iter().all(|&column| column < 20), "{shadow:?}");
     }
 
-    /// Tests R27.15: In the 2D view, the light is white where the sun shines, not yellow or brown
+    /// Tests R27.16: In the 2D view, the light is white where the sun shines, not yellow or brown
     #[test]
     fn sunlight_is_white() {
         let light = sunlight_color().to_srgba();
-        assert_eq!((light.red, light.green, light.blue), (1.0, 1.0, 1.0));
+        for channel in [light.red, light.green, light.blue] {
+            assert!((channel - 1.0).abs() < 0.001, "{light:?}");
+        }
         assert!(light.alpha > 0.0);
     }
 

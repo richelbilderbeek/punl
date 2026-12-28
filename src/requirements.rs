@@ -2422,7 +2422,7 @@ mod tests {
                 .lines()
                 .find(|line| line.contains(&format!("[`{file}.svg`]")))
                 .unwrap();
-            let description = row.trim_end_matches(" |").rsplit(" | ").nth(1).unwrap();
+            let description = row.trim_end_matches(" |").rsplit(" | ").next().unwrap();
             assert!(
                 description.starts_with(&format!("The {name} is ")),
                 "{description}"
@@ -2869,7 +2869,7 @@ and encounter a gigantic Bes Sallur (pages 191-195)"
         }
     }
 
-    /// Tests R2.18: At [the 'Arde' page](arde.md), the table of the nsana in the book has a column
+    /// Tests R2.19: At [the 'Arde' page](arde.md), the table of the nsana in the book has a column
     /// 'Sprite' before 'Name', with a clickable sprite of each nsana, that links to the file of that sprite
     #[test]
     fn every_nsana_in_the_book_has_a_clickable_sprite() {
