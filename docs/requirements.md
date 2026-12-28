@@ -984,6 +984,7 @@ Developer mode is for the developers of the game, to test it.
 | R20.10 | F9 makes the player fly: it moves in the direction of the arrow keys, also up and down, without falling, and through blocks. Pressing F9 again makes the player walk again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L504) |
 | R20.11 | After developer mode is triggered by holding, the F keys F1 to F5, F8 and F9 are shown as images of keys at the top left, and pressing one does the same as pressing that key. This is temporary, for tablets | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L698) |
 | R20.12 | While a player character is held in [the main menu](#main-menu), the seconds to go until developer mode is triggered are counted down near the top of the screen. This is temporary, for tablets | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L754) |
+| R20.13 | Screenshots are taken without using developer mode. Only older screenshots in the 'screenshots' folder are kept for historical reasons, from [#156](https://github.com/richelbilderbeek/punl/issues/156) | To do | [1](https://github.com/richelbilderbeek/punl/issues/156) |
 
 ## 21. Continuous integration
 
