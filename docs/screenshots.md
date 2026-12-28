@@ -5,6 +5,22 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-28: version 0.40: the organisms at their size in the book, and shadows as in 2D
+
+Changes:
+
+- All organisms have their size in the book: 1 block is 0.5 m. The Ardeans are 0.8 blocks wide, the Mil Dwili is 3 by 6 blocks, the Ra Nifid 2 by 1.6 blocks
+- The Zar Hyet and the Hadmsh Hab are too small to be seen, but the character tells about them
+- The levels are 21 blocks high, so that the Mil Dwili fits in its deep pit
+- Shadows as in simple shadow casting in 2D: something is lit on its top and its side toward the sun, and casts its shadow behind the line between its extreme points
+- The player and the nsana cast their shadows by their outlines
+- The 'Arde' page has an overview of the points of interest, and no longer tells in which level things are
+- The requirements have their own sections for houses and rivers
+
+[![The lighting in level 3](screenshots/2026-12-28_release_0_40/lighting.png)](screenshots/2026-12-28_release_0_40/lighting.png)
+[![A Mil Dwili of 3 by 6 blocks](screenshots/2026-12-28_release_0_40/mil_dwili.png)](screenshots/2026-12-28_release_0_40/mil_dwili.png)
+[![The Shrine of Dahl Radam](screenshots/2026-12-28_release_0_40/shrine.png)](screenshots/2026-12-28_release_0_40/shrine.png)
+
 ## 2026-12-28: version 0.39: the sun in the menus and on the 'Start level' screen, organisms at their size in the book
 
 Changes:
