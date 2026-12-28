@@ -74,10 +74,15 @@ pub fn is_in_shadow(level: &Level, casters: &[Caster], point: Vec2, sun_angle: f
         })
 }
 
+/// How deep the sunlight lights a sprite, as a fraction of its size: only a thin strip along
+/// its top and along its side toward the sun is lit, the rest is in its own shadow
+const LIT_DEPTH: f32 = 0.3;
+
 /// Is a point in a caster, on its side away from the sun? The sides of a sprite toward the sun
-/// are lit, such as its roof when the sun is high. Deeper inside, away from the sun,
-/// the sprite is in its own shadow: where the sunlight would have to go through more of the
-/// sprite than half its smallest size
+/// are lit, such as its roof when the sun is high, or its side when the sun is low.
+/// The light enters at the top or at the side toward the sun, and lights a strip of
+/// `LIT_DEPTH` of the size of the sprite. Deeper inside, away from the sun,
+/// the sprite is in its own shadow
 #[must_use]
 pub fn is_on_the_side_away_from_the_sun(
     point: Vec2,
@@ -86,22 +91,19 @@ pub fn is_on_the_side_away_from_the_sun(
     sun: Vec2,
 ) -> bool {
     let offset = point - center;
-    offset.abs().cmplt(half_size).all()
-        && through_sprite(offset, half_size, sun) > half_size.min_element()
-}
-
-/// How far the sunlight goes through a sprite to reach a point in it,
-/// given as where it is from the center of the sprite
-fn through_sprite(offset: Vec2, half_size: Vec2, sun: Vec2) -> f32 {
-    let through = |position: f32, half: f32, speed: f32| {
-        // Without speed, the sunlight never leaves through that side: infinitely far
-        if speed >= 0.0 {
-            (half - position) / speed
-        } else {
-            (-half - position) / speed
-        }
-    };
-    through(offset.x, half_size.x, sun.x).min(through(offset.y, half_size.y, sun.y))
+    if !offset.abs().cmplt(half_size).all() {
+        return false;
+    }
+    // The distances to the top and to the side toward the sun, which the light comes through
+    let to_top = half_size.y - offset.y;
+    let to_side = half_size.x - offset.x * sun.x.signum();
+    // Which one the sunlight reaches first, going toward the sun
+    let through_top = to_top / sun.y <= to_side / sun.x.abs();
+    if through_top {
+        to_top > LIT_DEPTH * 2.0 * half_size.y
+    } else {
+        to_side > LIT_DEPTH * 2.0 * half_size.x
+    }
 }
 
 /// A color, as it is in shadow: less bright, at the minimum brightness
@@ -198,22 +200,31 @@ fn swept_shadow(caster: &ShadowCaster, direction: Vec2, y: f32) -> Vec<(f32, f32
     parts
 }
 
-/// Where, at a height, a sprite is in its own shadow: where the sunlight would have to go
-/// through more of the sprite than half its smallest size, see `is_on_the_side_away_from_the_sun`
+/// Where, at a height, a sprite is in its own shadow: where the sunlight does not light it,
+/// see `is_on_the_side_away_from_the_sun`
 fn own_shadow(caster: &ShadowCaster, direction: Vec2, y: f32) -> Option<(f32, f32)> {
-    let depth = caster.half_size.min_element();
+    let size = caster.half_size * 2.0;
     let low = caster.center - caster.half_size;
     let high = caster.center + caster.half_size;
-    // Through the top: the sunlight comes from above
-    if (high.y - y) / direction.y <= depth {
-        return None;
-    }
-    let (from, to) = if direction.x >= 0.0 {
-        (low.x, high.x - depth * direction.x)
+    let to_top = high.y - y;
+    // Closer to the side toward the sun than this, the sunlight comes in through the side,
+    // else through the top
+    let turn = to_top * direction.x.abs() / direction.y;
+    let lit_side = turn.min(LIT_DEPTH * size.x);
+    // The part that is in shadow, as distances from the side toward the sun
+    let (from, to) = if to_top <= LIT_DEPTH * size.y {
+        (lit_side, turn.max(lit_side))
     } else {
-        (low.x - depth * direction.x, high.x)
+        (lit_side, size.x)
     };
-    (to > from).then_some((from, to))
+    let to = to.min(size.x);
+    (to > from).then(|| {
+        if direction.x >= 0.0 {
+            (high.x - to, high.x - from)
+        } else {
+            (low.x + from, low.x + to)
+        }
+    })
 }
 
 /// Parts of a row, joined where they overlap, so that nothing is in shadow twice
@@ -836,6 +847,32 @@ mod tests {
             assert!(is_in_shadow(&level, &[temple], bottom, noon));
             assert!(is_in_2d_shadow(&rows, bottom));
         }
+    }
+
+    /// Tests R27.12: A sprite is lit on its sides toward the sun, such as its roof when the sun is
+    /// high, and is in its own shadow deeper inside, away from the sun: a thin character, with
+    /// the sun high above and a bit to the east, is lit on its east edge only, not as a whole
+    #[test]
+    fn a_thin_character_is_lit_on_the_side_toward_the_sun_only() {
+        let level = Level::new(40, 40);
+        let character: Caster = (Vec2::new(20.5, 20.0) * TILE_SIZE, Vec2::new(6.0, 16.0));
+        let sun = 80.0_f32.to_radians();
+        let rows = shadow_rows(&level, &[character], character.0, sun);
+        for y in [-12.0, 0.0, 12.0] {
+            let east = character.0 + Vec2::new(5.0, y);
+            let middle = character.0 + Vec2::new(0.0, y);
+            let west = character.0 + Vec2::new(-5.0, y);
+            assert!(!is_in_shadow(&level, &[character], east, sun));
+            assert!(is_in_shadow(&level, &[character], middle, sun));
+            assert!(is_in_shadow(&level, &[character], west, sun));
+            assert!(!is_in_2d_shadow(&rows, east));
+            assert!(is_in_2d_shadow(&rows, middle));
+            assert!(is_in_2d_shadow(&rows, west));
+        }
+        // The head is lit from above
+        let head = character.0 + Vec2::new(-5.0, 14.0);
+        assert!(!is_in_shadow(&level, &[character], head, sun));
+        assert!(!is_in_2d_shadow(&rows, head));
     }
 
     /// Tests R27.14: The pillars of a shrine block the sunlight, and the opening between them
