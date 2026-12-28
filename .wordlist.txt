@@ -219,3 +219,6 @@ fangame
 itch
 io
 glibc
+devlog
+Devlog
+devlogs

@@ -2917,6 +2917,44 @@ mod tests {
         assert!(release.contains("secrets.BUTLER_API_KEY"));
     }
 
+    /// Tests R2.26: The website has a 'Devlog' page with a post for each version since version 0.39,
+    /// the first version on itch.io, each linking to the same post on the devlog on itch.io, from
+    /// [#162](https://github.com/richelbilderbeek/punl/issues/162)
+    #[test]
+    fn the_website_has_a_devlog_page_like_on_itch_io() {
+        assert!(read("zensical.toml").contains("\"Devlog\" = \"devlog.md\""));
+        let minor: u32 = read("Cargo.toml")
+            .lines()
+            .find_map(|line| line.strip_prefix("version = \"0."))
+            .unwrap()
+            .split('.')
+            .next()
+            .unwrap()
+            .parse()
+            .unwrap();
+        let page = read("docs/devlog.md");
+        for version in 39..=minor {
+            let section = page
+                .split("\n## ")
+                .find(|section| {
+                    section
+                        .lines()
+                        .next()
+                        .unwrap()
+                        .starts_with(&format!("Version 0.{version}:"))
+                })
+                .unwrap_or_else(|| panic!("No devlog post for version 0.{version}"));
+            assert!(
+                section.contains("https://richelbilderbeek.itch.io/punl/devlog/"),
+                "version 0.{version}"
+            );
+            assert!(
+                section.contains(&format!("/version-0{version}-")),
+                "version 0.{version}"
+            );
+        }
+    }
+
     /// Tests R31.1: The 'Arde' page does not tell in which level things are encountered.
     /// This information is in Table 4 instead
     #[test]
