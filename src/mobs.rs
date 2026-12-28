@@ -261,7 +261,7 @@ mod tests {
     }
 
     /// Tests R12.19: A Bar Prala is a mushroom: a neutral mob that is stationary.
-    /// Players and enemies bounce off it
+    /// The player and enemies bounce off it
     #[test]
     fn players_and_enemies_bounce_off_a_bar_prala() {
         bounce_off(Tile::BarPrala);
@@ -316,7 +316,7 @@ mod tests {
         assert!(!enemy.overlaps(&crop));
     }
 
-    /// Tests R8.6: The shrine of Dahl Radam cannot be walked through, neither by players nor the enemy.
+    /// Tests R8.6: The shrine of Dahl Radam cannot be walked through, neither by the player nor the enemy.
     /// Instead, they either bounce against it and/or have to travel over it
     #[test]
     fn players_and_enemies_cannot_walk_through_the_shrine() {
@@ -412,7 +412,7 @@ mod tests {
     }
 
     /// Tests R12.20: A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
-    /// Players and enemies walk on top of it
+    /// The player and enemies walk on top of it
     #[test]
     fn players_and_enemies_walk_on_top_of_a_jirri_basla() {
         let mut app = play_with(Tile::JirriBasla);

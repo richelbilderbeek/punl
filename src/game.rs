@@ -4266,7 +4266,7 @@ mod tests {
     }
 
     /// Tests R7.1: The 2D view shows the level as a regular 2D platform game would: its blocks, the
-    /// players, the enemies and the items as their sprites
+    /// player, the enemies and the items as their sprites
     /// Tests R7.1.1: The 2D view is shown in [developer mode](#20-developer-mode) (with F1), after
     /// triggering a flashbang, after dying, and while a level is cleared
     /// Tests R7.1.2: When the 2D view is not shown, only [the Ardean View](#6-ardean-view) is shown

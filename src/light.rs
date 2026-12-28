@@ -692,7 +692,7 @@ mod tests {
         assert_ne!(*sunlights.single(app.world()).unwrap(), Visibility::Hidden);
     }
 
-    /// Tests R27.7: Both the blocks and the moving creatures (the players, the enemies and the
+    /// Tests R27.7: Both the blocks and the moving creatures (the player, the enemies and the
     /// mobs) cast shadows, in the Ardean View and in the 2D view
     #[test]
     fn blocks_and_creatures_cast_shadows() {

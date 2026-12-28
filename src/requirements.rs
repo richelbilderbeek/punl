@@ -1195,7 +1195,7 @@ mod tests {
     /// of the game
     /// Tests R22.8.3: The 'Arde' page shows the map of Arde of [the 'Start level'
     /// screen](#start-level-screen) and an image of the planet Arde
-    /// Tests R22.8.4: The 'Arde' page shows the sprites of the players (who are nsana) and the
+    /// Tests R22.8.4: The 'Arde' page shows the sprite of the player (who is an nsana) and the
     /// sprite of a closed door (the swing stairs and the door together)
     /// Tests R22.8.5: The 'Arde' page shows the sprite of every plant and animal that it describes.
     /// Plants and animals that are not in the game yet have a sprite too

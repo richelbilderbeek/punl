@@ -1772,7 +1772,7 @@ mod tests {
         );
     }
 
-    /// Tests R12.18: Besides the players, there are other nsana in the game: neutral mobs, that
+    /// Tests R12.18: Besides the player, there are other nsana in the game: neutral mobs, that
     /// have the same outline as the player, as the player is an nsana too, but in blues
     /// Tests R12.18.3: Every level has 1 nsana, apart from the city levels, levels 4 and 8, which
     /// have 5

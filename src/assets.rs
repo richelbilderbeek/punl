@@ -880,7 +880,7 @@ mod tests {
             .collect()
     }
 
-    /// Tests R8.4: The players and the items (the cross, the fire flower, the star and the extra life)
+    /// Tests R8.4: The player and the items (the cross, the fire flower, the star and the extra life)
     #[test]
     fn players_and_items_are_outlines_at_any_angle_darker_when_steeper() {
         for name in ["player_1", "player_2", "cross", "extra_life"] {

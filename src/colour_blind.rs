@@ -251,7 +251,7 @@ mod tests {
         assert_eq!(sprite_path(COLOUR_BLIND_TILESET, false), REGULAR_TILESET);
     }
 
-    /// Tests R28.7: With the colour-blind colours, the 2D view also shows the players and the cross
+    /// Tests R28.7: With the colour-blind colours, the 2D view also shows the player and the cross
     /// in the colour-blind colours
     #[test]
     fn the_players_are_shown_in_the_colour_blind_colours() {

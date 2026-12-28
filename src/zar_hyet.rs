@@ -188,7 +188,7 @@ mod tests {
         assert!(close > far, "{close} close, {far} far");
     }
 
-    /// Tests R12.23.3: Players and enemies walk over a Zar Hyet
+    /// Tests R12.23.3: The player and enemies walk over a Zar Hyet
     #[test]
     fn players_and_enemies_walk_over_a_zar_hyet() {
         let mut app = play_with_zar_hyet();
