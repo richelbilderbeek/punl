@@ -55,6 +55,18 @@ with the journey from Punizla in the west to Vanizla in the east:
 
 [![The map of Arde, as on the 'Start level' screen](sprites/arde.svg){ width="512" }](sprites/arde.svg)
 
+### Weather
+
+The weather is very regular, as it is every day. On the slopes of Dahl Radam it rains
+every day, all year round:
+
+| When | Rain | Wind |
+| --- | --- | --- |
+| Before dawn | No | A wind blows from the east |
+| Morning | Yes | Calm, no wind |
+| Afternoon | Yes | A strong wind blows from the west |
+| Evening | No | The westerly dies down, then it is calm |
+
 ## Day, night, weather and seasons
 
 [![Arde and Nagas around Shems: in summer, Arde is twice as close to Shems as in winter](images/arde_orbit.svg){ width="480" }](images/arde_orbit.svg)

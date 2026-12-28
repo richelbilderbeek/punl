@@ -2785,6 +2785,18 @@ and encounter a gigantic Bes Sallur (pages 191-195)"
         assert!(arde.contains("the game takes some liberty from the book"));
     }
 
+    /// Tests R2.18: At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a
+    /// table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind'
+    /// (how the wind blows)
+    #[test]
+    fn the_arde_page_has_a_weather_table() {
+        let arde = read("docs/arde.md");
+        let geography = arde.split("## Geography").nth(1).unwrap();
+        let weather = geography.split("### Weather").nth(1).unwrap();
+        let weather = weather.split("\n## ").next().unwrap();
+        assert!(weather.contains("| When | Rain | Wind |"));
+    }
+
     /// Tests R2.17: At [the 'Arde' page](arde.md), all nsana on Arde are named and described
     #[test]
     fn all_nsana_are_named_on_the_arde_page() {
