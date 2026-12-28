@@ -2865,7 +2865,34 @@ and encounter a gigantic Bes Sallur (pages 191-195)"
             "Fls Bwit",
             "Ajemsana",
         ] {
-            assert!(table.contains(&format!("| {name}")), "{name}");
+            assert!(table.contains(&format!("| {name} |")), "{name}");
+        }
+    }
+
+    /// Tests R2.18: At [the 'Arde' page](arde.md), the table of the nsana in the book has a column
+    /// 'Sprite' before 'Name', with a clickable sprite of each nsana, that links to the file of that sprite
+    #[test]
+    fn every_nsana_in_the_book_has_a_clickable_sprite() {
+        let arde = read("docs/arde.md");
+        let table = arde.split("### The nsana in the book").nth(1).unwrap();
+        let table = table.split("###").next().unwrap();
+        assert!(table.contains("| Sprite | Name | Who they are |"));
+        let rows: Vec<&str> = table
+            .lines()
+            .filter(|line| line.starts_with("| [!["))
+            .collect();
+        assert_eq!(rows.len(), 14);
+        for row in rows {
+            let sprites = row.split(" | ").next().unwrap();
+            for sprite in sprites.split("](").skip(1).step_by(2) {
+                // `[![name](file.svg){ width="32" }](file.svg)`: the image and its link are the same file
+                let file = sprite.split(')').next().unwrap();
+                assert!(row.contains(&format!("]({file})")), "{row}");
+                let on_disk = file
+                    .replace("sprites/", "assets/sprites/")
+                    .replace("nsana/", "assets/nsana/");
+                assert!(std::path::Path::new(&on_disk).exists(), "{on_disk}");
+            }
         }
     }
 }

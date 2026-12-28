@@ -35,6 +35,10 @@ def main():
     for name in sorted(os.listdir("assets/sprites")):
         if name.endswith(".svg"):
             shutil.copy(f"assets/sprites/{name}", f"docs/sprites/{name}")
+    # The sprites of the nsana in the book, for the 'Arde' page
+    os.makedirs("docs/nsana", exist_ok=True)
+    for name in sorted(os.listdir("assets/nsana")):
+        shutil.copy(f"assets/nsana/{name}", f"docs/nsana/{name}")
     # The versions of the sprites for the 2D view, which also show their insides
     os.makedirs("docs/sprites_2d", exist_ok=True)
     for name in sorted(os.listdir("assets/sprites_2d")):

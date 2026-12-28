@@ -159,22 +159,22 @@ and the baby develops inside.
 
 These are all the nsana that the book names:
 
-| Name | Who they are |
-|------|--------------|
-| Yendred | A young Punizlan, the main character, who travels east from Punizla to Vanizla to learn the knowledge beyond thought. In the game, the player is Yendred |
-| Yendred's father | A fisherman of Punizla, with whom Yendred fishes on Fiddib Har |
-| Tssil | A Punizlan woman whom Yendred meets, and has to pass, at the start of his journey |
-| Drabk | A Vanizlan, called 'the Sharak of Okbra', whom Yendred seeks: some say he is near the shrine of Amada, others in the town of Okbra |
-| Tba Kryd | A philosopher, travelling west, whom Yendred meets in an abandoned Ra Nifid burrow, and with whom he later travels by balloon |
-| Ladrd | Yendred's former schoolmate, an apprentice scientist at the Punizlan institute, who shows him around in Maj Nunblt |
-| Tba Shrin | A scientist of the Punizlan institute, who explains how electricity and magnetism work together |
-| Tba Hlyak | A scientist of the Punizlan institute, through whom we learn about life on Arde |
-| The Rdidn brothers | Two inventors, whose laboratory Yendred visits, and who build cars |
-| Na | The eldest daughter of the family that Yendred stays with in Sema Rhublt, distant relations on his mother's side, who tours the city with him |
-| Trab | The smallest child of that family |
-| Dar Jisbo | One of Punizla's greatest artists, in Sema Rhublt |
-| Fls Bwit | A great Punizlan artist of the century before, who painted 'Lady with Basket of Kobor Hoot' |
-| Ajemsana | A very strange Punizlan of ancient times, who spent his whole life speculating on the nature of things |
+| Sprite | Name | Who they are |
+|--------|------|--------------|
+| [![Yendred](sprites/player_1.svg){ width="32" }](sprites/player_1.svg) | Yendred | A young Punizlan, the main character, who travels east from Punizla to Vanizla to learn the knowledge beyond thought. In the game, the player is Yendred |
+| [![Yendred's father](nsana/yendreds_father.svg){ width="32" }](nsana/yendreds_father.svg) | Yendred's father | A fisherman of Punizla, with whom Yendred fishes on Fiddib Har |
+| [![Tssil](nsana/tssil.svg){ width="32" }](nsana/tssil.svg) | Tssil | A Punizlan woman whom Yendred meets, and has to pass, at the start of his journey |
+| [![Drabk](sprites/player_2.svg){ width="32" }](sprites/player_2.svg) | Drabk | A Vanizlan, called 'the Sharak of Okbra', whom Yendred seeks: some say he is near the shrine of Amada, others in the town of Okbra |
+| [![Tba Kryd](nsana/tba_kryd.svg){ width="32" }](nsana/tba_kryd.svg) | Tba Kryd | A philosopher, travelling west, whom Yendred meets in an abandoned Ra Nifid burrow, and with whom he later travels by balloon |
+| [![Ladrd](nsana/ladrd.svg){ width="32" }](nsana/ladrd.svg) | Ladrd | Yendred's former schoolmate, an apprentice scientist at the Punizlan institute, who shows him around in Maj Nunblt |
+| [![Tba Shrin](nsana/tba_shrin.svg){ width="32" }](nsana/tba_shrin.svg) | Tba Shrin | A scientist of the Punizlan institute, who explains how electricity and magnetism work together |
+| [![Tba Hlyak](nsana/tba_hlyak.svg){ width="32" }](nsana/tba_hlyak.svg) | Tba Hlyak | A scientist of the Punizlan institute, through whom we learn about life on Arde |
+| [![The Rdidn brothers](nsana/rdidn_brother_1.svg){ width="32" }](nsana/rdidn_brother_1.svg) [![The Rdidn brothers](nsana/rdidn_brother_2.svg){ width="32" }](nsana/rdidn_brother_2.svg) | The Rdidn brothers | Two inventors, whose laboratory Yendred visits, and who build cars |
+| [![Na](nsana/na.svg){ width="32" }](nsana/na.svg) | Na | The eldest daughter of the family that Yendred stays with in Sema Rhublt, distant relations on his mother's side, who tours the city with him |
+| [![Trab](nsana/trab.svg){ width="32" }](nsana/trab.svg) | Trab | The smallest child of that family |
+| [![Dar Jisbo](nsana/dar_jisbo.svg){ width="32" }](nsana/dar_jisbo.svg) | Dar Jisbo | One of Punizla's greatest artists, in Sema Rhublt |
+| [![Fls Bwit](nsana/fls_bwit.svg){ width="32" }](nsana/fls_bwit.svg) | Fls Bwit | A great Punizlan artist of the century before, who painted 'Lady with Basket of Kobor Hoot' |
+| [![Ajemsana](nsana/ajemsana.svg){ width="32" }](nsana/ajemsana.svg) | Ajemsana | A very strange Punizlan of ancient times, who spent his whole life speculating on the nature of things |
 
 ### Houses and cities
 
