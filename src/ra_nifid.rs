@@ -166,7 +166,7 @@ mod tests {
     const SURFACE: f32 = 5.0 * TILE_SIZE;
 
     /// A flat level of 18 rows, with the top of the ground at row 13, and the burrow of a
-    /// Ra Nifid at column 20, from row 13 to 15
+    /// Ra Nifid at columns 20 and 21, from row 13 to 15
     fn burrow_level() -> Level {
         let mut level = Level::new(40, 18);
         for column in 0..40 {
@@ -175,8 +175,10 @@ mod tests {
             }
         }
         level.set_tile(2, 12, Tile::PlayerStart);
-        for row in 13..15 {
-            level.set_tile(20, row, Tile::Empty);
+        for column in [20, 21] {
+            for row in 13..15 {
+                level.set_tile(column, row, Tile::Empty);
+            }
         }
         level.set_tile(20, 15, Tile::RaNifid);
         level
@@ -217,14 +219,16 @@ mod tests {
         )
     }
 
-    /// Tests R12.27.3: A Ra Nifid waits in its burrow: a vertical shaft of 1 block wide and
-    /// 3 blocks deep, in which it stands with its head 1 block below the surface
+    /// Tests R12.27.3: A Ra Nifid waits in its burrow: a vertical shaft of 2 blocks wide and
+    /// 3 blocks deep, in which it stands with its head 1.4 blocks below the surface
     #[test]
     fn a_ra_nifid_waits_in_its_burrow() {
         let mut app = play(&burrow_level(), "ra_nifid_waits");
         let start = ra_nifid(&mut app);
-        assert_eq!(start.position.x, 20.5 * TILE_SIZE);
-        assert_eq!(start.position.y + start.size.y / 2.0, SURFACE - TILE_SIZE);
+        // In the middle of its shaft, which is at columns 20 and 21
+        assert_eq!(start.position.x, 21.0 * TILE_SIZE);
+        let head = start.position.y + start.size.y / 2.0;
+        assert!((head - (SURFACE - 1.4 * TILE_SIZE)).abs() < 0.01, "{head}");
         for _ in 0..100 {
             set_player(&mut app, on_the_ground(4.0), Vec2::ZERO);
             app.update();
@@ -259,12 +263,14 @@ mod tests {
     #[test]
     fn a_dashing_ra_nifid_jumps_over_walls() {
         let mut level = burrow_level();
-        level.set_tile(22, 12, Tile::Ground);
+        // A wall, one block east of its burrow
+        level.set_tile(23, 12, Tile::Ground);
         let mut app = play(&level, "ra_nifid_jumps");
-        let ground = SURFACE + TILE_SIZE;
+        // Where its middle is when it stands on the ground
+        let ground = SURFACE + crate::organisms::Organism::RaNifid.size().y / 2.0;
         let mut highest = ground;
         for _ in 0..180 {
-            set_player(&mut app, on_the_ground(24.0), Vec2::ZERO);
+            set_player(&mut app, on_the_ground(25.0), Vec2::ZERO);
             app.update();
             if state(&mut app) == RaNifidState::Dashing {
                 highest = highest.max(ra_nifid(&mut app).position.y);

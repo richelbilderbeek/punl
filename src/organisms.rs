@@ -154,6 +154,43 @@ mod tests {
         }
     }
 
+    /// The size of an organism in the game
+    fn size_in_the_game(organism: Organism) -> Vec2 {
+        use crate::enemies::EnemyKind;
+        use crate::mobs::MobKind;
+        match organism {
+            Organism::Ardean => crate::game::PLAYER_SIZE,
+            Organism::JirriBasla => MobKind::JirriBasla.size(),
+            Organism::IlmaKabosh => MobKind::IlmaKabosh.size(),
+            Organism::MilDwili => EnemyKind::MilDwili.size(),
+            Organism::KoborHoot => crate::opening::sea_life_size("kobor_hoot"),
+            Organism::AraHoot => crate::opening::sea_life_size("ara_hoot"),
+            Organism::TahtiNeml => EnemyKind::TahtiNeml.size(),
+            Organism::BesSallur => EnemyKind::BesSallur.size(),
+            Organism::RaNifid => MobKind::RaNifid.size(),
+            Organism::BalatSrar => EnemyKind::BalatSrar.size(),
+            Organism::ZarHyet => crate::zar_hyet::ZAR_HYET_SIZE,
+            Organism::HadmshHab => crate::opening::sea_life_size("hadmsh_hab"),
+            Organism::BarPrala => MobKind::BarPrala.size(),
+        }
+    }
+
+    /// Tests R30.4: The game displays the organisms at the correct size, as in Table 3. An
+    /// organism that would be 1 pixel or smaller is not displayed in the game, but is mentioned
+    /// during the journey, see R17.9, from [#143](https://github.com/richelbilderbeek/punl/issues/143)
+    #[test]
+    fn the_game_displays_the_organisms_at_their_size() {
+        for organism in Organism::ALL {
+            let size = size_in_the_game(organism);
+            let wanted = organism.meters() * PIXELS_PER_METER;
+            assert!(
+                (size - wanted).abs().max_element() < 0.001,
+                "{}",
+                organism.name()
+            );
+        }
+    }
+
     /// Helps to test R30.4: an organism that would be 1 pixel or smaller is not displayed in the
     /// game. On the screen, at the regular zoom, a block is 38.4 pixels
     #[test]

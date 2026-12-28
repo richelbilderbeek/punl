@@ -586,11 +586,11 @@ Table 1: which enemies are introduced at which level
 |----|-------------|--------|-------|
 | R12.27 | As in the book, a Ra Nifid is a dangerous animal: touching it hurts the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L360) |
 | R12.27.1 | Ra Nifid are present in the levels outside of the cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L393) |
-| R12.27.2 | A Ra Nifid is 2 blocks high and 1 block wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L402) |
-| R12.27.3 | A Ra Nifid waits in its burrow: a vertical shaft of 1 block wide and 3 blocks deep, in which it stands with its head 1 block below the surface | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L220) |
-| R12.27.4 | When a player comes within 4 blocks of its burrow, a Ra Nifid climbs out and dashes at the player, at twice the speed of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L236) |
-| R12.27.5 | While dashing, a Ra Nifid jumps over walls, as high as a player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L258) |
-| R12.27.6 | After dashing for 3 seconds, a Ra Nifid walks back to its burrow and climbs down into it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L282) |
+| R12.27.2 | A Ra Nifid is 2 blocks wide and 1.6 blocks high (as in Table 3) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L402) |
+| R12.27.3 | A Ra Nifid waits in its burrow: a vertical shaft of 2 blocks wide and 3 blocks deep, in which it stands with its head 1.4 blocks below the surface | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L222) |
+| R12.27.4 | When a player comes within 4 blocks of its burrow, a Ra Nifid climbs out and dashes at the player, at twice the speed of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L240) |
+| R12.27.5 | While dashing, a Ra Nifid jumps over walls, as high as a player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L262) |
+| R12.27.6 | After dashing for 3 seconds, a Ra Nifid walks back to its burrow and climbs down into it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L288) |
 
 ### Hadmsh Hab
 
@@ -1282,7 +1282,7 @@ Requirements about the organisms of Arde, from [#117](https://github.com/richelb
 | R30.1 | The organisms of Arde in the game follow the book, as in Table 3. Where the book and the game differ, the book is right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2765) |
 | R30.2 | Table 3 shows, for each organism in the game, its name (linking to its sprite), how it looks, the organism on Earth it is most similar to, and its size (width × height) in meters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2767) |
 | R30.3 | Every organism in Table 3 is described on [the 'Arde' page](arde.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2793) |
-| R30.4 | The game displays the organisms at the correct size, as in Table 3. An organism that would be 1 pixel or smaller is not displayed in the game, but is mentioned during the journey, see R17.9, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | To do | [1](https://github.com/richelbilderbeek/punl/issues/143) |
+| R30.4 | The game displays the organisms at the correct size, as in Table 3. An organism that would be 1 pixel or smaller is not displayed in the game, but is mentioned during the journey, see R17.9, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/organisms.rs#L178) |
 | R30.4.1 | The game's block size is based on the height of an nsana: an nsana is 2 blocks high, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L257) |
 
 Table 3: the organisms of Arde in the game.

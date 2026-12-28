@@ -501,9 +501,10 @@ JIRRI_BASLA_FIELD = 40
 ZAR_HYETS = {3: 6, 4: 1, 6: 1, 7: 6}
 
 
-# The Ra Nifid, a dangerous animal of one block wide and two blocks high, lives outside of the cities,
-# in a burrow of this depth, in blocks
+# The Ra Nifid, a dangerous animal of 2 blocks wide and 1.6 blocks high, lives outside of the cities,
+# in a burrow of this width and depth, in blocks
 RA_NIFID_BURROW_DEPTH = 3
+RA_NIFID_BURROW_WIDTH = 2
 RA_NIFID_LEVELS = [1, 2, 3, 5, 6, 7, 9]
 
 
@@ -522,16 +523,19 @@ def add_neutral_mobs(level, number, places, take, tops, rng):
         take(column - 2, column + SHRINE_WIDTH + 1)
     if number in RA_NIFID_LEVELS:
         # Not chosen at random, so that the rest of the level stays the same
-        candidates = [column for column in places(1, 2) if 20 < column < FINISH_COLUMN - 10
+        candidates = [column for column in places(RA_NIFID_BURROW_WIDTH, 2)
+                      if 20 < column < FINISH_COLUMN - 10
                       and tops[column] + RA_NIFID_BURROW_DEPTH < HEIGHT]
         assert candidates, f"No room for a Ra Nifid in level {number}"
         column = candidates[len(candidates) // 3]
-        # It waits in its burrow, a shaft of 1 block wide and 3 blocks deep, as in the book
+        # It waits in its burrow, a shaft of 2 blocks wide and 3 blocks deep, as in the book.
+        # Its tile is the one at the left of the bottom of the shaft
         top = tops[column]
-        for row in range(top, top + RA_NIFID_BURROW_DEPTH):
-            level.set(column, row, EMPTY)
+        for offset in range(RA_NIFID_BURROW_WIDTH):
+            for row in range(top, top + RA_NIFID_BURROW_DEPTH):
+                level.set(column + offset, row, EMPTY)
         level.set(column, top + RA_NIFID_BURROW_DEPTH - 1, RA_NIFID)
-        take(column - 2, column + 2)
+        take(column - 2, column + RA_NIFID_BURROW_WIDTH + 1)
     if number in BAR_PRALA_LEVELS:
         for _ in range(BAR_PRALAS):
             candidates = [column for column in places(1, 2) if 20 < column < FINISH_COLUMN - 10]
@@ -581,7 +585,7 @@ def add_dam_remnants(level, number, tops, steps, rng):
 
 
 # The seeds of the levels for which the default seed gives a level in which not all houses fit
-SEEDS = {9: 2009}
+SEEDS = {1: 2001, 9: 2009}
 
 
 def main():

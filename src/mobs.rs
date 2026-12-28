@@ -49,7 +49,7 @@ impl MobKind {
             MobKind::BarPrala => Organism::BarPrala.size(),
             MobKind::JirriBasla => Organism::JirriBasla.size(),
             MobKind::Shrine => Vec2::splat(3.0 * TILE_SIZE),
-            MobKind::RaNifid => Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE),
+            MobKind::RaNifid => Organism::RaNifid.size(),
             MobKind::IlmaKabosh => Organism::IlmaKabosh.size(),
         }
     }
@@ -399,12 +399,12 @@ mod tests {
         }
     }
 
-    /// Tests R12.27.2: A Ra Nifid is 2 blocks high and 1 block wide
+    /// Tests R12.27.2: A Ra Nifid is 2 blocks wide and 1.6 blocks high (as in Table 3)
     #[test]
-    fn a_ra_nifid_is_2_blocks_high_and_1_block_wide() {
+    fn a_ra_nifid_is_as_big_as_in_table_3() {
         let mut app = play_with(Tile::RaNifid);
         app.update();
-        assert_eq!(mob(&mut app).size, Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE));
+        assert_eq!(mob(&mut app).size, Vec2::new(2.0, 1.6) * TILE_SIZE);
     }
 
     /// A floating or bouncing enemy that bumps into a mob bounces back
