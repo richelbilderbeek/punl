@@ -53,6 +53,7 @@ The requirements of these requirements.
 | R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2848) |
 | R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2836) |
 | R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2872) |
+| R2.20 | The game is true 2D: sprites do not overlap, as they cannot in a 2D world. The only exceptions are when overlap improves the gameplay, e.g. when a player is hit by a spike | To do | [1](https://github.com/richelbilderbeek/punl/issues/142) |
 
 ## 3. Technical
 
