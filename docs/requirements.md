@@ -1331,9 +1331,9 @@ Requirements about the points of interest of Arde, from [#153](https://github.co
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R32.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2933) |
-| R32.2 | The points of interest are listed in Table 5, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2935) |
-| R32.3 | Every point of interest in Table 5 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2954) |
+| R32.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2979) |
+| R32.2 | The points of interest are listed in Table 5, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2981) |
+| R32.3 | Every point of interest in Table 5 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3000) |
 
 Table 5: the points of interest of Arde.
 

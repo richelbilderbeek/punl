@@ -59,6 +59,8 @@ with the journey from Punizla in the west to Vanizla in the east:
 
 These are the places of Arde that stand out, from west to east:
 
+[![The Shrine of Dahl Radam, in the sun](images/arde_shrine.png){ width="384" }](images/arde_shrine.png)
+
 | Place | Where | Description |
 |-------|-------|-------------|
 | Fiddib Har | West and east of Ajem Kollosh | The ocean that covers three quarters of Arde. Ardeans fish and sail here. In the game, it is far behind the player once the journey has started |
