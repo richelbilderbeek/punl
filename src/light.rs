@@ -1018,10 +1018,11 @@ mod tests {
             })
             .collect();
         let sun = sun_angle(9, false);
-        // The fastest of a few runs, so that other tests that run at the same time,
-        // on the same computer, do not make it seem slower
+        // The fastest of a few runs, spread over a few seconds, so that other tests that run at
+        // the same time, on the same computer, do not make it seem slower
         let milliseconds = (0..30)
             .map(|_| {
+                std::thread::sleep(std::time::Duration::from_millis(100));
                 let start = std::time::Instant::now();
                 let _ = view_colors_in_light(&level, &[], &casters, center, SIGHT_DISTANCE, sun);
                 let _ = shadow_rows(&level, &casters, center, sun);
