@@ -1245,6 +1245,8 @@ Requirements about the organisms of Arde, from [#117](https://github.com/richelb
 | R30.1 | The organisms of Arde in the game follow the book, as in Table 3. Where the book and the game differ, the book is right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2762) |
 | R30.2 | Table 3 shows, for each organism in the game, its name (linking to its sprite), how it looks, the organism on Earth it is most similar to, and its size (width × height) in meters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2764) |
 | R30.3 | Every organism in Table 3 is described on [the 'Arde' page](arde.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2790) |
+| R30.4 | The game displays the organisms at the correct size, as in Table 3, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | To do | [1](https://github.com/richelbilderbeek/punl/issues/143) |
+| R30.4.1 | The game's block size is based on the height of an nsana: an nsana is 2 blocks high, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | To do | [1](https://github.com/richelbilderbeek/punl/issues/143) |
 
 Table 3: the organisms of Arde in the game.
 The book gives the size of the Bes Sallur only; the other sizes, marked with ~, are estimates.
