@@ -14,7 +14,7 @@ on the continent of Ajem Kollosh.
 
 The game takes place after the book.
 
-In the book, Yendrer has travelled from west to east. In this
+In the book, Yendred has travelled from west to east. In this
 game, he will travel eastward again.
 
 ## Why is it chosen to make the game take place after the story in the book?

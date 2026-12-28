@@ -196,7 +196,7 @@ mod tests {
         assert!(game_won_texts(&mut app).contains("Expert"));
     }
 
-    /// Tests R4.2: After finishing Beginner mode, the game is in Expert mode,
+    /// Helps to test R4.2: After finishing Beginner mode, the game is in Expert mode,
     /// and after finishing Expert mode, it stays in Expert mode
     #[test]
     fn finishing_a_mode_advances_the_game_mode() {

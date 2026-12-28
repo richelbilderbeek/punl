@@ -78,6 +78,15 @@ pub fn is_in_shadow(level: &Level, casters: &[Caster], point: Vec2, sun_angle: f
 /// its top and along its side toward the sun is lit, the rest is in its own shadow
 const LIT_DEPTH: f32 = 0.3;
 
+/// The sunlight only lights the top of a sprite when the sun is almost straight above it,
+/// less than this many degrees from straight up. Else, only its side toward the sun is lit
+const OVERHEAD_DEGREES: f32 = 10.0;
+
+/// Is the sun almost straight above, so that it lights the top of a sprite?
+fn is_overhead(sun: Vec2) -> bool {
+    sun.x.abs() < OVERHEAD_DEGREES.to_radians().sin()
+}
+
 /// Is a point in a caster, on its side away from the sun? The sides of a sprite toward the sun
 /// are lit, such as its roof when the sun is high, or its side when the sun is low.
 /// The light enters at the top or at the side toward the sun, and lights a strip of
@@ -97,8 +106,9 @@ pub fn is_on_the_side_away_from_the_sun(
     // The distances to the top and to the side toward the sun, which the light comes through
     let to_top = half_size.y - offset.y;
     let to_side = half_size.x - offset.x * sun.x.signum();
-    // Which one the sunlight reaches first, going toward the sun
-    let through_top = to_top / sun.y <= to_side / sun.x.abs();
+    // Which one the sunlight reaches first, going toward the sun. The top is only lit when the
+    // sun is almost straight above
+    let through_top = is_overhead(sun) && to_top / sun.y <= to_side / sun.x.abs();
     if through_top {
         to_top > LIT_DEPTH * 2.0 * half_size.y
     } else {
@@ -210,21 +220,23 @@ fn own_shadow(caster: &ShadowCaster, direction: Vec2, y: f32) -> Option<(f32, f3
     // Closer to the side toward the sun than this, the sunlight comes in through the side,
     // else through the top
     let turn = to_top * direction.x.abs() / direction.y;
-    let lit_side = turn.min(LIT_DEPTH * size.x);
-    // The part that is in shadow, as distances from the side toward the sun
-    let (from, to) = if to_top <= LIT_DEPTH * size.y {
+    // The part that is in shadow, as distances from the side toward the sun. With the sun not
+    // straight above, only the side toward the sun is lit
+    let (from, to) = if !is_overhead(direction) {
+        (LIT_DEPTH * size.x, size.x)
+    } else if to_top <= LIT_DEPTH * size.y {
+        let lit_side = turn.min(LIT_DEPTH * size.x);
         (lit_side, turn.max(lit_side))
     } else {
-        (lit_side, size.x)
+        (turn.min(LIT_DEPTH * size.x), size.x)
     };
     let to = to.min(size.x);
-    (to > from).then(|| {
-        if direction.x >= 0.0 {
-            (high.x - to, high.x - from)
-        } else {
-            (low.x + from, low.x + to)
-        }
-    })
+    let part = if direction.x >= 0.0 {
+        (high.x - to, high.x - from)
+    } else {
+        (low.x + from, low.x + to)
+    };
+    (to > from).then_some(part)
 }
 
 /// Parts of a row, joined where they overlap, so that nothing is in shadow twice
@@ -849,9 +861,10 @@ mod tests {
         }
     }
 
-    /// Tests R27.12: A sprite is lit on its sides toward the sun, such as its roof when the sun is
-    /// high, and is in its own shadow deeper inside, away from the sun: a thin character, with
-    /// the sun high above and a bit to the east, is lit on its east edge only, not as a whole
+    /// Tests R27.15: The top of a sprite is only lit when the sun is almost straight above it,
+    /// less than 10 degrees from straight up. Else, a sprite is lit on its side toward the sun
+    /// only: a character with the sun high and a bit to the east is lit on its east side, and is
+    /// in its own shadow on its west side, its head included
     #[test]
     fn a_thin_character_is_lit_on_the_side_toward_the_sun_only() {
         let level = Level::new(40, 40);
@@ -869,10 +882,13 @@ mod tests {
             assert!(is_in_2d_shadow(&rows, middle));
             assert!(is_in_2d_shadow(&rows, west));
         }
-        // The head is lit from above
-        let head = character.0 + Vec2::new(-5.0, 14.0);
-        assert!(!is_in_shadow(&level, &[character], head, sun));
-        assert!(!is_in_2d_shadow(&rows, head));
+        // The head is lit on its side toward the sun only, as the sun is not straight above
+        let head_west = character.0 + Vec2::new(-5.0, 14.0);
+        let head_east = character.0 + Vec2::new(5.0, 14.0);
+        assert!(is_in_shadow(&level, &[character], head_west, sun));
+        assert!(is_in_2d_shadow(&rows, head_west));
+        assert!(!is_in_shadow(&level, &[character], head_east, sun));
+        assert!(!is_in_2d_shadow(&rows, head_east));
     }
 
     /// Tests R27.14: The pillars of a shrine block the sunlight, and the opening between them

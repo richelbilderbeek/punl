@@ -733,7 +733,7 @@ mod tests {
     #[test]
     fn the_website_has_an_faq() {
         assert!(read("zensical.toml").contains("\"FAQ\" = \"faq.md\""));
-        assert_eq!(questions().len(), 6);
+        assert_eq!(questions().len(), 8);
     }
 
     /// Tests R22.9.1: 'Why is the game 'a true 2D platformer'?'
@@ -761,12 +761,38 @@ mod tests {
         assert!(questions().contains(&"How do I change the font of this website?".to_string()));
     }
 
-    /// Tests R22.9.5: 'What is that weird second font?', answered with the name of the font
+    /// Tests R22.9.5: 'What is the Ardean font?', answered with what the Ardean font is, its two
+    /// types (the open and the solid Ardean font) and a table with all characters of the font
     #[test]
     fn the_faq_tells_about_the_ardean_font() {
-        assert!(questions().contains(&"What is that weird second font?".to_string()));
+        assert!(questions().contains(&"What is the Ardean font?".to_string()));
         let faq = read("docs/faq.md");
-        assert!(faq.contains("Ardean font") && faq.contains("font-table"));
+        assert!(faq.contains("open Ardean font") && faq.contains("solid Ardean font"));
+        assert!(faq.contains("font-table"));
+    }
+
+    /// Tests R22.9.7: 'When does the game take place compared to the story in the book?',
+    /// answered with that the game takes place after the book
+    #[test]
+    fn the_faq_tells_when_the_game_takes_place() {
+        assert!(questions().contains(
+            &"When does the game take place compared to the story in the book?".to_string()
+        ));
+        assert!(read("docs/faq.md").contains("The game takes place after the book"));
+    }
+
+    /// Tests R22.9.8: 'Why is it chosen to make the game take place after the story in the
+    /// book?', answered with that it makes the player travel eastwards, which matches moving to
+    /// the right
+    #[test]
+    fn the_faq_tells_why_the_game_takes_place_after_the_book() {
+        assert!(
+            questions().contains(
+                &"Why is it chosen to make the game take place after the story in the book?"
+                    .to_string()
+            )
+        );
+        assert!(read("docs/faq.md").contains("To make the player travel eastwards"));
     }
 
     /// Tests R22.9.6: 'How is the game developed?', answered with that the game has been developed

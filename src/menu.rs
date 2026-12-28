@@ -106,20 +106,11 @@ pub fn key_of(character: char) -> Option<KeyCode> {
 }
 
 /// The main menu, which remembers which item is selected and whether the tutorial is done
-#[derive(Resource, Debug, Clone, Copy, PartialEq)]
+#[derive(Resource, Debug, Clone, Copy, PartialEq, Default)]
 pub struct Menu {
     selected_index: usize,
     /// Has the player left or finished the tutorial? If not, 'Start' starts the tutorial
     tutorial_done: bool,
-}
-
-impl Default for Menu {
-    fn default() -> Self {
-        Menu {
-            selected_index: 0,
-            tutorial_done: false,
-        }
-    }
 }
 
 impl Menu {

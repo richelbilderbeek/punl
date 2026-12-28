@@ -281,11 +281,11 @@ fn start_new_game(mut commands: Commands, menu: Res<Menu>) {
     let players = Players::new(1);
     go_to_level_of(&players, &mut commands);
     commands.insert_resource(players);
-    if !menu.tutorial_done() {
+    if menu.tutorial_done() {
+        commands.remove_resource::<TutorialPlaying>();
+    } else {
         commands.insert_resource(LevelPath(PathBuf::from(crate::level::TUTORIAL_PATH)));
         commands.insert_resource(TutorialPlaying);
-    } else {
-        commands.remove_resource::<TutorialPlaying>();
     }
 }
 
