@@ -57,6 +57,8 @@ pub enum Thing {
     Nsana,
     /// A small Bes Sallur: a flying snake
     SmallBesSallur,
+    /// An nsana travelling by balloon
+    BalloonNsana,
     /// A stationary neutral mob: a Bar Prala or a Jirri Basla
     Mob(crate::mobs::MobKind),
 }
@@ -69,6 +71,7 @@ pub fn thing_size(thing: Thing) -> f32 {
         Thing::Enemy(kind) => kind.size(),
         Thing::Mob(kind) => kind.size(),
         Thing::Nsana => crate::game::PLAYER_SIZE,
+        Thing::BalloonNsana => crate::balloon_nsana::BALLOON_SIZE,
         _ => Vec2::splat(TILE_SIZE),
     };
     size.max_element()
@@ -138,6 +141,7 @@ fn thing_svg(thing: Thing) -> &'static str {
         Thing::Enemy(crate::enemies::EnemyKind::TahtiNeml) => TAHTI_NEML_SVG,
         Thing::Nsana => NSANA_SVG,
         Thing::SmallBesSallur => crate::small_bes_sallur::SMALL_BES_SALLUR_SVG,
+        Thing::BalloonNsana => BALLOON_NSANA_SVG,
         Thing::Mob(kind) => kind.svg(),
     }
 }
@@ -220,6 +224,8 @@ const MIL_DWILI_SVG: &str = include_str!("../assets/sprites/mil_dwili.svg");
 const TAHTI_NEML_SVG: &str = include_str!("../assets/sprites/tahti_neml.svg");
 /// The nsana, a neutral mob, from which its colors are read
 const NSANA_SVG: &str = include_str!("../assets/sprites/nsana.svg");
+/// The image of an nsana travelling by balloon
+const BALLOON_NSANA_SVG: &str = include_str!("../assets/sprites/player_1_balloon.svg");
 /// The `bes_sallur`, from which the colors of bes sallurs are read
 const BES_SALLUR_SVG: &str = include_str!("../assets/sprites/bes_sallur.svg");
 
@@ -647,9 +653,10 @@ fn update_ardean_view(
     >,
     mobs: Query<(&Body, &crate::mobs::Mob), Without<Player>>,
     bodies: Query<&Body>,
-    (colour_blind, river): (
+    (colour_blind, river, balloons): (
         Option<Res<crate::colour_blind::ColourBlind>>,
         Option<Res<crate::river::River>>,
+        Query<&Body, (With<crate::balloon_nsana::BalloonNsana>, Without<Player>)>,
     ),
     cameras: Query<&Projection, With<MainCamera>>,
     mut views: Query<(&Mesh2d, &mut Transform), With<ArdeanView>>,
@@ -700,6 +707,12 @@ fn update_ardean_view(
                     };
                     (body.position, thing)
                 }))
+                // An nsana travelling by balloon
+                .chain(
+                    balloons
+                        .iter()
+                        .map(|body| (body.position, Thing::BalloonNsana)),
+                )
                 // A mob is seen as the blocks it covers
                 .chain(mobs.iter().flat_map(|(body, mob)| {
                     let blocks = (body.size.x / crate::level::TILE_SIZE).round() as i32;
