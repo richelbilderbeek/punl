@@ -47,8 +47,8 @@ Ajem Kollosh has three regions, from west to east:
 
 The landscape is flat and featureless: running water has worn the rocks of Dahl Radam
 down to pebbles and the pebbles down to fine soil, smoothing everything out.
-This is why, in the game, levels slope up towards Dahl Radam and down from it,
-and why level 5, high on the plateau, is flat.
+This is why, in the game, the levels slope up towards Dahl Radam and down from it,
+and why the level high on the plateau is flat.
 
 In the game, the 'Start level' screen shows this map of Ajem Kollosh,
 with the journey from Punizla in the west to Vanizla in the east:
@@ -65,7 +65,7 @@ every day, all year round:
 | When | Rain | Wind | Sun |
 | --- | --- | --- | --- |
 | Before dawn | No | A wind blows from the east | Below the horizon, at -10°, in the east |
-| Morning | Yes | Calm, no wind | Rising in the east, from 42° above the horizon (level 1) to straight above (level 5) |
+| Morning | Yes | Calm, no wind | Rising in the east, from 42° above the horizon to straight above |
 | Afternoon | Yes | A strong wind blows from the west | Sinking in the west, at 45° above the horizon (the opening sequence) |
 | Evening | No | The westerly dies down, then it is calm | Below the horizon, at -10°, in the west |
 
@@ -86,16 +86,15 @@ in summer it comes twice as close to Shems as in winter.
 Summers are warm and dry. Winters are cloudy and rainy.
 On the slopes of Dahl Radam it rains every day, all year round.
 
-In the game, it rains in levels 4 and 6, on the slopes of Dahl Radam,
-and in levels 3 and 7, near the fields of Jirri Basla:
+In the game, it rains on the slopes of Dahl Radam and near the fields of Jirri Basla:
 
-[![Rain on the slopes of Dahl Radam, in level 4, with a Bes Sallur hunting](images/arde_rain.png){ width="384" }](images/arde_rain.png)
+[![Rain on the slopes of Dahl Radam, with a Bes Sallur hunting](images/arde_rain.png){ width="384" }](images/arde_rain.png)
 
 Rain cannot soak into the ground, because the grains of soil touch each other
 and form a barrier. Instead, the water runs downhill as temporary rivers.
 These rivers flow over the underground houses, whose inhabitants close their hatches
 and wait until the river has passed.
-In the game, shallow rivers flow in levels 4 and 6, on the slopes of Dahl Radam.
+In the game, shallow rivers flow on the slopes of Dahl Radam.
 
 [![A temporary river flows over a closed house, and ends in a hollow with quicksand](images/arde_river.svg){ width="480" }](images/arde_river.svg)
 
@@ -127,7 +126,7 @@ and the animals and plants of the sea are in the opening sequence.
 | [![ara_hoot](sprites/ara_hoot.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/ara_hoot.svg) | The Ara Hoot is an animal that is most similar to the sardine on Earth. It is another, smaller fish of Fiddib Har | ~0.2 × 0.05 |
 | [![tahti_neml](sprites/tahti_neml.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/tahti_neml.svg) | The Tahti Neml is an animal that is most similar to the short-tailed shrew on Earth. It is a small burrowing creature, which helps to dry the soil by moving through it | ~0.1 × 0.04 |
 | [![ra_nifid](sprites/ra_nifid.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/ra_nifid.svg) | The Ra Nifid is an animal that is most similar to the chimpanzee on Earth. It is an intelligent, dangerous animal that walks on three legs and may be related to the Ardeans. It waits in a burrow next to a pond that it dams up, and dashes out at whoever comes near. In the game, it waits in its burrow and dashes at the player | ~1.0 × 0.8 |
-| [![bes_sallur](sprites/bes_sallur.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/bes_sallur.svg) [![small_bes_sallur](sprites/small_bes_sallur.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/small_bes_sallur.svg) | The Bes Sallur is an animal that is most similar to the flying snake on Earth. It is a dangerous predator of Dahl Radam that flies high above the ground, gliding on the air under its body, and swoops down to trap its prey between its head and its tail. Most are less than a meter long, but some are gigantic. In the game, it flies over levels 4 to 6, and a small Bes Sallur, less than 1 × ~0.05 m, is in the main menu | 0.9 × 0.1, some are gigantic |
+| [![bes_sallur](sprites/bes_sallur.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/bes_sallur.svg) [![small_bes_sallur](sprites/small_bes_sallur.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/small_bes_sallur.svg) | The Bes Sallur is an animal that is most similar to the flying snake on Earth. It is a dangerous predator of Dahl Radam that flies high above the ground, gliding on the air under its body, and swoops down to trap its prey between its head and its tail. Most are less than a meter long, but some are gigantic. In the game, it flies over the slopes of Dahl Radam, and a small Bes Sallur, less than 1 × ~0.05 m, is in the main menu | 0.9 × 0.1, some are gigantic |
 | [![zar_hyet](sprites/zar_hyet.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/zar_hyet.svg) | The Zar Hyet is an animal that is most similar to the roundworm on Earth. It is a tiny, thread-like creature | ~0.005 × 0.0005 |
 | [![hadmsh_hab](sprites/hadmsh_hab.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/hadmsh_hab.svg) | The Hadmsh Hab is an alga that is most similar to kelp on Earth | ~0.05 × 0.01 |
 | [![bar_prala](sprites/bar_prala.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/bar_prala.svg) | The Bar Prala is a plant that is most similar to the mushroom on Earth | ~0.03 × 0.04 |
@@ -199,7 +198,7 @@ and a city house with three:
 [![A family house, 7 blocks wide](sprites/house_family.svg){ height="168" }](sprites/house_family.svg)
 [![A city house, 11 blocks wide](sprites/house_city.svg){ height="240" }](sprites/house_city.svg)
 
-[![With a key, the 2D view shows the houses below the doors in level 1](images/arde_houses.png){ width="384" }](images/arde_houses.png)
+[![With a key, the 2D view shows the houses below the doors](images/arde_houses.png){ width="384" }](images/arde_houses.png)
 
 Cities, such as Is Felblt, the capital of Punizla, are also underground.
 Nobody may own a piece of the surface, and nothing on it may be disturbed:
@@ -236,8 +235,8 @@ but the Vanizlans had secretly built a counter-dam and survived.
 
 In the game, the remains of both dams are bricks, where the slopes meet Dahl Radam:
 
-[![The remains of the dam of the Punizlans, in level 4](images/arde_dam.png){ width="384" }](images/arde_dam.png)
-[![The remains of the counter-dam of the Vanizlans, in level 6](images/arde_counter_dam.png){ width="384" }](images/arde_counter_dam.png)
+[![The remains of the dam of the Punizlans](images/arde_dam.png){ width="384" }](images/arde_dam.png)
+[![The remains of the counter-dam of the Vanizlans](images/arde_counter_dam.png){ width="384" }](images/arde_counter_dam.png)
 
 ### Culture
 
