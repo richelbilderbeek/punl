@@ -2917,4 +2917,47 @@ and encounter a gigantic Bes Sallur (pages 191-195)"
             }
         }
     }
+
+    /// The place names in the first column of Table 4 of the requirements
+    fn point_of_interest_names() -> Vec<String> {
+        read("docs/requirements.md")
+            .split("Table 4: the points of interest of Arde.")
+            .nth(1)
+            .unwrap()
+            .lines()
+            .filter(|line| line.starts_with("| ") && !line.starts_with("| Place"))
+            .map(|line| line.split(" | ").next().unwrap()[2..].to_string())
+            .collect()
+    }
+
+    /// Tests R31.1: The 'Arde' page has an overview of all points of interest of Arde,
+    /// and describes each of them
+    /// Tests R31.2: The points of interest are listed in Table 4, from west to east,
+    /// with where they are and a description
+    #[test]
+    fn the_points_of_interest_are_in_a_table() {
+        let names = point_of_interest_names();
+        assert_eq!(names.len(), 12);
+        assert_eq!(names[0], "Fiddib Har");
+        assert_eq!(names[7], "The Shrine of Dahl Radam");
+        for line in read("docs/requirements.md")
+            .split("Table 4: the points of interest of Arde.")
+            .nth(1)
+            .unwrap()
+            .lines()
+            .filter(|line| line.starts_with("| ") && !line.starts_with("| Place"))
+        {
+            assert_eq!(line.matches(" | ").count(), 2, "{line}");
+        }
+    }
+
+    /// Tests R31.3: Every point of interest in Table 4 is in the overview on the 'Arde' page
+    #[test]
+    fn every_point_of_interest_is_on_the_arde_page() {
+        let arde = read("docs/arde.md");
+        assert!(arde.contains("### Points of interest"));
+        for name in point_of_interest_names() {
+            assert!(arde.contains(&format!("| {name} |")), "{name}");
+        }
+    }
 }

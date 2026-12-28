@@ -1304,3 +1304,30 @@ The book gives the size of the Bes Sallur only; the other sizes, marked with ~, 
 | [Zar Hyet](sprites/zar_hyet.svg) | Very small, thread-like creatures in water | Roundworm | ~0.005 × 0.0005 |
 | [Hadmsh Hab](sprites/hadmsh_hab.svg) | Algae-like organisms floating near the surface of the water | Kelp | ~0.05 × 0.01 |
 | [Bar Prala](sprites/bar_prala.svg) | A mushroom-shaped plant at the bottom of the water | Mushroom | ~0.03 × 0.04 |
+
+## 31. Points of interest
+
+Requirements about the points of interest of Arde, from [#153](https://github.com/richelbilderbeek/punl/issues/153).
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R31.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2933) |
+| R31.2 | The points of interest are listed in Table 4, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2935) |
+| R31.3 | Every point of interest in Table 4 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2954) |
+
+Table 4: the points of interest of Arde.
+
+| Place | Where | Description |
+|-------|-------|-------------|
+| Fiddib Har | West and east of Ajem Kollosh | The ocean that covers three quarters of Arde |
+| Punizla | West of Ajem Kollosh | The low-lying land of the Punizlans, where the journey starts |
+| Is Felblt | Punizla | The capital of Punizla, an underground city |
+| Maj Nunblt | Punizla | A city with the Punizlan institute of science |
+| Sema Rhublt | Punizla | A city where Yendred stays with distant relations |
+| The dam of the Punizlans | Dahl Radam, at the Punizla side | The remains of the dam built to flood Vanizla, see R17.4 |
+| Dahl Radam | Center of Ajem Kollosh | The high, sacred plateau, which is level 5 |
+| The Shrine of Dahl Radam | Center of Dahl Radam | The shrine over which Punizla and Vanizla are in conflict, see R17.8 |
+| The counter-dam of the Vanizlans | Dahl Radam, at the Vanizla side | The remains of the dam built to prevent being flooded, see R17.5 |
+| Vanizla | East of Ajem Kollosh | The low-lying land of the Vanizlans, where the journey ends |
+| Okbra | Vanizla | The town of Drabk, the sharak |
+| The shrine of Amada | Vanizla | A shrine near which, some say, Drabk can be found |

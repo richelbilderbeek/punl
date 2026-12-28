@@ -55,6 +55,25 @@ with the journey from Punizla in the west to Vanizla in the east:
 
 [![The map of Arde, as on the 'Start level' screen](sprites/arde.svg){ width="512" }](sprites/arde.svg)
 
+### Points of interest
+
+These are the places of Arde that stand out, from west to east:
+
+| Place | Where | Description |
+|-------|-------|-------------|
+| Fiddib Har | West and east of Ajem Kollosh | The ocean that covers three quarters of Arde. Ardeans fish and sail here. In the game, it is far behind the player after level 1 |
+| Punizla | West of Ajem Kollosh | The low-lying, almost level land of the Punizlans, sloping gently upward from the shore for about a thousand kilometers. The journey starts here, in level 1 |
+| Is Felblt | Punizla | The capital of Punizla, an underground city |
+| Maj Nunblt | Punizla | A city with the Punizlan institute of science, where Ladrd shows Yendred around |
+| Sema Rhublt | Punizla | A city where Yendred stays with distant relations, and where Dar Jisbo, one of Punizla's greatest artists, lives |
+| The dam of the Punizlans | Dahl Radam, at the Punizla side | Long ago, the Punizlans built a dam on the plateau to flood Vanizla. In the game, its remains are bricks in level 4 |
+| Dahl Radam | Center of Ajem Kollosh | The high, almost uninhabited and sacred plateau of coarse pebbles and rocks. In the game, it is level 5, which is flat |
+| The Shrine of Dahl Radam | Center of Dahl Radam | The shrine over which Punizla and Vanizla have a long history of conflict. In the game, it is two brick pillars with a vase-shaped opening between them, in level 5 |
+| The counter-dam of the Vanizlans | Dahl Radam, at the Vanizla side | Secretly built by the Vanizlans, so that they survived the flood. In the game, its remains are bricks in level 6 |
+| Vanizla | East of Ajem Kollosh | The low-lying land of the Vanizlans, sloping gently down to the eastern shore of Fiddib Har. The journey ends here, in level 9 |
+| Okbra | Vanizla | The town of Drabk, the sharak, whom Yendred seeks |
+| The shrine of Amada | Vanizla | A shrine near which, some say, Drabk can be found |
+
 ### Weather
 
 [![Rain on the slopes of Dahl Radam](images/arde_rain.png){ width="384" }](images/arde_rain.png)
