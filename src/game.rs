@@ -39,8 +39,9 @@ pub const ACTIVATION_DISTANCE: f32 = VIEW_WIDTH;
 pub const DEATH_HEIGHT: f32 = -2.0 * TILE_SIZE;
 /// The longest time step used, in seconds, to prevent moving through walls
 pub const MAX_DELTA_SECONDS: f32 = 1.0 / 30.0;
-/// The size of a player, an nsana: 1 block wide and 2 blocks high, in pixels
-pub const PLAYER_SIZE: Vec2 = Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE);
+/// The size of a player, an nsana: an Ardean, as in Table 3 (see `Organism`): 0.8 blocks wide and
+/// 2 blocks high, in pixels
+pub const PLAYER_SIZE: Vec2 = crate::organisms::Organism::Ardean.size();
 /// The zoom at the start: the player fills half of the height of the screen
 pub const DEFAULT_ZOOM: f32 = 2.0 * PLAYER_SIZE.y / VIEW_HEIGHT;
 /// The zoom in debug mode, as in a famous platform game:
@@ -3662,14 +3663,14 @@ mod tests {
         assert!((player_body(&mut app).size.y / visible_height - 0.5).abs() < 0.001);
     }
 
-    /// Tests R9.1: A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms,
-    /// 2 arms at each side
+    /// Tests R9.1: A player is an nsana: 0.8 blocks wide and 2 blocks high (an Ardean in Table 3),
+    /// with 2 legs and 4 arms, 2 arms at each side
     #[test]
-    fn a_player_is_one_block_wide_and_two_blocks_high() {
+    fn a_player_is_as_big_as_an_ardean() {
         let mut app = play(&small_level());
         assert_eq!(
             player_body(&mut app).size,
-            Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE)
+            Vec2::new(0.8 * TILE_SIZE, 2.0 * TILE_SIZE)
         );
         for path in ["assets/sprites/player_1.svg", "assets/sprites/player_2.svg"] {
             let svg = std::fs::read_to_string(path).unwrap();

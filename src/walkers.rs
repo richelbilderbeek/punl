@@ -269,7 +269,8 @@ mod tests {
             app,
             body.position
                 + Vec2::new(
-                    side * (TILE_SIZE - 2.0),
+                    // Overlapping it by 2 pixels
+                    side * (f32::midpoint(body.size.x, crate::game::PLAYER_SIZE.x) - 2.0),
                     (crate::game::PLAYER_SIZE.y - body.size.y) / 2.0,
                 ),
             Vec2::ZERO,

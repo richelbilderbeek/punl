@@ -410,7 +410,12 @@ mod tests {
     fn a_river_does_not_push_into_quicksand() {
         let mut level = flat();
         level.set_tile(46, 13, Tile::Quicksand);
-        assert_eq!(push(&level, &river_at(6, 50.0), &standing(45.5), true), 0.0);
+        // The front of the player is at the edge of the quicksand
+        let column = 46.0 - crate::game::PLAYER_SIZE.x / 2.0 / TILE_SIZE;
+        assert_eq!(
+            push(&level, &river_at(6, 50.0), &standing(column), true),
+            0.0
+        );
     }
 
     /// Tests R10.31: The 2D view and the Ardean View show the water of a river
