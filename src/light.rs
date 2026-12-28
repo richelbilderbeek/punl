@@ -1208,7 +1208,7 @@ mod tests {
         assert!(milliseconds < 16.7, "{milliseconds} ms");
     }
 
-    /// Tests R10.22: In the 2D view, the sun does not shine below the level, where a deep
+    /// Tests R27.18: In the 2D view, the sun does not shine below the level, where a deep
     /// house can be
     #[test]
     fn the_sun_does_not_shine_below_the_level() {

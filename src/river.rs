@@ -318,7 +318,7 @@ mod tests {
         app.update();
     }
 
-    /// Tests R10.26: Temporary rivers flow in levels 4 and 6, on the slopes of Dahl Radam:
+    /// Tests R34.1: Temporary rivers flow in levels 4 and 6, on the slopes of Dahl Radam:
     /// the first after a short while, then again and again
     #[test]
     fn rivers_come_again_and_again_in_levels_4_and_6() {
@@ -338,7 +338,7 @@ mod tests {
         assert_eq!(app.world().resource::<River>().wait, BETWEEN_RIVERS_SECONDS);
     }
 
-    /// Tests R10.27: A river flows downhill: west in level 4, east in level 6
+    /// Tests R34.2: A river flows downhill: west in level 4, east in level 6
     #[test]
     fn a_river_flows_downhill() {
         assert_eq!(River::of_level(4).unwrap().flow, -1.0);
@@ -351,7 +351,7 @@ mod tests {
         assert!(front(&app) < before);
     }
 
-    /// Tests R10.28: A river is shallow: it flows over the ground, less than half as deep as a
+    /// Tests R34.3: A river is shallow: it flows over the ground, less than half as deep as a
     /// player is high, so that a player can stand in it
     #[test]
     fn a_river_is_shallow() {
@@ -366,7 +366,7 @@ mod tests {
         );
     }
 
-    /// Tests R10.29: A river pushes a player that stands in it a little bit downstream.
+    /// Tests R34.4: A river pushes a player that stands in it a little bit downstream.
     /// A jumping player is not pushed
     #[test]
     fn a_river_pushes_a_standing_player_a_little() {
@@ -405,7 +405,7 @@ mod tests {
         assert_eq!(x(&mut app), inside);
     }
 
-    /// Tests R10.30: A river never pushes a player into quicksand
+    /// Tests R34.5: A river never pushes a player into quicksand
     #[test]
     fn a_river_does_not_push_into_quicksand() {
         let mut level = flat();
@@ -418,7 +418,7 @@ mod tests {
         );
     }
 
-    /// Tests R10.31: The 2D view and the Ardean View show the water of a river
+    /// Tests R34.6: The 2D view and the Ardean View show the water of a river
     #[test]
     fn both_views_show_the_water() {
         let level = flat();
@@ -437,7 +437,7 @@ mod tests {
         assert!(count::<Water>(&mut app) > 0);
     }
 
-    /// Tests R10.32: When a river comes, the character says so, and the rush of water is heard
+    /// Tests R34.7: When a river comes, the character says so, and the rush of water is heard
     #[test]
     fn a_river_is_announced() {
         let mut app = play();

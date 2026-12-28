@@ -2964,14 +2964,25 @@ and encounter a gigantic Bes Sallur (pages 191-195)"
         }
     }
 
-    /// The place names in the first column of Table 5 of the requirements
-    fn point_of_interest_names() -> Vec<String> {
+    /// The rows of Table 5 of the requirements, without its header
+    fn point_of_interest_rows() -> Vec<String> {
         read("docs/requirements.md")
             .split("Table 5: the points of interest of Arde.")
             .nth(1)
             .unwrap()
+            .split("\n## ")
+            .next()
+            .unwrap()
             .lines()
             .filter(|line| line.starts_with("| ") && !line.starts_with("| Place"))
+            .map(ToString::to_string)
+            .collect()
+    }
+
+    /// The place names in the first column of Table 5 of the requirements
+    fn point_of_interest_names() -> Vec<String> {
+        point_of_interest_rows()
+            .iter()
             .map(|line| line.split(" | ").next().unwrap()[2..].to_string())
             .collect()
     }
@@ -2986,13 +2997,7 @@ and encounter a gigantic Bes Sallur (pages 191-195)"
         assert_eq!(names.len(), 12);
         assert_eq!(names[0], "Fiddib Har");
         assert_eq!(names[7], "The Shrine of Dahl Radam");
-        for line in read("docs/requirements.md")
-            .split("Table 5: the points of interest of Arde.")
-            .nth(1)
-            .unwrap()
-            .lines()
-            .filter(|line| line.starts_with("| ") && !line.starts_with("| Place"))
-        {
+        for line in point_of_interest_rows() {
             assert_eq!(line.matches(" | ").count(), 2, "{line}");
         }
     }
