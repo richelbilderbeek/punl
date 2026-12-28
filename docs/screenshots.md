@@ -5,6 +5,21 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-28: version 0.39: the sun in the menus and on the 'Start level' screen, organisms at their size in the book
+
+Changes:
+
+- The menu screens show the sun of the journey: the main menu that of the morning, 'About' that of noon and 'Options' that of the evening
+- The 'Start level' screen shows where the sun is in that level, to give a sense of time
+- The Jirri Basla, Ilma Kabosh, Kobor Hoot, Ara Hoot, Tahti Neml and Bes Sallur have the sizes of the book
+- During the journey, the character tells about all organisms of Arde
+- The 'Arde' page shows the angle of the sun during the day
+- Faster shadows in the 2D view
+
+[![The main menu, with the morning sun](screenshots/2026-12-28_release_0_39/menu.png)](screenshots/2026-12-28_release_0_39/menu.png)
+[![The 'Start level' screen, with the sun](screenshots/2026-12-28_release_0_39/level_start.png)](screenshots/2026-12-28_release_0_39/level_start.png)
+[![The character tells about a Tahti Neml](screenshots/2026-12-28_release_0_39/journey.png)](screenshots/2026-12-28_release_0_39/journey.png)
+
 ## 2026-12-27: version 0.38: nsana on balloons show the wind, and no tip in the main menu
 
 Changes:
