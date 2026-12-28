@@ -5,7 +5,7 @@
 Punl: a 2D Journey is a true 2D platformer,
 that shows the 1D world view of a 2D character.
 
-[Play online](web/index.html)
+[Play online](web/index.html) or get it at [itch.io](https://richelbilderbeek.itch.io/punl)
 
 The game is inspired by the book [The Planiverse](https://en.wikipedia.org/wiki/The_Planiverse)
 by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).

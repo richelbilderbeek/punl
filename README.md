@@ -13,6 +13,7 @@ and the [Bevy](https://bevy.org/) game engine.
 Punl is a fangame, which will always be free of charge.
 Punl is still in development.
 
+Get it at [itch.io](https://richelbilderbeek.itch.io/punl).
 Read more on [the website](https://richelbilderbeek.github.io/punl/).
 
 ## Quick start

@@ -1,6 +1,7 @@
 # When a version tag such as v0.1 is pushed,
-# build the game for Linux, Windows and macOS
-# and attach it to a GitHub release with the same name as the tag
+# build the game for Linux, Windows, macOS and web browsers,
+# attach it to a GitHub release with the same name as the tag,
+# and upload it to itch.io, at https://richelbilderbeek.itch.io/punl
 name: Release
 
 on:
@@ -65,8 +66,34 @@ jobs:
             *.tar.gz
             *.zip
 
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Find the version of wasm-bindgen in Cargo.lock
+        run: |
+          version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | grep version | cut -d '"' -f 2)
+          echo "WASM_BINDGEN_VERSION=$version" >> "$GITHUB_ENV"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
+      - name: Build the game for web browsers
+        run: ./scripts/build_web.sh
+      - name: Package the web version, with its page at the top
+        run: |
+          cd docs/web
+          zip -r "../../punl_${{ github.ref_name }}_web.zip" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: "*.zip"
+
   release:
-    needs: build
+    needs: [build, web]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -79,3 +106,30 @@ jobs:
             *.tar.gz
             *.zip
           generate_release_notes: true
+
+  itch:
+    needs: [build, web]
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: Install butler, the upload tool of itch.io
+        run: |
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip butler.zip -d butler
+          chmod +x butler/butler
+      - name: Upload each version to its channel on itch.io
+        run: |
+          version="${{ github.ref_name }}"
+          for platform in linux windows osx web; do
+            # The files of macOS are called 'macos', the channel of itch.io is called 'osx'
+            file_platform=$platform
+            if [ "$platform" = "osx" ]; then
+              file_platform=macos
+            fi
+            ./butler/butler push "punl_${version}_${file_platform}.zip" \
+              "richelbilderbeek/punl:${platform}" --userversion "${version}"
+          done
