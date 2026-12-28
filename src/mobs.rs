@@ -217,6 +217,14 @@ mod tests {
     use crate::level::{LEVEL_COUNT, level_path};
     use crate::test_utils::*;
 
+    /// Every kind of mob has an image with an outline
+    #[test]
+    fn every_mob_has_an_outline() {
+        for kind in MobKind::ALL {
+            assert!(!crate::outline::outline_segments(kind.svg()).is_empty());
+        }
+    }
+
     fn play_with(tile: Tile) -> App {
         let mut level = flat_level();
         level.set_tile(10, 12, tile);

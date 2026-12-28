@@ -157,7 +157,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 | R8.3 | Vertical lines are always darker than horizontal lines, in every sprite and tile, as vertical lines are more dangerous: these indicate cliffs. The steeper a line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L685), [2](sprites/aggressive_floater.svg) |
 | R8.4 | The player and the power-ups (the cross and the extra life) are original outlines of lines at any angle and curves, darker when steeper, as enemies are. [The Ardean View](#6-ardean-view) sees the outlines of power-ups as they are drawn | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L883), [2](sprites/cross.svg) |
 | R8.5 | As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension. The exception to this rule is when this rule hurts gameplay too much | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/physics.rs#L567) |
-| R8.6 | The shrine of Dahl Radam cannot be walked through, neither by the player nor the enemy. Instead, they either bounce against it and/or have to travel over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L353) |
+| R8.6 | The shrine of Dahl Radam cannot be walked through, neither by the player nor the enemy. Instead, they either bounce against it and/or have to travel over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L361) |
 | R8.7 | All sprite outlines are drawn such that they are maximally distinguishable in [the Ardean View](#6-ardean-view), using the full color of the rainbow | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L330) |
 | R8.8 | Pieces of enemy sprite outlines that are dangerous to the player are brightly colored, in magenta, red or orange | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L373), [2](sprites/aggressive_walker.svg) |
 | R8.9 | Pieces of enemy sprite outlines that are harmless to the player are brightly colored, in green or cyan | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L387), [2](sprites/harmless_floater.svg) |
@@ -506,8 +506,8 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.19 | A Bar Prala is a mushroom: a neutral mob that is stationary. As it is only 0.08 blocks high (as in Table 3), the player steps over it. A walker enemy turns around at it, as at any obstacle. Neither overlaps it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L265), [2](screenshots/2026-12-23_release_0_23/bar_prala.png) |
-| R12.19.1 | a Bar Prala is only found far away from the cities: level 5, the middle level, has 3 of these, the other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L438) |
+| R12.19 | A Bar Prala is a mushroom: a neutral mob that is stationary. As it is only 0.08 blocks high (as in Table 3), the player steps over it. A walker enemy turns around at it, as at any obstacle. Neither overlaps it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L273), [2](screenshots/2026-12-23_release_0_23/bar_prala.png) |
+| R12.19.1 | a Bar Prala is only found far away from the cities: level 5, the middle level, has 3 of these, the other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L446) |
 
 ### Jirri Basla
 
@@ -515,9 +515,9 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, 2 blocks wide and 0.2 blocks high (as in Table 3). The player and enemies walk on top of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L448), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
-| R12.20.1 | Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7, in a crop field of 9 that are all on the same height. The other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L505), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
-| R12.20.2 | Similar to most sprites, a player or enemy sprite never overlaps with a Jirri Basla sprite | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L306) |
+| R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, 2 blocks wide and 0.2 blocks high (as in Table 3). The player and enemies walk on top of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L456), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R12.20.1 | Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7, in a crop field of 9 that are all on the same height. The other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L513), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R12.20.2 | Similar to most sprites, a player or enemy sprite never overlaps with a Jirri Basla sprite | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L314) |
 
 ### Mil Dwili
 
@@ -584,9 +584,9 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.27 | As in the book, a Ra Nifid is a dangerous animal: touching it hurts the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L360) |
-| R12.27.1 | Ra Nifid are present in the levels outside of the cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L393) |
-| R12.27.2 | A Ra Nifid is 2 blocks wide and 1.6 blocks high (as in Table 3) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L402) |
+| R12.27 | As in the book, a Ra Nifid is a dangerous animal: touching it hurts the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L368) |
+| R12.27.1 | Ra Nifid are present in the levels outside of the cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L401) |
+| R12.27.2 | A Ra Nifid is 2 blocks wide and 1.6 blocks high (as in Table 3) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L410) |
 | R12.27.3 | A Ra Nifid waits in its burrow: a vertical shaft of 2 blocks wide and 3 blocks deep, in which it stands with its head 1.4 blocks below the surface | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L222) |
 | R12.27.4 | When a player comes within 4 blocks of its burrow, a Ra Nifid climbs out and dashes at the player, at twice the speed of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L240) |
 | R12.27.5 | While dashing, a Ra Nifid jumps over walls, as high as a player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L262) |
@@ -915,9 +915,9 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R17.7.17 | In a wind that blows to the right, walking to the right goes faster and walking to the left goes slower. In a wind that blows to the left, it is the other way around | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L321) |
 | R17.7.18 | The raindrops slant toward where the wind blows: toward the right in a westerly, toward the left in an easterly | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L350) |
 | R17.7.19 | The nsana on balloons travel toward where the wind blows: to the right in a westerly, to the left in an easterly | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/balloon_nsana.rs#L219) |
-| R17.8 | There is a shrine in the center of Dahl Radam, which is level 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L524), [2](screenshots/2026-12-25_release_0_28/shrine.png) |
+| R17.8 | There is a shrine in the center of Dahl Radam, which is level 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L532), [2](screenshots/2026-12-25_release_0_28/shrine.png) |
 | R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L515) |
-| R17.8.2 | The shrine looks as drawn in the book: two pillars of bricks, with between them an opening that is wide at the top and narrow at the bottom, like a vase, open at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L544), [2](screenshots/2026-12-27_shrine/shrine.png) |
+| R17.8.2 | The shrine looks as drawn in the book: two pillars of bricks, with between them an opening that is wide at the top and narrow at the bottom, like a vase, open at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L552), [2](screenshots/2026-12-27_shrine/shrine.png) |
 | R17.9 | All organisms are mentioned during the journey, including the organisms that are too small to be displayed in the game, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L414) |
 | R17.10 | The player character is eager to tell about his fellow nsana. The nsana that are described, as well as their exact texts can be found at the requirement section 'Nsana encountered in the journey', from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
 
