@@ -748,10 +748,10 @@ mod tests {
         assert!(questions().contains(&"What is the story?".to_string()));
     }
 
-    /// Tests R22.9.3: 'What is the game inspired on?', answered with the book
+    /// Tests R22.9.3: 'What inspired the game?', answered with the book
     #[test]
     fn the_faq_tells_the_inspiration() {
-        assert!(questions().contains(&"What is the game inspired on?".to_string()));
+        assert!(questions().contains(&"What inspired the game?".to_string()));
         assert!(read("docs/faq.md").contains("The Planiverse"));
     }
 

@@ -15,7 +15,7 @@ on the continent of Ajem Kollosh.
 The game takes place after the book.
 
 In the book, Yendred has travelled from west to east. In this
-game, he will travel eastward again.
+game, he travels eastward again.
 
 ## Why is it chosen to make the game take place after the story in the book?
 
@@ -25,18 +25,18 @@ In the game, the player starts at the left side of each level
 and travels right. On a compass or map, right is the direction that
 matches east. The game story matches the expected direction.
 
-## What is the game inspired on?
+## What inspired the game?
 
 The game is inspired by the book
 '[The Planiverse](https://en.wikipedia.org/wiki/The_Planiverse)'
 by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).
 
-It took me 20 years of waiting for the right moment to finally build it.
+It took me 20 years of waiting for the right moment to build it.
 
 ## How is the game developed?
 
 The game has been developed using AI-driven software development,
-as an experiment to try to apply evidence-based best practices of
+as an experiment to apply evidence-based best practices of
 regular software development in the context of AI-driven software development.
 
 ## How do I change the font of this website?
@@ -59,11 +59,11 @@ In the Ardean font, this internal triangle is absent.
 There are two types of Ardean fonts:
 
 - The open Ardean font is only the outline of the characters.
-  This matches with the Ardean View, where only the outlines of things
-  can be perceived
+  This matches the Ardean View, where only the outlines of things
+  can be perceived.
 - The solid Ardean font is a filled-in version of the characters.
-  It matches with the 2D View, where internal structure can be seen
-  and is used for text that humans need to read.
+  It matches the 2D View, where internal structure can be seen.
+  It is used for text that humans need to read.
 
 The Ardean font is made from [DejaVu Sans Bold](https://dejavu-fonts.github.io/)
 by the script [`scripts/create_ardean_font.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_ardean_font.py):
@@ -72,9 +72,15 @@ after which their outline is drawn as a line.
 
 Each letter is drawn as one outline.
 Characters that consist of separate parts,
-such as the dot on an 'i' or a 'j', have one outline per part:
+such as the dot on an 'i' or a 'j', have one outline per part.
+
+The open Ardean font:
 
 [![The open Ardean font](screenshots/ardean_font.png)](screenshots/ardean_font.png)
+
+The solid Ardean font:
+
+[![The solid Ardean font](screenshots/ardean_font_solid.png)](screenshots/ardean_font_solid.png)
 
 These are all the characters of the open Ardean font:
 
