@@ -654,6 +654,7 @@ fn update_sunlight(
     creatures: Query<(&Body, Option<&crate::mobs::Mob>, Has<crate::nsana::Nsana>), Without<Player>>,
     shows_insides: Option<Res<ShowsInsides>>,
     developer_mode: Option<Res<crate::developer::DeveloperMode>>,
+    flashbang: Option<Res<crate::flashbang::FlashbangShown>>,
     mut sunlights: Query<(&mut Transform, &mut Visibility), With<Sunlight>>,
     mut overlays: Query<(&Mesh2d, &mut Visibility), (With<ShadowOverlay>, Without<Sunlight>)>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -689,7 +690,9 @@ fn update_sunlight(
         .filter(|&(_, mob, _)| is_shrine(mob))
         .flat_map(|(body, _, _)| shrine_pillars(body.position, body.size))
         .collect();
-    let visible = if shown {
+    // A flashbang shows no light nor shadows: its background stays perfectly dark
+    let flashbang = flashbang.is_some_and(|shown| shown.0);
+    let visible = if shown && !flashbang {
         Visibility::Inherited
     } else {
         Visibility::Hidden
@@ -701,7 +704,7 @@ fn update_sunlight(
         transform.translation.y = main.position.y.max(SHADOW_REACH.y * TILE_SIZE);
     }
     // The shadows are only shown in developer mode
-    let shadows_shown = shown && developer_mode.is_some_and(|mode| mode.0);
+    let shadows_shown = shown && !flashbang && developer_mode.is_some_and(|mode| mode.0);
     for (_, mut visibility) in &mut overlays {
         *visibility = if shadows_shown {
             Visibility::Inherited
@@ -1227,5 +1230,44 @@ mod tests {
         world.run_system_once(update_sunlight).unwrap();
         let center = world.get::<Transform>(sunlight).unwrap().translation.y;
         assert!(center - SHADOW_REACH.y * TILE_SIZE >= 0.0);
+    }
+
+    /// Tests R27.19: Whenever a flashbang is used, the shadows are not shown, from
+    /// [#160](https://github.com/richelbilderbeek/punl/issues/160)
+    #[test]
+    fn a_flashbang_shows_no_shadows() {
+        use bevy::ecs::system::RunSystemOnce;
+
+        let mut world = World::new();
+        world.insert_resource(CurrentLevel(Level::new(10, 15)));
+        world.insert_resource(Assets::<Mesh>::default());
+        world.insert_resource(ShowsInsides(true));
+        world.insert_resource(crate::developer::DeveloperMode(true));
+        world.spawn((
+            Player { on_ground: true },
+            Body::new(Vec2::new(80.0, 16.0), Vec2::new(16.0, 32.0)),
+        ));
+        let sunlight = world
+            .spawn((Sunlight, Transform::default(), Visibility::Hidden))
+            .id();
+        let mesh = world.resource_mut::<Assets<Mesh>>().add(rows_mesh(&[]));
+        let overlay = world
+            .spawn((ShadowOverlay, Mesh2d(mesh), Visibility::Hidden))
+            .id();
+        // Without a flashbang, the light and the shadows are shown
+        world.run_system_once(update_sunlight).unwrap();
+        assert_eq!(
+            world.get::<Visibility>(sunlight),
+            Some(&Visibility::Inherited)
+        );
+        assert_eq!(
+            world.get::<Visibility>(overlay),
+            Some(&Visibility::Inherited)
+        );
+        // With a flashbang, neither is
+        world.insert_resource(crate::flashbang::FlashbangShown(true));
+        world.run_system_once(update_sunlight).unwrap();
+        assert_eq!(world.get::<Visibility>(sunlight), Some(&Visibility::Hidden));
+        assert_eq!(world.get::<Visibility>(overlay), Some(&Visibility::Hidden));
     }
 }
