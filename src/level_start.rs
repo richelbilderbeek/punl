@@ -390,6 +390,7 @@ fn spawn_level_start(
                 parent.spawn(journey);
             }
             parent.spawn(world);
+            parent.spawn(level_start_sun(level_number.0));
             for new_enemy in new_enemies {
                 parent.spawn(new_enemy);
             }
@@ -398,6 +399,41 @@ fn spawn_level_start(
         LEVEL_START_SECONDS,
         TimerMode::Once,
     )));
+}
+
+/// The sun on the 'Start level' screen, that shows where the sun is in that level
+#[derive(Component, Debug)]
+pub struct LevelStartSun;
+
+/// The size of the sun on the 'Start level' screen, in pixels
+const SUN_SIZE: f32 = 48.0;
+
+/// Where the center of the sun is on the 'Start level' screen, as percentages of the width
+/// and the height of the screen, from the left and the top: on an arc over the world of Arde,
+/// with the east at the right
+#[must_use]
+pub fn sun_place(angle: f32) -> (f32, f32) {
+    (50.0 + 45.0 * angle.cos(), 90.0 - 80.0 * angle.sin())
+}
+
+/// The sun on the 'Start level' screen, at the angle of the sun in a level
+fn level_start_sun(level_number: usize) -> impl Bundle {
+    let (left, top) = sun_place(crate::ardean_view::sun_angle(level_number, false));
+    (
+        LevelStartSun,
+        Node {
+            position_type: PositionType::Absolute,
+            left: percent(left),
+            top: percent(top),
+            width: px(SUN_SIZE),
+            height: px(SUN_SIZE),
+            // Centered on its place
+            margin: UiRect::new(px(-SUN_SIZE / 2.0), px(0), px(-SUN_SIZE / 2.0), px(0)),
+            border_radius: BorderRadius::MAX,
+            ..default()
+        },
+        BackgroundColor(crate::ardean_view::SUN_COLOR),
+    )
 }
 
 /// After a while, the level starts
@@ -489,6 +525,33 @@ mod tests {
             FlexDirection::Row
         );
         assert!(app.world().get::<LevelStartSprite>(children[0]).is_some());
+    }
+
+    /// Tests R13.16.9: where the sun is in that level. The goal of this is to give the player a
+    /// sense of time, i.e. to be able to answer the question what time it is, from
+    /// [#149](https://github.com/richelbilderbeek/punl/issues/149)
+    #[test]
+    fn the_start_level_screen_shows_where_the_sun_is() {
+        let mut places = Vec::new();
+        for level in [1, 5, 9] {
+            let mut app = start_level(level);
+            let mut suns = app
+                .world_mut()
+                .query_filtered::<&Node, With<LevelStartSun>>();
+            let node = suns.single(app.world()).unwrap();
+            let percent = |value: Val| match value {
+                Val::Percent(percent) => percent,
+                _ => panic!("The place of the sun is in percent"),
+            };
+            places.push((percent(node.left), percent(node.top)));
+        }
+        // In the morning, the sun is low in the east, which is at the right.
+        // At noon, it is straight above the middle. In the evening, it is low in the west
+        let (morning, noon, evening) = (places[0], places[1], places[2]);
+        assert!(morning.0 > 50.0 + 1.0);
+        assert!((noon.0 - 50.0).abs() < 1.0);
+        assert!(evening.0 < 50.0 - 1.0);
+        assert!(noon.1 < morning.1 && noon.1 < evening.1);
     }
 
     /// Show the 'Start level' screen at a level

@@ -33,7 +33,7 @@ The requirements of these requirements.
 | R2.3 | The website properly attributes the book as its source of inspiration | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L647) |
 | R2.4 | The game is a true 2D platform game, which means that there is no hidden third dimension that keeps, for example, floating blocks in place, nor is there a background possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1038) |
 | R2.5 | The game is a 1-player game, in which the player controls the Ardean called Yendred | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L651) |
-| R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L594) |
+| R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L657) |
 | R2.7 | The game can be played online, on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L656) |
 | R2.7.1 | In the online game, every level can be played: the levels of the journey, [the tutorial level](#16-tutorial-level) and the levels of the menu screens. As a web browser has no files, these levels are part of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1803) |
 | R2.7.2 | In the online game, the music and the sounds are heard. As web browsers only allow sound after the player has pressed a key, clicked or touched the page, the sound starts then | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1809) |
@@ -723,18 +723,18 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.16 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L448), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.1 | which player is playing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L427), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.2 | how many lives the player has left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L454), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L484), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.1 | which player is playing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L463), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.2 | how many lives the player has left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L490), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
 | R13.16.3 | which level, by its number, e.g. 'Level 5' for the fifth level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/players.rs#L118), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.4 | the player's sprite, left of the text | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L466), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.5 | at the bottom, the journey of Yendred: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L547), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.5.1 | The dot of the level that is about to be played is red, bigger, and vibrates in color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L550), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.5.2 | Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': Yendred travels eastwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L552), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.6 | under the journey, a simplified view of the world of Arde: Yendred travels from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L621), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L672), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.8 | if the level introduces new types of enemy, their sprites at the top-right corner | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L504) |
-| R13.16.9 | where the sun is in that level. The goal of this is to give the player a sense of time, i.e. to be able to answer the question what time it is, from [#149](https://github.com/richelbilderbeek/punl/issues/149) | To do | [1](https://github.com/richelbilderbeek/punl/issues/149) |
+| R13.16.4 | the player's sprite, left of the text | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L502), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5 | at the bottom, the journey of Yendred: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L610), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5.1 | The dot of the level that is about to be played is red, bigger, and vibrates in color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L613), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5.2 | Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': Yendred travels eastwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L615), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.6 | under the journey, a simplified view of the world of Arde: Yendred travels from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L684), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L735), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.8 | if the level introduces new types of enemy, their sprites at the top-right corner | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L567) |
+| R13.16.9 | where the sun is in that level. The goal of this is to give the player a sense of time, i.e. to be able to answer the question what time it is, from [#149](https://github.com/richelbilderbeek/punl/issues/149) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L530), [2](screenshots/2026-12-28_level_start_sun/level_start.png) |
 
 ### Dying
 
@@ -806,11 +806,11 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R14.1 | The 'Tutorial Start Screen' is similar to [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L753) |
-| R14.2 | The 'Tutorial Start Screen' shows that [the tutorial level](#16-tutorial-level) will be started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L761) |
-| R14.3 | The 'Tutorial Start Screen' does not show how many lives a player has, as in the tutorial, a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L773) |
-| R14.4 | The 'Tutorial Start Screen' does not show the journey progress bar | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L797) |
-| R14.5 | The 'Tutorial Start Screen' does not show new enemies introduced in the level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L805) |
+| R14.1 | The 'Tutorial Start Screen' is similar to [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L816) |
+| R14.2 | The 'Tutorial Start Screen' shows that [the tutorial level](#16-tutorial-level) will be started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L824) |
+| R14.3 | The 'Tutorial Start Screen' does not show how many lives a player has, as in the tutorial, a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L836) |
+| R14.4 | The 'Tutorial Start Screen' does not show the journey progress bar | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L860) |
+| R14.5 | The 'Tutorial Start Screen' does not show new enemies introduced in the level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L868) |
 
 ## 15. Levels
 
