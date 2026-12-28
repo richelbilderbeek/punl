@@ -366,7 +366,7 @@ fn character_spans() -> &'static [Option<(f32, f32)>] {
                 let left = xs.iter().copied().fold(f32::INFINITY, f32::min);
                 let right = xs.iter().copied().fold(f32::NEG_INFINITY, f32::max);
                 let middle = f32::midpoint(low.x, high.x);
-                (left <= right).then(|| ((left - middle) / size.x, (right - middle) / size.x))
+                (left <= right).then_some(((left - middle) / size.x, (right - middle) / size.x))
             })
             .collect()
     })
