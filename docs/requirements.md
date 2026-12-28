@@ -916,6 +916,7 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R17.8 | There is a shrine in the center of Dahl Radam, which is level 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L490), [2](screenshots/2026-12-25_release_0_28/shrine.png) |
 | R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L399) |
 | R17.8.2 | The shrine looks as drawn in the book: two pillars of bricks, with between them an opening that is wide at the top and narrow at the bottom, like a vase, open at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L510), [2](screenshots/2026-12-27_shrine/shrine.png) |
+| R17.9 | All organisms are mentioned during the journey, including the organisms that are too small to be displayed in the game, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | To do | [1](https://github.com/richelbilderbeek/punl/issues/143) |
 
 Table 2: what the character tells about Arde during the journey
 
@@ -1249,7 +1250,7 @@ Requirements about the organisms of Arde, from [#117](https://github.com/richelb
 | R30.1 | The organisms of Arde in the game follow the book, as in Table 3. Where the book and the game differ, the book is right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2762) |
 | R30.2 | Table 3 shows, for each organism in the game, its name (linking to its sprite), how it looks, the organism on Earth it is most similar to, and its size (width × height) in meters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2764) |
 | R30.3 | Every organism in Table 3 is described on [the 'Arde' page](arde.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2790) |
-| R30.4 | The game displays the organisms at the correct size, as in Table 3, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | To do | [1](https://github.com/richelbilderbeek/punl/issues/143) |
+| R30.4 | The game displays the organisms at the correct size, as in Table 3. An organism that would be 1 pixel or smaller is not displayed in the game, but is mentioned during the journey, see R17.9, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | To do | [1](https://github.com/richelbilderbeek/punl/issues/143) |
 | R30.4.1 | The game's block size is based on the height of an nsana: an nsana is 2 blocks high, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L257) |
 
 Table 3: the organisms of Arde in the game.
