@@ -253,6 +253,21 @@ fn walk_over_the_player(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Tests R30.4.1: The game's block size is based on the height of an nsana: an nsana is 2
+    /// blocks high, from [#143](https://github.com/richelbilderbeek/punl/issues/143)
+    #[test]
+    fn an_nsana_is_2_blocks_high() {
+        // The main menu has an nsana
+        let mut app = crate::test_utils::test_app();
+        app.update();
+        let mut nsana = app
+            .world_mut()
+            .query_filtered::<(&Body, &Sprite), With<Nsana>>();
+        let (body, sprite) = nsana.iter(app.world()).next().unwrap();
+        assert_eq!(body.size.y, 2.0 * TILE_SIZE);
+        assert_eq!(sprite.custom_size.unwrap().y, 2.0 * TILE_SIZE);
+    }
     use crate::app_state::AppState;
     use crate::game::{LevelPath, PLAYER_SIZE, Player, tests_support::*};
     use crate::level::{TILE_SIZE, Tile};
