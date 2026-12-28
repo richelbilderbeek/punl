@@ -5,6 +5,21 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-28: version 0.41: nsana on balloons in the Ardean View, and on itch.io
+
+Changes:
+
+- The nsana on balloons fly higher than a player can jump, their shadows reach the ground, and the Ardean View shows them
+- The web version is uploaded to [itch.io](https://richelbilderbeek.itch.io/punl) with every release
+- The Windows version runs without installing the Visual C++ runtime
+- The Linux version runs on Ubuntu 22.04 and newer
+- Releases also have .zip files
+- Screenshots are taken without developer mode
+- Punl is a fangame, which will always be free of charge, and is still in development
+
+[![An nsana on a balloon, seen in the Ardean View, at the top](screenshots/2026-12-28_release_0_41/ardean_balloons.png)](screenshots/2026-12-28_release_0_41/ardean_balloons.png)
+[![An nsana on a balloon, high above the player](screenshots/2026-12-28_release_0_41/level_balloons.png)](screenshots/2026-12-28_release_0_41/level_balloons.png)
+
 ## 2026-12-28: version 0.40: the organisms at their size in the book, and shadows as in 2D
 
 Changes:
