@@ -25,7 +25,6 @@ jobs:
       - uses: lycheeverse/lychee-action@v2
         with:
           # The web version of the game and the documentation of the code
-          # are built when the website is deployed.
-          # The page on itch.io cannot be found until it is made public
-          args: --verbose --no-progress --exclude 'richelbilderbeek.itch.io' --exclude 'docs/web/index.html' --exclude 'code/punl' --exclude 'profile/flame_graph.svg' --exclude 'profile/runtime_speed_profile.svg' --exclude 'file_sizes/file_sizes.svg' --exclude-path 'docs/ai_communication' './*.md' './docs/**/*.md'
+          # are built when the website is deployed
+          args: --verbose --no-progress --exclude 'docs/web/index.html' --exclude 'code/punl' --exclude 'profile/flame_graph.svg' --exclude 'profile/runtime_speed_profile.svg' --exclude 'file_sizes/file_sizes.svg' --exclude-path 'docs/ai_communication' './*.md' './docs/**/*.md'
           fail: true
