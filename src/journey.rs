@@ -13,14 +13,28 @@ pub enum Place {
     Bricks,
     /// Passing the stationary neutral mobs of a kind
     Mobs(crate::mobs::MobKind),
+    /// Passing the first tile of a kind in the level, such as an organism
+    Near(crate::level::Tile),
     /// Near the end of the level
     End,
 }
 
 /// What the main character tells about Arde during the journey: the level, where,
 /// and the key of the text in `assets/locales/<language>/journey.ftl`
-pub const JOURNEY_TALKS: [(usize, Place, &str); 10] = [
+pub const JOURNEY_TALKS: [(usize, Place, &str); 18] = [
     (1, Place::Start, "journey-punl-it-is"),
+    (1, Place::Near(crate::level::Tile::Nsana), "journey-nsana"),
+    (
+        1,
+        Place::Near(crate::level::Tile::RaNifid),
+        "journey-ra-nifid",
+    ),
+    (1, Place::End, "journey-sea"),
+    (
+        3,
+        Place::Near(crate::level::Tile::TahtiNeml),
+        "journey-tahti-neml",
+    ),
     (
         3,
         Place::Mobs(crate::mobs::MobKind::JirriBasla),
@@ -28,6 +42,16 @@ pub const JOURNEY_TALKS: [(usize, Place, &str); 10] = [
     ),
     (4, Place::Start, "journey-rain"),
     (4, Place::Bricks, "journey-dam"),
+    (
+        4,
+        Place::Near(crate::level::Tile::ZarHyet),
+        "journey-zar-hyet",
+    ),
+    (
+        4,
+        Place::Near(crate::level::Tile::BesSallur),
+        "journey-bes-sallur",
+    ),
     (5, Place::Start, "journey-dahl-radam"),
     (
         5,
@@ -39,7 +63,17 @@ pub const JOURNEY_TALKS: [(usize, Place, &str); 10] = [
         Place::Mobs(crate::mobs::MobKind::Shrine),
         "journey-shrine",
     ),
+    (
+        5,
+        Place::Near(crate::level::Tile::BalatSrar),
+        "journey-balat-srar",
+    ),
     (6, Place::Bricks, "journey-counter-dam"),
+    (
+        6,
+        Place::Near(crate::level::Tile::MilDwili),
+        "journey-mil-dwili",
+    ),
     (
         7,
         Place::Mobs(crate::mobs::MobKind::JirriBasla),
@@ -91,7 +125,10 @@ fn start_journey_talks(
     mut commands: Commands,
     tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
     level_number: Res<crate::game::LevelNumber>,
+    level_path: Option<Res<crate::game::LevelPath>>,
 ) {
+    // The level as it is in its file: the tiles of the organisms are still there
+    let level = level_path.and_then(|path| crate::level::Level::load(&path.0).ok());
     commands.remove_resource::<JourneyProgress>();
     if tutorial.is_some() {
         return;
@@ -99,17 +136,37 @@ fn start_journey_talks(
     let talks: Vec<Talk> = JOURNEY_TALKS
         .iter()
         .filter(|(number, _, _)| *number == level_number.0)
-        .map(|&(_, place, text)| Talk {
-            place,
-            text,
-            from_x: f32::NAN,
-            to_x: f32::NAN,
-            done: false,
+        .map(|&(_, place, text)| {
+            let (from_x, to_x) = match (place, &level) {
+                (Place::Near(tile), Some(level)) => near(level, tile),
+                _ => (f32::NAN, f32::NAN),
+            };
+            Talk {
+                place,
+                text,
+                from_x,
+                to_x,
+                done: false,
+            }
         })
         .collect();
     if !talks.is_empty() {
         commands.insert_resource(JourneyProgress { talks, shown: None });
     }
+}
+
+/// Where a talk is told when passing the first tile of a kind in a level: from 3 blocks before
+/// it to 2 blocks after it, in pixels. Nowhere, if the level does not have that tile
+fn near(level: &crate::level::Level, tile: crate::level::Tile) -> (f32, f32) {
+    let size = crate::level::TILE_SIZE;
+    level
+        .find(tile)
+        .into_iter()
+        .map(|(column, _)| column as f32 * size)
+        .reduce(f32::min)
+        .map_or((f32::INFINITY, f32::NEG_INFINITY), |x| {
+            (x - 3.0 * size, x + 2.0 * size)
+        })
 }
 
 /// Where a talk at a place is told: from the left to the right of that place, in pixels
@@ -127,7 +184,8 @@ fn place_of(
             .collect()
     };
     let (lefts, rights): (Vec<f32>, Vec<f32>) = match place {
-        Place::Start => (vec![], vec![]),
+        // Passing a tile is found at the start, see `near`
+        Place::Start | Place::Near(_) => (vec![], vec![]),
         Place::Bricks => {
             let bricks = columns(crate::level::Tile::Brick);
             (bricks.clone(), bricks.iter().map(|x| x + tile).collect())
@@ -222,6 +280,19 @@ mod tests {
             .iter(app.world())
             .next()
             .map(|balloon| balloon.0.clone())
+    }
+
+    /// When a talk is told, for passing a tile, as in Table 2
+    fn passing(tile: crate::level::Tile) -> &'static str {
+        match tile {
+            crate::level::Tile::Nsana => "Passing an nsana",
+            crate::level::Tile::RaNifid => "Passing a Ra Nifid",
+            crate::level::Tile::TahtiNeml => "Passing a Tahti Neml",
+            crate::level::Tile::ZarHyet => "Passing a Zar Hyet",
+            crate::level::Tile::BesSallur => "Passing a Bes Sallur",
+            crate::level::Tile::BalatSrar => "Passing a Balat Srar",
+            _ => "Passing a Mil Dwili",
+        }
     }
 
     fn start_level(number: usize) -> App {
@@ -333,6 +404,43 @@ mod tests {
         assert_eq!(balloon_text(&mut app), None);
     }
 
+    /// Tests R17.9: All organisms are mentioned during the journey, including the organisms that
+    /// are too small to be displayed in the game, from
+    /// [#143](https://github.com/richelbilderbeek/punl/issues/143)
+    #[test]
+    fn all_organisms_are_mentioned_during_the_journey() {
+        let said: Vec<String> = JOURNEY_TALKS
+            .iter()
+            .map(|&(_, _, key)| crate::locale::text(crate::locale::Language::English, key, &[]))
+            .collect();
+        // The organisms of Table 3, by their names
+        let requirements = std::fs::read_to_string("docs/requirements.md").unwrap();
+        let table = requirements.split("Table 3:").nth(1).unwrap();
+        let names: Vec<&str> = table
+            .lines()
+            .filter(|line| line.starts_with("| ["))
+            .map(|line| line[3..].split([']', ' ']).next().unwrap())
+            .collect();
+        assert!(names.len() >= 13);
+        // A name such as 'Jirri Basla' is found by its first word
+        for name in names {
+            assert!(said.iter().any(|text| text.contains(name)), "{name}");
+        }
+        // Passing the first nsana of level 1, the character tells about it
+        let mut app = start_level(1);
+        press(&mut app, KeyCode::ArrowRight);
+        app.update();
+        let nsana = crate::level::Level::load(crate::level::level_path(1))
+            .unwrap()
+            .find(crate::level::Tile::Nsana)[0]
+            .0;
+        put_player_at_column(&mut app, nsana);
+        assert_eq!(
+            balloon_text(&mut app).as_deref(),
+            Some("An nsana: an Ardean, like me")
+        );
+    }
+
     /// Tests R17.6: During the journey, the character also tells about Arde, as in Table 2.
     /// A text at the start of a level is said until the player presses the right arrow key.
     /// A text at a place is said while the character passes that place
@@ -349,9 +457,10 @@ mod tests {
                     "Passing the Jirri Basla".to_string()
                 }
                 Place::Mobs(_) => "Passing the shrine".to_string(),
+                Place::Near(tile) => passing(tile).to_string(),
                 Place::End => "Near the end".to_string(),
             };
-            if number == 1 {
+            if place == Place::Start && number == 1 {
                 continue;
             }
             let text = crate::locale::text(crate::locale::Language::English, text, &[]);

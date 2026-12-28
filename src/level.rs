@@ -786,8 +786,8 @@ mod tests {
         }
     }
 
-    /// Tests R12.17: A Bes Sallur is a dangerous snake, with a head of one block and a body of five
-    /// blocks, that lives on Dahl Radam, as in the book
+    /// Tests R12.17: A Bes Sallur is a dangerous snake, 1.8 blocks long and 0.2 blocks high (as in
+    /// Table 3), that lives on Dahl Radam, as in the book
     /// Tests R12.17.3: Levels 4 to 6 each have 2 Bes Sallur
     #[test]
     fn a_bes_sallur_flies_over_dahl_radam() {

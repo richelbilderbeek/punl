@@ -70,12 +70,13 @@ pub fn sea_life() -> Vec<(&'static str, f32, f32)> {
 }
 
 /// The size of an animal or plant of the sea:
-/// a Kobor Hoot and an Ara Hoot are 0.25 by 0.25 blocks, a Hadmsh Hab is one block
+/// a Kobor Hoot and an Ara Hoot as in Table 3 (see `Organism`), a Hadmsh Hab is one block
 #[must_use]
 pub fn sea_life_size(name: &str) -> Vec2 {
     let tile = crate::level::TILE_SIZE;
     match name {
-        "kobor_hoot" | "ara_hoot" => Vec2::splat(0.25 * tile),
+        "kobor_hoot" => crate::organisms::Organism::KoborHoot.size(),
+        "ara_hoot" => crate::organisms::Organism::AraHoot.size(),
         // A Hadmsh Hab
         _ => Vec2::splat(tile),
     }
@@ -629,23 +630,23 @@ mod tests {
             .collect()
     }
 
-    /// Tests R12.25: A Kobor Hoot is 0.25 x 0.25 blocks big
+    /// Tests R12.25: A Kobor Hoot is 1 x 0.3 blocks big (as in Table 3)
     #[test]
-    fn a_kobor_hoot_is_a_quarter_block_big() {
+    fn a_kobor_hoot_is_as_big_as_in_table_3() {
         let mut app = opening_app();
         let sizes = sea_life_sizes(&mut app, "kobor_hoot");
         assert_ne!(sizes.len(), 0);
-        let size = Some(Vec2::splat(0.25 * crate::level::TILE_SIZE));
+        let size = Some(Vec2::new(1.0, 0.3) * crate::level::TILE_SIZE);
         assert!(sizes.iter().all(|&s| s == size));
     }
 
-    /// Tests R12.26: An Ara Hoot is 0.25 x 0.25 blocks big
+    /// Tests R12.26: An Ara Hoot is 0.4 x 0.1 blocks big (as in Table 3)
     #[test]
-    fn an_ara_hoot_is_a_quarter_block_big() {
+    fn an_ara_hoot_is_as_big_as_in_table_3() {
         let mut app = opening_app();
         let sizes = sea_life_sizes(&mut app, "ara_hoot");
         assert_ne!(sizes.len(), 0);
-        let size = Some(Vec2::splat(0.25 * crate::level::TILE_SIZE));
+        let size = Some(Vec2::new(0.4, 0.1) * crate::level::TILE_SIZE);
         assert!(sizes.iter().all(|&s| s == size));
     }
 
@@ -702,9 +703,9 @@ mod tests {
         );
     }
 
-    /// Tests R12.24: An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high
+    /// Tests R12.24: An Ilma Kabosh is 1.2 blocks wide and 0.3 blocks high (as in Table 3)
     #[test]
-    fn an_ilma_kabosh_is_half_a_block_wide_and_a_quarter_block_high() {
+    fn an_ilma_kabosh_is_as_big_as_in_table_3() {
         let mut app = opening_app();
         let tile = crate::level::TILE_SIZE;
         let sizes: Vec<Vec2> = app
@@ -718,7 +719,7 @@ mod tests {
         assert!(
             sizes
                 .iter()
-                .all(|&s| s == Vec2::new(0.5 * tile, 0.25 * tile))
+                .all(|&s| s == Vec2::new(1.2 * tile, 0.3 * tile))
         );
     }
 

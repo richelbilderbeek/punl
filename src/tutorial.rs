@@ -633,7 +633,7 @@ mod tests {
     fn a_long_text_is_split_over_lines() {
         let long = crate::locale::text(
             crate::locale::Language::English,
-            crate::journey::JOURNEY_TALKS[3].2,
+            "journey-dam",
             &[],
         );
         let lines = balloon_lines(vec![Part::Text(long.clone())]);

@@ -317,10 +317,10 @@ impl EnemyKind {
     #[must_use]
     pub fn size(self) -> Vec2 {
         match self {
-            EnemyKind::BesSallur => Vec2::new(BES_SALLUR_LENGTH, TILE_SIZE),
+            EnemyKind::BesSallur => crate::organisms::Organism::BesSallur.size(),
             EnemyKind::BalatSrar => Vec2::new(2.0 * TILE_SIZE, TILE_SIZE),
             EnemyKind::MilDwili => Vec2::new(2.0 * TILE_SIZE, 3.0 * TILE_SIZE),
-            EnemyKind::TahtiNeml => Vec2::splat(crate::tahti_neml::TAHTI_NEML_SIZE),
+            EnemyKind::TahtiNeml => crate::tahti_neml::TAHTI_NEML_SIZE,
             // Half a circle: as wide as a tile, half as high
             EnemyKind::Walker(_) => Vec2::new(TILE_SIZE, TILE_SIZE / 2.0),
             _ => Vec2::splat(TILE_SIZE),
@@ -329,7 +329,7 @@ impl EnemyKind {
 }
 
 /// The length of a `bes_sallur`, in pixels
-pub const BES_SALLUR_LENGTH: f32 = 6.0 * TILE_SIZE;
+pub const BES_SALLUR_LENGTH: f32 = crate::organisms::Organism::BesSallur.size().x;
 /// How fast a `bes_sallur` moves, in pixels per second: when it dives, when it flies up again,
 /// and when it glides towards the player
 pub const BES_SALLUR_DIVE_SPEED: f32 = 240.0;
@@ -547,8 +547,9 @@ fn move_flying(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level,
 /// onto the ground, to trap the player. After a while, it flies up again
 fn move_bes_sallur(enemy: &mut Enemy, body: &mut Body, player: &Body, level: &Level, seconds: f32) {
     if enemy.state == EnemyState::Walking {
+        // The player fits between its head and its tail
         let under = (player.position.x - body.position.x).abs()
-            <= BES_SALLUR_LENGTH / 2.0 - TILE_SIZE
+            <= (BES_SALLUR_LENGTH - player.size.x) / 2.0
             && player.position.y < body.position.y;
         if under {
             enemy.state = EnemyState::Striking;
@@ -1070,6 +1071,10 @@ mod tests {
 
     /// A flat level, with the top of the ground at row 13, and a `bes_sallur` flying in the top
     /// row, from column 20 to 25
+    /// Where the middle of the Bes Sallur of `play_with_a_bes_sallur` is: its head is at
+    /// column 20
+    const BES_SALLUR_MIDDLE: f32 = 20.5 * TILE_SIZE + (BES_SALLUR_LENGTH - TILE_SIZE) / 2.0;
+
     fn play_with_a_bes_sallur() -> App {
         let mut level = Level::new(40, 16);
         for column in 0..40 {
@@ -1100,7 +1105,7 @@ mod tests {
     #[test]
     fn a_bes_sallur_never_passes_through_ground_blocks() {
         let mut app = play_with_a_bes_sallur();
-        set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
+        set_player(&mut app, on_the_ground(BES_SALLUR_MIDDLE), Vec2::ZERO);
         app.update();
         let mut landed = false;
         for _ in 0..300 {
@@ -1120,7 +1125,7 @@ mod tests {
                     }
                 }
             }
-            landed |= (body.position.y - (SURFACE + TILE_SIZE / 2.0)).abs() < 0.01;
+            landed |= (body.position.y - (SURFACE + body.size.y / 2.0)).abs() < 0.01;
         }
         assert!(landed);
     }
@@ -1135,10 +1140,10 @@ mod tests {
     fn a_bes_sallur_swoops_down_when_the_player_is_under_it() {
         let mut app = play_with_a_bes_sallur();
         let (_, flying) = enemy(&mut app);
-        assert_eq!(flying.size, Vec2::new(6.0 * TILE_SIZE, TILE_SIZE));
-        assert_eq!(flying.position.x, 23.0 * TILE_SIZE);
+        assert_eq!(flying.size, crate::organisms::Organism::BesSallur.size());
+        assert_eq!(flying.position.x, BES_SALLUR_MIDDLE);
         // The player is under it, and walks away at once: it swoops down, onto the ground
-        set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
+        set_player(&mut app, on_the_ground(BES_SALLUR_MIDDLE), Vec2::ZERO);
         app.update();
         assert_eq!(enemy(&mut app).0.state, EnemyState::Striking);
         assert_eq!(enemy(&mut app).1.position.y, flying.position.y);
@@ -1148,7 +1153,7 @@ mod tests {
             set_player(&mut app, on_the_ground(8.0 * TILE_SIZE), Vec2::ZERO);
         }
         let (_, landed) = enemy(&mut app);
-        assert!((landed.position.y - (SURFACE + TILE_SIZE / 2.0)).abs() < 0.01);
+        assert!((landed.position.y - (SURFACE + landed.size.y / 2.0)).abs() < 0.01);
         assert!(!died(&app));
         // After 3 seconds, it flies up again, back to its height
         for _ in 0..400 {
@@ -1161,7 +1166,7 @@ mod tests {
         // A player that stays under it is trapped and hurt
         let mut app = play_with_a_bes_sallur();
         for _ in 0..60 {
-            set_player(&mut app, on_the_ground(23.0 * TILE_SIZE), Vec2::ZERO);
+            set_player(&mut app, on_the_ground(BES_SALLUR_MIDDLE), Vec2::ZERO);
             app.update();
         }
         assert!(died(&app));

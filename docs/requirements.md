@@ -156,7 +156,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 | R8.3 | Vertical lines are always darker than horizontal lines, in every sprite and tile, as vertical lines are more dangerous: these indicate cliffs. The steeper a line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L685), [2](sprites/aggressive_floater.svg) |
 | R8.4 | The player and the power-ups (the cross and the extra life) are original outlines of lines at any angle and curves, darker when steeper, as enemies are. [The Ardean View](#6-ardean-view) sees the outlines of power-ups as they are drawn | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L883), [2](sprites/cross.svg) |
 | R8.5 | As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension. The exception to this rule is when this rule hurts gameplay too much | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/physics.rs#L567) |
-| R8.6 | The shrine of Dahl Radam cannot be walked through, neither by the player nor the enemy. Instead, they either bounce against it and/or have to travel over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L319) |
+| R8.6 | The shrine of Dahl Radam cannot be walked through, neither by the player nor the enemy. Instead, they either bounce against it and/or have to travel over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L321) |
 | R8.7 | All sprite outlines are drawn such that they are maximally distinguishable in [the Ardean View](#6-ardean-view), using the full color of the rainbow | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L330) |
 | R8.8 | Pieces of enemy sprite outlines that are dangerous to the player are brightly colored, in magenta, red or orange | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L373), [2](sprites/aggressive_walker.svg) |
 | R8.9 | Pieces of enemy sprite outlines that are harmless to the player are brightly colored, in green or cyan | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L387), [2](sprites/harmless_floater.svg) |
@@ -186,7 +186,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 | R9.13 | Like all nsana, the main character too ducks for other characters to pass: when the player walks west into an nsana, the player lies down, two blocks wide and one block high, and the nsana walks east over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L447) |
 | R9.13.1 | When the main character ducks, all it can do is wait or use a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L450) |
 | R9.13.2 | When the nsana has passed, the main character stands up again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L451) |
-| R9.14 | The player can hold a balloon with 1 arm, as in the 'Opening sequence' [![player_1_balloon](sprites/player_1_balloon.svg){ width="24" }](sprites/player_1_balloon.svg) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L748) |
+| R9.14 | The player can hold a balloon with 1 arm, as in the 'Opening sequence' [![player_1_balloon](sprites/player_1_balloon.svg){ width="24" }](sprites/player_1_balloon.svg) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L749) |
 
 ## 10. Blocks
 
@@ -340,7 +340,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 |----|-------------|--------|-------|
 | R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L999), [2](sprites/aggressive_walker.svg) |
 | R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3691) |
-| R12.3 | The outline of an enemy that walks (not one that flies, floats or swims) moves like the player's track: clockwise when it goes right, counter-clockwise when it goes left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L772) |
+| R12.3 | The outline of an enemy that walks (not one that flies, floats or swims) moves like the player's track: clockwise when it goes right, counter-clockwise when it goes left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L773) |
 | R12.4 | There are 20 enemies each with a unique combination of features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L822) |
 | R12.5 | Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups. When an enemy walks into a block, it turns around: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/bounce.rs#L168) |
 | R12.5.1 | an enemy that bumps into a power-up bounces back | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/bounce.rs#L188) |
@@ -421,15 +421,15 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.14 | A Balat Srar is an animal in a shell that lives at the bottom of the sea, as in the book: it lies still on the bottom of the water of a lower area | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L833), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
-| R12.14.1 | a Balat Srar is completely submerged in water: it lies on the bottom of a lower area with water, which is three blocks deep | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L884), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
-| R12.14.2 | the first time the player touches a Balat Srar, the player gets energy: the player walks 50% faster for 30 seconds. A Balat Srar gives its energy once | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1358) |
-| R12.14.3 | when a Balat Srar gives its energy, it also triggers a flashbang: [the 2D view](#7-the-2d-view) is shown for 30 seconds, of which it fades out in the last 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1382) |
-| R12.14.3.1 | The flashbang of a Balat Srar does not use up a flashbang of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1384) |
-| R12.14.3.2 | In Expert mode, a Balat Srar gives no flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1385) |
-| R12.14.4 | As in the book, a Balat Srar looks like a long leaf, lying down: two blocks wide and one block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L835), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
-| R12.14.5 | A Balat Srar is a neutral mob: when the player touches it, nothing happens | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L837), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
-| R12.14.6 | As with nearly everything in a 2D world, the sprites of the player and a Balat Srar never overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L838), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
+| R12.14 | A Balat Srar is an animal in a shell that lives at the bottom of the sea, as in the book: it lies still on the bottom of the water of a lower area | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L834), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
+| R12.14.1 | a Balat Srar is completely submerged in water: it lies on the bottom of a lower area with water, which is three blocks deep | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L885), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
+| R12.14.2 | the first time the player touches a Balat Srar, the player gets energy: the player walks 50% faster for 30 seconds. A Balat Srar gives its energy once | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1363) |
+| R12.14.3 | when a Balat Srar gives its energy, it also triggers a flashbang: [the 2D view](#7-the-2d-view) is shown for 30 seconds, of which it fades out in the last 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1387) |
+| R12.14.3.1 | The flashbang of a Balat Srar does not use up a flashbang of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1389) |
+| R12.14.3.2 | In Expert mode, a Balat Srar gives no flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1390) |
+| R12.14.4 | As in the book, a Balat Srar looks like a long leaf, lying down: two blocks wide and one block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L836), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
+| R12.14.5 | A Balat Srar is a neutral mob: when the player touches it, nothing happens | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L838), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
+| R12.14.6 | As with nearly everything in a 2D world, the sprites of the player and a Balat Srar never overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L839), [2](screenshots/2026-12-23_release_0_20/balat_srar.png) |
 
 ### Floating enemies
 
@@ -437,7 +437,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.15 | There are 5 types of floating enemies. A floating enemy floats through the air, as a squid swims: it sinks slowly, then darts up towards the player. Its front is at the side of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L791) |
+| R12.15 | There are 5 types of floating enemies. A floating enemy floats through the air, as a squid swims: it sinks slowly, then darts up towards the player. Its front is at the side of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L792) |
 | R12.15.1 | all floating enemies look like a circle, one block wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/floating.rs#L170), [2](sprites/aggressive_floater.svg) |
 | R12.15.2 | a floating enemy has 4 compartments, like 4 pie pieces of the circle: at its top, front, bottom and back | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/floating.rs#L186), [2](sprites/aggressive_floater.svg) |
 | R12.15.2.1 | Each compartment of a floating enemy has a spike, or not | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/floating.rs#L188), [2](sprites/aggressive_floater.svg) |
@@ -449,7 +449,7 @@ Table 1: which enemies are introduced at which level
 | R12.15.5 | the downward_floater only has a spike at its bottom, that stabs downwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/floating.rs#L261), [2](sprites/downward_floater.svg) |
 | R12.15.6 | the upwards_floater only has a spike at its top, that stabs upwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/floating.rs#L270), [2](sprites/upwards_floater.svg) |
 | R12.15.7 | the aggressive_floater has all four spikes, and stabs in all horizontal and vertical directions | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/floating.rs#L279), [2](sprites/aggressive_floater.svg) |
-| R12.15.8 | a floating enemy always has at least 1 empty block under it: it does not sink lower than that | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1208) |
+| R12.15.8 | a floating enemy always has at least 1 empty block under it: it does not sink lower than that | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1213) |
 
 ### Bouncing enemies
 
@@ -457,7 +457,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.16 | There are 5 types of bouncing enemies. A bouncing enemy does not walk: it stays where it is, and jumps up 3 blocks high, again and again. Its front is at the side of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1229) |
+| R12.16 | There are 5 types of bouncing enemies. A bouncing enemy does not walk: it stays where it is, and jumps up 3 blocks high, again and again. Its front is at the side of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1234) |
 | R12.16.1 | all bouncing enemies look like half an ellipse, with the flat side at the bottom, one block wide and one block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/bouncing.rs#L199), [2](sprites/aggressive_bouncer.svg) |
 | R12.16.2 | a bouncing enemy has 4 compartments, as a floating enemy: at its top, front, bottom (its flat side) and back | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/bouncing.rs#L228), [2](sprites/aggressive_bouncer.svg) |
 | R12.16.2.1 | The outside of a compartment of a bouncing enemy with a spike is magenta, the outside of a compartment without a spike is green | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/bouncing.rs#L230), [2](sprites/aggressive_bouncer.svg) |
@@ -475,13 +475,13 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.17 | A Bes Sallur is a dangerous snake, with a head of one block and a body of five blocks, that lives on Dahl Radam, as in the book | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L789), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
-| R12.17.1 | As in the book, a Bes Sallur flies high above the ground. When a player is under it, between its head and its tail, it swoops down to trap the player: after 0.3 seconds, it dives until it lies on top of the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1128), [2](screenshots/2026-12-27_bes_sallur_flies/swoop.png) |
-| R12.17.1.1 | Touching a Bes Sallur hurts the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1131) |
-| R12.17.1.2 | After 3 seconds on the ground, a Bes Sallur flies up again, back to its height | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1132) |
-| R12.17.2 | A Bes Sallur does not pass through ground blocks: it lands on top of the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1098) |
+| R12.17 | A Bes Sallur is a dangerous snake, 1.8 blocks long and 0.2 blocks high (as in Table 3), that lives on Dahl Radam, as in the book | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L789), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
+| R12.17.1 | As in the book, a Bes Sallur flies high above the ground. When a player is under it, between its head and its tail, it swoops down to trap the player: after 0.3 seconds, it dives until it lies on top of the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1133), [2](screenshots/2026-12-27_bes_sallur_flies/swoop.png) |
+| R12.17.1.1 | Touching a Bes Sallur hurts the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1136) |
+| R12.17.1.2 | After 3 seconds on the ground, a Bes Sallur flies up again, back to its height | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1137) |
+| R12.17.2 | A Bes Sallur does not pass through ground blocks: it lands on top of the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1103) |
 | R12.17.3 | Levels 4 to 6 each have 2 Bes Sallur | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L791), [2](screenshots/2026-12-23_release_0_23/bes_sallur.png) |
-| R12.17.4 | A Bes Sallur flies in the top row of the level, high above the ground. While flying, it glides towards the player, as in the book it searches the ground for prey | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1170) |
+| R12.17.4 | A Bes Sallur flies in the top row of the level, high above the ground. While flying, it glides towards the player, as in the book it searches the ground for prey | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1175) |
 
 ### nsana
 
@@ -505,8 +505,8 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.19 | A Bar Prala is a mushroom: a neutral mob that is stationary. The player and enemies bounce off it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L263), [2](screenshots/2026-12-23_release_0_23/bar_prala.png) |
-| R12.19.1 | a Bar Prala is only found far away from the cities: level 5, the middle level, has 3 of these, the other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L404) |
+| R12.19 | A Bar Prala is a mushroom: a neutral mob that is stationary. The player and enemies bounce off it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L265), [2](screenshots/2026-12-23_release_0_23/bar_prala.png) |
+| R12.19.1 | a Bar Prala is only found far away from the cities: level 5, the middle level, has 3 of these, the other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L406) |
 
 ### Jirri Basla
 
@@ -514,9 +514,9 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide. The player and enemies walk on top of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L414), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
-| R12.20.1 | Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7, in a crop field of 9 that are all on the same height. The other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L471), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
-| R12.20.2 | Similar to most sprites, a player or enemy sprite never overlaps with a Jirri Basla sprite | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L272) |
+| R12.20 | A Jirri Basla is a crop: a neutral mob that is stationary, 2 blocks wide and 0.2 blocks high (as in Table 3). The player and enemies walk on top of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L416), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R12.20.1 | Jirri Basla grow in the levels adjacent to the cities, levels 3 and 7, in a crop field of 9 that are all on the same height. The other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L473), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R12.20.2 | Similar to most sprites, a player or enemy sprite never overlaps with a Jirri Basla sprite | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L274) |
 
 ### Mil Dwili
 
@@ -524,11 +524,11 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.21 | A Mil Dwili is an enemy that floats in the many water pits of Arde. It is 2 blocks wide and 3 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L930), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
-| R12.21.1 | The water pits in which a Mil Dwili floats are 6 blocks wide and 5 blocks high. Level 6 introduces the Mil Dwili | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L950), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
-| R12.21.2 | When the player is under a Mil Dwili, the Mil Dwili extends its arms and kills the player at once, even when the player has thick skin | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1037), [2](sprites/mil_dwili_striking.svg) |
-| R12.21.3 | The Mil Dwili must be visible by the player from land in [the Ardean View](#6-ardean-view). This means that it must be a bit higher than the water level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L984), [2](screenshots/2026-12-26_release_0_31/mil_dwili_seen.png) |
-| R12.21.4 | The player can bounce on the upper part of the Mil Dwili | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1013), [2](screenshots/2026-12-25_release_0_25/mil_dwili_above_water.png) |
+| R12.21 | A Mil Dwili is an enemy that floats in the many water pits of Arde. It is 2 blocks wide and 3 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L931), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
+| R12.21.1 | The water pits in which a Mil Dwili floats are 6 blocks wide and 5 blocks high. Level 6 introduces the Mil Dwili | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L951), [2](screenshots/2026-12-24_release_0_24/mil_dwili.png) |
+| R12.21.2 | When the player is under a Mil Dwili, the Mil Dwili extends its arms and kills the player at once, even when the player has thick skin | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1038), [2](sprites/mil_dwili_striking.svg) |
+| R12.21.3 | The Mil Dwili must be visible by the player from land in [the Ardean View](#6-ardean-view). This means that it must be a bit higher than the water level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L985), [2](screenshots/2026-12-26_release_0_31/mil_dwili_seen.png) |
+| R12.21.4 | The player can bounce on the upper part of the Mil Dwili | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L1014), [2](screenshots/2026-12-25_release_0_25/mil_dwili_above_water.png) |
 
 ### Tahti Neml
 
@@ -536,11 +536,11 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.22 | A Tahti Neml is an enemy: a small creature that burrows through the ground, as in the book. It is 0.25 by 0.25 blocks. As it burrows, its sprite may overlap with ground blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L210), [2](sprites/tahti_neml.svg) |
+| R12.22 | A Tahti Neml is an enemy: a small creature that burrows through the ground, as in the book. It is 0.2 by 0.08 blocks (as in Table 3). As it burrows, its sprite may overlap with ground blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L210), [2](sprites/tahti_neml.svg) |
 | R12.22.1 | When a Tahti Neml moves through the upper layer of the ground, the ground above it shakes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L232) |
 | R12.22.2 | When the player moves on shaking ground, the Tahti Neml digs up and tries to attack the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L258) |
-| R12.22.3 | When a Tahti Neml touches the player, it injects poison into the player: the player is 50% slower for 30 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L281) |
-| R12.22.4 | As the short-tailed shrew on Earth, which it is most similar to, the Tahti Neml mostly lives in the cities, in levels 4 and 8, and a few live in the other levels. Level 3 introduces the Tahti Neml | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L328) |
+| R12.22.3 | When a Tahti Neml touches the player, it injects poison into the player: the player is 50% slower for 30 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L282) |
+| R12.22.4 | As the short-tailed shrew on Earth, which it is most similar to, the Tahti Neml mostly lives in the cities, in levels 4 and 8, and a few live in the other levels. Level 3 introduces the Tahti Neml | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tahti_neml.rs#L329) |
 
 ### Zar Hyet
 
@@ -559,7 +559,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.24 | An Ilma Kabosh is 0.5 blocks wide and 0.25 blocks high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L705) |
+| R12.24 | An Ilma Kabosh is 1.2 blocks wide and 0.3 blocks high (as in Table 3) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L706) |
 
 ### Kobor Hoot
 
@@ -567,7 +567,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.25 | A Kobor Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L632) |
+| R12.25 | A Kobor Hoot is 1 x 0.3 blocks big (as in Table 3) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L633) |
 
 ### Ara Hoot
 
@@ -575,7 +575,7 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.26 | An Ara Hoot is 0.25 x 0.25 blocks big | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L642) |
+| R12.26 | An Ara Hoot is 0.4 x 0.1 blocks big (as in Table 3) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L643) |
 
 ### Ra Nifid
 
@@ -583,9 +583,9 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.27 | As in the book, a Ra Nifid is a dangerous animal: touching it hurts the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L326) |
-| R12.27.1 | Ra Nifid are present in the levels outside of the cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L359) |
-| R12.27.2 | A Ra Nifid is 2 blocks high and 1 block wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L368) |
+| R12.27 | As in the book, a Ra Nifid is a dangerous animal: touching it hurts the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L328) |
+| R12.27.1 | Ra Nifid are present in the levels outside of the cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L361) |
+| R12.27.2 | A Ra Nifid is 2 blocks high and 1 block wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L370) |
 | R12.27.3 | A Ra Nifid waits in its burrow: a vertical shaft of 1 block wide and 3 blocks deep, in which it stands with its head 1 block below the surface | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L220) |
 | R12.27.4 | When a player comes within 4 blocks of its burrow, a Ra Nifid climbs out and dashes at the player, at twice the speed of the player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L236) |
 | R12.27.5 | While dashing, a Ra Nifid jumps over walls, as high as a player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ra_nifid.rs#L258) |
@@ -597,9 +597,9 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.28 | A Hadmsh Hab is a neutral mob in the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L652) |
-| R12.28.1 | A Hadmsh Hab is a mob shown in the 'Opening sequence', as there the main character floats over the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L685) |
-| R12.28.2 | A Hadmsh Hab is 1 block wide and 1 block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L693) |
+| R12.28 | A Hadmsh Hab is a neutral mob in the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L653) |
+| R12.28.1 | A Hadmsh Hab is a mob shown in the 'Opening sequence', as there the main character floats over the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L686) |
+| R12.28.2 | A Hadmsh Hab is 1 block wide and 1 block high | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L694) |
 
 ### Small Bes Sallur
 
@@ -782,23 +782,23 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.22 | The game starts with showing the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L383) |
-| R13.23 | The 'Opening sequence' can be stopped directly by pressing the escape key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L396) |
-| R13.24 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L410) |
-| R13.25 | The 'Opening sequence' is only a stub for now: it plays music that fits an opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L431) |
-| R13.26 | The 'Opening sequence' looks the same as a regular game screen: it only shows [the Ardean View](#6-ardean-view), until [the 2D view](#7-the-2d-view) is made visible too, by a flashbang or F1 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L445) |
-| R13.27 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L464) |
-| R13.28 | In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L523) |
-| R13.29 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L556) |
-| R13.30 | The 'Opening sequence' lasts 15 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L575) |
-| R13.31 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L589) |
-| R13.32 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L609) |
-| R13.33 | In the 'Opening sequence', after 5 seconds, Yendred says 'Tonight I will land in the city of Vanizla...' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L532) |
-| R13.34 | In the 'Opening sequence', after 10 seconds, Yendred says 'then I will sleep and continue the journey in the morning.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L544) |
-| R13.35 | In the 'Opening sequence', the player floats only 1 block above the sea. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L725) |
-| R13.36 | The Ardean View works as usual in the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L789) |
-| R13.37 | The level of the 'Opening sequence' is set up to at least show a Mil Dwili and an Ilma Kabosh in the Ardean View | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L809) |
-| R13.38 | In [the 2D View](#7-the-2d-view) of the 'Opening sequence', all other sea creatures are shown in high abundance. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L843) |
+| R13.22 | The game starts with showing the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L384) |
+| R13.23 | The 'Opening sequence' can be stopped directly by pressing the escape key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L397) |
+| R13.24 | When the 'Opening sequence' is stopped, the opening sequence fades out, after which the program displays [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L411) |
+| R13.25 | The 'Opening sequence' is only a stub for now: it plays music that fits an opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L432) |
+| R13.26 | The 'Opening sequence' looks the same as a regular game screen: it only shows [the Ardean View](#6-ardean-view), until [the 2D view](#7-the-2d-view) is made visible too, by a flashbang or F1 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L446) |
+| R13.27 | The 'Opening sequence' starts with Yendred hanging on a balloon over the sea. In [the 2D view](#7-the-2d-view), the sea can be seen to contain all animals and plants of Arde that live in or on the sea | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L465) |
+| R13.28 | In the 'Opening sequence', Yendred says 'Punl it is' for around 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L524) |
+| R13.29 | The 'Opening sequence' takes place in the afternoon, when a wind blows from the west, as in [the journey](#17-journey), taking the character floating eastward. The blowing wind is shown in the same way as in the regular game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L557) |
+| R13.30 | The 'Opening sequence' lasts 15 seconds. After that, it fades out, in the same way as when a key is pressed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L576) |
+| R13.31 | In the bottom-left of the 'Opening sequence', a symbol of the Escape button is shown. Pressing Escape or clicking on that symbol closes the opening sequence | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L590) |
+| R13.32 | In the 'Opening sequence', flashbangs can be triggered by holding space. This is not indicated visually: it is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L610) |
+| R13.33 | In the 'Opening sequence', after 5 seconds, Yendred says 'Tonight I will land in the city of Vanizla...' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L533) |
+| R13.34 | In the 'Opening sequence', after 10 seconds, Yendred says 'then I will sleep and continue the journey in the morning.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L545) |
+| R13.35 | In the 'Opening sequence', the player floats only 1 block above the sea. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L726) |
+| R13.36 | The Ardean View works as usual in the 'Opening sequence' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L790) |
+| R13.37 | The level of the 'Opening sequence' is set up to at least show a Mil Dwili and an Ilma Kabosh in the Ardean View | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L810) |
+| R13.38 | In [the 2D View](#7-the-2d-view) of the 'Opening sequence', all other sea creatures are shown in high abundance. This is an easter egg | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/opening.rs#L844) |
 
 ## 14. Tutorial Start Screen
 
@@ -887,12 +887,12 @@ of the main menu, the 'About' screen and the 'Options' screen:
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R17.1 | The game is a journey from Punizla to Vanizla on the planet Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L265) |
-| R17.2 | The player character is eager to tell about the features of its planet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L277) |
-| R17.3 | At the start of level 1, the character says 'Punl it is' until the player presses the right arrow key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L283), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R17.4 | When the character passes the remains of the dam at the Punizla side of Dahl Radam, it says: 'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L296), [2](screenshots/2026-12-23_release_0_22/dam.png) |
-| R17.5 | When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says: 'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L318), [2](screenshots/2026-12-23_release_0_22/counter_dam.png) |
-| R17.6 | During the journey, the character also tells about Arde, as in Table 2. A text at the start of a level is said until the player presses the right arrow key. A text at a place is said while the character passes that place | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L336), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R17.1 | The game is a journey from Punizla to Vanizla on the planet Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L336) |
+| R17.2 | The player character is eager to tell about the features of its planet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L348) |
+| R17.3 | At the start of level 1, the character says 'Punl it is' until the player presses the right arrow key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L354), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R17.4 | When the character passes the remains of the dam at the Punizla side of Dahl Radam, it says: 'Long ago, the Punizlans built a dam on this plateau to flood Vanizla. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L367), [2](screenshots/2026-12-23_release_0_22/dam.png) |
+| R17.5 | When the character passes the remains of the dam at the Vanizla side of Dahl Radam, it says: 'Long ago, the Vanizlans built a counter-dam on this plateau to prevent being flooded by the Punizlans. Here are its remnants' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L389), [2](screenshots/2026-12-23_release_0_22/counter_dam.png) |
+| R17.6 | During the journey, the character also tells about Arde, as in Table 2. A text at the start of a level is said until the player presses the right arrow key. A text at a place is said while the character passes that place | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L444), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
 | R17.7 | The journey takes one day: the player starts early in the morning, in level 1, and reaches the other side of the continent in the evening, in level 9 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L89) |
 | R17.7.1 | In level 1, in the early morning, the easterly of the night dies away: a mild wind blows from the east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L101), [2](https://github.com/richelbilderbeek/punl/issues/130) |
 | R17.7.2 | In levels 2 to 4, in the morning, there is no wind | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L112), [2](https://github.com/richelbilderbeek/punl/issues/130) |
@@ -913,20 +913,28 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R17.7.17 | In a wind that blows to the right, walking to the right goes faster and walking to the left goes slower. In a wind that blows to the left, it is the other way around | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L321) |
 | R17.7.18 | The raindrops slant toward where the wind blows: toward the right in a westerly, toward the left in an easterly | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/wind.rs#L350) |
 | R17.7.19 | The nsana on balloons travel toward where the wind blows: to the right in a westerly, to the left in an easterly | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/balloon_nsana.rs#L219) |
-| R17.8 | There is a shrine in the center of Dahl Radam, which is level 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L490), [2](screenshots/2026-12-25_release_0_28/shrine.png) |
-| R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L399) |
-| R17.8.2 | The shrine looks as drawn in the book: two pillars of bricks, with between them an opening that is wide at the top and narrow at the bottom, like a vase, open at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L510), [2](screenshots/2026-12-27_shrine/shrine.png) |
-| R17.9 | All organisms are mentioned during the journey, including the organisms that are too small to be displayed in the game, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | To do | [1](https://github.com/richelbilderbeek/punl/issues/143) |
+| R17.8 | There is a shrine in the center of Dahl Radam, which is level 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L492), [2](screenshots/2026-12-25_release_0_28/shrine.png) |
+| R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L508) |
+| R17.8.2 | The shrine looks as drawn in the book: two pillars of bricks, with between them an opening that is wide at the top and narrow at the bottom, like a vase, open at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L512), [2](screenshots/2026-12-27_shrine/shrine.png) |
+| R17.9 | All organisms are mentioned during the journey, including the organisms that are too small to be displayed in the game, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L407) |
 
 Table 2: what the character tells about Arde during the journey
 
 | Level | When | What the character says |
 |-------|------|-------------------------|
+| 1 | Passing an nsana | 'An nsana: an Ardean, like me' |
+| 1 | Passing a Ra Nifid | 'Careful: a Ra Nifid waits in its burrow, next to the pond it dammed up' |
+| 1 | Near the end | 'Far behind us is the sea, with its fish, the Kobor Hoot and the Ara Hoot, and its floating plants, the Ilma Kabosh and the Hadmsh Hab' |
 | 3 | Passing the Jirri Basla | 'These are Jirri Basla: a crop that we grow near our cities' |
+| 3 | Passing a Tahti Neml | 'The ground shakes: a Tahti Neml burrows through the wet soil' |
 | 4 | At the start | 'It rains every day on the slopes of Dahl Radam' |
+| 4 | Passing a Zar Hyet | 'Zar Hyet: tiny worms that crawl over the ground when it rains' |
+| 4 | Passing a Bes Sallur | 'A Bes Sallur: a flying snake that swoops down on its prey' |
 | 5 | At the start | 'Dahl Radam: the highest part of Ajem Kollosh' |
 | 5 | Passing a Bar Prala | 'A Bar Prala: a mushroom that only grows far away from the cities' |
 | 5 | Passing the shrine | 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' |
+| 5 | Passing a Balat Srar | 'A Balat Srar lies on the bottom of this water: a shellfish' |
+| 6 | Passing a Mil Dwili | 'A Mil Dwili floats in this pit: its long arms catch whoever comes under it' |
 | 7 | Passing the Jirri Basla | 'More Jirri Basla: Vanizla must be near' |
 | 9 | Near the end | 'There is Vanizla! Our journey is almost over' |
 

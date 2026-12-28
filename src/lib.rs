@@ -37,6 +37,7 @@ pub mod mobs;
 pub mod music;
 pub mod nsana;
 pub mod opening;
+pub mod organisms;
 pub mod outline;
 pub mod physics;
 pub mod plant_enemy;

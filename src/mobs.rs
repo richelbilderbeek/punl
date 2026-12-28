@@ -9,6 +9,7 @@
 
 use crate::app_state::AppState;
 use crate::level::{Level, TILE_SIZE, Tile};
+use crate::organisms::Organism;
 use crate::physics::Body;
 use bevy::prelude::*;
 
@@ -40,15 +41,16 @@ impl MobKind {
         }
     }
 
-    /// The size of a mob: a Bar Prala is one block, a Jirri Basla three blocks wide
+    /// The size of a mob: a Bar Prala is one block, the others are as in Table 3 (see
+    /// `Organism`)
     #[must_use]
     pub fn size(self) -> Vec2 {
         match self {
             MobKind::BarPrala => Vec2::splat(TILE_SIZE),
-            MobKind::JirriBasla => Vec2::new(3.0 * TILE_SIZE, TILE_SIZE),
+            MobKind::JirriBasla => Organism::JirriBasla.size(),
             MobKind::Shrine => Vec2::splat(3.0 * TILE_SIZE),
             MobKind::RaNifid => Vec2::new(TILE_SIZE, 2.0 * TILE_SIZE),
-            MobKind::IlmaKabosh => Vec2::new(0.5 * TILE_SIZE, 0.25 * TILE_SIZE),
+            MobKind::IlmaKabosh => Organism::IlmaKabosh.size(),
         }
     }
 
@@ -411,8 +413,8 @@ mod tests {
         }
     }
 
-    /// Tests R12.20: A Jirri Basla is a crop: a neutral mob that is stationary, three blocks wide.
-    /// The player and enemies walk on top of it
+    /// Tests R12.20: A Jirri Basla is a crop: a neutral mob that is stationary, 2 blocks wide and
+    /// 0.2 blocks high (as in Table 3). The player and enemies walk on top of it
     #[test]
     fn players_and_enemies_walk_on_top_of_a_jirri_basla() {
         let mut app = play_with(Tile::JirriBasla);
@@ -445,7 +447,7 @@ mod tests {
             app.world_mut().despawn(entity);
         }
         let crop = mob(&mut app);
-        assert_eq!(crop.size, Vec2::new(3.0 * TILE_SIZE, TILE_SIZE));
+        assert_eq!(crop.size, Organism::JirriBasla.size());
         // The player walks from the left of the crop to the right of it
         let y = player_body(&mut app).position.y;
         set_player(&mut app, Vec2::new(4.0 * TILE_SIZE, y), Vec2::ZERO);

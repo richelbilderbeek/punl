@@ -8,8 +8,8 @@ use crate::level::TILE_SIZE;
 use crate::physics::Body;
 use bevy::prelude::*;
 
-/// The size of a Tahti Neml: a quarter of a block
-pub const TAHTI_NEML_SIZE: f32 = TILE_SIZE / 4.0;
+/// The size of a Tahti Neml, as in Table 3 (see `Organism`)
+pub const TAHTI_NEML_SIZE: Vec2 = crate::organisms::Organism::TahtiNeml.size();
 /// How fast a Tahti Neml burrows, in pixels per second
 pub const TAHTI_NEML_SPEED: f32 = 12.0;
 /// How far a Tahti Neml burrows from where it started, in pixels
@@ -36,7 +36,7 @@ fn surface(enemy: &Enemy) -> f32 {
 
 /// Where a burrowing Tahti Neml is: in the upper layer of the ground
 fn burrow_height(enemy: &Enemy) -> f32 {
-    surface(enemy) - TAHTI_NEML_SIZE
+    surface(enemy) - TAHTI_NEML_SIZE.y
 }
 
 /// Is the player on the ground that a Tahti Neml makes shake: on the block above it?
@@ -208,12 +208,12 @@ mod tests {
     }
 
     /// Tests R12.22: A Tahti Neml is a small enemy that burrows in the ground, as in the book.
-    /// It is 0.25 by 0.25 blocks. As it burrows, its sprite may overlap with ground blocks
+    /// It is 0.2 by 0.08 blocks (as in Table 3). As it burrows, its sprite may overlap with ground blocks
     #[test]
     fn a_tahti_neml_burrows_in_the_ground() {
         let mut app = play_with_a_tahti_neml();
         let (enemy, body) = tahti_neml(&mut app);
-        assert_eq!(body.size, Vec2::splat(0.25 * TILE_SIZE));
+        assert_eq!(body.size, Vec2::new(0.2, 0.08) * TILE_SIZE);
         // Its block is ground: it is in the ground, not in a hole
         let level = &app.world().resource::<CurrentLevel>().0;
         assert_eq!(level.tile(10, 13), Tile::Ground);
@@ -269,13 +269,14 @@ mod tests {
         release(&mut app, KeyCode::ArrowRight);
         let (enemy, _) = tahti_neml(&mut app);
         assert_eq!(enemy.state, EnemyState::Striking);
-        // It comes up, out of the ground
-        let mut highest = body.position.y;
+        // It comes up, out of the ground, until it reaches the player on top of it
         for _ in 0..10 {
             app.update();
-            highest = highest.max(tahti_neml(&mut app).1.position.y);
         }
-        assert!(highest > body.position.y + 1.0);
+        let mut poisoned = app
+            .world_mut()
+            .query_filtered::<(), (With<crate::game::Player>, With<Poisoned>)>();
+        assert_eq!(poisoned.iter(app.world()).count(), 1);
     }
 
     /// Tests R12.22.3: When a Tahti Neml touches the player, it injects poison into the player:
