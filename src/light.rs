@@ -185,7 +185,7 @@ fn cut(parts: Vec<(f32, f32)>, from: f32, to: f32) -> Vec<(f32, f32)> {
 /// Where, at a height, the shadow that a box casts away from the sun is:
 /// the box moved away from the sun, at most `SHADOW_DISTANCE` far.
 /// Only for a caster above the row, and not too far above it
-fn swept_shadow(caster: &ShadowCaster, direction: Vec2, y: f32) -> Vec<(f32, f32)> {
+fn swept_shadow(caster: &ShadowCaster, direction: Vec2, y: f32, parts: &mut Vec<(f32, f32)>) {
     let low = caster.center - caster.half_size;
     let high = caster.center + caster.half_size;
     // A point of the box moved a distance away from the sun is at this height,
@@ -194,20 +194,26 @@ fn swept_shadow(caster: &ShadowCaster, direction: Vec2, y: f32) -> Vec<(f32, f32
     let nearest = ((low.y - y) / direction.y).max(0.0);
     let furthest = ((high.y - y) / direction.y).min(SHADOW_DISTANCE);
     let shifts = [direction.x * nearest, direction.x * furthest];
-    let mut parts = vec![(
+    let part = (
         low.x - shifts[0].max(shifts[1]),
         high.x - shifts[0].min(shifts[1]),
-    )];
-    for &(not_low, not_high) in &caster.not_on {
-        if y > not_low.y && y < not_high.y {
-            parts = cut(parts, not_low.x, not_high.x);
-        }
+    );
+    let cuts = caster
+        .not_on
+        .iter()
+        .filter(|(not_low, not_high)| y > not_low.y && y < not_high.y);
+    // Mostly, nothing is cut out, which is checked first, as it is faster
+    if cuts.clone().next().is_none() {
+        parts.push(part);
+    } else {
+        parts.extend(cuts.fold(vec![part], |parts, (not_low, not_high)| {
+            cut(parts, not_low.x, not_high.x)
+        }));
     }
     // A sprite is in its own shadow, deeper inside, away from the sun
     if caster.is_sprite && y > low.y && y < high.y {
         parts.extend(own_shadow(caster, direction, y));
     }
-    parts
 }
 
 /// Where, at a height, a sprite is in its own shadow: where the sunlight does not light it,
@@ -417,13 +423,15 @@ pub fn shadow_rows_with_pillars(
     let mut rows = Vec::new();
     for row in bottom..top {
         let y = (row as f32 + 0.5) * SHADOW_ROW;
-        let parts = shadow_casters
-            .iter()
-            .filter(|caster| {
-                y < caster.center.y + caster.half_size.y
-                    && y > caster.center.y - caster.half_size.y - SHADOW_DISTANCE * direction.y
-            })
-            .flat_map(|caster| swept_shadow(caster, direction, y))
+        let mut parts = Vec::new();
+        for caster in shadow_casters.iter().filter(|caster| {
+            y < caster.center.y + caster.half_size.y
+                && y > caster.center.y - caster.half_size.y - SHADOW_DISTANCE * direction.y
+        }) {
+            swept_shadow(caster, direction, y, &mut parts);
+        }
+        let parts = parts
+            .into_iter()
             .map(|(from, to)| (from.max(center.x - reach.x), to.min(center.x + reach.x)))
             .filter(|(from, to)| to > from)
             .collect();
