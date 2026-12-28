@@ -10,6 +10,21 @@ Yendred travels over the land of Arde,
 eastwards, from Punizla to Vanizla,
 on the continent of Ajem Kollosh.
 
+## When does the game take place compared to the story in the book?
+
+The game takes place after the book.
+
+In the book, Yendrer has travelled from west to east. In this
+game, he will travel eastward again.
+
+## Why is it chosen to make the game take place after the story in the book?
+
+To make the player travel eastwards.
+
+In the game, the player starts at the left side of each level
+and travels right. On a compass or map, right is the direction that
+matches east. The game story matches the expected direction.
+
 ## What is the game inspired on?
 
 The game is inspired by the book
@@ -31,18 +46,26 @@ the website then uses the open Ardean font.
 
 Click the book icon to use the readable font again.
 
-## What is that weird second font?
+## What is the Ardean font?
 
-The open Ardean font is suitable for Ardeans. Therefore,
-only the outline of the font can be observed.
+The Ardean font is a font that may be used by Ardeans.
 
-The open Ardean font only shows the outer outlines of letters:
-for a letter such as 'A', the triangle inside the 'A' is absent.
-The open Ardean font is used in the game, and can be chosen on this website.
-The solid Ardean font is a filled-in version of it, that can be chosen on this website too.
-By default, this website uses a readable font.
+As Ardeans live in a 2D world, they can only perceive the outline
+of symbols. Hence, there is no internal structure in the Ardean font.
+For example, the human letter 'A'
+has a triangle inside it.
+In the Ardean font, this internal triangle is absent.
 
-It is made from [DejaVu Sans Bold](https://dejavu-fonts.github.io/)
+There are two types of Ardean fonts:
+
+- The open Ardean font is only the outline of the characters.
+  This matches with the Ardean View, where only the outlines of things
+  can be perceived
+- The solid Ardean font is a filled-in version of the characters.
+  It matches with the 2D View, where internal structure can be seen
+  and is used for text that humans need to read.
+
+The Ardean font is made from [DejaVu Sans Bold](https://dejavu-fonts.github.io/)
 by the script [`scripts/create_ardean_font.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_ardean_font.py):
 for each character, only the outer contours are kept,
 after which their outline is drawn as a line.
