@@ -3,7 +3,7 @@
 //!
 //! Screenshots:
 //!
-//! <img src="https://richelbilderbeek.github.io/punl/screenshots/2026-12-21_screens/main_menu.png" alt="Main menu" width="384">
+//! <img src="https://richelbilderbeek.github.io/punl/screenshots/2026-12-28_menu_sun/menu.png" alt="Main menu" width="384">
 
 use crate::app_state::{AppState, screen};
 use crate::flashbang::GameMode;

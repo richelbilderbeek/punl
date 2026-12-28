@@ -2,7 +2,7 @@
 //!
 //! Screenshots:
 //!
-//! <img src="https://richelbilderbeek.github.io/punl/screenshots/2026-12-24_release_0_24/about.png" alt="About screen" width="384">
+//! <img src="https://richelbilderbeek.github.io/punl/screenshots/2026-12-28_menu_sun/about.png" alt="About screen" width="384">
 
 use crate::app_state::{AppState, return_to_menu, screen};
 use crate::key_text::key_text;

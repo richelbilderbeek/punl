@@ -114,19 +114,19 @@ General requirements for the game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R6.1 | The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L950), [2](images/home_ardean_view.png) |
+| R6.1 | The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L995), [2](images/home_ardean_view.png) |
 | R6.2 | The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1062) |
 | R6.3 | The Ardean View is the only view, unless (1) the player uses a flashbang, or (2) [the 2D view](#7-the-2d-view) is shown in [developer mode](#20-developer-mode) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2181), [2](images/how_to_play_flashbang.png) |
-| R6.4 | The Ardean View is a circle around the character, as big as fits on the screen, drawn over [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L898), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R6.5 | The circle is 20 pixels thick. In the Ardean View, it is visible whether the player has thick skin: the view of a player with thick skin is twice as thick | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L910), [2](screenshots/2026-12-21_screens/ardean_view.png) |
-| R6.6 | At each angle, the circle shows the color of the outline of the first block that the character sees in that direction. The character cannot look behind anything | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L845), [2](images/how_to_play_ardean_view.png) |
-| R6.7 | The Ardean View shows the lighter color when it sees a horizontal outline, and the darker color when it sees a vertical outline | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1007), [2](images/how_to_play_ardean_view.png) |
-| R6.8 | The Ardean View sees the outlines of enemies as they are drawn, at any angle. A slanted line has a color between the lighter and the darker color: the steeper the line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1079), [2](images/how_to_play_ardean_view.png) |
-| R6.9 | The Ardean View sees enemies and power-ups too, with the same rules as tiles. Enemies and power-ups are only shown as images in [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1026), [2](images/how_to_play_ardean_view.png) |
-| R6.10 | The Ardean View updates when the character moves | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L968) |
-| R6.11 | Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View, so that, in the menu screens, it also sees the enemies in the corners of the room | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1174) |
-| R6.12 | How far the player can see is called 1 Ardean Distance, or 1 AD for short | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1312) |
-| R6.13 | The Ardean View shows the position of the sun, when the sun is in view | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L734), [2](screenshots/2026-12-26_release_0_32/sun.png) |
+| R6.4 | The Ardean View is a circle around the character, as big as fits on the screen, drawn over [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L943), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R6.5 | The circle is 20 pixels thick. In the Ardean View, it is visible whether the player has thick skin: the view of a player with thick skin is twice as thick | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L955), [2](screenshots/2026-12-21_screens/ardean_view.png) |
+| R6.6 | At each angle, the circle shows the color of the outline of the first block that the character sees in that direction. The character cannot look behind anything | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L890), [2](images/how_to_play_ardean_view.png) |
+| R6.7 | The Ardean View shows the lighter color when it sees a horizontal outline, and the darker color when it sees a vertical outline | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1052), [2](images/how_to_play_ardean_view.png) |
+| R6.8 | The Ardean View sees the outlines of enemies as they are drawn, at any angle. A slanted line has a color between the lighter and the darker color: the steeper the line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1124), [2](images/how_to_play_ardean_view.png) |
+| R6.9 | The Ardean View sees enemies and power-ups too, with the same rules as tiles. Enemies and power-ups are only shown as images in [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1071), [2](images/how_to_play_ardean_view.png) |
+| R6.10 | The Ardean View updates when the character moves | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1013) |
+| R6.11 | Whatever the zoom, the character sees 13 blocks far in all directions in the Ardean View, so that, in the menu screens, it also sees the enemies in the corners of the room | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1219) |
+| R6.12 | How far the player can see is called 1 Ardean Distance, or 1 AD for short | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1357) |
+| R6.13 | The Ardean View shows the position of the sun, when the sun is in view | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L779), [2](screenshots/2026-12-26_release_0_32/sun.png) |
 
 ## 7. The 2D View
 
@@ -655,14 +655,14 @@ flowchart TD
 | R13.1.7 | Each menu screen, as in the game, has [the 2D view](#7-the-2d-view) only shown in [developer mode](#20-developer-mode) or when the player uses a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L175) |
 | R13.1.8 | The menu screens have no enemies outside their level: the Ardean View shows the enemies of the level only | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L194) |
 | R13.1.9 | The menu screens do not display the (infinite) number of flashbangs the player has | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu_view.rs#L118) |
-| R13.1.10 | All menu screens have a sun | To do | [1](https://github.com/richelbilderbeek/punl/issues/144) |
-| R13.1.10.1 | [The main menu](#main-menu) has the same sun position as at the start of the journey, i.e. in level 1 | To do | [1](https://github.com/richelbilderbeek/punl/issues/144) |
-| R13.1.10.2 | [The 'About' screen](#about-screen) has the same sun position as at the halfway of the journey, i.e. in level 5 | To do | [1](https://github.com/richelbilderbeek/punl/issues/144) |
-| R13.1.10.3 | [The 'Options' screen](#options-screen) has the same sun position as at the end of the journey, i.e. in level 9 | To do | [1](https://github.com/richelbilderbeek/punl/issues/144) |
+| R13.1.10 | All menu screens have a sun | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L750) |
+| R13.1.10.1 | [The main menu](#main-menu) has the same sun position as at the start of the journey, i.e. in level 1 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L764) |
+| R13.1.10.2 | [The 'About' screen](#about-screen) has the same sun position as at the halfway of the journey, i.e. in level 5 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L766) |
+| R13.1.10.3 | [The 'Options' screen](#options-screen) has the same sun position as at the end of the journey, i.e. in level 9 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L768) |
 
 ### Main menu
 
-[![Main menu](screenshots/2026-12-21_screens/main_menu.png){ width="384" }](screenshots/2026-12-21_screens/main_menu.png)
+[![Main menu](screenshots/2026-12-28_menu_sun/menu.png){ width="384" }](screenshots/2026-12-28_menu_sun/menu.png)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
@@ -680,7 +680,7 @@ flowchart TD
 
 ### Options screen
 
-[![Options screen](screenshots/2026-12-21_screens/controls.png){ width="384" }](screenshots/2026-12-21_screens/controls.png)
+[![Options screen](screenshots/2026-12-28_menu_sun/options.png){ width="384" }](screenshots/2026-12-28_menu_sun/options.png)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
@@ -689,15 +689,15 @@ flowchart TD
 
 ### About screen
 
-[![About screen](screenshots/2026-12-24_release_0_24/about.png){ width="384" }](screenshots/2026-12-24_release_0_24/about.png)
+[![About screen](screenshots/2026-12-28_menu_sun/about.png){ width="384" }](screenshots/2026-12-28_menu_sun/about.png)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.10 | 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game, (3) the software license and (4) how to return to [the main menu](#main-menu) screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L212), [2](screenshots/2026-12-24_release_0_24/about.png) |
-| R13.10.1 | 'About' shows the version of the game, as in [`Cargo.toml`](https://github.com/richelbilderbeek/punl/blob/main/Cargo.toml) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L233), [2](screenshots/2026-12-24_release_0_24/about.png) |
-| R13.10.2 | The URL of the game must look clickable, similar to how other HTML elements indicate that they are clickable | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L181), [2](screenshots/2026-12-24_release_0_24/about.png) |
+| R13.10 | 'About' only shows (1) information about the game, (2) the URL to the Zensical pages of the game, (3) the software license and (4) how to return to [the main menu](#main-menu) screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L212), [2](screenshots/2026-12-28_menu_sun/about.png) |
+| R13.10.1 | 'About' shows the version of the game, as in [`Cargo.toml`](https://github.com/richelbilderbeek/punl/blob/main/Cargo.toml) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L233), [2](screenshots/2026-12-28_menu_sun/about.png) |
+| R13.10.2 | The URL of the game must look clickable, similar to how other HTML elements indicate that they are clickable | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L181), [2](screenshots/2026-12-28_menu_sun/about.png) |
 | R13.10.3 | When the user clicks on the URL of the game's Zensical homepage, the game opens a web browser at that page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L196) |
-| R13.10.4 | The information about the game is 'Punl: a 2D Journey is a true 2D platformer, that shows the 1D world view of a 2D character' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L215), [2](screenshots/2026-12-24_release_0_24/about.png) |
+| R13.10.4 | The information about the game is 'Punl: a 2D Journey is a true 2D platformer, that shows the 1D world view of a 2D character' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/about.rs#L215), [2](screenshots/2026-12-28_menu_sun/about.png) |
 
 ### Game screen
 
@@ -1191,8 +1191,8 @@ The pictures are made by the script [`scripts/create_lighting_images.py`](https:
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R27.1 | The sun shines on the 2D world of the game, and things cast shadows | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L605) |
-| R27.2 | The angle of the sun follows the time of day of the journey (see R17.7): low in the east in the morning, in level 1, high above Dahl Radam, in level 5, and low in the west in the evening, in level 9. The 'Opening sequence' is in the afternoon | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L735) |
-| R27.3 | The sun is always a bit higher than the angle of the slopes of the levels, so that the far side of a slope is not in shadow as a whole | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L761) |
+| R27.2 | The angle of the sun follows the time of day of the journey (see R17.7): low in the east in the morning, in level 1, high above Dahl Radam, in level 5, and low in the west in the evening, in level 9. The 'Opening sequence' is in the afternoon | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L780) |
+| R27.3 | The sun is always a bit higher than the angle of the slopes of the levels, so that the far side of a slope is not in shadow as a whole | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L806) |
 | R27.4 | There is a minimum brightness, as if light is scattered by the sky, so that what is in shadow stays visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L635) |
 | R27.5 | In [the Ardean View](#6-ardean-view), what is in shadow is shown less bright | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L661) |
 | R27.6 | In [the 2D view](#7-the-2d-view), the shadows are shown, when in [developer mode](#20-developer-mode) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L681) |

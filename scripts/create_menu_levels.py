@@ -37,12 +37,14 @@ START_ROW = 9
 
 
 def room():
-    """A room without a ceiling, as all levels: hard block walls, and a floor of ground"""
+    """A room without a ceiling, as all levels: hard block walls, and a floor of ground.
+    The walls are only as high as where the character is, so that the Ardean View sees the sun,
+    also when it is low"""
     level = Level(WIDTH, HEIGHT)
     for column in range(WIDTH):
         level.set(column, HEIGHT - 2, GROUND)
         level.set(column, HEIGHT - 1, GROUND)
-    for row in range(HEIGHT):
+    for row in range(START_ROW, HEIGHT):
         level.set(0, row, HARD_BLOCK)
         level.set(WIDTH - 1, row, HARD_BLOCK)
     level.set(WIDTH // 2, START_ROW, PLAYER_START)

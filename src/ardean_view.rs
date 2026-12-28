@@ -522,6 +522,20 @@ pub fn sun_angle(level_number: usize, opening: bool) -> f32 {
     f32::to_radians(degrees)
 }
 
+/// The angle of the sun on a screen, where the game is in a level.
+/// The menu screens show the sun of the journey: the main menu at its start (level 1),
+/// the 'About' screen halfway (level 5) and the 'Options' screen at its end (level 9)
+#[must_use]
+pub fn screen_sun_angle(state: AppState, level_number: usize) -> f32 {
+    match state {
+        AppState::Menu => sun_angle(1, false),
+        AppState::About => sun_angle(5, false),
+        AppState::Options => sun_angle(9, false),
+        AppState::Opening => sun_angle(level_number, true),
+        _ => sun_angle(level_number, false),
+    }
+}
+
 /// The sun is seen in the segments of the Ardean View in its direction that see nothing else
 pub fn add_the_sun(colors: &mut [Color], angle: f32) {
     let count = colors.len();
@@ -643,8 +657,10 @@ fn update_ardean_view(
     level_number: Option<Res<crate::game::LevelNumber>>,
     state: Option<Res<State<AppState>>>,
 ) {
-    let opening = state.is_some_and(|state| *state.get() == AppState::Opening);
-    let sun = sun_angle(level_number.map_or(1, |number| number.0), opening);
+    let sun = screen_sun_angle(
+        state.map_or(AppState::Playing, |state| *state.get()),
+        level_number.map_or(1, |number| number.0),
+    );
     for projection in &cameras {
         for (player, thick_skin) in &players {
             let big = thick_skin;
@@ -730,6 +746,35 @@ fn update_ardean_view(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Tests R13.1.10: All menu screens have a sun
+    #[test]
+    fn all_menu_screens_have_a_sun() {
+        for (state, name) in crate::game::MENU_SCENES {
+            let level = Level::load(crate::level::menu_level_path(name)).unwrap();
+            let (column, row) = level.find(crate::level::Tile::PlayerStart)[0];
+            let center = crate::physics::tile_center(&level, column, row);
+            let sun = screen_sun_angle(state, 1);
+            let mut colors = view_colors_with(&level, &[], &[], center, SIGHT_DISTANCE, sun, false);
+            add_the_sun(&mut colors, sun);
+            assert!(colors.contains(&SUN_COLOR), "{name}");
+        }
+    }
+
+    /// Tests R13.1.10.1: [The main menu](#main-menu) has the same sun position as at the start of
+    /// the journey, i.e. in level 1
+    /// Tests R13.1.10.2: [The 'About' screen](#about-screen) has the same sun position as at the
+    /// halfway of the journey, i.e. in level 5
+    /// Tests R13.1.10.3: [The 'Options' screen](#options-screen) has the same sun position as at
+    /// the end of the journey, i.e. in level 9
+    #[test]
+    fn the_menu_screens_have_the_sun_of_the_journey() {
+        assert_eq!(screen_sun_angle(AppState::Menu, 4), sun_angle(1, false));
+        assert_eq!(screen_sun_angle(AppState::About, 4), sun_angle(5, false));
+        assert_eq!(screen_sun_angle(AppState::Options, 4), sun_angle(9, false));
+        assert_eq!(screen_sun_angle(AppState::Opening, 4), sun_angle(4, true));
+        assert_eq!(screen_sun_angle(AppState::Playing, 4), sun_angle(4, false));
+    }
 
     /// Tests R6.13: The Ardean View shows the position of the sun, when the sun is in view
     /// Tests R27.2: The angle of the sun follows the time of day of the journey (see R17.7):
