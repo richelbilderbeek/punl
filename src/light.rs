@@ -654,6 +654,7 @@ fn update_sunlight(
     creatures: Query<(&Body, Option<&crate::mobs::Mob>, Has<crate::nsana::Nsana>), Without<Player>>,
     shows_insides: Option<Res<ShowsInsides>>,
     developer_mode: Option<Res<crate::developer::DeveloperMode>>,
+    flashbang: Option<Res<crate::flashbang::FlashbangShown>>,
     mut sunlights: Query<(&mut Transform, &mut Visibility), With<Sunlight>>,
     mut overlays: Query<(&Mesh2d, &mut Visibility), (With<ShadowOverlay>, Without<Sunlight>)>,
     mut meshes: ResMut<Assets<Mesh>>,
@@ -661,8 +662,10 @@ fn update_sunlight(
     let (Some(level), Some(main)) = (level, players.iter().next()) else {
         return;
     };
-    // Only drawn when the 2D view is shown
-    let shown = shows_insides.is_some_and(|shows| shows.0);
+    // Only drawn when the 2D view is shown, and not when a flashbang is used: then the
+    // background stays perfectly dark
+    let shown = shows_insides.is_some_and(|shows| shows.0)
+        && !flashbang.is_some_and(|flashbang| flashbang.0);
     let sun = crate::ardean_view::sun_angle(level_number.map_or(1, |number| number.0), false);
     let is_shrine = |mob: Option<&crate::mobs::Mob>| {
         mob.is_some_and(|mob| mob.0 == crate::mobs::MobKind::Shrine)
@@ -819,6 +822,42 @@ mod tests {
         let shaded = view_colors_in_light(&level, &[], &[], origin, SIGHT_DISTANCE, noon);
         assert_eq!(shaded[below], in_shadow(lit[below]));
         assert_ne!(shaded[below], NOTHING_COLOR);
+    }
+
+    /// Tests R27.19: Whenever a flashbang is used, the shadows are not shown, and the background
+    /// stays perfectly dark: no sunlight is drawn, from
+    /// [#160](https://github.com/richelbilderbeek/punl/issues/160)
+    #[test]
+    fn a_flashbang_shows_no_shadows_and_no_sunlight() {
+        use crate::test_utils::*;
+        // The sunlight and the shadows, in developer mode with the 2D view, with or without a
+        // flashbang
+        let visibilities = |flashbang: bool| {
+            let mut app = test_app();
+            go_to(&mut app, AppState::Playing);
+            app.insert_resource(crate::developer::DeveloperMode(true));
+            app.insert_resource(crate::developer::TwoDView(true));
+            app.insert_resource(crate::flashbang::FlashbangShown(flashbang));
+            app.insert_resource(crate::flashbang::FlashbangTime(if flashbang {
+                5.0
+            } else {
+                0.0
+            }));
+            app.update();
+            app.update();
+            let mut overlays = app
+                .world_mut()
+                .query_filtered::<&Visibility, With<ShadowOverlay>>();
+            let overlay = *overlays.single(app.world()).unwrap();
+            let mut sunlights = app
+                .world_mut()
+                .query_filtered::<&Visibility, With<Sunlight>>();
+            let sunlight = *sunlights.single(app.world()).unwrap();
+            (overlay, sunlight)
+        };
+        assert_eq!(visibilities(true), (Visibility::Hidden, Visibility::Hidden));
+        assert_ne!(visibilities(false).0, Visibility::Hidden);
+        assert_ne!(visibilities(false).1, Visibility::Hidden);
     }
 
     /// Tests R27.6: In the 2D view, the shadows are shown, when in [developer mode](#20-developer-mode)
