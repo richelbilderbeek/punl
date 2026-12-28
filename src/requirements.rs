@@ -2845,6 +2845,17 @@ and encounter a gigantic Bes Sallur (pages 191-195)"
         assert!(weather.contains("| When | Rain | Wind |"));
     }
 
+    /// Tests R2.20: At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after
+    /// 'Wind', that shows at which angle the sun is above the horizon, for each time of the day
+    #[test]
+    fn the_weather_table_shows_the_angle_of_the_sun() {
+        let arde = read("docs/arde.md");
+        let weather = arde.split("### Weather").nth(1).unwrap();
+        let weather = weather.split("\n## ").next().unwrap();
+        assert!(weather.contains("| When | Rain | Wind | Sun |"));
+        assert!(weather.contains("30° above the horizon"));
+    }
+
     /// Tests R2.17: At [the 'Arde' page](arde.md), all nsana on Arde are named and described
     #[test]
     fn all_nsana_are_named_on_the_arde_page() {
