@@ -5,6 +5,15 @@ Each section describes the changes that caused the new screenshots.
 
 The screenshots are taken with [`scripts/take_screenshots.sh`](https://github.com/richelbilderbeek/punl/blob/main/scripts/take_screenshots.sh).
 
+## 2026-12-28: version 0.42: a dark flashbang, and current images on the website
+
+Changes:
+
+- During a flashbang, there is no sunlight and there are no shadows: the background stays dark
+- All images on the website show the current version of the game, without developer mode
+
+[![A flashbang: the background stays dark](screenshots/2026-12-28_release_0_42/flashbang.png)](screenshots/2026-12-28_release_0_42/flashbang.png)
+
 ## 2026-12-28: version 0.41: nsana on balloons in the Ardean View, and on itch.io
 
 Changes:
