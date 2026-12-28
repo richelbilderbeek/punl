@@ -2906,6 +2906,17 @@ mod tests {
         assert!(build.contains("GLIBC_2.35"));
     }
 
+    /// Tests R2.25: Every new version of Punl is uploaded to itch.io, as the version that runs
+    /// in web browsers, from [#159](https://github.com/richelbilderbeek/punl/issues/159)
+    #[test]
+    fn every_version_is_uploaded_to_itch_io() {
+        let release = read(".github/workflows/release.yml");
+        assert!(release.contains("./scripts/build_web.sh"));
+        assert!(release.contains("butler push"));
+        assert!(release.contains("richelbilderbeek/punl:html5"));
+        assert!(release.contains("secrets.BUTLER_API_KEY"));
+    }
+
     /// Tests R31.1: The 'Arde' page does not tell in which level things are encountered.
     /// This information is in Table 4 instead
     #[test]
