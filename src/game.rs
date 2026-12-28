@@ -2059,6 +2059,60 @@ mod tests {
         level
     }
 
+    /// Tests R2.20: The game is true 2D: sprites do not overlap, as they cannot in a 2D world.
+    /// The only exceptions are when overlap improves the gameplay, e.g. when a player is hit by a
+    /// spike
+    #[test]
+    fn in_all_levels_the_player_does_not_overlap_walkers_and_mobs() {
+        for number in 1..=LEVEL_COUNT {
+            let mut app = test_app();
+            app.insert_resource(LevelNumber(number));
+            app.insert_resource(LevelPath(PathBuf::from(level_path(number))));
+            go_to(&mut app, AppState::Playing);
+            // The player walks into the level, towards the enemies and mobs
+            hold(&mut app, KeyCode::ArrowRight);
+            for frame in 0..300 {
+                app.update();
+                let players: Vec<Body> = app
+                    .world_mut()
+                    .query_filtered::<&Body, With<Player>>()
+                    .iter(app.world())
+                    .copied()
+                    .collect();
+                let others: Vec<(Body, Option<crate::walkers::WalkerKind>)> = app
+                    .world_mut()
+                    .query_filtered::<(&Body, Option<&WalkEnemy>), (
+                        Or<(With<WalkEnemy>, With<crate::mobs::Mob>)>,
+                        Without<Player>,
+                    )>()
+                    .iter(app.world())
+                    // A walker that stabs the player with a spike may overlap: the exception
+                    .filter(|(body, walker)| {
+                        walker.is_none_or(|walker| {
+                            let spikes = walker.kind.spikes();
+                            let ahead =
+                                (players[0].position.x - body.position.x) * walker.direction;
+                            !(spikes.center
+                                || (spikes.front && ahead > 0.0)
+                                || (spikes.back && ahead < 0.0))
+                        })
+                    })
+                    .map(|(body, walker)| (*body, walker.map(|walker| walker.kind)))
+                    .collect();
+                for player in &players {
+                    for (other, kind) in &others {
+                        // Touching is no overlap
+                        let shrunk = Body::new(other.position, other.size - Vec2::splat(0.5));
+                        assert!(
+                            !player.overlaps(&shrunk),
+                            "level {number}, frame {frame}: {player:?} and {other:?} {kind:?}"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
     fn play(level: &Level) -> App {
         let mut app = test_app();
         let path = temp_level_path("play");
