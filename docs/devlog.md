@@ -15,7 +15,7 @@ Version 0.43 is about telling what changes, more than about the game itself.
 - This website has this Devlog page with the same posts
 - [The Punl page](https://richelbilderbeek.itch.io/punl) on itch.io has the colors of this website, a banner, a description, the controls and current screenshots
 
-Downloads for Linux, Windows and macOS are at [the release on GitHub](https://github.com/richelbilderbeek/punl/releases/tag/v0.43).
+Downloads for Linux, Windows and macOS are at [the releases on GitHub](https://github.com/richelbilderbeek/punl/releases).
 
 ## Version 0.42: a dark flashbang
 
