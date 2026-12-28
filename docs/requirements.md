@@ -1009,6 +1009,7 @@ Developer mode is for the developers of the game, to test it.
 | R22.8.3 | The 'Arde' page shows the map of Arde of [the 'Start level' screen](#start-level-screen) and an image of the planet Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1222) |
 | R22.8.4 | The 'Arde' page shows the sprite of the player (who is an nsana) and the sprite of a closed door (the swing stairs and the door together) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1224) |
 | R22.8.5 | The 'Arde' page shows the sprite of every plant and animal that it describes. Plants and animals that are not in the game yet have a sprite too | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1226) |
+| R22.8.2.3 | On the 'Arde' page, the size of each species is the size in Table 3 of [the 'Organisms' section](#30-organisms), from [#139](https://github.com/richelbilderbeek/punl/issues/139) | Done | |
 | R22.9 | The website has an FAQ page, with the questions: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L732) |
 | R22.9.1 | 'Why is the game 'a true 2D platformer'?' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L739) |
 | R22.9.2 | 'What is the story?' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L745) |
