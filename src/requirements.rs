@@ -2806,6 +2806,27 @@ mod tests {
         }
     }
 
+    /// Tests R31.1: The 'Arde' page does not tell in which level things are encountered.
+    /// This information is in Table 4 instead
+    #[test]
+    fn the_arde_page_does_not_tell_levels() {
+        let arde = read("docs/arde.md");
+        for line in arde.lines() {
+            let lower = line.to_lowercase();
+            let mentions_level = lower
+                .split(|c: char| !c.is_alphanumeric())
+                .collect::<Vec<_>>()
+                .windows(2)
+                .any(|w| {
+                    (w[0] == "level" || w[0] == "levels")
+                        && w[1].chars().next().is_some_and(|c| c.is_ascii_digit())
+                });
+            assert!(!mentions_level, "{line}");
+        }
+        let requirements = read("docs/requirements.md");
+        assert!(requirements.contains("Table 4: in which level things of Arde"));
+    }
+
     /// Tests R2.12: Tba Kryd is an Ardean nsana
     /// Tests R2.13: Yendred is an Ardean nsana
     #[test]
