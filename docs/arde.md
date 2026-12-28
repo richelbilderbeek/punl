@@ -124,11 +124,10 @@ which makes the ground shimmer.
 
 ## The Ardeans
 
-[![Yendred, player 1](sprites/player_1.svg){ width="64" }](sprites/player_1.svg)
-[![Drabk, player 2](sprites/player_2.svg){ width="64" }](sprites/player_2.svg)
+[![Yendred, the player](sprites/player_1.svg){ width="64" }](sprites/player_1.svg)
 
 The Ardeans call themselves the nsana.
-The players of the game, Yendred (in reds) and Drabk (in greens), are nsana too.
+The player of the game, Yendred, is an nsana.
 Tba Kryd and Yendred are nsana too.
 In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur (pages 191-195).
 Only about 38,000 of them live on all of Arde.
@@ -141,6 +140,29 @@ Ardeans hatch from eggs. A female carries a large egg-like casing,
 which she lays when a male of her choice asks her to.
 The male sits on it to fertilize it, after which she takes it back
 and the baby develops inside.
+
+### The nsana in the book
+
+[![An nsana](sprites/nsana.svg){ width="64" }](sprites/nsana.svg)
+
+These are all the nsana that the book names:
+
+| Name | Who they are |
+|------|--------------|
+| Yendred | A young Punizlan, the main character, who travels east from Punizla to Vanizla to learn the knowledge beyond thought. In the game, the player is Yendred |
+| Yendred's father | A fisherman of Punizla, with whom Yendred fishes on Fiddib Har |
+| Tssil | A Punizlan woman whom Yendred meets, and has to pass, at the start of his journey |
+| Drabk | A Vanizlan, called 'the Sharak of Okbra', whom Yendred seeks: some say he is near the shrine of Amada, others in the town of Okbra |
+| Tba Kryd | A philosopher, travelling west, whom Yendred meets in an abandoned Ra Nifid burrow, and with whom he later travels by balloon |
+| Ladrd | Yendred's former schoolmate, an apprentice scientist at the Punizlan institute, who shows him around in Maj Nunblt |
+| Tba Shrin | A scientist of the Punizlan institute, who explains how electricity and magnetism work together |
+| Tba Hlyak | A scientist of the Punizlan institute, through whom we learn about life on Arde |
+| The Rdidn brothers | Two inventors, whose laboratory Yendred visits, and who build cars |
+| Na | The eldest daughter of the family that Yendred stays with in Sema Rhublt, distant relations on his mother's side, who tours the city with him |
+| Trab | The smallest child of that family |
+| Dar Jisbo | One of Punizla's greatest artists, in Sema Rhublt |
+| Fls Bwit | A great Punizlan artist of the century before, who painted 'Lady with Basket of Kobor Hoot' |
+| Ajemsana | A very strange Punizlan of ancient times, who spent his whole life speculating on the nature of things |
 
 ### Houses and cities
 

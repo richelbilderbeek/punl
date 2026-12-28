@@ -10,4 +10,5 @@ tutorial-well-done = Bra gjort! Att förstå Ardeanvyn gör en nybörjare till e
 tutorial-crate = En låda i marken! Stå på den och tryck på { $down } för att öppna den
 tutorial-walker = En vandrare: ofarlig, utan taggar. Hoppa på den för att besegra den
 tutorial-quicksand = Kvicksand! Den är dödlig: hoppa över den
+tutorial-escape = Du kan alltid trycka på Escape för att avsluta övningen
 tutorial-finish = Rör vid de vita målblocken för att avsluta övningen

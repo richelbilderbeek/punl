@@ -849,7 +849,6 @@ mod tests {
         );
     }
 
-    /// Tests R2.5: There are two players: Yendred (player 1, in reds) and Drabk (player 2, in greens)
     #[test]
     fn player_2_drabk_is_green_and_player_1_yendred_is_red() {
         let colors = |path: &str| -> Vec<Srgba> {

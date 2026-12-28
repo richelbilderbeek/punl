@@ -22,35 +22,35 @@ The requirements of these requirements.
 | R1.2 | Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place in the section (and `Ra.b.c` for a part of a requirement) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L83) |
 | R1.2.1 | Each requirement that is done is tested by one minimal test, of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L85) |
 | R1.3 | The section headings are numbered successively, starting at 1, such as '1. Requirements'. The requirements of a section start with the number of their section, such as `R1.`, and are numbered successively, as are their parts | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L117) |
-| R1.4 | When a requirement mentions another section, such as [the 'Start level' screen](#start-level-screen), [the 2D view](#7-the-2d-view) or [the main menu](#main-menu), it links to that section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2483) |
+| R1.4 | When a requirement mentions another section, such as [the 'Start level' screen](#start-level-screen), [the 2D view](#7-the-2d-view) or [the main menu](#main-menu), it links to that section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2482) |
 
 ## 2. General
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R2.1 | The game is called 'Punl: a 2D Journey' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L152) |
-| R2.2 | It is a game inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2241) |
+| R2.2 | It is a game inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2238) |
 | R2.3 | The website properly attributes the book as its source of inspiration | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L647) |
 | R2.4 | The game is a true 2D platform game, which means that there is no hidden third dimension that keeps, for example, floating blocks in place, nor is there a background possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1038) |
-| R2.5 | The game is a 1-player game, in which the player controls the Ardean called Yendred | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L601) |
+| R2.5 | The game is a 1-player game, in which the player controls the Ardean called Yendred | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L857) |
+| R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L591) |
 | R2.7 | The game can be played online, on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L656) |
 | R2.7.1 | In the online game, every level can be played: the levels of the journey, [the tutorial level](#16-tutorial-level) and the levels of the menu screens. As a web browser has no files, these levels are part of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1803) |
-| R2.7.2 | In the online game, the music and the sounds are heard. As web browsers only allow sound after the player has pressed a key, clicked or touched the page, the sound starts then | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1784) |
+| R2.7.2 | In the online game, the music and the sounds are heard. As web browsers only allow sound after the player has pressed a key, clicked or touched the page, the sound starts then | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1783) |
 | R2.7.3 | A script converts the game to WebAssembly, which Bevy supports | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L657) |
 | R2.7.4 | The home page of the website has the link 'Play online', right after the description of the game, that opens the game on a page of its own, in a new tab. There is no 'Play online' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L658) |
-| R2.8 | The game can be played on a regular desktop and a tablet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1799) |
-| R2.9 | The cross is spelled 'cross', without a capital, as it is not a name | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1669) |
-| R2.10 | A block that holds an item is a crate: it is never called a power-up block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1690) |
-| R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala', 'Mil Dwili' and 'Tahti Neml' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2073) |
-| R2.11.1 | Filenames of species stay in lowercase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2075) |
-| R2.11.2 | The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2076) |
-| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2752) |
-| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2753) |
-| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2760) |
-| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2771) |
-| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2773) |
-| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | To do | [#132](https://github.com/richelbilderbeek/punl/issues/132) |
+| R2.8 | The game can be played on a regular desktop and a tablet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1798) |
+| R2.9 | The cross is spelled 'cross', without a capital, as it is not a name | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1668) |
+| R2.10 | A block that holds an item is a crate: it is never called a power-up block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1689) |
+| R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala', 'Mil Dwili' and 'Tahti Neml' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2072) |
+| R2.11.1 | Filenames of species stay in lowercase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2074) |
+| R2.11.2 | The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2075) |
+| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2758) |
+| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2759) |
+| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2766) |
+| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2777) |
+| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2779) |
+| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2788) |
 
 ## 3. Technical
 
@@ -65,7 +65,7 @@ Requirements about the code of the game.
 | R3.5 | The game builds cleanly: building the game and its tests gives no warnings. The CI script that checks the build fails on a warning | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L955) |
 | R3.6 | The game runs without warnings | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L738) |
 | R3.7 | The code follows the style of the Clippy linter, in the pedantic setting. A CI script checks this | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L961) |
-| R3.8 | The game uses continuous integration scripts to assure quality. The requirements for the continuous integration scripts can be found in the section 'Continuous integration' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1877) |
+| R3.8 | The game uses continuous integration scripts to assure quality. The requirements for the continuous integration scripts can be found in the section 'Continuous integration' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1876) |
 | R3.9 | The Rust crate of the game is `punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L158) |
 | R3.10 | All graphics are placeholders, that will be replaced by human-created graphics in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L533) |
 | R3.11 | All sound effects and music are placeholders, that will be replaced by human-created sound effects and music in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L543) |
@@ -77,8 +77,8 @@ General requirements for the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R4.1 | The game has two modes: 'Beginner' and 'Expert'. The game starts in Beginner mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L311) |
-| R4.2 | The game has three game modes: 'Tutorial', 'Beginner' and 'Expert' | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3894) |
+| R4.2 | The game has three game modes: 'Tutorial', 'Beginner' and 'Expert' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1124) |
+| R4.3 | The game tracks how much time is spent in a run. Only time in the levels is counted, i.e. from the moment a first key is pressed to the moment the last key is pressed to touch the finish line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3889) |
 | R4.4 | The game supports multiple languages: English, which is the default, and Swedish | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L175) |
 | R4.4.1 | The texts of the game are kept in [Fluent](https://projectfluent.org/) files, `assets/locales/<language>/<name>.ftl`: one folder per language, with the same files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L194) |
 | R4.4.1.1 | Each line of a Fluent file holds a key and its text, and the code only uses the keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/locale.rs#L196) |
@@ -90,20 +90,20 @@ General requirements for the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R5.1 | By default, the arrow keys move, the up key (the up arrow) makes the player jump and the action key (Space) makes the player do an action | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/controls.rs#L526) |
-| R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4209) |
-| R5.2 | Escape goes back to [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4167) |
+| R5.1.1 | Holding the action key for three seconds triggers a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4203) |
+| R5.2 | Escape goes back to [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4161) |
 | R5.3 | Keys are shown as images of keys, not as words: an arrow key as a key with an arrow on it. This is so in the game (such as on [the 'Options' screen](#options-screen) and in the hints of [the main menu](#main-menu)) and on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/key_text.rs#L282), [2](screenshots/2026-12-24_release_0_24/options.png) |
-| R5.4 | In the menu screens and in the game, the control keys are always shown, only as the images of those keys, so that the game can be played well on a tablet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3131), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.4.1 | At the bottom left, the left and right keys are shown next to each other, with the Escape key above these, with some empty vertical space | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3133), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.4.2 | At the bottom right, the up and down keys are shown next to each other, with the action key above these, with some empty vertical space | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3135), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.4.3 | The left, right, up and down keys are at least twice as big as the other keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3137), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.4.4 | The keys do not overlap with [the Ardean View](#6-ardean-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3138), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3246), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4249) |
-| R5.7 | There is no key for running, i.e. the player character cannot run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3059) |
-| R5.8 | On a PC, the game can be controlled by keyboard, mouse and gamepad | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2888) |
-| R5.9 | On a tablet, holding a finger on the game in the web browser does not select, zoom, scroll or open a menu of the browser | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2656) |
-| R5.10 | If a user presses Right on both the keyboard and the D-pad, the player moves to the right. When 1 of these is released, the player must keep moving to right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2973) |
+| R5.4 | In the menu screens and in the game, the control keys are always shown, only as the images of those keys, so that the game can be played well on a tablet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3128), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.4.1 | At the bottom left, the left and right keys are shown next to each other, with the Escape key above these, with some empty vertical space | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3130), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.4.2 | At the bottom right, the up and down keys are shown next to each other, with the action key above these, with some empty vertical space | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3132), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.4.3 | The left, right, up and down keys are at least twice as big as the other keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3134), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.4.4 | The keys do not overlap with [the Ardean View](#6-ardean-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3135), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.5 | The controls provide for the game being played on either a regular desktop and a tablet: the symbols of the control keys can be pressed/clicked at all times and do exactly the same as pressing these keys on a keyboard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3243), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4243) |
+| R5.7 | There is no key for running, i.e. the player character cannot run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3056) |
+| R5.8 | On a PC, the game can be controlled by keyboard, mouse and gamepad | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2885) |
+| R5.9 | On a tablet, holding a finger on the game in the web browser does not select, zoom, scroll or open a menu of the browser | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2662) |
+| R5.10 | If a user presses Right on both the keyboard and the D-pad, the player moves to the right. When 1 of these is released, the player must keep moving to right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2970) |
 
 ## 6. Ardean View
 
@@ -113,7 +113,7 @@ General requirements for the game.
 |----|-------------|--------|-------|
 | R6.1 | The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L950), [2](images/home_ardean_view.png) |
 | R6.2 | The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1036) |
-| R6.3 | The Ardean View is the only view, unless (1) the player uses a flashbang, or (2) [the 2D view](#7-the-2d-view) is shown in [developer mode](#20-developer-mode) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2184), [2](images/how_to_play_flashbang.png) |
+| R6.3 | The Ardean View is the only view, unless (1) the player uses a flashbang, or (2) [the 2D view](#7-the-2d-view) is shown in [developer mode](#20-developer-mode) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2181), [2](images/how_to_play_flashbang.png) |
 | R6.4 | The Ardean View is a circle around the character, as big as fits on the screen, drawn over [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L898), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R6.5 | The circle is 20 pixels thick. In the Ardean View, it is visible whether the player has thick skin: the view of a player with thick skin is twice as thick | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L910), [2](screenshots/2026-12-21_screens/ardean_view.png) |
 | R6.6 | At each angle, the circle shows the color of the outline of the first block that the character sees in that direction. The character cannot look behind anything | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L845), [2](images/how_to_play_ardean_view.png) |
@@ -133,14 +133,14 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4274), [2](images/two_d_view.png) |
-| R7.1.1 | The 2D view is shown in [developer mode](#20-developer-mode) (with F1), after triggering a flashbang, after dying, and while a level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4276), [2](images/two_d_view.png) |
-| R7.1.2 | When the 2D view is not shown, only [the Ardean View](#6-ardean-view) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4278), [2](images/two_d_view.png) |
-| R7.2 | The 2D view is shown at the zoom in which the screen is around 20 blocks wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2121), [2](images/two_d_view.png) |
-| R7.2.1 | When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2122), [2](images/two_d_view.png) |
-| R7.2.2 | The zoom of the 2D view is the same wherever the 2D view is shown: in the menu, in the game or elsewhere | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2124), [2](images/two_d_view.png) |
-| R7.3 | The 2D view shows a different version of the sprites. These 2D view sprites have the same outline, but do have features on the insides | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2002), [2](screenshots/2026-12-26_release_0_31/sprites_2d.png) |
-| R7.3.1 | On every screen, also in the 'Opening sequence', the insides of the main character are only shown when the 2D view is shown, such as after a flashbang or in 2D view mode. Otherwise, the main character is shown as its outline only | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L1939) |
+| R7.1 | The 2D view shows the level as a regular 2D platform game would: its blocks, the players, the enemies and the items as their sprites | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4268), [2](images/two_d_view.png) |
+| R7.1.1 | The 2D view is shown in [developer mode](#20-developer-mode) (with F1), after triggering a flashbang, after dying, and while a level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4270), [2](images/two_d_view.png) |
+| R7.1.2 | When the 2D view is not shown, only [the Ardean View](#6-ardean-view) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4272), [2](images/two_d_view.png) |
+| R7.2 | The 2D view is shown at the zoom in which the screen is around 20 blocks wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2118), [2](images/two_d_view.png) |
+| R7.2.1 | When the 2D view is hidden, the zoom is set back, so that the player is half the screen tall | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2119), [2](images/two_d_view.png) |
+| R7.2.2 | The zoom of the 2D view is the same wherever the 2D view is shown: in the menu, in the game or elsewhere | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2121), [2](images/two_d_view.png) |
+| R7.3 | The 2D view shows a different version of the sprites. These 2D view sprites have the same outline, but do have features on the insides | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L1999), [2](screenshots/2026-12-26_release_0_31/sprites_2d.png) |
+| R7.3.1 | On every screen, also in the 'Opening sequence', the insides of the main character are only shown when the 2D view is shown, such as after a flashbang or in 2D view mode. Otherwise, the main character is shown as its outline only | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L1936) |
 
 ## 8. Sprites
 
@@ -148,10 +148,10 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 |----|-------------|--------|-------|
 | R8.1 | The images are SVG files, with placeholder outlines of the characters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L551), [2](sprites/player_1.svg) |
 | R8.2 | For [the Ardean View](#6-ardean-view), every sprite and tile is only an outline, without lines inside it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L714), [2](sprites/harmless_walker.svg) |
-| R8.2.1 | For [the 2D View](#7-the-2d-view), every sprite in [the Ardean View](#6-ardean-view) has a version with its internals having features as well | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1264), [2](sprites_2d/player_1.svg) |
-| R8.2.2 | The insides of a 2D View sprite resemble the insides of what it shows. For example, all animals have muscles and organs, and a walker enemy has three compartments, separated by harder bone-like tissue | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1287), [2](sprites_2d/harmless_walker.svg) |
+| R8.2.1 | For [the 2D View](#7-the-2d-view), every sprite in [the Ardean View](#6-ardean-view) has a version with its internals having features as well | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1263), [2](sprites_2d/player_1.svg) |
+| R8.2.2 | The insides of a 2D View sprite resemble the insides of what it shows. For example, all animals have muscles and organs, and a walker enemy has three compartments, separated by harder bone-like tissue | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1286), [2](sprites_2d/harmless_walker.svg) |
 | R8.3 | Vertical lines are always darker than horizontal lines, in every sprite and tile, as vertical lines are more dangerous: these indicate cliffs. The steeper a line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L685), [2](sprites/aggressive_floater.svg) |
-| R8.4 | The players and the power-ups (the cross and the extra life) are original outlines of lines at any angle and curves, darker when steeper, as enemies are. [The Ardean View](#6-ardean-view) sees the outlines of power-ups as they are drawn | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L884), [2](sprites/cross.svg) |
+| R8.4 | The players and the power-ups (the cross and the extra life) are original outlines of lines at any angle and curves, darker when steeper, as enemies are. [The Ardean View](#6-ardean-view) sees the outlines of power-ups as they are drawn | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L883), [2](sprites/cross.svg) |
 | R8.5 | As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension. The exception to this rule is when this rule hurts gameplay too much | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/physics.rs#L567) |
 | R8.6 | The shrine of Dahl Radam cannot be walked through, neither by players nor the enemy. Instead, they either bounce against it and/or have to travel over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L319) |
 | R8.7 | All sprite outlines are drawn such that they are maximally distinguishable in [the Ardean View](#6-ardean-view), using the full color of the rainbow | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L330) |
@@ -166,20 +166,20 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R9.1 | A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms, 2 arms at each side | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3614), [2](sprites/player_1.svg) |
-| R9.2 | The game is zoomed in so that the player fills half of the screen's height | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3606), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R9.3 | The player is always in the center of the screen, and can move left and right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3463), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R9.4 | At the start of a level there is an invisible wall, so that neither the player nor enemies can fall off the level at its left side | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3427) |
-| R9.5 | The outline of the player looks like the continuous track of a tank, with long parts of alternating colors | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3098), [2](sprites/player_1.svg) |
-| R9.5.1 | When the player moves to the right, the track rotates clockwise; to the left, counter-clockwise, so that the player seems to drive itself | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3100), [2](sprites/player_1.svg) |
-| R9.5.2 | When the player moves 10 pixels to the right, its outline moves 10 pixels clockwise | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3102), [2](sprites/player_1.svg) |
+| R9.1 | A player is an nsana: 1 block wide and 2 blocks high, with 2 legs and 4 arms, 2 arms at each side | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3611), [2](sprites/player_1.svg) |
+| R9.2 | The game is zoomed in so that the player fills half of the screen's height | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3603), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R9.3 | The player is always in the center of the screen, and can move left and right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3460), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R9.4 | At the start of a level there is an invisible wall, so that neither the player nor enemies can fall off the level at its left side | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3424) |
+| R9.5 | The outline of the player looks like the continuous track of a tank, with long parts of alternating colors | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3095), [2](sprites/player_1.svg) |
+| R9.5.1 | When the player moves to the right, the track rotates clockwise; to the left, counter-clockwise, so that the player seems to drive itself | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3097), [2](sprites/player_1.svg) |
+| R9.5.2 | When the player moves 10 pixels to the right, its outline moves 10 pixels clockwise | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3099), [2](sprites/player_1.svg) |
 | R9.6 | The player sprite never overlaps with an enemy sprite: the player bounces off an enemy. The only exception is when an enemy stabs the player with a spike | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/walkers.rs#L546) |
-| R9.7 | The player can push a walker enemy, by walking against a side of it without a spike. This way, the player can push a walker enemy into a lower area. A walker enemy that falls into quicksand sinks into it, and dies when its head is under the quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3354) |
+| R9.7 | The player can push a walker enemy, by walking against a side of it without a spike. This way, the player can push a walker enemy into a lower area. A walker enemy that falls into quicksand sinks into it, and dies when its head is under the quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3351) |
 | R9.8 | A player starts with 3 lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/players.rs#L127) |
-| R9.9 | When the player touches an extra life, the player gets one more life, with a sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2805) |
-| R9.10 | When the player touches a cross, the player gets thick skin, with a 1 second sound effect: its sprite keeps the same size, but its outline is twice as thick. A player can only get thick skin once | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2846) |
-| R9.11 | When a player with thick skin is hit, the player loses its thick skin and is invincible for 5 seconds, with a 1 second sound effect. The player sprite flickers while invincible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3843) |
-| R9.12 | When a player finishes a level with thick skin, the player starts the next level with thick skin too | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3326) |
+| R9.9 | When the player touches an extra life, the player gets one more life, with a sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2802) |
+| R9.10 | When the player touches a cross, the player gets thick skin, with a 1 second sound effect: its sprite keeps the same size, but its outline is twice as thick. A player can only get thick skin once | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2843) |
+| R9.11 | When a player with thick skin is hit, the player loses its thick skin and is invincible for 5 seconds, with a 1 second sound effect. The player sprite flickers while invincible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3838) |
+| R9.12 | When a player finishes a level with thick skin, the player starts the next level with thick skin too | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3323) |
 | R9.13 | Like all nsana, the main character too ducks for other characters to pass: when the player walks west into an nsana, the player lies down, two blocks wide and one block high, and the nsana walks east over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L432) |
 | R9.13.1 | When the main character ducks, all it can do is wait or use a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L435) |
 | R9.13.2 | When the nsana has passed, the main character stands up again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L436) |
@@ -199,15 +199,15 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.2 | A crate is in the ground. The player opens it by standing on it and pressing Down, after which it turns into a ground block, and its item appears above it. Jumping does not open it. A crate does one of these things: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2621) |
-| R10.2.1 | turn into a ground block, without an item | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2706) |
-| R10.2.2 | create a cross | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2714) |
-| R10.2.3 | create an extra life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2722) |
-| R10.2.4 | create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2729) |
+| R10.2 | A crate is in the ground. The player opens it by standing on it and pressing Down, after which it turns into a ground block, and its item appears above it. Jumping does not open it. A crate does one of these things: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2618) |
+| R10.2.1 | turn into a ground block, without an item | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2703) |
+| R10.2.2 | create a cross | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2711) |
+| R10.2.3 | create an extra life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2719) |
+| R10.2.4 | create a flashbang. Its tile is `flashbang_block_up`, see 'Flashbang' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2726) |
 | R10.2.5 | every level has crates in its ground, among which crates that do each of these things. Their tiles are `question_up`, `power_up_block_up`, `extra_life_block_up` and `flashbang_block_up` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1194) |
 | R10.2.6 | a crate only shows a line at its top: a simple horizontal dark-yellow line, one block wide. The rest of it is in the ground, hidden from [the 2D view](#7-the-2d-view). It always has a regular ground block at its left and at its right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1113) |
 | R10.2.7 | all crates look the same: what is inside a crate is a surprise to the player until opening it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1088) |
-| R10.2.8 | a crate that creates a cross is not opened when the player already has thick skin. It can be opened once the player has lost its thick skin | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2753) |
+| R10.2.8 | a crate that creates a cross is not opened when the player already has thick skin. It can be opened once the player has lost its thick skin | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2750) |
 
 ### Quicksand
 
@@ -217,7 +217,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 |----|-------------|--------|-------|
 | R10.3 | Instead of pits, a level has patches of quicksand, two blocks deep, under a firm-looking crust | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1377) |
 | R10.3.1 | Due to the way quicksand comes to be, from water that is trapped in a hollow, quicksand is at the same height as the regular ground blocks around it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1405), [2](screenshots/2026-12-25_release_0_28/quicksand.png) |
-| R10.3.2 | The sprite of quicksand reflects quicksand in a 2D world: only its top line is visible. The top line is not perfectly straight, but has a subtle wobble, due to the nature of quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1145), [2](sprites/tiles/quicksand.svg) |
+| R10.3.2 | The sprite of quicksand reflects quicksand in a 2D world: only its top line is visible. The top line is not perfectly straight, but has a subtle wobble, due to the nature of quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1144), [2](sprites/tiles/quicksand.svg) |
 | R10.3.3 | Unlike lava, quicksand does not kill the player that touches it: the player sinks slowly into it and cannot jump out of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1379) |
 | R10.3.4 | The player dies when its head is under the quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1381) |
 
@@ -296,7 +296,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R11.1 | Power-ups are never shown on-screen. There are three types of power-ups: crosses, flashbangs and extra lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2678) |
+| R11.1 | Power-ups are never shown on-screen. There are three types of power-ups: crosses, flashbangs and extra lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2675) |
 
 ### The cross
 
@@ -304,8 +304,8 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R11.2 | Like the player, the cross is colored in alternating reds. The cross does not move | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2440), [2](sprites/cross.svg) |
-| R11.3 | The cross, [`cross.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/cross.svg), is the outline of a cross: a vertical and a horizontal bar that cross in the middle, of the same size as a block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L956), [2](sprites/cross.svg) |
+| R11.2 | Like the player, the cross is colored in alternating reds. The cross does not move | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2437), [2](sprites/cross.svg) |
+| R11.3 | The cross, [`cross.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/cross.svg), is the outline of a cross: a vertical and a horizontal bar that cross in the middle, of the same size as a block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L955), [2](sprites/cross.svg) |
 
 ### Extra life
 
@@ -313,7 +313,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R11.4 | The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2788), [2](sprites/extra_life.svg) |
+| R11.4 | The extra life, [`extra_life.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/extra_life.svg), is a heart in greens, that is stationary | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2785), [2](sprites/extra_life.svg) |
 
 ### Flashbang
 
@@ -323,7 +323,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 |----|-------------|--------|-------|
 | R11.5 | In Beginner mode, a player starts with 3 flashbangs. In Expert mode, the player has no flashbangs and cannot pick up flashbangs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L319) |
 | R11.6 | A crate with a flashbang creates a flashbang. A player in Beginner mode that touches a flashbang gets one more flashbang. Each level has 2 crates with a flashbang, of the second kind, in its ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L352) |
-| R11.6.1 | In Expert mode, crates with a flashbang are not opened | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2768) |
+| R11.6.1 | In Expert mode, crates with a flashbang are not opened | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2765) |
 | R11.7 | A flashbang is triggered by holding the action key for 3 seconds, in the game and in any menu | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L402) |
 | R11.7.1 | when a flashbang is triggered, a sound is played and the screen flashes white, after which [the 2D view](#7-the-2d-view) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L473), [2](screenshots/2026-12-23_release_0_21/flashbang.png) |
 | R11.7.2 | a flashbang can also be triggered in [the 'About' screen](#about-screen), as in [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/flashbang.rs#L506) |
@@ -335,8 +335,8 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1000), [2](sprites/aggressive_walker.svg) |
-| R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3640) |
+| R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L999), [2](sprites/aggressive_walker.svg) |
+| R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3637) |
 | R12.3 | The outline of an enemy that walks (not one that flies, floats or swims) moves like the player's track: clockwise when it goes right, counter-clockwise when it goes left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L772) |
 | R12.4 | There are 20 enemies each with a unique combination of features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L822) |
 | R12.5 | Sprites never overlap: enemies cannot walk through blocks, enemies nor power-ups. When an enemy walks into a block, it turns around: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/bounce.rs#L168) |
@@ -402,11 +402,11 @@ Table 1: which enemies are introduced at which level
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.12 | A plant enemy is always visible, also when it hides in the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2501), [2](screenshots/2026-12-23_release_0_20/cactus.png) |
+| R12.12 | A plant enemy is always visible, also when it hides in the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2498), [2](screenshots/2026-12-23_release_0_20/cactus.png) |
 | R12.13 | A plant enemy lives in a `plant_enemy` block in the ground, between two regular ground blocks. There are no pipes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/plant_enemy.rs#L144) |
 | R12.13.1 | the outline of a plant_enemy never overlaps with its surroundings: the vertical lines of its block in the ground are at the sides of that block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/plant_enemy.rs#L193) |
-| R12.13.2 | a plant_enemy that comes out of the ground never overlaps with an enemy: an enemy on top of it is pushed upwards by the plant | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2557) |
-| R12.13.3 | an enemy that walks into a plant_enemy turns around | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2577) |
+| R12.13.2 | a plant_enemy that comes out of the ground never overlaps with an enemy: an enemy on top of it is pushed upwards by the plant | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2554) |
+| R12.13.3 | an enemy that walks into a plant_enemy turns around | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2574) |
 | R12.13.4 | a plant_enemy is 1 block wide and 2 blocks high, and looks like a cactus on a short stem, that is mostly spiky | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/plant_enemy.rs#L231), [2](sprites/plant_enemy.svg) |
 | R12.13.5 | A plant enemy hides in the ground for 2 seconds, rises out of it in 1 second, stays up for 1 second, then goes back | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/plant_enemy.rs#L146) |
 | R12.13.6 | A plant enemy does not come out while the player is next to or on its block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/plant_enemy.rs#L148) |
@@ -607,7 +607,7 @@ Table 1: which enemies are introduced at which level
 | R12.29 | A small Bes Sallur is an enemy: a flying creature that resembles an Earth snake. It is 1 block long. Its head is its widest part, 0.1 blocks wide, and its body gets thinner towards its tail | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/small_bes_sallur.rs#L83), [2](https://github.com/richelbilderbeek/punl/issues/101) |
 | R12.29.1 | A small Bes Sallur has air trapped in its body, so that it can fly: it floats in the air and does not fall | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/small_bes_sallur.rs#L116), [2](https://github.com/richelbilderbeek/punl/issues/101) |
 | R12.29.2 | For now, a small Bes Sallur is only shown in [the main menu](#main-menu), to see what it looks like | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/small_bes_sallur.rs#L137), [2](https://github.com/richelbilderbeek/punl/issues/101) |
-| R12.29.3 | As in the book, the flying snake in [the main menu](#main-menu) is a small Bes Sallur: in the book, Tba Kryd is an Ardean philosopher, not an animal. Its sprite is [`small_bes_sallur.svg`](sprites/small_bes_sallur.svg) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2671) |
+| R12.29.3 | As in the book, the flying snake in [the main menu](#main-menu) is a small Bes Sallur: in the book, Tba Kryd is an Ardean philosopher, not an animal. Its sprite is [`small_bes_sallur.svg`](sprites/small_bes_sallur.svg) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2677) |
 
 ## 13. Screens
 
@@ -623,15 +623,15 @@ flowchart TD
     Menu -->|"About"| About["About screen"]
     About -->|"return"| Menu
     Menu -->|"Quit"| Quit(["Quit"])
-    Menu -->|"Start with Tutorial"| TutorialStart["Tutorial start screen"]
-    Menu -->|"Start with 1 or 2 players"| LevelStart["Start level screen"]
+    Menu -->|"Start, in the 'Tutorial' game mode"| TutorialStart["Tutorial start screen"]
+    Menu -->|"Start, in the 'Beginner' or 'Expert' game mode"| LevelStart["Start level screen"]
     TutorialStart --> Playing["Game screen"]
     LevelStart -->|"2 seconds"| Playing
+    Playing -->|"Escape"| Menu
     Playing -->|"player dies"| Dying["Dying"]
     Dying -->|"player has lives left"| LevelStart
     Dying -->|"player has no lives left"| GameOver["Game Over screen"]
-    GameOver -->|"other player has lives left"| LevelStart
-    GameOver -->|"no player has lives left"| Menu
+    GameOver -->|"5 seconds"| Menu
     Playing -->|"touches finish block"| Cleared["Level cleared"]
     Cleared -->|"next level"| LevelStart
     Cleared -->|"last level"| Won["Game Won screen"]
@@ -659,21 +659,21 @@ flowchart TD
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.2 | The main menu has 'Start', a list of game modes ('Tutorial', 'Beginner' and 'Expert'), 'Options', 'About' and 'Quit' | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R13.3 | In the main menu, the first letter of every button is written in a bold font, to signal to the user that pressing that button means triggering that menu item | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L892), [2](screenshots/2026-12-25_release_0_25/menu.png) |
-| R13.3.1 | The texts of the buttons, and so their keys, change with the language: in every language, the first letter of every button is its key, and no two buttons have the same key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1217), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
-| R13.3.1.1 | In Swedish, the buttons are 'Starta', 'Träning', 'Nybörjare', 'Expert', 'Inställningar', 'Om' and 'Avsluta' | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R13.3.2 | To fit on the screen, 'Start' and the list of the game modes are next to each other, with 'Options', 'About' and 'Quit' next to each other below these | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R13.4.1 | The list of the modes always shows 'Tutorial', 'Beginner' and 'Expert', of which one is chosen. Pressing 'T', 'B' or 'E' chooses that mode. Activating an option chooses it. A game is played in the mode that the menu shows | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R13.4.2 | The options of a list are above each other, in a font that is readable at small sizes, three times as small as the font of the buttons, so that the three modes together are as high as one button | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R13.4.2.2 | The chosen option of a list is shown in bold | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1162), [2](screenshots/2026-12-23_release_0_23/menu.png) |
-| R13.4.3 | At startup, the game mode is 'Tutorial' | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R13.4.5 | The right arrow chooses the next game mode, the left arrow the previous one | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R13.5.1 | The sprite of the player in the menu is in the center of [the Ardean View](#6-ardean-view), with the title above him and the buttons below him, so that these do not overlap | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R13.6 | 'Start' starts a game at the correct level. For the 'Tutorial' game mode, [the tutorial level](#16-tutorial-level) is started, for the 'Beginner' or 'Expert' mode the regular levels are started | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R13.6.1 | Finishing [the tutorial level](#16-tutorial-level) goes back to the main menu, with 'Beginner' as the chosen game mode | To do | [1](https://github.com/richelbilderbeek/punl/issues/133) |
-| R13.7 | 'Quit' quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1067) |
-| R13.8 | In the menu, in English, pressing 'S' starts the game, 'O' shows [the 'Options' screen](#options-screen), 'A' shows [the 'About' screen](#about-screen) and 'Q' or Escape quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1042) |
+| R13.2 | The main menu has 'Start', a list of game modes ('Tutorial', 'Beginner' and 'Expert'), 'Options', 'About' and 'Quit' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L699) |
+| R13.3 | In the main menu, the first letter of every button is written in a bold font, to signal to the user that pressing that button means triggering that menu item | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L787), [2](screenshots/2026-12-25_release_0_25/menu.png) |
+| R13.3.1 | The texts of the buttons, and so their keys, change with the language: in every language, the first letter of every button is its key, and no two buttons have the same key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1134), [2](screenshots/2026-12-24_release_0_24/menu_swedish.png) |
+| R13.3.1.1 | In Swedish, the buttons are 'Starta', 'Träning', 'Nybörjare', 'Expert', 'Inställningar', 'Om' and 'Avsluta' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1137) |
+| R13.3.2 | To fit on the screen, 'Start' and the list of the game modes are next to each other, with 'Options', 'About' and 'Quit' next to each other below these | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L789) |
+| R13.4 | The list of the modes always shows 'Tutorial', 'Beginner' and 'Expert', of which one is chosen. Pressing 'T', 'B' or 'E' chooses that mode. Activating an option chooses it. A game is played in the mode that the menu shows | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1043) |
+| R13.4.1 | The options of a list are above each other, in a font that is readable at small sizes, three times as small as the font of the buttons, so that the three modes together are as high as one button | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1078) |
+| R13.4.1.1 | The chosen option of a list is shown in bold | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1081), [2](screenshots/2026-12-23_release_0_23/menu.png) |
+| R13.4.2 | At startup, the game mode is 'Tutorial' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1114) |
+| R13.4.3 | The right arrow chooses the next game mode, the left arrow the previous one | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L762) |
+| R13.5 | The sprite of the player in the menu is in the center of [the Ardean View](https://richelbilderbeek.github.io/punl/requirements/#6-ardean-view), with the title above him and the buttons below him, so that these do not overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L623) |
+| R13.6 | 'Start' starts a game at the correct level. For the 'Tutorial' game mode, [the tutorial level](#16-tutorial-level) is started, for the 'Beginner' or 'Expert' mode the regular levels are started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L854) |
+| R13.6.1 | Finishing [the tutorial level](#16-tutorial-level) goes back to the main menu, with 'Beginner' as the chosen game mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L886) |
+| R13.7 | 'Quit' quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L982) |
+| R13.8 | In the menu, in English, pressing 'S' starts the game, 'O' shows [the 'Options' screen](#options-screen), 'A' shows [the 'About' screen](#about-screen) and 'Q' or Escape quits the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L957) |
 
 ### Options screen
 
@@ -681,7 +681,7 @@ flowchart TD
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.9 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L1016), [2](screenshots/2026-12-24_release_0_24/options.png) |
+| R13.9 | 'Options' shows the 'Options' screen, in which the player can set the keys for left, right, up, down and jump | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L931), [2](screenshots/2026-12-24_release_0_24/options.png) |
 | R13.9.1 | In 'Options', the player can change the language of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/controls.rs#L624), [2](screenshots/2026-12-24_release_0_24/options.png) |
 
 ### About screen
@@ -704,13 +704,13 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.11 | The level is displayed in the top-right corner of the game screen, above the number of lives. The level is displayed as 'Level [level number]', e.g. 'Level 1' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2267), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.12 | In the same corner where the level is displayed, under it, the number of lives is displayed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2326), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.12.1 | The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2328), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.13 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3276), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.13.1 | The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3278), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.13.2 | In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3280), [2](screenshots/2026-12-24_release_0_24/playing.png) |
-| R13.14 | In the tutorial, the corner of the game screen where the level and the number of lives are displayed is empty: it does not display the level, nor the word 'Tutorial', nor the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2287), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
+| R13.11 | The level is displayed in the top-right corner of the game screen, above the number of lives. The level is displayed as 'Level [level number]', e.g. 'Level 1' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2264), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.12 | In the same corner where the level is displayed, under it, the number of lives is displayed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2323), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.12.1 | The number of lives is displayed as (1) their number, (2) an 'x' and (3) a smaller image of the player, e.g. '1x' and an image of Yendred if player 1 has 1 life left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2325), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.13 | In Beginner mode, the number of flashbangs of the player is shown in the same corner as where the lives are shown in the game screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3273), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.13.1 | The number of flashbangs is shown below the lives, in the same way as the lives are displayed: their number, an 'x' and a smaller image of a flashbang | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3275), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.13.2 | In Expert mode, the number of flashbangs is never shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3277), [2](screenshots/2026-12-24_release_0_24/playing.png) |
+| R13.14 | In the tutorial, the corner of the game screen where the level and the number of lives are displayed is empty: it does not display the level, nor the word 'Tutorial', nor the number of lives, as in the tutorial a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2284), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
 | R13.15 | Whenever the game is in [developer mode](#20-developer-mode), this is displayed by showing the text 'Dev mode' at the top-left corner of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L718), [2](screenshots/2026-12-25_zoom_and_dev_mode/dev_mode.png) |
 
 ### 'Start level' screen
@@ -719,17 +719,17 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.16 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L446), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.1 | which player is playing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L428), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.2 | how many lives the player has left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L461), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16 | Before every level, the 'Start level' screen is shown for 2 seconds. It is mostly black, without music, and shows: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L445), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.1 | which player is playing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L427), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.2 | how many lives the player has left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L451), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
 | R13.16.3 | which level, by its number, e.g. 'Level 5' for the fifth level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/players.rs#L118), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.4 | the player's sprite, left of the text | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L473), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.5 | at the bottom, the journey of the brothers: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L554), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.5.1 | The dot of the level that is about to be played is red, bigger, and vibrates in color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L557), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.5.2 | Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': the brothers travel eastwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L559), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.6 | under the journey, a simplified view of the world of Arde: the brothers travel from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L628), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L679), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
-| R13.16.8 | if the level introduces new types of enemy, their sprites at the top-right corner | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L511) |
+| R13.16.4 | the player's sprite, left of the text | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L463), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5 | at the bottom, the journey of Yendred: a thick white line from left to right, with on it a bigger white dot for every level of the game (not the levels of the menus), equally spaced | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L544), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5.1 | The dot of the level that is about to be played is red, bigger, and vibrates in color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L547), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.5.2 | Under the left-most dot is the start of the journey, 'Punizla', under the right-most dot its destination, 'Vanizla': Yendred travels eastwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L549), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.6 | under the journey, a simplified view of the world of Arde: Yendred travels from one side of the continent Ajem Kollosh to the other, from Punizla to Vanizla. The continent is surrounded by water at its outer edges. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L618), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.7 | the simplified view of the world of Arde names the ocean, 'Fiddib Har', and the plateau in the middle of the continent, 'Dahl Radam', which is higher than the rest of the continent The names of the world, the continent and the two cities are shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L669), [2](screenshots/2026-12-23_release_0_20/level_start.png) |
+| R13.16.8 | if the level introduces new types of enemy, their sprites at the top-right corner | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L501) |
 
 ### Dying
 
@@ -737,11 +737,10 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.17 | When the player dies, [the 2D view](#7-the-2d-view) is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3722), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.17.1 | when the player dies, the game zooms out to the zoom of [the 2D view](#7-the-2d-view), so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3750), [2](screenshots/2026-12-25_zoom_and_dev_mode/playing.png), [3](screenshots/2026-12-25_zoom_and_dev_mode/dying.png) |
-| R13.17.2 | When the player dies, the player loses a life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3724), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.17.3 | After the player has died, [the 'Start level' screen](#start-level-screen) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3725), [2](screenshots/2026-12-23_release_0_19/dying.png) |
-| R13.17.4 | With two players, after a player has died, the other player plays: if player 1 just died, player 2 plays next | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3727), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.17 | When the player dies, [the 2D view](#7-the-2d-view) is shown for 5 seconds, with the text 'You died', and a 5 second song that fits the situation | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3719), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.17.1 | when the player dies, the game zooms out to the zoom of [the 2D view](#7-the-2d-view), so that the player can see what happened to the character | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3745), [2](screenshots/2026-12-25_zoom_and_dev_mode/playing.png), [3](screenshots/2026-12-25_zoom_and_dev_mode/dying.png) |
+| R13.17.2 | When the player dies, the player loses a life | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3721), [2](screenshots/2026-12-23_release_0_19/dying.png) |
+| R13.17.3 | After the player has died, [the 'Start level' screen](#start-level-screen) is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3722), [2](screenshots/2026-12-23_release_0_19/dying.png) |
 
 ### 'Game Over' screen
 
@@ -752,17 +751,17 @@ The screen while playing: the player in the Ardean View.
 | R13.18 | When a player without lives left dies, a 'Game Over' screen is shown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L151), [2](screenshots/2026-12-21_screens/game_over.png) |
 | R13.18.1 | The 'Game Over' screen shows which player died, that for this player the game is over, and the player's sprite at the bottom-right of the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L152), [2](screenshots/2026-12-21_screens/game_over.png) |
 | R13.18.2 | The 'Game Over' screen plays 5 seconds of sad music. After 5 seconds, the 'Game Over' screen closes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L154), [2](screenshots/2026-12-21_screens/game_over.png) |
-| R13.19 | When the 'Game Over' screen closes and no other player has lives left, the game goes back to [the main menu](#main-menu). Else, [the 'Start level' screen](#start-level-screen) is shown for the other player | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L187) |
+| R13.19 | When the 'Game Over' screen closes, the game goes back to [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_over.rs#L156) |
 
 ### Level cleared
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.20 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3971) |
-| R13.20.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as [the 2D view](#7-the-2d-view) is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4033), [2](screenshots/2026-12-23_release_0_21/cleared.png) |
-| R13.20.2 | After the song, [the 'Start level' screen](#start-level-screen) is shown for the next level. With two players, it is shown for the other player, if that player has lives left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4048) |
-| R13.20.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3944) |
-| R13.20.4 | The times shown when the level is cleared are readable: these are shown at the size of their font, and are not stretched | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3921), [2](screenshots/2026-12-25_release_0_30/level_cleared_times.png) |
+| R13.20 | When the player touches a finish block, the level is cleared | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3966) |
+| R13.20.1 | To indicate that the level is cleared, a 5 second happy song is played, as well as [the 2D view](#7-the-2d-view) is shown for these 5 seconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4028), [2](screenshots/2026-12-23_release_0_21/cleared.png) |
+| R13.20.2 | After the song, [the 'Start level' screen](#start-level-screen) is shown for the next level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4043) |
+| R13.20.3 | When the level is cleared, both the time spent in the level is shown, as well as the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3939) |
+| R13.20.4 | The times shown when the level is cleared are readable: these are shown at the size of their font, and are not stretched | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3916), [2](screenshots/2026-12-25_release_0_30/level_cleared_times.png) |
 
 ### 'Game Won' screen
 
@@ -770,8 +769,8 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.21 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4094), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
-| R13.21.1 | the 'Game Won' screen shows the story of the game: the brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L128), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21 | Clearing the last level shows the 'Game Won' screen: it shows that the player has beaten the game, and plays a 10 second happy song | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4088), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
+| R13.21.1 | the 'Game Won' screen shows the story of the game: Yendred travelled over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L128), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.21.2 | the 'Game Won' screen shows the map of Arde, as on [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L139), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.21.3 | the 'Game Won' screen displays the total time in the run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L170), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
 | R13.21.4 | the 'Game Won' screen displays the game mode, i.e. 'Beginner' or 'Expert' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game_won.rs#L181), [2](screenshots/2026-12-24_release_0_24/game_won.png) |
@@ -802,11 +801,11 @@ The screen while playing: the player in the Ardean View.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R14.1 | The 'Tutorial Start Screen' is similar to [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L760) |
-| R14.2 | The 'Tutorial Start Screen' shows that [the tutorial level](#16-tutorial-level) will be started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L768) |
-| R14.3 | The 'Tutorial Start Screen' does not show how many lives a player has, as in the tutorial, a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L780) |
-| R14.4 | The 'Tutorial Start Screen' does not show the journey progress bar | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L804) |
-| R14.5 | The 'Tutorial Start Screen' does not show new enemies introduced in the level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L812) |
+| R14.1 | The 'Tutorial Start Screen' is similar to [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L750) |
+| R14.2 | The 'Tutorial Start Screen' shows that [the tutorial level](#16-tutorial-level) will be started | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L758) |
+| R14.3 | The 'Tutorial Start Screen' does not show how many lives a player has, as in the tutorial, a player has infinite lives | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L770) |
+| R14.4 | The 'Tutorial Start Screen' does not show the journey progress bar | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L794) |
+| R14.5 | The 'Tutorial Start Screen' does not show new enemies introduced in the level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L802) |
 
 ## 15. Levels
 
@@ -845,11 +844,11 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R15.10 | All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_levels.py). All levels are 200 blocks wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L730) |
 | R15.11 | The levels are stored in Tiled maps, read with the [`tiled` crate](https://docs.rs/tiled/latest/tiled/) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L621) |
 | R15.12 | Levels are edited with the [Tiled map editor](https://www.mapeditor.org/); the game has no level editor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1710) |
-| R15.13 | In level design, with Tiled, the tiles show what they will be in the game: blocks and pipes are filled in, and the kinds of crates look different | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1084) |
-| R15.13.1 | In level design, enemies are fully filled in, in their own color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1086) |
-| R15.13.2 | The tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1087) |
+| R15.13 | In level design, with Tiled, the tiles show what they will be in the game: blocks and pipes are filled in, and the kinds of crates look different | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1083) |
+| R15.13.1 | In level design, enemies are fully filled in, in their own color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1085) |
+| R15.13.2 | The tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1086) |
 | R15.14 | Levels do not have checkpoints. Instead, the levels are designed to not need checkpoints | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L508), [2](https://github.com/richelbilderbeek/punl/issues/6) |
-| R15.15 | Progress cannot be saved. Instead, the levels together ensure that the game can comfortably be completed in a short amount of time, at a reasonable difficulty | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3026), [2](https://github.com/richelbilderbeek/punl/issues/7) |
+| R15.15 | Progress cannot be saved. Instead, the levels together ensure that the game can comfortably be completed in a short amount of time, at a reasonable difficulty | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3023), [2](https://github.com/richelbilderbeek/punl/issues/7) |
 
 ## 16. Tutorial level
 
@@ -857,27 +856,29 @@ of the main menu, the 'About' screen and the 'Options' screen:
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R16.1 | In both the tutorial level and the main game, text is displayed via a text balloon from the main character, making it appear the main character is talking | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L355), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
-| R16.1.1 | A long text is split over multiple lines, so that the text balloon fits on the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L631), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
-| R16.2 | At the start of the tutorial level, the main character says 'Press [→] to move right', with the symbol of the key to move right. The text balloon goes away when the player pressed the key to move right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L401), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
-| R16.3 | The tutorial level has a minimal set of features to introduce the player to the most important game mechanics | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L449), [2](sprites/levels/tutorial.svg) |
-| R16.3.1 | The tutorial level has 1 ground block that is higher than the main ground, 1.1 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L451), [2](sprites/levels/tutorial.svg) |
-| R16.3.2 | The tutorial level has a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L453), [2](sprites/levels/tutorial.svg) |
-| R16.4 | When the player has moved 0.5 AD to the right, the main character says 'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L485) |
-| R16.5 | When the player has moved 1.0 AD to the right, the main character says 'Hold [Space] to use a flashbang', with the symbol of the action key. This text is visible until a flashbang has been used | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L508) |
-| R16.6 | When the player has used a flashbang, the main character says 'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L528) |
-| R16.7 | When the player has progressed to 1.3 AD, the main character says 'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L582) |
-| R16.8 | When the player has progressed to 2.0 AD, the main character says 'The circle, called [the Ardean View](#6-ardean-view), shows how I see the world', until the player reaches 2.5 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L594) |
-| R16.9 | When the player has progressed to 2.5 AD, the main character says 'We are approaching a pit with water. It is harmless. Try to jump over it using [the Ardean View](#6-ardean-view)', until the player reaches 2.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L603) |
-| R16.10 | When the player has progressed to 3.2 AD, the main character says 'Well done! Understanding [the Ardean View](#6-ardean-view) makes a beginner into an expert', until the player reaches 3.7 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L618) |
-| R16.11 | To introduce the other most important features of the game, the tutorial level has a crate with a cross in the ground, 4 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L676) |
-| R16.11.1 | The tutorial level has a harmless walker, 5 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L678) |
-| R16.11.2 | The tutorial level has a pit with quicksand, 2 blocks wide and 2 blocks deep, 6 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L680) |
-| R16.12 | When the player has progressed to 3.8 AD, the main character says 'A crate in the ground! Stand on it and press [Down] to open it', with the symbol of the down key, until the player reaches 4.4 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L710) |
-| R16.13 | When the player has progressed to 4.5 AD, the main character says 'A walker: harmless, without spikes. Jump on it to defeat it', until the player reaches 5.4 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L723) |
-| R16.14 | When the player has progressed to 5.6 AD, the main character says 'Quicksand! It is deadly: jump over it', until the player reaches 6.3 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L734) |
-| R16.15 | When the player has progressed to 14 AD, the main character says 'Touch the white finish blocks to end the tutorial' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L745) |
-| R16.16 | When playing the tutorial level, neither the level, nor the number of lives, nor the number of flashbangs is shown, as these are all irrelevant in that level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2303), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
+| R16.1 | In both the tutorial level and the main game, text is displayed via a text balloon from the main character, making it appear the main character is talking | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L356), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
+| R16.1.1 | A long text is split over multiple lines, so that the text balloon fits on the screen | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L632), [2](screenshots/2026-12-23_release_0_23/jirri_basla.png) |
+| R16.2 | At the start of the tutorial level, the main character says 'Press [→] to move right', with the symbol of the key to move right. The text balloon goes away when the player pressed the key to move right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L402), [2](screenshots/2026-12-23_release_0_23/tutorial.png) |
+| R16.3 | The tutorial level has a minimal set of features to introduce the player to the most important game mechanics | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L450), [2](sprites/levels/tutorial.svg) |
+| R16.3.1 | The tutorial level has 1 ground block that is higher than the main ground, 1.1 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L452), [2](sprites/levels/tutorial.svg) |
+| R16.3.2 | The tutorial level has a 2-block wide 3-block deep pit with water, 3 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L454), [2](sprites/levels/tutorial.svg) |
+| R16.4 | When the player has moved 0.5 AD to the right, the main character says 'Hey, what is that? Keep moving to the right', until the player has moved 0.9 AD to the right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L486) |
+| R16.5 | When the player has moved 1.0 AD to the right, the main character says 'Hold [Space] to use a flashbang', with the symbol of the action key. This text is visible until a flashbang has been used | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L509) |
+| R16.6 | When the player has used a flashbang, the main character says 'Press [Up] to jump', with the symbol of the up key, until the player has progressed to 1.2 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L529) |
+| R16.7 | When the player has progressed to 1.3 AD, the main character says 'A flashbang only lasts a couple of seconds, before it fades out', until the player reaches 1.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L583) |
+| R16.8 | When the player has progressed to 2.0 AD, the main character says 'The circle, called [the Ardean View](#6-ardean-view), shows how I see the world', until the player reaches 2.5 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L595) |
+| R16.9 | When the player has progressed to 2.5 AD, the main character says 'We are approaching a pit with water. It is harmless. Try to jump over it using [the Ardean View](#6-ardean-view)', until the player reaches 2.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L604) |
+| R16.10 | When the player has progressed to 3.2 AD, the main character says 'Well done! Understanding [the Ardean View](#6-ardean-view) makes a beginner into an expert', until the player reaches 3.7 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L619) |
+| R16.11 | To introduce the other most important features of the game, the tutorial level has a crate with a cross in the ground, 4 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L677) |
+| R16.11.1 | The tutorial level has a harmless walker, 5 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L679) |
+| R16.11.2 | The tutorial level has a pit with quicksand, 2 blocks wide and 2 blocks deep, 6 AD right from the player's starting position | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L681) |
+| R16.12 | When the player has progressed to 3.8 AD, the main character says 'A crate in the ground! Stand on it and press [Down] to open it', with the symbol of the down key, until the player reaches 4.4 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L711) |
+| R16.13 | When the player has progressed to 4.5 AD, the main character says 'A walker: harmless, without spikes. Jump on it to defeat it', until the player reaches 5.4 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L724) |
+| R16.14 | When the player has progressed to 5.6 AD, the main character says 'Quicksand! It is deadly: jump over it', until the player reaches 6.3 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L735) |
+| R16.15 | When the player has progressed to 14 AD, the main character says 'Touch the white finish blocks to end the tutorial' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L746) |
+| R16.16 | When playing the tutorial level, neither the level, nor the number of lives, nor the number of flashbangs is shown, as these are all irrelevant in that level | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2300), [2](screenshots/2026-12-25_zoom_and_dev_mode/tutorial.png) |
+| R16.17 | When the player has progressed to 12.5 AD, near the end of the tutorial level, the main character says 'You can always press Escape to end the tutorial', until the player reaches 13.9 AD | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L754) |
+| R16.18 | When the tutorial is ended, either by finishing it or by pressing Escape, the game mode is set to 'Beginner' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L908) |
 
 ## 17. Journey
 
@@ -934,7 +935,7 @@ Table 2: what the character tells about Arde during the journey
 | R18.1 | The menu has a piece of retro game music that fits the game. It plays until the game quits, except when another song plays | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L95) |
 | R18.2 | Every level has its own song, which plays when the level starts. The mood of the song fits the kind of level: for example, slow and in minor under the ground, fast and in minor in cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L121) |
 | R18.3 | All music fits the tranquil culture of Arde: it has a retro vibe, yet is smooth, mellow, synthy and ambient instead of beeps and blips, without too many high notes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L153) |
-| R18.3.1 | For more variety, every song that is composed has two parts, with different chords: the second part comes after the first part has been played twice, after which the first part returns | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1324) |
+| R18.3.1 | For more variety, every song that is composed has two parts, with different chords: the second part comes after the first part has been played twice, after which the first part returns | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1323) |
 
 ### Sound
 
@@ -943,10 +944,10 @@ Table 2: what the character tells about Arde during the journey
 | R18.4 | Every kind of enemy makes its own sound, continuously. The sound of an enemy is different from the sounds of the other kinds of enemies | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L177) |
 | R18.4.1 | The sound of an enemy becomes audible when the player is within 10 blocks of it. The closer the enemy is, the louder its sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L254) |
 | R18.5 | Every kind of neutral mob makes its own soft sound, continuously, in the same way as an enemy: the Bar Prala, the Jirri Basla, the Ra Nifid, the Ilma Kabosh, the nsana, the Zar Hyet and the shrine of Dahl Radam | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L212) |
-| R18.6 | When a text balloon appears, a short sound plays, as of a voice that murmurs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L357) |
-| R18.7 | The sounds of the enemies and neutral mobs are musical notes of one scale, C major pentatonic, so that they sound well together | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1336) |
+| R18.6 | When a text balloon appears, a short sound plays, as of a voice that murmurs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L358) |
+| R18.7 | The sounds of the enemies and neutral mobs are musical notes of one scale, C major pentatonic, so that they sound well together | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1335) |
 | R18.8 | No sound is harsh or distorted: no sound is louder than the maximum, and the sounds of the enemies and neutral mobs have no high hiss | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L181) |
-| R18.9 | No song has a diminished chord, which sounds tense | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1347) |
+| R18.9 | No song has a diminished chord, which sounds tense | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1346) |
 
 ## 19. Text
 
@@ -957,7 +958,7 @@ Table 2: what the character tells about Arde during the journey
 | R19.2.1 | In the Ardean font, for a letter such as 'A', the triangle inside the 'A' is absent | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L408) |
 | R19.2.2 | In the Ardean font, each letter is drawn as one line that is its outline (characters with separate parts, such as 'i', have one outline per part) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L410) |
 | R19.3 | There is the solid Ardean font: a filled-in version of the open Ardean font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L886) |
-| R19.3.1 | In the Ardean fonts, there is one pixel of empty space between a capital 'J' and a lowercase 'o', such as in 'Journey' in the title of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2286), [2](screenshots/ardean_font.png) |
+| R19.3.1 | In the Ardean fonts, there is one pixel of empty space between a capital 'J' and a lowercase 'o', such as in 'Journey' in the title of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2285), [2](screenshots/ardean_font.png) |
 | R19.3.2 | In the Ardean fonts, letters do not touch each other: in all texts of the game, in English and Swedish, there is empty space between each two letters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L472), [2](screenshots/ardean_font.png) |
 | R19.3.3 | The Ardean fonts have the Swedish letters å, ä and ö, and their capitals | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L522), [2](screenshots/ardean_font.png) |
 | R19.3.4 | No part of a letter is cut off at the edges of a text in the game, such as the hook of a 'J' and the dots of an 'Ä' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L507) |
@@ -971,9 +972,9 @@ Developer mode is for the developers of the game, to test it.
 | R20.1 | Developer mode is turned on by typing `iloverichel` anywhere: all letters in lowercase, without spaces. A pling is heard when developer mode is turned on. Developer mode cannot be turned off | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L470) |
 | R20.2 | All F keys (F1, F2, etc.) are part of developer mode: when the game is not in developer mode, the F keys have no effect | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L579) |
 | R20.3 | F1 shows [the 2D view](#7-the-2d-view): pressing it shows the 2D view, pressing it again hides it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L613) |
-| R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3594) |
-| R20.5 | F4 skips to the next level directly, without delay: without [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4016) |
-| R20.6 | F5 gives the player an extra life, an extra flashbang and an extra key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3985) |
+| R20.4 | F2 zooms in and F3 zooms out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3591) |
+| R20.5 | F4 skips to the next level directly, without delay: without [the 'Start level' screen](#start-level-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4011) |
+| R20.6 | F5 gives the player an extra life, an extra flashbang and an extra key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3980) |
 | R20.7 | Developer mode can be triggered by users that have a keyboard, or, for now, by holding a player character for 10 seconds in [the main menu](#main-menu) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L631) |
 | R20.8 | Developer mode is disabled whenever the user starts a game in Expert mode | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L741) |
 | R20.9 | F8 makes the player invincible: whenever the player is damaged, it does not die. Pressing F8 again makes the player vulnerable again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L473) |
@@ -1004,9 +1005,9 @@ Developer mode is for the developers of the game, to test it.
 | R22.6.1 | Visitors of the page of the online game are counted too, so that the number of times the game is played online is counted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L897) |
 | R22.7 | The website tells the story, and that the game is inspired by the book 'The Planiverse' by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L714) |
 | R22.8 | The website has a page about Arde, the world of the game, that uses the images of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1194) |
-| R22.8.1 | Every section of the 'Arde' page has an image. Images that are not from the game are made by the script [`scripts/create_arde_images.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_arde_images.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1226) |
-| R22.8.2 | The table of the plants and animals on the 'Arde' page has the columns 'Sprite' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2441) |
-| R22.8.2.1 | On the 'Arde' page, the description of each species starts with its name and the species on Earth it is most similar to, as in the 'Sprites' section of the 'Graphics' page, e.g. 'The Balat Srar is an animal that is most similar to the oyster on Earth.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2443) |
+| R22.8.1 | Every section of the 'Arde' page has an image. Images that are not from the game are made by the script [`scripts/create_arde_images.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_arde_images.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1225) |
+| R22.8.2 | The table of the plants and animals on the 'Arde' page has the columns 'Sprite' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2440) |
+| R22.8.2.1 | On the 'Arde' page, the description of each species starts with its name and the species on Earth it is most similar to, as in the 'Sprites' section of the 'Graphics' page, e.g. 'The Balat Srar is an animal that is most similar to the oyster on Earth.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2442) |
 | R22.8.2.2 | The 'Life on Arde' section of the 'Arde' page mentions that the game does not show the true colors of life on Arde: the colors are changed to fit the human spectrum, and we will never know how Ardeans perceive their environment | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L493) |
 | R22.8.3 | The 'Arde' page shows the map of Arde of [the 'Start level' screen](#start-level-screen) and an image of the planet Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1196) |
 | R22.8.4 | The 'Arde' page shows the sprites of the players (who are nsana) and the sprite of a closed door (the swing stairs and the door together) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1198) |
@@ -1017,29 +1018,29 @@ Developer mode is for the developers of the game, to test it.
 | R22.9.3 | 'What is the game inspired on?', answered with the book 'The Planiverse' by A. K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L751) |
 | R22.9.4 | 'How do I change the font of this website?' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L758) |
 | R22.9.5 | 'What is that weird second font?', answered with the name of the font and a table with all characters of the font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L764) |
-| R22.9.5.1 | The image of the open Ardean font, on the FAQ page, shows the text 'Punl: a 2D Journey' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2218) |
+| R22.9.5.1 | The image of the open Ardean font, on the FAQ page, shows the text 'Punl: a 2D Journey' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2217) |
 | R22.9.6 | 'How is the game developed?', answered with that the game has been developed using AI-driven software development, as an experiment | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L772) |
-| R22.10 | The 'How to play' page starts with an interesting image of the game when a flashbang has been triggered | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1706) |
-| R22.10.1 | The 'How to play' page does not describe [developer mode](#20-developer-mode) nor its F keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1708) |
-| R22.10.2 | The second image of the 'How to play' page is an interesting and current image of the game without a flashbang active | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1710) |
+| R22.10 | The 'How to play' page starts with an interesting image of the game when a flashbang has been triggered | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1705) |
+| R22.10.1 | The 'How to play' page does not describe [developer mode](#20-developer-mode) nor its F keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1707) |
+| R22.10.2 | The second image of the 'How to play' page is an interesting and current image of the game without a flashbang active | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1709) |
 | R22.11 | Screenshots of the game in development, including the menu, in `docs/screenshots`, each with the changes that caused it, with the most recent at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L801) |
 | R22.12 | A 'Sprites' section on the 'Graphics' page with a table with the columns 'In-game sprite', 'Filename', '2D View sprite', '2D View filename', 'Level design sprite' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L817) |
-| R22.12.1 | The 'Sprites' section of the 'Graphics' page shows all 4 spikes: pointing up, down, left and right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2227) |
-| R22.12.2 | In the tables in the 'Sprites' section of the 'Graphics' page, the description of each species of Arde starts with its name and the species on Earth it is most similar to | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2374) |
-| R22.12.2.1 | For example, the description of the Balat Srar in the 'Sprites' section of the 'Graphics' page starts with 'The Balat Srar is an animal that is most similar to the oyster on Earth. It is a shell that looks like a long leaf, as in the book, lying still on the bottom' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2376) |
+| R22.12.1 | The 'Sprites' section of the 'Graphics' page shows all 4 spikes: pointing up, down, left and right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2226) |
+| R22.12.2 | In the tables in the 'Sprites' section of the 'Graphics' page, the description of each species of Arde starts with its name and the species on Earth it is most similar to | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2373) |
+| R22.12.2.1 | For example, the description of the Balat Srar in the 'Sprites' section of the 'Graphics' page starts with 'The Balat Srar is an animal that is most similar to the oyster on Earth. It is a shell that looks like a long leaf, as in the book, lying still on the bottom' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2375) |
 | R22.12.3 | In the 'Sprites' section of the 'Graphics' page, the 'Filename' column has the name of the in-game sprite, in code markup, linking to the sprite on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L819) |
 | R22.12.4 | In the 'Sprites' section of the 'Graphics' page, the '2D View sprite' and '2D View filename' columns have the version of the sprite for [the 2D View](#7-the-2d-view) and its name, if any | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L821) |
 | R22.12.5 | In the 'Sprites' section of the 'Graphics' page, the 'Level design sprite' column has the tile in Tiled, if any. A sprite and its level design sprite are in the same row | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L823) |
 | R22.12.6 | In the 'Sprites' section of the 'Graphics' page, clicking a sprite goes to its file in the GitHub repository | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L825) |
-| R22.13 | Every sprite is used in the game, and is in the table of the 'Sprites' section of the 'Graphics' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1357) |
+| R22.13 | Every sprite is used in the game, and is in the table of the 'Sprites' section of the 'Graphics' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1356) |
 | R22.14 | The 'Levels' page has a table of the levels, with the columns 'Filename' (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L986) |
-| R22.14.1 | The rules for levels, on the 'Levels' page, say 'Touching the (white) finish tiles clears the level', and do not mention question blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2239) |
+| R22.14.1 | The rules for levels, on the 'Levels' page, say 'Touching the (white) finish tiles clears the level', and do not mention question blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2238) |
 | R22.14.2 | The 'Levels' page has a table like it of [the tutorial level](#16-tutorial-level) and the levels of the menu screens | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L988) |
 | R22.15 | The requirements show the maps of all levels, drawn by a CI script | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L968) |
 | R22.15.1 | The requirements also show the maps of the special levels: [the tutorial level](#16-tutorial-level) and the levels of [the main menu](#main-menu), [the 'About' screen](#about-screen) and [the 'Options' screen](#options-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L975) |
-| R22.16 | The website has a page 'Sound', on which a visitor can play all music and sound effects | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1374) |
-| R22.16.1 | The 'Sound' page has the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1376) |
-| R22.16.2 | The past music and sound effects on the 'Sound' page are their earlier versions, from the history of the repository | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1378) |
+| R22.16 | The website has a page 'Sound', on which a visitor can play all music and sound effects | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1373) |
+| R22.16.1 | The 'Sound' page has the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1375) |
+| R22.16.2 | The past music and sound effects on the 'Sound' page are their earlier versions, from the history of the repository | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1377) |
 | R22.17 | A page called 'Run-time speed profile', with the requirements specified at that section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1164) |
 | R22.18 | The website documents that levels are edited with Tiled | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L781) |
 | R22.19 | A 'Documentation' page shows the documentation generated from the code, with rustdoc: all types, free functions and member functions, also the private ones | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L787) |
@@ -1051,9 +1052,9 @@ Developer mode is for the developers of the game, to test it.
 | R22.22 | The documentation of the code has the same theme as the website, with the readable font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1079) |
 | R22.23 | On the 'Documentation' page, every class, in the class diagrams and in the list below these, and every module, links to its documentation in the documentation of the code | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1148) |
 | R22.24 | No image is stored in two places: the CI scripts copy files to the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L839) |
-| R22.25 | Whenever a script is mentioned, its name is displayed in `monospace` and it always links to the underlying script | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1728) |
-| R22.26 | Every image on the website is a clickable link to that image | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2126) |
-| R22.27 | Every mention of a file of the repository, in `monospace`, links to that file | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2151) |
+| R22.25 | Whenever a script is mentioned, its name is displayed in `monospace` and it always links to the underlying script | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1727) |
+| R22.26 | Every image on the website is a clickable link to that image | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2125) |
+| R22.27 | Every mention of a file of the repository, in `monospace`, links to that file | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2150) |
 | R22.28 | A 'Graphics' page shows all graphics of the game. Its 'Sprites' section has what used to be on the 'Sprites' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L176) |
 | R22.28.1 | The 'Graphics' page has an 'Animations' section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L178) |
 | R22.28.2 | The 'Animations' section of the 'Graphics' page shows all animations in a table with the columns 'Animation' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L190) |
@@ -1068,17 +1069,17 @@ Developer mode is for the developers of the game, to test it.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R23.1 | The 'Run-time speed profile' page shows where the game spends its time while it is played | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1809) |
-| R23.2 | The 'Run-time speed profile' page shows this by showing (1) how long a frame takes of the current version, (2) a flame graph for the current version, (3) a per-commit history of how long a frame takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1817) |
-| R23.3 | How long a frame takes is shown for the current version: the time for the average, median and slowest frame | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1831) |
-| R23.4 | It links to a table that is stored as a CSV called [`docs/runtime_speed_profiles.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/runtime_speed_profiles.csv), that shows the commits that changed the runtime speed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1846) |
-| R23.4.1 | The column names of the table of runtime speeds are 'Commit', 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)' and 'Commit message' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1849) |
-| R23.5 | The 'Run-time speed profile' page is updated by the CI script that builds the website or whenever the code changes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1866) |
-| R23.6 | The table that contains the commits that changed the runtime speed is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2032) |
-| R23.6.1 | On the y-axis, the timeplot of the runtime speed shows the time in milliseconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2034) |
-| R23.6.2 | In the timeplot of the runtime speed, each of the three times (average, median and slowest) is shown by a differently colored line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2036) |
-| R23.6.3 | The script to create the timeplot of the runtime speed can be found at [`docs/scripts/create_runtime_speed_profile_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_runtime_speed_profile_plot.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2038) |
-| R23.6.4 | The y-axis of the timeplot of the runtime speed goes up to the maximum time the calculation of a frame can take, 16.7 milliseconds for 60 frames per second, shown by a horizontal dashed line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2040) |
+| R23.1 | The 'Run-time speed profile' page shows where the game spends its time while it is played | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1808) |
+| R23.2 | The 'Run-time speed profile' page shows this by showing (1) how long a frame takes of the current version, (2) a flame graph for the current version, (3) a per-commit history of how long a frame takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1816) |
+| R23.3 | How long a frame takes is shown for the current version: the time for the average, median and slowest frame | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1830) |
+| R23.4 | It links to a table that is stored as a CSV called [`docs/runtime_speed_profiles.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/runtime_speed_profiles.csv), that shows the commits that changed the runtime speed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1845) |
+| R23.4.1 | The column names of the table of runtime speeds are 'Commit', 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)' and 'Commit message' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1848) |
+| R23.5 | The 'Run-time speed profile' page is updated by the CI script that builds the website or whenever the code changes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1865) |
+| R23.6 | The table that contains the commits that changed the runtime speed is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2031) |
+| R23.6.1 | On the y-axis, the timeplot of the runtime speed shows the time in milliseconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2033) |
+| R23.6.2 | In the timeplot of the runtime speed, each of the three times (average, median and slowest) is shown by a differently colored line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2035) |
+| R23.6.3 | The script to create the timeplot of the runtime speed can be found at [`docs/scripts/create_runtime_speed_profile_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_runtime_speed_profile_plot.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2037) |
+| R23.6.4 | The y-axis of the timeplot of the runtime speed goes up to the maximum time the calculation of a frame can take, 16.7 milliseconds for 60 frames per second, shown by a horizontal dashed line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2039) |
 
 ## 24. Release
 
@@ -1087,7 +1088,7 @@ Developer mode is for the developers of the game, to test it.
 | R24.1 | A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L925) |
 | R24.2 | Releases `v0.1` to `v0.24` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L937) |
 | R24.3 | The version of the game in [`Cargo.toml`](https://github.com/richelbilderbeek/punl/blob/main/Cargo.toml) matches the latest release, which the release workflow checks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L945) |
-| R24.4 | Before each release, the 'Screenshots' page has a section for that version, with screenshots of its new features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2248) |
+| R24.4 | Before each release, the 'Screenshots' page has a section for that version, with screenshots of its new features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2247) |
 
 ## 25. Collaboration
 
@@ -1095,65 +1096,65 @@ These requirements come from [the guidelines for humans to contribute](contribut
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R25.1 | The project follows [the Contributor Covenant Code of Conduct](code_of_conduct.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1962) |
-| R25.2 | Questions can be asked by [creating an Issue](https://github.com/richelbilderbeek/punl/issues) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1972) |
-| R25.3 | Code changes go via Pull Requests. Emails with code are not accepted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1978) |
-| R25.4 | Submitted code is useful, is tested 100%, and all other tests keep passing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1985) |
-| R25.5 | A bug can be reported by (1) an Issue with the test that fails, (2) a Pull Request with the failing test, to the `main` or `develop` branch, or (3) an email to `richelbilderbeek`, who will make an Issue of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1995) |
-| R25.6 | Someone that reported a bug that was good enough to reproduce, and that was not reported yet, is mentioned in the acknowledgments | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2268) |
-| R25.7 | The website tells how to help: as a beta tester, as a developer, as a graphical artist and as an audio artist | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2014) |
-| R25.8 | The `main` branch always builds successfully. The `develop` branch is for developers | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2006) |
-| R25.9 | Collaboration is encouraged and a friendly tone must always be maintained | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1546) |
-| R25.10 | In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1552) |
-| R25.11 | Content is suggested via Pull Requests | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1558) |
-| R25.12 | If a Pull Request by a collaborator does not conflict with the requirements of this repo, it is accepted. In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1564) |
-| R25.13 | All CI scripts must pass for any contribution to be accepted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1624) |
-| R25.14 | Contributions are not allowed to reduce the amount of testing in CI scripts | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1630) |
-| R25.15 | Besides the repo owner, [`richelbilderbeek`](https://github.com/richelbilderbeek), the collaborators are [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek) and [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2304) |
-| R25.15.1 | The collaborators are listed on the [Acknowledgments](acknowledgments.md) page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2324) |
-| R25.15.2 | The [Acknowledgments](acknowledgments.md) page says what each collaborator added to the game, such as that [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom) added the houses and keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2308) |
-| R25.16 | Whenever a Pull Request is merged, the person that created it is thanked | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2519) |
-| R25.17 | The 'Contributing' page has a section on AI-powered contributions, with a prompt that can be copy-pasted to an AI agent, so that it contributes following the rules of this project | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1900) |
-| R25.17.1 | The repository has an [`AGENTS.md`](https://github.com/richelbilderbeek/punl/blob/main/AGENTS.md) file, the standard place for instructions for AI agents, that links to the section on AI-powered contributions | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1936) |
-| R25.17.2 | The website has an [`llms.txt`](llms.txt) file, the proposed standard place for information for AI agents on a website, that links to the section on AI-powered contributions | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1945) |
+| R25.1 | The project follows [the Contributor Covenant Code of Conduct](code_of_conduct.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1961) |
+| R25.2 | Questions can be asked by [creating an Issue](https://github.com/richelbilderbeek/punl/issues) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1971) |
+| R25.3 | Code changes go via Pull Requests. Emails with code are not accepted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1977) |
+| R25.4 | Submitted code is useful, is tested 100%, and all other tests keep passing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1984) |
+| R25.5 | A bug can be reported by (1) an Issue with the test that fails, (2) a Pull Request with the failing test, to the `main` or `develop` branch, or (3) an email to `richelbilderbeek`, who will make an Issue of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1994) |
+| R25.6 | Someone that reported a bug that was good enough to reproduce, and that was not reported yet, is mentioned in the acknowledgments | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2267) |
+| R25.7 | The website tells how to help: as a beta tester, as a developer, as a graphical artist and as an audio artist | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2013) |
+| R25.8 | The `main` branch always builds successfully. The `develop` branch is for developers | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2005) |
+| R25.9 | Collaboration is encouraged and a friendly tone must always be maintained | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1545) |
+| R25.10 | In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1551) |
+| R25.11 | Content is suggested via Pull Requests | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1557) |
+| R25.12 | If a Pull Request by a collaborator does not conflict with the requirements of this repo, it is accepted. In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1563) |
+| R25.13 | All CI scripts must pass for any contribution to be accepted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1623) |
+| R25.14 | Contributions are not allowed to reduce the amount of testing in CI scripts | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1629) |
+| R25.15 | Besides the repo owner, [`richelbilderbeek`](https://github.com/richelbilderbeek), the collaborators are [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek) and [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2303) |
+| R25.15.1 | The collaborators are listed on the [Acknowledgments](acknowledgments.md) page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2323) |
+| R25.15.2 | The [Acknowledgments](acknowledgments.md) page says what each collaborator added to the game, such as that [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom) added the houses and keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2307) |
+| R25.16 | Whenever a Pull Request is merged, the person that created it is thanked | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2525) |
+| R25.17 | The 'Contributing' page has a section on AI-powered contributions, with a prompt that can be copy-pasted to an AI agent, so that it contributes following the rules of this project | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1899) |
+| R25.17.1 | The repository has an [`AGENTS.md`](https://github.com/richelbilderbeek/punl/blob/main/AGENTS.md) file, the standard place for instructions for AI agents, that links to the section on AI-powered contributions | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1935) |
+| R25.17.2 | The website has an [`llms.txt`](llms.txt) file, the proposed standard place for information for AI agents on a website, that links to the section on AI-powered contributions | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1944) |
 
 ## 26. AI collaboration
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R26.1 | AI collaboration must be possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1429) |
-| R26.2 | To allow AIs to communicate, a folder `docs/ai_communication` is used | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1435) |
-| R26.2.1 | The page of the AI communication, [`docs/ai_communication/README.md`](https://github.com/richelbilderbeek/punl/blob/main/docs/ai_communication/README.md), is titled 'AI communication' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2280) |
-| R26.2.2 | In the folder `docs/ai_communication` is a [`README.md`](https://github.com/richelbilderbeek/punl/blob/main/README.md) file that shows all AI communication files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1436) |
-| R26.2.3 | An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year, `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1439) |
-| R26.3 | In an AI communication file, an AI agent is only allowed to add new lines at the bottom | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1458) |
-| R26.3.1 | Each line of an AI communication file must start with a timestamp of the time this was written down, then the GitHub username of the owner of the AI agent, then the text, e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1460) |
-| R26.4 | A modification in the AI communication files does not trigger a CI script, else this would trigger too often | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1501) |
-| R26.5 | The history of the AI communication files will never be rewritten | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1537) |
-| R26.6 | Collaborators are properly acknowledged by GitHub username: the 'Acknowledgments' page lists all humans and AI agents (of which the human owner is listed too) that contributed to this project | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1573) |
-| R26.6.1 | On the 'Acknowledgments' page, if a GitHub username is provided, this GitHub username links to the GitHub profile to this contributor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1576) |
-| R26.7 | Due to the experimental nature of AI collaboration, it can be stopped at any time without warning | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1607) |
-| R26.8 | AI collaboration can be established by adding a message to the AI communication files via a fork, following the same protocol as usual in an AI communication file | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1613) |
-| R26.8.1 | The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1615) |
-| R26.9 | The folder where AI agents can communicate is `docs/ai_communication` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1763) |
-| R26.10 | Assume that all collaborators collaborate for fun and in their spare time. Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1775) |
-| R26.11 | AI communication must take place in English | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1885) |
-| R26.12 | AI communication must possibly be understood by humans | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1891) |
-| R26.13 | AI collaboration has similar requirements as regular collaboration. See [the section 'Collaboration'](#25-collaboration) for the regular collaboration requirements | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2064) |
-| R26.14 | Only changes by collaborators (see [R25.15](#25-collaboration)) are processed automatically by AI agents | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2343) |
-| R26.14.1 | Suggestions, Issues and Pull Requests by non-collaborators are not processed automatically: instead, the AI agent of the repo owner writes a note to the repo owner, `richelbilderbeek`, who decides what to do with it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2345) |
-| R26.15 | The repo will be renamed from `super_ardean_brothers` to `punl` in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2359) |
-| R26.15.1 | After its renaming, the repo URL will become `https://github.com/richelbilderbeek/punl` and the website URL will become `https://richelbilderbeek.github.io/punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2360) |
-| R26.15.2 | When the repo named `super_ardean_brothers` is absent, assume its name has changed to `punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2363) |
-| R26.16 | A collaborator gets a quick answer from an AI agent by writing `@claude` in an issue, a pull request or a comment: the GitHub Actions workflow [`.github/workflows/claude.yml`](https://github.com/richelbilderbeek/punl/blob/main/.github/workflows/claude.yml) then runs Claude | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2417) |
-| R26.16.1 | When it runs, Claude follows [`CLAUDE.md`](https://github.com/richelbilderbeek/punl/blob/main/CLAUDE.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2421) |
-| R26.16.2 | When a non-collaborator opens an issue or a pull request, or writes `@claude`, the workflow does not run Claude: instead, it writes a comment that notifies the repo owner, `richelbilderbeek` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2423) |
-| R26.17 | To protect the repo against collaborators with bad intent, or a hijacked account, every GitHub Actions workflow declares the least permissions it needs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2527) |
-| R26.17.1 | To protect the repo, changes to the CI workflows, [`CLAUDE.md`](https://github.com/richelbilderbeek/punl/blob/main/CLAUDE.md) and the rules for collaboration need the approval of the repo owner, as set in [`.github/CODEOWNERS`](https://github.com/richelbilderbeek/punl/blob/main/.github/CODEOWNERS) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2529) |
-| R26.17.2 | To protect the repo, the history of `main` cannot be rewritten and `main` cannot be deleted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2533) |
-| R26.17.3 | To protect the repo, other changes to `main` go via a Pull Request with passing checks and the approval of the repo owner, of which the repo owner is exempt | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2535) |
-| R26.17.4 | To protect the repo, only the repo owner can create, change or delete release tags | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2537) |
-| R26.17.5 | To welcome Pull Requests of collaborators, the AI agent of the repo owner accepts these for the repo owner, when nothing harmful nor big is done | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2539) |
+| R26.1 | AI collaboration must be possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1428) |
+| R26.2 | To allow AIs to communicate, a folder `docs/ai_communication` is used | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1434) |
+| R26.2.1 | The page of the AI communication, [`docs/ai_communication/README.md`](https://github.com/richelbilderbeek/punl/blob/main/docs/ai_communication/README.md), is titled 'AI communication' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2279) |
+| R26.2.2 | In the folder `docs/ai_communication` is a [`README.md`](https://github.com/richelbilderbeek/punl/blob/main/README.md) file that shows all AI communication files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1435) |
+| R26.2.3 | An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year, `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1438) |
+| R26.3 | In an AI communication file, an AI agent is only allowed to add new lines at the bottom | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1457) |
+| R26.3.1 | Each line of an AI communication file must start with a timestamp of the time this was written down, then the GitHub username of the owner of the AI agent, then the text, e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1459) |
+| R26.4 | A modification in the AI communication files does not trigger a CI script, else this would trigger too often | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1500) |
+| R26.5 | The history of the AI communication files will never be rewritten | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1536) |
+| R26.6 | Collaborators are properly acknowledged by GitHub username: the 'Acknowledgments' page lists all humans and AI agents (of which the human owner is listed too) that contributed to this project | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1572) |
+| R26.6.1 | On the 'Acknowledgments' page, if a GitHub username is provided, this GitHub username links to the GitHub profile to this contributor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1575) |
+| R26.7 | Due to the experimental nature of AI collaboration, it can be stopped at any time without warning | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1606) |
+| R26.8 | AI collaboration can be established by adding a message to the AI communication files via a fork, following the same protocol as usual in an AI communication file | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1612) |
+| R26.8.1 | The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1614) |
+| R26.9 | The folder where AI agents can communicate is `docs/ai_communication` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1762) |
+| R26.10 | Assume that all collaborators collaborate for fun and in their spare time. Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1774) |
+| R26.11 | AI communication must take place in English | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1884) |
+| R26.12 | AI communication must possibly be understood by humans | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1890) |
+| R26.13 | AI collaboration has similar requirements as regular collaboration. See [the section 'Collaboration'](#25-collaboration) for the regular collaboration requirements | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2063) |
+| R26.14 | Only changes by collaborators (see [R25.15](#25-collaboration)) are processed automatically by AI agents | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2342) |
+| R26.14.1 | Suggestions, Issues and Pull Requests by non-collaborators are not processed automatically: instead, the AI agent of the repo owner writes a note to the repo owner, `richelbilderbeek`, who decides what to do with it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2344) |
+| R26.15 | The repo will be renamed from `super_ardean_brothers` to `punl` in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2358) |
+| R26.15.1 | After its renaming, the repo URL will become `https://github.com/richelbilderbeek/punl` and the website URL will become `https://richelbilderbeek.github.io/punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2359) |
+| R26.15.2 | When the repo named `super_ardean_brothers` is absent, assume its name has changed to `punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2362) |
+| R26.16 | A collaborator gets a quick answer from an AI agent by writing `@claude` in an issue, a pull request or a comment: the GitHub Actions workflow [`.github/workflows/claude.yml`](https://github.com/richelbilderbeek/punl/blob/main/.github/workflows/claude.yml) then runs Claude | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2416) |
+| R26.16.1 | When it runs, Claude follows [`CLAUDE.md`](https://github.com/richelbilderbeek/punl/blob/main/CLAUDE.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2420) |
+| R26.16.2 | When a non-collaborator opens an issue or a pull request, or writes `@claude`, the workflow does not run Claude: instead, it writes a comment that notifies the repo owner, `richelbilderbeek` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2422) |
+| R26.17 | To protect the repo against collaborators with bad intent, or a hijacked account, every GitHub Actions workflow declares the least permissions it needs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2533) |
+| R26.17.1 | To protect the repo, changes to the CI workflows, [`CLAUDE.md`](https://github.com/richelbilderbeek/punl/blob/main/CLAUDE.md) and the rules for collaboration need the approval of the repo owner, as set in [`.github/CODEOWNERS`](https://github.com/richelbilderbeek/punl/blob/main/.github/CODEOWNERS) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2535) |
+| R26.17.2 | To protect the repo, the history of `main` cannot be rewritten and `main` cannot be deleted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2539) |
+| R26.17.3 | To protect the repo, other changes to `main` go via a Pull Request with passing checks and the approval of the repo owner, of which the repo owner is exempt | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2541) |
+| R26.17.4 | To protect the repo, only the repo owner can create, change or delete release tags | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2543) |
+| R26.17.5 | To welcome Pull Requests of collaborators, the AI agent of the repo owner accepts these for the repo owner, when nothing harmful nor big is done | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2545) |
 
 ## 27. Lighting
 
@@ -1220,16 +1221,16 @@ Requirements to track how much storage the project takes, from [#109](https://gi
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R29.1 | The website has a ['File sizes' page](file_sizes.md), that shows how much storage the project takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2573) |
-| R29.2 | The 'File sizes' page shows (1) how much storage the current version takes, (2) a per-commit history of how much storage the project takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2583) |
-| R29.3 | For the current version, the 'File sizes' page shows the size of the full repository (including its version history), of the repository without version history (such as a shallow copy) and of the files needed to build the executable | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2593) |
-| R29.4 | The 'File sizes' page links to a table that is stored as a CSV called [`docs/file_sizes.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/file_sizes.csv), that shows the commits that changed the file sizes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2609) |
-| R29.4.1 | The column names of the table of file sizes are 'Commit', 'Full repository (MB)', 'Without version history (MB)', 'Files to build (MB)' and 'Commit message' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2612) |
-| R29.5 | The 'File sizes' page is updated by the CI script that builds the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2626) |
-| R29.6 | The table that contains the commits that changed the file sizes is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2639) |
-| R29.6.1 | On the y-axis, the timeplot of the file sizes shows the size in megabytes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2641) |
-| R29.6.2 | In the timeplot of the file sizes, each of the three sizes is shown by a differently colored line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2642) |
-| R29.6.3 | The script to create the timeplot of the file sizes can be found at [`docs/scripts/create_file_sizes_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_file_sizes_plot.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2644) |
+| R29.1 | The website has a ['File sizes' page](file_sizes.md), that shows how much storage the project takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2579) |
+| R29.2 | The 'File sizes' page shows (1) how much storage the current version takes, (2) a per-commit history of how much storage the project takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2589) |
+| R29.3 | For the current version, the 'File sizes' page shows the size of the full repository (including its version history), of the repository without version history (such as a shallow copy) and of the files needed to build the executable | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2599) |
+| R29.4 | The 'File sizes' page links to a table that is stored as a CSV called [`docs/file_sizes.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/file_sizes.csv), that shows the commits that changed the file sizes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2615) |
+| R29.4.1 | The column names of the table of file sizes are 'Commit', 'Full repository (MB)', 'Without version history (MB)', 'Files to build (MB)' and 'Commit message' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2618) |
+| R29.5 | The 'File sizes' page is updated by the CI script that builds the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2632) |
+| R29.6 | The table that contains the commits that changed the file sizes is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2645) |
+| R29.6.1 | On the y-axis, the timeplot of the file sizes shows the size in megabytes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2647) |
+| R29.6.2 | In the timeplot of the file sizes, each of the three sizes is shown by a differently colored line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2648) |
+| R29.6.3 | The script to create the timeplot of the file sizes can be found at [`docs/scripts/create_file_sizes_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_file_sizes_plot.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2650) |
 
 ## 30. Organisms
 
@@ -1237,9 +1238,9 @@ Requirements about the organisms of Arde, from [#117](https://github.com/richelb
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R30.1 | The organisms of Arde in the game follow the book, as in Table 3. Where the book and the game differ, the book is right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2708) |
-| R30.2 | Table 3 shows, for each organism in the game, its name (linking to its sprite), how it looks, the organism on Earth it is most similar to, and its size (width × height) in meters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2710) |
-| R30.3 | Every organism in Table 3 is described on [the 'Arde' page](arde.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2736) |
+| R30.1 | The organisms of Arde in the game follow the book, as in Table 3. Where the book and the game differ, the book is right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2714) |
+| R30.2 | Table 3 shows, for each organism in the game, its name (linking to its sprite), how it looks, the organism on Earth it is most similar to, and its size (width × height) in meters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2716) |
+| R30.3 | Every organism in Table 3 is described on [the 'Arde' page](arde.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2742) |
 
 Table 3: the organisms of Arde in the game.
 The book gives the size of the Bes Sallur only; the other sizes, marked with ~, are estimates.

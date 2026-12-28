@@ -125,13 +125,13 @@ mod tests {
         assert_eq!(keys_shown(&mut app), vec![KeyCode::Enter]);
     }
 
-    /// Tests R13.21.1: the 'Game Won' screen shows the story of the game: the brothers travelled
+    /// Tests R13.21.1: the 'Game Won' screen shows the story of the game: Yendred travelled
     /// over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh
     #[test]
     fn game_won_screen_shows_the_story() {
         let text = game_won_text(crate::locale::Language::English).replace('\n', " ");
         assert!(text.contains(
-            "The brothers travelled over the land of Arde, eastwards, from Punizla to Vanizla, \
+            "Yendred travelled over the land of Arde, eastwards, from Punizla to Vanizla, \
              on the continent of Ajem Kollosh"
         ));
     }

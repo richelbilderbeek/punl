@@ -30,7 +30,7 @@ pub struct LevelStartSprite;
 /// The size of a dot of a level on the journey, in pixels
 pub const DOT_SIZE: f32 = 14.0;
 
-/// The thick line of the journey of the brothers, at the bottom of the 'Start level' screen
+/// The thick line of the journey of Yendred, at the bottom of the 'Start level' screen
 #[derive(Component)]
 pub struct JourneyLine;
 
@@ -126,7 +126,7 @@ fn world_name(images: &mut Assets<Image>, name: &str, left: f32, top: f32) -> im
 /// How many times wider than high the view of the world of Arde is
 pub const WORLD_ASPECT_RATIO: f32 = 4.0;
 
-/// The simplified view of the world of Arde, under the journey: the brothers travel
+/// The simplified view of the world of Arde, under the journey: Yendred travels
 /// from one side of the continent Ajem Kollosh to the other,
 /// from Punizla to Vanizla. The continent is surrounded by water
 pub fn world_of_arde(
@@ -173,7 +173,7 @@ fn journey_place(images: &mut Assets<Image>, name: &str, at_right: bool) -> impl
     )
 }
 
-/// The journey of the brothers, eastwards from Punizla to Vanizla, at the bottom of the screen:
+/// The journey of Yendred, eastwards from Punizla to Vanizla, at the bottom of the screen:
 /// a thick line with a dot for every level
 fn journey(images: &mut Assets<Image>, level_number: usize) -> impl Bundle + use<> {
     let dots: Vec<_> = (1..=crate::level::LEVEL_COUNT)
@@ -276,13 +276,12 @@ pub fn go_to_level_of(players: &Players, commands: &mut Commands) {
 #[derive(Resource, Debug, Default)]
 pub struct TutorialPlaying;
 
-/// Start a game for as many players as the menu says, at level 1,
-/// or the tutorial level, for one player
+/// Start a game for the player, at level 1, or the tutorial level
 fn start_new_game(mut commands: Commands, menu: Res<Menu>) {
-    let players = Players::new(menu.player_count());
+    let players = Players::new(1);
     go_to_level_of(&players, &mut commands);
     commands.insert_resource(players);
-    if menu.game_type() == crate::menu::MenuItem::Tutorial {
+    if menu.chosen_mode() == crate::menu::MenuItem::Tutorial {
         commands.insert_resource(LevelPath(PathBuf::from(crate::level::TUTORIAL_PATH)));
         commands.insert_resource(TutorialPlaying);
     } else {
@@ -429,7 +428,7 @@ mod tests {
     #[test]
     fn starting_a_game_shows_player_1_with_3_lives_at_level_1_without_music() {
         let mut app = test_app();
-        press(&mut app, KeyCode::Digit1);
+        press(&mut app, KeyCode::KeyB);
         press(&mut app, KeyCode::KeyS);
         app.update();
         assert_eq!(state(&app), AppState::LevelStart);
@@ -447,15 +446,6 @@ mod tests {
     #[test]
     fn the_start_level_screen_lasts_2_seconds() {
         assert_eq!(LEVEL_START_SECONDS, 2.0);
-    }
-
-    #[test]
-    fn starting_a_2_player_game_has_two_players() {
-        let mut app = test_app();
-        press(&mut app, KeyCode::Digit2);
-        press(&mut app, KeyCode::KeyS);
-        app.update();
-        assert_eq!(app.world().resource::<Players>().count, 2);
     }
 
     /// Tests R13.16.2: how many lives the player has left
@@ -551,13 +541,13 @@ mod tests {
         dots
     }
 
-    /// Tests R13.16.5: at the bottom, the journey of the brothers: a thick white line from left to
+    /// Tests R13.16.5: at the bottom, the journey of Yendred: a thick white line from left to
     /// right, with on it a bigger white dot for every level of the game (not the levels of the
     /// menus), equally spaced
     /// Tests R13.16.5.1: The dot of the level that is about to be played is red, bigger, and
     /// vibrates in color
     /// Tests R13.16.5.2: Under the left-most dot is the start of the journey, 'Punizla', under the
-    /// right-most dot its destination, 'Vanizla': the brothers travel eastwards
+    /// right-most dot its destination, 'Vanizla': Yendred travels eastwards
     #[test]
     fn the_journey_shows_a_dot_for_every_level_with_the_current_level_red_and_bigger() {
         for level in [1, 5, crate::level::LEVEL_COUNT] {

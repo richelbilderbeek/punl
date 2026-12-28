@@ -6,7 +6,7 @@ Because it shows the world from a true 2D character: 1D.
 
 ## What is the story?
 
-The brothers Yendred and Drabk travels over the land of Arde,
+Yendred travels over the land of Arde,
 eastwards, from Punizla to Vanizla,
 on the continent of Ajem Kollosh.
 

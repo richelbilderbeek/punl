@@ -716,7 +716,7 @@ mod tests {
     #[test]
     fn the_website_tells_the_story_and_the_inspiration() {
         let faq = read("docs/faq.md");
-        assert!(faq.contains("Yendred and Drabk"));
+        assert!(faq.contains("Yendred travels over the land of Arde"));
         assert!(faq.contains("The Planiverse") && faq.contains("Dewdney"));
     }
 
@@ -1207,7 +1207,6 @@ mod tests {
             "sprites/arde.svg",
             "images/planet_arde.svg",
             "sprites/player_1.svg",
-            "sprites/player_2.svg",
             "sprites/tiles/closed_door_house.svg",
         ] {
             assert!(page.contains(&format!("({image})")), "{image}");
@@ -2508,7 +2507,14 @@ mod tests {
             };
             for (mention, heading, anchor) in mentions {
                 if section != heading && text.to_lowercase().contains(mention) {
-                    assert!(text.contains(&format!("]({anchor})")), "{line}");
+                    // A link to the section, on this page or with the full address of the page
+                    assert!(
+                        text.contains(&format!("]({anchor})"))
+                            || text.contains(&format!(
+                                "](https://richelbilderbeek.github.io/punl/requirements/{anchor})"
+                            )),
+                        "{line}"
+                    );
                     links += 1;
                 }
             }
@@ -2777,5 +2783,29 @@ and encounter a gigantic Bes Sallur (pages 191-195)"
         let arde = read("docs/arde.md");
         assert!(arde.contains("Whenever the book and the game disagree, the book is true"));
         assert!(arde.contains("the game takes some liberty from the book"));
+    }
+
+    /// Tests R2.17: At [the 'Arde' page](arde.md), all nsana on Arde are named and described
+    #[test]
+    fn all_nsana_are_named_on_the_arde_page() {
+        let arde = read("docs/arde.md");
+        let table = arde.split("### The nsana in the book").nth(1).unwrap();
+        for name in [
+            "Yendred",
+            "Tssil",
+            "Drabk",
+            "Tba Kryd",
+            "Ladrd",
+            "Tba Shrin",
+            "Tba Hlyak",
+            "The Rdidn brothers",
+            "Na",
+            "Trab",
+            "Dar Jisbo",
+            "Fls Bwit",
+            "Ajemsana",
+        ] {
+            assert!(table.contains(&format!("| {name}")), "{name}");
+        }
     }
 }

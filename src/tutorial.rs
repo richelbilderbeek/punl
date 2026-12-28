@@ -44,7 +44,7 @@ pub enum Moment {
 /// in `assets/locales/<language>/tutorial.ftl`. In these texts, `{ $action }` is shown
 /// as the symbol of the action key, `{ $up }`, `{ $down }` and `{ $right }` as those of the
 /// up, down and right keys
-pub const TALKS: [(&str, Moment, Moment); 11] = [
+pub const TALKS: [(&str, Moment, Moment); 12] = [
     ("tutorial-what-is-that", Moment::At(0.5), Moment::At(0.9)),
     (
         "tutorial-hold-flashbang",
@@ -59,6 +59,7 @@ pub const TALKS: [(&str, Moment, Moment); 11] = [
     ("tutorial-crate", Moment::At(3.8), Moment::At(4.4)),
     ("tutorial-walker", Moment::At(4.5), Moment::At(5.4)),
     ("tutorial-quicksand", Moment::At(5.6), Moment::At(6.3)),
+    ("tutorial-escape", Moment::At(12.5), Moment::At(13.9)),
     (
         "tutorial-finish",
         Moment::At(14.0),
@@ -748,6 +749,18 @@ mod tests {
     fn the_main_character_tells_how_to_end_the_tutorial() {
         let text = Some("Touch the white finish blocks to end the tutorial".to_string());
         assert_eq!(texts_at(&[14.05]), vec![text]);
+    }
+
+    /// Tests R16.17: When the player has progressed to 12.5 AD, near the end of the tutorial
+    /// level, the main character says 'You can always press Escape to end the tutorial', until
+    /// the player reaches 13.9 AD
+    #[test]
+    fn the_main_character_tells_that_escape_ends_the_tutorial() {
+        let text = Some("You can always press Escape to end the tutorial".to_string());
+        assert_eq!(
+            texts_at(&[12.55, 13.85, 13.95]),
+            vec![text.clone(), text, None]
+        );
     }
 
     /// Helps to test R4.4: The game supports multiple languages: English, which is the default, and Swedish

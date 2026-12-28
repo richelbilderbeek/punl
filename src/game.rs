@@ -1555,14 +1555,11 @@ fn wait_after_level_cleared(
     mut next_state: ResMut<NextState<AppState>>,
     thick_skins: Query<(), (With<Player>, With<ThickSkin>)>,
     tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
-    mut menu: ResMut<crate::menu::Menu>,
 ) {
     if cleared.0.tick(time.delta()).just_finished() {
         commands.remove_resource::<LevelCleared>();
-        // After the tutorial, back to the menu, ready for a game for one player
+        // After the tutorial, back to the menu, where the game mode becomes 'Beginner'
         if tutorial.is_some() {
-            commands.remove_resource::<crate::level_start::TutorialPlaying>();
-            menu.choose_game_type(crate::menu::MenuItem::OnePlayer);
             next_state.set(AppState::Menu);
             return;
         }
@@ -3724,8 +3721,6 @@ mod tests {
     /// Tests R13.17.2: When the player dies, the player loses a life
     /// Tests R13.17.3: After the player has died, [the 'Start level' screen](#start-level-screen)
     /// is shown
-    /// Tests R13.17.4: With two players, after a player has died, the other player plays: if player
-    /// 1 just died, player 2 plays next
     #[test]
     fn dying_shows_the_regular_view_and_you_died_and_plays_the_death_song() {
         let mut app = play(&small_level());
@@ -4045,8 +4040,7 @@ mod tests {
         assert_eq!(regular_view_visibility(&mut app), Visibility::Inherited);
     }
 
-    /// Tests R13.20.2: After the song, the 'Start level' screen is shown for the next level.
-    /// With two players, it is shown for the other player, if that player has lives left
+    /// Tests R13.20.2: After the song, the 'Start level' screen is shown for the next level
     #[test]
     fn clearing_a_level_starts_the_next_level() {
         let mut app = play(&level_with_finish());

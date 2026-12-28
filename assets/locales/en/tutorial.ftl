@@ -10,4 +10,5 @@ tutorial-well-done = Well done! Understanding the Ardean View makes a beginner i
 tutorial-crate = A crate in the ground! Stand on it and press { $down } to open it
 tutorial-walker = A walker: harmless, without spikes. Jump on it to defeat it
 tutorial-quicksand = Quicksand! It is deadly: jump over it
+tutorial-escape = You can always press Escape to end the tutorial
 tutorial-finish = Touch the white finish blocks to end the tutorial

@@ -6,11 +6,11 @@
 //! cargo run --example screenshot -- menu docs/screenshots/menu.png
 //! ```
 //!
-//! The screen is one of `menu`, `menu_2_players`, `about`, `playing`, `walking`,
+//! The screen is one of `menu`, `menu_beginner`, `about`, `playing`, `walking`,
 //! `dying`, `items`, `menu_enter`, `level_2`, `level_start`, `options`,
 //! `level:<number>:<column>`, `ardean:<number>:<column>`, `flashbang:<number>:<column>`
 //! `tutorial` or `game_over`,
-//! where `menu_2_players` is the menu after pressing the right arrow,
+//! where `menu_beginner` is the menu after pressing the right arrow, with 'Beginner' chosen,
 //! `walking` is playing after walking to the right for a while,
 //! `dying` is what is shown just after the player died,
 //! `items` is a player with thick skin, next to a cross and an extra life, in the 2D view,
@@ -102,7 +102,7 @@ fn main() {
     let arguments: Vec<String> = std::env::args().collect();
     assert_eq!(arguments.len(), 3, "Usage: screenshot [screen] [file.png]");
     let state = match arguments[1].as_str() {
-        "menu" | "menu_2_players" | "menu_enter" | "level_start" => AppState::Menu,
+        "menu" | "menu_beginner" | "menu_enter" | "level_start" => AppState::Menu,
         "game_over" => AppState::GameOver,
         "game_won" => AppState::GameWon,
         "options" => AppState::Options,
@@ -237,7 +237,7 @@ fn take_screenshot(
     {
         player.position.x = 92.0 * 16.0;
     }
-    if name == "menu_2_players" && *frame == 30 {
+    if name == "menu_beginner" && *frame == 30 {
         keys.press(KeyCode::ArrowRight);
     }
     if name == "items"
