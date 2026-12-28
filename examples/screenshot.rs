@@ -14,7 +14,7 @@
 //! `walking` is playing after walking to the right for a while,
 //! `dying` is what is shown just after the player died,
 //! `items` is a player with thick skin, next to a cross and an extra life, in the 2D view,
-//! `menu_enter` is the first menu after pressing F1,
+//! `menu_enter` is the first menu, in the 2D view,
 //! `level_2` is level 2 near a `plant_enemy`, with its plant out, in the 2D view,
 //! `level_start` is the 'Start level' screen after starting a game,
 //! `options` is the 'Options' screen,
@@ -115,9 +115,12 @@ fn main() {
         | "flashbang_fading" | "tutorial" => AppState::Playing,
         other => panic!("Unknown screen '{other}'"),
     };
-    // In developer mode only when the F keys are needed, to show the 2D view
-    let developer_mode = matches!(arguments[1].as_str(), "menu_enter" | "items" | "level_2")
-        || arguments[1].starts_with("level:")
+    // Never in developer mode, so that the screenshots show the game as a player sees it.
+    // The 2D view is shown from the start where needed
+    let two_d_view = matches!(
+        arguments[1].as_str(),
+        "menu_enter" | "items" | "level_2" | "opening_2d"
+    ) || arguments[1].starts_with("level:")
         || arguments[1].starts_with("houses:");
     let mut app = App::new();
     app.add_plugins(
@@ -133,7 +136,8 @@ fn main() {
             }),
     )
     .add_plugins(punl::GamePlugin)
-    .insert_resource(punl::developer::DeveloperMode(developer_mode))
+    .insert_resource(punl::developer::DeveloperMode(false))
+    .insert_resource(punl::developer::TwoDView(two_d_view))
     .insert_resource(Target {
         state,
         path: arguments[2].clone(),
@@ -146,9 +150,6 @@ fn main() {
     if std::env::var("SCREENSHOT_LANGUAGE").as_deref() == Ok("sv") {
         app.insert_resource(punl::locale::Language::Swedish);
     }
-    if arguments[1] == "opening_2d" {
-        app.insert_resource(punl::developer::TwoDView(true));
-    }
     if arguments[1] == "tutorial" {
         app.insert_resource(punl::level_start::TutorialPlaying)
             .insert_resource(punl::game::LevelPath(punl::level::TUTORIAL_PATH.into()));
@@ -160,15 +161,8 @@ fn main() {
     app.run();
 }
 
-/// Press the keys of a screen: F1 for the 2D view, Enter to start a game
+/// Press the keys of a screen: Enter to start a game
 fn press_keys(name: &str, frame: u32, keys: &mut ButtonInput<KeyCode>) {
-    if name == "menu_enter" || name == "level_2" {
-        if frame == 30 && name == "menu_enter" || frame == 60 && name != "menu_enter" {
-            keys.press(KeyCode::F1);
-        } else {
-            keys.release(KeyCode::F1);
-        }
-    }
     if name == "level_start" && frame == 30 {
         keys.press(KeyCode::Enter);
     }
@@ -213,12 +207,6 @@ fn take_screenshot(
             players.keys[0].insert(0);
             commands.insert_resource(players);
         }
-        // The 2D view, in developer mode
-        if (name.starts_with("level:") || name.starts_with("houses:")) && *frame == 60 {
-            keys.press(KeyCode::F1);
-        } else if *frame == 61 {
-            keys.release(KeyCode::F1);
-        }
         // A flashbang, fully shown
         if name.starts_with("flashbang:") && *frame == 240 {
             commands.insert_resource(punl::flashbang::FlashbangTime(
@@ -250,8 +238,7 @@ fn take_screenshot(
                 spawn_cross(&mut commands, &assets, position + Vec2::new(-22.0, 0.0));
             }
             95 => spawn_extra_life(&mut commands, &assets, position + Vec2::new(22.0, 0.0)),
-            60 => keys.press(KeyCode::F1),
-            _ => keys.release(KeyCode::F1),
+            _ => {}
         }
     }
     if name == "walking" && (20..90).contains(&*frame) {

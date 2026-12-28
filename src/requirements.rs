@@ -2867,6 +2867,45 @@ mod tests {
         }
     }
 
+    /// Tests R20.13: Screenshots are taken without using developer mode. Only older screenshots
+    /// in the 'screenshots' folder are kept for historical reasons, from
+    /// [#156](https://github.com/richelbilderbeek/punl/issues/156)
+    #[test]
+    fn screenshots_are_taken_without_developer_mode() {
+        let screenshot = read("examples/screenshot.rs");
+        assert!(screenshot.contains("DeveloperMode(false)"));
+        assert!(!screenshot.contains("DeveloperMode(true)"));
+        assert!(!screenshot.contains("DeveloperMode(developer_mode)"));
+        // The function keys of developer mode are not used
+        assert!(!screenshot.contains("KeyCode::F1"));
+    }
+
+    /// Tests R24.5: The Windows version runs without installing anything, hence without admin
+    /// rights: the C runtime is linked into the game, from
+    /// [#157](https://github.com/richelbilderbeek/punl/issues/157)
+    #[test]
+    fn the_windows_version_needs_no_c_runtime_to_be_installed() {
+        let config = read(".cargo/config.toml");
+        let windows = config
+            .split("[target.x86_64-pc-windows-msvc]")
+            .nth(1)
+            .unwrap();
+        assert!(windows.contains("\"-C\", \"target-feature=+crt-static\""));
+    }
+
+    /// Tests R24.6: The Linux version runs on Ubuntu 22.04 and newer, as it is built on Ubuntu
+    /// 22.04, which has glibc 2.35, from [#158](https://github.com/richelbilderbeek/punl/issues/158)
+    #[test]
+    fn the_linux_version_is_built_on_ubuntu_22_04() {
+        let release = read(".github/workflows/release.yml");
+        assert!(release.contains("- os: ubuntu-22.04\n            platform: linux"));
+        assert!(!release.contains("ubuntu-latest\n            platform: linux"));
+        // Each push checks that the game needs glibc 2.35 at most
+        let build = read(".github/workflows/build.yml");
+        assert!(build.contains("runs-on: ubuntu-22.04"));
+        assert!(build.contains("GLIBC_2.35"));
+    }
+
     /// Tests R31.1: The 'Arde' page does not tell in which level things are encountered.
     /// This information is in Table 4 instead
     #[test]

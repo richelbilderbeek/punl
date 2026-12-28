@@ -16,7 +16,9 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-latest
+          # The oldest Ubuntu, so that the game needs an old glibc and runs on many Linux
+          # distributions. See R24.6
+          - os: ubuntu-22.04
             platform: linux
             executable: punl
           - os: windows-latest
@@ -42,6 +44,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          # Not a cache of another runner, which may need a newer glibc
+          key: ${{ matrix.os }}
       - name: Build
         run: cargo build --release
       - name: Package the game with its assets

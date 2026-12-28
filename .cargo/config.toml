@@ -1,0 +1,4 @@
+# The Windows version links the C runtime statically, so that it runs without installing
+# the Microsoft Visual C++ runtime, which needs admin rights. See R24.5
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

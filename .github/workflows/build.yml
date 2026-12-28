@@ -24,14 +24,22 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # The same Ubuntu as the Linux version of a release is built on. See R24.6
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7
       - name: Install the libraries Bevy needs
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          key: ubuntu-22.04
       - name: Build
         run: cargo build
+      - name: Check that the game needs glibc 2.35 at most, the glibc of Ubuntu 22.04
+        run: |
+          newest=$(objdump -T target/debug/punl | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1)
+          echo "The game needs ${newest}"
+          [ "$(printf '%s\nGLIBC_2.35\n' "${newest}" | sort -V | tail -1)" = "GLIBC_2.35" ]
       - name: Test
         run: cargo test
