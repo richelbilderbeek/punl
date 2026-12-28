@@ -2831,6 +2831,31 @@ mod tests {
         }
     }
 
+    /// Tests R2.22: Punl is a fangame that will always be free of charge
+    #[test]
+    fn punl_is_a_free_fangame() {
+        for path in ["README.md", "docs/index.md"] {
+            assert!(
+                read(path).contains("Punl is a fangame, which will always be free of charge"),
+                "{path}"
+            );
+        }
+    }
+
+    /// Tests R2.23: Punl is still in development
+    #[test]
+    fn punl_is_still_in_development() {
+        for path in ["README.md", "docs/index.md"] {
+            assert!(
+                read(path).contains("Punl is still in development"),
+                "{path}"
+            );
+        }
+        // Its version is not yet 1.0
+        let cargo = read("Cargo.toml");
+        assert!(cargo.contains("version = \"0."));
+    }
+
     /// Tests R31.1: The 'Arde' page does not tell in which level things are encountered.
     /// This information is in Table 4 instead
     #[test]

@@ -9,3 +9,6 @@ that shows the 1D world view of a 2D character.
 
 The game is inspired by the book [The Planiverse](https://en.wikipedia.org/wiki/The_Planiverse)
 by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).
+
+Punl is a fangame, which will always be free of charge.
+Punl is still in development.

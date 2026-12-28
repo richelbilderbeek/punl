@@ -10,6 +10,9 @@ A platformer inspired by the book 'The Planiverse' by A. K. Dewdney,
 made with [Rust](https://www.rust-lang.org/)
 and the [Bevy](https://bevy.org/) game engine.
 
+Punl is a fangame, which will always be free of charge.
+Punl is still in development.
+
 Read more on [the website](https://richelbilderbeek.github.io/punl/).
 
 ## Quick start

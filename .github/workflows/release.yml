@@ -52,10 +52,18 @@ jobs:
           cp "target/release/${{ matrix.executable }}" "$name/"
           cp -r assets LICENSE README.md "$name/"
           tar -czf "$name.tar.gz" "$name"
+          # Also as a .zip, which works best for itch.io. Windows has no zip, but 7-Zip
+          if [ "${{ matrix.platform }}" = "windows" ]; then
+            7z a "$name.zip" "$name"
+          else
+            zip -r "$name.zip" "$name"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.platform }}
-          path: "*.tar.gz"
+          path: |
+            *.tar.gz
+            *.zip
 
   release:
     needs: build
@@ -67,5 +75,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           name: ${{ github.ref_name }}
-          files: "*.tar.gz"
+          files: |
+            *.tar.gz
+            *.zip
           generate_release_notes: true
