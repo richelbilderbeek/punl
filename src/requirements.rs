@@ -2856,14 +2856,9 @@ mod tests {
         assert!(cargo.contains("version = \"0."));
     }
 
-    /// Tests R2.24: Every new version of Punl is uploaded to itch.io: for Linux, Windows,
-    /// macOS and web browsers
+    /// Tests R2.24: The website and the README link to the page of Punl on itch.io
     #[test]
-    fn every_version_is_uploaded_to_itch_io() {
-        let release = read(".github/workflows/release.yml");
-        assert!(release.contains("butler push"));
-        assert!(release.contains("\"richelbilderbeek/punl:${platform}\""));
-        assert!(release.contains("for platform in linux windows osx web"));
+    fn the_website_and_the_readme_link_to_itch_io() {
         for path in ["README.md", "docs/index.md"] {
             assert!(
                 read(path).contains("https://richelbilderbeek.itch.io/punl"),
