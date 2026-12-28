@@ -22,7 +22,7 @@
 //! ![The lighting of the shrine](https://richelbilderbeek.github.io/punl/images/lighting/shrine_lighting.svg)
 
 use crate::app_state::AppState;
-use crate::ardean_view::{SIGHT_DISTANCE, SUN_COLOR, box_hit, tile_hit};
+use crate::ardean_view::{SIGHT_DISTANCE, box_hit, tile_hit};
 use crate::game::{CurrentLevel, LevelNumber, Player, ShowsInsides};
 use crate::level::{Level, TILE_SIZE, Tile};
 use crate::physics::Body;
@@ -125,10 +125,10 @@ pub fn shadow_color() -> Color {
     Color::srgba(0.0, 0.0, 0.0, 1.0 - linear_brightness)
 }
 
-/// The color of the sunlight in the 2D view: a faint light, of the color of the sun
+/// The color of the sunlight in the 2D view: a faint white light
 #[must_use]
 pub fn sunlight_color() -> Color {
-    SUN_COLOR.with_alpha(SUNLIGHT_ALPHA)
+    Color::WHITE.with_alpha(SUNLIGHT_ALPHA)
 }
 
 /// The height of a row of the shadows in the 2D view: so thin that the edges of the shadows
@@ -447,7 +447,7 @@ pub fn rows_mesh(rows: &[ShadowRow]) -> Mesh {
     .with_inserted_indices(Indices::U32(indices))
 }
 
-/// The sunlight in the 2D view: a faint light behind everything, of the color of the sun.
+/// The sunlight in the 2D view: a faint white light behind everything.
 /// Where there is a shadow, it is darker
 #[derive(Component)]
 pub struct Sunlight;
@@ -597,6 +597,14 @@ mod tests {
             .collect();
         assert_ne!(shadow.len(), 0);
         assert!(shadow.iter().all(|&column| column < 20), "{shadow:?}");
+    }
+
+    /// Tests R27.15: In the 2D view, the light is white where the sun shines, not yellow or brown
+    #[test]
+    fn sunlight_is_white() {
+        let light = sunlight_color().to_srgba();
+        assert_eq!((light.red, light.green, light.blue), (1.0, 1.0, 1.0));
+        assert!(light.alpha > 0.0);
     }
 
     /// Tests R27.4: There is a minimum brightness, as if light is scattered by the sky, so that
