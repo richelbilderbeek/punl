@@ -257,45 +257,6 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | R10.7.2.1 | The brick blocks are the remnants of a dam that the citizens of each side tried to build, which has been knocked over: there are many bricks that the player walks over where the slope goes over into the flat part | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1317), [2](screenshots/2026-12-23_release_0_22/dam.png) |
 | R10.8 | There are no blocks that float in the air | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1069) |
 
-### Houses
-
-[![closed_door_stairs](sprites/tiles/closed_door_stairs.svg){ width="48" }](sprites/tiles/closed_door_stairs.svg) [![closed_door](sprites/tiles/closed_door.svg){ width="48" }](sprites/tiles/closed_door.svg)
-
-| ID | Requirement | Status | Proof |
-|----|-------------|--------|-------|
-| R10.9 | A closed door marks a house, under the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1635), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.9.1 | the first and the last level are in cities, and have at least 10 closed doors. The second and the one-but-last level have 5 closed doors | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1695) |
-| R10.9.2 | the left half of a closed door, `closed_door_stairs`, is a swing stairs: it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door, rotated 45 degrees clockwise, so that the staircase is horizontal | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1585), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.9.2.1 | the right half of a closed door, `closed_door`, is the door, between the swing stairs and the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1588), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.9.3 | A closed door lies in the ground and is two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`), both white, with a regular ground block at its left and at its right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1636), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.9.4 | A closed door has no line at its top, so that it does not look as if there is ground on top of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1639), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.9.5 | The player can walk over a closed door | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1641), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R10.10 | Levels 1, 4 and 7 each have one key of a house, in a crate in the ground. Other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L669) |
-| R10.10.1 | In level 1, the crate with the key lies beyond at least three closed doors, so that the player has noticed these entries before finding the first key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L684) |
-| R10.11 | A player that opens a key crate gets its key, and keeps it when dying. Each level gives a player only one key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L698) |
-| R10.12 | With a key, [the 2D view](#7-the-2d-view) shows the houses below the closed doors. Without a key, it does not | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L724) |
-| R10.13 | A house has at least two floors, each 3 blocks high: small and family houses have 2, city houses 3. Houses are 4, 7 or 11 blocks wide, and never overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L751) |
-| R10.14 | With 3 keys, a player enters a house by standing on its door and pressing Down. The game then shows [the 2D view](#7-the-2d-view) and waits. After 6 seconds inside, the player walks back up to its door. With fewer keys, the player cannot enter | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L779) |
-| R10.15 | The first house that a player enters in a level gives an extra life. Other houses, and a house entered before, tell a story about Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L814) |
-| R10.16 | A house never overlaps with anything else below ground, such as quicksand, water, a pit or a plant: around its room is only ground. A house that would, is smaller or deeper, with a longer staircase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L835) |
-| R10.17 | When a player finds a key, the sound of a key turning in a lock is played. A crate that gives no new key makes no such sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L905) |
-| R10.18 | A city house, 11 blocks wide, is only below ground where there is a city: in the city levels, levels 1, 4, 8 and 9. Elsewhere, houses are small or family houses | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L887) |
-| R10.19 | A player that enters a house walks down its stairs to its lowest floor, and is inside the house, which is big enough for it. The extra life or the story only appear once the player is inside | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L947) |
-| R10.20 | A house has one straight flight of stairs, from its door down to the left, with 2 blocks of headroom, into the top floor of the house, which lies to the left of its door | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L982) |
-| R10.21 | Both halves of a door are open while a player is on its way into its house, in it, or on its way out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1016) |
-| R10.22 | In [the 2D view](#7-the-2d-view), the sun does not shine below the level, where a deep house can be | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L1212) |
-| R10.23 | The floors of a house are joined by swing stairs, that a player walks down, floor by floor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1041) |
-| R10.24 | The stairs inside a house swing: they are down while a player walks into or out of the house, else they are swung up against the ceiling | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1071) |
-| R10.25 | In a house, furniture is folded into the floor and other things hang on the side walls, so that nothing on a floor blocks the way | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1099) |
-| R10.26 | Temporary rivers flow in levels 4 and 6, on the slopes of Dahl Radam: the first after a short while, then again and again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L321) |
-| R10.27 | A river flows downhill: west in level 4, east in level 6 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L341) |
-| R10.28 | A river is shallow: it flows over the ground, less than half as deep as a player is high, so that a player can stand in it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L354) |
-| R10.29 | A river pushes a player that stands in it a little bit downstream. A jumping player is not pushed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L369) |
-| R10.30 | A river never pushes a player into quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L408) |
-| R10.31 | [The 2D view](#7-the-2d-view) and [the Ardean View](#6-ardean-view) show the water of a river | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L421) |
-| R10.32 | When a river comes, the character says so, and the rush of water is heard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L440) |
-
-
 ## 11. Power-ups
 
 | ID | Requirement | Status | Proof |
@@ -1240,6 +1201,7 @@ The pictures are made by the script [`scripts/create_lighting_images.py`](https:
 | R27.15 | A character with the sun high in the east is lit on its top and its east side, and is dark on its west side, from [#150](https://github.com/richelbilderbeek/punl/issues/150) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L1018) |
 | R27.16 | In [the 2D view](#7-the-2d-view), the light is white where the sun shines, not yellow or brown | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L769) |
 | R27.17 | In [the 2D view](#7-the-2d-view), a character, such as the player or an nsana, casts its shadow by its outline, not by the box around it: next to its head, where the box is empty, no shadow is cast, so its shadow on the ground is shorter, from [#150](https://github.com/richelbilderbeek/punl/issues/150) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L1041), [2](screenshots/2026-12-28_lighting_150/journey.png) |
+| R27.18 | In [the 2D view](#7-the-2d-view), the sun does not shine below the level, where a deep house can be | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/light.rs#L1212) |
 
 ## 28. Colour-blind support
 
@@ -1304,3 +1266,49 @@ The book gives the size of the Bes Sallur only; the other sizes, marked with ~, 
 | [Zar Hyet](sprites/zar_hyet.svg) | Very small, thread-like creatures in water | Roundworm | ~0.005 × 0.0005 |
 | [Hadmsh Hab](sprites/hadmsh_hab.svg) | Algae-like organisms floating near the surface of the water | Kelp | ~0.05 × 0.01 |
 | [Bar Prala](sprites/bar_prala.svg) | A mushroom-shaped plant at the bottom of the water | Mushroom | ~0.03 × 0.04 |
+
+## 31. Houses
+
+A closed door marks a house, under the ground.
+
+[![closed_door_stairs](sprites/tiles/closed_door_stairs.svg){ width="48" }](sprites/tiles/closed_door_stairs.svg) [![closed_door](sprites/tiles/closed_door.svg){ width="48" }](sprites/tiles/closed_door.svg)
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R31.1 | A closed door marks a house, under the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1635), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R31.1.1 | the first and the last level are in cities, and have at least 10 closed doors. The second and the one-but-last level have 5 closed doors | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1695) |
+| R31.1.2 | the left half of a closed door, `closed_door_stairs`, is a swing stairs: it looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door, rotated 45 degrees clockwise, so that the staircase is horizontal | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1585), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R31.1.2.1 | the right half of a closed door, `closed_door`, is the door, between the swing stairs and the ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1588), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R31.1.3 | A closed door lies in the ground and is two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`), both white, with a regular ground block at its left and at its right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1636), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R31.1.4 | A closed door has no line at its top, so that it does not look as if there is ground on top of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1639), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R31.1.5 | The player can walk over a closed door | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1641), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
+| R31.2 | Levels 1, 4 and 7 each have one key of a house, in a crate in the ground. Other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L669) |
+| R31.2.1 | In level 1, the crate with the key lies beyond at least three closed doors, so that the player has noticed these entries before finding the first key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L684) |
+| R31.3 | A player that opens a key crate gets its key, and keeps it when dying. Each level gives a player only one key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L698) |
+| R31.4 | With a key, [the 2D view](#7-the-2d-view) shows the houses below the closed doors. Without a key, it does not | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L724) |
+| R31.5 | A house has at least two floors, each 3 blocks high: small and family houses have 2, city houses 3. Houses are 4, 7 or 11 blocks wide, and never overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L751) |
+| R31.6 | With 3 keys, a player enters a house by standing on its door and pressing Down. The game then shows [the 2D view](#7-the-2d-view) and waits. After 6 seconds inside, the player walks back up to its door. With fewer keys, the player cannot enter | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L779) |
+| R31.7 | The first house that a player enters in a level gives an extra life. Other houses, and a house entered before, tell a story about Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L814) |
+| R31.8 | A house never overlaps with anything else below ground, such as quicksand, water, a pit or a plant: around its room is only ground. A house that would, is smaller or deeper, with a longer staircase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L835) |
+| R31.9 | When a player finds a key, the sound of a key turning in a lock is played. A crate that gives no new key makes no such sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L905) |
+| R31.10 | A city house, 11 blocks wide, is only below ground where there is a city: in the city levels, levels 1, 4, 8 and 9. Elsewhere, houses are small or family houses | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L887) |
+| R31.11 | A player that enters a house walks down its stairs to its lowest floor, and is inside the house, which is big enough for it. The extra life or the story only appear once the player is inside | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L947) |
+| R31.12 | A house has one straight flight of stairs, from its door down to the left, with 2 blocks of headroom, into the top floor of the house, which lies to the left of its door | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L982) |
+| R31.13 | Both halves of a door are open while a player is on its way into its house, in it, or on its way out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1016) |
+| R31.14 | The floors of a house are joined by swing stairs, that a player walks down, floor by floor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1041) |
+| R31.15 | The stairs inside a house swing: they are down while a player walks into or out of the house, else they are swung up against the ceiling | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1071) |
+| R31.16 | In a house, furniture is folded into the floor and other things hang on the side walls, so that nothing on a floor blocks the way | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1099) |
+
+## 32. Rivers
+
+Temporary rivers flow on the slopes of Dahl Radam.
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R32.1 | Temporary rivers flow in levels 4 and 6, on the slopes of Dahl Radam: the first after a short while, then again and again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L321) |
+| R32.2 | A river flows downhill: west in level 4, east in level 6 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L341) |
+| R32.3 | A river is shallow: it flows over the ground, less than half as deep as a player is high, so that a player can stand in it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L354) |
+| R32.4 | A river pushes a player that stands in it a little bit downstream. A jumping player is not pushed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L369) |
+| R32.5 | A river never pushes a player into quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L408) |
+| R32.6 | [The 2D view](#7-the-2d-view) and [the Ardean View](#6-ardean-view) show the water of a river | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L421) |
+| R32.7 | When a river comes, the character says so, and the rush of water is heard | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/river.rs#L440) |

@@ -666,7 +666,7 @@ mod tests {
         assert!(!inside(app));
     }
 
-    /// Tests R10.10: Levels 1, 4 and 7 each have one key of a house, in a crate in the ground.
+    /// Tests R31.2: Levels 1, 4 and 7 each have one key of a house, in a crate in the ground.
     /// Other levels have none
     #[test]
     fn levels_1_4_and_7_have_a_key() {
@@ -681,7 +681,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.10.1: In level 1, the crate with the key lies beyond at least three closed
+    /// Tests R31.2.1: In level 1, the crate with the key lies beyond at least three closed
     /// doors, so that the player has noticed these entries before finding the first key
     #[test]
     fn the_first_key_comes_after_three_doors() {
@@ -695,7 +695,7 @@ mod tests {
         assert!(passed >= 3, "{passed} doors before the key");
     }
 
-    /// Tests R10.11: A player that opens a key crate gets its key, and keeps it when dying.
+    /// Tests R31.3: A player that opens a key crate gets its key, and keeps it when dying.
     /// Each level gives a player only one key
     #[test]
     fn a_key_is_found_once_per_level_and_kept() {
@@ -721,7 +721,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.12: With a key, the 2D view shows the houses below the closed doors.
+    /// Tests R31.4: With a key, the 2D view shows the houses below the closed doors.
     /// Without a key, it does not
     #[test]
     fn houses_are_only_shown_with_a_key() {
@@ -748,7 +748,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.13: A house has at least two floors, each 3 blocks high: small and family houses
+    /// Tests R31.5: A house has at least two floors, each 3 blocks high: small and family houses
     /// have 2, city houses 3. Houses are 4, 7 or 11 blocks wide, and never overlap
     #[test]
     fn houses_come_in_three_sizes_that_do_not_overlap() {
@@ -776,7 +776,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.14: With 3 keys, a player enters a house by standing on its door
+    /// Tests R31.6: With 3 keys, a player enters a house by standing on its door
     /// and pressing Down. The game then shows the 2D view and waits. After 6 seconds,
     /// the player is out again. With fewer keys, the player cannot enter
     #[test]
@@ -811,7 +811,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.15: The first house that a player enters in a level gives an extra life.
+    /// Tests R31.7: The first house that a player enters in a level gives an extra life.
     /// Other houses, and a house entered before, tell a story about Arde
     #[test]
     fn a_house_gives_an_extra_life_or_a_story() {
@@ -832,7 +832,7 @@ mod tests {
         assert!(said.iter().any(|text| stories.contains(text)), "{said:?}");
     }
 
-    /// Tests R10.16: A house never overlaps with anything else below ground,
+    /// Tests R31.8: A house never overlaps with anything else below ground,
     /// such as quicksand, water, a pit or a plant: around its room is only ground.
     /// A house that would, is smaller or deeper, with a longer staircase
     #[test]
@@ -884,7 +884,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.18: A city house, 11 blocks wide, is only below ground where there is a city:
+    /// Tests R31.10: A city house, 11 blocks wide, is only below ground where there is a city:
     /// in the city levels, levels 1, 4, 8 and 9. Elsewhere, houses are small or family houses
     #[test]
     fn city_houses_are_only_in_cities() {
@@ -902,7 +902,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.17: When a player finds a key, the sound of a key turning in a lock is played.
+    /// Tests R31.9: When a player finds a key, the sound of a key turning in a lock is played.
     /// A crate that gives no new key makes no such sound
     #[test]
     fn finding_a_key_sounds_like_a_key_turning_in_a_lock() {
@@ -944,7 +944,7 @@ mod tests {
         count::<crate::tutorial::TextBalloon>(app)
     }
 
-    /// Tests R10.19: A player that enters a house walks down its stairs to its lowest floor,
+    /// Tests R31.11: A player that enters a house walks down its stairs to its lowest floor,
     /// and is inside the house, which is big enough for it. The extra life or the story only
     /// appear once the player is inside
     #[test]
@@ -979,7 +979,7 @@ mod tests {
         assert!(player_position(&mut app).distance(start) < 1.0);
     }
 
-    /// Tests R10.20: A house has one straight flight of stairs, from its door down to the left,
+    /// Tests R31.12: A house has one straight flight of stairs, from its door down to the left,
     /// with 2 blocks of headroom, into the top floor of the house, which lies to the left of
     /// its door
     #[test]
@@ -1013,7 +1013,7 @@ mod tests {
         assert!(room + 2.0 * TILE_SIZE <= door.x - TILE_SIZE / 2.0);
     }
 
-    /// Tests R10.21: Both halves of a door are open while a player is on its way into its house,
+    /// Tests R31.13: Both halves of a door are open while a player is on its way into its house,
     /// in it, or on its way out
     #[test]
     fn a_door_is_open_while_the_player_is_in_its_house() {
@@ -1038,7 +1038,7 @@ mod tests {
         assert!(!door(&mut app).contains(&Visibility::Hidden));
     }
 
-    /// Tests R10.23: The floors of a house are joined by swing stairs, that a player walks down,
+    /// Tests R31.14: The floors of a house are joined by swing stairs, that a player walks down,
     /// floor by floor
     #[test]
     fn a_player_walks_down_the_swing_stairs_floor_by_floor() {
@@ -1068,7 +1068,7 @@ mod tests {
         assert_eq!(path[4], top + Vec2::new(48.0, -48.0) + feet);
     }
 
-    /// Tests R10.24: The stairs inside a house swing: they are down while a player walks into
+    /// Tests R31.15: The stairs inside a house swing: they are down while a player walks into
     /// or out of the house, else they are swung up against the ceiling
     #[test]
     fn swing_stairs_are_only_down_while_in_use() {
@@ -1096,7 +1096,7 @@ mod tests {
         assert_eq!(shown(&mut app), [false, true]);
     }
 
-    /// Tests R10.25: In a house, furniture is folded into the floor and other things hang on
+    /// Tests R31.16: In a house, furniture is folded into the floor and other things hang on
     /// the side walls, so that nothing on a floor blocks the way
     #[test]
     fn nothing_on_a_floor_of_a_house_blocks_the_way() {

@@ -1582,10 +1582,10 @@ mod tests {
             .collect()
     }
 
-    /// Tests R10.9.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs: it
+    /// Tests R31.1.2: the left half of a closed door, `closed_door_stairs`, is a swing stairs: it
     /// looks like a stairs of at least 3 steps, swung flat: as a stairs going up to the door,
     /// rotated 45 degrees clockwise, so that the staircase is horizontal
-    /// Tests R10.9.2.1: the right half of a closed door, `closed_door`, is the door, between the
+    /// Tests R31.1.2.1: the right half of a closed door, `closed_door`, is the door, between the
     /// swing stairs and the ground
     #[test]
     fn the_left_half_of_a_closed_door_is_a_swing_stairs() {
@@ -1632,13 +1632,13 @@ mod tests {
         assert_eq!(points.last().unwrap().0, 16.0, "{path}");
     }
 
-    /// Tests R10.9: A closed door marks a house, under the ground
-    /// Tests R10.9.3: A closed door lies in the ground and is two blocks wide: a horizontal stairs
+    /// Tests R31.1: A closed door marks a house, under the ground
+    /// Tests R31.1.3: A closed door lies in the ground and is two blocks wide: a horizontal stairs
     /// (`closed_door_stairs`) and the closed door itself (`closed_door`), both white, with a
     /// regular ground block at its left and at its right
-    /// Tests R10.9.4: A closed door has no line at its top, so that it does not look as if there is
+    /// Tests R31.1.4: A closed door has no line at its top, so that it does not look as if there is
     /// ground on top of it
-    /// Tests R10.9.5: The player can walk over a closed door
+    /// Tests R31.1.5: The player can walk over a closed door
     #[test]
     fn a_closed_door_lies_in_the_ground_between_ground_blocks() {
         assert!(Tile::ClosedDoorStairs.is_solid());
@@ -1692,7 +1692,7 @@ mod tests {
         }
     }
 
-    /// Tests R10.9.1: the first and the last level are in cities, and have at least 10 closed doors.
+    /// Tests R31.1.1: the first and the last level are in cities, and have at least 10 closed doors.
     /// The second and the one-but-last level have 5 closed doors
     #[test]
     fn city_levels_have_closed_doors() {
