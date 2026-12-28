@@ -109,7 +109,7 @@ On the slopes of Dahl Radam it rains every day, all year round.
 
 In the game, it rains on the slopes of Dahl Radam and near the fields of Jirri Basla:
 
-[![Rain on the slopes of Dahl Radam, with a Bes Sallur hunting](images/arde_rain.png){ width="384" }](images/arde_rain.png)
+[![Rain on the slopes of Dahl Radam, with a temporary river flowing downhill](images/arde_rain.png){ width="384" }](images/arde_rain.png)
 
 Rain cannot soak into the ground, because the grains of soil touch each other
 and form a barrier. Instead, the water runs downhill as temporary rivers.
