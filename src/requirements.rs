@@ -2144,7 +2144,10 @@ mod tests {
                     );
                 }
             }
-            assert!(!text.contains("Nsana"), "{name}");
+            // Only the first word of a heading, or of the name of a section, has a capital
+            let capitals = text.matches("Nsana").count();
+            let first_words = text.matches("### Nsana").count() + text.matches("'Nsana").count();
+            assert_eq!(capitals, first_words, "{name}");
         }
     }
 
@@ -2853,7 +2856,15 @@ and encounter a gigantic Bes Sallur (pages 191-195)"
         let weather = arde.split("### Weather").nth(1).unwrap();
         let weather = weather.split("\n## ").next().unwrap();
         assert!(weather.contains("| When | Rain | Wind | Sun |"));
-        assert!(weather.contains("30° above the horizon"));
+        // The angles of the sun in the game, in degrees above the horizon
+        let degrees_above_the_horizon = |angle: f32| {
+            let degrees = angle.to_degrees();
+            degrees.min(180.0 - degrees).round()
+        };
+        let morning = degrees_above_the_horizon(crate::ardean_view::sun_angle(1, false));
+        let afternoon = degrees_above_the_horizon(crate::ardean_view::sun_angle(1, true));
+        assert!(weather.contains(&format!("from {morning}° above the horizon (level 1)")));
+        assert!(weather.contains(&format!("at {afternoon}° above the horizon (the opening")));
     }
 
     /// Tests R2.17: At [the 'Arde' page](arde.md), all nsana on Arde are named and described
