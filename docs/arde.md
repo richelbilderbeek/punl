@@ -62,12 +62,12 @@ with the journey from Punizla in the west to Vanizla in the east:
 The weather is very regular, as it is every day. On the slopes of Dahl Radam it rains
 every day, all year round:
 
-| When | Rain | Wind |
-| --- | --- | --- |
-| Before dawn | No | A wind blows from the east |
-| Morning | Yes | Calm, no wind |
-| Afternoon | Yes | A strong wind blows from the west |
-| Evening | No | The westerly dies down, then it is calm |
+| When | Rain | Wind | Sun |
+| --- | --- | --- | --- |
+| Before dawn | No | A wind blows from the east | Below the horizon, at -10°, in the east |
+| Morning | Yes | Calm, no wind | Rising in the east, at 30° above the horizon |
+| Afternoon | Yes | A strong wind blows from the west | Sinking in the west, at 30° above the horizon |
+| Evening | No | The westerly dies down, then it is calm | Below the horizon, at -10°, in the west |
 
 ## Day, night, weather and seasons
 
