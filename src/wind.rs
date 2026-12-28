@@ -28,6 +28,38 @@ pub fn rain_slant(wind: f32) -> f32 {
     (wind / WIND_SPEED * 0.4).clamp(-most, most)
 }
 
+/// The hour of the day, from midnight, that the easterly wind stops: mid-morning
+pub const EASTERLY_END: f32 = 10.0;
+
+/// The hour of the day that the westerly wind starts: just before noon
+pub const WESTERLY_START: f32 = 11.0;
+
+/// The hour of the day of the sunset
+pub const SUNSET: f32 = 18.0;
+
+/// The hour of the day that the westerly wind stops: after sunset
+pub const WESTERLY_END: f32 = 19.0;
+
+/// The hour of the day that the easterly wind starts: just before midnight
+pub const EASTERLY_START: f32 = 23.0;
+
+/// The wind at an hour of the day (from 0.0 to 24.0), in pixels per second.
+/// East is to the right, and west is to the left, so the journey goes to the right.
+/// A wind is named after where it comes from: a westerly blows toward the east, to the right,
+/// and has a positive speed; an easterly blows toward the west, to the left,
+/// and has a negative speed. In between, from mid-morning until just before noon,
+/// and from after sunset until just before midnight, there is no wind
+#[must_use]
+pub fn wind_at(hour: f32) -> f32 {
+    if (WESTERLY_START..WESTERLY_END).contains(&hour) {
+        WIND_SPEED
+    } else if !(EASTERLY_END..EASTERLY_START).contains(&hour) {
+        -WIND_SPEED
+    } else {
+        0.0
+    }
+}
+
 /// The wind in a level, in pixels per second: positive when it blows eastwards,
 /// that is from the west, negative when it blows westwards, that is from the east.
 /// The tutorial level has no wind
@@ -213,5 +245,114 @@ mod tests {
                 after.x
             );
         }
+    }
+
+    /// Tests R17.7.12: In the game, east is to the right and west is to the left: the journey goes
+    /// east, from Punizla to Vanizla, so the player walks to the right
+    #[test]
+    fn east_is_to_the_right() {
+        // The 'right' key makes the player walk toward the east: its x increases
+        assert!(walked_signed(3, KeyCode::ArrowRight) > 0.0);
+        assert!(walked_signed(3, KeyCode::ArrowLeft) < 0.0);
+        // The Arde page: the journey goes from Punizla in the west to Vanizla in the east
+        let page = std::fs::read_to_string("docs/arde.md").unwrap();
+        assert!(page.contains("from Punizla in the west to Vanizla in the east"));
+    }
+
+    /// How far the player walks in a level, in pixels: positive to the right
+    fn walked_signed(level: usize, key: KeyCode) -> f32 {
+        let mut app = test_app();
+        let path = temp_level_path(&format!("wind_signed_{level}_{key:?}"));
+        flat_level().save(&path).unwrap();
+        app.insert_resource(LevelPath(path))
+            .insert_resource(crate::game::LevelNumber(level));
+        go_to(&mut app, AppState::Playing);
+        app.update();
+        let y = player_body(&mut app).position.y;
+        set_player(&mut app, Vec2::new(20.0 * TILE_SIZE, y), Vec2::ZERO);
+        app.update();
+        let start = player_body(&mut app).position.x;
+        hold(&mut app, key);
+        for _ in 0..20 {
+            app.update();
+        }
+        player_body(&mut app).position.x - start
+    }
+
+    /// Tests R17.7.13: A wind is named after where it comes from: a westerly comes from the west
+    /// and blows toward the east, an easterly comes from the east and blows toward the west
+    #[test]
+    fn a_wind_is_named_after_where_it_comes_from() {
+        // A westerly blows toward the east, to the right: positive
+        assert!(wind_at(WESTERLY_START) > 0.0);
+        // An easterly blows toward the west, to the left: negative
+        assert!(wind_at(0.0) < 0.0);
+    }
+
+    /// Tests R17.7.14: From just before noon until after sunset, the wind blows from the west,
+    /// toward the east: it blows to the right, in the direction of the journey
+    #[test]
+    fn from_just_before_noon_until_after_sunset_the_wind_blows_to_the_right() {
+        const { assert!(WESTERLY_START < 12.0 && WESTERLY_START > 10.5) };
+        const { assert!(WESTERLY_END > SUNSET) };
+        for hour in [11.0, 12.0, 15.0, SUNSET, 18.9] {
+            assert!((wind_at(hour) - WIND_SPEED).abs() < f32::EPSILON, "{hour}");
+        }
+    }
+
+    /// Tests R17.7.15: From just before midnight until mid-morning, the wind blows from the east,
+    /// toward the west: it blows to the left, against the direction of the journey
+    #[test]
+    fn from_just_before_midnight_until_mid_morning_the_wind_blows_to_the_left() {
+        for hour in [23.0, 23.9, 0.0, 3.0, 6.0, 9.9] {
+            assert!((wind_at(hour) + WIND_SPEED).abs() < f32::EPSILON, "{hour}");
+        }
+    }
+
+    /// Tests R17.7.16: In between, from mid-morning until just before noon, and from after
+    /// sunset until just before midnight, there is no wind
+    #[test]
+    fn in_between_there_is_no_wind() {
+        for hour in [10.0, 10.5, 10.9, 19.0, 20.0, 22.9] {
+            assert!(wind_at(hour).abs() < f32::EPSILON, "{hour}");
+        }
+    }
+
+    /// Tests R17.7.17: In a wind that blows to the right, walking to the right goes faster and
+    /// walking to the left goes slower. In a wind that blows to the left, it is the other way
+    /// around
+    #[test]
+    fn walking_with_the_wind_is_faster_and_against_it_slower() {
+        let mut level = crate::level::Level::new(40, 5);
+        for column in 0..40 {
+            level.set_tile(column, 4, crate::level::Tile::Ground);
+        }
+        let walk = |direction: f32, wind: f32| {
+            let mut body = crate::physics::Body::new(
+                Vec2::new(20.0 * TILE_SIZE, TILE_SIZE * 1.5),
+                Vec2::splat(TILE_SIZE),
+            );
+            let mut moving = direction;
+            let start = body.position.x;
+            for _ in 0..20 {
+                crate::physics::walk_step(&mut body, &mut moving, &level, 1.0 / 60.0, wind);
+            }
+            (body.position.x - start).abs()
+        };
+        let westerly = wind_at(15.0);
+        let easterly = wind_at(3.0);
+        assert!(walk(1.0, westerly) > walk(1.0, 0.0) + 1.0);
+        assert!(walk(-1.0, westerly) + 1.0 < walk(-1.0, 0.0));
+        assert!(walk(-1.0, easterly) > walk(-1.0, 0.0) + 1.0);
+        assert!(walk(1.0, easterly) + 1.0 < walk(1.0, 0.0));
+    }
+
+    /// Tests R17.7.18: The raindrops slant toward where the wind blows: toward the right in a
+    /// westerly, toward the left in an easterly
+    #[test]
+    fn raindrops_slant_toward_where_the_wind_blows() {
+        assert!(rain_slant(wind_at(15.0)) > 0.0);
+        assert!(rain_slant(wind_at(3.0)) < 0.0);
+        assert!(rain_slant(wind_at(20.0)).abs() < f32::EPSILON);
     }
 }
