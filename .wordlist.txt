@@ -222,3 +222,5 @@ glibc
 devlog
 Devlog
 devlogs
+foldable
+unbendable

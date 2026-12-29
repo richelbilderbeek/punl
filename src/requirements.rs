@@ -1047,13 +1047,20 @@ mod tests {
         assert!(read("scripts/copy_assets_to_website.py").contains("docs/sprites/levels"));
     }
 
-    /// Tests R22.3: The order of the pages of the website is: 'Home', 'How to play',
-    /// 'Screenshots', 'FAQ', then the other pages
+    /// Tests R22.3: The order of the pages of the website is: 'Home', 'About the game', 'How to
+    /// play', 'Screenshots', 'FAQ', then the other pages
     #[test]
     fn the_pages_of_the_website_are_in_order() {
         let config = read("zensical.toml");
         let position = |page: &str| config.find(&format!("{{ \"{page}\" = ")).unwrap();
-        let pages = ["Home", "How to play", "Screenshots", "FAQ", "Levels"];
+        let pages = [
+            "Home",
+            "About the game",
+            "How to play",
+            "Screenshots",
+            "FAQ",
+            "Levels",
+        ];
         for pair in pages.windows(2) {
             assert!(position(pair[0]) < position(pair[1]), "{pair:?}");
         }

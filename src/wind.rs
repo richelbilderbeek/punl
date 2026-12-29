@@ -215,9 +215,9 @@ mod tests {
         query.iter(app.world()).copied().collect()
     }
 
-    /// Tests R17.7.3: Wind is shown in 2 ways: by slanted raindrops and by waves in water (see
-    /// R17.7.23). The raindrops are slanted along the wind direction: in level 4 (calm) the rain
-    /// falls straight down, and in level 6 (strong westerly) it slants toward the east
+    /// Tests R17.7.3: Wind is shown in only 1 way, by slanted raindrops. The raindrops are slanted
+    /// along the wind direction: in level 4 (calm) the rain falls straight down, and in level 6
+    /// (strong westerly) it slants toward the east
     #[test]
     fn the_wind_is_shown_only_by_slanting_rain() {
         // Without wind, in level 4, raindrops fall straight down
