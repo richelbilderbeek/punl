@@ -3042,6 +3042,49 @@ mod tests {
         }
     }
 
+    /// Tests R22.10.3: The 'How to play' page has a screenshot of the game in which a flashbang is
+    /// used. This screenshot does not spoil the game, hence it contains no enemies and no neutral
+    /// mobs, from [#170](https://github.com/richelbilderbeek/punl/issues/170)
+    #[test]
+    fn the_flashbang_screenshot_shows_no_enemies_nor_mobs() {
+        let page = read("docs/how_to_play.md");
+        assert!(page.contains("](images/how_to_play_flashbang.png)"));
+        // Where the screenshot is taken, as 'flashbang:<level>:<column>' for examples/screenshot.rs
+        let place = page
+            .split("<!-- screenshot: flashbang:")
+            .nth(1)
+            .unwrap()
+            .split(" -->")
+            .next()
+            .unwrap();
+        let (number, column) = place.split_once(':').unwrap();
+        let level =
+            crate::level::Level::load(crate::level::level_path(number.parse().unwrap())).unwrap();
+        let column: i32 = column.parse().unwrap();
+        // The screen shows 10 blocks to each side of the player: there are only things that
+        // are not alive
+        let calm = [
+            "empty",
+            "ground",
+            "brick",
+            "water",
+            "quicksand",
+            "pit_edge",
+            "crate",
+            "question_up",
+            "player start",
+            "finish",
+            "closed_door",
+            "closed_door_stairs",
+        ];
+        for column in column - 10..=column + 10 {
+            for row in 0..level.height() as i32 {
+                let tile = level.tile(column, row).name();
+                assert!(calm.contains(&tile), "{tile} at column {column}");
+            }
+        }
+    }
+
     /// Tests R31.1: The 'Arde' page does not tell in which level things are encountered.
     /// This information is in Table 4 instead
     #[test]

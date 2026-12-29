@@ -6,8 +6,9 @@ to the right, to the end of the level.
 The level is perceived one dimensionally, similar to how a true 2D character
 would observe it.
 A flashbang shows the 2D view for a while:
-here the player is in the rain, between a Mil Dwili in a water pit and a pit of quicksand.
+here the player is on a quiet stretch of the way, between two pits of quicksand.
 
+<!-- screenshot: flashbang:2:151 -->
 [![The game when a flashbang has been triggered](images/how_to_play_flashbang.png)](images/how_to_play_flashbang.png)
 
 Without a flashbang, there is only the Ardean View:
