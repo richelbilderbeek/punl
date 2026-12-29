@@ -45,21 +45,23 @@ The requirements of these requirements.
 | R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala', 'Mil Dwili' and 'Tahti Neml' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2110) |
 | R2.11.1 | Filenames of species stay in lowercase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2112) |
 | R2.11.2 | The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2113) |
-| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2991) |
-| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2992) |
-| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2999) |
-| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3010) |
-| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3012) |
-| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3052) |
-| R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3021) |
-| R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3076) |
+| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3030) |
+| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3031) |
+| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3038) |
+| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3049) |
+| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3051) |
+| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3091) |
+| R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3060) |
+| R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3115) |
 | R2.20 | The game is true 2D: sprites do not overlap, as they cannot in a 2D world. The only exceptions are when overlap improves the gameplay, e.g. when a player is hit by a spike | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2063) |
-| R2.21 | At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after 'Wind', that shows at which angle the sun is above the horizon, for each time of the day | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3033) |
+| R2.21 | At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after 'Wind', that shows at which angle the sun is above the horizon, for each time of the day | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3072) |
 | R2.22 | Punl is a fangame that will always be free of charge | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2846) |
 | R2.23 | Punl is still in development | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2857) |
 | R2.24 | The website and the README link to the page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2871) |
 | R2.25 | Every new version of Punl is uploaded to [itch.io](https://richelbilderbeek.itch.io/punl), as the version that runs in web browsers, from [#159](https://github.com/richelbilderbeek/punl/issues/159) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2921) |
 | R2.26 | The website has a 'Devlog' page with a post for each version since version 0.39, the first version on itch.io, each linking to the same post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#162](https://github.com/richelbilderbeek/punl/issues/162) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2932) |
+| R2.27 | The page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) has the colors of the website: a black background, white text, and links in the link color of the website (#ff5030), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2970), [2](images/itch_io_page.png) |
+| R2.28 | Every version since version 0.39, the first version on itch.io, has a post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2983) |
 
 ## 3. Technical
 
@@ -888,7 +890,7 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R17.8.1 | When the character reaches the shrine, it says: 'This is the shrine of Dahl Radam. Punizla and Vanizla have a long history of conflict over Dahl Radam and its shrine' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L515) |
 | R17.8.2 | The shrine looks as drawn in the book: two pillars of bricks, with between them an opening that is wide at the top and narrow at the bottom, like a vase, open at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L552), [2](screenshots/2026-12-27_shrine/shrine.png) |
 | R17.9 | All organisms are mentioned during the journey, including the organisms that are too small to be displayed in the game, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L414) |
-| R17.10 | The player character is eager to tell about his fellow nsana. The nsana that are described, as well as their exact texts can be found at the requirement section 'Nsana encountered in the journey', from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.10 | The player character is eager to tell about his fellow nsana. The nsana that are described, as well as their exact texts can be found at the requirement section 'Nsana encountered in the journey', from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L582) |
 
 ### Geological events encountered in the journey
 
@@ -916,20 +918,20 @@ Table 2: what the character tells about Arde during the journey
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R17.10.1 | Yendred: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.2 | Yendred's father: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.3 | Tssil: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.4 | Drabk: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.5 | Tba Kryd: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.6 | Ladrd: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.7 | Tba Shrin: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.8 | Tba Hlyak: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.9 | The Rdidn brothers: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.10 | Na: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.11 | Trab: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.12 | Dar Jisbo: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.13 | Fls Bwit: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
-| R17.10.14 | Ajemsana: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | To do | [1](https://github.com/richelbilderbeek/punl/issues/148) |
+| R17.10.1 | Yendred: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L606) |
+| R17.10.2 | Yendred's father: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L613) |
+| R17.10.3 | Tssil: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L620) |
+| R17.10.4 | Drabk: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L627) |
+| R17.10.5 | Tba Kryd: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L634) |
+| R17.10.6 | Ladrd: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L641) |
+| R17.10.7 | Tba Shrin: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L648) |
+| R17.10.8 | Tba Hlyak: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L655) |
+| R17.10.9 | The Rdidn brothers: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L662) |
+| R17.10.10 | Na: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L669) |
+| R17.10.11 | Trab: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L676) |
+| R17.10.12 | Dar Jisbo: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L683) |
+| R17.10.13 | Fls Bwit: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L690) |
+| R17.10.14 | Ajemsana: this nsana is not encountered yet, from [#148](https://github.com/richelbilderbeek/punl/issues/148) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/journey.rs#L697) |
 
 ## 18. Audio
 
@@ -1287,7 +1289,7 @@ Requirements about the page about Arde, from [#152](https://github.com/richelbil
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R31.1 | [The 'Arde' page](arde.md) does not tell in which level things are encountered. This information is in Table 4 instead | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2970) |
+| R31.1 | [The 'Arde' page](arde.md) does not tell in which level things are encountered. This information is in Table 4 instead | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3009) |
 
 Table 4: in which level things of Arde are encountered in the game.
 
@@ -1306,9 +1308,9 @@ Requirements about the points of interest of Arde, from [#153](https://github.co
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R32.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3126) |
-| R32.2 | The points of interest are listed in Table 5, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3128) |
-| R32.3 | Every point of interest in Table 5 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3141) |
+| R32.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3165) |
+| R32.2 | The points of interest are listed in Table 5, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3167) |
+| R32.3 | Every point of interest in Table 5 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3180) |
 
 Table 5: the points of interest of Arde.
 

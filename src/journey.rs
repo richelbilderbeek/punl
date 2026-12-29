@@ -532,4 +532,172 @@ mod tests {
             )
         );
     }
+
+    /// Does the main character tell about this nsana during the journey, in any language?
+    fn the_journey_tells_about(nsana: &str) -> bool {
+        [
+            crate::locale::Language::English,
+            crate::locale::Language::Swedish,
+        ]
+        .iter()
+        .flat_map(|&language| {
+            JOURNEY_TALKS
+                .iter()
+                .map(move |&(_, _, key)| crate::locale::text(language, key, &[]))
+        })
+        .any(|said| {
+            said.match_indices(nsana).any(|(at, _)| {
+                let before = said[..at].chars().next_back();
+                let after = said[at + nsana.len()..].chars().next();
+                !before.is_some_and(char::is_alphanumeric)
+                    && !after.is_some_and(char::is_alphanumeric)
+            })
+        })
+    }
+
+    #[test]
+    fn the_journey_tells_about_whole_names_only() {
+        assert!(the_journey_tells_about("Mil Dwili"));
+        assert!(!the_journey_tells_about("Mil Dwil"));
+    }
+
+    /// The nsana in the requirement section 'Nsana encountered in the journey'
+    const NSANA_IN_THE_BOOK: [&str; 14] = [
+        "Yendred",
+        "Yendred's father",
+        "Tssil",
+        "Drabk",
+        "Tba Kryd",
+        "Ladrd",
+        "Tba Shrin",
+        "Tba Hlyak",
+        "Rdidn",
+        "Na",
+        "Trab",
+        "Dar Jisbo",
+        "Fls Bwit",
+        "Ajemsana",
+    ];
+
+    /// Tests R17.10: The player character is eager to tell about his fellow nsana. The nsana that
+    /// are described, as well as their exact texts can be found at the requirement section 'Nsana
+    /// encountered in the journey', from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_tells_only_about_the_nsana_encountered_in_the_journey() {
+        let requirements = std::fs::read_to_string("docs/requirements.md").unwrap();
+        let section = requirements
+            .split("### Nsana encountered in the journey")
+            .nth(1)
+            .unwrap();
+        let section = section.split("\n## ").next().unwrap();
+        let rows: Vec<&str> = section
+            .lines()
+            .filter(|line| line.starts_with("| R17.10."))
+            .collect();
+        assert_eq!(rows.len(), NSANA_IN_THE_BOOK.len());
+        for (row, nsana) in rows.iter().zip(NSANA_IN_THE_BOOK) {
+            if row.contains("this nsana is not encountered yet") {
+                assert!(!the_journey_tells_about(nsana), "{nsana}");
+            }
+        }
+    }
+
+    /// Tests R17.10.1: Yendred: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_yendred_yet() {
+        assert!(!the_journey_tells_about("Yendred"));
+    }
+
+    /// Tests R17.10.2: Yendred's father: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_yendreds_father_yet() {
+        assert!(!the_journey_tells_about("Yendred's father"));
+    }
+
+    /// Tests R17.10.3: Tssil: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_tssil_yet() {
+        assert!(!the_journey_tells_about("Tssil"));
+    }
+
+    /// Tests R17.10.4: Drabk: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_drabk_yet() {
+        assert!(!the_journey_tells_about("Drabk"));
+    }
+
+    /// Tests R17.10.5: Tba Kryd: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_tba_kryd_yet() {
+        assert!(!the_journey_tells_about("Tba Kryd"));
+    }
+
+    /// Tests R17.10.6: Ladrd: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_ladrd_yet() {
+        assert!(!the_journey_tells_about("Ladrd"));
+    }
+
+    /// Tests R17.10.7: Tba Shrin: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_tba_shrin_yet() {
+        assert!(!the_journey_tells_about("Tba Shrin"));
+    }
+
+    /// Tests R17.10.8: Tba Hlyak: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_tba_hlyak_yet() {
+        assert!(!the_journey_tells_about("Tba Hlyak"));
+    }
+
+    /// Tests R17.10.9: The Rdidn brothers: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_the_rdidn_brothers_yet() {
+        assert!(!the_journey_tells_about("Rdidn"));
+    }
+
+    /// Tests R17.10.10: Na: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_na_yet() {
+        assert!(!the_journey_tells_about("Na"));
+    }
+
+    /// Tests R17.10.11: Trab: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_trab_yet() {
+        assert!(!the_journey_tells_about("Trab"));
+    }
+
+    /// Tests R17.10.12: Dar Jisbo: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_dar_jisbo_yet() {
+        assert!(!the_journey_tells_about("Dar Jisbo"));
+    }
+
+    /// Tests R17.10.13: Fls Bwit: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_fls_bwit_yet() {
+        assert!(!the_journey_tells_about("Fls Bwit"));
+    }
+
+    /// Tests R17.10.14: Ajemsana: this nsana is not encountered yet, from
+    /// [#148](https://github.com/richelbilderbeek/punl/issues/148)
+    #[test]
+    fn the_main_character_does_not_tell_about_ajemsana_yet() {
+        assert!(!the_journey_tells_about("Ajemsana"));
+    }
 }

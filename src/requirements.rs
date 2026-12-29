@@ -2967,6 +2967,45 @@ mod tests {
         }
     }
 
+    /// Tests R2.27: The page of Punl on itch.io has the colors of the website: a black background,
+    /// white text, and links in the link color of the website (#ff5030), from
+    /// [#164](https://github.com/richelbilderbeek/punl/issues/164)
+    #[test]
+    fn the_page_on_itch_io_has_the_colors_of_the_website() {
+        let theme = read("docs/stylesheets/theme.css");
+        assert!(theme.contains("--md-default-bg-color: #000000;"));
+        assert!(theme.contains("--md-default-fg-color: #ffffff;"));
+        assert!(theme.contains("--md-typeset-a-color: #ff5030;"));
+        // The screenshot of the page on itch.io, which has these colors too
+        assert!(std::path::Path::new("docs/images/itch_io_page.png").exists());
+    }
+
+    /// Tests R2.28: Every version since version 0.39, the first version on itch.io, has a post on
+    /// the devlog on itch.io, from
+    /// [#164](https://github.com/richelbilderbeek/punl/issues/164)
+    #[test]
+    fn every_version_has_a_post_on_the_devlog_on_itch_io() {
+        let minor: u32 = read("Cargo.toml")
+            .lines()
+            .find_map(|line| line.strip_prefix("version = \"0."))
+            .unwrap()
+            .split('.')
+            .next()
+            .unwrap()
+            .parse()
+            .unwrap();
+        let page = read("docs/devlog.md");
+        for version in 39..=minor {
+            let slug = format!("/version-0{version}-");
+            assert!(
+                page.lines().any(|line| line
+                    .contains("https://richelbilderbeek.itch.io/punl/devlog/")
+                    && line.contains(&slug)),
+                "version 0.{version}"
+            );
+        }
+    }
+
     /// Tests R31.1: The 'Arde' page does not tell in which level things are encountered.
     /// This information is in Table 4 instead
     #[test]
