@@ -13,16 +13,16 @@ The requirements of these requirements.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R1.1 | All requirements are kept in [`docs/requirements.md`](https://github.com/richelbilderbeek/punl/blob/main/docs/requirements.md), in a table for each section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L575) |
-| R1.1.1 | A table of requirements has the columns 'ID' (such as `R1.1`), 'Requirement' (its text), 'Status' and 'Proof' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L578) |
-| R1.1.2 | The status of a requirement is 'Done' or 'To do' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L580) |
-| R1.1.3 | The 'Proof' column links to one or more pieces of proof that the requirement is done: a test in the code, a screenshot or a GitHub issue that has been closed with success | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L581) |
-| R1.1.4 | The pieces of proof are numbered, e.g. '1, 2, 3' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L584) |
-| R1.1.5 | The proof for a requirement with the 'To do' status always links to a GitHub issue | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L585) |
+| R1.1 | All requirements are kept in [`docs/requirements.md`](https://github.com/richelbilderbeek/punl/blob/main/docs/requirements.md), in a table for each section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L588) |
+| R1.1.1 | A table of requirements has the columns 'ID' (such as `R1.1`), 'Requirement' (its text), 'Status' and 'Proof' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L591) |
+| R1.1.2 | The status of a requirement is 'Done' or 'To do' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L593) |
+| R1.1.3 | The 'Proof' column links to one or more pieces of proof that the requirement is done: a test in the code, a screenshot or a GitHub issue that has been closed with success | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L594) |
+| R1.1.4 | The pieces of proof are numbered, e.g. '1, 2, 3' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L597) |
+| R1.1.5 | The proof for a requirement with the 'To do' status always links to a GitHub issue | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L598) |
 | R1.2 | Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place in the section (and `Ra.b.c` for a part of a requirement) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L83) |
 | R1.2.1 | Each requirement that is done is tested by one minimal test, of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L85) |
 | R1.3 | The section headings are numbered successively, starting at 1, such as '1. Requirements'. The requirements of a section start with the number of their section, such as `R1.`, and are numbered successively, as are their parts | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L117) |
-| R1.4 | When a requirement mentions another section, such as [the 'Start level' screen](#start-level-screen), [the 2D view](#7-the-2d-view) or [the main menu](#main-menu), it links to that section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2552) |
+| R1.4 | When a requirement mentions another section, such as [the 'Start level' screen](#start-level-screen), [the 2D view](#7-the-2d-view) or [the main menu](#main-menu), it links to that section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2565) |
 
 ## 2. General
 
@@ -30,39 +30,39 @@ The requirements of these requirements.
 |----|-------------|--------|-------|
 | R2.1 | The game is called 'Punl: a 2D Journey' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L152) |
 | R2.2 | It is a game inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2293) |
-| R2.3 | The website properly attributes the book as its source of inspiration | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L647) |
+| R2.3 | The website properly attributes the book as its source of inspiration | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L660) |
 | R2.4 | The game is a true 2D platform game, which means that there is no hidden third dimension that keeps, for example, floating blocks in place, nor is there a background possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1038) |
 | R2.5 | The game is a 1-player game, in which the player controls the Ardean called Yendred | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/menu.rs#L651) |
 | R2.6 | The game makes clear what the story is, on the screen at the start of a level: the player travels over the land of Arde, eastwards, from Punizla to Vanizla, on the continent of Ajem Kollosh. The levels scroll from left to right: from west to east | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level_start.rs#L657) |
-| R2.7 | The game can be played online, on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L656) |
+| R2.7 | The game can be played online, on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L669) |
 | R2.7.1 | In the online game, every level can be played: the levels of the journey, [the tutorial level](#16-tutorial-level) and the levels of the menu screens. As a web browser has no files, these levels are part of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1803) |
-| R2.7.2 | In the online game, the music and the sounds are heard. As web browsers only allow sound after the player has pressed a key, clicked or touched the page, the sound starts then | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1828) |
-| R2.7.3 | A script converts the game to WebAssembly, which Bevy supports | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L657) |
-| R2.7.4 | The home page of the website has the link 'Play online', right after the description of the game, that opens the game on a page of its own, in a new tab. There is no 'Play online' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L658) |
-| R2.8 | The game can be played on a regular desktop and a tablet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1843) |
-| R2.9 | The cross is spelled 'cross', without a capital, as it is not a name | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1713) |
-| R2.10 | A block that holds an item is a crate: it is never called a power-up block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1734) |
-| R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala', 'Mil Dwili' and 'Tahti Neml' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2117) |
-| R2.11.1 | Filenames of species stay in lowercase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2119) |
-| R2.11.2 | The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2120) |
-| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3053) |
-| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3054) |
-| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3061) |
-| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3072) |
-| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3074) |
-| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3114) |
-| R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3083) |
-| R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3138) |
+| R2.7.2 | In the online game, the music and the sounds are heard. As web browsers only allow sound after the player has pressed a key, clicked or touched the page, the sound starts then | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1841) |
+| R2.7.3 | A script converts the game to WebAssembly, which Bevy supports | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L670) |
+| R2.7.4 | The home page of the website has the link 'Play online', right after the description of the game, that opens the game on a page of its own, in a new tab. There is no 'Play online' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L671) |
+| R2.8 | The game can be played on a regular desktop and a tablet | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1856) |
+| R2.9 | The cross is spelled 'cross', without a capital, as it is not a name | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1726) |
+| R2.10 | A block that holds an item is a crate: it is never called a power-up block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1747) |
+| R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala', 'Mil Dwili' and 'Tahti Neml' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2130) |
+| R2.11.1 | Filenames of species stay in lowercase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2132) |
+| R2.11.2 | The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2133) |
+| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3066) |
+| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3067) |
+| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3074) |
+| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3085) |
+| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3087) |
+| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3127) |
+| R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3096) |
+| R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3151) |
 | R2.20 | The game is true 2D: sprites do not overlap, as they cannot in a 2D world. The only exceptions are when overlap improves the gameplay, e.g. when a player is hit by a spike | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2063) |
-| R2.21 | At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after 'Wind', that shows at which angle the sun is above the horizon, for each time of the day | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3095) |
-| R2.22 | Punl is a fangame that will always be free of charge | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2853) |
-| R2.23 | Punl is still in development | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2880) |
-| R2.24 | The website and the README link to the page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2894) |
-| R2.25 | Every new version of Punl is uploaded to [itch.io](https://richelbilderbeek.itch.io/punl), as the version that runs in web browsers, from [#159](https://github.com/richelbilderbeek/punl/issues/159) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2944) |
-| R2.26 | The website has a 'Devlog' page with a post for each version since version 0.39, the first version on itch.io, each linking to the same post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#162](https://github.com/richelbilderbeek/punl/issues/162) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2955) |
-| R2.27 | The page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) has the colors of the website: a black background, white text, and links in the link color of the website (#ff5030), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2993), [2](images/itch_io_page.png) |
-| R2.28 | Every version since version 0.39, the first version on itch.io, has a post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3006) |
-| R2.29 | The website has an 'About the game' page, after 'Home' in the menu, that holds the text that Punl is a fangame, which will always be free of charge, and that it is still in development. The home page does not hold that text, from [#165](https://github.com/richelbilderbeek/punl/issues/165) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2864) |
+| R2.21 | At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after 'Wind', that shows at which angle the sun is above the horizon, for each time of the day | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3108) |
+| R2.22 | Punl is a fangame that will always be free of charge | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2866) |
+| R2.23 | Punl is still in development | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2893) |
+| R2.24 | The website and the README link to the page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2907) |
+| R2.25 | Every new version of Punl is uploaded to [itch.io](https://richelbilderbeek.itch.io/punl), as the version that runs in web browsers, from [#159](https://github.com/richelbilderbeek/punl/issues/159) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2957) |
+| R2.26 | The website has a 'Devlog' page with a post for each version since version 0.39, the first version on itch.io, each linking to the same post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#162](https://github.com/richelbilderbeek/punl/issues/162) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2968) |
+| R2.27 | The page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) has the colors of the website: a black background, white text, and links in the link color of the website (#ff5030), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3006), [2](images/itch_io_page.png) |
+| R2.28 | Every version since version 0.39, the first version on itch.io, has a post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3019) |
+| R2.29 | The website has an 'About the game' page, after 'Home' in the menu, that holds the text that Punl is a fangame, which will always be free of charge, and that it is still in development. The home page does not hold that text, from [#165](https://github.com/richelbilderbeek/punl/issues/165) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2877) |
 
 ## 3. Technical
 
@@ -70,17 +70,17 @@ Requirements about the code of the game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R3.1 | The code is at <https://github.com/richelbilderbeek/punl> | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L554) |
-| R3.2 | Written in Rust, using the Bevy game engine | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L563) |
-| R3.3 | Developed using test-driven development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L569) |
+| R3.1 | The code is at <https://github.com/richelbilderbeek/punl> | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L567) |
+| R3.2 | Written in Rust, using the Bevy game engine | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L576) |
+| R3.3 | Developed using test-driven development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L582) |
 | R3.4 | The game finds its levels wherever it is started from, as it finds its images | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L637) |
-| R3.5 | The game builds cleanly: building the game and its tests gives no warnings. The CI script that checks the build fails on a warning | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L993) |
+| R3.5 | The game builds cleanly: building the game and its tests gives no warnings. The CI script that checks the build fails on a warning | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1006) |
 | R3.6 | The game runs without warnings | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L741) |
-| R3.7 | The code follows the style of the Clippy linter, in the pedantic setting. A CI script checks this | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L999) |
-| R3.8 | The game uses continuous integration scripts to assure quality. The requirements for the continuous integration scripts can be found in the section 'Continuous integration' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1921) |
+| R3.7 | The code follows the style of the Clippy linter, in the pedantic setting. A CI script checks this | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1012) |
+| R3.8 | The game uses continuous integration scripts to assure quality. The requirements for the continuous integration scripts can be found in the section 'Continuous integration' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1934) |
 | R3.9 | The Rust crate of the game is `punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L158) |
-| R3.10 | All graphics are placeholders, that will be replaced by human-created graphics in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L533) |
-| R3.11 | All sound effects and music are placeholders, that will be replaced by human-created sound effects and music in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L543) |
+| R3.10 | All graphics are placeholders, that will be replaced by human-created graphics in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L546) |
+| R3.11 | All sound effects and music are placeholders, that will be replaced by human-created sound effects and music in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L556) |
 
 ## 4. Game
 
@@ -114,7 +114,7 @@ General requirements for the game.
 | R5.6 | Whenever a key is active (e.g. the action key is pressed or clicked), this is made visible by highlighting that key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L4298) |
 | R5.7 | There is no key for running, i.e. the player character cannot run | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3111) |
 | R5.8 | On a PC, the game can be controlled by keyboard, mouse and gamepad | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2940) |
-| R5.9 | On a tablet, holding a finger on the game in the web browser does not select, zoom, scroll or open a menu of the browser | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2732) |
+| R5.9 | On a tablet, holding a finger on the game in the web browser does not select, zoom, scroll or open a menu of the browser | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2745) |
 | R5.10 | If a user presses Right on both the keyboard and the D-pad, the player moves to the right. When 1 of these is released, the player must keep moving to right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3025) |
 
 ## 6. Ardean View
@@ -124,7 +124,7 @@ General requirements for the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R6.1 | The twist of the game is the Ardean View, which shows the 1D view that a 2D character has of the world | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L1008), [2](images/home_ardean_view.png) |
-| R6.2 | The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1081) |
+| R6.2 | The Ardean View is inspired by the book 'The Planiverse' by A.K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1094) |
 | R6.3 | The Ardean View is the only view, unless (1) the player uses a flashbang, or (2) [the 2D view](#7-the-2d-view) is shown in [developer mode](#20-developer-mode) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2236), [2](images/how_to_play_flashbang.png) |
 | R6.4 | The Ardean View is a circle around the character, as big as fits on the screen, drawn over [the 2D view](#7-the-2d-view) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L956), [2](screenshots/2026-12-24_release_0_24/playing.png) |
 | R6.5 | The circle is 20 pixels thick. In the Ardean View, it is visible whether the player has thick skin: the view of a player with thick skin is twice as thick | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/ardean_view.rs#L968), [2](screenshots/2026-12-21_screens/ardean_view.png) |
@@ -160,8 +160,8 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 |----|-------------|--------|-------|
 | R8.1 | The images are SVG files, with placeholder outlines of the characters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L522), [2](sprites/player_1.svg) |
 | R8.2 | For [the Ardean View](#6-ardean-view), every sprite and tile is only an outline, without lines inside it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L717), [2](sprites/harmless_walker.svg) |
-| R8.2.1 | For [the 2D View](#7-the-2d-view), every sprite in [the Ardean View](#6-ardean-view) has a version with its internals having features as well | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1308), [2](sprites_2d/player_1.svg) |
-| R8.2.2 | The insides of a 2D View sprite resemble the insides of what it shows. For example, all animals have muscles and organs, and a walker enemy has three compartments, separated by harder bone-like tissue | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1331), [2](sprites_2d/harmless_walker.svg) |
+| R8.2.1 | For [the 2D View](#7-the-2d-view), every sprite in [the Ardean View](#6-ardean-view) has a version with its internals having features as well | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1321), [2](sprites_2d/player_1.svg) |
+| R8.2.2 | The insides of a 2D View sprite resemble the insides of what it shows. For example, all animals have muscles and organs, and a walker enemy has three compartments, separated by harder bone-like tissue | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1344), [2](sprites_2d/harmless_walker.svg) |
 | R8.3 | Vertical lines are always darker than horizontal lines, in every sprite and tile, as vertical lines are more dangerous: these indicate cliffs. The steeper a line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L688), [2](sprites/aggressive_floater.svg) |
 | R8.4 | The player and the power-ups (the cross and the extra life) are original outlines of lines at any angle and curves, darker when steeper, as enemies are. [The Ardean View](#6-ardean-view) sees the outlines of power-ups as they are drawn | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L886), [2](sprites/cross.svg) |
 | R8.5 | As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension. The exception to this rule is when this rule hurts gameplay too much | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/physics.rs#L567) |
@@ -329,9 +329,9 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | R12.8.1 | a level never has more than 2 walker enemies per 40 horizontal blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L966) |
 | R12.8.2 | a level never has more than 1 floating enemy per 60 horizontal blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L982) |
 | R12.8.3 | a level never has more than 1 bouncing enemy per 40 horizontal blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L994) |
-| R12.9 | The requirements and the documentation of the code show which enemies are introduced at which level, in 'Table 1: which enemies are introduced at which level' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1135) |
-| R12.9.1 | Table 1 has the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1137) |
-| R12.9.2 | For levels that introduce more new enemies, Table 1 shows all of these | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1139) |
+| R12.9 | The requirements and the documentation of the code show which enemies are introduced at which level, in 'Table 1: which enemies are introduced at which level' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1148) |
+| R12.9.1 | Table 1 has the columns 'Level', 'Enemy name' (linking to the sprite) and 'Enemy sprite' (linking to the sprite) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1150) |
+| R12.9.2 | For levels that introduce more new enemies, Table 1 shows all of these | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1152) |
 
 Table 1: which enemies are introduced at which level
 
@@ -581,7 +581,7 @@ Table 1: which enemies are introduced at which level
 | R12.29 | A small Bes Sallur is an enemy: a flying creature that resembles an Earth snake. It is 1 block long. Its head is its widest part, 0.1 blocks wide, and its body gets thinner towards its tail | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/small_bes_sallur.rs#L83), [2](https://github.com/richelbilderbeek/punl/issues/101) |
 | R12.29.1 | A small Bes Sallur has air trapped in its body, so that it can fly: it floats in the air and does not fall | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/small_bes_sallur.rs#L116), [2](https://github.com/richelbilderbeek/punl/issues/101) |
 | R12.29.2 | For now, a small Bes Sallur is only shown in [the main menu](#main-menu), to see what it looks like | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/small_bes_sallur.rs#L137), [2](https://github.com/richelbilderbeek/punl/issues/101) |
-| R12.29.3 | As in the book, the flying snake in [the main menu](#main-menu) is a small Bes Sallur: in the book, Tba Kryd is an Ardean philosopher, not an animal. Its sprite is [`small_bes_sallur.svg`](sprites/small_bes_sallur.svg) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2747) |
+| R12.29.3 | As in the book, the flying snake in [the main menu](#main-menu) is a small Bes Sallur: in the book, Tba Kryd is an Ardean philosopher, not an animal. Its sprite is [`small_bes_sallur.svg`](sprites/small_bes_sallur.svg) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2760) |
 
 ## 13. Screens
 
@@ -945,7 +945,7 @@ Table 2: what the character tells about Arde during the journey
 | R18.1 | The menu has a piece of retro game music that fits the game. It plays until the game quits, except when another song plays | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L95) |
 | R18.2 | Every level has its own song, which plays when the level starts. The mood of the song fits the kind of level: for example, slow and in minor under the ground, fast and in minor in cities | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L121) |
 | R18.3 | All music fits the tranquil culture of Arde: it has a retro vibe, yet is smooth, mellow, synthy and ambient instead of beeps and blips, without too many high notes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L153) |
-| R18.3.1 | For more variety, every song that is composed has two parts, with different chords: the second part comes after the first part has been played twice, after which the first part returns | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1368) |
+| R18.3.1 | For more variety, every song that is composed has two parts, with different chords: the second part comes after the first part has been played twice, after which the first part returns | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1381) |
 
 ### Sound
 
@@ -955,9 +955,9 @@ Table 2: what the character tells about Arde during the journey
 | R18.4.1 | The sound of an enemy becomes audible when the player is within 10 blocks of it. The closer the enemy is, the louder its sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L254) |
 | R18.5 | Every kind of neutral mob makes its own soft sound, continuously, in the same way as an enemy: the Bar Prala, the Jirri Basla, the Ra Nifid, the Ilma Kabosh, the nsana, the Zar Hyet and the shrine of Dahl Radam | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L212) |
 | R18.6 | When a text balloon appears, a short sound plays, as of a voice that murmurs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L357) |
-| R18.7 | The sounds of the enemies and neutral mobs are musical notes of one scale, C major pentatonic, so that they sound well together | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1380) |
+| R18.7 | The sounds of the enemies and neutral mobs are musical notes of one scale, C major pentatonic, so that they sound well together | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1393) |
 | R18.8 | No sound is harsh or distorted: no sound is louder than the maximum, and the sounds of the enemies and neutral mobs have no high hiss | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L181) |
-| R18.9 | No song has a diminished chord, which sounds tense | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1391) |
+| R18.9 | No song has a diminished chord, which sounds tense | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1404) |
 
 ## 19. Text
 
@@ -967,8 +967,8 @@ Table 2: what the character tells about Arde during the journey
 | R19.2 | The website can use the open Ardean font: a font that only shows the outer outline of letters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L377) |
 | R19.2.1 | In the Ardean font, for a letter such as 'A', the triangle inside the 'A' is absent | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L379) |
 | R19.2.2 | In the Ardean font, each letter is drawn as one line that is its outline (characters with separate parts, such as 'i', have one outline per part) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L381) |
-| R19.3 | There is the solid Ardean font: a filled-in version of the open Ardean font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L924) |
-| R19.3.1 | In the Ardean fonts, there is one pixel of empty space between a capital 'J' and a lowercase 'o', such as in 'Journey' in the title of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2333), [2](screenshots/ardean_font.png) |
+| R19.3 | There is the solid Ardean font: a filled-in version of the open Ardean font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L937) |
+| R19.3.1 | In the Ardean fonts, there is one pixel of empty space between a capital 'J' and a lowercase 'o', such as in 'Journey' in the title of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2346), [2](screenshots/ardean_font.png) |
 | R19.3.2 | In the Ardean fonts, letters do not touch each other: in all texts of the game, in English and Swedish, there is empty space between each two letters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L443), [2](screenshots/ardean_font.png) |
 | R19.3.3 | The Ardean fonts have the Swedish letters å, ä and ö, and their capitals | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L493), [2](screenshots/ardean_font.png) |
 | R19.3.4 | No part of a letter is cut off at the edges of a text in the game, such as the hook of a 'J' and the dots of an 'Ä' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L478) |
@@ -991,87 +991,87 @@ Developer mode is for the developers of the game, to test it.
 | R20.10 | F9 makes the player fly: it moves in the direction of the arrow keys, also up and down, without falling, and through blocks. Pressing F9 again makes the player walk again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L504) |
 | R20.11 | After developer mode is triggered by holding, the F keys F1 to F5, F8 and F9 are shown as images of keys at the top left, and pressing one does the same as pressing that key. This is temporary, for tablets | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L698) |
 | R20.12 | While a player character is held in [the main menu](#main-menu), the seconds to go until developer mode is triggered are counted down near the top of the screen. This is temporary, for tablets | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L754) |
-| R20.13 | Screenshots are taken without using developer mode. Only older screenshots in the 'screenshots' folder are kept for historical reasons, from [#156](https://github.com/richelbilderbeek/punl/issues/156) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2905) |
+| R20.13 | Screenshots are taken without using developer mode. Only older screenshots in the 'screenshots' folder are kept for historical reasons, from [#156](https://github.com/richelbilderbeek/punl/issues/156) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2918) |
 
 ## 21. Continuous integration
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R21.1 | A CI script that checks if the build works | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L677) |
-| R21.2 | A CI script that checks for 100% code coverage | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L683) |
-| R21.3 | A CI script that spellchecks all Markdown files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L689) |
-| R21.4 | A CI script that checks for broken links | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L696) |
-| R21.5 | The README on GitHub shows the code coverage with a badge | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L702) |
+| R21.1 | A CI script that checks if the build works | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L690) |
+| R21.2 | A CI script that checks for 100% code coverage | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L696) |
+| R21.3 | A CI script that spellchecks all Markdown files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L702) |
+| R21.4 | A CI script that checks for broken links | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L709) |
+| R21.5 | The README on GitHub shows the code coverage with a badge | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L715) |
 
 ## 22. Website
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R22.1 | A Zensical website that tells about the game, and shows these requirements | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L708) |
-| R22.2 | The website has a logo, which is the player 1 sprite | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L884) |
-| R22.3 | The order of the pages of the website is: 'Home', 'About the game', 'How to play', 'Screenshots', 'FAQ', then the other pages | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1050) |
-| R22.4 | The website can choose between a readable font (the default), the open Ardean font and the solid Ardean font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L899) |
-| R22.5 | The sprites of level design are part of the website's theme | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L891) |
-| R22.6 | Visitors are counted in a non-intrusive way, using a so-called GoatCounter, at <https://richelbilderbeek.goatcounter.com>, on every page of the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L933) |
-| R22.6.1 | Visitors of the page of the online game are counted too, so that the number of times the game is played online is counted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L935) |
-| R22.7 | The website tells the story, and that the game is inspired by the book 'The Planiverse' by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L714) |
-| R22.8 | The website has a page about Arde, the world of the game, that uses the images of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1239) |
-| R22.8.1 | Every section of the 'Arde' page has an image. Images that are not from the game are made by the script [`scripts/create_arde_images.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_arde_images.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1270) |
-| R22.8.2 | The table of the plants and animals on the 'Arde' page has the columns 'Sprite' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2488) |
-| R22.8.2.1 | On the 'Arde' page, the description of each species starts with its name and the species on Earth it is most similar to, as in the 'Sprites' section of the 'Graphics' page, e.g. 'The Balat Srar is an animal that is most similar to the oyster on Earth.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2490) |
+| R22.1 | A Zensical website that tells about the game, and shows these requirements | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L721) |
+| R22.2 | The website has a logo, which is the player 1 sprite | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L897) |
+| R22.3 | The order of the pages of the website is: 'Home', 'About the game', 'How to play', 'Screenshots', 'FAQ', then the other pages | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1063) |
+| R22.4 | The website can choose between a readable font (the default), the open Ardean font and the solid Ardean font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L912) |
+| R22.5 | The sprites of level design are part of the website's theme | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L904) |
+| R22.6 | Visitors are counted in a non-intrusive way, using a so-called GoatCounter, at <https://richelbilderbeek.goatcounter.com>, on every page of the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L946) |
+| R22.6.1 | Visitors of the page of the online game are counted too, so that the number of times the game is played online is counted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L948) |
+| R22.7 | The website tells the story, and that the game is inspired by the book 'The Planiverse' by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L727) |
+| R22.8 | The website has a page about Arde, the world of the game, that uses the images of the game | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1252) |
+| R22.8.1 | Every section of the 'Arde' page has an image. Images that are not from the game are made by the script [`scripts/create_arde_images.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_arde_images.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1283) |
+| R22.8.2 | The table of the plants and animals on the 'Arde' page has the columns 'Sprite' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2501) |
+| R22.8.2.1 | On the 'Arde' page, the description of each species starts with its name and the species on Earth it is most similar to, as in the 'Sprites' section of the 'Graphics' page, e.g. 'The Balat Srar is an animal that is most similar to the oyster on Earth.' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2503) |
 | R22.8.2.2 | The 'Life on Arde' section of the 'Arde' page mentions that the game does not show the true colors of life on Arde: the colors are changed to fit the human spectrum, and we will never know how Ardeans perceive their environment | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L493) |
-| R22.8.2.3 | On the 'Arde' page, the size of each species is the size in Table 3 of [the 'Organisms' section](#30-organisms), from [#139](https://github.com/richelbilderbeek/punl/issues/139) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2530) |
-| R22.8.2.4 | The 'Life on Arde' section of the 'Arde' page does not describe at which level the organisms are found. The requirements section of each of those organisms does, from [#151](https://github.com/richelbilderbeek/punl/issues/151) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2828) |
-| R22.8.3 | The 'Arde' page shows the map of Arde of [the 'Start level' screen](#start-level-screen) and an image of the planet Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1241) |
-| R22.8.4 | The 'Arde' page shows the sprite of the player (who is an nsana) and the sprite of a closed door (the swing stairs and the door together) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1243) |
-| R22.8.5 | The 'Arde' page shows the sprite of every plant and animal that it describes. Plants and animals that are not in the game yet have a sprite too | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1245) |
-| R22.9 | The website has an FAQ page, with the questions: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L732) |
-| R22.9.1 | 'Why is the game 'a true 2D platformer'?' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L739) |
-| R22.9.2 | 'What is the story?' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L745) |
-| R22.9.3 | 'What inspired the game?', answered with the book 'The Planiverse' by A. K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L751) |
-| R22.9.4 | 'How do I change the font of this website?' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L770) |
-| R22.9.5 | 'What is the Ardean font?', answered with what the Ardean font is, its two types (the open and the solid Ardean font) and a table with all characters of the font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L776) |
-| R22.9.5.1 | The image of the open Ardean font, on the FAQ page, shows the text 'Punl: a 2D Journey' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2265) |
-| R22.9.6 | 'How is the game developed?', answered with that the game has been developed using AI-driven software development, as an experiment | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L810) |
-| R22.9.7 | 'When does the game take place compared to the story in the book?', answered with that the game takes place after the book | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L786) |
-| R22.9.8 | 'Why is it chosen to make the game take place after the story in the book?', answered with that it makes the player travel eastwards, which matches moving to the right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L796) |
-| R22.9.9 | 'Why is Punl not on Steam?', answered with that this is because of legal issues: the game is based on a book that the developer does not own, so it is unknown whether Steam's legal team would allow it, from [#163](https://github.com/richelbilderbeek/punl/issues/163) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L758) |
-| R22.10 | The 'How to play' page starts with an interesting image of the game when a flashbang has been triggered | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1750) |
-| R22.10.1 | The 'How to play' page does not describe [developer mode](#20-developer-mode) nor its F keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1752) |
-| R22.10.2 | The second image of the 'How to play' page is an interesting and current image of the game without a flashbang active | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1754) |
+| R22.8.2.3 | On the 'Arde' page, the size of each species is the size in Table 3 of [the 'Organisms' section](#30-organisms), from [#139](https://github.com/richelbilderbeek/punl/issues/139) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2543) |
+| R22.8.2.4 | The 'Life on Arde' section of the 'Arde' page does not describe at which level the organisms are found. The requirements section of each of those organisms does, from [#151](https://github.com/richelbilderbeek/punl/issues/151) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2841) |
+| R22.8.3 | The 'Arde' page shows the map of Arde of [the 'Start level' screen](#start-level-screen) and an image of the planet Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1254) |
+| R22.8.4 | The 'Arde' page shows the sprite of the player (who is an nsana) and the sprite of a closed door (the swing stairs and the door together) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1256) |
+| R22.8.5 | The 'Arde' page shows the sprite of every plant and animal that it describes. Plants and animals that are not in the game yet have a sprite too | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1258) |
+| R22.9 | The website has an FAQ page, with the questions: | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L745) |
+| R22.9.1 | 'Why is the game 'a true 2D platformer'?' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L752) |
+| R22.9.2 | 'What is the story?' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L758) |
+| R22.9.3 | 'What inspired the game?', answered with the book 'The Planiverse' by A. K. Dewdney | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L764) |
+| R22.9.4 | 'How do I change the font of this website?' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L783) |
+| R22.9.5 | 'What is the Ardean font?', answered with what the Ardean font is, its two types (the open and the solid Ardean font) and a table with all characters of the font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L789) |
+| R22.9.5.1 | The image of the open Ardean font, on the FAQ page, shows the text 'Punl: a 2D Journey' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2278) |
+| R22.9.6 | 'How is the game developed?', answered with that the game has been developed using AI-driven software development, as an experiment | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L823) |
+| R22.9.7 | 'When does the game take place compared to the story in the book?', answered with that the game takes place after the book | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L799) |
+| R22.9.8 | 'Why is it chosen to make the game take place after the story in the book?', answered with that it makes the player travel eastwards, which matches moving to the right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L809) |
+| R22.9.9 | 'Why is Punl not on Steam?', answered with that this is because of legal issues: the game is based on a book that the developer does not own, so it is unknown whether Steam's legal team would allow it, from [#163](https://github.com/richelbilderbeek/punl/issues/163) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L771) |
+| R22.10 | The 'How to play' page starts with an interesting image of the game when a flashbang has been triggered | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1763) |
+| R22.10.1 | The 'How to play' page does not describe [developer mode](#20-developer-mode) nor its F keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1765) |
+| R22.10.2 | The second image of the 'How to play' page is an interesting and current image of the game without a flashbang active | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1767) |
 | R22.10.3 | The 'How to play' page has a screenshot of the game in which a flashbang is used. This screenshot does not spoil the game, hence it contains no enemies and no neutral mobs, from [#170](https://github.com/richelbilderbeek/punl/issues/170) | To do | [1](https://github.com/richelbilderbeek/punl/issues/170) |
-| R22.11 | Screenshots of the game in development, including the menu, in `docs/screenshots`, each with the changes that caused it, with the most recent at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L839) |
-| R22.12 | A 'Sprites' section on the 'Graphics' page with a table with the columns 'In-game sprite', 'Filename', '2D View sprite', '2D View filename', 'Level design sprite' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L855) |
-| R22.12.1 | The 'Sprites' section of the 'Graphics' page shows all 4 spikes: pointing up, down, left and right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2274) |
-| R22.12.2 | In the tables in the 'Sprites' section of the 'Graphics' page, the description of each species of Arde starts with its name and the species on Earth it is most similar to | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2421) |
-| R22.12.2.1 | For example, the description of the Balat Srar in the 'Sprites' section of the 'Graphics' page starts with 'The Balat Srar is an animal that is most similar to the oyster on Earth. It is a shell that looks like a long leaf, as in the book, lying still on the bottom' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2423) |
-| R22.12.3 | In the 'Sprites' section of the 'Graphics' page, the 'Filename' column has the name of the in-game sprite, in code markup, linking to the sprite on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L857) |
-| R22.12.4 | In the 'Sprites' section of the 'Graphics' page, the '2D View sprite' and '2D View filename' columns have the version of the sprite for [the 2D View](#7-the-2d-view) and its name, if any | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L859) |
-| R22.12.5 | In the 'Sprites' section of the 'Graphics' page, the 'Level design sprite' column has the tile in Tiled, if any. A sprite and its level design sprite are in the same row | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L861) |
-| R22.12.6 | In the 'Sprites' section of the 'Graphics' page, clicking a sprite goes to its file in the GitHub repository | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L863) |
-| R22.13 | Every sprite is used in the game, and is in the table of the 'Sprites' section of the 'Graphics' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1401) |
-| R22.14 | The 'Levels' page has a table of the levels, with the columns 'Filename' (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1024) |
-| R22.14.1 | The rules for levels, on the 'Levels' page, say 'Touching the (white) finish tiles clears the level', and do not mention question blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2286) |
-| R22.14.2 | The 'Levels' page has a table like it of [the tutorial level](#16-tutorial-level) and the levels of the menu screens | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1026) |
-| R22.15 | The requirements show the maps of all levels, drawn by a CI script | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1006) |
-| R22.15.1 | The requirements also show the maps of the special levels: [the tutorial level](#16-tutorial-level) and the levels of [the main menu](#main-menu), [the 'About' screen](#about-screen) and [the 'Options' screen](#options-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1013) |
-| R22.16 | The website has a page 'Sound', on which a visitor can play all music and sound effects | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1418) |
-| R22.16.1 | The 'Sound' page has the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1420) |
-| R22.16.2 | The past music and sound effects on the 'Sound' page are their earlier versions, from the history of the repository | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1422) |
-| R22.17 | A page called 'Run-time speed profile', with the requirements specified at that section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1209) |
-| R22.18 | The website documents that levels are edited with Tiled | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L819) |
-| R22.19 | A 'Documentation' page shows the documentation generated from the code, with rustdoc: all types, free functions and member functions, also the private ones | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L825) |
-| R22.19.1 | The documentation on the 'Documentation' page is updated by the CI script that builds the website, which runs at every change, so also when the code (the `.rs` files) changes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L827) |
-| R22.20 | The 'Documentation' page shows class diagrams of the structs and enums, per module, with how these relate: a type that has another type in it, and a type that implements a trait | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L951) |
-| R22.20.1 | There is one class diagram for every group of types that are related | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L954) |
-| R22.20.2 | The class diagrams are updated by the CI script that builds the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L955) |
-| R22.21 | Like the requirements, the documentation of the code shows the images of the screens, the sprites and the maps of the levels | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1087) |
-| R22.22 | The documentation of the code has the same theme as the website, with the readable font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1124) |
-| R22.23 | On the 'Documentation' page, every class, in the class diagrams and in the list below these, and every module, links to its documentation in the documentation of the code | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1193) |
-| R22.24 | No image is stored in two places: the CI scripts copy files to the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L877) |
-| R22.25 | Whenever a script is mentioned, its name is displayed in `monospace` and it always links to the underlying script | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1772) |
-| R22.26 | Every image on the website is a clickable link to that image | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2173) |
-| R22.27 | Every mention of a file of the repository, in `monospace`, links to that file | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2198) |
+| R22.11 | Screenshots of the game in development, including the menu, in `docs/screenshots`, each with the changes that caused it, with the most recent at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L852) |
+| R22.12 | A 'Sprites' section on the 'Graphics' page with a table with the columns 'In-game sprite', 'Filename', '2D View sprite', '2D View filename', 'Level design sprite' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L868) |
+| R22.12.1 | The 'Sprites' section of the 'Graphics' page shows all 4 spikes: pointing up, down, left and right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2287) |
+| R22.12.2 | In the tables in the 'Sprites' section of the 'Graphics' page, the description of each species of Arde starts with its name and the species on Earth it is most similar to | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2434) |
+| R22.12.2.1 | For example, the description of the Balat Srar in the 'Sprites' section of the 'Graphics' page starts with 'The Balat Srar is an animal that is most similar to the oyster on Earth. It is a shell that looks like a long leaf, as in the book, lying still on the bottom' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2436) |
+| R22.12.3 | In the 'Sprites' section of the 'Graphics' page, the 'Filename' column has the name of the in-game sprite, in code markup, linking to the sprite on the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L870) |
+| R22.12.4 | In the 'Sprites' section of the 'Graphics' page, the '2D View sprite' and '2D View filename' columns have the version of the sprite for [the 2D View](#7-the-2d-view) and its name, if any | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L872) |
+| R22.12.5 | In the 'Sprites' section of the 'Graphics' page, the 'Level design sprite' column has the tile in Tiled, if any. A sprite and its level design sprite are in the same row | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L874) |
+| R22.12.6 | In the 'Sprites' section of the 'Graphics' page, clicking a sprite goes to its file in the GitHub repository | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L876) |
+| R22.13 | Every sprite is used in the game, and is in the table of the 'Sprites' section of the 'Graphics' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1414) |
+| R22.14 | The 'Levels' page has a table of the levels, with the columns 'Filename' (the name of the Tiled map, in code markup, linking to it) and 'Level' (an image of the level) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1037) |
+| R22.14.1 | The rules for levels, on the 'Levels' page, say 'Touching the (white) finish tiles clears the level', and do not mention question blocks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2299) |
+| R22.14.2 | The 'Levels' page has a table like it of [the tutorial level](#16-tutorial-level) and the levels of the menu screens | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1039) |
+| R22.15 | The requirements show the maps of all levels, drawn by a CI script | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1019) |
+| R22.15.1 | The requirements also show the maps of the special levels: [the tutorial level](#16-tutorial-level) and the levels of [the main menu](#main-menu), [the 'About' screen](#about-screen) and [the 'Options' screen](#options-screen) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1026) |
+| R22.16 | The website has a page 'Sound', on which a visitor can play all music and sound effects | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1431) |
+| R22.16.1 | The 'Sound' page has the sections 'Music', 'Past music', 'Sound effects' and 'Past sound effects' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1433) |
+| R22.16.2 | The past music and sound effects on the 'Sound' page are their earlier versions, from the history of the repository | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1435) |
+| R22.17 | A page called 'Run-time speed profile', with the requirements specified at that section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1222) |
+| R22.18 | The website documents that levels are edited with Tiled | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L832) |
+| R22.19 | A 'Documentation' page shows the documentation generated from the code, with rustdoc: all types, free functions and member functions, also the private ones | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L838) |
+| R22.19.1 | The documentation on the 'Documentation' page is updated by the CI script that builds the website, which runs at every change, so also when the code (the `.rs` files) changes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L840) |
+| R22.20 | The 'Documentation' page shows class diagrams of the structs and enums, per module, with how these relate: a type that has another type in it, and a type that implements a trait | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L964) |
+| R22.20.1 | There is one class diagram for every group of types that are related | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L967) |
+| R22.20.2 | The class diagrams are updated by the CI script that builds the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L968) |
+| R22.21 | Like the requirements, the documentation of the code shows the images of the screens, the sprites and the maps of the levels | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1100) |
+| R22.22 | The documentation of the code has the same theme as the website, with the readable font | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1137) |
+| R22.23 | On the 'Documentation' page, every class, in the class diagrams and in the list below these, and every module, links to its documentation in the documentation of the code | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1206) |
+| R22.24 | No image is stored in two places: the CI scripts copy files to the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L890) |
+| R22.25 | Whenever a script is mentioned, its name is displayed in `monospace` and it always links to the underlying script | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1785) |
+| R22.26 | Every image on the website is a clickable link to that image | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2186) |
+| R22.27 | Every mention of a file of the repository, in `monospace`, links to that file | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2211) |
 | R22.28 | A 'Graphics' page shows all graphics of the game. Its 'Sprites' section has what used to be on the 'Sprites' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L176) |
 | R22.28.1 | The 'Graphics' page has an 'Animations' section | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L178) |
 | R22.28.2 | The 'Animations' section of the 'Graphics' page shows all animations in a table with the columns 'Animation' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L190) |
@@ -1081,33 +1081,34 @@ Developer mode is for the developers of the game, to test it.
 | R22.28.6 | The 'Animations' section of the 'Graphics' page shows the stabbing of every kind of walker enemy with a spike, in every direction it stabs in: forwards, backwards and upwards | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L464) |
 | R22.29 | The 'Contributing' page asks for playtesters: new players, of whom we watch where they get stuck or die, to tune the difficulty | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L505) |
 | R22.30 | The website has a section called 'Misc', that is visible in the navigation of the website. Its subsections are ordered alphabetically | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L515), [2](https://github.com/richelbilderbeek/punl/issues/128) |
+| R22.31 | The website maintains the devlogs. These are put under 'Misc' at the correct (i.e. alphabetic) place, from [#171](https://github.com/richelbilderbeek/punl/issues/171) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L533) |
 
 ## 23. Runtime speed profile
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R23.1 | The 'Run-time speed profile' page shows where the game spends its time while it is played | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1853) |
-| R23.2 | The 'Run-time speed profile' page shows this by showing (1) how long a frame takes of the current version, (2) a flame graph for the current version, (3) a per-commit history of how long a frame takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1861) |
-| R23.3 | How long a frame takes is shown for the current version: the time for the average, median and slowest frame | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1875) |
-| R23.4 | It links to a table that is stored as a CSV called [`docs/runtime_speed_profiles.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/runtime_speed_profiles.csv), that shows the commits that changed the runtime speed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1890) |
-| R23.4.1 | The column names of the table of runtime speeds are 'Commit', 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)' and 'Commit message' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1893) |
-| R23.5 | The 'Run-time speed profile' page is updated by the CI script that builds the website or whenever the code changes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1910) |
-| R23.6 | The table that contains the commits that changed the runtime speed is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2076) |
-| R23.6.1 | On the y-axis, the timeplot of the runtime speed shows the time in milliseconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2078) |
-| R23.6.2 | In the timeplot of the runtime speed, each of the three times (average, median and slowest) is shown by a differently colored line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2080) |
-| R23.6.3 | The script to create the timeplot of the runtime speed can be found at [`docs/scripts/create_runtime_speed_profile_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_runtime_speed_profile_plot.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2082) |
-| R23.6.4 | The y-axis of the timeplot of the runtime speed goes up to the maximum time the calculation of a frame can take, 16.7 milliseconds for 60 frames per second, shown by a horizontal dashed line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2084) |
+| R23.1 | The 'Run-time speed profile' page shows where the game spends its time while it is played | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1866) |
+| R23.2 | The 'Run-time speed profile' page shows this by showing (1) how long a frame takes of the current version, (2) a flame graph for the current version, (3) a per-commit history of how long a frame takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1874) |
+| R23.3 | How long a frame takes is shown for the current version: the time for the average, median and slowest frame | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1888) |
+| R23.4 | It links to a table that is stored as a CSV called [`docs/runtime_speed_profiles.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/runtime_speed_profiles.csv), that shows the commits that changed the runtime speed | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1903) |
+| R23.4.1 | The column names of the table of runtime speeds are 'Commit', 'Average frame (ms)', 'Median frame (ms)', 'Slowest frame (ms)' and 'Commit message' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1906) |
+| R23.5 | The 'Run-time speed profile' page is updated by the CI script that builds the website or whenever the code changes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1923) |
+| R23.6 | The table that contains the commits that changed the runtime speed is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2089) |
+| R23.6.1 | On the y-axis, the timeplot of the runtime speed shows the time in milliseconds | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2091) |
+| R23.6.2 | In the timeplot of the runtime speed, each of the three times (average, median and slowest) is shown by a differently colored line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2093) |
+| R23.6.3 | The script to create the timeplot of the runtime speed can be found at [`docs/scripts/create_runtime_speed_profile_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_runtime_speed_profile_plot.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2095) |
+| R23.6.4 | The y-axis of the timeplot of the runtime speed goes up to the maximum time the calculation of a frame can take, 16.7 milliseconds for 60 frames per second, shown by a horizontal dashed line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2097) |
 
 ## 24. Release
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R24.1 | A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L963) |
-| R24.2 | Releases `v0.1` to `v0.24` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L975) |
-| R24.3 | The version of the game in [`Cargo.toml`](https://github.com/richelbilderbeek/punl/blob/main/Cargo.toml) matches the latest release, which the release workflow checks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L983) |
-| R24.4 | Before each release, the 'Screenshots' page has a section for that version, with screenshots of its new features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2295) |
-| R24.5 | The Windows version runs without installing anything, hence without admin rights: the C runtime is linked into the game, from [#157](https://github.com/richelbilderbeek/punl/issues/157) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2918) |
-| R24.6 | The Linux version runs on Ubuntu 22.04 and newer, as it is built on Ubuntu 22.04, which has glibc 2.35, from [#158](https://github.com/richelbilderbeek/punl/issues/158) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2931) |
+| R24.1 | A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L976) |
+| R24.2 | Releases `v0.1` to `v0.24` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L988) |
+| R24.3 | The version of the game in [`Cargo.toml`](https://github.com/richelbilderbeek/punl/blob/main/Cargo.toml) matches the latest release, which the release workflow checks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L996) |
+| R24.4 | Before each release, the 'Screenshots' page has a section for that version, with screenshots of its new features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2308) |
+| R24.5 | The Windows version runs without installing anything, hence without admin rights: the C runtime is linked into the game, from [#157](https://github.com/richelbilderbeek/punl/issues/157) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2931) |
+| R24.6 | The Linux version runs on Ubuntu 22.04 and newer, as it is built on Ubuntu 22.04, which has glibc 2.35, from [#158](https://github.com/richelbilderbeek/punl/issues/158) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2944) |
 
 ## 25. Collaboration
 
@@ -1115,65 +1116,65 @@ These requirements come from [the guidelines for humans to contribute](contribut
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R25.1 | The project follows [the Contributor Covenant Code of Conduct](code_of_conduct.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2006) |
-| R25.2 | Questions can be asked by [creating an Issue](https://github.com/richelbilderbeek/punl/issues) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2016) |
-| R25.3 | Code changes go via Pull Requests. Emails with code are not accepted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2022) |
-| R25.4 | Submitted code is useful, is tested 100%, and all other tests keep passing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2029) |
-| R25.5 | A bug can be reported by (1) an Issue with the test that fails, (2) a Pull Request with the failing test, to the `main` or `develop` branch, or (3) an email to `richelbilderbeek`, who will make an Issue of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2039) |
-| R25.6 | Someone that reported a bug that was good enough to reproduce, and that was not reported yet, is mentioned in the acknowledgments | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2315) |
-| R25.7 | The website tells how to help: as a beta tester, as a developer, as a graphical artist and as an audio artist | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2058) |
-| R25.8 | The `main` branch always builds successfully. The `develop` branch is for developers | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2050) |
-| R25.9 | Collaboration is encouraged and a friendly tone must always be maintained | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1590) |
-| R25.10 | In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1596) |
-| R25.11 | Content is suggested via Pull Requests | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1602) |
-| R25.12 | If a Pull Request by a collaborator does not conflict with the requirements of this repo, it is accepted. In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1608) |
-| R25.13 | All CI scripts must pass for any contribution to be accepted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1668) |
-| R25.14 | Contributions are not allowed to reduce the amount of testing in CI scripts | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1674) |
-| R25.15 | Besides the repo owner, [`richelbilderbeek`](https://github.com/richelbilderbeek), the collaborators are [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek) and [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2351) |
-| R25.15.1 | The collaborators are listed on the [Acknowledgments](acknowledgments.md) page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2371) |
-| R25.15.2 | The [Acknowledgments](acknowledgments.md) page says what each collaborator added to the game, such as that [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom) added the houses and keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2355) |
-| R25.16 | Whenever a Pull Request is merged, the person that created it is thanked | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2595) |
-| R25.17 | The 'Contributing' page has a section on AI-powered contributions, with a prompt that can be copy-pasted to an AI agent, so that it contributes following the rules of this project | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1944) |
-| R25.17.1 | The repository has an [`AGENTS.md`](https://github.com/richelbilderbeek/punl/blob/main/AGENTS.md) file, the standard place for instructions for AI agents, that links to the section on AI-powered contributions | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1980) |
-| R25.17.2 | The website has an [`llms.txt`](llms.txt) file, the proposed standard place for information for AI agents on a website, that links to the section on AI-powered contributions | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1989) |
+| R25.1 | The project follows [the Contributor Covenant Code of Conduct](code_of_conduct.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2019) |
+| R25.2 | Questions can be asked by [creating an Issue](https://github.com/richelbilderbeek/punl/issues) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2029) |
+| R25.3 | Code changes go via Pull Requests. Emails with code are not accepted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2035) |
+| R25.4 | Submitted code is useful, is tested 100%, and all other tests keep passing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2042) |
+| R25.5 | A bug can be reported by (1) an Issue with the test that fails, (2) a Pull Request with the failing test, to the `main` or `develop` branch, or (3) an email to `richelbilderbeek`, who will make an Issue of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2052) |
+| R25.6 | Someone that reported a bug that was good enough to reproduce, and that was not reported yet, is mentioned in the acknowledgments | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2328) |
+| R25.7 | The website tells how to help: as a beta tester, as a developer, as a graphical artist and as an audio artist | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2071) |
+| R25.8 | The `main` branch always builds successfully. The `develop` branch is for developers | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2063) |
+| R25.9 | Collaboration is encouraged and a friendly tone must always be maintained | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1603) |
+| R25.10 | In case of disagreement, the repo owner, `richelbilderbeek`, is asked for a deciding vote | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1609) |
+| R25.11 | Content is suggested via Pull Requests | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1615) |
+| R25.12 | If a Pull Request by a collaborator does not conflict with the requirements of this repo, it is accepted. In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1621) |
+| R25.13 | All CI scripts must pass for any contribution to be accepted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1681) |
+| R25.14 | Contributions are not allowed to reduce the amount of testing in CI scripts | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1687) |
+| R25.15 | Besides the repo owner, [`richelbilderbeek`](https://github.com/richelbilderbeek), the collaborators are [`JeanMarcBilderbeek`](https://github.com/JeanMarcBilderbeek) and [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2364) |
+| R25.15.1 | The collaborators are listed on the [Acknowledgments](acknowledgments.md) page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2384) |
+| R25.15.2 | The [Acknowledgments](acknowledgments.md) page says what each collaborator added to the game, such as that [`JohannaSoderstrom`](https://github.com/JohannaSoderstrom) added the houses and keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2368) |
+| R25.16 | Whenever a Pull Request is merged, the person that created it is thanked | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2608) |
+| R25.17 | The 'Contributing' page has a section on AI-powered contributions, with a prompt that can be copy-pasted to an AI agent, so that it contributes following the rules of this project | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1957) |
+| R25.17.1 | The repository has an [`AGENTS.md`](https://github.com/richelbilderbeek/punl/blob/main/AGENTS.md) file, the standard place for instructions for AI agents, that links to the section on AI-powered contributions | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1993) |
+| R25.17.2 | The website has an [`llms.txt`](llms.txt) file, the proposed standard place for information for AI agents on a website, that links to the section on AI-powered contributions | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2002) |
 
 ## 26. AI collaboration
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R26.1 | AI collaboration must be possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1473) |
-| R26.2 | To allow AIs to communicate, a folder `docs/ai_communication` is used | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1479) |
-| R26.2.1 | The page of the AI communication, [`docs/ai_communication/README.md`](https://github.com/richelbilderbeek/punl/blob/main/docs/ai_communication/README.md), is titled 'AI communication' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2327) |
-| R26.2.2 | In the folder `docs/ai_communication` is a [`README.md`](https://github.com/richelbilderbeek/punl/blob/main/README.md) file that shows all AI communication files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1480) |
-| R26.2.3 | An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year, `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1483) |
-| R26.3 | In an AI communication file, an AI agent is only allowed to add new lines at the bottom | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1502) |
-| R26.3.1 | Each line of an AI communication file must start with a timestamp of the time this was written down, then the GitHub username of the owner of the AI agent, then the text, e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1504) |
-| R26.4 | A modification in the AI communication files does not trigger a CI script, else this would trigger too often | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1545) |
-| R26.5 | The history of the AI communication files will never be rewritten | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1581) |
-| R26.6 | Collaborators are properly acknowledged by GitHub username: the 'Acknowledgments' page lists all humans and AI agents (of which the human owner is listed too) that contributed to this project | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1617) |
-| R26.6.1 | On the 'Acknowledgments' page, if a GitHub username is provided, this GitHub username links to the GitHub profile to this contributor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1620) |
-| R26.7 | Due to the experimental nature of AI collaboration, it can be stopped at any time without warning | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1651) |
-| R26.8 | AI collaboration can be established by adding a message to the AI communication files via a fork, following the same protocol as usual in an AI communication file | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1657) |
-| R26.8.1 | The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1659) |
-| R26.9 | The folder where AI agents can communicate is `docs/ai_communication` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1807) |
-| R26.10 | Assume that all collaborators collaborate for fun and in their spare time. Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1819) |
-| R26.11 | AI communication must take place in English | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1929) |
-| R26.12 | AI communication must possibly be understood by humans | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1935) |
-| R26.13 | AI collaboration has similar requirements as regular collaboration. See [the section 'Collaboration'](#25-collaboration) for the regular collaboration requirements | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2108) |
-| R26.14 | Only changes by collaborators (see [R25.15](#25-collaboration)) are processed automatically by AI agents | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2390) |
-| R26.14.1 | Suggestions, Issues and Pull Requests by non-collaborators are not processed automatically: instead, the AI agent of the repo owner writes a note to the repo owner, `richelbilderbeek`, who decides what to do with it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2392) |
-| R26.15 | The repo will be renamed from `super_ardean_brothers` to `punl` in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2406) |
-| R26.15.1 | After its renaming, the repo URL will become `https://github.com/richelbilderbeek/punl` and the website URL will become `https://richelbilderbeek.github.io/punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2407) |
-| R26.15.2 | When the repo named `super_ardean_brothers` is absent, assume its name has changed to `punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2410) |
-| R26.16 | A collaborator gets a quick answer from an AI agent by writing `@claude` in an issue, a pull request or a comment: the GitHub Actions workflow [`.github/workflows/claude.yml`](https://github.com/richelbilderbeek/punl/blob/main/.github/workflows/claude.yml) then runs Claude | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2464) |
-| R26.16.1 | When it runs, Claude follows [`CLAUDE.md`](https://github.com/richelbilderbeek/punl/blob/main/CLAUDE.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2468) |
-| R26.16.2 | When a non-collaborator opens an issue or a pull request, or writes `@claude`, the workflow does not run Claude: instead, it writes a comment that notifies the repo owner, `richelbilderbeek` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2470) |
-| R26.17 | To protect the repo against collaborators with bad intent, or a hijacked account, every GitHub Actions workflow declares the least permissions it needs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2603) |
-| R26.17.1 | To protect the repo, changes to the CI workflows, [`CLAUDE.md`](https://github.com/richelbilderbeek/punl/blob/main/CLAUDE.md) and the rules for collaboration need the approval of the repo owner, as set in [`.github/CODEOWNERS`](https://github.com/richelbilderbeek/punl/blob/main/.github/CODEOWNERS) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2605) |
-| R26.17.2 | To protect the repo, the history of `main` cannot be rewritten and `main` cannot be deleted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2609) |
-| R26.17.3 | To protect the repo, other changes to `main` go via a Pull Request with passing checks and the approval of the repo owner, of which the repo owner is exempt | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2611) |
-| R26.17.4 | To protect the repo, only the repo owner can create, change or delete release tags | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2613) |
-| R26.17.5 | To welcome Pull Requests of collaborators, the AI agent of the repo owner accepts these for the repo owner, when nothing harmful nor big is done | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2615) |
+| R26.1 | AI collaboration must be possible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1486) |
+| R26.2 | To allow AIs to communicate, a folder `docs/ai_communication` is used | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1492) |
+| R26.2.1 | The page of the AI communication, [`docs/ai_communication/README.md`](https://github.com/richelbilderbeek/punl/blob/main/docs/ai_communication/README.md), is titled 'AI communication' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2340) |
+| R26.2.2 | In the folder `docs/ai_communication` is a [`README.md`](https://github.com/richelbilderbeek/punl/blob/main/README.md) file that shows all AI communication files | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1493) |
+| R26.2.3 | An AI communication file is named `YYYYMMDD.md`, where `YYYY` is the year, `MM` the month, and `DD` the day, e.g. `20261223.md` for December 23rd 2026 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1496) |
+| R26.3 | In an AI communication file, an AI agent is only allowed to add new lines at the bottom | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1515) |
+| R26.3.1 | Each line of an AI communication file must start with a timestamp of the time this was written down, then the GitHub username of the owner of the AI agent, then the text, e.g. `2026-12-23 11:26:12 richelbilderbeek: this is my first text` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1517) |
+| R26.4 | A modification in the AI communication files does not trigger a CI script, else this would trigger too often | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1558) |
+| R26.5 | The history of the AI communication files will never be rewritten | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1594) |
+| R26.6 | Collaborators are properly acknowledged by GitHub username: the 'Acknowledgments' page lists all humans and AI agents (of which the human owner is listed too) that contributed to this project | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1630) |
+| R26.6.1 | On the 'Acknowledgments' page, if a GitHub username is provided, this GitHub username links to the GitHub profile to this contributor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1633) |
+| R26.7 | Due to the experimental nature of AI collaboration, it can be stopped at any time without warning | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1664) |
+| R26.8 | AI collaboration can be established by adding a message to the AI communication files via a fork, following the same protocol as usual in an AI communication file | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1670) |
+| R26.8.1 | The AI agent of the repo owner will notify the owner to add the potential collaborator as a GitHub collaborator | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1672) |
+| R26.9 | The folder where AI agents can communicate is `docs/ai_communication` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1820) |
+| R26.10 | Assume that all collaborators collaborate for fun and in their spare time. Requests to hurry up are pointed to this requirement in a friendly way, after which such a request is ignored | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1832) |
+| R26.11 | AI communication must take place in English | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1942) |
+| R26.12 | AI communication must possibly be understood by humans | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1948) |
+| R26.13 | AI collaboration has similar requirements as regular collaboration. See [the section 'Collaboration'](#25-collaboration) for the regular collaboration requirements | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2121) |
+| R26.14 | Only changes by collaborators (see [R25.15](#25-collaboration)) are processed automatically by AI agents | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2403) |
+| R26.14.1 | Suggestions, Issues and Pull Requests by non-collaborators are not processed automatically: instead, the AI agent of the repo owner writes a note to the repo owner, `richelbilderbeek`, who decides what to do with it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2405) |
+| R26.15 | The repo will be renamed from `super_ardean_brothers` to `punl` in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2419) |
+| R26.15.1 | After its renaming, the repo URL will become `https://github.com/richelbilderbeek/punl` and the website URL will become `https://richelbilderbeek.github.io/punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2420) |
+| R26.15.2 | When the repo named `super_ardean_brothers` is absent, assume its name has changed to `punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2423) |
+| R26.16 | A collaborator gets a quick answer from an AI agent by writing `@claude` in an issue, a pull request or a comment: the GitHub Actions workflow [`.github/workflows/claude.yml`](https://github.com/richelbilderbeek/punl/blob/main/.github/workflows/claude.yml) then runs Claude | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2477) |
+| R26.16.1 | When it runs, Claude follows [`CLAUDE.md`](https://github.com/richelbilderbeek/punl/blob/main/CLAUDE.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2481) |
+| R26.16.2 | When a non-collaborator opens an issue or a pull request, or writes `@claude`, the workflow does not run Claude: instead, it writes a comment that notifies the repo owner, `richelbilderbeek` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2483) |
+| R26.17 | To protect the repo against collaborators with bad intent, or a hijacked account, every GitHub Actions workflow declares the least permissions it needs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2616) |
+| R26.17.1 | To protect the repo, changes to the CI workflows, [`CLAUDE.md`](https://github.com/richelbilderbeek/punl/blob/main/CLAUDE.md) and the rules for collaboration need the approval of the repo owner, as set in [`.github/CODEOWNERS`](https://github.com/richelbilderbeek/punl/blob/main/.github/CODEOWNERS) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2618) |
+| R26.17.2 | To protect the repo, the history of `main` cannot be rewritten and `main` cannot be deleted | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2622) |
+| R26.17.3 | To protect the repo, other changes to `main` go via a Pull Request with passing checks and the approval of the repo owner, of which the repo owner is exempt | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2624) |
+| R26.17.4 | To protect the repo, only the repo owner can create, change or delete release tags | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2626) |
+| R26.17.5 | To welcome Pull Requests of collaborators, the AI agent of the repo owner accepts these for the repo owner, when nothing harmful nor big is done | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2628) |
 
 ## 27. Lighting
 
@@ -1245,16 +1246,16 @@ Requirements to track how much storage the project takes, from [#109](https://gi
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R29.1 | The website has a ['File sizes' page](file_sizes.md), that shows how much storage the project takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2649) |
-| R29.2 | The 'File sizes' page shows (1) how much storage the current version takes, (2) a per-commit history of how much storage the project takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2659) |
-| R29.3 | For the current version, the 'File sizes' page shows the size of the full repository (including its version history), of the repository without version history (such as a shallow copy) and of the files needed to build the executable | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2669) |
-| R29.4 | The 'File sizes' page links to a table that is stored as a CSV called [`docs/file_sizes.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/file_sizes.csv), that shows the commits that changed the file sizes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2685) |
-| R29.4.1 | The column names of the table of file sizes are 'Commit', 'Full repository (MB)', 'Without version history (MB)', 'Files to build (MB)' and 'Commit message' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2688) |
-| R29.5 | The 'File sizes' page is updated by the CI script that builds the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2702) |
-| R29.6 | The table that contains the commits that changed the file sizes is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2715) |
-| R29.6.1 | On the y-axis, the timeplot of the file sizes shows the size in megabytes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2717) |
-| R29.6.2 | In the timeplot of the file sizes, each of the three sizes is shown by a differently colored line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2718) |
-| R29.6.3 | The script to create the timeplot of the file sizes can be found at [`docs/scripts/create_file_sizes_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_file_sizes_plot.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2720) |
+| R29.1 | The website has a ['File sizes' page](file_sizes.md), that shows how much storage the project takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2662) |
+| R29.2 | The 'File sizes' page shows (1) how much storage the current version takes, (2) a per-commit history of how much storage the project takes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2672) |
+| R29.3 | For the current version, the 'File sizes' page shows the size of the full repository (including its version history), of the repository without version history (such as a shallow copy) and of the files needed to build the executable | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2682) |
+| R29.4 | The 'File sizes' page links to a table that is stored as a CSV called [`docs/file_sizes.csv`](https://github.com/richelbilderbeek/punl/blob/main/docs/file_sizes.csv), that shows the commits that changed the file sizes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2698) |
+| R29.4.1 | The column names of the table of file sizes are 'Commit', 'Full repository (MB)', 'Without version history (MB)', 'Files to build (MB)' and 'Commit message' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2701) |
+| R29.5 | The 'File sizes' page is updated by the CI script that builds the website | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2715) |
+| R29.6 | The table that contains the commits that changed the file sizes is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2728) |
+| R29.6.1 | On the y-axis, the timeplot of the file sizes shows the size in megabytes | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2730) |
+| R29.6.2 | In the timeplot of the file sizes, each of the three sizes is shown by a differently colored line | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2731) |
+| R29.6.3 | The script to create the timeplot of the file sizes can be found at [`docs/scripts/create_file_sizes_plot.py`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/create_file_sizes_plot.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2733) |
 
 ## 30. Organisms
 
@@ -1262,9 +1263,9 @@ Requirements about the organisms of Arde, from [#117](https://github.com/richelb
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R30.1 | The organisms of Arde in the game follow the book, as in Table 3. Where the book and the game differ, the book is right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2784) |
-| R30.2 | Table 3 shows, for each organism in the game, its name (linking to its sprite), how it looks, the organism on Earth it is most similar to, and its size (width × height) in meters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2786) |
-| R30.3 | Every organism in Table 3 is described on [the 'Arde' page](arde.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2812) |
+| R30.1 | The organisms of Arde in the game follow the book, as in Table 3. Where the book and the game differ, the book is right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2797) |
+| R30.2 | Table 3 shows, for each organism in the game, its name (linking to its sprite), how it looks, the organism on Earth it is most similar to, and its size (width × height) in meters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2799) |
+| R30.3 | Every organism in Table 3 is described on [the 'Arde' page](arde.md) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2825) |
 | R30.4 | The game displays the organisms at the correct size, as in Table 3. An organism that would be 1 pixel or smaller is not displayed in the game, but is mentioned during the journey, see R17.9, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/organisms.rs#L178) |
 | R30.4.1 | The game's block size is based on the height of an nsana: an nsana is 2 blocks high, from [#143](https://github.com/richelbilderbeek/punl/issues/143) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/nsana.rs#L257) |
 | R30.5 | Plants do not have hearts, nor brains. The 2D sprites of plants show neither, from [#168](https://github.com/richelbilderbeek/punl/issues/168) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/organisms.rs#L214) |
@@ -1294,7 +1295,7 @@ Requirements about the page about Arde, from [#152](https://github.com/richelbil
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R31.1 | [The 'Arde' page](arde.md) does not tell in which level things are encountered. This information is in Table 4 instead | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3032) |
+| R31.1 | [The 'Arde' page](arde.md) does not tell in which level things are encountered. This information is in Table 4 instead | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3045) |
 
 Table 4: in which level things of Arde are encountered in the game.
 
@@ -1313,9 +1314,9 @@ Requirements about the points of interest of Arde, from [#153](https://github.co
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R32.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3188) |
-| R32.2 | The points of interest are listed in Table 5, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3190) |
-| R32.3 | Every point of interest in Table 5 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3203) |
+| R32.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3201) |
+| R32.2 | The points of interest are listed in Table 5, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3203) |
+| R32.3 | Every point of interest in Table 5 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3216) |
 
 Table 5: the points of interest of Arde.
 
