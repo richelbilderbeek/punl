@@ -6,6 +6,7 @@ repo_url = "https://github.com/richelbilderbeek/punl"
 repo_name = "richelbilderbeek/punl"
 nav = [
   { "Home" = "index.md" },
+  { "About the game" = "about.md" },
   { "How to play" = "how_to_play.md" },
   { "Screenshots" = "screenshots.md" },
   { "FAQ" = "faq.md" },

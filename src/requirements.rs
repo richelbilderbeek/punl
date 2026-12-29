@@ -2846,7 +2846,7 @@ mod tests {
     /// Tests R2.22: Punl is a fangame that will always be free of charge
     #[test]
     fn punl_is_a_free_fangame() {
-        for path in ["README.md", "docs/index.md"] {
+        for path in ["README.md", "docs/about.md"] {
             assert!(
                 read(path).contains("Punl is a fangame, which will always be free of charge"),
                 "{path}"
@@ -2854,10 +2854,26 @@ mod tests {
         }
     }
 
+    /// Tests R2.29: The website has an 'About the game' page, after 'Home' in the menu, that holds
+    /// the text that Punl is a fangame and still in development. The home page does not hold that
+    /// text, from [#165](https://github.com/richelbilderbeek/punl/issues/165)
+    #[test]
+    fn the_website_has_an_about_the_game_page() {
+        let toml = read("zensical.toml");
+        let home = toml.find("{ \"Home\" = \"index.md\" }").unwrap();
+        let about = toml.find("{ \"About the game\" = \"about.md\" }").unwrap();
+        assert!(home < about);
+        assert!(about < toml.find("{ \"How to play\"").unwrap());
+        assert!(read("docs/about.md").starts_with("# About the game\n"));
+        let index = read("docs/index.md");
+        assert!(!index.contains("fangame"));
+        assert!(!index.contains("still in development"));
+    }
+
     /// Tests R2.23: Punl is still in development
     #[test]
     fn punl_is_still_in_development() {
-        for path in ["README.md", "docs/index.md"] {
+        for path in ["README.md", "docs/about.md"] {
             assert!(
                 read(path).contains("Punl is still in development"),
                 "{path}"
