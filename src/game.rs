@@ -342,12 +342,12 @@ impl Plugin for GamepadAnd2dViewPlugin {
 
 /// Does a sprite have a version for the 2D view, which also shows its insides?
 /// Every sprite that the Ardean View sees has one, see `assets/sprites_2d`.
-/// The map of the continent and the houses are not seen by the Ardean View
+/// The map of the continent, the houses and the waves are not seen by the Ardean View
 #[must_use]
 pub fn has_a_2d_view_version(path: &str) -> bool {
     path.strip_prefix("sprites/")
         .and_then(|name| name.strip_suffix(".svg"))
-        .is_some_and(|name| name != "arde" && !name.starts_with("house_"))
+        .is_some_and(|name| name != "arde" && name != "wave" && !name.starts_with("house_"))
 }
 
 /// The 2D view shows the versions of the sprites for the 2D view, which also show their insides.

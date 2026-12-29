@@ -25,6 +25,8 @@ pub struct GameAssets {
     pub flashbang: Handle<Image>,
     /// The `plant_enemy`, that lives in its block in the ground
     pub plant_enemy: Handle<Image>,
+    /// A wave on water, see `crate::waves`
+    pub wave: Handle<Image>,
     /// The floating enemies, in the order of `FloaterKind::ALL`
     pub floaters: Vec<Handle<Image>>,
     /// The bouncing enemies, in the order of `BouncerKind::ALL`
@@ -310,6 +312,7 @@ pub fn load_assets(
             .collect(),
         flashbang: asset_server.load("sprites/flashbang.svg"),
         plant_enemy: asset_server.load("sprites/plant_enemy.svg"),
+        wave: asset_server.load("sprites/wave.svg"),
         floaters: crate::floating::FloaterKind::ALL
             .iter()
             .map(|kind| asset_server.load(format!("sprites/{}.svg", kind.name())))

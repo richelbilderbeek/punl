@@ -1313,8 +1313,8 @@ mod tests {
         for entry in std::fs::read_dir("assets/sprites").unwrap() {
             let path = entry.unwrap().path();
             let name = path.file_stem().unwrap().to_str().unwrap().to_string();
-            // The map of the continent and the houses are not seen by the Ardean View
-            if name == "arde" || name.starts_with("house_") {
+            // The map of the continent, the houses and the waves are not seen by the Ardean View
+            if name == "arde" || name == "wave" || name.starts_with("house_") {
                 continue;
             }
             let svg = read(&format!("assets/sprites_2d/{name}.svg"));

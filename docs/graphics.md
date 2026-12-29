@@ -100,6 +100,7 @@ plants have veins and cells, and objects show their material.
 | [![house_small](sprites/house_small.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/house_small.svg) | [`house_small.svg`](sprites/house_small.svg) | | | | A small house under the ground, 4 blocks wide, shown in the 2D view with a key |
 | [![house_family](sprites/house_family.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/house_family.svg) | [`house_family.svg`](sprites/house_family.svg) | | | | A family house under the ground, 7 blocks wide, shown in the 2D view with a key |
 | [![house_city](sprites/house_city.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/house_city.svg) | [`house_city.svg`](sprites/house_city.svg) | | | | A city house under the ground, 11 blocks wide, shown in the 2D view with a key |
+| [![wave](sprites/wave.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/wave.svg) | [`wave.svg`](sprites/wave.svg) |  |  |  | A wave on water, that shows the wind, only seen in the 2D view: it moves along with the wind, and the stronger the wind, the bigger and faster it is. Without wind, water has no waves |
 | [![arde](sprites/arde.svg){ width="64" }](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/arde.svg) | [`arde.svg`](sprites/arde.svg) | | | | The simplified map of the continent of Arde, shown on the 'Start level' screen |
 
 </div>

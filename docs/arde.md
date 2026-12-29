@@ -90,6 +90,12 @@ every day, all year round:
 | Afternoon | Yes | A strong wind blows from the west | Sinking in the west, at 45° above the horizon (the opening sequence) |
 | Evening | No | The westerly dies down, then it is calm | Below the horizon, at -10°, in the west |
 
+In the game, the wind shows in two ways: the rain slants along with it,
+and the wind makes waves on the water, that move along with it.
+The stronger the wind, the bigger and faster the waves. Without wind, the water is flat.
+
+[![Waves on the water, in a strong wind from the west](images/arde_waves.png){ width="384" }](images/arde_waves.png)
+
 ## Day, night, weather and seasons
 
 [![Arde and Nagas around Shems: in summer, Arde is twice as close to Shems as in winter](images/arde_orbit.svg){ width="480" }](images/arde_orbit.svg)

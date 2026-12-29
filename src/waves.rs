@@ -2,7 +2,8 @@
 //!
 //! Water is flat, see R10.4.1, but the wind makes waves on it: in a westerly the waves move
 //! toward the right, in an easterly toward the left, and the stronger the wind,
-//! the bigger and faster the waves. Without wind, the water is calm and has no waves
+//! the bigger and faster the waves. Without wind, the water is calm and has no waves.
+//! A wave is a light blue arc, in `assets/sprites/wave.svg`
 
 use crate::app_state::AppState;
 use crate::game::{CurrentLevel, LevelNumber, RegularView};
@@ -17,9 +18,6 @@ pub const WAVE_WIDTH: f32 = 0.5 * TILE_SIZE;
 
 /// How many times faster than the wind a wave moves
 pub const WAVE_SPEED_PER_WIND: f32 = 1.0;
-
-/// The color of a wave: the light blue of the top of the water
-pub const WAVE_COLOR: Color = Color::srgb(0.25, 0.56, 1.0);
 
 /// How high the waves are in a wind, in pixels: zero without wind
 #[must_use]
@@ -94,6 +92,7 @@ fn spawn_waves(
     number: Res<LevelNumber>,
     tutorial: Option<Res<crate::level_start::TutorialPlaying>>,
     views: Query<Entity, (With<RegularView>, Without<HasWaves>)>,
+    assets: Res<crate::assets::GameAssets>,
 ) {
     let wind = crate::wind::wind_of(number.0, tutorial.is_some());
     for view in &views {
@@ -114,7 +113,11 @@ fn spawn_waves(
                 DespawnOnExit(AppState::Playing),
                 ChildOf(view),
                 wave,
-                Sprite::from_color(WAVE_COLOR, Vec2::new(WAVE_WIDTH, height)),
+                Sprite {
+                    image: assets.wave.clone(),
+                    custom_size: Some(Vec2::new(WAVE_WIDTH, height)),
+                    ..default()
+                },
                 wave_transform(&wave, top.y),
             ));
         }
@@ -199,6 +202,11 @@ mod tests {
         // In level 9, after sunset, there is no wind: no waves
         let (_, calm) = waves_in(9);
         assert_eq!(calm.len(), 0);
+    }
+
+    #[test]
+    fn waves_are_only_seen_in_the_2d_view() {
+        assert!(!crate::game::has_a_2d_view_version("sprites/wave.svg"));
     }
 
     #[test]
