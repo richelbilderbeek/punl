@@ -239,6 +239,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R10.4 | Some lower areas hold water instead of quicksand. The player can walk through water | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1439) |
+| R10.4.1 | Water is flat, hence its sprite is a blue horizontal line | To do | [1](https://github.com/richelbilderbeek/punl/issues/166) |
 
 ### Edges of lower areas
 
