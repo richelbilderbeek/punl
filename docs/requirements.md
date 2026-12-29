@@ -1364,6 +1364,11 @@ A closed door marks a house, under the ground.
 | R33.14 | The floors of a house are joined by swing stairs, that a player walks down, floor by floor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1041) |
 | R33.15 | The stairs inside a house swing: they are down while a player walks into or out of the house, else they are swung up against the ceiling | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1071) |
 | R33.16 | In a house, furniture is folded into the floor and other things hang on the side walls, so that nothing on a floor blocks the way | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1099) |
+| R33.17 | Each floor of a house is reachable by a stairs | To do | [#169](https://github.com/richelbilderbeek/punl/issues/169) |
+| R33.18 | Each floor of a house has two sections: an arrival section from the top, and an arrival section from the bottom | To do | [#169](https://github.com/richelbilderbeek/punl/issues/169) |
+| R33.18.1 | The section of a floor to arrive at from the top is reached by a stairs that can bend down | To do | [#169](https://github.com/richelbilderbeek/punl/issues/169) |
+| R33.18.2 | The section of a floor to arrive at from the bottom is reached by a solid, unbendable stairs | To do | [#169](https://github.com/richelbilderbeek/punl/issues/169) |
+| R33.19 | The two sections of a floor are connected by a foldable stairs, at the side of the section to arrive at from the top | To do | [#169](https://github.com/richelbilderbeek/punl/issues/169) |
 
 ## 34. Rivers
 
