@@ -55,6 +55,7 @@ pub mod tahti_neml;
 pub mod test_utils;
 pub mod tutorial;
 pub mod walkers;
+pub mod waves;
 pub mod wind;
 pub mod zar_hyet;
 
@@ -73,6 +74,7 @@ impl Plugin for GamePlugin {
         app.init_state::<app_state::AppState>()
             .insert_resource(ClearColor(Color::BLACK))
             .add_plugins(rain::RainPlugin)
+            .add_plugins(waves::WavesPlugin)
             .add_plugins(river::RiverPlugin)
             .add_plugins(balloon_nsana::BalloonNsanaPlugin)
             .add_plugins(opening::OpeningPlugin)

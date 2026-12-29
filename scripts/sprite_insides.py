@@ -231,14 +231,14 @@ def tahti_neml():
 
 
 def hadmsh_hab():
-    """A Hadmsh Hab, a sea creature with two arms: muscles in its arms, a central nerve knot,
-    and organs in its body"""
+    """A Hadmsh Hab, an algae-like plant with two arms: veins in its arms and body, and cells.
+    As a plant, it has no heart and no brain"""
     return "".join([
-        fibers(4.5, 7, 4.5, 2, 2, 0.9),
-        fibers(11.5, 9, 12.5, 4, 2, 0.9),
-        ellipse(8, 12.3, 3.5, 1.8, ORGAN, 0.6),
-        circle(8, 10.3, 1, NERVE, 0.9),
-        circle(6, 13, 0.6, HEART, 0.9),
+        line(4.5, 12, 4.5, 2, VEIN, 0.4),
+        line(11, 12, 12.5, 4, VEIN, 0.4),
+        ellipse(8, 12.3, 3.5, 1.8, VEIN, 0.4),
+        circle(8, 10.3, 1, CELL, 0.9),
+        circle(6, 13, 0.6, CELL, 0.9),
     ])
 
 
@@ -280,12 +280,13 @@ def bes_sallur():
 
 
 def mil_dwili(arm_end):
-    """A Mil Dwili: a ring of nerves in its cap, organs under it, and muscles along its two arms,
-    with which it strikes"""
+    """A Mil Dwili, a carnivorous plant: air chambers in its cap, a digestive sac under it, and
+    muscles along its two arms, with which it strikes. As a plant, it has no heart and no brain"""
     return "".join([
-        path("M6 6.5 Q16 2.5 26 6.5", NERVE, 0.6),
+        circle(11, 5.5, 1.2, GAS, 0.6),
+        circle(16, 4.5, 1.4, GAS, 0.6),
+        circle(21, 5.5, 1.2, GAS, 0.6),
         ellipse(16, 8.5, 8, 1.6, ORGAN, 0.6),
-        circle(16, 8.5, 1.2, HEART, 0.9),
         fibers(8, 12, 8, arm_end, 3, 2.4),
         fibers(24, 12, 24, arm_end, 3, 2.4),
         line(8, 12, 8, arm_end, DARK_MUSCLE, 0.4),

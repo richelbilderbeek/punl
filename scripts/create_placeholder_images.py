@@ -97,8 +97,8 @@ TILES.extend(
 # Quicksand, in a 2D world: only its top line is visible, a firm-looking crust,
 # that is not perfectly straight, but has a subtle wobble, due to the nature of quicksand
 QUICKSAND_TOP = "M0 1 Q2 0.6 4 1 Q6 1.4 8 1 Q10 0.6 12 1 Q14 1.4 16 1"
-# Water, in a lower area: a blue wave at its top
-WATER_TOP = "M0 2 Q2 0 4 2 Q6 4 8 2 Q10 0 12 2 Q14 4 16 2"
+# Water, in a lower area: water is flat, hence a blue horizontal line at its top
+WATER_TOP = "M0 2 H16"
 # The ground block at the edge of a lower area: in the game, it looks the same as a ground block.
 # The ground from which a plant_enemy comes out: a ground block with a hole in its top
 TILES.extend([

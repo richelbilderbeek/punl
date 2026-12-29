@@ -1355,8 +1355,8 @@ mod tests {
                 .count(),
             1
         );
-        // Animals have muscles and organs
-        for name in ["player_1", "nsana", "ra_nifid", "tahti_neml", "mil_dwili"] {
+        // Animals have muscles and organs. The Mil Dwili is a plant, so it has no heart, see R30.5
+        for name in ["player_1", "nsana", "ra_nifid", "tahti_neml"] {
             let svg = read(&format!("assets/sprites_2d/{name}.svg"));
             assert!(svg.contains(muscle) || svg.contains(bone), "{name}");
             assert!(svg.contains(heart), "{name}");

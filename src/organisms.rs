@@ -210,4 +210,29 @@ mod tests {
     fn a_meter_is_two_blocks() {
         assert_eq!(PIXELS_PER_METER, 2.0 * TILE_SIZE);
     }
+
+    /// Tests R30.5: Plants do not have hearts, nor brains. The 2D sprites of plants show neither,
+    /// from [#168](https://github.com/richelbilderbeek/punl/issues/168)
+    #[test]
+    fn plants_have_no_hearts_nor_brains() {
+        // The colors of a heart, a brain and a nerve center, as in scripts/sprite_insides.py
+        let heart = "#e02040";
+        let brain = "#e8a0b0";
+        let nerve = "#f0d060";
+        // The plants of Table 3, and the plant enemy
+        for plant in [
+            "jirri_basla",
+            "ilma_kabosh",
+            "mil_dwili",
+            "mil_dwili_striking",
+            "hadmsh_hab",
+            "bar_prala",
+            "plant_enemy",
+        ] {
+            let svg = std::fs::read_to_string(format!("assets/sprites_2d/{plant}.svg")).unwrap();
+            assert!(!svg.contains(heart), "{plant} has a heart");
+            assert!(!svg.contains(brain), "{plant} has a brain");
+            assert!(!svg.contains(nerve), "{plant} has nerves");
+        }
+    }
 }

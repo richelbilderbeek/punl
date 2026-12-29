@@ -1819,4 +1819,30 @@ mod tests {
         }
         assert_eq!(embedded_level(Path::new("does_not_exist.tmx")), None);
     }
+
+    /// Tests R10.4.1: Water is flat, hence its sprite is a blue horizontal line
+    #[test]
+    fn the_water_sprite_is_a_blue_horizontal_line() {
+        for tileset in [
+            "assets/levels/tileset.svg",
+            "assets/levels/tileset_colour_blind.svg",
+            "assets/levels/tileset_design.svg",
+        ] {
+            let svg = std::fs::read_to_string(tileset).unwrap();
+            let water = svg.split("<g id=\"water\"").nth(1).unwrap();
+            let water = water.split("</g>").next().unwrap();
+            let line = water.split("class=\"horizontal\"").nth(1).unwrap();
+            // A blue line
+            assert!(line.contains("stroke=\"#40"), "{tileset}");
+            // That is straight and horizontal: from the left side to the right side, at one height
+            let path = line
+                .split(" d=\"")
+                .nth(1)
+                .unwrap()
+                .split('"')
+                .next()
+                .unwrap();
+            assert_eq!(path, "M0 2 H16", "{tileset}");
+        }
+    }
 }
