@@ -213,6 +213,13 @@ Its entrance has a swing stair, so that travelers can walk over it.
 In the game, a closed door marks a house: the swing stairs at its left and the door at its right.
 Furniture folds away into the floor to make room for walking.
 Many houses have several floors, joined by swing stairs.
+As in the figure on page 10 of the book, each floor has two parts:
+a left part, to arrive at from above, and a right part, a bit higher, to arrive at from below.
+A short, foldable stairs joins the two.
+The way down zigzags: down a flight of stairs to the left, over the floor and up the
+foldable stairs to the right, then down the next flight to the left.
+The lower part of a flight of stairs bends down while someone walks on it,
+and is swung up against the ceiling otherwise, so that one can walk below it.
 Houses have batteries for light, a radio, and a bottle of compressed air ('hrabx'),
 for when the house has to be closed while a river passes overhead.
 
