@@ -733,7 +733,7 @@ mod tests {
     #[test]
     fn the_website_has_an_faq() {
         assert!(read("zensical.toml").contains("\"FAQ\" = \"faq.md\""));
-        assert_eq!(questions().len(), 8);
+        assert_eq!(questions().len(), 9);
     }
 
     /// Tests R22.9.1: 'Why is the game 'a true 2D platformer'?'
@@ -753,6 +753,18 @@ mod tests {
     fn the_faq_tells_the_inspiration() {
         assert!(questions().contains(&"What inspired the game?".to_string()));
         assert!(read("docs/faq.md").contains("The Planiverse"));
+    }
+
+    /// Tests R22.9.9: 'Why is Punl not on Steam?', answered with that this is because of legal
+    /// issues: the game is based on a book that the developer does not own, so it is unknown
+    /// whether Steam's legal team would allow it, from
+    /// [#163](https://github.com/richelbilderbeek/punl/issues/163)
+    #[test]
+    fn the_faq_tells_why_punl_is_not_on_steam() {
+        assert!(questions().contains(&"Why is Punl not on Steam?".to_string()));
+        let faq = read("docs/faq.md");
+        assert!(faq.contains("legal issues"));
+        assert!(faq.contains("Steam's legal team"));
     }
 
     /// Tests R22.9.4: 'How do I change the font of this website?'

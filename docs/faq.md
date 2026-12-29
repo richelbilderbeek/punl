@@ -33,6 +33,12 @@ by [A. K. Dewdney](https://en.wikipedia.org/wiki/A._K._Dewdney).
 
 It took me 20 years of waiting for the right moment to build it.
 
+## Why is Punl not on Steam?
+
+Because of legal issues.
+The game is based on a book that I do not own,
+which makes it unknown whether Steam's legal team would allow me to.
+
 ## How is the game developed?
 
 The game has been developed using AI-driven software development,
