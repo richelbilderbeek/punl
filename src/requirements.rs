@@ -530,6 +530,19 @@ mod tests {
         assert_eq!(names, sorted);
     }
 
+    /// Tests R22.31: The website maintains the devlogs. These are put under 'Misc' at the correct
+    /// (i.e. alphabetic) place, from [#171](https://github.com/richelbilderbeek/punl/issues/171)
+    #[test]
+    fn the_devlog_is_under_misc() {
+        let config = read("zensical.toml");
+        let misc = config.split("{ \"Misc\" = [").nth(1).unwrap();
+        let misc = misc.split("]}").next().unwrap();
+        assert!(misc.contains("{ \"Devlog\" = \"devlog.md\" }"));
+        // The alphabetic place is checked by the test of R22.30
+        let top = config.split("{ \"Misc\" = [").next().unwrap();
+        assert!(!top.contains("\"Devlog\""));
+    }
+
     /// Tests R3.10: All graphics are placeholders, that will be replaced by human-created graphics
     /// in the future
     #[test]
