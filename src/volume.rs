@@ -268,7 +268,7 @@ mod tests {
         };
         // Nothing is shown before the volume changes
         let (mut app, _) = press_at(AppState::Menu, &[]);
-        assert!(shown(&mut app).is_empty());
+        assert_eq!(shown(&mut app), Vec::<bool>::new());
         let (mut app, _) = press_at(AppState::Menu, &[KeyCode::Minus]);
         assert_eq!(shown(&mut app), [true]);
         // Pressing again shows the new volume, once
@@ -278,7 +278,7 @@ mod tests {
         // After 2 seconds, it is gone
         app.world_mut().resource_mut::<VolumeShownSeconds>().0 = 0.0;
         app.update();
-        assert!(shown(&mut app).is_empty());
+        assert_eq!(shown(&mut app), Vec::<bool>::new());
     }
 
     /// Tests R18.10.3: The volume is that of the music and all sounds, also of those that are
