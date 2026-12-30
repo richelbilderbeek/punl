@@ -122,8 +122,10 @@
   max-width: none !important;
 }
 
-/* The edit icon of a page is at the top-left, see R22.32 */
-.md-content__button {
+/* The edit icon of a page is at the top-left, see R22.32.
+   The theme puts it at the right, with this same selector */
+[dir=ltr] .md-content__button {
   float: left;
-  margin: 0.4rem 0.4rem 0 0;
+  margin-left: 0;
+  margin-right: 0.4rem;
 }

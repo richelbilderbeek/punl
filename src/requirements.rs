@@ -3094,9 +3094,9 @@ mod tests {
         // The edit icon, that opens the file of the page on GitHub, to edit it
         assert!(config.contains("\"content.action.edit\""));
         assert!(config.contains("edit_uri = \"edit/main/docs/\""));
-        // At the top-left, instead of at the top-right
+        // At the top-left, instead of at the top-right, where the theme puts it
         let theme = read("docs/stylesheets/theme.css");
-        let button = theme.split(".md-content__button {").nth(1).unwrap();
+        let button = theme.split("[dir=ltr] .md-content__button {").nth(1).unwrap();
         let button = button.split('}').next().unwrap();
         assert!(button.contains("float: left"));
     }
