@@ -45,24 +45,24 @@ The requirements of these requirements.
 | R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala', 'Mil Dwili' and 'Tahti Neml' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2130) |
 | R2.11.1 | Filenames of species stay in lowercase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2132) |
 | R2.11.2 | The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2133) |
-| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3148) |
-| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3149) |
-| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3156) |
-| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3167) |
-| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3169) |
-| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3209) |
-| R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3178) |
-| R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3233) |
+| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3147) |
+| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3148) |
+| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3155) |
+| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3166) |
+| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3168) |
+| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3208) |
+| R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3177) |
+| R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3232) |
 | R2.20 | The game is true 2D: sprites do not overlap, as they cannot in a 2D world. The only exceptions are when overlap improves the gameplay, e.g. when a player is hit by a spike | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2063) |
-| R2.21 | At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after 'Wind', that shows at which angle the sun is above the horizon, for each time of the day | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3190) |
+| R2.21 | At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after 'Wind', that shows at which angle the sun is above the horizon, for each time of the day | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3189) |
 | R2.22 | Punl is a fangame that will always be free of charge | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2866) |
-| R2.23 | Punl is still in development | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2893) |
-| R2.24 | The website and the README link to the page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2907) |
-| R2.25 | Every new version of Punl is uploaded to [itch.io](https://richelbilderbeek.itch.io/punl), as the version that runs in web browsers, from [#159](https://github.com/richelbilderbeek/punl/issues/159) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2957) |
-| R2.26 | The website has a 'Devlog' page with a post for each version since version 0.39, the first version on itch.io, each linking to the same post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#162](https://github.com/richelbilderbeek/punl/issues/162) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2968) |
-| R2.27 | The page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) has the colors of the website: a black background, white text, and links in the link color of the website (#ff5030), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3006), [2](images/itch_io_page.png) |
-| R2.28 | Every version since version 0.39, the first version on itch.io, has a post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3019) |
-| R2.29 | The website has an 'About the game' page, after 'Home' in the menu, that holds the text that Punl is a fangame, which will always be free of charge, and that it is still in development. The home page does not hold that text, from [#165](https://github.com/richelbilderbeek/punl/issues/165) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2877) |
+| R2.23 | Punl is still in development | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2892) |
+| R2.24 | The website and the README link to the page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2906) |
+| R2.25 | Every new version of Punl is uploaded to [itch.io](https://richelbilderbeek.itch.io/punl), as the version that runs in web browsers, from [#159](https://github.com/richelbilderbeek/punl/issues/159) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2956) |
+| R2.26 | The website has a 'Devlog' page with a post for each version since version 0.39, the first version on itch.io, each linking to the same post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#162](https://github.com/richelbilderbeek/punl/issues/162) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2967) |
+| R2.27 | The page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) has the colors of the website: a black background, white text, and links in the link color of the website (#ff5030), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3005), [2](images/itch_io_page.png) |
+| R2.28 | Every version since version 0.39, the first version on itch.io, has a post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3018) |
+| R2.29 | The website has an 'About the game' page, after 'Home' in the menu, that holds the text that Punl is a fangame, which will always be free of charge, and that it is still in development. The home page does not hold that text, from [#165](https://github.com/richelbilderbeek/punl/issues/165) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2876) |
 
 ## 3. Technical
 
@@ -81,7 +81,7 @@ Requirements about the code of the game.
 | R3.9 | The Rust crate of the game is `punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L158) |
 | R3.10 | All graphics are placeholders, that will be replaced by human-created graphics in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L546) |
 | R3.11 | All sound effects and music are placeholders, that will be replaced by human-created sound effects and music in the future | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L556) |
-| R3.12 | The game supplies a script at [`docs/scripts/build_and_run.sh`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/build_and_run.sh) that builds and runs the game, from [#173](https://github.com/richelbilderbeek/punl/issues/173) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3107) |
+| R3.12 | The game supplies a script at [`docs/scripts/build_and_run.sh`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/build_and_run.sh) that builds and runs the game, from [#173](https://github.com/richelbilderbeek/punl/issues/173) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3106) |
 
 ## 4. Game
 
@@ -1003,7 +1003,7 @@ Developer mode is for the developers of the game, to test it.
 | R20.10 | F9 makes the player fly: it moves in the direction of the arrow keys, also up and down, without falling, and through blocks. Pressing F9 again makes the player walk again | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L556) |
 | R20.11 | After developer mode is triggered by holding, the F keys F1 to F5, F8 and F9 are shown as images of keys at the top left, and pressing one does the same as pressing that key. This is temporary, for tablets | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L750) |
 | R20.12 | While a player character is held in [the main menu](#main-menu), the seconds to go until developer mode is triggered are counted down near the top of the screen. This is temporary, for tablets | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L806) |
-| R20.13 | Screenshots are taken without using developer mode. Only older screenshots in the 'screenshots' folder are kept for historical reasons, from [#156](https://github.com/richelbilderbeek/punl/issues/156) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2918) |
+| R20.13 | Screenshots are taken without using developer mode. Only older screenshots in the 'screenshots' folder are kept for historical reasons, from [#156](https://github.com/richelbilderbeek/punl/issues/156) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2917) |
 | R20.14 | The game can be started in developer mode, by running it with the `--iloverichel` flag, from [#174](https://github.com/richelbilderbeek/punl/issues/174) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L481) |
 | R20.15 | The script [`docs/scripts/build_and_run.sh`](https://github.com/richelbilderbeek/punl/blob/main/docs/scripts/build_and_run.sh) starts the game in developer mode when it is called with the `--iloverichel` flag, from [#174](https://github.com/richelbilderbeek/punl/issues/174) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/developer.rs#L512) |
 
@@ -1053,7 +1053,7 @@ Developer mode is for the developers of the game, to test it.
 | R22.10 | The 'How to play' page starts with an interesting image of the game when a flashbang has been triggered | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1763) |
 | R22.10.1 | The 'How to play' page does not describe [developer mode](#20-developer-mode) nor its F keys | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1765) |
 | R22.10.2 | The second image of the 'How to play' page is an interesting and current image of the game without a flashbang active | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1767) |
-| R22.10.3 | The 'How to play' page has a screenshot of the game in which a flashbang is used. This screenshot does not spoil the game, hence it contains no enemies and no neutral mobs, from [#170](https://github.com/richelbilderbeek/punl/issues/170) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3045), [2](images/how_to_play_flashbang.png) |
+| R22.10.3 | The 'How to play' page has a screenshot of the game in which a flashbang is used. This screenshot does not spoil the game, hence it contains no enemies and no neutral mobs, from [#170](https://github.com/richelbilderbeek/punl/issues/170) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3044), [2](images/how_to_play_flashbang.png) |
 | R22.11 | Screenshots of the game in development, including the menu, in `docs/screenshots`, each with the changes that caused it, with the most recent at the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L852) |
 | R22.12 | A 'Sprites' section on the 'Graphics' page with a table with the columns 'In-game sprite', 'Filename', '2D View sprite', '2D View filename', 'Level design sprite' and 'Description' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L868) |
 | R22.12.1 | The 'Sprites' section of the 'Graphics' page shows all 4 spikes: pointing up, down, left and right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2287) |
@@ -1096,7 +1096,7 @@ Developer mode is for the developers of the game, to test it.
 | R22.29 | The 'Contributing' page asks for playtesters: new players, of whom we watch where they get stuck or die, to tune the difficulty | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L505) |
 | R22.30 | The website has a section called 'Misc', that is visible in the navigation of the website. Its subsections are ordered alphabetically | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L515), [2](https://github.com/richelbilderbeek/punl/issues/128) |
 | R22.31 | The website maintains the devlogs. These are put under 'Misc' at the correct (i.e. alphabetic) place, from [#171](https://github.com/richelbilderbeek/punl/issues/171) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L533) |
-| R22.32 | Every page of the website has an edit icon at the top-left, so that a developer can edit its file directly, from [#172](https://github.com/richelbilderbeek/punl/issues/172) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3088) |
+| R22.32 | Every page of the website has an edit icon at the top-left, so that a developer can edit its file directly, from [#172](https://github.com/richelbilderbeek/punl/issues/172) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3087) |
 
 ## 23. Runtime speed profile
 
@@ -1122,8 +1122,8 @@ Developer mode is for the developers of the game, to test it.
 | R24.2 | Releases `v0.1` to `v0.24` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L988) |
 | R24.3 | The version of the game in [`Cargo.toml`](https://github.com/richelbilderbeek/punl/blob/main/Cargo.toml) matches the latest release, which the release workflow checks | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L996) |
 | R24.4 | Before each release, the 'Screenshots' page has a section for that version, with screenshots of its new features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2308) |
-| R24.5 | The Windows version runs without installing anything, hence without admin rights: the C runtime is linked into the game, from [#157](https://github.com/richelbilderbeek/punl/issues/157) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2931) |
-| R24.6 | The Linux version runs on Ubuntu 22.04 and newer, as it is built on Ubuntu 22.04, which has glibc 2.35, from [#158](https://github.com/richelbilderbeek/punl/issues/158) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2944) |
+| R24.5 | The Windows version runs without installing anything, hence without admin rights: the C runtime is linked into the game, from [#157](https://github.com/richelbilderbeek/punl/issues/157) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2930) |
+| R24.6 | The Linux version runs on Ubuntu 22.04 and newer, as it is built on Ubuntu 22.04, which has glibc 2.35, from [#158](https://github.com/richelbilderbeek/punl/issues/158) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2943) |
 
 ## 25. Collaboration
 
@@ -1310,7 +1310,7 @@ Requirements about the page about Arde, from [#152](https://github.com/richelbil
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R31.1 | [The 'Arde' page](arde.md) does not tell in which level things are encountered. This information is in Table 4 instead | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3127) |
+| R31.1 | [The 'Arde' page](arde.md) does not tell in which level things are encountered. This information is in Table 4 instead | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3126) |
 
 Table 4: in which level things of Arde are encountered in the game.
 
@@ -1329,9 +1329,9 @@ Requirements about the points of interest of Arde, from [#153](https://github.co
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R32.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3283) |
-| R32.2 | The points of interest are listed in Table 5, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3285) |
-| R32.3 | Every point of interest in Table 5 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3298) |
+| R32.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3282) |
+| R32.2 | The points of interest are listed in Table 5, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3284) |
+| R32.3 | Every point of interest in Table 5 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3297) |
 
 Table 5: the points of interest of Arde.
 
