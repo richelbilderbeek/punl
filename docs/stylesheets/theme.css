@@ -121,3 +121,9 @@
   min-width: 2400px;
   max-width: none !important;
 }
+
+/* The edit icon of a page is at the top-left, see R22.32 */
+.md-content__button {
+  float: left;
+  margin: 0.4rem 0.4rem 0 0;
+}

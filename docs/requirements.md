@@ -45,16 +45,16 @@ The requirements of these requirements.
 | R2.11 | In English text, the names of species are written with a capital at each word, e.g. 'Jirri Basla', 'Balat Srar', 'Bes Sallur', 'Bar Prala', 'Mil Dwili' and 'Tahti Neml' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2130) |
 | R2.11.1 | Filenames of species stay in lowercase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2132) |
 | R2.11.2 | The nsana are written in lowercase, as humans write 'human' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2133) |
-| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3109) |
-| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3110) |
-| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3117) |
-| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3128) |
-| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3130) |
-| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3170) |
-| R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3139) |
-| R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3194) |
+| R2.12 | Tba Kryd is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3125) |
+| R2.13 | Yendred is an Ardean nsana | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3126) |
+| R2.14 | In the book, Yendred and Tba Kryd take a balloon together and encounter a gigantic Bes Sallur. This is described at pages 191-195 | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3133) |
+| R2.15 | Whenever there is a disagreement between the book 'The Planiverse' by A. K. Dewdney and the game, it is the book that is true | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3144) |
+| R2.16 | The game is allowed to take some liberty from the book to make the game more fun to play | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3146) |
+| R2.17 | At [the 'Arde' page](arde.md), all nsana on Arde are named and described | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3186) |
+| R2.18 | At [the 'Arde' page](arde.md), under 'Geography', is a section 'Weather': a table with the columns 'When' (the time of the day), 'Rain' (yes/no) and 'Wind' (how the wind blows) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3155) |
+| R2.19 | At [the 'Arde' page](arde.md), the table of the nsana in the book has a column 'Sprite', before 'Name', with a sprite of each nsana. Each sprite is clickable and links to the file of that sprite. The sprites are made by the script [`scripts/create_nsana_sprites.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_nsana_sprites.py) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3210) |
 | R2.20 | The game is true 2D: sprites do not overlap, as they cannot in a 2D world. The only exceptions are when overlap improves the gameplay, e.g. when a player is hit by a spike | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2063) |
-| R2.21 | At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after 'Wind', that shows at which angle the sun is above the horizon, for each time of the day | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3151) |
+| R2.21 | At [the 'Arde' page](arde.md), the 'Weather' table has a column 'Sun', after 'Wind', that shows at which angle the sun is above the horizon, for each time of the day | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3167) |
 | R2.22 | Punl is a fangame that will always be free of charge | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2866) |
 | R2.23 | Punl is still in development | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2893) |
 | R2.24 | The website and the README link to the page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2907) |
@@ -1083,6 +1083,7 @@ Developer mode is for the developers of the game, to test it.
 | R22.29 | The 'Contributing' page asks for playtesters: new players, of whom we watch where they get stuck or die, to tune the difficulty | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L505) |
 | R22.30 | The website has a section called 'Misc', that is visible in the navigation of the website. Its subsections are ordered alphabetically | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L515), [2](https://github.com/richelbilderbeek/punl/issues/128) |
 | R22.31 | The website maintains the devlogs. These are put under 'Misc' at the correct (i.e. alphabetic) place, from [#171](https://github.com/richelbilderbeek/punl/issues/171) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L533) |
+| R22.32 | Every page of the website has an edit icon at the top-left, so that a developer can edit its file directly, from [#172](https://github.com/richelbilderbeek/punl/issues/172) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3088) |
 
 ## 23. Runtime speed profile
 
@@ -1296,7 +1297,7 @@ Requirements about the page about Arde, from [#152](https://github.com/richelbil
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R31.1 | [The 'Arde' page](arde.md) does not tell in which level things are encountered. This information is in Table 4 instead | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3088) |
+| R31.1 | [The 'Arde' page](arde.md) does not tell in which level things are encountered. This information is in Table 4 instead | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3104) |
 
 Table 4: in which level things of Arde are encountered in the game.
 
@@ -1315,9 +1316,9 @@ Requirements about the points of interest of Arde, from [#153](https://github.co
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R32.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3244) |
-| R32.2 | The points of interest are listed in Table 5, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3246) |
-| R32.3 | Every point of interest in Table 5 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3259) |
+| R32.1 | [The 'Arde' page](arde.md#points-of-interest) has an overview of all points of interest of Arde, and describes each of them | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3260) |
+| R32.2 | The points of interest are listed in Table 5, from west to east, with where they are and a description | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3262) |
+| R32.3 | Every point of interest in Table 5 is in the overview on the 'Arde' page | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3275) |
 
 Table 5: the points of interest of Arde.
 

@@ -3085,6 +3085,22 @@ mod tests {
         }
     }
 
+    /// Tests R22.32: Every page of the website has an edit icon at the top-left, so that a
+    /// developer can edit its file directly, from
+    /// [#172](https://github.com/richelbilderbeek/punl/issues/172)
+    #[test]
+    fn every_page_has_an_edit_icon_at_the_top_left() {
+        let config = read("zensical.toml");
+        // The edit icon, that opens the file of the page on GitHub, to edit it
+        assert!(config.contains("\"content.action.edit\""));
+        assert!(config.contains("edit_uri = \"edit/main/docs/\""));
+        // At the top-left, instead of at the top-right
+        let theme = read("docs/stylesheets/theme.css");
+        let button = theme.split(".md-content__button {").nth(1).unwrap();
+        let button = button.split('}').next().unwrap();
+        assert!(button.contains("float: left"));
+    }
+
     /// Tests R31.1: The 'Arde' page does not tell in which level things are encountered.
     /// This information is in Table 4 instead
     #[test]

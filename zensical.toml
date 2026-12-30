@@ -3,6 +3,8 @@ site_name = "Punl: a 2D Journey"
 site_description = "A platformer inspired by a famous platform game, made with Rust and Bevy"
 site_url = "https://richelbilderbeek.github.io/punl/"
 repo_url = "https://github.com/richelbilderbeek/punl"
+# The edit icon on each page opens its file on GitHub, to edit it
+edit_uri = "edit/main/docs/"
 repo_name = "richelbilderbeek/punl"
 nav = [
   { "Home" = "index.md" },
@@ -36,6 +38,7 @@ font = false
 logo = "sprites/player_1.svg"
 favicon = "sprites/player_1.svg"
 features = [
+  "content.action.edit",
   "content.code.copy",
   "navigation.footer",
   "navigation.instant",
