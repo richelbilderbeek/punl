@@ -1845,4 +1845,45 @@ mod tests {
             assert_eq!(path, "M0 2 H16", "{tileset}");
         }
     }
+
+    /// Tests R8.5.1: Sprites cannot float in the air, as the game is a true 2D game: without
+    /// support, things fall down. Exceptions are things or organisms that float, such as
+    /// balloons and the flying snake. For the stairs in houses, see
+    /// `houses::tests::swung_up_stairs_hang_from_their_hinge_against_the_ceiling`
+    #[test]
+    fn no_block_floats_in_the_air() {
+        for number in 1..=9 {
+            let level = Level::load(level_path(number)).unwrap();
+            let (width, height) = (level.width() as i32, level.height() as i32);
+            let solid = |column: i32, row: i32| level.tile(column, row).is_solid();
+            // The blocks supported by the bottom of the level, directly or by other blocks
+            let mut supported = std::collections::HashSet::new();
+            let mut todo: Vec<(i32, i32)> = (0..width)
+                .filter(|&column| solid(column, height - 1))
+                .map(|column| (column, height - 1))
+                .collect();
+            while let Some((column, row)) = todo.pop() {
+                if !supported.insert((column, row)) {
+                    continue;
+                }
+                for (dc, dr) in [(1, 0), (-1, 0), (0, 1), (0, -1)] {
+                    let (c, r) = (column + dc, row + dr);
+                    if (0..width).contains(&c) && (0..height).contains(&r) && solid(c, r) {
+                        todo.push((c, r));
+                    }
+                }
+            }
+            for row in 0..height {
+                for column in 0..width {
+                    if solid(column, row) {
+                        assert!(
+                            supported.contains(&(column, row)),
+                            "level {number}: {} at column {column}, row {row} floats",
+                            level.tile(column, row).name()
+                        );
+                    }
+                }
+            }
+        }
+    }
 }

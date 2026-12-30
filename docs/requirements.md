@@ -75,7 +75,7 @@ Requirements about the code of the game.
 | R3.3 | Developed using test-driven development: write a minimal test first, commit, confirm that the code is broken, fix the code, confirm that the code works again, then commit and push | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L582) |
 | R3.4 | The game finds its levels wherever it is started from, as it finds its images | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L637) |
 | R3.5 | The game builds cleanly: building the game and its tests gives no warnings. The CI script that checks the build fails on a warning | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1006) |
-| R3.6 | The game runs without warnings | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L741) |
+| R3.6 | The game runs without warnings | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L745) |
 | R3.7 | The code follows the style of the Clippy linter, in the pedantic setting. A CI script checks this | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1012) |
 | R3.8 | The game uses continuous integration scripts to assure quality. The requirements for the continuous integration scripts can be found in the section 'Continuous integration' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1934) |
 | R3.9 | The Rust crate of the game is `punl` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L158) |
@@ -159,13 +159,13 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R8.1 | The images are SVG files, with placeholder outlines of the characters | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/svg.rs#L522), [2](sprites/player_1.svg) |
-| R8.2 | For [the Ardean View](#6-ardean-view), every sprite and tile is only an outline, without lines inside it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L717), [2](sprites/harmless_walker.svg) |
+| R8.2 | For [the Ardean View](#6-ardean-view), every sprite and tile is only an outline, without lines inside it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L721), [2](sprites/harmless_walker.svg) |
 | R8.2.1 | For [the 2D View](#7-the-2d-view), every sprite in [the Ardean View](#6-ardean-view) has a version with its internals having features as well | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1321), [2](sprites_2d/player_1.svg) |
 | R8.2.2 | The insides of a 2D View sprite resemble the insides of what it shows. For example, all animals have muscles and organs, and a walker enemy has three compartments, separated by harder bone-like tissue | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1344), [2](sprites_2d/harmless_walker.svg) |
-| R8.3 | Vertical lines are always darker than horizontal lines, in every sprite and tile, as vertical lines are more dangerous: these indicate cliffs. The steeper a line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L688), [2](sprites/aggressive_floater.svg) |
-| R8.4 | The player and the power-ups (the cross and the extra life) are original outlines of lines at any angle and curves, darker when steeper, as enemies are. [The Ardean View](#6-ardean-view) sees the outlines of power-ups as they are drawn | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L886), [2](sprites/cross.svg) |
+| R8.3 | Vertical lines are always darker than horizontal lines, in every sprite and tile, as vertical lines are more dangerous: these indicate cliffs. The steeper a line, the darker | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L692), [2](sprites/aggressive_floater.svg) |
+| R8.4 | The player and the power-ups (the cross and the extra life) are original outlines of lines at any angle and curves, darker when steeper, as enemies are. [The Ardean View](#6-ardean-view) sees the outlines of power-ups as they are drawn | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L890), [2](sprites/cross.svg) |
 | R8.5 | As the game is a true 2D game, sprites can never overlap, as there is no third spatial dimension. The exception to this rule is when this rule hurts gameplay too much | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/physics.rs#L567) |
-| R8.5.1 | Sprites cannot float in the air, as the game is a true 2D game: without support, things fall down. Exceptions are things or organisms that float, such as balloons and the flying snake | To do | [1](https://github.com/richelbilderbeek/punl/issues/169) |
+| R8.5.1 | Sprites cannot float in the air, as the game is a true 2D game: without support, things fall down. Exceptions are things or organisms that float, such as balloons and the flying snake | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1849) |
 | R8.6 | The shrine of Dahl Radam cannot be walked through, neither by the player nor the enemy. Instead, they either bounce against it and/or have to travel over it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/mobs.rs#L361) |
 | R8.7 | All sprite outlines are drawn such that they are maximally distinguishable in [the Ardean View](#6-ardean-view), using the full color of the rainbow | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L330) |
 | R8.8 | Pieces of enemy sprite outlines that are dangerous to the player are brightly colored, in magenta, red or orange | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L373), [2](sprites/aggressive_walker.svg) |
@@ -202,7 +202,7 @@ The 2D view shows the level as it is: the view of a regular 2D platform game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.1 | Different tiles have different colors, to distinguish them, apart from the crates of the second kind, of which the contents are a surprise | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L664) |
+| R10.1 | Different tiles have different colors, to distinguish them, apart from the crates of the second kind, of which the contents are a surprise | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L668) |
 
 ### Crates
 
@@ -230,7 +230,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 |----|-------------|--------|-------|
 | R10.3 | Instead of pits, a level has patches of quicksand, two blocks deep, under a firm-looking crust | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1377) |
 | R10.3.1 | Due to the way quicksand comes to be, from water that is trapped in a hollow, quicksand is at the same height as the regular ground blocks around it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1405), [2](screenshots/2026-12-25_release_0_28/quicksand.png) |
-| R10.3.2 | The sprite of quicksand reflects quicksand in a 2D world: only its top line is visible. The top line is not perfectly straight, but has a subtle wobble, due to the nature of quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1147), [2](sprites/tiles/quicksand.svg) |
+| R10.3.2 | The sprite of quicksand reflects quicksand in a 2D world: only its top line is visible. The top line is not perfectly straight, but has a subtle wobble, due to the nature of quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1151), [2](sprites/tiles/quicksand.svg) |
 | R10.3.3 | Unlike lava, quicksand does not kill the player that touches it: the player sinks slowly into it and cannot jump out of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1379) |
 | R10.3.4 | The player dies when its head is under the quicksand | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1381) |
 
@@ -257,10 +257,10 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.6 | The ground is shown as its outline only, not its insides: a ground block shows a line only at its sides where there is no ground next to it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L545), [2](images/two_d_view.png) |
+| R10.6 | The ground is shown as its outline only, not its insides: a ground block shows a line only at its sides where there is no ground next to it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L549), [2](images/two_d_view.png) |
 | R10.6.1 | The horizontal lines of the ground are white, its vertical lines are grey | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1238), [2](images/two_d_view.png) |
-| R10.6.2 | For example, a ground block with ground at its left, right and below shows only a line at its top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L547), [2](images/two_d_view.png) |
-| R10.6.3 | The sides of the level and what is below the level count as ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L549), [2](images/two_d_view.png) |
+| R10.6.2 | For example, a ground block with ground at its left, right and below shows only a line at its top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L551), [2](images/two_d_view.png) |
+| R10.6.3 | The sides of the level and what is below the level count as ground | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L553), [2](images/two_d_view.png) |
 | R10.7 | There are ground blocks and brick blocks that serve as the main blocks for the player to walk on | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1263) |
 | R10.7.1 | A brick block is identical to a ground block, except that it is red | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1281), [2](screenshots/2026-12-23_release_0_22/dam.png) |
 | R10.7.2 | Brick blocks are only used in levels 4 and 6, where the player enters and leaves the flat part of the mountain | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1315), [2](screenshots/2026-12-23_release_0_22/dam.png) |
@@ -280,7 +280,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R11.2 | Like the player, the cross is colored in alternating reds. The cross does not move | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L2492), [2](sprites/cross.svg) |
-| R11.3 | The cross, [`cross.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/cross.svg), is the outline of a cross: a vertical and a horizontal bar that cross in the middle, of the same size as a block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L958), [2](sprites/cross.svg) |
+| R11.3 | The cross, [`cross.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/sprites/cross.svg), is the outline of a cross: a vertical and a horizontal bar that cross in the middle, of the same size as a block | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L962), [2](sprites/cross.svg) |
 
 ### Extra life
 
@@ -310,7 +310,7 @@ A crate is left there by the inhabitants of Arde. What is inside is a surprise u
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1002), [2](sprites/aggressive_walker.svg) |
+| R12.1 | Every enemy is an outline of lines at any angle and curves. | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1006), [2](sprites/aggressive_walker.svg) |
 | R12.2 | A sound effect is played when the player jumps on an enemy | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3692) |
 | R12.3 | The outline of an enemy that walks (not one that flies, floats or swims) moves like the player's track: clockwise when it goes right, counter-clockwise when it goes left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemies.rs#L778) |
 | R12.4 | There are 20 enemies each with a unique combination of features | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L822) |
@@ -820,9 +820,9 @@ of the main menu, the 'About' screen and the 'Options' screen:
 | R15.10 | All levels are made by the script [`scripts/create_levels.py`](https://github.com/richelbilderbeek/punl/blob/main/scripts/create_levels.py). All levels are 200 blocks wide | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L730) |
 | R15.11 | The levels are stored in Tiled maps, read with the [`tiled` crate](https://docs.rs/tiled/latest/tiled/) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L621) |
 | R15.12 | Levels are edited with the [Tiled map editor](https://www.mapeditor.org/); the game has no level editor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1710) |
-| R15.13 | In level design, with Tiled, the tiles show what they will be in the game: blocks and pipes are filled in, and the kinds of crates look different | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1086) |
-| R15.13.1 | In level design, enemies are fully filled in, in their own color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1088) |
-| R15.13.2 | The tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1089) |
+| R15.13 | In level design, with Tiled, the tiles show what they will be in the game: blocks and pipes are filled in, and the kinds of crates look different | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1090) |
+| R15.13.1 | In level design, enemies are fully filled in, in their own color | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1092) |
+| R15.13.2 | The tileset for level design is [`tileset_design.svg`](https://github.com/richelbilderbeek/punl/blob/main/assets/levels/tileset_design.svg); the game itself only uses outlines | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/assets.rs#L1093) |
 | R15.14 | Levels do not have checkpoints. Instead, the levels are designed to not need checkpoints | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L508), [2](https://github.com/richelbilderbeek/punl/issues/6) |
 | R15.15 | Progress cannot be saved. Instead, the levels together ensure that the game can comfortably be completed in a short amount of time, at a reasonable difficulty | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/game.rs#L3078), [2](https://github.com/richelbilderbeek/punl/issues/7) |
 
@@ -1351,31 +1351,31 @@ A closed door marks a house, under the ground.
 | R33.1.3 | A closed door lies in the ground and is two blocks wide: a horizontal stairs (`closed_door_stairs`) and the closed door itself (`closed_door`), both white, with a regular ground block at its left and at its right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1636), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
 | R33.1.4 | A closed door has no line at its top, so that it does not look as if there is ground on top of it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1639), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
 | R33.1.5 | The player can walk over a closed door | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/level.rs#L1641), [2](screenshots/2026-12-23_release_0_20/closed_doors.png) |
-| R33.2 | Levels 1, 4 and 7 each have one key of a house, in a crate in the ground. Other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L721) |
-| R33.2.1 | In level 1, the crate with the key lies beyond at least three closed doors, so that the player has noticed these entries before finding the first key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L736) |
-| R33.3 | A player that opens a key crate gets its key, and keeps it when dying. Each level gives a player only one key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L750) |
-| R33.4 | With a key, [the 2D view](#7-the-2d-view) shows the houses below the closed doors. Without a key, it does not | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L776) |
-| R33.5 | A house has at least two floors, each 3 blocks high: small and family houses have 2, city houses 3. Houses are 4, 7 or 11 blocks wide, and never overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L804) |
-| R33.6 | With 3 keys, a player enters a house by standing on its door and pressing Down. The game then shows [the 2D view](#7-the-2d-view) and waits. After 6 seconds inside, the player walks back up to its door. With fewer keys, the player cannot enter | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L832) |
-| R33.7 | The first house that a player enters in a level gives an extra life. Other houses, and a house entered before, tell a story about Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L867) |
-| R33.8 | A house never overlaps with anything else below ground, such as quicksand, water, a pit or a plant: around its room is only ground. A house that would, is smaller or deeper, with a longer staircase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L888) |
-| R33.9 | When a player finds a key, the sound of a key turning in a lock is played. A crate that gives no new key makes no such sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L958) |
-| R33.10 | A city house, 11 blocks wide, is only below ground where there is a city: in the city levels, levels 1, 4, 8 and 9. Elsewhere, houses are small or family houses | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L940) |
-| R33.11 | A player that enters a house walks down its stairs to its lowest floor, and is inside the house, which is big enough for it. The extra life or the story only appear once the player is inside | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1000) |
-| R33.12 | A house has one straight flight of stairs, from its door down to the left, with 2 blocks of headroom, into the top floor of the house, which lies to the left of its door | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1035) |
-| R33.13 | Both halves of a door are open while a player is on its way into its house, in it, or on its way out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1071) |
-| R33.14 | The floors of a house are joined by swing stairs, that a player walks down, floor by floor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1123) |
-| R33.15 | The stairs inside a house swing: the part of a flight of stairs that can bend down is only down while a player walks on that flight, else it is swung up against the ceiling, so that a player can walk below it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1150) |
-| R33.16 | In a house, furniture is folded into the floor and other things hang on the side walls, so that nothing on a floor blocks the way | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1211) |
-| R33.17 | Each floor of a house is reachable by a stairs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1238) |
-| R33.18 | Each floor of a house has two sections: an arrival section from the top, and an arrival section from the bottom | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1264) |
-| R33.18.1 | The section of a floor to arrive at from the top is reached by a stairs that can bend down | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1284) |
-| R33.18.2 | The section of a floor to arrive at from the bottom is reached by a solid, unbendable stairs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1303) |
-| R33.18.3 | The section of a floor to arrive at from the top is its left part. The section to arrive at from the bottom is its right part, at the right wall, 1 block higher than the left part, as in the figure on page 10 of the book | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1319) |
-| R33.19 | The two sections of a floor are connected by a foldable stairs, at the side of the section to arrive at from the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1345) |
-| R33.19.1 | The foldable stairs between the two sections of a floor is 1 block of stairs, up to the right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1370) |
-| R33.20 | A flight of stairs between two floors goes from the right part of a floor down to the left, 4 blocks, to the left part of the floor below. Its top block is solid, its lower 3 blocks can bend down | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1385) |
-| R33.21 | The way down in a house zigzags: down a flight of stairs to the left, onto the left part of a floor, over the foldable stairs to its right part, then down the next flight to the left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1402) |
+| R33.2 | Levels 1, 4 and 7 each have one key of a house, in a crate in the ground. Other levels have none | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L733) |
+| R33.2.1 | In level 1, the crate with the key lies beyond at least three closed doors, so that the player has noticed these entries before finding the first key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L748) |
+| R33.3 | A player that opens a key crate gets its key, and keeps it when dying. Each level gives a player only one key | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L762) |
+| R33.4 | With a key, [the 2D view](#7-the-2d-view) shows the houses below the closed doors. Without a key, it does not | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L788) |
+| R33.5 | A house has at least two floors, each 3 blocks high: small and family houses have 2, city houses 3. Houses are 4, 7 or 11 blocks wide, and never overlap | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L816) |
+| R33.6 | With 3 keys, a player enters a house by standing on its door and pressing Down. The game then shows [the 2D view](#7-the-2d-view) and waits. After 6 seconds inside, the player walks back up to its door. With fewer keys, the player cannot enter | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L844) |
+| R33.7 | The first house that a player enters in a level gives an extra life. Other houses, and a house entered before, tell a story about Arde | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L879) |
+| R33.8 | A house never overlaps with anything else below ground, such as quicksand, water, a pit or a plant: around its room is only ground. A house that would, is smaller or deeper, with a longer staircase | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L900) |
+| R33.9 | When a player finds a key, the sound of a key turning in a lock is played. A crate that gives no new key makes no such sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L970) |
+| R33.10 | A city house, 11 blocks wide, is only below ground where there is a city: in the city levels, levels 1, 4, 8 and 9. Elsewhere, houses are small or family houses | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L952) |
+| R33.11 | A player that enters a house walks down its stairs to its lowest floor, and is inside the house, which is big enough for it. The extra life or the story only appear once the player is inside | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1012) |
+| R33.12 | A house has one straight flight of stairs, from its door down to the left, with 2 blocks of headroom, into the top floor of the house, which lies to the left of its door | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1047) |
+| R33.13 | Both halves of a door are open while a player is on its way into its house, in it, or on its way out | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1083) |
+| R33.14 | The floors of a house are joined by swing stairs, that a player walks down, floor by floor | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1135) |
+| R33.15 | The stairs inside a house swing: the part of a flight of stairs that can bend down is only down while a player walks on that flight, else it is swung up against the ceiling, so that a player can walk below it | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1162) |
+| R33.16 | In a house, furniture is folded into the floor and other things hang on the side walls, so that nothing on a floor blocks the way | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1223) |
+| R33.17 | Each floor of a house is reachable by a stairs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1294) |
+| R33.18 | Each floor of a house has two sections: an arrival section from the top, and an arrival section from the bottom | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1320) |
+| R33.18.1 | The section of a floor to arrive at from the top is reached by a stairs that can bend down | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1340) |
+| R33.18.2 | The section of a floor to arrive at from the bottom is reached by a solid, unbendable stairs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1359) |
+| R33.18.3 | The section of a floor to arrive at from the top is its left part. The section to arrive at from the bottom is its right part, at the right wall, 1 block higher than the left part, as in the figure on page 10 of the book | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1375) |
+| R33.19 | The two sections of a floor are connected by a foldable stairs, at the side of the section to arrive at from the top | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1401) |
+| R33.19.1 | The foldable stairs between the two sections of a floor is 1 block of stairs, up to the right | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1426) |
+| R33.20 | A flight of stairs between two floors goes from the right part of a floor down to the left, 4 blocks, to the left part of the floor below. Its top block is solid, its lower 3 blocks can bend down | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1441) |
+| R33.21 | The way down in a house zigzags: down a flight of stairs to the left, onto the left part of a floor, over the foldable stairs to its right part, then down the next flight to the left | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/houses.rs#L1458) |
 
 ## 34. Rivers
 

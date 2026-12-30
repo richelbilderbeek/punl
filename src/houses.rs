@@ -99,6 +99,8 @@ const FLOOR_HEIGHT: usize = 3;
 /// How many blocks a flight of stairs between two floors goes down: from the right part of a
 /// floor, which is 1 block higher, to the left part of the floor below
 const FLIGHT_BLOCKS: usize = FLOOR_HEIGHT + 1;
+/// How many blocks of a flight of stairs in a house can bend down
+const SWINGING_BLOCKS: usize = 3;
 /// How far a player stays from a wall, in pixels
 const FROM_WALL: f32 = 8.0;
 
@@ -381,18 +383,20 @@ pub fn spawn_houses(
             up,
             foot,
         };
-        // How a block of swing stairs looks swung up: flat, under the ceiling
-        let swung_up = |x: f32, ceiling: f32, foot: usize| {
-            let size = Vec2::new(TILE_SIZE, TILE_SIZE / 4.0);
-            let center = Vec2::new(x, ceiling - size.y / 2.0);
+        // How the 3 blocks of a flight of stairs that can bend down look swung up: one flat
+        // plank against the ceiling, from its hinge at the solid part of the stairs, to the left.
+        // It does not float in the air: it hangs from its hinge
+        let swung_up = |hinge: Vec2, blocks: usize, foot: usize| {
+            let size = Vec2::new(blocks as f32 * TILE_SIZE, TILE_SIZE / 4.0);
+            let center = hinge + Vec2::new(-size.x / 2.0, -size.y / 2.0);
             (
-                outline(assets.house_stairs.clone(), center, size, true),
+                outline(assets.house_stairs_up.clone(), center, size, false),
                 of(true, foot),
             )
         };
         let row_top = |row: usize| surface - row as f32 * TILE_SIZE;
         // One straight flight, from the door down to the top floor.
-        // Its part inside the house swings
+        // Its part inside the house, below the ceiling, swings
         for row in 0..house.flights() {
             let x = door.x + (1.0 - row as f32) * TILE_SIZE;
             let flight = (step(x, row_top(row), true), HouseStairs);
@@ -400,9 +404,15 @@ pub fn spawn_houses(
                 commands.spawn(flight);
             } else {
                 commands.spawn((flight, of(false, 2)));
-                commands.spawn(swung_up(x, row_top(house.depth + 2), 2));
             }
         }
+        // Its part inside the house, swung up, hangs from the lower left corner of its last
+        // solid block, against the ceiling of the house
+        let hinge = Vec2::new(
+            door.x - (house.depth as f32 + 0.5) * TILE_SIZE,
+            row_top(house.depth + 2),
+        );
+        commands.spawn(swung_up(hinge, SWINGING_BLOCKS, 2));
         // The ceiling above the stairs: 2 blocks of headroom, down to the room
         for row in 0..house.depth + 2 {
             let x = door.x - (1.0 + row as f32) * TILE_SIZE;
@@ -429,9 +439,11 @@ pub fn spawn_houses(
                     commands.spawn(down);
                 } else {
                     commands.spawn((down, of(false, foot)));
-                    commands.spawn((swung_up(x, y, foot), FloorStair));
                 }
             }
+            // Hanging from the lower left corner of the top block
+            let hinge = Vec2::new(top_floor.x + width - TILE_SIZE, y);
+            commands.spawn((swung_up(hinge, SWINGING_BLOCKS, foot), FloorStair));
         }
     }
 }
@@ -789,13 +801,13 @@ mod tests {
                 .iter(app.world())
                 .map(|(visibility, parent)| (*visibility, parent.parent()))
                 .collect();
-            // The room, 5 blocks of stairs and 2 of the ceiling above them, 3 of them
-            // swung up, the flight between the 2 floors (4 blocks, 3 of them also swung up)
-            // and a foldable stairs on each floor
-            assert_eq!(houses.len(), 1 + 5 + 2 + 3 + 7 + 2);
+            // The room, 5 blocks of stairs and 2 of the ceiling above them, 3 of them also
+            // swung up as one plank, the flight between the 2 floors (4 blocks, 3 of them also
+            // swung up as one plank) and a foldable stairs on each floor
+            assert_eq!(houses.len(), 1 + 5 + 2 + 1 + 4 + 1 + 2);
             // Of the swing stairs, only the swung up ones are shown
             let shown = houses.iter().filter(|house| house.0 == wanted).count();
-            assert!(shown == houses.len() || wanted == Visibility::Inherited && shown == 14);
+            assert!(shown == houses.len() || wanted == Visibility::Inherited && shown == 10);
             // Part of the 2D view
             assert!(app.world().get::<RegularView>(houses[0].1).is_some());
         }
@@ -1233,6 +1245,50 @@ mod tests {
                 empty(width - 14..width - 2, y - 46..y - 21);
             }
         }
+    }
+
+    /// Swung up, the stairs in a house do not float in the air, see R8.5.1: each is one flat
+    /// plank against the ceiling, that hangs from its hinge at the solid part of its stairs
+    #[test]
+    fn swung_up_stairs_hang_from_their_hinge_against_the_ceiling() {
+        let mut app = play(3);
+        let (_, top_floor) = house_of_play(&app);
+        let mut query = app
+            .world_mut()
+            .query::<(&SwingStair, &Transform, &Sprite)>();
+        let planks: Vec<(usize, Vec2, Vec2)> = query
+            .iter(app.world())
+            .filter(|(stair, _, _)| stair.up)
+            .map(|(stair, transform, sprite)| {
+                let size = sprite.custom_size.unwrap();
+                let top_right = transform.translation.truncate() + size / 2.0;
+                (stair.foot, top_right, size)
+            })
+            .collect();
+        // One for the stairs from the door, one for the flight between the floors
+        assert_eq!(planks.len(), 2);
+        let width = 4.0 * TILE_SIZE;
+        for (foot, top_right, size) in planks {
+            // Flat, 3 blocks long
+            assert_eq!(size, Vec2::new(3.0 * TILE_SIZE, TILE_SIZE / 4.0));
+            if foot == 2 {
+                // Against the ceiling of the house, at the lower left corner of the last
+                // solid block of the stairs from the door
+                let ceiling = top_floor.y + 3.0 * TILE_SIZE;
+                assert_eq!(top_right, Vec2::new(top_floor.x + width, ceiling));
+            } else {
+                // Against the ceiling of the lowest floor, at the lower left corner of the solid
+                // top block of the flight
+                assert_eq!(
+                    top_right,
+                    Vec2::new(top_floor.x + width - TILE_SIZE, top_floor.y)
+                );
+            }
+        }
+        // Down, the lowest block of the flight between the floors rests on the floor below
+        let stairs = floor_stairs_down(&mut app);
+        let lowest = stairs[3].0;
+        assert!((lowest.y - TILE_SIZE / 2.0 - (top_floor.y + House::floor_height(1))).abs() < 0.01);
     }
 
     /// Tests R33.17: Each floor of a house is reachable by a stairs
