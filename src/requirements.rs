@@ -3096,9 +3096,32 @@ mod tests {
         assert!(config.contains("edit_uri = \"edit/main/docs/\""));
         // At the top-left, instead of at the top-right, where the theme puts it
         let theme = read("docs/stylesheets/theme.css");
-        let button = theme.split("[dir=ltr] .md-content__button {").nth(1).unwrap();
+        let button = theme
+            .split("[dir=ltr] .md-content__button {")
+            .nth(1)
+            .unwrap();
         let button = button.split('}').next().unwrap();
         assert!(button.contains("float: left"));
+    }
+
+    /// Tests R3.12: The game supplies a script at `docs/scripts/build_and_run.sh` that builds and
+    /// runs the game, from [#173](https://github.com/richelbilderbeek/punl/issues/173)
+    #[test]
+    fn a_script_builds_and_runs_the_game() {
+        let path = "docs/scripts/build_and_run.sh";
+        let script = read(path);
+        assert!(script.starts_with("#!/bin/bash"));
+        // It works from any folder, as it goes to the root of the repository
+        assert!(script.contains("cd \"$(dirname \"$0\")/../..\""));
+        // It builds and runs the game
+        assert!(script.contains("cargo run --release"));
+        // It can be run directly
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = std::fs::metadata(path).unwrap().permissions().mode();
+            assert_ne!(mode & 0o111, 0);
+        }
     }
 
     /// Tests R31.1: The 'Arde' page does not tell in which level things are encountered.
