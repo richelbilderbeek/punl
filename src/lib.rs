@@ -54,6 +54,7 @@ pub mod tahti_neml;
 #[cfg(test)]
 pub mod test_utils;
 pub mod tutorial;
+pub mod volume;
 pub mod walkers;
 pub mod waves;
 pub mod wind;
@@ -75,6 +76,7 @@ impl Plugin for GamePlugin {
             .insert_resource(ClearColor(Color::BLACK))
             .add_plugins(rain::RainPlugin)
             .add_plugins(waves::WavesPlugin)
+            .add_plugins(volume::VolumePlugin)
             .add_plugins(river::RiverPlugin)
             .add_plugins(balloon_nsana::BalloonNsanaPlugin)
             .add_plugins(opening::OpeningPlugin)

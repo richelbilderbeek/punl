@@ -36,3 +36,4 @@ action-act = Handling
 opening-punl = Punl är det
 opening-tonight = Ikväll landar jag i staden Vanizla...
 opening-sleep = sedan sover jag och fortsätter resan på morgonen.
+volume = Volym: { $percentage } %

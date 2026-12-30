@@ -36,3 +36,4 @@ action-act = Action
 opening-punl = Punl it is
 opening-tonight = Tonight I will land in the city of Vanizla...
 opening-sleep = then I will sleep and continue the journey in the morning.
+volume = Volume: { $percentage }%

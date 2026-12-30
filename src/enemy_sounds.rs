@@ -137,11 +137,16 @@ fn set_enemy_sound_volumes(
     }
 }
 
-/// The sounds that are playing get their volume
-fn apply_enemy_sound_volumes(mut sinks: Query<(&EnemySound, &mut AudioSink)>) {
-    sinks
-        .iter_mut()
-        .for_each(|(sound, mut sink)| sink.set_volume(Volume::Linear(sound.volume)));
+/// The sounds that are playing get their volume, times the sound volume of the game,
+/// see `crate::volume`
+fn apply_enemy_sound_volumes(
+    mut sinks: Query<(&EnemySound, &mut AudioSink)>,
+    sound_volume: Option<Res<crate::volume::SoundVolume>>,
+) {
+    let sound_volume = sound_volume.as_deref().copied().unwrap_or_default().0;
+    sinks.iter_mut().for_each(|(sound, mut sink)| {
+        sink.set_volume(Volume::Linear(sound.volume * sound_volume));
+    });
 }
 
 #[cfg(test)]

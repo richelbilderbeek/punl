@@ -953,13 +953,23 @@ Table 2: what the character tells about Arde during the journey
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R18.4 | Every kind of enemy makes its own sound, continuously. The sound of an enemy is different from the sounds of the other kinds of enemies | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L177) |
-| R18.4.1 | The sound of an enemy becomes audible when the player is within 10 blocks of it. The closer the enemy is, the louder its sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L254) |
-| R18.5 | Every kind of neutral mob makes its own soft sound, continuously, in the same way as an enemy: the Bar Prala, the Jirri Basla, the Ra Nifid, the Ilma Kabosh, the nsana, the Zar Hyet and the shrine of Dahl Radam | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L212) |
+| R18.4 | Every kind of enemy makes its own sound, continuously. The sound of an enemy is different from the sounds of the other kinds of enemies | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L182) |
+| R18.4.1 | The sound of an enemy becomes audible when the player is within 10 blocks of it. The closer the enemy is, the louder its sound | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L259) |
+| R18.5 | Every kind of neutral mob makes its own soft sound, continuously, in the same way as an enemy: the Bar Prala, the Jirri Basla, the Ra Nifid, the Ilma Kabosh, the nsana, the Zar Hyet and the shrine of Dahl Radam | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/enemy_sounds.rs#L217) |
 | R18.6 | When a text balloon appears, a short sound plays, as of a voice that murmurs | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/tutorial.rs#L357) |
 | R18.7 | The sounds of the enemies and neutral mobs are musical notes of one scale, C major pentatonic, so that they sound well together | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1393) |
 | R18.8 | No sound is harsh or distorted: no sound is louder than the maximum, and the sounds of the enemies and neutral mobs have no high hiss | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/music.rs#L181) |
 | R18.9 | No song has a diminished chord, which sounds tense | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L1404) |
+
+
+### Volume
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R18.10 | It must be possible to change the sound volume at every screen, from [#175](https://github.com/richelbilderbeek/punl/issues/175), suggested by `JeanMarcBilderbeek` | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/volume.rs#L188) |
+| R18.10.1 | On every screen, the keys `-` and `+` (also those on the numeric keypad) and the left and right shoulder buttons of a gamepad lower and raise the volume, in steps of 10%, from 0% to 100%. The volume starts at 100% | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/volume.rs#L205) |
+| R18.10.2 | When the volume changes, the new volume is shown at the top right of the screen for 2 seconds, such as 'Volume: 70%' | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/volume.rs#L249) |
+| R18.10.3 | The volume is that of the music and all sounds, also of those that are already playing | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/volume.rs#L284) |
 
 ## 19. Text
 

@@ -26,6 +26,9 @@ Play with the keyboard, the mouse or a gamepad:
 
 Hold the action key for 3 seconds to trigger a flashbang.
 
+On every screen, change the volume of the music and sounds with the `-` and `+` keys,
+or with the left and right shoulder buttons of a gamepad.
+
 ## Beginner and Expert mode
 
 The game keeps track of the mode: the first time, you play the tutorial. After the tutorial, you play in Beginner mode. After finishing Beginner mode, you play in Expert mode.
@@ -45,3 +48,4 @@ In Beginner mode, it also shows the 2D view for 30 seconds.
 | ++arrow-up++                 | Jump                 |
 | Hold ++space++ for 3 seconds | Use a flashbang: see the 2D view for 5 seconds, after which it fades out in 5 seconds (Beginner mode only) |
 | ++escape++                   | Back to the main menu |
+| ++minus++ and ++plus++       | Lower and raise the volume, on every screen |
