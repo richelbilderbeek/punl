@@ -1,5 +1,6 @@
 //! Developer mode, for the developers of the game, to test it.
-//! Developer mode is turned on by typing `iloverichel` anywhere, and cannot be turned off.
+//! Developer mode is turned on by typing `iloverichel` anywhere, or by starting the game with
+//! the `--iloverichel` flag, and cannot be turned off.
 //! For now, on a tablet, holding a player character in the main menu for 10 seconds turns it on too,
 //! and then shows the F keys on the screen.
 //! All F keys are part of developer mode: F1 shows and hides the 2D view.
@@ -21,6 +22,16 @@ pub const DEVELOPER_TEXT_SIZE: f32 = 20.0;
 
 /// What to type, anywhere, to turn on developer mode: all letters in lowercase, without spaces
 pub const DEVELOPER_CODE: &str = "iloverichel";
+
+/// The flag to start the game in developer mode with
+pub const DEVELOPER_FLAG: &str = "--iloverichel";
+
+/// Is the game started in developer mode, with the developer flag?
+/// The arguments are those of the program, such as `std::env::args()`
+#[must_use]
+pub fn developer_mode_from_args(args: impl IntoIterator<Item = String>) -> DeveloperMode {
+    DeveloperMode(args.into_iter().any(|arg| arg == DEVELOPER_FLAG))
+}
 
 /// How many seconds a player character in the main menu is held to turn on developer mode
 pub const DEVELOPER_HOLD_SECONDS: f32 = 10.0;
@@ -465,6 +476,47 @@ mod tests {
 
     fn developer_mode(app: &App) -> bool {
         app.world().resource::<DeveloperMode>().0
+    }
+
+    /// Tests R20.14: The game can be started in developer mode, by running it with the
+    /// `--iloverichel` flag, from [#174](https://github.com/richelbilderbeek/punl/issues/174)
+    #[test]
+    fn the_game_starts_in_developer_mode_with_a_flag() {
+        let args = |args: &[&str]| args.iter().map(ToString::to_string).collect::<Vec<_>>();
+        assert_eq!(
+            developer_mode_from_args(args(&["punl", "--iloverichel"])),
+            DeveloperMode(true)
+        );
+        assert_eq!(
+            developer_mode_from_args(args(&["punl"])),
+            DeveloperMode(false)
+        );
+        assert_eq!(
+            developer_mode_from_args(args(&["punl", "iloverichel"])),
+            DeveloperMode(false)
+        );
+        // `main.rs` uses this
+        let main = std::fs::read_to_string("src/main.rs").unwrap();
+        assert!(main.contains("developer_mode_from_args(std::env::args())"));
+        // The game keeps developer mode, as set at the start
+        let mut app = App::new();
+        app.insert_resource(DeveloperMode(true))
+            .add_plugins(MinimalPlugins)
+            .add_plugins(DeveloperPlugin);
+        assert_eq!(
+            *app.world().resource::<DeveloperMode>(),
+            DeveloperMode(true)
+        );
+    }
+
+    /// Tests R20.15: The script `docs/scripts/build_and_run.sh` starts the game in developer mode
+    /// when it is called with the `--iloverichel` flag, from [#174](https://github.com/richelbilderbeek/punl/issues/174)
+    #[test]
+    fn the_build_and_run_script_passes_the_developer_flag() {
+        let script = std::fs::read_to_string("docs/scripts/build_and_run.sh").unwrap();
+        // The arguments of the script go to the game
+        assert!(script.contains("cargo run --release -- \"$@\""));
+        assert!(script.contains(DEVELOPER_FLAG));
     }
 
     /// Tests R20.1: Developer mode is turned on by typing `iloverichel` anywhere:

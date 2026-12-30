@@ -21,6 +21,8 @@ fn main() {
                 }),
         )
         .add_plugins(punl::GamePlugin)
+        // Started with the `--iloverichel` flag, the game is in developer mode
+        .insert_resource(punl::developer::developer_mode_from_args(std::env::args()))
         // The game starts with the opening sequence
         .insert_state(punl::opening::FIRST_STATE)
         .run();
