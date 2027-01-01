@@ -63,6 +63,7 @@ The requirements of these requirements.
 | R2.27 | The page of Punl on [itch.io](https://richelbilderbeek.itch.io/punl) has the colors of the website: a black background, white text, and links in the link color of the website (#ff5030), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3005), [2](images/itch_io_page.png) |
 | R2.28 | Every version since version 0.39, the first version on itch.io, has a post on [the devlog on itch.io](https://richelbilderbeek.itch.io/punl/devlog), from [#164](https://github.com/richelbilderbeek/punl/issues/164) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L3018) |
 | R2.29 | The website has an 'About the game' page, after 'Home' in the menu, that holds the text that Punl is a fangame, which will always be free of charge, and that it is still in development. The home page does not hold that text, from [#165](https://github.com/richelbilderbeek/punl/issues/165) | Done | [1](https://github.com/richelbilderbeek/punl/blob/main/src/requirements.rs#L2876) |
+| R2.30 | Upon a new release, the devlog post is posted to LinkedIn | To do | [1](https://github.com/richelbilderbeek/punl/issues/177) |
 
 ## 3. Technical
 

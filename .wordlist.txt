@@ -224,3 +224,4 @@ Devlog
 devlogs
 foldable
 unbendable
+LinkedIn
